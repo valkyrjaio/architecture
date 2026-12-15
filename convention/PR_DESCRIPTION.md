@@ -75,9 +75,8 @@ under the test above, and the `Closes #123` line stays required when an issue
 tracks the work. The template's Types of changes and Changes sections stand
 outside this shape.
 
-A promotion pull request's description never becomes a commit, because the
-promotion lands by fast-forward. A promotion pull request whose cherry-pick
-conflicts is the exception to the rules in this document.
+The automation writes the description of a cherry-pick conflict pull request,
+and that pull request is the exception to the rules in this document.
 [`BRANCH_PROMOTION.md`](BRANCH_PROMOTION.md) states what its description
 carries. A reviewer still reports a false statement, a missing required line, a
 sibling link, or British spelling in it.

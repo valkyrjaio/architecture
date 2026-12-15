@@ -172,7 +172,7 @@ those two READMEs in its own shape.
 | [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)           | what a pull request description holds       |
 | [`VERSIONING.md`](convention/VERSIONING.md)                   | the version scheme and release automation   |
 | [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md)         | which versions are supported                |
-| [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md)       | how a branch is promoted                    |
+| [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md)       | how a merged change reaches later branches  |
 
 ## Languages
 
