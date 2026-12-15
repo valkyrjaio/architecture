@@ -57,24 +57,18 @@ destination. With the app token, CI runs on each destination after the push.
 
 A change promotes unless one of these says that it stays:
 
-| Signal                                                                                                                        | Why the change stays                                 |
-| ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| A bot opened the pull request, or its head branch starts with `deps/`, and its base is below the top supported version branch | Automation opens its own pull request on each branch |
-| The head branch starts with `cherry-pick/`                                                                                    | The pull request is a promotion already              |
-| The pull request carries the `no-cherry-pick` label                                                                           | The author keeps the change on its base branch       |
-| The body checks "Keep this change on its base branch"                                                                         | The author keeps the change on its base branch       |
+| Signal                                                                | Why the change stays                                                 |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| A bot opened the pull request, or its head branch starts with `deps/` | Automation opens its own pull request on each branch and on `master` |
+| The head branch starts with `cherry-pick/`                            | The pull request is a promotion already                              |
+| The pull request carries the `no-cherry-pick` label                   | The author keeps the change on its base branch                       |
+| The body checks "Keep this change on its base branch"                 | The author keeps the change on its base branch                       |
 
-Automation opens its own pull request on each version branch. The dependency
-and workflow-reference sweeps skip `master` while version branches exist, so an
-automated change into the top supported version branch promotes to `master`
-only. An automated change into a lower branch stays there, because each higher
-branch receives its own.
-
-Warning: a lockfile pick can apply cleanly to a `master` whose manifest has
-moved on, and the lockfile then no longer matches the manifest. The pick does
-not catch this, and CI catches it only in some ports: `npm ci` fails on a
-mismatched lockfile, and `composer install` only warns. Fix a mismatch on
-`master` itself.
+An automated change never promotes. The dependency refresh and the
+workflow-reference sweeps run on every supported version branch and on
+`master`, so each branch receives its own update. A promoted copy would
+duplicate the destination's own pull request, and a promoted lockfile can apply
+cleanly to a branch whose manifest has moved on.
 
 A dependency fix that a lower branch needs is a person's pull request, and it
 promotes like any other fix. A fix that only that branch needs takes the label
