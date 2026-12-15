@@ -6,7 +6,7 @@ run-name: Create new version for upcoming yearly release
 
 jobs:
   create:
-    uses: valkyrjaio/.github/.github/workflows/_create-version-branch.yml@94b253d8c095803d4355c60824544e7b39d5d827
+    uses: valkyrjaio/.github/.github/workflows/_create-version-branch.yml@a12e9947110b474c913d5dd4a4e5d37a5b4dac46
     secrets:
       VALKYRJA_GHA_APP_ID: ${{ secrets.VALKYRJA_GHA_APP_ID }}
       VALKYRJA_GHA_PRIVATE_KEY: ${{ secrets.VALKYRJA_GHA_PRIVATE_KEY }}
