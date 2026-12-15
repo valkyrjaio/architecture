@@ -70,6 +70,13 @@ workflow-reference sweeps run on every supported version branch and on
 duplicate the destination's own pull request, and a promoted lockfile can apply
 cleanly to a branch whose manifest has moved on.
 
+A release commits to its version branch without a pull request, so its commits
+never promote. This is deliberate. The changelog on `master` records the
+releases cut from `master`, and a version branch's entries do not belong there.
+In `.github`, the template pins on `master` fall behind. The next version
+branch is cut from `master` with those pins, and its first release re-pins
+them.
+
 A dependency fix that a lower branch needs is a person's pull request, and it
 promotes like any other fix. A fix that only that branch needs takes the label
 or the checkbox.
