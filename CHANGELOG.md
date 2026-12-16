@@ -1,6 +1,10 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.0.42...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.0.43...26.x)
+
+## [v26.0.43](https://github.com/valkyrjaio/architecture/compare/v26.0.42...v26.0.43) - 2026-12-16
+
+* [Workflow] ci: Update .github workflow refs to v26.28.0 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/266
 
 ## [v26.0.42](https://github.com/valkyrjaio/architecture/compare/v26.0.41...v26.0.42) - 2026-12-15
 
