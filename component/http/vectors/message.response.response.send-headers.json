@@ -1,8 +1,6 @@
 {
   "operation": "http.message.response.response.send-headers",
-  "returns": {
-    "lines": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "one-header-is-one-line",

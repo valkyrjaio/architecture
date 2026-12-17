@@ -1,5 +1,6 @@
 {
   "operation": "http.message.uri.factory.uri-factory.validate-path",
+  "returns": "null",
   "cases": [
     {
       "id": "empty-path",

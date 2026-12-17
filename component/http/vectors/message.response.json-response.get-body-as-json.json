@@ -1,8 +1,6 @@
 {
   "operation": "http.message.response.json-response.get-body-as-json",
-  "returns": {
-    "json": "map"
-  },
+  "returns": "map",
   "cases": [
     {
       "id": "body-decodes-to-the-data",

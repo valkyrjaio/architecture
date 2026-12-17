@@ -1,8 +1,6 @@
 {
   "operation": "http.message.provider.http-message-component-provider.get-queue-providers",
-  "returns": {
-    "providers": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "queue-providers-are-empty",

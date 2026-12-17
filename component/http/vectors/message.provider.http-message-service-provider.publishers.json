@@ -1,8 +1,6 @@
 {
   "operation": "http.message.provider.http-message-service-provider.publishers",
-  "returns": {
-    "bindings": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "publishers-bind-the-response-factory-only",

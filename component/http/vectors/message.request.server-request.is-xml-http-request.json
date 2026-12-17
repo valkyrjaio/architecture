@@ -1,8 +1,6 @@
 {
   "operation": "http.message.request.server-request.is-xml-http-request",
-  "returns": {
-    "xhr": "bool"
-  },
+  "returns": "bool",
   "cases": [
     {
       "id": "xml-http-request-header-sets-the-flag",

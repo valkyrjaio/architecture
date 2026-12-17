@@ -1,8 +1,6 @@
 {
   "operation": "http.message.enum.status-code.is-error",
-  "returns": {
-    "error": "bool"
-  },
+  "returns": "bool",
   "cases": [
     {
       "id": "ok-is-not-an-error",

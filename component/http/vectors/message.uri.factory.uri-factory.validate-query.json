@@ -1,5 +1,6 @@
 {
   "operation": "http.message.uri.factory.uri-factory.validate-query",
+  "returns": "null",
   "cases": [
     {
       "id": "empty-query",

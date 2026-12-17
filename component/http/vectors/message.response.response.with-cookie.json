@@ -1,8 +1,6 @@
 {
   "operation": "http.message.response.response.with-cookie",
-  "returns": {
-    "headers": "map<string, list<string>>"
-  },
+  "returns": "map<string, list<string>>",
   "cases": [
     {
       "id": "cookie-adds-a-set-cookie-value",

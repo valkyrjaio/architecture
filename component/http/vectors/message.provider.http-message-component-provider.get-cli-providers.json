@@ -1,8 +1,6 @@
 {
   "operation": "http.message.provider.http-message-component-provider.get-cli-providers",
-  "returns": {
-    "providers": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "cli-providers-are-empty",

@@ -1,8 +1,6 @@
 {
   "operation": "http.message.request.request.with-method",
-  "returns": {
-    "method": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "method-changes-to-get",

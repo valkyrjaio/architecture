@@ -1,5 +1,6 @@
 {
   "operation": "http.message.uri.factory.uri-factory.validate-port",
+  "returns": "null",
   "cases": [
     {
       "id": "port-at-the-top-of-the-tcp-range",

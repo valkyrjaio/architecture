@@ -1,6 +1,6 @@
 {
   "operation": "http.message.param.param-collection.has",
-  "returns": "boolean",
+  "returns": "bool",
   "cases": [
     {
       "id": "present-key",

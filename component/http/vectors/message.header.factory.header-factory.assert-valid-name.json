@@ -1,5 +1,6 @@
 {
   "operation": "http.message.header.factory.header-factory.assert-valid-name",
+  "returns": "null",
   "cases": [
     {
       "id": "common-name-passes",

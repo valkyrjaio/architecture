@@ -1,6 +1,6 @@
 {
   "operation": "http.message.header.collection.header-collection.has",
-  "returns": "boolean",
+  "returns": "bool",
   "cases": [
     {
       "id": "exact-name",

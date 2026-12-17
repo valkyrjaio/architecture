@@ -6,9 +6,9 @@
     "expire": "int",
     "path": "string",
     "domain": "string",
-    "secure": "boolean",
-    "httpOnly": "boolean",
-    "raw": "boolean",
+    "secure": "bool",
+    "httpOnly": "bool",
+    "raw": "bool",
     "sameSite": "string",
     "maxAge": "int"
   },

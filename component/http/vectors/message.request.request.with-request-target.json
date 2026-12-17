@@ -1,8 +1,6 @@
 {
   "operation": "http.message.request.request.with-request-target",
-  "returns": {
-    "requestTarget": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "explicit-target-overrides-the-uri",

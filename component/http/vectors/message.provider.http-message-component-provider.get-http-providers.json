@@ -1,8 +1,6 @@
 {
   "operation": "http.message.provider.http-message-component-provider.get-http-providers",
-  "returns": {
-    "providers": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "http-providers-are-empty",

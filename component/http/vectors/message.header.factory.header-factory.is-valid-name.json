@@ -1,6 +1,6 @@
 {
   "operation": "http.message.header.factory.header-factory.is-valid-name",
-  "returns": "boolean",
+  "returns": "bool",
   "cases": [
     {
       "id": "every-token-character",

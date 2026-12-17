@@ -1,8 +1,6 @@
 {
   "operation": "http.message.response.response.with-protocol-version",
-  "returns": {
-    "protocol": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "protocol-version-changes-to-2",

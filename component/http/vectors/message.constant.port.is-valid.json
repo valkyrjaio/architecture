@@ -1,6 +1,6 @@
 {
   "operation": "http.message.constant.port.is-valid",
-  "returns": "boolean",
+  "returns": "bool",
   "cases": [
     {
       "id": "zero-is-below-the-range",
