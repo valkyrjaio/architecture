@@ -298,9 +298,7 @@ list.** The WHATWG `application/x-www-form-urlencoded` parser reads a query
 string or a form body as an ordered list of name and value pairs. RFC 7578 lets
 several parts of a `multipart/form-data` body share one name, and RFC 6265 lets
 a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
-names one parameter and is never a path into a tree. Each of these collections
-maps a name to the list of its values, in the order the request sent them, and
-keeps the names in the order each name first appears. The value lists match
+names one parameter and is never a path into a tree. Each of these collections maps a name to the list of its values, in the order the request sent them. The collection keeps the names in the order each name first appears. The value lists match
 Java's parameter map, Go's `url.Values`, and Python's `parse_qs` with blank
 values kept. The name order is this contract's own rule, because a Go map and
 the Java `Map` contract promise no order.
@@ -325,21 +323,16 @@ Each method answers for both kinds:
 | `withAdded`               | a copy with your values appended to each name's list   | a copy with your values set, replacing a name it holds        |
 
 `getValues` returns an empty list for a name the collection does not hold. A
-parameter collection's `get` returns null for a missing name. The uploaded file
-collection's `get` throws for a missing name, because it expects the file, so a
-handler that treats a file as optional calls `has` first.
+parameter collection's `get` returns null for a missing name. The uploaded file collection's `get` throws for a missing name, because that `get` expects the file. A handler that treats a file as optional calls `has` first.
 
 A JSON `null` and a missing name both give null from `get`, so `has` tells them
 apart. `getValues` returns a list of one null for a JSON `null`.
 
-**A struct field reads `get`.** A field that declares a list reads `getValues`,
-so a list field takes every value of a query name and the elements of a JSON
-array.
+**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array.
 
 **A port reads the raw source.** A runtime that parses the query, the form or
 the cookies before the port sees them can drop a repeated name or rewrite a name.
-A port builds each of those collections from the raw query string, the raw body
-and the raw `Cookie` header wherever the runtime gives access to them.
+A port builds each of those collections from the raw query string, the raw body and the raw `Cookie` header. This applies wherever the runtime gives access to them.
 
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller

@@ -408,9 +408,7 @@ tag   = request.getQueryParams().get("filter[tag]")    // "a"
 ```
 
 The server parameters, the attributes and parsed JSON hold one value for each
-name, so `withAdded` replaces a name they hold already. Parsed JSON keeps its
-tree, so its `get` returns a nested collection for an object or an array, and a
-reader never reaches into a bare map.
+name, so `withAdded` replaces a name they hold already. Parsed JSON keeps its tree, so its `get` returns a nested collection for an object or an array. A reader never reaches into a bare map.
 
 ### The request kinds
 
