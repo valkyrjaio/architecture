@@ -547,7 +547,8 @@ the branch needs no prompt). Per change:
 4. **Ask whether to add the `claude-review` label**, and add it only if the user
    says so. See **Asking for a review** below.
 5. **Open a PR** — after confirmation — with its **base set to that same target
-   branch** and the PR template filled out (see below).
+   branch** and the PR template filled out (see below). Open a labeled pull
+   request as a draft. See **Asking for a review** below.
 
 Keep each branch and PR small and atomic — one focused change per PR.
 
@@ -672,16 +673,25 @@ the user before you add it, the same way you ask before a commit, a push, and a
 pull request.** A review spends the user's own Claude subscription, so the user
 decides, not you. Never add the label because the change looks worth reviewing.
 
-Add the label **as you open the pull request**, when the user asks for one:
+The review starts only when the label is on the pull request at the event
+that triggers it. The trigger listens for `opened`, `ready_for_review`,
+`synchronize`, and `reopened`.
+
+Warning: `gh pr create --label` adds the label after the pull request opens.
+The `opened` event can arrive without the label, and the review then skips.
+
+Open the pull request as a draft. Add the label. Then mark the pull request
+ready. The `ready_for_review` event carries the label, so the review runs once:
 
 ```bash
-gh pr create --base 26.x --label claude-review --title "…" --body-file …
+gh pr create --draft --base 26.x --title "…" --body-file …
+gh pr edit 123 --add-label claude-review
+gh pr ready 123
 ```
 
-Warning: the label does not start a review on a pull request that is already
-open. The trigger listens for `opened`, `ready_for_review`, `synchronize`, and
-`reopened`, so a label added later is read on the next one of those. To start a
-review then, close the pull request and reopen it:
+A label added to a pull request that is already open is read on the next push,
+or when a draft is marked ready.
+To start a review before then, close the pull request and reopen it:
 
 ```bash
 gh pr close 123 && gh pr reopen 123
