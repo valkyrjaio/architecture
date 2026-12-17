@@ -23,7 +23,7 @@
       "expect": false
     },
     {
-      "id": "colon",
+      "id": "a-colon-is-an-invalid-name",
       "input": ":",
       "expect": false
     },
@@ -43,7 +43,7 @@
       "expect": false
     },
     {
-      "id": "space",
+      "id": "a-space-is-an-invalid-name",
       "input": " ",
       "expect": false
     },

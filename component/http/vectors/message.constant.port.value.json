@@ -3,22 +3,22 @@
   "returns": "int",
   "cases": [
     {
-      "id": "min",
+      "id": "min-is-1",
       "input": "MIN",
       "expect": 1
     },
     {
-      "id": "max",
+      "id": "max-is-65535",
       "input": "MAX",
       "expect": 65535
     },
     {
-      "id": "http",
+      "id": "http-is-80",
       "input": "HTTP",
       "expect": 80
     },
     {
-      "id": "https",
+      "id": "https-is-443",
       "input": "HTTPS",
       "expect": 443
     }

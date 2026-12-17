@@ -93,7 +93,7 @@
       "expect": false
     },
     {
-      "id": "tilde",
+      "id": "a-tilde-is-a-valid-value",
       "input": "~",
       "expect": true
     },

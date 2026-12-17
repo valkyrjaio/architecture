@@ -3,7 +3,7 @@
   "returns": "string",
   "cases": [
     {
-      "id": "accept",
+      "id": "accept-is-accept",
       "input": "ACCEPT",
       "expect": "Accept"
     },
@@ -28,17 +28,17 @@
       "expect": "Accept-Ranges"
     },
     {
-      "id": "age",
+      "id": "age-is-age",
       "input": "AGE",
       "expect": "Age"
     },
     {
-      "id": "allow",
+      "id": "allow-is-allow",
       "input": "ALLOW",
       "expect": "Allow"
     },
     {
-      "id": "authorization",
+      "id": "authorization-is-authorization",
       "input": "AUTHORIZATION",
       "expect": "Authorization"
     },
@@ -48,7 +48,7 @@
       "expect": "Cache-Control"
     },
     {
-      "id": "connection",
+      "id": "connection-is-connection",
       "input": "CONNECTION",
       "expect": "Connection"
     },
@@ -88,17 +88,17 @@
       "expect": "Content-Type"
     },
     {
-      "id": "date",
+      "id": "date-is-date",
       "input": "DATE",
       "expect": "Date"
     },
     {
-      "id": "expect",
+      "id": "expect-is-expect",
       "input": "EXPECT",
       "expect": "Expect"
     },
     {
-      "id": "expires",
+      "id": "expires-is-expires",
       "input": "EXPIRES",
       "expect": "Expires"
     },
@@ -108,12 +108,12 @@
       "expect": "ETag"
     },
     {
-      "id": "from",
+      "id": "from-is-from",
       "input": "FROM",
       "expect": "From"
     },
     {
-      "id": "host",
+      "id": "host-is-host",
       "input": "HOST",
       "expect": "Host"
     },
@@ -148,7 +148,7 @@
       "expect": "Last-Modified"
     },
     {
-      "id": "location",
+      "id": "location-is-location",
       "input": "LOCATION",
       "expect": "Location"
     },
@@ -158,7 +158,7 @@
       "expect": "Max-Forwards"
     },
     {
-      "id": "pragma",
+      "id": "pragma-is-pragma",
       "input": "PRAGMA",
       "expect": "Pragma"
     },
@@ -173,12 +173,12 @@
       "expect": "Proxy-Authorization"
     },
     {
-      "id": "range",
+      "id": "range-is-range",
       "input": "RANGE",
       "expect": "Range"
     },
     {
-      "id": "referer",
+      "id": "referer-is-referer",
       "input": "REFERER",
       "expect": "Referer"
     },
@@ -188,7 +188,7 @@
       "expect": "Retry-After"
     },
     {
-      "id": "server",
+      "id": "server-is-server",
       "input": "SERVER",
       "expect": "Server"
     },
@@ -198,12 +198,12 @@
       "expect": "Set-Cookie"
     },
     {
-      "id": "te",
+      "id": "te-is-te",
       "input": "TE",
       "expect": "TE"
     },
     {
-      "id": "trailer",
+      "id": "trailer-is-trailer",
       "input": "TRAILER",
       "expect": "Trailer"
     },
@@ -213,7 +213,7 @@
       "expect": "Transfer-Encoding"
     },
     {
-      "id": "upgrade",
+      "id": "upgrade-is-upgrade",
       "input": "UPGRADE",
       "expect": "Upgrade"
     },
@@ -223,17 +223,17 @@
       "expect": "User-Agent"
     },
     {
-      "id": "vary",
+      "id": "vary-is-vary",
       "input": "VARY",
       "expect": "Vary"
     },
     {
-      "id": "via",
+      "id": "via-is-via",
       "input": "VIA",
       "expect": "Via"
     },
     {
-      "id": "warning",
+      "id": "warning-is-warning",
       "input": "WARNING",
       "expect": "Warning"
     },

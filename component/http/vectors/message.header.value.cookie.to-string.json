@@ -13,7 +13,7 @@
       "expect": "test=; path=/; httponly; samesite=lax"
     },
     {
-      "id": "name-and-value",
+      "id": "a-name-and-a-value-are-joined-by-an-equals-sign",
       "input": {
         "now": 1734553175,
         "cookie": {
@@ -48,7 +48,7 @@
       "expect": "test=test; expires=Wed, 18 Dec 2024 21:19:35 GMT; max-age=3600; path=/; httponly; samesite=lax"
     },
     {
-      "id": "path",
+      "id": "a-path-attribute-is-written",
       "input": {
         "now": 1734553175,
         "cookie": {
@@ -60,7 +60,7 @@
       "expect": "test=test; path=/path; httponly; samesite=lax"
     },
     {
-      "id": "domain",
+      "id": "a-domain-attribute-is-written",
       "input": {
         "now": 1734553175,
         "cookie": {
@@ -72,7 +72,7 @@
       "expect": "test=test; path=/; domain=www.example.com; httponly; samesite=lax"
     },
     {
-      "id": "secure",
+      "id": "a-secure-attribute-is-written",
       "input": {
         "now": 1734553175,
         "cookie": {

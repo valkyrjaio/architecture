@@ -53,7 +53,7 @@
       "throws": "HttpUriInvalidPortException"
     },
     {
-      "id": "null",
+      "id": "a-null-port-is-rejected",
       "input": null,
       "throws": "HttpUriInvalidPortException"
     },
