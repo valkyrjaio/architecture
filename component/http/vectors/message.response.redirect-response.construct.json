@@ -33,7 +33,7 @@
       }
     },
     {
-      "id": "redirect-keeps-other-caller-headers-and-replaces-location",
+      "id": "a-caller-location-header-is-replaced",
       "input": {
         "uri": "/",
         "headers": [
