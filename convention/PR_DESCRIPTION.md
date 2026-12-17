@@ -72,12 +72,11 @@ The prose in a description carries no title line of its own, no code block, and
 no walkthrough of a failure. The diff holds the code, and one clause carries the
 failure that the change answers. A table and a verification note stay permitted
 under the test above, and the `Closes #123` line stays required when an issue
-tracks the work. The template's Types of changes and Changes sections stand
-outside this shape.
+tracks the work. The template's Types of changes, Carry forward, and Changes
+sections stand outside this shape.
 
-A promotion pull request's description never becomes a commit, because the
-promotion lands by fast-forward. A promotion pull request whose cherry-pick
-conflicts is the exception to the rules in this document.
+The automation writes the description of a cherry-pick conflict pull request,
+and that pull request is the exception to the rules in this document.
 [`BRANCH_PROMOTION.md`](BRANCH_PROMOTION.md) states what its description
 carries. A reviewer still reports a false statement, a missing required line, a
 sibling link, or British spelling in it.
@@ -194,10 +193,12 @@ bind the author only.
 
 The description follows the
 [PR template](https://github.com/valkyrjaio/.github/blob/26.x/.github/PULL_REQUEST_TEMPLATE.md),
-which has three sections:
+which has four sections:
 
 - **Description** — the prose that the rules above govern.
 - **Types of changes** — check every box that applies.
+- **Carry forward** — check the box only when the change must stay on its base
+  branch. See [`BRANCH_PROMOTION.md`](BRANCH_PROMOTION.md).
 - **Changes** — one bullet per file or per logical change: the bold file or
   component name, an em dash, and what changed. Two rules govern the bullet:
   - [Never name the place inside a file](#never-name-the-place-inside-a-file)

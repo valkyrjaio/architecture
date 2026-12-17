@@ -1,37 +1,99 @@
 # Branch Promotion
 
-This document records the design for the branch promotion automation. The
-automation moves each merged change from a lower version branch to every higher
-branch that needs the change. It replaces the rebase-to-master workflows and the
-manual cherry-pick dispatch in the `.github` repository.
+This document records the design for branch promotion. Promotion moves each
+merged change from a lower version branch to every higher branch and to
+`master`. The `cherry-pick-commits` workflow in the `.github` repository does
+the work.
 
 ---
 
 ## 1. The problem
 
 A fix merges to the lowest affected `??.x` branch (see
-[`AGENTS.md`](../AGENTS.md) §7). Every higher branch needs the same fix. Two
-mechanisms carry fixes upward today, and each one has a limit:
+[`AGENTS.md`](../AGENTS.md) §7). Every higher branch and `master` need the same
+fix. A person who must remember each pick forgets one sooner or later, and a
+higher branch then falls behind. The risk grows with each open version branch.
 
-- **`rebase-to-master`** force-pushes `master` onto the latest `??.x`. The
-  workflow refuses when `master` holds commits of its own, so it stops working
-  the moment `master` starts the next major's work.
-- **`cherry-pick-commits`** is a manual dispatch. A person picks the hash, picks
-  the destination, and runs it. Nothing records which commits moved, and nothing
-  notices the commits that did not.
+`rebase-to-master` cannot carry the fix either. The workflow force-pushes
+`master` onto the latest `??.x`, and it refuses when `master` holds commits of
+its own. Its `allow_diverged` input overrides the refusal and rewrites the
+commits that `master` holds. A cherry-pick writes a new commit on the
+destination, so `master` holds commits of its own after the first promotion.
 
-The automation below does three things:
-
-- It promotes every eligible commit on a schedule.
-- It records what moved.
-- It asks a person only when a commit cannot move on its own.
+Promotion is therefore automatic. A person acts only when a change must stay on
+its branch, or when a pick conflicts.
 
 ---
 
-## 2. What a promoted commit preserves
+## 2. The design
 
-Warning: this section is the reason the design lands commits by fast-forward.
-Read it before the mechanics.
+Each repository's `cherry-pick-commits.yml` runs when a pull request into a
+`??.x` branch merges. The run does the following:
+
+1. Reads the merged pull request, and stops when the promotion signal (§3)
+   says that the change stays.
+2. Lists the destinations: every supported `??.x` branch above the base, in
+   version order, then `master`. `SUPPORTED_VERSIONS` selects the supported
+   branches.
+3. Cherry-picks the squash merge commit onto each destination with
+   `git cherry-pick -x`.
+4. Pushes each clean pick straight to its destination. A destination that holds
+   the change already takes no pick.
+5. Opens a pull request for each pick that conflicts (§5).
+6. Comments on the merged pull request with the result for each destination.
+
+Each destination receives the same merge commit, so a conflict on one branch
+does not stop the picks to the others. A push that the destination refuses,
+because another merge moved it first, picks again onto the new tip, up to
+three times.
+
+The run pushes with the app token, not `GITHUB_TOKEN`. A push made with
+`GITHUB_TOKEN` starts no other workflow, so CI would not run on the
+destination. With the app token, CI runs on each destination after the push.
+
+---
+
+## 3. The promotion signal
+
+A change promotes unless one of these says that it stays:
+
+| Signal                                                                | Why the change stays                                                 |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| A bot opened the pull request, or its head branch starts with `deps/` | Automation opens its own pull request on each branch and on `master` |
+| The head branch starts with `cherry-pick/`                            | The pull request is a promotion already                              |
+| The pull request carries the `no-cherry-pick` label                   | The author keeps the change on its base branch                       |
+| The body checks "Keep this change on its base branch"                 | The author keeps the change on its base branch                       |
+
+An automated change never promotes. The dependency refresh and the
+workflow-reference sweeps run on every supported version branch and on
+`master`, so each branch receives its own update. A promoted copy would
+duplicate the destination's own pull request, and a promoted lockfile can apply
+cleanly to a branch whose manifest has moved on.
+
+A release commits to its version branch without a pull request, so its commits
+never promote. This is deliberate. The changelog on `master` records the
+releases cut from `master`, and a version branch's entries do not belong there.
+In `.github`, the template pins on `master` fall behind. The next version
+branch is cut from `master` with those pins, and its first release re-pins
+them.
+
+A dependency fix that a lower branch needs is a person's pull request, and it
+promotes like any other fix. A fix that only that branch needs takes the label
+or the checkbox.
+
+The pull request template carries the checkbox under "Carry forward". Set the
+label or the checkbox before the merge, because the run reads the pull request
+once, when it merges.
+
+```markdown
+## Carry forward
+
+- [x] Keep this change on its base branch _(skip the automatic cherry-pick to later branches and master)_
+```
+
+---
+
+## 4. What a promoted commit preserves
 
 The squash merge on the source branch produces a commit that identifies itself:
 
@@ -41,194 +103,88 @@ The squash merge on the source branch produces a commit that identifies itself:
   explanation (see [`AGENTS.md`](../AGENTS.md) §3, rule 10).
 - The **author** is the person who wrote the change.
 
-A promotion preserves all three, and adds one line: the
+A clean pick preserves all three, and adds one line: the
 `(cherry picked from commit …)` trailer that `git cherry-pick -x` writes.
 GitHub links that hash to the origin commit. From `git blame` on any branch, the
-origin pull request is one click through the subject. The origin commit is one
-click through the trailer.
+origin pull request is one click through the subject, and the origin commit is
+one click through the trailer.
 
-Warning: a squash merge of a promotion pull request destroys all three. The
-squash writes a new commit:
-
-- The subject is the promotion pull request's title.
-- The body is the promotion pull request's description.
-- The author is the bot.
-
-Every repository enforces squash-only merges, so a promotion pull request must
-not land through the merge button.
+The SHA differs on each branch, because a pick writes a new commit. Every
+project that keeps version branches beside `master` has the same property, and
+the trailer is what ties the copies together.
 
 ---
 
-## 3. The design
+## 5. Conflicts
 
-One scheduled sweep runs in the `.github` repository and fans out per
-repository. For each repository and each rung of the branch ladder the sweep
-does the following:
+A pick that conflicts opens a pull request against the destination:
 
-1. Enumerates the merged commits on the lower branch that the ledger (§6) does
-   not show on the higher branch.
-2. Filters them through the promotion signal (§4).
-3. Cherry-picks the next eligible commit with `git cherry-pick -x` onto the
-   higher branch's tip. A conflict here escalates to an agent (§7).
-4. Opens a **promotion pull request** whose branch holds exactly that one
-   commit. CI runs on the pull request. The pull request opens as a draft when
-   the agent could not resolve a conflict (§7).
-5. Lands the pull request by fast-forward (§5) when the checks pass. A pull
-   request that carries an agent resolution also waits for a human approval
-   (§7).
+- The branch is `cherry-pick/<number>-to-<destination>`.
+- The one commit holds the conflict markers. A path that the pick deletes
+  holds the destination's copy and no marker, so a comment on the pull request
+  lists every conflicted path. When an earlier run made the branch, the comment
+  lists no paths, and the resolver compares the branch with the origin pull
+  request.
+- The title is the origin pull request's title.
+- The pull request carries the `cherry-pick-conflict` label, and the run
+  assigns it to the origin author.
 
-Steps 3 through 5 run once per eligible commit, in commit order. The next
-commit starts after the previous pull request lands, so each pick sits on a
-current tip.
+Resolve the markers on that branch, then merge the pull request. To drop the
+change from that destination, close the pull request and delete the branch.
 
-The sweep promotes one rung at a time: `26.x` → `27.x`, then `27.x` → `master`.
-Each rung picks from the commit the previous rung landed, so a conflict
-resolution carries forward instead of resolving twice. The trailer chain links
-every rung back to the origin, and the subject keeps the origin pull request
-number on every rung.
+Every repository enforces squash-only merges, so the squash writes a new commit
+whose author is the app. The squash copies the description into the commit
+body, so the description holds only what stays true after the merge: one
+summary line, the `-x` trailer for the ledger (§6), and a `Co-authored-by`
+trailer that credits the origin author:
 
-The sweep runs from day one, while `master` holds no commits of its own. Every
-pick is then clean, and `master` stays current commit by commit — with no force
-push, and no backup branch.
+```text
+Cherry-pick of #123 to `master`.
 
----
+(cherry picked from commit 5f00ed1a31aceae8f52a5293ceeb95be6cf744f6)
 
-## 4. The promotion signal
-
-Warning: a bot's commit never promotes, whatever its type, and no source below
-overrides the exclusion. A bot's commit is branch-local maintenance, and the
-same automation runs on every branch, so a promoted copy duplicates or fights
-the destination's own run. The sharpest case is the lockfile: a promoted
-lockfile commit corrupts the destination's `content-hash`. A human who needs a
-dependency change on a higher branch lets that branch's own automation carry
-it.
-
-For a human's commit, the sweep decides where the commit goes from three
-sources, in priority order.
-
-**The `promotion:skip` label on the origin pull request** is the hard stop. A
-labeled commit never promotes, whatever the other sources say. The label
-records a deliberate decision (§6), so the sweep obeys it first.
-
-**The pull request template's `Ships to` section** is the explicit signal. The
-author states the highest branch the change ships to, or states "this branch
-only". The ladder carries the commit to every branch up to the stated one, so
-a selection cannot skip a rung. A change that a middle branch must not receive
-is outside the automation; a person carries it with the attended dispatch (§9).
-The squash merge writes the section into the commit body, so the sweep reads
-the signal from the commit itself.
-
-**The default** covers every remaining commit, so no commit lacks a rule: a
-human's commit promotes upward when neither source above says otherwise.
-
----
-
-## 5. Landing by fast-forward
-
-The sweep lands a promotion pull request by moving the destination ref to the
-pull request's head:
-
-```bash
-gh api --method PATCH "repos/valkyrjaio/valkyrja/git/refs/heads/master" \
-  -f sha="$PROMOTION_HEAD_SHA"
+Co-authored-by: octocat <583231+octocat@users.noreply.github.com>
 ```
-
-The commit that lands is byte-identical to the commit CI tested: same author,
-same subject, same body, same trailer. GitHub marks the promotion pull request
-as merged when its head commit reaches the base branch. The commit page then
-shows both pull requests: the origin through the subject, and the promotion
-through the merge association.
-
-The fast-forward requires the promotion branch to sit on the destination's
-current tip. When the tip has moved, the sweep re-picks onto the new tip and
-lets CI run again. Promotions are serialized per repository per rung, so a
-stale tip is rare.
-
-Warning: the GitHub App bypasses required checks, so the ref update succeeds
-whatever the checks say. The sweep must read the check conclusions itself and
-fast-forward only when every required check has passed.
-
-The squash-only repository settings stay as they are. No merge method changes,
-and the merge button stays squash-only for every human pull request.
 
 ---
 
 ## 6. The ledger
 
-The `-x` trailer is the ledger. The fast-forward lands the trailer verbatim, so
-the destination branch's history records every promotion:
+The `-x` trailer is the ledger. A clean pick carries the trailer, and a conflict
+pull request carries it in the description (§5), so the destination branch's
+history records every promotion:
 
 ```bash
 git log origin/master --grep "cherry picked from commit $ORIGIN_SHA"
 ```
 
-A commit is promoted when the grep finds it, and unpromoted when the grep does
-not. No side state exists, so the ledger cannot drift from the branches.
-
-A deliberate skip needs a record too, or the sweep reconsiders the commit on
-every run. The `promotion:skip` label on the origin pull request is the durable
-record of the decision, and §4 gives the label the highest priority.
+A change is promoted when the grep finds it. A destination that held the change
+already takes no pick and no trailer, so the comment on the origin pull request
+is the record for that result. The comment lists the result for each
+destination.
 
 ---
 
-## 7. Conflicts and the agent
+## 7. Decisions considered and rejected
 
-A cherry-pick that conflicts escalates to an agent. The agent resolves the
-conflict, amends the resolution into the cherry-pick commit, and pushes the
-promotion branch. The promotion branch holds exactly one commit at every point.
+**A promotion pull request for every pick.** Rejected. Every repository enforces
+squash-only merges, so the merge button replaces the author, the subject, and
+the body that §4 preserves with the pull request's own. Landing the pull request
+outside the merge button, by moving the ref, needs the same app bypass that the
+direct push uses, and adds a pull request, a check gate, and a sweep on top of
+it. A pull request opens only when a pick conflicts.
 
-When the agent cannot resolve the conflict, the sweep opens the promotion pull
-request as a draft. The branch holds the cherry-pick with the conflict
-unresolved, and the description states what blocked the agent. The sweep never
-fast-forwards a draft pull request.
+**A scheduled sweep.** Rejected. A merge trigger promotes each change when it
+lands, so the higher branches never wait for a schedule, and the run has the
+origin pull request in hand for the signal and the comment.
 
-A draft leaves the draft state when the conflict is resolved. The sweep marks
-the pull request as ready when the branch holds one commit with no conflict
-markers, and §5 then governs the landing.
+**Pick one rung at a time.** Rejected. Each destination receives the origin
+merge commit, so a conflict on a middle branch does not hold back the branches
+above it.
 
-An open pull request normally takes a new commit instead of an amend, because
-an amend destroys a reviewer's in-progress context. The promotion pull request
-is the deliberate exception. The fast-forward lands the branch's commits as
-they are, so a second commit would land beside the first. The amend preserves
-the single pristine commit, and the pull request description — which never
-becomes a commit — carries the resolution notes.
-
-The label on the promotion pull request states who must act next:
-
-- **`promotion:agent-resolved`** — the agent resolved the conflict. The sweep
-  never fast-forwards this pull request on its own. A person reviews the
-  resolution and approves; the sweep lands it on the next run after the
-  approval.
-- **`promotion:blocked`** — the agent could not resolve the conflict, or was
-  not confident. The pull request description states what blocked it. A person
-  either pushes the resolution or leaves a comment that tells the agent how to
-  proceed.
-
-The next sweep run reads each open promotion pull request. New human commits
-mean the sweep re-validates and proceeds. New human comments mean the sweep
-dispatches the agent with the thread as instructions. The pull request is the
-whole state; the sweep keeps no memory between runs.
-
----
-
-## 8. Decisions considered and rejected
-
-**Squash-merge the promotion pull request.** Rejected. The squash rewrites the
-author, the subject, and the body (§2). The trace would be text the tooling
-asserts, not something git records.
-
-**Rebase-merge the promotion pull request.** Rejected. A rebase merge preserves
-the author and the message, but it requires `allow_rebase_merge` on every
-repository. That gives every human pull request a second merge button, and a
-multi-commit feature pull request that lands through it pollutes history. The
-fast-forward gives strictly more — the identical commit — without changing any
-repository setting.
-
-**Direct push without a pull request.** Rejected as the default. The current
-`cherry-pick-commits` workflow pushes straight to the destination, which skips
-CI and offers no surface for review or for the conflict loop. A cherry-pick
-that applies cleanly can still be wrong on the destination, and CI is the
-backstop. The manual dispatch stays as the attended escape hatch.
+**Promote by opt-in.** Rejected. A lower-branch fix almost always belongs on
+every higher branch, so the default carries it, and a change that stays takes
+the label or the checkbox (§3).
 
 **A central state file for the ledger.** Rejected. A file drifts from the
 branches it describes, and every write needs its own commit. The `-x` trailer
@@ -236,10 +192,10 @@ travels with the commit it records and cannot drift (§6).
 
 ---
 
-## 9. What the automation replaces
+## 8. Manual picks
 
-- **`rebase-to-master`** and **`rebase-all-to-master`** — retired. The sweep
-  keeps `master` current without force pushes, before and after `master`
-  diverges.
-- **`cherry-pick-commits`** — kept as the attended escape hatch for a one-off,
-  human-driven pick.
+A manual dispatch of `cherry-pick-commits.yml` picks one hash to one
+destination. The run copies the destination to `<destination>-backup` first. A
+conflict fails the run, and the destination does not change. Use it for a
+change that a middle branch must not receive, or for a pick that the merge
+trigger skipped.
