@@ -180,7 +180,7 @@
     {
       "id": "phrase-for-413",
       "input": 413,
-      "expect": "Payload Too Large"
+      "expect": "Content Too Large"
     },
     {
       "id": "phrase-for-414",
@@ -205,7 +205,7 @@
     {
       "id": "phrase-for-418",
       "input": 418,
-      "expect": "I Am A Teapot"
+      "expect": "I'm a teapot"
     },
     {
       "id": "phrase-for-421",
@@ -215,7 +215,7 @@
     {
       "id": "phrase-for-422",
       "input": 422,
-      "expect": "Unprocessable Entity"
+      "expect": "Unprocessable Content"
     },
     {
       "id": "phrase-for-423",
