@@ -28,19 +28,19 @@
       "expect": "test foo"
     },
     {
-      "id": "folded-line-with-one-space-is-kept",
+      "id": "folded-line-with-one-space-loses-its-line-break",
       "input": "test\r\n foo",
-      "expect": "test\r\n foo"
+      "expect": "test foo"
     },
     {
-      "id": "folded-line-with-several-spaces-is-kept",
+      "id": "folded-line-with-several-spaces-loses-its-line-break",
       "input": "test\r\n   foo",
-      "expect": "test\r\n   foo"
+      "expect": "test   foo"
     },
     {
-      "id": "folded-line-with-a-tab-is-kept",
+      "id": "folded-line-with-a-tab-loses-its-line-break",
       "input": "test\r\n\tvalue",
-      "expect": "test\r\n\tvalue"
+      "expect": "test\tvalue"
     },
     {
       "id": "carriage-return-without-a-line-feed-is-removed",

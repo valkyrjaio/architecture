@@ -1,5 +1,6 @@
 {
   "operation": "http.message.header.factory.header-factory.assert-valid-value",
+  "returns": "null",
   "cases": [
     {
       "id": "valid-value-passes",
@@ -7,9 +8,9 @@
       "expect": null
     },
     {
-      "id": "folded-line-passes",
+      "id": "folded-line-is-rejected",
       "input": "value\r\n with continuation",
-      "expect": null
+      "throws": "HttpHeaderInvalidValueException"
     },
     {
       "id": "bare-line-feed-is-rejected",

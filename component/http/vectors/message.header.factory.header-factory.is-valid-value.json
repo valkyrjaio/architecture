@@ -1,6 +1,6 @@
 {
   "operation": "http.message.header.factory.header-factory.is-valid-value",
-  "returns": "boolean",
+  "returns": "bool",
   "cases": [
     {
       "id": "lowercase-word",
@@ -48,19 +48,19 @@
       "expect": false
     },
     {
-      "id": "folded-line-with-one-space",
+      "id": "folded-line-is-invalid-with-one-space",
       "input": "\r\n ",
-      "expect": true
+      "expect": false
     },
     {
-      "id": "folded-line-with-two-spaces",
+      "id": "folded-line-is-invalid-with-two-spaces",
       "input": "\r\n  ",
-      "expect": true
+      "expect": false
     },
     {
-      "id": "folded-line-inside-a-value",
+      "id": "folded-line-is-invalid-inside-a-value",
       "input": "value\r\n with continuation",
-      "expect": true
+      "expect": false
     },
     {
       "id": "carriage-return-line-feed-not-followed-by-whitespace",
