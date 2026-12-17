@@ -1,0 +1,61 @@
+{
+  "operation": "http.message.constant.content-type-value.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "application-json",
+      "input": "APPLICATION_JSON",
+      "expect": "application/json"
+    },
+    {
+      "id": "application-javascript",
+      "input": "APPLICATION_JAVASCRIPT",
+      "expect": "application/javascript"
+    },
+    {
+      "id": "application-xml",
+      "input": "APPLICATION_XML",
+      "expect": "application/xml"
+    },
+    {
+      "id": "application-xml-utf8",
+      "input": "APPLICATION_XML_UTF8",
+      "expect": "application/xml; charset=utf-8"
+    },
+    {
+      "id": "application-x-www-form",
+      "input": "APPLICATION_X_WWW_FORM",
+      "expect": "application/x-www-form-urlencoded"
+    },
+    {
+      "id": "multipart-form-data",
+      "input": "MULTIPART_FORM_DATA",
+      "expect": "multipart/form-data"
+    },
+    {
+      "id": "text-html",
+      "input": "TEXT_HTML",
+      "expect": "text/html"
+    },
+    {
+      "id": "text-html-utf8",
+      "input": "TEXT_HTML_UTF8",
+      "expect": "text/html; charset=utf-8"
+    },
+    {
+      "id": "text-javascript",
+      "input": "TEXT_JAVASCRIPT",
+      "expect": "text/javascript"
+    },
+    {
+      "id": "text-plain",
+      "input": "TEXT_PLAIN",
+      "expect": "text/plain"
+    },
+    {
+      "id": "text-plain-utf8",
+      "input": "TEXT_PLAIN_UTF8",
+      "expect": "text/plain; charset=utf-8"
+    }
+  ]
+}

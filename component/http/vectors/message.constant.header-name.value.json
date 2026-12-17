@@ -1,0 +1,251 @@
+{
+  "operation": "http.message.constant.header-name.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "accept",
+      "input": "ACCEPT",
+      "expect": "Accept"
+    },
+    {
+      "id": "accept-charset",
+      "input": "ACCEPT_CHARSET",
+      "expect": "Accept-Charset"
+    },
+    {
+      "id": "accept-encoding",
+      "input": "ACCEPT_ENCODING",
+      "expect": "Accept-Encoding"
+    },
+    {
+      "id": "accept-language",
+      "input": "ACCEPT_LANGUAGE",
+      "expect": "Accept-Language"
+    },
+    {
+      "id": "accept-ranges",
+      "input": "ACCEPT_RANGES",
+      "expect": "Accept-Ranges"
+    },
+    {
+      "id": "age",
+      "input": "AGE",
+      "expect": "Age"
+    },
+    {
+      "id": "allow",
+      "input": "ALLOW",
+      "expect": "Allow"
+    },
+    {
+      "id": "authorization",
+      "input": "AUTHORIZATION",
+      "expect": "Authorization"
+    },
+    {
+      "id": "cache-control",
+      "input": "CACHE_CONTROL",
+      "expect": "Cache-Control"
+    },
+    {
+      "id": "connection",
+      "input": "CONNECTION",
+      "expect": "Connection"
+    },
+    {
+      "id": "content-encoding",
+      "input": "CONTENT_ENCODING",
+      "expect": "Content-Encoding"
+    },
+    {
+      "id": "content-language",
+      "input": "CONTENT_LANGUAGE",
+      "expect": "Content-Language"
+    },
+    {
+      "id": "content-length",
+      "input": "CONTENT_LENGTH",
+      "expect": "Content-Length"
+    },
+    {
+      "id": "content-location",
+      "input": "CONTENT_LOCATION",
+      "expect": "Content-Location"
+    },
+    {
+      "id": "content-md5",
+      "input": "CONTENT_MD5",
+      "expect": "Content-MD5"
+    },
+    {
+      "id": "content-range",
+      "input": "CONTENT_RANGE",
+      "expect": "Content-Range"
+    },
+    {
+      "id": "content-type",
+      "input": "CONTENT_TYPE",
+      "expect": "Content-Type"
+    },
+    {
+      "id": "date",
+      "input": "DATE",
+      "expect": "Date"
+    },
+    {
+      "id": "expect",
+      "input": "EXPECT",
+      "expect": "Expect"
+    },
+    {
+      "id": "expires",
+      "input": "EXPIRES",
+      "expect": "Expires"
+    },
+    {
+      "id": "e-tag",
+      "input": "E_TAG",
+      "expect": "ETag"
+    },
+    {
+      "id": "from",
+      "input": "FROM",
+      "expect": "From"
+    },
+    {
+      "id": "host",
+      "input": "HOST",
+      "expect": "Host"
+    },
+    {
+      "id": "if-match",
+      "input": "IF_MATCH",
+      "expect": "If-Match"
+    },
+    {
+      "id": "if-modified-since",
+      "input": "IF_MODIFIED_SINCE",
+      "expect": "If-Modified-Since"
+    },
+    {
+      "id": "if-none-match",
+      "input": "IF_NONE_MATCH",
+      "expect": "If-None-Match"
+    },
+    {
+      "id": "if-range",
+      "input": "IF_RANGE",
+      "expect": "If-Range"
+    },
+    {
+      "id": "if-unmodified-since",
+      "input": "IF_UNMODIFIED_SINCE",
+      "expect": "If-Unmodified-Since"
+    },
+    {
+      "id": "last-modified",
+      "input": "LAST_MODIFIED",
+      "expect": "Last-Modified"
+    },
+    {
+      "id": "location",
+      "input": "LOCATION",
+      "expect": "Location"
+    },
+    {
+      "id": "max-forwards",
+      "input": "MAX_FORWARDS",
+      "expect": "Max-Forwards"
+    },
+    {
+      "id": "pragma",
+      "input": "PRAGMA",
+      "expect": "Pragma"
+    },
+    {
+      "id": "proxy-authenticate",
+      "input": "PROXY_AUTHENTICATE",
+      "expect": "Proxy-Authenticate"
+    },
+    {
+      "id": "proxy-authorization",
+      "input": "PROXY_AUTHORIZATION",
+      "expect": "Proxy-Authorization"
+    },
+    {
+      "id": "range",
+      "input": "RANGE",
+      "expect": "Range"
+    },
+    {
+      "id": "referer",
+      "input": "REFERER",
+      "expect": "Referer"
+    },
+    {
+      "id": "retry-after",
+      "input": "RETRY_AFTER",
+      "expect": "Retry-After"
+    },
+    {
+      "id": "server",
+      "input": "SERVER",
+      "expect": "Server"
+    },
+    {
+      "id": "set-cookie",
+      "input": "SET_COOKIE",
+      "expect": "Set-Cookie"
+    },
+    {
+      "id": "te",
+      "input": "TE",
+      "expect": "TE"
+    },
+    {
+      "id": "trailer",
+      "input": "TRAILER",
+      "expect": "Trailer"
+    },
+    {
+      "id": "transfer-encoding",
+      "input": "TRANSFER_ENCODING",
+      "expect": "Transfer-Encoding"
+    },
+    {
+      "id": "upgrade",
+      "input": "UPGRADE",
+      "expect": "Upgrade"
+    },
+    {
+      "id": "user-agent",
+      "input": "USER_AGENT",
+      "expect": "User-Agent"
+    },
+    {
+      "id": "vary",
+      "input": "VARY",
+      "expect": "Vary"
+    },
+    {
+      "id": "via",
+      "input": "VIA",
+      "expect": "Via"
+    },
+    {
+      "id": "warning",
+      "input": "WARNING",
+      "expect": "Warning"
+    },
+    {
+      "id": "www-authenticate",
+      "input": "WWW_AUTHENTICATE",
+      "expect": "WWW-Authenticate"
+    },
+    {
+      "id": "x-requested-with",
+      "input": "X_REQUESTED_WITH",
+      "expect": "X-Requested-With"
+    }
+  ]
+}

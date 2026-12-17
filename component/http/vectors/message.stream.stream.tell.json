@@ -1,0 +1,73 @@
+{
+  "operation": "http.message.stream.stream.tell",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "tell-on-a-new-stream-is-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [0]
+    },
+    {
+      "id": "tell-after-a-write-is-the-end-of-the-written-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, 3]
+    },
+    {
+      "id": "tell-after-a-seek-is-the-sought-position",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [2]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, 2]
+    },
+    {
+      "id": "tell-after-get-contents-is-the-size",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [2]
+          },
+          {
+            "call": "getContents"
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, "e", 3]
+    }
+  ]
+}

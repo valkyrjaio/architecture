@@ -1,0 +1,106 @@
+{
+  "operation": "http.message.header.factory.header-factory.is-valid-value",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "lowercase-word",
+      "input": "test",
+      "expect": true
+    },
+    {
+      "id": "capitalized-word",
+      "input": "Test",
+      "expect": true
+    },
+    {
+      "id": "hyphenated-word",
+      "input": "Test-Header",
+      "expect": true
+    },
+    {
+      "id": "underscored-word",
+      "input": "Test_Header",
+      "expect": true
+    },
+    {
+      "id": "words-with-a-space",
+      "input": "normal value",
+      "expect": true
+    },
+    {
+      "id": "bare-carriage-return",
+      "input": "\r",
+      "expect": false
+    },
+    {
+      "id": "bare-line-feed",
+      "input": "\n",
+      "expect": false
+    },
+    {
+      "id": "carriage-return-line-feed-at-the-end",
+      "input": "\r\n",
+      "expect": false
+    },
+    {
+      "id": "line-feed-then-carriage-return",
+      "input": "\n\r",
+      "expect": false
+    },
+    {
+      "id": "folded-line-with-one-space",
+      "input": "\r\n ",
+      "expect": true
+    },
+    {
+      "id": "folded-line-with-two-spaces",
+      "input": "\r\n  ",
+      "expect": true
+    },
+    {
+      "id": "folded-line-inside-a-value",
+      "input": "value\r\n with continuation",
+      "expect": true
+    },
+    {
+      "id": "carriage-return-line-feed-not-followed-by-whitespace",
+      "input": "a\r\nb",
+      "expect": false
+    },
+    {
+      "id": "horizontal-tab",
+      "input": "\t",
+      "expect": true
+    },
+    {
+      "id": "start-of-heading-character",
+      "input": "a\u0001b",
+      "expect": false
+    },
+    {
+      "id": "first-latin-1-supplement-character",
+      "input": "",
+      "expect": true
+    },
+    {
+      "id": "latin-small-thorn",
+      "input": "þ",
+      "expect": true
+    },
+    {
+      "id": "delete-character",
+      "input": "",
+      "expect": false
+    },
+    {
+      "id": "tilde",
+      "input": "~",
+      "expect": true
+    },
+    {
+      "id": "empty-value",
+      "input": "",
+      "expect": true
+    }
+  ]
+}

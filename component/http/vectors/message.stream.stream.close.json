@@ -1,0 +1,78 @@
+{
+  "operation": "http.message.stream.stream.close",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "close-makes-the-stream-unreadable-unwritable-and-unseekable",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "isReadable"
+          },
+          {
+            "call": "isWritable"
+          },
+          {
+            "call": "isSeekable"
+          }
+        ]
+      },
+      "expect": [5, null, false, false, false]
+    },
+    {
+      "id": "close-twice-does-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "isSeekable"
+          }
+        ]
+      },
+      "expect": [null, null, false]
+    },
+    {
+      "id": "close-after-detach-does-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "isSeekable"
+          }
+        ]
+      },
+      "expect": [true, null, false]
+    },
+    {
+      "id": "close-empties-the-metadata",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "getMetadata"
+          }
+        ]
+      },
+      "expect": [null, 0]
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "operation": "http.message.request.factory.request-factory.from-globals",
+  "compare": "subset",
+  "returns": {
+    "method": "string",
+    "protocol": "string",
+    "requestTarget": "string",
+    "uri": "string",
+    "scheme": "string",
+    "host": "string",
+    "port": "int",
+    "path": "string",
+    "query": "string",
+    "fragment": "string",
+    "headers": "map<string, list<string>>",
+    "cookies": "map<string, string>",
+    "serverParams": "map<string, string>",
+    "xhr": "bool"
+  },
+  "cases": [
+    {
+      "id": "request-method-get-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "GET"
+        }
+      },
+      "expect": {
+        "method": "GET"
+      }
+    },
+    {
+      "id": "request-method-head-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "HEAD"
+        }
+      },
+      "expect": {
+        "method": "HEAD"
+      }
+    },
+    {
+      "id": "request-method-post-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "POST"
+        }
+      },
+      "expect": {
+        "method": "POST"
+      }
+    },
+    {
+      "id": "request-method-put-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "PUT"
+        }
+      },
+      "expect": {
+        "method": "PUT"
+      }
+    },
+    {
+      "id": "request-method-delete-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "DELETE"
+        }
+      },
+      "expect": {
+        "method": "DELETE"
+      }
+    },
+    {
+      "id": "request-method-connect-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "CONNECT"
+        }
+      },
+      "expect": {
+        "method": "CONNECT"
+      }
+    },
+    {
+      "id": "request-method-options-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "OPTIONS"
+        }
+      },
+      "expect": {
+        "method": "OPTIONS"
+      }
+    },
+    {
+      "id": "request-method-trace-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "TRACE"
+        }
+      },
+      "expect": {
+        "method": "TRACE"
+      }
+    },
+    {
+      "id": "request-method-patch-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "PATCH"
+        }
+      },
+      "expect": {
+        "method": "PATCH"
+      }
+    },
+    {
+      "id": "request-method-any-maps-from-the-server",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "ANY"
+        }
+      },
+      "expect": {
+        "method": "ANY"
+      }
+    },
+    {
+      "id": "missing-request-method-defaults-to-get",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "method": "GET"
+      }
+    },
+    {
+      "id": "lower-case-request-method-is-rejected",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "get"
+        }
+      },
+      "throws": "HttpRequestInvalidMethodException"
+    },
+    {
+      "id": "unknown-request-method-is-rejected",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "FOO"
+        }
+      },
+      "throws": "HttpRequestInvalidMethodException"
+    },
+    {
+      "id": "missing-protocol-defaults-to-1-1",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "protocol": "1.1"
+      }
+    },
+    {
+      "id": "protocol-bare-1-0-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "1.0"
+        }
+      },
+      "expect": {
+        "protocol": "1.0"
+      }
+    },
+    {
+      "id": "protocol-bare-1-1-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "1.1"
+        }
+      },
+      "expect": {
+        "protocol": "1.1"
+      }
+    },
+    {
+      "id": "protocol-bare-2-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "2"
+        }
+      },
+      "expect": {
+        "protocol": "2"
+      }
+    },
+    {
+      "id": "protocol-bare-3-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "3"
+        }
+      },
+      "expect": {
+        "protocol": "3"
+      }
+    },
+    {
+      "id": "protocol-prefixed-1-0-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/1.0"
+        }
+      },
+      "expect": {
+        "protocol": "1.0"
+      }
+    },
+    {
+      "id": "protocol-prefixed-1-1-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/1.1"
+        }
+      },
+      "expect": {
+        "protocol": "1.1"
+      }
+    },
+    {
+      "id": "protocol-prefixed-2-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/2"
+        }
+      },
+      "expect": {
+        "protocol": "2"
+      }
+    },
+    {
+      "id": "protocol-prefixed-3-maps-from-the-server",
+      "input": {
+        "server": {
+          "SERVER_PROTOCOL": "HTTP/3"
+        }
+      },
+      "expect": {
+        "protocol": "3"
+      }
+    },
+    {
+      "id": "request-target-from-plain-path",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/users/42"
+        }
+      },
+      "expect": {
+        "requestTarget": "/users/42"
+      }
+    },
+    {
+      "id": "request-target-from-path-with-query",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/users/42?page=2",
+          "QUERY_STRING": "page=2"
+        }
+      },
+      "expect": {
+        "requestTarget": "/users/42?page=2"
+      }
+    },
+    {
+      "id": "request-target-from-root-path",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/"
+        }
+      },
+      "expect": {
+        "requestTarget": "/"
+      }
+    },
+    {
+      "id": "request-target-from-no-request-uri",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "requestTarget": "/"
+      }
+    },
+    {
+      "id": "request-target-from-x-rewrite-url",
+      "input": {
+        "server": {
+          "HTTP_X_REWRITE_URL": "/rewritten"
+        }
+      },
+      "expect": {
+        "requestTarget": "/rewritten"
+      }
+    },
+    {
+      "id": "request-target-from-x-original-url",
+      "input": {
+        "server": {
+          "HTTP_X_ORIGINAL_URL": "/original"
+        }
+      },
+      "expect": {
+        "requestTarget": "/original"
+      }
+    },
+    {
+      "id": "request-target-from-unencoded-url",
+      "input": {
+        "server": {
+          "IIS_WasUrlRewritten": "1",
+          "UNENCODED_URL": "/unencoded"
+        }
+      },
+      "expect": {
+        "requestTarget": "/unencoded"
+      }
+    },
+    {
+      "id": "request-target-from-orig-path-info",
+      "input": {
+        "server": {
+          "ORIG_PATH_INFO": "/orig"
+        }
+      },
+      "expect": {
+        "requestTarget": "/orig"
+      }
+    },
+    {
+      "id": "request-target-from-absolute-request-uri",
+      "input": {
+        "server": {
+          "REQUEST_URI": "https://example.com/absolute"
+        }
+      },
+      "expect": {
+        "requestTarget": "/absolute"
+      }
+    },
+    {
+      "id": "full-server-maps-onto-every-uri-component",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "POST",
+          "REQUEST_URI": "/users/42/edit?page=2&sort=name",
+          "QUERY_STRING": "page=2&sort=name",
+          "HTTPS": "on",
+          "HTTP_HOST": "example.com:8443"
+        }
+      },
+      "expect": {
+        "method": "POST",
+        "scheme": "https",
+        "host": "example.com",
+        "port": 8443,
+        "path": "/users/42/edit",
+        "query": "page=2&sort=name",
+        "fragment": "",
+        "uri": "https://example.com:8443/users/42/edit?page=2&sort=name",
+        "requestTarget": "/users/42/edit?page=2&sort=name"
+      }
+    },
+    {
+      "id": "server-name-and-port-stand-in-for-a-missing-host-header",
+      "input": {
+        "server": {
+          "SERVER_NAME": "internal.test",
+          "SERVER_PORT": "8080",
+          "REQUEST_URI": "/health"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "internal.test",
+        "port": 8080
+      }
+    },
+    {
+      "id": "fragment-in-the-request-uri-is-kept",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/docs#section"
+        }
+      },
+      "expect": {
+        "path": "/docs",
+        "fragment": "section"
+      }
+    },
+    {
+      "id": "ipv6-last-address-digit-mistaken-for-a-port-is-dropped",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[fe80::1]",
+          "SERVER_ADDR": "fe80::1",
+          "SERVER_PORT": "1",
+          "HTTPS": "on"
+        }
+      },
+      "expect": {
+        "host": "[fe80::1]",
+        "port": 0
+      }
+    },
+    {
+      "id": "ipv6-explicit-port-is-kept",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[fe80::1]",
+          "SERVER_ADDR": "fe80::1",
+          "SERVER_PORT": "8080",
+          "HTTPS": "on"
+        }
+      },
+      "expect": {
+        "host": "[fe80::1]",
+        "port": 8080
+      }
+    },
+    {
+      "id": "ipv6-absent-port-falls-back-to-80",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[fe80::1]",
+          "SERVER_ADDR": "fe80::1",
+          "HTTPS": "on"
+        }
+      },
+      "expect": {
+        "host": "[fe80::1]",
+        "port": 80
+      }
+    },
+    {
+      "id": "server-name-that-is-not-ipv6-shaped-is-kept",
+      "input": {
+        "server": {
+          "SERVER_NAME": "plain.test",
+          "SERVER_ADDR": "fe80::1",
+          "SERVER_PORT": "8080",
+          "HTTPS": "on"
+        }
+      },
+      "expect": {
+        "host": "plain.test",
+        "port": 8080
+      }
+    },
+    {
+      "id": "ipv6-server-name-without-an-address-is-kept",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[fe80::1]",
+          "SERVER_PORT": "8080",
+          "HTTPS": "on"
+        }
+      },
+      "expect": {
+        "host": "[fe80::1]",
+        "port": 8080
+      }
+    },
+    {
+      "id": "forwarded-proto-promotes-the-scheme-to-https",
+      "input": {
+        "server": {
+          "HTTP_X_FORWARDED_PROTO": "https",
+          "HTTP_HOST": "example.com"
+        }
+      },
+      "expect": {
+        "scheme": "https"
+      }
+    },
+    {
+      "id": "server-params-are-exposed-as-supplied",
+      "input": {
+        "server": {
+          "REQUEST_METHOD": "PUT",
+          "REQUEST_URI": "/resource",
+          "SERVER_PROTOCOL": "HTTP/1.1"
+        }
+      },
+      "expect": {
+        "serverParams": {
+          "REQUEST_METHOD": "PUT",
+          "REQUEST_URI": "/resource",
+          "SERVER_PROTOCOL": "HTTP/1.1"
+        }
+      }
+    },
+    {
+      "id": "empty-server-params-stay-empty",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "serverParams": {}
+      }
+    },
+    {
+      "id": "http-and-content-entries-become-headers",
+      "input": {
+        "server": {
+          "HTTP_HOST": "example.com",
+          "HTTP_ACCEPT": "text/html",
+          "HTTP_X_CUSTOM_KEY": "custom-value",
+          "CONTENT_TYPE": "application/json",
+          "CONTENT_LENGTH": "42",
+          "NOT_A_HEADER": "ignored"
+        }
+      },
+      "expect": {
+        "headers": {
+          "host": ["example.com"],
+          "accept": ["text/html"],
+          "x-custom-key": ["custom-value"],
+          "content-type": ["application/json"],
+          "content-length": ["42"]
+        }
+      }
+    },
+    {
+      "id": "cookies-are-parsed-from-the-cookie-header",
+      "input": {
+        "server": {
+          "HTTP_COOKIE": "sid=abc123; theme=dark"
+        }
+      },
+      "expect": {
+        "cookies": {
+          "sid": "abc123",
+          "theme": "dark"
+        },
+        "headers": {
+          "cookie": ["sid=abc123; theme=dark"]
+        }
+      }
+    },
+    {
+      "id": "no-cookie-header-leaves-cookies-empty",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "cookies": {}
+      }
+    },
+    {
+      "id": "empty-server-yields-the-defaults",
+      "input": {
+        "server": {}
+      },
+      "expect": {
+        "method": "GET",
+        "protocol": "1.1",
+        "requestTarget": "/",
+        "host": "",
+        "headers": {},
+        "cookies": {},
+        "xhr": false
+      }
+    },
+    {
+      "id": "requested-with-header-sets-the-xhr-flag",
+      "input": {
+        "server": {
+          "HTTP_X_REQUESTED_WITH": "XMLHttpRequest"
+        }
+      },
+      "expect": {
+        "xhr": true
+      }
+    }
+  ]
+}

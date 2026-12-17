@@ -1,0 +1,60 @@
+{
+  "operation": "http.message.stream.stream.get-metadata-item",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "seekable-metadata-is-true-on-an-open-stream",
+      "input": {
+        "steps": [
+          {
+            "call": "getMetadataItem",
+            "args": ["seekable"]
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "an-unknown-metadata-key-is-null",
+      "input": {
+        "steps": [
+          {
+            "call": "getMetadataItem",
+            "args": ["nonexistent"]
+          }
+        ]
+      },
+      "expect": [null]
+    },
+    {
+      "id": "seekable-metadata-is-null-after-close",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "getMetadataItem",
+            "args": ["seekable"]
+          }
+        ]
+      },
+      "expect": [null, null]
+    },
+    {
+      "id": "seekable-metadata-is-null-after-detach",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "getMetadataItem",
+            "args": ["seekable"]
+          }
+        ]
+      },
+      "expect": [true, null]
+    }
+  ]
+}

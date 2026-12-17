@@ -1,0 +1,64 @@
+{
+  "operation": "http.message.stream.stream.rewind",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "rewind-moves-the-position-to-the-start",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, 0]
+    },
+    {
+      "id": "rewind-after-a-read-allows-the-content-to-be-read-again",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [2]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [3]
+          }
+        ]
+      },
+      "expect": [3, null, "ab", null, "abc"]
+    },
+    {
+      "id": "rewind-after-close",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "rewind"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnseekableStreamException"
+    }
+  ]
+}

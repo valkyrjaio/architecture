@@ -1,0 +1,43 @@
+{
+  "operation": "http.message.response.empty-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "empty-response-is-204-with-no-body",
+      "input": {},
+      "expect": {
+        "status": 204,
+        "reason": "No Content",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "empty-response-keeps-caller-headers",
+      "input": {
+        "headers": [
+          {
+            "name": "X-Test",
+            "values": ["v"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 204,
+        "reason": "No Content",
+        "protocol": "1.1",
+        "headers": {
+          "x-test": ["v"]
+        },
+        "body": ""
+      }
+    }
+  ]
+}

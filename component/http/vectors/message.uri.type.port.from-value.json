@@ -1,0 +1,66 @@
+{
+  "operation": "http.message.uri.type.port.from-value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "bottom-of-the-tcp-range",
+      "input": 1,
+      "expect": 1
+    },
+    {
+      "id": "top-of-the-tcp-range",
+      "input": 65535,
+      "expect": 65535
+    },
+    {
+      "id": "alternate-http-port",
+      "input": 8080,
+      "expect": 8080
+    },
+    {
+      "id": "standard-https-port",
+      "input": 443,
+      "expect": 443
+    },
+    {
+      "id": "negative-port",
+      "input": -1,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-zero",
+      "input": 0,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-one-above-the-tcp-range",
+      "input": 65536,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-above-the-tcp-range",
+      "input": 70000,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "numeric-string",
+      "input": "80",
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "non-numeric-string",
+      "input": "test",
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "null",
+      "input": null,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "fractional-number",
+      "input": 80.5,
+      "throws": "HttpUriInvalidPortException"
+    }
+  ]
+}

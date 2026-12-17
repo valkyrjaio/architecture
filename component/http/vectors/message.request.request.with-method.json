@@ -1,0 +1,78 @@
+{
+  "operation": "http.message.request.request.with-method",
+  "returns": {
+    "method": "string"
+  },
+  "cases": [
+    {
+      "id": "method-changes-to-get",
+      "input": {
+        "method": "GET"
+      },
+      "expect": "GET"
+    },
+    {
+      "id": "method-changes-to-head",
+      "input": {
+        "method": "HEAD"
+      },
+      "expect": "HEAD"
+    },
+    {
+      "id": "method-changes-to-post",
+      "input": {
+        "method": "POST"
+      },
+      "expect": "POST"
+    },
+    {
+      "id": "method-changes-to-patch",
+      "input": {
+        "method": "PATCH"
+      },
+      "expect": "PATCH"
+    },
+    {
+      "id": "method-changes-to-put",
+      "input": {
+        "method": "PUT"
+      },
+      "expect": "PUT"
+    },
+    {
+      "id": "method-changes-to-options",
+      "input": {
+        "method": "OPTIONS"
+      },
+      "expect": "OPTIONS"
+    },
+    {
+      "id": "method-changes-to-trace",
+      "input": {
+        "method": "TRACE"
+      },
+      "expect": "TRACE"
+    },
+    {
+      "id": "method-changes-to-delete",
+      "input": {
+        "method": "DELETE"
+      },
+      "expect": "DELETE"
+    },
+    {
+      "id": "method-changes-to-connect",
+      "input": {
+        "method": "CONNECT"
+      },
+      "expect": "CONNECT"
+    },
+    {
+      "id": "method-changes-to-any",
+      "input": {
+        "method": "ANY"
+      },
+      "expect": "ANY"
+    }
+  ]
+}

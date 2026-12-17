@@ -1,0 +1,35 @@
+{
+  "operation": "http.message.param.param-collection.get-all-except",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "named-key-is-left-out",
+      "input": {
+        "params": {
+          "a": "one",
+          "b": "two",
+          "c": "three"
+        },
+        "keys": ["b"]
+      },
+      "expect": {
+        "a": "one",
+        "c": "three"
+      }
+    },
+    {
+      "id": "missing-key-leaves-everything",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "keys": ["nonexistent"]
+      },
+      "expect": {
+        "foo": "bar",
+        "baz": "qux"
+      }
+    }
+  ]
+}

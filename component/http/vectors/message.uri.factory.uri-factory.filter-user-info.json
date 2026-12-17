@@ -1,0 +1,91 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-user-info",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "keeps-the-unreserved-characters",
+      "input": "aZ0-_.~",
+      "expect": "aZ0-_.~"
+    },
+    {
+      "id": "keeps-the-sub-delimiters",
+      "input": "!$&'()*+,;=",
+      "expect": "!$&'()*+,;="
+    },
+    {
+      "id": "keeps-the-username-separator",
+      "input": "user:pass",
+      "expect": "user:pass"
+    },
+    {
+      "id": "keeps-a-plain-username",
+      "input": "user",
+      "expect": "user"
+    },
+    {
+      "id": "keeps-an-empty-value",
+      "input": "",
+      "expect": ""
+    },
+    {
+      "id": "encodes-a-space",
+      "input": "user name",
+      "expect": "user%20name"
+    },
+    {
+      "id": "encodes-an-at-sign",
+      "input": "user:p@ss",
+      "expect": "user:p%40ss"
+    },
+    {
+      "id": "encodes-a-forward-slash",
+      "input": "user/name",
+      "expect": "user%2Fname"
+    },
+    {
+      "id": "encodes-a-question-mark",
+      "input": "user?name",
+      "expect": "user%3Fname"
+    },
+    {
+      "id": "encodes-a-multibyte-character",
+      "input": "usér",
+      "expect": "us%C3%A9r"
+    },
+    {
+      "id": "keeps-a-valid-triplet",
+      "input": "us%C3%A9r",
+      "expect": "us%C3%A9r"
+    },
+    {
+      "id": "uppercases-a-triplet",
+      "input": "us%c3%a9r",
+      "expect": "us%C3%A9r"
+    },
+    {
+      "id": "encodes-a-lone-percent-sign",
+      "input": "100%",
+      "expect": "100%25"
+    },
+    {
+      "id": "encodes-an-incomplete-triplet",
+      "input": "%2",
+      "expect": "%252"
+    },
+    {
+      "id": "encodes-a-non-hexadecimal-escape",
+      "input": "%zz",
+      "expect": "%25zz"
+    },
+    {
+      "id": "encodes-a-space-and-an-at-sign-together",
+      "input": "user:p@ss word",
+      "expect": "user:p%40ss%20word"
+    },
+    {
+      "id": "an-encoded-value-is-not-encoded-again",
+      "input": "user:p%40ss%20word",
+      "expect": "user:p%40ss%20word"
+    }
+  ]
+}

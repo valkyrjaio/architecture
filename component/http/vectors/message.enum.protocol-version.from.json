@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.enum.protocol-version.from",
+  "returns": "string (the case value)",
+  "cases": [
+    {
+      "id": "resolves-1-0",
+      "input": "1.0",
+      "expect": "1.0"
+    },
+    {
+      "id": "resolves-1-1",
+      "input": "1.1",
+      "expect": "1.1"
+    },
+    {
+      "id": "resolves-2",
+      "input": "2",
+      "expect": "2"
+    },
+    {
+      "id": "resolves-3",
+      "input": "3",
+      "expect": "3"
+    }
+  ]
+}

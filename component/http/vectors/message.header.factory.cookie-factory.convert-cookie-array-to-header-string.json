@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.header.factory.cookie-factory.convert-cookie-array-to-header-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "one-cookie",
+      "input": {
+        "test": "foo"
+      },
+      "expect": "test=foo"
+    },
+    {
+      "id": "two-cookies-in-order",
+      "input": {
+        "test": "foo",
+        "test2": "bar"
+      },
+      "expect": "test=foo; test2=bar"
+    },
+    {
+      "id": "no-cookies",
+      "input": {},
+      "expect": ""
+    }
+  ]
+}

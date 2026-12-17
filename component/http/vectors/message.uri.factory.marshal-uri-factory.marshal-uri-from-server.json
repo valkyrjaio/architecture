@@ -1,0 +1,224 @@
+{
+  "operation": "http.message.uri.factory.marshal-uri-factory.marshal-uri-from-server",
+  "returns": {
+    "scheme": "string",
+    "host": "string",
+    "port": "int",
+    "path": "string",
+    "query": "string",
+    "fragment": "string"
+  },
+  "cases": [
+    {
+      "id": "https-flag-server-name-port-path-query-and-fragment",
+      "input": {
+        "server": {
+          "HTTPS": "on",
+          "SERVER_NAME": "www.host.com",
+          "SERVER_PORT": "70",
+          "REQUEST_URI": "/path#fragment",
+          "QUERY_STRING": "query=test"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "https",
+        "host": "www.host.com",
+        "port": 70,
+        "path": "/path",
+        "query": "query=test",
+        "fragment": "fragment"
+      }
+    },
+    {
+      "id": "forwarded-proto-header-sets-https",
+      "input": {
+        "server": {
+          "SERVER_NAME": "example.com",
+          "SERVER_PORT": "80",
+          "REQUEST_URI": "/path"
+        },
+        "headers": {
+          "X-Forwarded-Proto": "https"
+        }
+      },
+      "expect": {
+        "scheme": "https",
+        "host": "example.com",
+        "port": 80,
+        "path": "/path",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "https-flag-off-keeps-http",
+      "input": {
+        "server": {
+          "HTTPS": "off",
+          "SERVER_NAME": "example.com",
+          "SERVER_PORT": "80",
+          "REQUEST_URI": "/path"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/path",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "https-flag-on-with-server-name",
+      "input": {
+        "server": {
+          "HTTPS": "on",
+          "REQUEST_URI": "/",
+          "SERVER_NAME": "secure.example.com"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "https",
+        "host": "secure.example.com",
+        "port": 0,
+        "path": "/",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "query-string-loses-its-leading-question-mark",
+      "input": {
+        "server": {
+          "SERVER_NAME": "example.com",
+          "REQUEST_URI": "/path",
+          "QUERY_STRING": "?key=value"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/path",
+        "query": "key=value",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "no-host-information-is-an-empty-host",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/path"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "",
+        "port": 0,
+        "path": "/path",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "no-query-string-and-no-fragment",
+      "input": {
+        "server": {
+          "SERVER_NAME": "example.com",
+          "REQUEST_URI": "/path"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/path",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "host-header-with-a-port-and-a-request-uri-with-a-query",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/path?q=1",
+          "QUERY_STRING": "q=1"
+        },
+        "headers": {
+          "Host": "example.com:8080"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "fragment-in-the-request-uri-is-split-off",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/path#section"
+        },
+        "headers": {
+          "Host": "example.com"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/path",
+        "query": "",
+        "fragment": "section"
+      }
+    },
+    {
+      "id": "https-flag-off-with-no-request-uri-takes-the-root-path",
+      "input": {
+        "server": {
+          "HTTPS": "off",
+          "SERVER_NAME": "host"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "host",
+        "port": 0,
+        "path": "/",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "second-hash-in-the-request-uri-stays-in-the-fragment",
+      "input": {
+        "server": {
+          "REQUEST_URI": "/a#b#c"
+        },
+        "headers": {
+          "Host": "example.com"
+        }
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0,
+        "path": "/a",
+        "query": "",
+        "fragment": "b%23c"
+      }
+    }
+  ]
+}

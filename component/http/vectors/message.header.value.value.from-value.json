@@ -1,0 +1,41 @@
+{
+  "operation": "http.message.header.value.value.from-value",
+  "returns": {
+    "components": "list<string>",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "one-component",
+      "input": "test",
+      "expect": {
+        "components": ["test"],
+        "string": "test"
+      }
+    },
+    {
+      "id": "semicolon-separates-components",
+      "input": "test2;foo;bar",
+      "expect": {
+        "components": ["test2", "foo", "bar"],
+        "string": "test2; foo; bar"
+      }
+    },
+    {
+      "id": "whitespace-around-each-component-is-not-part-of-it",
+      "input": "text/html; charset=utf-8",
+      "expect": {
+        "components": ["text/html", "charset=utf-8"],
+        "string": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "id": "spaced-components",
+      "input": "a; b; c",
+      "expect": {
+        "components": ["a", "b", "c"],
+        "string": "a; b; c"
+      }
+    }
+  ]
+}

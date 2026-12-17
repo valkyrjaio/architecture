@@ -1,0 +1,40 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-path",
+  "cases": [
+    {
+      "id": "empty-path",
+      "input": "",
+      "expect": null
+    },
+    {
+      "id": "root-path",
+      "input": "/",
+      "expect": null
+    },
+    {
+      "id": "absolute-path",
+      "input": "/path",
+      "expect": null
+    },
+    {
+      "id": "absolute-path-with-segments",
+      "input": "/path/to/resource",
+      "expect": null
+    },
+    {
+      "id": "relative-path",
+      "input": "relative/path",
+      "expect": null
+    },
+    {
+      "id": "path-with-a-query-string",
+      "input": "/path?query",
+      "throws": "HttpUriInvalidPathException"
+    },
+    {
+      "id": "path-with-a-fragment",
+      "input": "/path#fragment",
+      "throws": "HttpUriInvalidPathException"
+    }
+  ]
+}

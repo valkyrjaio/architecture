@@ -1,0 +1,21 @@
+{
+  "operation": "http.message.enum.same-site.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "none",
+      "input": "NONE",
+      "expect": "none"
+    },
+    {
+      "id": "lax",
+      "input": "LAX",
+      "expect": "lax"
+    },
+    {
+      "id": "strict",
+      "input": "STRICT",
+      "expect": "strict"
+    }
+  ]
+}

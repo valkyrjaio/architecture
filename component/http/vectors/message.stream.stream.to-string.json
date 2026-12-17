@@ -1,0 +1,125 @@
+{
+  "operation": "http.message.stream.stream.to-string",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "to-string-on-a-new-stream-is-empty",
+      "input": {
+        "steps": [
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [""]
+    },
+    {
+      "id": "to-string-returns-the-whole-content-at-the-end",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [3, "pie"]
+    },
+    {
+      "id": "to-string-returns-the-whole-content-from-any-position",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [2]
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [3, null, "pie"]
+    },
+    {
+      "id": "to-string-leaves-the-position-at-the-end",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [1]
+          },
+          {
+            "call": "toString"
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, "pie", 3]
+    },
+    {
+      "id": "to-string-after-close-is-empty",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [3, null, ""]
+    },
+    {
+      "id": "to-string-after-detach-is-empty",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "detach"
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [3, true, ""]
+    },
+    {
+      "id": "to-string-on-a-write-only-stream-is-empty",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "write",
+            "args": ["ab"]
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [2, ""]
+    }
+  ]
+}

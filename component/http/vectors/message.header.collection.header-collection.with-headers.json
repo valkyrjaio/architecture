@@ -1,0 +1,41 @@
+{
+  "operation": "http.message.header.collection.header-collection.with-headers",
+  "returns": "map<string, {name: string, headerLine: string}> keyed by normalized name",
+  "cases": [
+    {
+      "id": "replaces-every-header",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "withHeaders": [
+          {
+            "name": "X-First",
+            "values": ["one"]
+          },
+          {
+            "name": "X-Second",
+            "values": ["two"]
+          }
+        ]
+      },
+      "expect": {
+        "x-first": {
+          "name": "X-First",
+          "headerLine": "one"
+        },
+        "x-second": {
+          "name": "X-Second",
+          "headerLine": "two"
+        }
+      }
+    }
+  ]
+}

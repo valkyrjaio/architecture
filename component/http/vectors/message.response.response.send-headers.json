@@ -1,0 +1,39 @@
+{
+  "operation": "http.message.response.response.send-headers",
+  "returns": {
+    "lines": "list<string>"
+  },
+  "cases": [
+    {
+      "id": "one-header-is-one-line",
+      "input": {
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text/html"]
+          }
+        ]
+      },
+      "expect": ["Content-Type: text/html"]
+    },
+    {
+      "id": "each-set-cookie-is-its-own-line",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "2"
+          }
+        ]
+      },
+      "expect": [
+        "Set-Cookie: a=1; path=/; httponly; samesite=lax",
+        "Set-Cookie: b=2; path=/; httponly; samesite=lax"
+      ]
+    }
+  ]
+}

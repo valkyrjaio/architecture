@@ -1,0 +1,30 @@
+{
+  "operation": "http.message.response.json-response.get-body-as-json",
+  "returns": {
+    "json": "map"
+  },
+  "cases": [
+    {
+      "id": "body-decodes-to-the-data",
+      "input": {
+        "data": {
+          "test": ["foo", "bar"]
+        }
+      },
+      "expect": {
+        "test": ["foo", "bar"]
+      }
+    },
+    {
+      "id": "body-decodes-a-scalar-value",
+      "input": {
+        "data": {
+          "key": "value"
+        }
+      },
+      "expect": {
+        "key": "value"
+      }
+    }
+  ]
+}

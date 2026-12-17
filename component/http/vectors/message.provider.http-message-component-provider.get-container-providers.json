@@ -1,0 +1,13 @@
+{
+  "operation": "http.message.provider.http-message-component-provider.get-container-providers",
+  "returns": {
+    "providers": "list<string>"
+  },
+  "cases": [
+    {
+      "id": "container-providers-hold-the-message-service-provider",
+      "input": {},
+      "expect": ["HttpMessageServiceProvider"]
+    }
+  ]
+}

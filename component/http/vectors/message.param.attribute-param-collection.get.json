@@ -1,0 +1,60 @@
+{
+  "operation": "http.message.param.attribute-param-collection.get",
+  "returns": "scalar | null | map (a nested collection projected with getAll)",
+  "cases": [
+    {
+      "id": "present-key",
+      "input": {
+        "params": {
+          "name": "John"
+        },
+        "key": "name"
+      },
+      "expect": "John"
+    },
+    {
+      "id": "missing-key-is-null",
+      "input": {
+        "params": {
+          "name": "John"
+        },
+        "key": "nonexistent"
+      },
+      "expect": null
+    },
+    {
+      "id": "integer-value",
+      "input": {
+        "params": {
+          "port": 443
+        },
+        "key": "port"
+      },
+      "expect": 443
+    },
+    {
+      "id": "boolean-value",
+      "input": {
+        "params": {
+          "secure": true
+        },
+        "key": "secure"
+      },
+      "expect": true
+    },
+    {
+      "id": "nested-collection",
+      "input": {
+        "params": {
+          "filter": {
+            "min": "10"
+          }
+        },
+        "key": "filter"
+      },
+      "expect": {
+        "min": "10"
+      }
+    }
+  ]
+}

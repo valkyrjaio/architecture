@@ -1,0 +1,91 @@
+{
+  "operation": "http.message.header.header.with-values",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "replaces-with-one-value",
+      "input": {
+        "name": "Host",
+        "values": ["test"],
+        "withValues": ["foo"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["foo"],
+        "headerLine": "foo",
+        "string": "Host: foo"
+      }
+    },
+    {
+      "id": "replaces-with-several-values",
+      "input": {
+        "name": "Host",
+        "values": ["test"],
+        "withValues": ["bar", "bar2"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["bar", "bar2"],
+        "headerLine": "bar, bar2",
+        "string": "Host: bar, bar2"
+      }
+    },
+    {
+      "id": "accepts-a-value-object",
+      "input": {
+        "name": "Host",
+        "values": ["original"],
+        "withValues": [
+          {
+            "components": ["new"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["new"],
+        "headerLine": "new",
+        "string": "Host: new"
+      }
+    },
+    {
+      "id": "replaces-with-nothing",
+      "input": {
+        "name": "Host",
+        "values": ["a"],
+        "withValues": []
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "filters-a-control-character",
+      "input": {
+        "name": "Host",
+        "values": ["a"],
+        "withValues": ["b\u0000c"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["bc"],
+        "headerLine": "bc",
+        "string": "Host: bc"
+      }
+    }
+  ]
+}

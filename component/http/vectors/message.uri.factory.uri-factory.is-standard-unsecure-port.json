@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.is-standard-unsecure-port",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "http-with-port-80",
+      "input": {
+        "scheme": "http",
+        "port": 80
+      },
+      "expect": true
+    },
+    {
+      "id": "http-with-port-8080",
+      "input": {
+        "scheme": "http",
+        "port": 8080
+      },
+      "expect": false
+    },
+    {
+      "id": "https-with-port-80",
+      "input": {
+        "scheme": "https",
+        "port": 80
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-port-0",
+      "input": {
+        "scheme": "http",
+        "port": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-a-negative-port",
+      "input": {
+        "scheme": "http",
+        "port": -1
+      },
+      "expect": false
+    }
+  ]
+}

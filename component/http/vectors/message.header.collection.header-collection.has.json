@@ -1,0 +1,74 @@
+{
+  "operation": "http.message.header.collection.header-collection.has",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "exact-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "Host"
+      },
+      "expect": true
+    },
+    {
+      "id": "lowercase-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "host"
+      },
+      "expect": true
+    },
+    {
+      "id": "uppercase-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "HOST"
+      },
+      "expect": true
+    },
+    {
+      "id": "missing-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "X-Custom"
+      },
+      "expect": false
+    }
+  ]
+}

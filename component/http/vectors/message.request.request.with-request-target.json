@@ -1,0 +1,72 @@
+{
+  "operation": "http.message.request.request.with-request-target",
+  "returns": {
+    "requestTarget": "string"
+  },
+  "cases": [
+    {
+      "id": "explicit-target-overrides-the-uri",
+      "input": {
+        "uri": "/path?arg=value",
+        "requestTarget": "/test"
+      },
+      "expect": "/test"
+    },
+    {
+      "id": "explicit-target-on-a-default-request",
+      "input": {
+        "requestTarget": "/custom"
+      },
+      "expect": "/custom"
+    },
+    {
+      "id": "asterisk-form-target-is-accepted",
+      "input": {
+        "requestTarget": "*"
+      },
+      "expect": "*"
+    },
+    {
+      "id": "absolute-form-target-is-accepted",
+      "input": {
+        "requestTarget": "http://x.com/a"
+      },
+      "expect": "http://x.com/a"
+    },
+    {
+      "id": "percent-encoded-space-is-accepted",
+      "input": {
+        "requestTarget": "/a%20b"
+      },
+      "expect": "/a%20b"
+    },
+    {
+      "id": "trailing-space-is-rejected",
+      "input": {
+        "requestTarget": "fire "
+      },
+      "throws": "HttpRequestInvalidRequestTargetException"
+    },
+    {
+      "id": "inner-space-is-rejected",
+      "input": {
+        "requestTarget": "/has space"
+      },
+      "throws": "HttpRequestInvalidRequestTargetException"
+    },
+    {
+      "id": "tab-is-rejected",
+      "input": {
+        "requestTarget": "/a\tb"
+      },
+      "throws": "HttpRequestInvalidRequestTargetException"
+    },
+    {
+      "id": "newline-is-rejected",
+      "input": {
+        "requestTarget": "/a\nb"
+      },
+      "throws": "HttpRequestInvalidRequestTargetException"
+    }
+  ]
+}

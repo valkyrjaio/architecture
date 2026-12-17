@@ -1,0 +1,85 @@
+{
+  "operation": "http.message.uri.uri.get-port",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "no-scheme-and-no-port",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": 0
+    },
+    {
+      "id": "https-with-the-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": 0
+    },
+    {
+      "id": "http-with-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": 0
+    },
+    {
+      "id": "non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "username",
+        "password": "password",
+        "host": "example.com",
+        "port": 9090,
+        "path": "/path",
+        "query": "arg=value",
+        "fragment": "anchor"
+      },
+      "expect": 9090
+    },
+    {
+      "id": "no-scheme-with-port-80",
+      "input": {
+        "host": "www.example.com",
+        "port": 80
+      },
+      "expect": 80
+    },
+    {
+      "id": "no-scheme-with-port-90",
+      "input": {
+        "host": "www.example.com",
+        "port": 90
+      },
+      "expect": 90
+    },
+    {
+      "id": "https-with-port-443",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com",
+        "port": 443
+      },
+      "expect": 0
+    },
+    {
+      "id": "http-with-port-80",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com",
+        "port": 80
+      },
+      "expect": 0
+    },
+    {
+      "id": "no-scheme-and-no-host-with-a-port",
+      "input": {
+        "path": "/path",
+        "port": 9090
+      },
+      "expect": 9090
+    }
+  ]
+}

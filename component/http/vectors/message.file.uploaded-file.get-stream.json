@@ -1,0 +1,103 @@
+{
+  "operation": "http.message.file.uploaded-file.get-stream",
+  "returns": {
+    "content": "string (the stream's toString)",
+    "sourceAfter": "string|null (the source file content after the call; null when stream-backed)"
+  },
+  "cases": [
+    {
+      "id": "a-stream-backed-file-returns-its-stream",
+      "input": {
+        "stream": "test"
+      },
+      "expect": {
+        "content": "test",
+        "sourceAfter": null
+      }
+    },
+    {
+      "id": "a-file-backed-file-returns-the-file-content-and-leaves-the-file-unchanged",
+      "input": {
+        "file": {
+          "fixture": "uploaded-file/file-content.txt"
+        }
+      },
+      "expect": {
+        "content": "file-content\n",
+        "sourceAfter": "file-content\n"
+      }
+    },
+    {
+      "id": "the-ini-size-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "INI_SIZE"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-form-size-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "FORM_SIZE"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-partial-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "PARTIAL"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-no-file-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "NO_FILE"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-no-tmp-dir-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "NO_TMP_DIR"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-cant-write-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "CANT_WRITE"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-extension-upload-error-blocks-the-stream",
+      "input": {
+        "stream": "test",
+        "error": "EXTENSION"
+      },
+      "fails": true
+    },
+    {
+      "id": "the-stream-is-not-available-after-a-move",
+      "input": {
+        "stream": "test",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          },
+          {
+            "call": "getStream"
+          }
+        ]
+      },
+      "throws": "UploadedFileAlreadyMovedException"
+    }
+  ]
+}

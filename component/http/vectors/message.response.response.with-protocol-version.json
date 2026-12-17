@@ -1,0 +1,29 @@
+{
+  "operation": "http.message.response.response.with-protocol-version",
+  "returns": {
+    "protocol": "string"
+  },
+  "cases": [
+    {
+      "id": "protocol-version-changes-to-2",
+      "input": {
+        "protocol": "2"
+      },
+      "expect": "2"
+    },
+    {
+      "id": "protocol-version-changes-to-3",
+      "input": {
+        "protocol": "3"
+      },
+      "expect": "3"
+    },
+    {
+      "id": "protocol-version-changes-to-1-0",
+      "input": {
+        "protocol": "1.0"
+      },
+      "expect": "1.0"
+    }
+  ]
+}

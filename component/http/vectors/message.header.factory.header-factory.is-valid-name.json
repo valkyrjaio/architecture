@@ -1,0 +1,86 @@
+{
+  "operation": "http.message.header.factory.header-factory.is-valid-name",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "every-token-character",
+      "input": "a-zA-Z0-9'`#$%&*+.^_|~!-",
+      "expect": true
+    },
+    {
+      "id": "common-name",
+      "input": "Content-Type",
+      "expect": true
+    },
+    {
+      "id": "empty-name",
+      "input": "",
+      "expect": false
+    },
+    {
+      "id": "null-character",
+      "input": "\u0000",
+      "expect": false
+    },
+    {
+      "id": "colon",
+      "input": ":",
+      "expect": false
+    },
+    {
+      "id": "carriage-return-line-feed",
+      "input": "\r\n",
+      "expect": false
+    },
+    {
+      "id": "line-feed",
+      "input": "\n",
+      "expect": false
+    },
+    {
+      "id": "trailing-line-feed",
+      "input": "test\n",
+      "expect": false
+    },
+    {
+      "id": "space",
+      "input": " ",
+      "expect": false
+    },
+    {
+      "id": "name-with-a-space",
+      "input": "bad name",
+      "expect": false
+    },
+    {
+      "id": "open-parenthesis-is-a-delimiter",
+      "input": "X(",
+      "expect": false
+    },
+    {
+      "id": "double-quote-is-a-delimiter",
+      "input": "X\"",
+      "expect": false
+    },
+    {
+      "id": "slash-is-a-delimiter",
+      "input": "X/Y",
+      "expect": false
+    },
+    {
+      "id": "at-sign-is-a-delimiter",
+      "input": "X@Y",
+      "expect": false
+    },
+    {
+      "id": "brace-is-a-delimiter",
+      "input": "X{",
+      "expect": false
+    },
+    {
+      "id": "non-ascii-letter",
+      "input": "é",
+      "expect": false
+    }
+  ]
+}

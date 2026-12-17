@@ -1,0 +1,43 @@
+{
+  "operation": "http.message.response.json-response.without-callback",
+  "compare": "subset",
+  "returns": {
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "removing-the-callback-restores-json",
+      "input": {
+        "data": {
+          "test": ["foo", "bar"]
+        },
+        "callback": "test"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": "{\"test\":[\"foo\",\"bar\"]}"
+      }
+    },
+    {
+      "id": "removing-the-callback-writes-the-replaced-data",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "newData": {
+          "b": 2
+        },
+        "callback": "cb"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": "{\"b\":2}"
+      }
+    }
+  ]
+}

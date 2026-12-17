@@ -1,0 +1,318 @@
+{
+  "operation": "http.message.enum.status-code.is-error",
+  "returns": {
+    "error": "bool"
+  },
+  "cases": [
+    {
+      "id": "ok-is-not-an-error",
+      "input": 200,
+      "expect": false
+    },
+    {
+      "id": "found-is-not-an-error",
+      "input": 302,
+      "expect": false
+    },
+    {
+      "id": "not-found-is-not-an-error",
+      "input": 404,
+      "expect": false
+    },
+    {
+      "id": "unavailable-for-legal-reasons-is-not-an-error",
+      "input": 451,
+      "expect": false
+    },
+    {
+      "id": "internal-server-error-is-the-first-error",
+      "input": 500,
+      "expect": true
+    },
+    {
+      "id": "network-authentication-required-is-an-error",
+      "input": 511,
+      "expect": true
+    },
+    {
+      "id": "status-100-is-not-an-error",
+      "input": 100,
+      "expect": false
+    },
+    {
+      "id": "status-101-is-not-an-error",
+      "input": 101,
+      "expect": false
+    },
+    {
+      "id": "status-102-is-not-an-error",
+      "input": 102,
+      "expect": false
+    },
+    {
+      "id": "status-103-is-not-an-error",
+      "input": 103,
+      "expect": false
+    },
+    {
+      "id": "status-201-is-not-an-error",
+      "input": 201,
+      "expect": false
+    },
+    {
+      "id": "status-202-is-not-an-error",
+      "input": 202,
+      "expect": false
+    },
+    {
+      "id": "status-203-is-not-an-error",
+      "input": 203,
+      "expect": false
+    },
+    {
+      "id": "status-204-is-not-an-error",
+      "input": 204,
+      "expect": false
+    },
+    {
+      "id": "status-205-is-not-an-error",
+      "input": 205,
+      "expect": false
+    },
+    {
+      "id": "status-206-is-not-an-error",
+      "input": 206,
+      "expect": false
+    },
+    {
+      "id": "status-207-is-not-an-error",
+      "input": 207,
+      "expect": false
+    },
+    {
+      "id": "status-208-is-not-an-error",
+      "input": 208,
+      "expect": false
+    },
+    {
+      "id": "status-226-is-not-an-error",
+      "input": 226,
+      "expect": false
+    },
+    {
+      "id": "status-300-is-not-an-error",
+      "input": 300,
+      "expect": false
+    },
+    {
+      "id": "status-301-is-not-an-error",
+      "input": 301,
+      "expect": false
+    },
+    {
+      "id": "status-303-is-not-an-error",
+      "input": 303,
+      "expect": false
+    },
+    {
+      "id": "status-304-is-not-an-error",
+      "input": 304,
+      "expect": false
+    },
+    {
+      "id": "status-305-is-not-an-error",
+      "input": 305,
+      "expect": false
+    },
+    {
+      "id": "status-307-is-not-an-error",
+      "input": 307,
+      "expect": false
+    },
+    {
+      "id": "status-308-is-not-an-error",
+      "input": 308,
+      "expect": false
+    },
+    {
+      "id": "status-400-is-not-an-error",
+      "input": 400,
+      "expect": false
+    },
+    {
+      "id": "status-401-is-not-an-error",
+      "input": 401,
+      "expect": false
+    },
+    {
+      "id": "status-402-is-not-an-error",
+      "input": 402,
+      "expect": false
+    },
+    {
+      "id": "status-403-is-not-an-error",
+      "input": 403,
+      "expect": false
+    },
+    {
+      "id": "status-405-is-not-an-error",
+      "input": 405,
+      "expect": false
+    },
+    {
+      "id": "status-406-is-not-an-error",
+      "input": 406,
+      "expect": false
+    },
+    {
+      "id": "status-407-is-not-an-error",
+      "input": 407,
+      "expect": false
+    },
+    {
+      "id": "status-408-is-not-an-error",
+      "input": 408,
+      "expect": false
+    },
+    {
+      "id": "status-409-is-not-an-error",
+      "input": 409,
+      "expect": false
+    },
+    {
+      "id": "status-410-is-not-an-error",
+      "input": 410,
+      "expect": false
+    },
+    {
+      "id": "status-411-is-not-an-error",
+      "input": 411,
+      "expect": false
+    },
+    {
+      "id": "status-412-is-not-an-error",
+      "input": 412,
+      "expect": false
+    },
+    {
+      "id": "status-413-is-not-an-error",
+      "input": 413,
+      "expect": false
+    },
+    {
+      "id": "status-414-is-not-an-error",
+      "input": 414,
+      "expect": false
+    },
+    {
+      "id": "status-415-is-not-an-error",
+      "input": 415,
+      "expect": false
+    },
+    {
+      "id": "status-416-is-not-an-error",
+      "input": 416,
+      "expect": false
+    },
+    {
+      "id": "status-417-is-not-an-error",
+      "input": 417,
+      "expect": false
+    },
+    {
+      "id": "status-418-is-not-an-error",
+      "input": 418,
+      "expect": false
+    },
+    {
+      "id": "status-421-is-not-an-error",
+      "input": 421,
+      "expect": false
+    },
+    {
+      "id": "status-422-is-not-an-error",
+      "input": 422,
+      "expect": false
+    },
+    {
+      "id": "status-423-is-not-an-error",
+      "input": 423,
+      "expect": false
+    },
+    {
+      "id": "status-424-is-not-an-error",
+      "input": 424,
+      "expect": false
+    },
+    {
+      "id": "status-425-is-not-an-error",
+      "input": 425,
+      "expect": false
+    },
+    {
+      "id": "status-426-is-not-an-error",
+      "input": 426,
+      "expect": false
+    },
+    {
+      "id": "status-428-is-not-an-error",
+      "input": 428,
+      "expect": false
+    },
+    {
+      "id": "status-429-is-not-an-error",
+      "input": 429,
+      "expect": false
+    },
+    {
+      "id": "status-431-is-not-an-error",
+      "input": 431,
+      "expect": false
+    },
+    {
+      "id": "status-501-is-an-error",
+      "input": 501,
+      "expect": true
+    },
+    {
+      "id": "status-502-is-an-error",
+      "input": 502,
+      "expect": true
+    },
+    {
+      "id": "status-503-is-an-error",
+      "input": 503,
+      "expect": true
+    },
+    {
+      "id": "status-504-is-an-error",
+      "input": 504,
+      "expect": true
+    },
+    {
+      "id": "status-505-is-an-error",
+      "input": 505,
+      "expect": true
+    },
+    {
+      "id": "status-506-is-an-error",
+      "input": 506,
+      "expect": true
+    },
+    {
+      "id": "status-507-is-an-error",
+      "input": 507,
+      "expect": true
+    },
+    {
+      "id": "status-508-is-an-error",
+      "input": 508,
+      "expect": true
+    },
+    {
+      "id": "status-510-is-an-error",
+      "input": 510,
+      "expect": true
+    }
+  ]
+}

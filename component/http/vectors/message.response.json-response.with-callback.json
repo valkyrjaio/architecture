@@ -1,0 +1,140 @@
+{
+  "operation": "http.message.response.json-response.with-callback",
+  "compare": "subset",
+  "returns": {
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "callback-wraps-the-body-and-sets-javascript",
+      "input": {
+        "data": {
+          "test": ["foo", "bar"]
+        },
+        "callback": "test"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/test({\"test\":[\"foo\",\"bar\"]});"
+      }
+    },
+    {
+      "id": "callback-accepts-a-dotted-path",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "a.b"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/a.b({\"a\":1});"
+      }
+    },
+    {
+      "id": "callback-accepts-a-dollar-sign",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "$x"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/$x({\"a\":1});"
+      }
+    },
+    {
+      "id": "callback-accepts-a-unicode-letter",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "é"
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/é({\"a\":1});"
+      }
+    },
+    {
+      "id": "callback-with-a-call-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "test();"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "callback-with-a-space-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "not valid"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "callback-starting-with-a-digit-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "1a"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "callback-with-a-hyphen-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "a-b"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "empty-callback-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": ""
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "callback-with-an-empty-segment-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "a..b"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    },
+    {
+      "id": "callback-with-a-trailing-dot-is-rejected",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "a."
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    }
+  ]
+}

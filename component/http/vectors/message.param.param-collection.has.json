@@ -1,0 +1,59 @@
+{
+  "operation": "http.message.param.param-collection.has",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "present-key",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "key": "foo"
+      },
+      "expect": true
+    },
+    {
+      "id": "another-present-key",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "key": "baz"
+      },
+      "expect": true
+    },
+    {
+      "id": "missing-key",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "key": "nonexistent"
+      },
+      "expect": false
+    },
+    {
+      "id": "key-with-a-false-value",
+      "input": {
+        "params": {
+          "a": false
+        },
+        "key": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "key-with-an-empty-string-value",
+      "input": {
+        "params": {
+          "a": ""
+        },
+        "key": "a"
+      },
+      "expect": true
+    }
+  ]
+}

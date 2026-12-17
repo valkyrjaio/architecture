@@ -1,0 +1,21 @@
+{
+  "operation": "http.message.enum.request-method.all",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "every-concrete-method-in-order-without-any",
+      "input": null,
+      "expect": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "DELETE",
+        "CONNECT",
+        "OPTIONS",
+        "TRACE",
+        "PATCH"
+      ]
+    }
+  ]
+}

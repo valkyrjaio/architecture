@@ -1,0 +1,27 @@
+{
+  "operation": "http.message.response.html-response.create",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "html-create-builds-an-html-response",
+      "input": {
+        "content": "<p>hi</p>"
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/html; charset=utf-8"]
+        },
+        "body": "<p>hi</p>"
+      }
+    }
+  ]
+}

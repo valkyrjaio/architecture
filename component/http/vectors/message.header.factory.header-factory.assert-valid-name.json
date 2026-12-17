@@ -1,0 +1,35 @@
+{
+  "operation": "http.message.header.factory.header-factory.assert-valid-name",
+  "cases": [
+    {
+      "id": "common-name-passes",
+      "input": "Content-Type",
+      "expect": null
+    },
+    {
+      "id": "custom-name-passes",
+      "input": "X-Custom-Header",
+      "expect": null
+    },
+    {
+      "id": "every-token-character-passes",
+      "input": "a-zA-Z0-9'`#$%&*+.^_|~!-",
+      "expect": null
+    },
+    {
+      "id": "space-is-rejected",
+      "input": " ",
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "name-with-a-space-is-rejected",
+      "input": "bad name",
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "empty-name-is-rejected",
+      "input": "",
+      "throws": "HttpHeaderInvalidNameException"
+    }
+  ]
+}

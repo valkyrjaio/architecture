@@ -1,0 +1,36 @@
+{
+  "operation": "http.message.header.value.component.component.with-text",
+  "returns": {
+    "token": "string",
+    "text": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "text-without-a-token-renders-empty",
+      "input": {
+        "token": "",
+        "text": "test",
+        "withText": "test3"
+      },
+      "expect": {
+        "token": "",
+        "text": "test3",
+        "string": ""
+      }
+    },
+    {
+      "id": "replaces-the-text",
+      "input": {
+        "token": "token",
+        "text": "test2",
+        "withText": "test4"
+      },
+      "expect": {
+        "token": "token",
+        "text": "test4",
+        "string": "token=test4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "operation": "http.message.header.collection.header-collection.get",
+  "returns": {
+    "name": "string",
+    "headerLine": "string"
+  },
+  "cases": [
+    {
+      "id": "exact-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "Host"
+      },
+      "expect": {
+        "name": "Host",
+        "headerLine": "example.com"
+      }
+    },
+    {
+      "id": "lowercase-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "host"
+      },
+      "expect": {
+        "name": "Host",
+        "headerLine": "example.com"
+      }
+    },
+    {
+      "id": "uppercase-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "HOST"
+      },
+      "expect": {
+        "name": "Host",
+        "headerLine": "example.com"
+      }
+    },
+    {
+      "id": "missing-name-is-rejected",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "X-Custom"
+      },
+      "throws": "HttpHeaderInvalidHeaderNameException"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "operation": "http.message.request.json-server-request.construct",
+  "returns": {
+    "parsedJson": "map",
+    "parsedBody": "map"
+  },
+  "cases": [
+    {
+      "id": "no-content-type-leaves-parsed-json-empty",
+      "input": {
+        "body": "{\"a\":1}"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-content-type-with-an-empty-body-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "application/json",
+        "body": ""
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-content-type-parses-the-body",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"name\":\"bob\",\"foo\":2}"
+      },
+      "expect": {
+        "parsedJson": {
+          "name": "bob",
+          "foo": 2
+        },
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "non-json-content-type-leaves-parsed-json-empty",
+      "input": {
+        "contentType": "text/plain",
+        "body": "{\"name\":\"bob\"}"
+      },
+      "expect": {
+        "parsedJson": {},
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "parsed-body-stays-beside-parsed-json",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"test\":\"foo\"}",
+        "parsedBody": {
+          "test": "notFoo"
+        }
+      },
+      "expect": {
+        "parsedJson": {
+          "test": "foo"
+        },
+        "parsedBody": {
+          "test": "notFoo"
+        }
+      }
+    },
+    {
+      "id": "json-content-type-with-a-charset-parses-the-body",
+      "input": {
+        "contentType": "application/json; charset=utf-8",
+        "body": "{\"a\":1}"
+      },
+      "expect": {
+        "parsedJson": {
+          "a": 1
+        },
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "json-media-type-matches-case-insensitively",
+      "input": {
+        "contentType": "Application/JSON",
+        "body": "{\"a\":1}"
+      },
+      "expect": {
+        "parsedJson": {
+          "a": 1
+        },
+        "parsedBody": {}
+      }
+    }
+  ]
+}

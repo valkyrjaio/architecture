@@ -1,0 +1,55 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-port",
+  "cases": [
+    {
+      "id": "port-at-the-top-of-the-tcp-range",
+      "input": 65535,
+      "expect": null
+    },
+    {
+      "id": "port-above-the-tcp-range",
+      "input": 70000,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-at-the-bottom-of-the-tcp-range",
+      "input": 1,
+      "expect": null
+    },
+    {
+      "id": "standard-http-port",
+      "input": 80,
+      "expect": null
+    },
+    {
+      "id": "standard-https-port",
+      "input": 443,
+      "expect": null
+    },
+    {
+      "id": "alternate-http-port",
+      "input": 8080,
+      "expect": null
+    },
+    {
+      "id": "port-zero",
+      "input": 0,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "negative-port",
+      "input": -1,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-one-above-the-tcp-range",
+      "input": 65536,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "five-digit-port-above-the-tcp-range",
+      "input": 99999,
+      "throws": "HttpUriInvalidPortException"
+    }
+  ]
+}

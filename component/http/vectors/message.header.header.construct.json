@@ -1,0 +1,268 @@
+{
+  "operation": "http.message.header.header.construct",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "single-value",
+      "input": {
+        "name": "Host",
+        "values": ["test"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test"],
+        "headerLine": "test",
+        "string": "Host: test"
+      }
+    },
+    {
+      "id": "several-values-join-with-a-comma-and-a-space",
+      "input": {
+        "name": "Content-Type",
+        "values": ["test2", "test3"]
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["test2", "test3"],
+        "headerLine": "test2, test3",
+        "string": "Content-Type: test2, test3"
+      }
+    },
+    {
+      "id": "no-values-render-an-empty-line-and-an-empty-string",
+      "input": {
+        "name": "Accept",
+        "values": []
+      },
+      "expect": {
+        "name": "Accept",
+        "normalizedName": "accept",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "empty-values-are-kept-and-skipped-when-rendered",
+      "input": {
+        "name": "Host",
+        "values": ["test", "", "foo"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "", "foo"],
+        "headerLine": "test, foo",
+        "string": "Host: test, foo"
+      }
+    },
+    {
+      "id": "only-empty-values-render-an-empty-string",
+      "input": {
+        "name": "Host",
+        "values": ["", ""]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["", ""],
+        "headerLine": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "empty-values-between-several-values-are-skipped",
+      "input": {
+        "name": "Host",
+        "values": ["first", "", "middle", "", "last"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["first", "", "middle", "", "last"],
+        "headerLine": "first, middle, last",
+        "string": "Host: first, middle, last"
+      }
+    },
+    {
+      "id": "whitespace-only-value-is-skipped-when-rendered",
+      "input": {
+        "name": "Host",
+        "values": ["a", "  ", "b"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["a", "  ", "b"],
+        "headerLine": "a, b",
+        "string": "Host: a, b"
+      }
+    },
+    {
+      "id": "value-is-stored-as-given-and-trimmed-when-rendered",
+      "input": {
+        "name": "Host",
+        "values": [" a "]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": [" a "],
+        "headerLine": "a",
+        "string": "Host: a"
+      }
+    },
+    {
+      "id": "value-objects-are-rendered-and-empty-ones-skipped",
+      "input": {
+        "name": "Host",
+        "values": [
+          {
+            "components": ["test"]
+          },
+          {
+            "components": [""]
+          },
+          {
+            "components": ["foo"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "", "foo"],
+        "headerLine": "test, foo",
+        "string": "Host: test, foo"
+      }
+    },
+    {
+      "id": "value-object-components-join-with-a-semicolon",
+      "input": {
+        "name": "Content-Type",
+        "values": [
+          {
+            "components": ["component1", "component2"]
+          },
+          {
+            "components": [""]
+          },
+          {
+            "components": ["foo", "bar"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["component1; component2", "", "foo; bar"],
+        "headerLine": "component1; component2, foo; bar",
+        "string": "Content-Type: component1; component2, foo; bar"
+      }
+    },
+    {
+      "id": "strings-and-value-objects-mix",
+      "input": {
+        "name": "Host",
+        "values": [
+          "test",
+          {
+            "components": [""]
+          },
+          "",
+          {
+            "components": ["bar"]
+          },
+          "baz"
+        ]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "", "", "bar", "baz"],
+        "headerLine": "test, bar, baz",
+        "string": "Host: test, bar, baz"
+      }
+    },
+    {
+      "id": "control-character-in-a-value-is-removed",
+      "input": {
+        "name": "X-Test",
+        "values": ["a\u0001b"]
+      },
+      "expect": {
+        "name": "X-Test",
+        "normalizedName": "x-test",
+        "values": ["ab"],
+        "headerLine": "ab",
+        "string": "X-Test: ab"
+      }
+    },
+    {
+      "id": "delete-character-in-a-value-is-removed",
+      "input": {
+        "name": "X-Test",
+        "values": ["test"]
+      },
+      "expect": {
+        "name": "X-Test",
+        "normalizedName": "x-test",
+        "values": ["test"],
+        "headerLine": "test",
+        "string": "X-Test: test"
+      }
+    },
+    {
+      "id": "name-with-a-space-is-rejected",
+      "input": {
+        "name": "bad name",
+        "values": []
+      },
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "empty-name-is-rejected",
+      "input": {
+        "name": "",
+        "values": ["a"]
+      },
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "carriage-return-line-feed-not-followed-by-whitespace-is-removed",
+      "input": {
+        "name": "X-Test",
+        "values": ["a\r\nb"]
+      },
+      "expect": {
+        "name": "X-Test",
+        "normalizedName": "x-test",
+        "values": ["ab"],
+        "headerLine": "ab",
+        "string": "X-Test: ab"
+      }
+    },
+    {
+      "id": "bare-line-feed-value-is-removed-to-an-empty-value",
+      "input": {
+        "name": "valid",
+        "values": ["\n"]
+      },
+      "expect": {
+        "name": "valid",
+        "normalizedName": "valid",
+        "values": [""],
+        "headerLine": "",
+        "string": ""
+      }
+    }
+  ]
+}

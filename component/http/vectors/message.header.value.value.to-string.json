@@ -1,0 +1,90 @@
+{
+  "operation": "http.message.header.value.value.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "empty-components-are-skipped",
+      "input": ["test", "", "foo"],
+      "expect": "test; foo"
+    },
+    {
+      "id": "only-empty-components-render-empty",
+      "input": ["", ""],
+      "expect": ""
+    },
+    {
+      "id": "empty-components-between-several-are-skipped",
+      "input": ["first", "", "middle", "", "last"],
+      "expect": "first; middle; last"
+    },
+    {
+      "id": "empty-component-objects-are-skipped",
+      "input": [
+        {
+          "token": "test"
+        },
+        {
+          "token": ""
+        },
+        {
+          "token": "foo"
+        }
+      ],
+      "expect": "test; foo"
+    },
+    {
+      "id": "empty-strings-and-empty-component-objects-are-skipped",
+      "input": [
+        "test",
+        {
+          "token": ""
+        },
+        "",
+        {
+          "token": "bar"
+        },
+        "baz"
+      ],
+      "expect": "test; bar; baz"
+    },
+    {
+      "id": "only-empty-component-objects-render-empty",
+      "input": [
+        {
+          "token": ""
+        },
+        {
+          "token": ""
+        }
+      ],
+      "expect": ""
+    },
+    {
+      "id": "component-with-token-and-text",
+      "input": [
+        {
+          "token": "key",
+          "text": "value"
+        },
+        {
+          "token": ""
+        },
+        {
+          "token": "foo",
+          "text": "bar"
+        }
+      ],
+      "expect": "key=value; foo=bar"
+    },
+    {
+      "id": "components-are-trimmed-when-rendered",
+      "input": [" a ", "b"],
+      "expect": "a; b"
+    },
+    {
+      "id": "whitespace-only-component-is-skipped",
+      "input": ["a", "  ", "b"],
+      "expect": "a; b"
+    }
+  ]
+}

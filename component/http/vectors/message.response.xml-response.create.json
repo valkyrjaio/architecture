@@ -1,0 +1,27 @@
+{
+  "operation": "http.message.response.xml-response.create",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "xml-create-builds-an-xml-response",
+      "input": {
+        "content": "<x/>"
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/xml; charset=utf-8"]
+        },
+        "body": "<x/>"
+      }
+    }
+  ]
+}

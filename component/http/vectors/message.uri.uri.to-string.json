@@ -1,0 +1,167 @@
+{
+  "operation": "http.message.uri.uri.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "host-only-has-an-authority-prefix",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": "//www.example.com"
+    },
+    {
+      "id": "https-with-the-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": "https://www.example.com"
+    },
+    {
+      "id": "http-with-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": "http://www.example.com"
+    },
+    {
+      "id": "every-part",
+      "input": {
+        "scheme": "https",
+        "username": "username",
+        "password": "password",
+        "host": "example.com",
+        "port": 9090,
+        "path": "/path",
+        "query": "arg=value",
+        "fragment": "anchor"
+      },
+      "expect": "https://username:password@example.com:9090/path?arg=value#anchor"
+    },
+    {
+      "id": "host-and-root-path",
+      "input": {
+        "host": "www.example.com",
+        "path": "/"
+      },
+      "expect": "//www.example.com/"
+    },
+    {
+      "id": "host-and-a-relative-path-gains-a-slash",
+      "input": {
+        "host": "www.example.com",
+        "path": "test"
+      },
+      "expect": "//www.example.com/test"
+    },
+    {
+      "id": "every-part-with-a-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "host": "example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "key=value",
+        "fragment": "section"
+      },
+      "expect": "https://example.com:8080/path?key=value#section"
+    },
+    {
+      "id": "user-info-and-a-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": "frag"
+      },
+      "expect": "https://user:pass@example.com:8080/path?q=1#frag"
+    },
+    {
+      "id": "http-every-part-with-a-non-standard-port",
+      "input": {
+        "scheme": "http",
+        "host": "host",
+        "port": 8080,
+        "path": "/p",
+        "query": "q=1",
+        "fragment": "f"
+      },
+      "expect": "http://host:8080/p?q=1#f"
+    },
+    {
+      "id": "http-with-a-non-standard-port-and-an-empty-path",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 8080
+      },
+      "expect": "http://example.com:8080"
+    },
+    {
+      "id": "empty-uri",
+      "input": {},
+      "expect": ""
+    },
+    {
+      "id": "path-only",
+      "input": {
+        "path": "/path"
+      },
+      "expect": "/path"
+    },
+    {
+      "id": "relative-path-only-gains-a-slash",
+      "input": {
+        "path": "relative"
+      },
+      "expect": "/relative"
+    },
+    {
+      "id": "scheme-and-host",
+      "input": {
+        "scheme": "https",
+        "host": "example.com"
+      },
+      "expect": "https://example.com"
+    },
+    {
+      "id": "scheme-only",
+      "input": {
+        "scheme": "https"
+      },
+      "expect": "https:"
+    },
+    {
+      "id": "query-only",
+      "input": {
+        "query": "key=value"
+      },
+      "expect": "?key=value"
+    },
+    {
+      "id": "fragment-only",
+      "input": {
+        "fragment": "section"
+      },
+      "expect": "#section"
+    },
+    {
+      "id": "encodes-every-component",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "p@ss",
+        "host": "EXAMPLE.com",
+        "path": "/a b",
+        "query": "q=1 2",
+        "fragment": "f g"
+      },
+      "expect": "https://user:p%40ss@example.com/a%20b?q=1%202#f%20g"
+    }
+  ]
+}

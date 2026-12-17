@@ -1,0 +1,40 @@
+{
+  "operation": "http.message.param.param-collection.with",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "replaces-every-param",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "with": {
+          "new": "value"
+        }
+      },
+      "expect": {
+        "new": "value"
+      }
+    },
+    {
+      "id": "accepts-a-nested-collection",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "with": {
+          "filter": {
+            "min": "10"
+          }
+        }
+      },
+      "expect": {
+        "filter": {
+          "min": "10"
+        }
+      }
+    }
+  ]
+}

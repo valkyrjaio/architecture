@@ -1,0 +1,45 @@
+{
+  "operation": "http.message.response.json-response.create-from-data",
+  "returns": {
+    "status": "int",
+    "headers": "map<string, list<string>>",
+    "json": "map"
+  },
+  "cases": [
+    {
+      "id": "create-from-data-defaults-to-200",
+      "input": {
+        "data": {
+          "test": ["foo", "bar"]
+        }
+      },
+      "expect": {
+        "status": 200,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "json": {
+          "test": ["foo", "bar"]
+        }
+      }
+    },
+    {
+      "id": "create-from-data-keeps-a-given-status",
+      "input": {
+        "data": {
+          "k": "v"
+        },
+        "status": 202
+      },
+      "expect": {
+        "status": 202,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "json": {
+          "k": "v"
+        }
+      }
+    }
+  ]
+}

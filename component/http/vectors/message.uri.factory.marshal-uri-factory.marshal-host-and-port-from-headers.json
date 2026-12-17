@@ -1,0 +1,217 @@
+{
+  "operation": "http.message.uri.factory.marshal-uri-factory.marshal-host-and-port-from-headers",
+  "returns": {
+    "host": "string",
+    "port": "int"
+  },
+  "cases": [
+    {
+      "id": "no-server-and-no-headers",
+      "input": {
+        "server": {},
+        "headers": {}
+      },
+      "expect": {
+        "host": "",
+        "port": 0
+      }
+    },
+    {
+      "id": "host-header-with-a-port",
+      "input": {
+        "server": {},
+        "headers": {
+          "Host": "https://www.host.com:70"
+        }
+      },
+      "expect": {
+        "host": "https://www.host.com",
+        "port": 70
+      }
+    },
+    {
+      "id": "server-name-and-server-port",
+      "input": {
+        "server": {
+          "SERVER_NAME": "https://www.host.com",
+          "SERVER_PORT": "70"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "https://www.host.com",
+        "port": 70
+      }
+    },
+    {
+      "id": "server-name-and-port-9090",
+      "input": {
+        "server": {
+          "SERVER_NAME": "host",
+          "SERVER_PORT": "9090"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "host",
+        "port": 9090
+      }
+    },
+    {
+      "id": "ipv6-server-address-replaces-the-server-name",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[FE80::0202:B3FF:FE1E:8329]",
+          "SERVER_PORT": "70",
+          "SERVER_ADDR": "FE80::0202:B3FF:FE1E:8329"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[FE80::0202:B3FF:FE1E:8329]",
+        "port": 70
+      }
+    },
+    {
+      "id": "ipv6-server-address-ending-in-the-port-clears-the-port",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[FE80::0202:B3FF:FE1E:8329]",
+          "SERVER_PORT": "90",
+          "SERVER_ADDR": "FE80::0202:B3FF:FE1E:8329:90"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[FE80::0202:B3FF:FE1E:8329:90]",
+        "port": 0
+      }
+    },
+    {
+      "id": "ipv6-server-address-without-a-port-defaults-to-80",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[::1]",
+          "SERVER_ADDR": "::1"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[::1]",
+        "port": 80
+      }
+    },
+    {
+      "id": "ipv6-server-address-ending-in-the-default-port-clears-the-port",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[::80]",
+          "SERVER_ADDR": "::80"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[::80]",
+        "port": 0
+      }
+    },
+    {
+      "id": "ipv6-server-address-with-a-server-port",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[::1]",
+          "SERVER_PORT": "9090",
+          "SERVER_ADDR": "::1"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[::1]",
+        "port": 9090
+      }
+    },
+    {
+      "id": "bracketed-server-address-without-a-colon",
+      "input": {
+        "server": {
+          "SERVER_NAME": "[abcd]",
+          "SERVER_ADDR": "abcd"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "[abcd]",
+        "port": 80
+      }
+    },
+    {
+      "id": "server-address-is-ignored-for-a-reg-name",
+      "input": {
+        "server": {
+          "SERVER_NAME": "example.com",
+          "SERVER_ADDR": "1.2.3.4"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "example.com",
+        "port": 0
+      }
+    },
+    {
+      "id": "host-header-without-a-port",
+      "input": {
+        "server": {},
+        "headers": {
+          "Host": "example.com"
+        }
+      },
+      "expect": {
+        "host": "example.com",
+        "port": 0
+      }
+    },
+    {
+      "id": "server-name-without-a-port",
+      "input": {
+        "server": {
+          "SERVER_NAME": "example.com"
+        },
+        "headers": {}
+      },
+      "expect": {
+        "host": "example.com",
+        "port": 0
+      }
+    },
+    {
+      "id": "host-header-wins-over-the-server-name",
+      "input": {
+        "server": {
+          "SERVER_NAME": "server.example.com",
+          "SERVER_PORT": "81"
+        },
+        "headers": {
+          "Host": "header.example.com:82"
+        }
+      },
+      "expect": {
+        "host": "header.example.com",
+        "port": 82
+      }
+    },
+    {
+      "id": "host-header-with-an-ip-literal-and-a-port",
+      "input": {
+        "server": {},
+        "headers": {
+          "Host": "[::1]:8080"
+        }
+      },
+      "expect": {
+        "host": "[::1]",
+        "port": 8080
+      }
+    }
+  ]
+}

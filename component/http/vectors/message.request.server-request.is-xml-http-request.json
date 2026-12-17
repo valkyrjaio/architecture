@@ -1,0 +1,37 @@
+{
+  "operation": "http.message.request.server-request.is-xml-http-request",
+  "returns": {
+    "xhr": "bool"
+  },
+  "cases": [
+    {
+      "id": "xml-http-request-header-sets-the-flag",
+      "input": {
+        "headers": [
+          {
+            "name": "X-Requested-With",
+            "values": ["XMLHttpRequest"]
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "no-header-clears-the-flag",
+      "input": {},
+      "expect": false
+    },
+    {
+      "id": "other-requested-with-value-clears-the-flag",
+      "input": {
+        "headers": [
+          {
+            "name": "X-Requested-With",
+            "values": ["fetch"]
+          }
+        ]
+      },
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "operation": "http.message.header.value.cookie.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "name-only-keeps-the-equals-sign",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test"
+        }
+      },
+      "expect": "test=; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "name-and-value",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "foo"
+        }
+      },
+      "expect": "test=foo; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "past-expiry-writes-expires-and-max-age",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "expire": 10
+        }
+      },
+      "expect": "test=test; expires=Thu, 01 Jan 1970 00:00:10 GMT; max-age=-1734553165; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "future-expiry-writes-expires-and-max-age",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "expire": 1734556775
+        }
+      },
+      "expect": "test=test; expires=Wed, 18 Dec 2024 21:19:35 GMT; max-age=3600; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "path",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "path": "/path"
+        }
+      },
+      "expect": "test=test; path=/path; httponly; samesite=lax"
+    },
+    {
+      "id": "domain",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "domain": "www.example.com"
+        }
+      },
+      "expect": "test=test; path=/; domain=www.example.com; httponly; samesite=lax"
+    },
+    {
+      "id": "secure",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "secure": true
+        }
+      },
+      "expect": "test=test; path=/; secure; httponly; samesite=lax"
+    },
+    {
+      "id": "not-http-only-omits-the-flag",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "httpOnly": false
+        }
+      },
+      "expect": "test=test; path=/; samesite=lax"
+    },
+    {
+      "id": "raw-does-not-change-the-output",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "raw": true
+        }
+      },
+      "expect": "test=test; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "same-site-strict",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "sameSite": "strict"
+        }
+      },
+      "expect": "test=test; path=/; httponly; samesite=strict"
+    },
+    {
+      "id": "same-site-none",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "test",
+          "sameSite": "none"
+        }
+      },
+      "expect": "test=test; path=/; httponly; samesite=none"
+    },
+    {
+      "id": "every-attribute-in-order",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "session",
+          "value": "abc",
+          "expire": 1734554175,
+          "domain": "example.com",
+          "secure": true
+        }
+      },
+      "expect": "session=abc; expires=Wed, 18 Dec 2024 20:36:15 GMT; max-age=1000; path=/; domain=example.com; secure; httponly; samesite=lax"
+    },
+    {
+      "id": "value-slash-is-percent-encoded",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "redirect",
+          "value": "/home"
+        }
+      },
+      "expect": "redirect=%2Fhome; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "value-equals-sign-is-percent-encoded",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "t",
+          "value": "a=b"
+        }
+      },
+      "expect": "t=a%3Db; path=/; httponly; samesite=lax"
+    },
+    {
+      "id": "control-character-in-the-path-is-removed",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "t",
+          "value": "v",
+          "path": "/a\u0001b"
+        }
+      },
+      "expect": "t=v; path=/ab; httponly; samesite=lax"
+    }
+  ]
+}

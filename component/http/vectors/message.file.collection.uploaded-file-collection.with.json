@@ -1,0 +1,79 @@
+{
+  "operation": "http.message.file.collection.uploaded-file-collection.with",
+  "returns": {
+    "result": "list<[key, clientFilename]> in collection order",
+    "original": "list<[key, clientFilename]> in collection order (the receiver after the call)"
+  },
+  "cases": [
+    {
+      "id": "with-replaces-every-file-and-leaves-the-original-unchanged",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "with",
+        "args": [
+          {
+            "new": {
+              "fileName": "n.txt"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": [["new", "n.txt"]],
+        "original": [
+          ["avatar", "a.png"],
+          ["document", "d.pdf"]
+        ]
+      }
+    },
+    {
+      "id": "with-an-empty-map-empties-the-result",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "with",
+        "args": [{}]
+      },
+      "expect": {
+        "result": [],
+        "original": [
+          ["avatar", "a.png"],
+          ["document", "d.pdf"]
+        ]
+      }
+    },
+    {
+      "id": "with-a-value-that-is-not-an-uploaded-file",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "with",
+        "args": [
+          {
+            "invalid": null
+          }
+        ]
+      },
+      "throws": "UploadedFileInvalidParamException"
+    }
+  ]
+}

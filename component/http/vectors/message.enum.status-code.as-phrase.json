@@ -1,0 +1,316 @@
+{
+  "operation": "http.message.enum.status-code.as-phrase",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "phrase-for-100",
+      "input": 100,
+      "expect": "Continue"
+    },
+    {
+      "id": "phrase-for-101",
+      "input": 101,
+      "expect": "Switching Protocols"
+    },
+    {
+      "id": "phrase-for-102",
+      "input": 102,
+      "expect": "Processing"
+    },
+    {
+      "id": "phrase-for-103",
+      "input": 103,
+      "expect": "Early Hints"
+    },
+    {
+      "id": "phrase-for-200",
+      "input": 200,
+      "expect": "OK"
+    },
+    {
+      "id": "phrase-for-201",
+      "input": 201,
+      "expect": "Created"
+    },
+    {
+      "id": "phrase-for-202",
+      "input": 202,
+      "expect": "Accepted"
+    },
+    {
+      "id": "phrase-for-203",
+      "input": 203,
+      "expect": "Non-Authoritative Information"
+    },
+    {
+      "id": "phrase-for-204",
+      "input": 204,
+      "expect": "No Content"
+    },
+    {
+      "id": "phrase-for-205",
+      "input": 205,
+      "expect": "Reset Content"
+    },
+    {
+      "id": "phrase-for-206",
+      "input": 206,
+      "expect": "Partial Content"
+    },
+    {
+      "id": "phrase-for-207",
+      "input": 207,
+      "expect": "Multi-Status"
+    },
+    {
+      "id": "phrase-for-208",
+      "input": 208,
+      "expect": "Already Reported"
+    },
+    {
+      "id": "phrase-for-226",
+      "input": 226,
+      "expect": "IM Used"
+    },
+    {
+      "id": "phrase-for-300",
+      "input": 300,
+      "expect": "Multiple Choices"
+    },
+    {
+      "id": "phrase-for-301",
+      "input": 301,
+      "expect": "Moved Permanently"
+    },
+    {
+      "id": "phrase-for-302",
+      "input": 302,
+      "expect": "Found"
+    },
+    {
+      "id": "phrase-for-303",
+      "input": 303,
+      "expect": "See Other"
+    },
+    {
+      "id": "phrase-for-304",
+      "input": 304,
+      "expect": "Not Modified"
+    },
+    {
+      "id": "phrase-for-305",
+      "input": 305,
+      "expect": "Use Proxy"
+    },
+    {
+      "id": "phrase-for-307",
+      "input": 307,
+      "expect": "Temporary Redirect"
+    },
+    {
+      "id": "phrase-for-308",
+      "input": 308,
+      "expect": "Permanent Redirect"
+    },
+    {
+      "id": "phrase-for-400",
+      "input": 400,
+      "expect": "Bad Request"
+    },
+    {
+      "id": "phrase-for-401",
+      "input": 401,
+      "expect": "Unauthorized"
+    },
+    {
+      "id": "phrase-for-402",
+      "input": 402,
+      "expect": "Payment Required"
+    },
+    {
+      "id": "phrase-for-403",
+      "input": 403,
+      "expect": "Forbidden"
+    },
+    {
+      "id": "phrase-for-404",
+      "input": 404,
+      "expect": "Not Found"
+    },
+    {
+      "id": "phrase-for-405",
+      "input": 405,
+      "expect": "Method Not Allowed"
+    },
+    {
+      "id": "phrase-for-406",
+      "input": 406,
+      "expect": "Not Acceptable"
+    },
+    {
+      "id": "phrase-for-407",
+      "input": 407,
+      "expect": "Proxy Authentication Required"
+    },
+    {
+      "id": "phrase-for-408",
+      "input": 408,
+      "expect": "Request Timeout"
+    },
+    {
+      "id": "phrase-for-409",
+      "input": 409,
+      "expect": "Conflict"
+    },
+    {
+      "id": "phrase-for-410",
+      "input": 410,
+      "expect": "Gone"
+    },
+    {
+      "id": "phrase-for-411",
+      "input": 411,
+      "expect": "Length Required"
+    },
+    {
+      "id": "phrase-for-412",
+      "input": 412,
+      "expect": "Precondition Failed"
+    },
+    {
+      "id": "phrase-for-413",
+      "input": 413,
+      "expect": "Payload Too Large"
+    },
+    {
+      "id": "phrase-for-414",
+      "input": 414,
+      "expect": "URI Too Long"
+    },
+    {
+      "id": "phrase-for-415",
+      "input": 415,
+      "expect": "Unsupported Media Type"
+    },
+    {
+      "id": "phrase-for-416",
+      "input": 416,
+      "expect": "Range Not Satisfiable"
+    },
+    {
+      "id": "phrase-for-417",
+      "input": 417,
+      "expect": "Expectation Failed"
+    },
+    {
+      "id": "phrase-for-418",
+      "input": 418,
+      "expect": "I Am A Teapot"
+    },
+    {
+      "id": "phrase-for-421",
+      "input": 421,
+      "expect": "Misdirected Request"
+    },
+    {
+      "id": "phrase-for-422",
+      "input": 422,
+      "expect": "Unprocessable Entity"
+    },
+    {
+      "id": "phrase-for-423",
+      "input": 423,
+      "expect": "Locked"
+    },
+    {
+      "id": "phrase-for-424",
+      "input": 424,
+      "expect": "Failed Dependency"
+    },
+    {
+      "id": "phrase-for-425",
+      "input": 425,
+      "expect": "Too Early"
+    },
+    {
+      "id": "phrase-for-426",
+      "input": 426,
+      "expect": "Upgrade Required"
+    },
+    {
+      "id": "phrase-for-428",
+      "input": 428,
+      "expect": "Precondition Required"
+    },
+    {
+      "id": "phrase-for-429",
+      "input": 429,
+      "expect": "Too Many Requests"
+    },
+    {
+      "id": "phrase-for-431",
+      "input": 431,
+      "expect": "Request Header Fields Too Large"
+    },
+    {
+      "id": "phrase-for-451",
+      "input": 451,
+      "expect": "Unavailable For Legal Reasons"
+    },
+    {
+      "id": "phrase-for-500",
+      "input": 500,
+      "expect": "Internal Server Error"
+    },
+    {
+      "id": "phrase-for-501",
+      "input": 501,
+      "expect": "Not Implemented"
+    },
+    {
+      "id": "phrase-for-502",
+      "input": 502,
+      "expect": "Bad Gateway"
+    },
+    {
+      "id": "phrase-for-503",
+      "input": 503,
+      "expect": "Service Unavailable"
+    },
+    {
+      "id": "phrase-for-504",
+      "input": 504,
+      "expect": "Gateway Timeout"
+    },
+    {
+      "id": "phrase-for-505",
+      "input": 505,
+      "expect": "HTTP Version Not Supported"
+    },
+    {
+      "id": "phrase-for-506",
+      "input": 506,
+      "expect": "Variant Also Negotiates"
+    },
+    {
+      "id": "phrase-for-507",
+      "input": 507,
+      "expect": "Insufficient Storage"
+    },
+    {
+      "id": "phrase-for-508",
+      "input": 508,
+      "expect": "Loop Detected"
+    },
+    {
+      "id": "phrase-for-510",
+      "input": 510,
+      "expect": "Not Extended"
+    },
+    {
+      "id": "phrase-for-511",
+      "input": 511,
+      "expect": "Network Authentication Required"
+    }
+  ]
+}

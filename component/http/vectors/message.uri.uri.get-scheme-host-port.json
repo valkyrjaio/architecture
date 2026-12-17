@@ -1,0 +1,81 @@
+{
+  "operation": "http.message.uri.uri.get-scheme-host-port",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "host-only",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "https-with-the-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": "https://www.example.com"
+    },
+    {
+      "id": "http-with-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": "http://www.example.com"
+    },
+    {
+      "id": "https-with-a-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "username",
+        "password": "password",
+        "host": "example.com",
+        "port": 9090,
+        "path": "/path",
+        "query": "arg=value",
+        "fragment": "anchor"
+      },
+      "expect": "https://example.com:9090"
+    },
+    {
+      "id": "https-with-a-lowercased-host-and-a-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": "frag"
+      },
+      "expect": "https://example.com:8080"
+    },
+    {
+      "id": "no-scheme-with-a-port",
+      "input": {
+        "host": "h",
+        "port": 8080
+      },
+      "expect": "h:8080"
+    },
+    {
+      "id": "http-with-no-host",
+      "input": {
+        "scheme": "http"
+      },
+      "expect": ""
+    },
+    {
+      "id": "http-with-port-8080",
+      "input": {
+        "scheme": "http",
+        "host": "h",
+        "port": 8080
+      },
+      "expect": "http://h:8080"
+    }
+  ]
+}

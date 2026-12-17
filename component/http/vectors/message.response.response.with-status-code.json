@@ -1,0 +1,54 @@
+{
+  "operation": "http.message.response.response.with-status-code",
+  "returns": {
+    "status": "int",
+    "reason": "string"
+  },
+  "cases": [
+    {
+      "id": "status-change-swaps-the-reason-phrase",
+      "input": {
+        "status": 200,
+        "newStatus": 226
+      },
+      "expect": {
+        "status": 226,
+        "reason": "IM Used"
+      }
+    },
+    {
+      "id": "status-change-to-created",
+      "input": {
+        "status": 200,
+        "newStatus": 201
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created"
+      }
+    },
+    {
+      "id": "status-change-to-not-found",
+      "input": {
+        "status": 200,
+        "newStatus": 404
+      },
+      "expect": {
+        "status": 404,
+        "reason": "Not Found"
+      }
+    },
+    {
+      "id": "status-change-replaces-a-custom-reason-phrase",
+      "input": {
+        "status": 201,
+        "reason": "Custom",
+        "newStatus": 202
+      },
+      "expect": {
+        "status": 202,
+        "reason": "Accepted"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "operation": "http.message.uri.uri.get-authority",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "host-only",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "https-with-the-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "http-with-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "no-host-is-an-empty-authority",
+      "input": {
+        "path": "/path"
+      },
+      "expect": ""
+    },
+    {
+      "id": "empty-uri-is-an-empty-authority",
+      "input": {},
+      "expect": ""
+    },
+    {
+      "id": "user-info-host-and-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "username",
+        "password": "password",
+        "host": "example.com",
+        "port": 9090,
+        "path": "/path",
+        "query": "arg=value",
+        "fragment": "anchor"
+      },
+      "expect": "username:password@example.com:9090"
+    },
+    {
+      "id": "user-info-lowercased-host-and-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": "frag"
+      },
+      "expect": "user:pass@example.com:8080"
+    },
+    {
+      "id": "https-with-an-explicit-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "host",
+        "port": 443
+      },
+      "expect": "host"
+    },
+    {
+      "id": "user-info-and-the-default-port",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com"
+      },
+      "expect": "user:pass@example.com"
+    },
+    {
+      "id": "http-with-a-non-standard-port",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 8080
+      },
+      "expect": "example.com:8080"
+    },
+    {
+      "id": "user-info-and-a-port-without-a-host",
+      "input": {
+        "scheme": "http",
+        "username": "user",
+        "port": 8080
+      },
+      "expect": ""
+    }
+  ]
+}

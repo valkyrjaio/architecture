@@ -1,0 +1,289 @@
+{
+  "operation": "http.message.uri.uri.construct",
+  "returns": {
+    "scheme": "string",
+    "username": "string",
+    "password": "string",
+    "userInfo": "string",
+    "host": "string",
+    "port": "int",
+    "hasPort": "bool",
+    "path": "string",
+    "query": "string",
+    "fragment": "string"
+  },
+  "cases": [
+    {
+      "id": "no-arguments-is-an-empty-uri",
+      "input": {},
+      "expect": {
+        "scheme": "",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "",
+        "port": 0,
+        "hasPort": false,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "path-only",
+      "input": {
+        "path": "/path"
+      },
+      "expect": {
+        "scheme": "",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "",
+        "port": 0,
+        "hasPort": false,
+        "path": "/path",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "https-takes-the-default-port-and-lowercases-the-host",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com",
+        "port": 0,
+        "path": "/path",
+        "query": "a=1",
+        "fragment": "frag"
+      },
+      "expect": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "userInfo": "user:pass",
+        "host": "example.com",
+        "port": 0,
+        "hasPort": true,
+        "path": "/path",
+        "query": "a=1",
+        "fragment": "frag"
+      }
+    },
+    {
+      "id": "https-with-a-non-standard-port",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "host": "Example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": "frag"
+      },
+      "expect": {
+        "scheme": "https",
+        "username": "user",
+        "password": "pass",
+        "userInfo": "user:pass",
+        "host": "example.com",
+        "port": 8080,
+        "hasPort": true,
+        "path": "/path",
+        "query": "q=1",
+        "fragment": "frag"
+      }
+    },
+    {
+      "id": "http-with-a-non-standard-port",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 8080,
+        "path": "/path",
+        "query": "a=1",
+        "fragment": "frag"
+      },
+      "expect": {
+        "scheme": "http",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "example.com",
+        "port": 8080,
+        "hasPort": true,
+        "path": "/path",
+        "query": "a=1",
+        "fragment": "frag"
+      }
+    },
+    {
+      "id": "https-with-an-explicit-default-port-hides-the-port",
+      "input": {
+        "scheme": "https",
+        "host": "host",
+        "port": 443
+      },
+      "expect": {
+        "scheme": "https",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "host",
+        "port": 0,
+        "hasPort": true,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "http-with-no-port-takes-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "host"
+      },
+      "expect": {
+        "scheme": "http",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "host",
+        "port": 0,
+        "hasPort": true,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "no-scheme-and-no-port-has-no-port",
+      "input": {
+        "host": "h"
+      },
+      "expect": {
+        "scheme": "",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "h",
+        "port": 0,
+        "hasPort": false,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "no-scheme-with-port-80-shows-the-port",
+      "input": {
+        "host": "example.com",
+        "port": 80
+      },
+      "expect": {
+        "scheme": "",
+        "username": "",
+        "password": "",
+        "userInfo": "",
+        "host": "example.com",
+        "port": 80,
+        "hasPort": true,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "encodes-every-component-and-keeps-the-raw-password",
+      "input": {
+        "scheme": "https",
+        "username": "user",
+        "password": "p@ss",
+        "host": "EXAMPLE.com",
+        "path": "/a b",
+        "query": "q=1 2",
+        "fragment": "f g"
+      },
+      "expect": {
+        "scheme": "https",
+        "username": "user",
+        "password": "p@ss",
+        "userInfo": "user:p%40ss",
+        "host": "example.com",
+        "port": 0,
+        "hasPort": true,
+        "path": "/a%20b",
+        "query": "q=1%202",
+        "fragment": "f%20g"
+      }
+    },
+    {
+      "id": "encodes-the-user-info-and-keeps-the-raw-username",
+      "input": {
+        "scheme": "http",
+        "username": "user name",
+        "password": "p@ss",
+        "host": "example.com"
+      },
+      "expect": {
+        "scheme": "http",
+        "username": "user name",
+        "password": "p@ss",
+        "userInfo": "user%20name:p%40ss",
+        "host": "example.com",
+        "port": 0,
+        "hasPort": true,
+        "path": "",
+        "query": "",
+        "fragment": ""
+      }
+    },
+    {
+      "id": "port-one-above-the-tcp-range",
+      "input": {
+        "port": 65536
+      },
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-above-the-tcp-range",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 70000
+      },
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "negative-port",
+      "input": {
+        "port": -1
+      },
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "path-with-a-query-string",
+      "input": {
+        "path": "/path?query=test"
+      },
+      "throws": "HttpUriInvalidPathException"
+    },
+    {
+      "id": "path-with-a-fragment",
+      "input": {
+        "path": "/path#anchor"
+      },
+      "throws": "HttpUriInvalidPathException"
+    },
+    {
+      "id": "query-with-a-fragment",
+      "input": {
+        "query": "a=1#b"
+      },
+      "throws": "HttpUriInvalidQueryException"
+    }
+  ]
+}

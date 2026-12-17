@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-scheme",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "uppercase-https",
+      "input": "HTTPS",
+      "expect": "https"
+    },
+    {
+      "id": "uppercase-http",
+      "input": "HTTP",
+      "expect": "http"
+    },
+    {
+      "id": "uppercase-http-with-a-colon",
+      "input": "HTTP:",
+      "expect": "http"
+    },
+    {
+      "id": "https-with-a-colon",
+      "input": "https:",
+      "expect": "https"
+    },
+    {
+      "id": "https-with-a-colon-and-slashes",
+      "input": "https://",
+      "expect": "https"
+    },
+    {
+      "id": "plain-http",
+      "input": "http",
+      "expect": "http"
+    },
+    {
+      "id": "plain-https",
+      "input": "https",
+      "expect": "https"
+    },
+    {
+      "id": "empty-scheme",
+      "input": "",
+      "expect": ""
+    }
+  ]
+}

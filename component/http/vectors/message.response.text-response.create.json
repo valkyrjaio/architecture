@@ -1,0 +1,41 @@
+{
+  "operation": "http.message.response.text-response.create",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "text-create-with-no-arguments",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "text-create-writes-content-and-status",
+      "input": {
+        "content": "hi",
+        "status": 201
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": "hi"
+      }
+    }
+  ]
+}

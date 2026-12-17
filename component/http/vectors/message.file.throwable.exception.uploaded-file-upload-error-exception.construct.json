@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.file.throwable.exception.uploaded-file-upload-error-exception.construct",
+  "returns": "string (the exception message)",
+  "cases": [
+    {
+      "id": "the-ini-size-error-has-its-message",
+      "input": "INI_SIZE",
+      "expect": "The uploaded file exceeds the upload_max_filesize directive in php.ini"
+    },
+    {
+      "id": "the-form-size-error-has-its-message",
+      "input": "FORM_SIZE",
+      "expect": "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form"
+    },
+    {
+      "id": "the-partial-error-has-its-message",
+      "input": "PARTIAL",
+      "expect": "The uploaded file was only partially uploaded"
+    },
+    {
+      "id": "the-no-file-error-has-its-message",
+      "input": "NO_FILE",
+      "expect": "No file was uploaded"
+    },
+    {
+      "id": "the-no-tmp-dir-error-has-its-message",
+      "input": "NO_TMP_DIR",
+      "expect": "Missing a temporary folder"
+    },
+    {
+      "id": "the-cant-write-error-has-its-message",
+      "input": "CANT_WRITE",
+      "expect": "Failed to write file to disk"
+    },
+    {
+      "id": "the-extension-error-has-its-message",
+      "input": "EXTENSION",
+      "expect": "A PHP extension stopped the file upload"
+    },
+    {
+      "id": "the-ok-code-is-not-an-upload-error",
+      "input": "OK",
+      "throws": "UploadedFileInvalidUploadErrorException"
+    }
+  ]
+}

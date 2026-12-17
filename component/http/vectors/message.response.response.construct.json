@@ -1,0 +1,180 @@
+{
+  "operation": "http.message.response.response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "default-response-is-an-empty-200",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-100-sets-the-continue-reason-phrase",
+      "input": {
+        "status": 100
+      },
+      "expect": {
+        "status": 100,
+        "reason": "Continue",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-200-sets-the-ok-reason-phrase",
+      "input": {
+        "status": 200
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-201-sets-the-created-reason-phrase",
+      "input": {
+        "status": 201
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-204-sets-the-no-content-reason-phrase",
+      "input": {
+        "status": 204
+      },
+      "expect": {
+        "status": 204,
+        "reason": "No Content",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-301-sets-the-moved-permanently-reason-phrase",
+      "input": {
+        "status": 301
+      },
+      "expect": {
+        "status": 301,
+        "reason": "Moved Permanently",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-304-sets-the-not-modified-reason-phrase",
+      "input": {
+        "status": 304
+      },
+      "expect": {
+        "status": 304,
+        "reason": "Not Modified",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-401-sets-the-unauthorized-reason-phrase",
+      "input": {
+        "status": 401
+      },
+      "expect": {
+        "status": 401,
+        "reason": "Unauthorized",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-404-sets-the-not-found-reason-phrase",
+      "input": {
+        "status": 404
+      },
+      "expect": {
+        "status": 404,
+        "reason": "Not Found",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "status-500-sets-the-internal-server-error-reason-phrase",
+      "input": {
+        "status": 500
+      },
+      "expect": {
+        "status": 500,
+        "reason": "Internal Server Error",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "headers-round-trip-under-normalized-names",
+      "input": {
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          },
+          {
+            "name": "Cache-Control",
+            "values": ["no-cache", "no-store"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/json"],
+          "cache-control": ["no-cache", "no-store"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "body-round-trips-unchanged",
+      "input": {
+        "body": "{\"ok\":true}",
+        "status": 200
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {},
+        "body": "{\"ok\":true}"
+      }
+    }
+  ]
+}

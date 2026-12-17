@@ -1,0 +1,67 @@
+{
+  "operation": "http.message.header.value.cookie.construct",
+  "returns": {
+    "name": "string",
+    "value": "string",
+    "expire": "int",
+    "path": "string",
+    "domain": "string",
+    "secure": "boolean",
+    "httpOnly": "boolean",
+    "raw": "boolean",
+    "sameSite": "string",
+    "maxAge": "int"
+  },
+  "cases": [
+    {
+      "id": "name-only-takes-the-defaults",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test"
+        }
+      },
+      "expect": {
+        "name": "test",
+        "value": "",
+        "expire": 0,
+        "path": "/",
+        "domain": "",
+        "secure": false,
+        "httpOnly": true,
+        "raw": false,
+        "sameSite": "lax",
+        "maxAge": 0
+      }
+    },
+    {
+      "id": "every-attribute-set",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "sid",
+          "value": "v",
+          "expire": 1734554175,
+          "path": "/app",
+          "domain": "example.com",
+          "secure": true,
+          "httpOnly": false,
+          "raw": true,
+          "sameSite": "strict"
+        }
+      },
+      "expect": {
+        "name": "sid",
+        "value": "v",
+        "expire": 1734554175,
+        "path": "/app",
+        "domain": "example.com",
+        "secure": true,
+        "httpOnly": false,
+        "raw": true,
+        "sameSite": "strict",
+        "maxAge": 1000
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "operation": "http.message.uri.uri.is-secure",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "https-is-secure",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "http-is-not-secure",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "no-scheme-is-not-secure",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "empty-uri-is-not-secure",
+      "input": {},
+      "expect": false
+    }
+  ]
+}

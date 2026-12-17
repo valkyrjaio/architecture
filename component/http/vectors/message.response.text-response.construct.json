@@ -1,0 +1,68 @@
+{
+  "operation": "http.message.response.text-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "text-response-sets-the-text-content-type",
+      "input": {
+        "text": "test",
+        "headers": [
+          {
+            "name": "Random-Header",
+            "values": ["test"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "random-header": ["test"],
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": "test"
+      }
+    },
+    {
+      "id": "text-response-replaces-a-caller-content-type",
+      "input": {
+        "text": "test",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": "test"
+      }
+    },
+    {
+      "id": "text-response-defaults-to-an-empty-body",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": ""
+      }
+    }
+  ]
+}

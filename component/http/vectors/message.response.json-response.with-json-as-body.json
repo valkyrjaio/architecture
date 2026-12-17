@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.response.json-response.with-json-as-body",
+  "returns": {
+    "body": "string",
+    "json": "map"
+  },
+  "cases": [
+    {
+      "id": "new-data-replaces-the-body",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "newData": {
+          "updated": true
+        }
+      },
+      "expect": {
+        "body": "{\"updated\":true}",
+        "json": {
+          "updated": true
+        }
+      }
+    }
+  ]
+}

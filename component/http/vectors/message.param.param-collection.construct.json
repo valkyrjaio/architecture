@@ -1,0 +1,83 @@
+{
+  "operation": "http.message.param.param-collection.construct",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "no-params",
+      "input": {},
+      "expect": {}
+    },
+    {
+      "id": "string-params",
+      "input": {
+        "key": "value",
+        "another": "test"
+      },
+      "expect": {
+        "key": "value",
+        "another": "test"
+      }
+    },
+    {
+      "id": "integer-params",
+      "input": {
+        "count": 42,
+        "total": 100
+      },
+      "expect": {
+        "count": 42,
+        "total": 100
+      }
+    },
+    {
+      "id": "float-params",
+      "input": {
+        "price": 9.99,
+        "tax": 0.08
+      },
+      "expect": {
+        "price": 9.99,
+        "tax": 0.08
+      }
+    },
+    {
+      "id": "boolean-params",
+      "input": {
+        "active": true,
+        "deleted": false
+      },
+      "expect": {
+        "active": true,
+        "deleted": false
+      }
+    },
+    {
+      "id": "mixed-scalar-params",
+      "input": {
+        "name": "test",
+        "count": 5,
+        "rate": 3.14,
+        "active": true
+      },
+      "expect": {
+        "name": "test",
+        "count": 5,
+        "rate": 3.14,
+        "active": true
+      }
+    },
+    {
+      "id": "nested-collection",
+      "input": {
+        "nested": {
+          "inner": "value"
+        }
+      },
+      "expect": {
+        "nested": {
+          "inner": "value"
+        }
+      }
+    }
+  ]
+}

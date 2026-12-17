@@ -1,0 +1,112 @@
+{
+  "operation": "http.message.uri.uri.with-scheme",
+  "returns": {
+    "scheme": "string",
+    "port": "int",
+    "hasPort": "bool"
+  },
+  "cases": [
+    {
+      "id": "https-on-a-uri-with-no-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "https"
+      },
+      "expect": {
+        "scheme": "https",
+        "port": 0,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "http-on-a-uri-with-no-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "http"
+      },
+      "expect": {
+        "scheme": "http",
+        "port": 0,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "empty-scheme-on-a-uri-with-no-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": ""
+      },
+      "expect": {
+        "scheme": "",
+        "port": 0,
+        "hasPort": false
+      }
+    },
+    {
+      "id": "https-keeps-an-explicit-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com",
+          "port": 8000
+        },
+        "value": "https"
+      },
+      "expect": {
+        "scheme": "https",
+        "port": 8000,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "https-keeps-an-explicit-port-from-http",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "h",
+          "port": 8080
+        },
+        "value": "https"
+      },
+      "expect": {
+        "scheme": "https",
+        "port": 8080,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "https-on-a-path-only-uri",
+      "input": {
+        "uri": {
+          "path": "/path"
+        },
+        "value": "https"
+      },
+      "expect": {
+        "scheme": "https",
+        "port": 0,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "https-replaces-the-default-http-port",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": "https"
+      },
+      "expect": {
+        "scheme": "https",
+        "port": 0,
+        "hasPort": true
+      }
+    }
+  ]
+}

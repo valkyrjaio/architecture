@@ -1,0 +1,35 @@
+{
+  "operation": "http.message.param.param-collection.from-array",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "flat-data",
+      "input": {
+        "key": "value",
+        "num": 42
+      },
+      "expect": {
+        "key": "value",
+        "num": 42
+      }
+    },
+    {
+      "id": "nested-data-becomes-a-nested-collection",
+      "input": {
+        "nested": {
+          "inner": "value"
+        }
+      },
+      "expect": {
+        "nested": {
+          "inner": "value"
+        }
+      }
+    },
+    {
+      "id": "no-data",
+      "input": {},
+      "expect": {}
+    }
+  ]
+}
