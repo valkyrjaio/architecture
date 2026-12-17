@@ -375,15 +375,16 @@ bag.
 
 Each parameter collection answers the same questions:
 
-| Method         | Returns                             |
-| -------------- | ----------------------------------- |
-| `has`          | whether a key holds a value         |
-| `get`          | the value under a key               |
-| `getAll`       | every value                         |
-| `getOnly`      | the values under the keys you name  |
-| `getAllExcept` | every value but the keys you name   |
-| `with`         | a copy holding the values you pass  |
-| `withAdded`    | a copy holding those values as well |
+| Method         | Returns                                            |
+| -------------- | -------------------------------------------------- |
+| `has`          | whether a key holds a value                        |
+| `get`          | the first value under a key                        |
+| `getValues`    | every value under a key, in order                  |
+| `getAll`       | every key, with its value or values                |
+| `getOnly`      | the keys you name, with their values               |
+| `getAllExcept` | every key but the ones you name, with their values |
+| `with`         | a copy holding the values you pass                 |
+| `withAdded`    | a copy with those values added                     |
 
 ```text
 page  = request.getQueryParams().get("page")
@@ -394,8 +395,22 @@ method = request.getMethod()      // a RequestMethod value
 path   = request.getUri().getPath()
 ```
 
-`get` returns a nested collection where the value is itself a set of values, so
-a reader never reaches into a bare map.
+**The query, the form and the cookies map each name to a list of values.** A
+name is a literal string, so `filter[tag]` names one parameter, and a name can
+repeat. `get` returns the first value, `getValues` returns every value in order,
+and `withAdded` appends a value rather than replacing the name:
+
+```text
+// ?id=42&id=43&filter[tag]=a
+first = request.getQueryParams().get("id")             // "42"
+ids   = request.getQueryParams().getValues("id")       // ["42", "43"]
+tag   = request.getQueryParams().get("filter[tag]")    // "a"
+```
+
+The server parameters, the attributes and parsed JSON hold one value for each
+name, so `withAdded` replaces a name they hold already. Parsed JSON keeps its
+tree, so its `get` returns a nested collection for an object or an array, and a
+reader never reaches into a bare map.
 
 ### The request kinds
 
@@ -421,6 +436,12 @@ auth = request.getHeaders().getHeaderLine(HeaderName.AUTHORIZATION)
 
 An uploaded file reports its own error state. Check the state before you read
 the file, because a failed upload has no contents.
+
+Several files can share one name. `get` returns the first file of a name, and
+`getValues` returns every file of the name, in order.
+
+`get` throws for a name the request holds no file for, so check `has` first
+when the file is optional.
 
 ```text
 file = request.getUploadedFiles().get("avatar")
