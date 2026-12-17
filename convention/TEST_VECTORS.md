@@ -60,12 +60,24 @@ the cases:
 ```json
 {
   "operation": "http.message.header.header.from-value",
-  "returns": { "name": "string", "values": "list<string>" },
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
   "cases": [
     {
       "id": "value-keeps-every-colon-after-the-first",
       "input": "Host: a:80",
-      "expect": { "name": "Host", "values": ["a:80"] }
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["a:80"],
+        "headerLine": "a:80",
+        "string": "Host: a:80"
+      }
     }
   ]
 }
