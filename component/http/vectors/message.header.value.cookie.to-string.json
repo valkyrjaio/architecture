@@ -24,7 +24,7 @@
       "expect": "test=foo; path=/; httponly; samesite=lax"
     },
     {
-      "id": "past-expiry-writes-expires-and-max-age",
+      "id": "past-expiry-writes-expires-and-no-max-age",
       "input": {
         "now": 1734553175,
         "cookie": {
