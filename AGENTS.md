@@ -547,7 +547,8 @@ the branch needs no prompt). Per change:
 4. **Ask whether to add the `claude-review` label**, and add it only if the user
    says so. See **Asking for a review** below.
 5. **Open a PR** — after confirmation — with its **base set to that same target
-   branch** and the PR template filled out (see below).
+   branch** and the PR template filled out (see below). Open a labeled pull
+   request as a draft. See **Asking for a review** below.
 
 Keep each branch and PR small and atomic — one focused change per PR.
 
@@ -679,8 +680,8 @@ that triggers it. The trigger listens for `opened`, `ready_for_review`,
 Warning: `gh pr create --label` adds the label after the pull request opens.
 The `opened` event can arrive without the label, and the review then skips.
 
-Open the pull request as a draft, add the label, and then mark it ready. The
-`ready_for_review` event carries the label, so the review runs once:
+Open the pull request as a draft. Add the label. Then mark the pull request
+ready. The `ready_for_review` event carries the label, so the review runs once:
 
 ```bash
 gh pr create --draft --base 26.x --title "…" --body-file …
@@ -688,7 +689,8 @@ gh pr edit 123 --add-label claude-review
 gh pr ready 123
 ```
 
-A label added to a pull request that is already open is read on the next push.
+A label added to a pull request that is already open is read on the next push,
+or when a draft is marked ready.
 To start a review before then, close the pull request and reopen it:
 
 ```bash
