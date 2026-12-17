@@ -20,12 +20,15 @@ How one port spells that rule lives in that port, next to the code.
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | the per-port deltas, one directory per language         |
 
-Each component's directory holds two files:
+Each component's directory holds two files, and two directories when the
+component has test vectors:
 
-| File        | Is                                                                            |
+| Entry       | Is                                                                            |
 | ----------- | ----------------------------------------------------------------------------- |
 | `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port implements |
 | `README.md` | the master copy of that component's README, which every port carries          |
+| `vectors/`  | the test vectors every port consumes, one file per operation                  |
+| `fixtures/` | the file inputs the vectors name                                              |
 
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
@@ -162,6 +165,7 @@ those two READMEs in its own shape.
 | [`COMMENTS.md`](convention/COMMENTS.md)                       | what a comment may state                    |
 | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                 |
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                  |
+| [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes           |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches             |
 | [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and transforms |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |

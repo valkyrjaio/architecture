@@ -904,8 +904,10 @@ The repository holds three document directories:
 | `language/`   | the per-port deltas, one directory per language         |
 
 A component's directory holds two files. `<NAME>.md` is the contract. `README.md`
-is the master copy of that component's README, which every port carries. "How it
-is organized" in the repository [`README.md`](README.md) covers both.
+is the master copy of that component's README, which every port carries. A
+component with test vectors also holds `vectors/` and `fixtures/`, which
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) defines. "How it is organized"
+in the repository [`README.md`](README.md) covers each entry.
 
 A contract carries no code example, because an example in one language becomes
 the spelling a port copies instead of the contract it must satisfy. The examples
