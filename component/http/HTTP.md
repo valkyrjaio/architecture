@@ -440,21 +440,22 @@ request. A port that has no struct subcomponent has a gap.
 
 ## Permitted variation
 
-| Variation                                | Reason                                                                                                        |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| the stream's backing                     | the language has seekable synchronous I/O or not                                                              |
-| the compiled route pattern's form        | each regular-expression engine takes its own form                                                             |
-| a standard-interface wrapper             | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
-| an `Attribute` routing subcomponent      | only a language with attributes declares that way                                                             |
-| a nested view of a form collection       | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
-| the names and values of a multipart body | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
+| Variation                                                               | Reason                                                                                                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| the stream's backing                                                    | the language has seekable synchronous I/O or not                                                              |
+| the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
+| a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
+| an `Attribute` routing subcomponent                                     | only a language with attributes declares that way                                                             |
+| a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
+| the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 
 A port that ships a wrapper for its ecosystem's standard keeps it **beside** the
 native type and never in place of it. The native type is what the framework
 passes; the wrapper exists for a third-party library.
 
-A nested view of a form collection follows the same rule. The flat collection is
-what the framework passes, and the view builds a tree from the bracket names for
-an application that wants one.
+A nested view follows the same rule. A port can ship one for the query, the
+form, the cookies and the uploaded files, which are the collections that map a
+name to a list. The flat collection is what the framework passes, and the view
+builds a tree from the bracket names for an application that wants one.
 
 Nothing else varies.
