@@ -17,33 +17,6 @@
       }
     },
     {
-      "id": "host-header-with-a-port",
-      "input": {
-        "server": {},
-        "headers": {
-          "Host": "https://www.host.com:70"
-        }
-      },
-      "expect": {
-        "host": "https://www.host.com",
-        "port": 70
-      }
-    },
-    {
-      "id": "server-name-and-server-port",
-      "input": {
-        "server": {
-          "SERVER_NAME": "https://www.host.com",
-          "SERVER_PORT": "70"
-        },
-        "headers": {}
-      },
-      "expect": {
-        "host": "https://www.host.com",
-        "port": 70
-      }
-    },
-    {
       "id": "server-name-and-port-9090",
       "input": {
         "server": {

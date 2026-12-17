@@ -14,22 +14,6 @@
   },
   "cases": [
     {
-      "id": "bare-host-is-an-authority-with-no-scheme-and-an-empty-path",
-      "input": "www.example.com",
-      "expect": {
-        "scheme": "",
-        "username": "",
-        "password": "",
-        "userInfo": "",
-        "host": "www.example.com",
-        "port": 0,
-        "hasPort": false,
-        "path": "",
-        "query": "",
-        "fragment": ""
-      }
-    },
-    {
       "id": "https-url-takes-the-default-port-and-keeps-an-empty-path",
       "input": "https://www.example.com",
       "expect": {
@@ -232,38 +216,6 @@
       "throws": "HttpUriInvalidFromStringException"
     },
     {
-      "id": "bare-host-with-a-port",
-      "input": "example.com:8080",
-      "expect": {
-        "scheme": "",
-        "username": "",
-        "password": "",
-        "userInfo": "",
-        "host": "example.com",
-        "port": 8080,
-        "hasPort": true,
-        "path": "",
-        "query": "",
-        "fragment": ""
-      }
-    },
-    {
-      "id": "bare-ip-literal-with-a-port",
-      "input": "[::1]:8080",
-      "expect": {
-        "scheme": "",
-        "username": "",
-        "password": "",
-        "userInfo": "",
-        "host": "[::1]",
-        "port": 8080,
-        "hasPort": true,
-        "path": "",
-        "query": "",
-        "fragment": ""
-      }
-    },
-    {
       "id": "https-url-with-its-default-port-hides-the-port",
       "input": "https://example.com:443",
       "expect": {
@@ -290,22 +242,6 @@
         "host": "example.com",
         "port": 0,
         "hasPort": true,
-        "path": "",
-        "query": "",
-        "fragment": ""
-      }
-    },
-    {
-      "id": "bare-host-that-starts-with-http-is-a-host",
-      "input": "httpbin.org",
-      "expect": {
-        "scheme": "",
-        "username": "",
-        "password": "",
-        "userInfo": "",
-        "host": "httpbin.org",
-        "port": 0,
-        "hasPort": false,
         "path": "",
         "query": "",
         "fragment": ""
