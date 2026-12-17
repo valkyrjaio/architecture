@@ -7,7 +7,7 @@
   },
   "cases": [
     {
-      "id": "https-on-a-uri-with-no-port-takes-the-default-port",
+      "id": "https-on-a-uri-with-no-port-reports-port-zero-and-has-a-port",
       "input": {
         "uri": {
           "host": "www.example.com"
@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "http-on-a-uri-with-no-port-takes-the-default-port",
+      "id": "http-on-a-uri-with-no-port-reports-port-zero-and-has-a-port",
       "input": {
         "uri": {
           "host": "www.example.com"
@@ -80,7 +80,7 @@
       }
     },
     {
-      "id": "https-on-a-path-only-uri-takes-the-default-port",
+      "id": "https-on-a-path-only-uri-reports-port-zero-and-has-a-port",
       "input": {
         "uri": {
           "path": "/path"
