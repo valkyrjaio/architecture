@@ -1,8 +1,6 @@
 {
   "operation": "http.message.response.response.without-cookie",
-  "returns": {
-    "headers": "map<string, list<string>>"
-  },
+  "returns": "map<string, list<string>>",
   "cases": [
     {
       "id": "removed-cookie-is-sent-expired-with-a-delete-value",
@@ -15,7 +13,7 @@
       },
       "expect": {
         "set-cookie": [
-          "foo=delete; expires=Tue, 19 Dec 2023 20:19:34 GMT; max-age=-31536001; path=/; httponly; samesite=lax"
+          "foo=delete; expires=Tue, 19 Dec 2023 20:19:34 GMT; path=/; httponly; samesite=lax"
         ]
       }
     }

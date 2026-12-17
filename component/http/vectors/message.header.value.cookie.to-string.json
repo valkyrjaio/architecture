@@ -33,7 +33,7 @@
           "expire": 10
         }
       },
-      "expect": "test=test; expires=Thu, 01 Jan 1970 00:00:10 GMT; max-age=-1734553165; path=/; httponly; samesite=lax"
+      "expect": "test=test; expires=Thu, 01 Jan 1970 00:00:10 GMT; path=/; httponly; samesite=lax"
     },
     {
       "id": "future-expiry-writes-expires-and-max-age",

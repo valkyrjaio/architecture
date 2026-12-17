@@ -11,7 +11,7 @@
           "value": "foo"
         }
       },
-      "expect": "test=delete; expires=Tue, 19 Dec 2023 20:19:34 GMT; max-age=-31536001; path=/; httponly; samesite=lax"
+      "expect": "test=delete; expires=Tue, 19 Dec 2023 20:19:34 GMT; path=/; httponly; samesite=lax"
     }
   ]
 }
