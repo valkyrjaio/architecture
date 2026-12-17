@@ -100,14 +100,17 @@ The rules:
 - **A case id never changes.** A port can refer to the id in a commit message.
 - **`expect` holds neutral data only**: a string, a number, a boolean, null, a
   list, or a map. No value names a type of one language.
-- **`throws` names the canonical throwable**, by the naming rules in
-  [`THROWABLES.md`](THROWABLES.md). A port matches the name after the
-  transformation that [`PORTS.md`](PORTS.md) permits.
+- **`throws` names the throwable that the ports share.** A port matches the
+  name after the transformation that [`PORTS.md`](PORTS.md) permits. A shared
+  name that breaks the naming rules in [`THROWABLES.md`](THROWABLES.md) stays in
+  the vector, and the name goes to the audit of the component's contracts. The
+  rename then changes the vector and every port together.
 - **`returns` states the projection** from the result to neutral data. It is a
   type when `expect` is one value, such as `"bool"` or `"list<string>"`, and
   `"null"` when the operation returns nothing. It is a map of field to type when
   `expect` is a map of named fields. The test of each port reads each field
-  through the getter that the field names.
+  through the getter that the field names. `returns` is for the author of a
+  test, so a note can follow the type. No loader parses `returns`.
 
 ### Constructors, partial results, and sequences
 
@@ -175,8 +178,10 @@ defines the representation, the case states only the outcome:
 }
 ```
 
-A case with `"fails": true` passes when the operation reports a failure in the
-port's own way. A projection reduces the same result to a boolean, such as
+A case with `"fails": true` passes when the operation throws, or, in a language
+that returns an error instead, when the operation returns one. A test does not
+read a returned value as a failure. A projection reduces a result that is not a
+failure to a boolean instead, such as
 `"failed": true`. Each use of an outcome records a difference between the
 ports, and the record goes to the audit of the component's contracts.
 
@@ -202,8 +207,11 @@ public function testFromValueVectors(array $case): void
         $header = Header::fromValue((string) $input);
 
         return [
-            'name'   => $header->getName(),
-            'values' => array_map(strval(...), $header->getValues()),
+            'name'           => $header->getName(),
+            'normalizedName' => $header->getNormalizedName(),
+            'values'         => array_map(strval(...), $header->getValues()),
+            'headerLine'     => $header->getHeaderLine(),
+            'string'         => (string) $header,
         ];
     });
 }
