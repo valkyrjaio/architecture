@@ -45,7 +45,7 @@
       }
     },
     {
-      "id": "new-parsed-json-on-a-default-request",
+      "id": "new-parsed-json-is-set-on-a-default-request",
       "input": {
         "parsedJson": {
           "b": 2

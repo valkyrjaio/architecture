@@ -3,22 +3,22 @@
   "returns": "null",
   "cases": [
     {
-      "id": "empty-query",
+      "id": "an-empty-query-is-valid",
       "input": "",
       "expect": null
     },
     {
-      "id": "one-pair",
+      "id": "one-pair-is-a-valid-query",
       "input": "key=value",
       "expect": null
     },
     {
-      "id": "two-pairs",
+      "id": "two-pairs-are-a-valid-query",
       "input": "key1=value1&key2=value2",
       "expect": null
     },
     {
-      "id": "query-with-a-fragment",
+      "id": "a-query-with-a-fragment-is-rejected",
       "input": "query=value#fragment",
       "throws": "HttpUriInvalidQueryException"
     }

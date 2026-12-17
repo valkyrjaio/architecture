@@ -94,7 +94,7 @@
       "expect": [3, null, "", 0]
     },
     {
-      "id": "read-of-a-negative-length-on-an-empty-stream",
+      "id": "read-of-a-negative-length-on-an-empty-stream-is-rejected",
       "input": {
         "steps": [
           {
@@ -106,7 +106,7 @@
       "throws": "HttpStreamInvalidLengthException"
     },
     {
-      "id": "read-of-a-negative-length-on-a-stream-with-content",
+      "id": "read-of-a-negative-length-on-a-stream-with-content-is-rejected",
       "input": {
         "steps": [
           {
@@ -140,7 +140,7 @@
       "throws": "HttpStreamInvalidLengthException"
     },
     {
-      "id": "read-on-a-write-only-stream",
+      "id": "read-on-a-write-only-stream-is-rejected",
       "input": {
         "mode": "w",
         "steps": [

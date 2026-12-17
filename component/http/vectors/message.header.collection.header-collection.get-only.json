@@ -3,7 +3,7 @@
   "returns": "map<string, {name: string, headerLine: string}> keyed by normalized name",
   "cases": [
     {
-      "id": "named-header",
+      "id": "a-named-header-is-returned",
       "input": {
         "headers": [
           {

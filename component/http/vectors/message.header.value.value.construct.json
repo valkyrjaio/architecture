@@ -6,7 +6,7 @@
   },
   "cases": [
     {
-      "id": "one-component",
+      "id": "one-component-is-the-whole-string",
       "input": ["test"],
       "expect": {
         "components": ["test"],
@@ -14,7 +14,7 @@
       }
     },
     {
-      "id": "two-components",
+      "id": "two-components-join-with-a-semicolon-and-a-space",
       "input": ["test2", "test3"],
       "expect": {
         "components": ["test2", "test3"],

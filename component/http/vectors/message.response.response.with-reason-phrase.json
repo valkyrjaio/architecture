@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "custom-phrase-on-a-changed-status",
+      "id": "a-custom-phrase-is-kept-on-a-changed-status",
       "input": {
         "status": 201,
         "reason": "pie"

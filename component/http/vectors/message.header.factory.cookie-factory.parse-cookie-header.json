@@ -3,14 +3,14 @@
   "returns": "map<string, string>",
   "cases": [
     {
-      "id": "one-cookie",
+      "id": "one-cookie-parses-into-one-pair",
       "input": "test=foo",
       "expect": {
         "test": "foo"
       }
     },
     {
-      "id": "two-cookies",
+      "id": "two-cookies-parse-into-two-pairs",
       "input": "test=foo; test2=bar",
       "expect": {
         "test": "foo",
@@ -42,7 +42,7 @@
       "expect": {}
     },
     {
-      "id": "empty-value",
+      "id": "an-empty-value-is-kept",
       "input": "a=",
       "expect": {
         "a": ""
@@ -56,7 +56,7 @@
       }
     },
     {
-      "id": "empty-header",
+      "id": "an-empty-header-holds-no-cookie",
       "input": "",
       "expect": {}
     }

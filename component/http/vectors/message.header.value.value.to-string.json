@@ -60,7 +60,7 @@
       "expect": ""
     },
     {
-      "id": "component-with-token-and-text",
+      "id": "a-component-with-a-token-and-text-writes-token-equals-text",
       "input": [
         {
           "token": "key",

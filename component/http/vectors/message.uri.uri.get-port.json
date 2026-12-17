@@ -3,14 +3,14 @@
   "returns": "int",
   "cases": [
     {
-      "id": "no-scheme-and-no-port",
+      "id": "no-scheme-and-no-port-return-zero",
       "input": {
         "host": "www.example.com"
       },
       "expect": 0
     },
     {
-      "id": "https-with-the-default-port",
+      "id": "https-with-the-default-port-returns-zero",
       "input": {
         "scheme": "https",
         "host": "www.example.com"
@@ -18,7 +18,7 @@
       "expect": 0
     },
     {
-      "id": "http-with-the-default-port",
+      "id": "http-with-the-default-port-returns-zero",
       "input": {
         "scheme": "http",
         "host": "www.example.com"
@@ -26,7 +26,7 @@
       "expect": 0
     },
     {
-      "id": "non-standard-port",
+      "id": "a-non-standard-port-is-returned",
       "input": {
         "scheme": "https",
         "username": "username",
@@ -40,7 +40,7 @@
       "expect": 9090
     },
     {
-      "id": "no-scheme-with-port-80",
+      "id": "port-80-without-a-scheme-is-returned",
       "input": {
         "host": "www.example.com",
         "port": 80
@@ -48,7 +48,7 @@
       "expect": 80
     },
     {
-      "id": "no-scheme-with-port-90",
+      "id": "port-90-without-a-scheme-is-returned",
       "input": {
         "host": "www.example.com",
         "port": 90
@@ -56,7 +56,7 @@
       "expect": 90
     },
     {
-      "id": "https-with-port-443",
+      "id": "https-with-port-443-returns-zero",
       "input": {
         "scheme": "https",
         "host": "www.example.com",
@@ -65,7 +65,7 @@
       "expect": 0
     },
     {
-      "id": "http-with-port-80",
+      "id": "http-with-port-80-returns-zero",
       "input": {
         "scheme": "http",
         "host": "www.example.com",
@@ -74,7 +74,7 @@
       "expect": 0
     },
     {
-      "id": "no-scheme-and-no-host-with-a-port",
+      "id": "a-port-without-a-scheme-or-a-host-is-returned",
       "input": {
         "path": "/path",
         "port": 9090

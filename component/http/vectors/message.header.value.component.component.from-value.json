@@ -7,7 +7,7 @@
   },
   "cases": [
     {
-      "id": "empty-input",
+      "id": "an-empty-input-makes-an-empty-component",
       "input": "",
       "expect": {
         "token": "",
@@ -16,7 +16,7 @@
       }
     },
     {
-      "id": "token-only",
+      "id": "a-token-alone-parses-into-the-token",
       "input": "token",
       "expect": {
         "token": "token",
@@ -25,7 +25,7 @@
       }
     },
     {
-      "id": "token-and-text",
+      "id": "a-token-and-text-split-on-the-equals-sign",
       "input": "token=text",
       "expect": {
         "token": "token",

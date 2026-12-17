@@ -194,7 +194,7 @@
       "expect": [2, 2]
     },
     {
-      "id": "write-on-a-read-only-stream",
+      "id": "write-on-a-read-only-stream-is-rejected",
       "input": {
         "mode": "r",
         "steps": [

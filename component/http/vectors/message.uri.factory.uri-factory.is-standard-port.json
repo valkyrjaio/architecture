@@ -3,7 +3,7 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "no-scheme-with-a-host-and-no-port",
+      "id": "no-scheme-with-a-host-and-no-port-is-standard",
       "input": {
         "scheme": "",
         "host": "example.com",
@@ -12,7 +12,7 @@
       "expect": true
     },
     {
-      "id": "no-scheme-with-a-host-and-a-negative-port",
+      "id": "no-scheme-with-a-host-and-a-negative-port-is-standard",
       "input": {
         "scheme": "",
         "host": "example.com",
@@ -21,7 +21,7 @@
       "expect": true
     },
     {
-      "id": "no-scheme-and-no-host",
+      "id": "no-scheme-and-no-host-is-not-standard",
       "input": {
         "scheme": "",
         "host": "",
@@ -30,7 +30,7 @@
       "expect": false
     },
     {
-      "id": "no-scheme-no-host-and-a-negative-port",
+      "id": "no-scheme-no-host-and-a-negative-port-is-not-standard",
       "input": {
         "scheme": "",
         "host": "",
@@ -39,7 +39,7 @@
       "expect": false
     },
     {
-      "id": "http-with-port-80",
+      "id": "http-with-port-80-is-standard",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -48,7 +48,7 @@
       "expect": true
     },
     {
-      "id": "http-with-a-non-standard-port",
+      "id": "http-with-a-non-standard-port-is-not-standard",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -57,7 +57,7 @@
       "expect": false
     },
     {
-      "id": "http-with-no-port",
+      "id": "http-with-no-port-is-standard",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -66,7 +66,7 @@
       "expect": true
     },
     {
-      "id": "http-with-a-negative-port",
+      "id": "http-with-a-negative-port-is-standard",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -75,7 +75,7 @@
       "expect": true
     },
     {
-      "id": "https-with-port-443",
+      "id": "https-with-port-443-is-standard",
       "input": {
         "scheme": "https",
         "host": "example.com",
@@ -84,7 +84,7 @@
       "expect": true
     },
     {
-      "id": "https-with-a-non-standard-port",
+      "id": "https-with-a-non-standard-port-is-not-standard",
       "input": {
         "scheme": "https",
         "host": "example.com",
@@ -93,7 +93,7 @@
       "expect": false
     },
     {
-      "id": "http-with-no-host-and-no-port",
+      "id": "http-with-no-host-and-no-port-is-standard",
       "input": {
         "scheme": "http",
         "host": "",
@@ -102,7 +102,7 @@
       "expect": true
     },
     {
-      "id": "https-with-no-host-and-no-port",
+      "id": "https-with-no-host-and-no-port-is-standard",
       "input": {
         "scheme": "https",
         "host": "",
@@ -111,7 +111,7 @@
       "expect": true
     },
     {
-      "id": "http-with-no-host-and-a-negative-port",
+      "id": "http-with-no-host-and-a-negative-port-is-standard",
       "input": {
         "scheme": "http",
         "host": "",
@@ -120,7 +120,7 @@
       "expect": true
     },
     {
-      "id": "https-with-no-host-and-a-negative-port",
+      "id": "https-with-no-host-and-a-negative-port-is-standard",
       "input": {
         "scheme": "https",
         "host": "",
@@ -129,7 +129,7 @@
       "expect": true
     },
     {
-      "id": "http-with-no-host-and-port-80",
+      "id": "http-with-no-host-and-port-80-is-standard",
       "input": {
         "scheme": "http",
         "host": "",

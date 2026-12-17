@@ -3,7 +3,7 @@
   "returns": "list<[key, clientFilename]> in collection order",
   "cases": [
     {
-      "id": "get-all-except-one-key",
+      "id": "excluding-one-key-returns-the-other-files",
       "input": {
         "files": {
           "avatar": {
@@ -19,7 +19,7 @@
       "expect": [["document", "d.pdf"]]
     },
     {
-      "id": "get-all-except-several-keys",
+      "id": "excluding-several-keys-returns-the-other-files",
       "input": {
         "files": {
           "a": {

@@ -3,12 +3,12 @@
   "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
   "cases": [
     {
-      "id": "no-params",
+      "id": "no-params-make-an-empty-collection",
       "input": {},
       "expect": {}
     },
     {
-      "id": "string-params",
+      "id": "string-params-are-kept",
       "input": {
         "key": "value",
         "another": "test"
@@ -19,7 +19,7 @@
       }
     },
     {
-      "id": "integer-params",
+      "id": "integer-params-are-kept",
       "input": {
         "count": 42,
         "total": 100
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "float-params",
+      "id": "float-params-are-kept",
       "input": {
         "price": 9.99,
         "tax": 0.08
@@ -41,7 +41,7 @@
       }
     },
     {
-      "id": "boolean-params",
+      "id": "boolean-params-are-kept",
       "input": {
         "active": true,
         "deleted": false
@@ -52,7 +52,7 @@
       }
     },
     {
-      "id": "mixed-scalar-params",
+      "id": "mixed-scalar-params-are-kept",
       "input": {
         "name": "test",
         "count": 5,
@@ -67,7 +67,7 @@
       }
     },
     {
-      "id": "nested-collection",
+      "id": "a-nested-collection-is-kept",
       "input": {
         "nested": {
           "inner": "value"

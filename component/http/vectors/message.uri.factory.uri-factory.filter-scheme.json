@@ -3,42 +3,42 @@
   "returns": "string",
   "cases": [
     {
-      "id": "uppercase-https",
+      "id": "an-uppercase-https-scheme-becomes-https",
       "input": "HTTPS",
       "expect": "https"
     },
     {
-      "id": "uppercase-http",
+      "id": "an-uppercase-http-scheme-becomes-http",
       "input": "HTTP",
       "expect": "http"
     },
     {
-      "id": "uppercase-http-with-a-colon",
+      "id": "an-uppercase-http-scheme-with-a-colon-becomes-http",
       "input": "HTTP:",
       "expect": "http"
     },
     {
-      "id": "https-with-a-colon",
+      "id": "an-https-scheme-with-a-colon-becomes-https",
       "input": "https:",
       "expect": "https"
     },
     {
-      "id": "https-with-a-colon-and-slashes",
+      "id": "an-https-scheme-with-a-colon-and-slashes-becomes-https",
       "input": "https://",
       "expect": "https"
     },
     {
-      "id": "plain-http",
+      "id": "a-plain-http-scheme-is-unchanged",
       "input": "http",
       "expect": "http"
     },
     {
-      "id": "plain-https",
+      "id": "a-plain-https-scheme-is-unchanged",
       "input": "https",
       "expect": "https"
     },
     {
-      "id": "empty-scheme",
+      "id": "an-empty-scheme-stays-empty",
       "input": "",
       "expect": ""
     }

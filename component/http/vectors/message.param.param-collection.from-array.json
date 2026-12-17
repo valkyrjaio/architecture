@@ -3,7 +3,7 @@
   "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
   "cases": [
     {
-      "id": "flat-data",
+      "id": "flat-data-becomes-flat-params",
       "input": {
         "key": "value",
         "num": 42
@@ -27,7 +27,7 @@
       }
     },
     {
-      "id": "no-data",
+      "id": "no-data-makes-an-empty-collection",
       "input": {},
       "expect": {}
     }

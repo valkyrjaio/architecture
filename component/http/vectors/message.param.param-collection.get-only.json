@@ -3,7 +3,7 @@
   "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
   "cases": [
     {
-      "id": "named-keys",
+      "id": "named-keys-return-their-params",
       "input": {
         "params": {
           "a": "one",

@@ -3,247 +3,247 @@
   "returns": "string",
   "cases": [
     {
-      "id": "accept-is-accept",
+      "id": "the-accept-constant-is-written-accept",
       "input": "ACCEPT",
       "expect": "Accept"
     },
     {
-      "id": "accept-charset",
+      "id": "the-accept-charset-constant-is-written-accept-charset",
       "input": "ACCEPT_CHARSET",
       "expect": "Accept-Charset"
     },
     {
-      "id": "accept-encoding",
+      "id": "the-accept-encoding-constant-is-written-accept-encoding",
       "input": "ACCEPT_ENCODING",
       "expect": "Accept-Encoding"
     },
     {
-      "id": "accept-language",
+      "id": "the-accept-language-constant-is-written-accept-language",
       "input": "ACCEPT_LANGUAGE",
       "expect": "Accept-Language"
     },
     {
-      "id": "accept-ranges",
+      "id": "the-accept-ranges-constant-is-written-accept-ranges",
       "input": "ACCEPT_RANGES",
       "expect": "Accept-Ranges"
     },
     {
-      "id": "age-is-age",
+      "id": "the-age-constant-is-written-age",
       "input": "AGE",
       "expect": "Age"
     },
     {
-      "id": "allow-is-allow",
+      "id": "the-allow-constant-is-written-allow",
       "input": "ALLOW",
       "expect": "Allow"
     },
     {
-      "id": "authorization-is-authorization",
+      "id": "the-authorization-constant-is-written-authorization",
       "input": "AUTHORIZATION",
       "expect": "Authorization"
     },
     {
-      "id": "cache-control",
+      "id": "the-cache-control-constant-is-written-cache-control",
       "input": "CACHE_CONTROL",
       "expect": "Cache-Control"
     },
     {
-      "id": "connection-is-connection",
+      "id": "the-connection-constant-is-written-connection",
       "input": "CONNECTION",
       "expect": "Connection"
     },
     {
-      "id": "content-encoding",
+      "id": "the-content-encoding-constant-is-written-content-encoding",
       "input": "CONTENT_ENCODING",
       "expect": "Content-Encoding"
     },
     {
-      "id": "content-language",
+      "id": "the-content-language-constant-is-written-content-language",
       "input": "CONTENT_LANGUAGE",
       "expect": "Content-Language"
     },
     {
-      "id": "content-length",
+      "id": "the-content-length-constant-is-written-content-length",
       "input": "CONTENT_LENGTH",
       "expect": "Content-Length"
     },
     {
-      "id": "content-location",
+      "id": "the-content-location-constant-is-written-content-location",
       "input": "CONTENT_LOCATION",
       "expect": "Content-Location"
     },
     {
-      "id": "content-md5",
+      "id": "the-content-md5-constant-is-written-content-md5",
       "input": "CONTENT_MD5",
       "expect": "Content-MD5"
     },
     {
-      "id": "content-range",
+      "id": "the-content-range-constant-is-written-content-range",
       "input": "CONTENT_RANGE",
       "expect": "Content-Range"
     },
     {
-      "id": "content-type",
+      "id": "the-content-type-constant-is-written-content-type",
       "input": "CONTENT_TYPE",
       "expect": "Content-Type"
     },
     {
-      "id": "date-is-date",
+      "id": "the-date-constant-is-written-date",
       "input": "DATE",
       "expect": "Date"
     },
     {
-      "id": "expect-is-expect",
+      "id": "the-expect-constant-is-written-expect",
       "input": "EXPECT",
       "expect": "Expect"
     },
     {
-      "id": "expires-is-expires",
+      "id": "the-expires-constant-is-written-expires",
       "input": "EXPIRES",
       "expect": "Expires"
     },
     {
-      "id": "e-tag",
+      "id": "the-e-tag-constant-is-written-etag",
       "input": "E_TAG",
       "expect": "ETag"
     },
     {
-      "id": "from-is-from",
+      "id": "the-from-constant-is-written-from",
       "input": "FROM",
       "expect": "From"
     },
     {
-      "id": "host-is-host",
+      "id": "the-host-constant-is-written-host",
       "input": "HOST",
       "expect": "Host"
     },
     {
-      "id": "if-match",
+      "id": "the-if-match-constant-is-written-if-match",
       "input": "IF_MATCH",
       "expect": "If-Match"
     },
     {
-      "id": "if-modified-since",
+      "id": "the-if-modified-since-constant-is-written-if-modified-since",
       "input": "IF_MODIFIED_SINCE",
       "expect": "If-Modified-Since"
     },
     {
-      "id": "if-none-match",
+      "id": "the-if-none-match-constant-is-written-if-none-match",
       "input": "IF_NONE_MATCH",
       "expect": "If-None-Match"
     },
     {
-      "id": "if-range",
+      "id": "the-if-range-constant-is-written-if-range",
       "input": "IF_RANGE",
       "expect": "If-Range"
     },
     {
-      "id": "if-unmodified-since",
+      "id": "the-if-unmodified-since-constant-is-written-if-unmodified-since",
       "input": "IF_UNMODIFIED_SINCE",
       "expect": "If-Unmodified-Since"
     },
     {
-      "id": "last-modified",
+      "id": "the-last-modified-constant-is-written-last-modified",
       "input": "LAST_MODIFIED",
       "expect": "Last-Modified"
     },
     {
-      "id": "location-is-location",
+      "id": "the-location-constant-is-written-location",
       "input": "LOCATION",
       "expect": "Location"
     },
     {
-      "id": "max-forwards",
+      "id": "the-max-forwards-constant-is-written-max-forwards",
       "input": "MAX_FORWARDS",
       "expect": "Max-Forwards"
     },
     {
-      "id": "pragma-is-pragma",
+      "id": "the-pragma-constant-is-written-pragma",
       "input": "PRAGMA",
       "expect": "Pragma"
     },
     {
-      "id": "proxy-authenticate",
+      "id": "the-proxy-authenticate-constant-is-written-proxy-authenticate",
       "input": "PROXY_AUTHENTICATE",
       "expect": "Proxy-Authenticate"
     },
     {
-      "id": "proxy-authorization",
+      "id": "the-proxy-authorization-constant-is-written-proxy-authorization",
       "input": "PROXY_AUTHORIZATION",
       "expect": "Proxy-Authorization"
     },
     {
-      "id": "range-is-range",
+      "id": "the-range-constant-is-written-range",
       "input": "RANGE",
       "expect": "Range"
     },
     {
-      "id": "referer-is-referer",
+      "id": "the-referer-constant-is-written-referer",
       "input": "REFERER",
       "expect": "Referer"
     },
     {
-      "id": "retry-after",
+      "id": "the-retry-after-constant-is-written-retry-after",
       "input": "RETRY_AFTER",
       "expect": "Retry-After"
     },
     {
-      "id": "server-is-server",
+      "id": "the-server-constant-is-written-server",
       "input": "SERVER",
       "expect": "Server"
     },
     {
-      "id": "set-cookie",
+      "id": "the-set-cookie-constant-is-written-set-cookie",
       "input": "SET_COOKIE",
       "expect": "Set-Cookie"
     },
     {
-      "id": "te-is-te",
+      "id": "the-te-constant-is-written-te",
       "input": "TE",
       "expect": "TE"
     },
     {
-      "id": "trailer-is-trailer",
+      "id": "the-trailer-constant-is-written-trailer",
       "input": "TRAILER",
       "expect": "Trailer"
     },
     {
-      "id": "transfer-encoding",
+      "id": "the-transfer-encoding-constant-is-written-transfer-encoding",
       "input": "TRANSFER_ENCODING",
       "expect": "Transfer-Encoding"
     },
     {
-      "id": "upgrade-is-upgrade",
+      "id": "the-upgrade-constant-is-written-upgrade",
       "input": "UPGRADE",
       "expect": "Upgrade"
     },
     {
-      "id": "user-agent",
+      "id": "the-user-agent-constant-is-written-user-agent",
       "input": "USER_AGENT",
       "expect": "User-Agent"
     },
     {
-      "id": "vary-is-vary",
+      "id": "the-vary-constant-is-written-vary",
       "input": "VARY",
       "expect": "Vary"
     },
     {
-      "id": "via-is-via",
+      "id": "the-via-constant-is-written-via",
       "input": "VIA",
       "expect": "Via"
     },
     {
-      "id": "warning-is-warning",
+      "id": "the-warning-constant-is-written-warning",
       "input": "WARNING",
       "expect": "Warning"
     },
     {
-      "id": "www-authenticate",
+      "id": "the-www-authenticate-constant-is-written-www-authenticate",
       "input": "WWW_AUTHENTICATE",
       "expect": "WWW-Authenticate"
     },
     {
-      "id": "x-requested-with",
+      "id": "the-x-requested-with-constant-is-written-x-requested-with",
       "input": "X_REQUESTED_WITH",
       "expect": "X-Requested-With"
     }

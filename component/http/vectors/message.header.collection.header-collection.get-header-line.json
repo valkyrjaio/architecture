@@ -3,7 +3,7 @@
   "returns": "string",
   "cases": [
     {
-      "id": "present-header",
+      "id": "a-present-header-returns-its-line",
       "input": {
         "headers": [
           {

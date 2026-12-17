@@ -11,7 +11,7 @@
       "expect": "/test"
     },
     {
-      "id": "explicit-target-on-a-default-request",
+      "id": "an-explicit-target-is-set-on-a-default-request",
       "input": {
         "requestTarget": "/custom"
       },

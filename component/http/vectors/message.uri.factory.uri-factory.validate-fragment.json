@@ -3,17 +3,17 @@
   "returns": "null",
   "cases": [
     {
-      "id": "empty-fragment",
+      "id": "an-empty-fragment-is-valid",
       "input": "",
       "expect": null
     },
     {
-      "id": "plain-fragment",
+      "id": "a-plain-fragment-is-valid",
       "input": "section",
       "expect": null
     },
     {
-      "id": "fragment-with-special-characters",
+      "id": "a-fragment-with-special-characters-is-valid",
       "input": "section-with-special-chars!@#",
       "expect": null
     }

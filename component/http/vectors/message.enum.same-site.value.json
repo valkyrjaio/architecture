@@ -3,17 +3,17 @@
   "returns": "string",
   "cases": [
     {
-      "id": "none-is-none",
+      "id": "the-none-case-is-written-none",
       "input": "NONE",
       "expect": "none"
     },
     {
-      "id": "lax-is-lax",
+      "id": "the-lax-case-is-written-lax",
       "input": "LAX",
       "expect": "lax"
     },
     {
-      "id": "strict-is-strict",
+      "id": "the-strict-case-is-written-strict",
       "input": "STRICT",
       "expect": "strict"
     }

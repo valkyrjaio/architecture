@@ -3,14 +3,14 @@
   "returns": "string",
   "cases": [
     {
-      "id": "host-only",
+      "id": "a-host-alone-is-the-authority",
       "input": {
         "host": "www.example.com"
       },
       "expect": "www.example.com"
     },
     {
-      "id": "https-with-the-default-port",
+      "id": "https-with-the-default-port-omits-the-port",
       "input": {
         "scheme": "https",
         "host": "www.example.com"
@@ -18,7 +18,7 @@
       "expect": "www.example.com"
     },
     {
-      "id": "http-with-the-default-port",
+      "id": "http-with-the-default-port-omits-the-port",
       "input": {
         "scheme": "http",
         "host": "www.example.com"
@@ -38,7 +38,7 @@
       "expect": ""
     },
     {
-      "id": "user-info-host-and-non-standard-port",
+      "id": "user-info-a-host-and-a-non-standard-port-make-the-authority",
       "input": {
         "scheme": "https",
         "username": "username",
@@ -52,7 +52,7 @@
       "expect": "username:password@example.com:9090"
     },
     {
-      "id": "user-info-lowercased-host-and-non-standard-port",
+      "id": "the-authority-lowercases-the-host-and-keeps-the-user-info-and-port",
       "input": {
         "scheme": "https",
         "username": "user",
@@ -66,7 +66,7 @@
       "expect": "user:pass@example.com:8080"
     },
     {
-      "id": "https-with-an-explicit-default-port",
+      "id": "https-with-an-explicit-default-port-omits-the-port",
       "input": {
         "scheme": "https",
         "host": "host",
@@ -75,7 +75,7 @@
       "expect": "host"
     },
     {
-      "id": "user-info-and-the-default-port",
+      "id": "user-info-with-the-default-port-omits-the-port",
       "input": {
         "scheme": "https",
         "username": "user",
@@ -85,7 +85,7 @@
       "expect": "user:pass@example.com"
     },
     {
-      "id": "http-with-a-non-standard-port",
+      "id": "http-with-a-non-standard-port-keeps-the-port",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -94,7 +94,7 @@
       "expect": "example.com:8080"
     },
     {
-      "id": "user-info-and-a-port-without-a-host",
+      "id": "user-info-and-a-port-without-a-host-make-an-empty-authority",
       "input": {
         "scheme": "http",
         "username": "user",

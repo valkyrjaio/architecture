@@ -3,7 +3,7 @@
   "returns": "scalar | null | map (a nested collection projected with getAll)",
   "cases": [
     {
-      "id": "present-key",
+      "id": "a-present-key-returns-its-value",
       "input": {
         "params": {
           "title": "Hello"
@@ -13,7 +13,7 @@
       "expect": "Hello"
     },
     {
-      "id": "nested-collection",
+      "id": "a-nested-collection-is-returned-as-a-collection",
       "input": {
         "params": {
           "filter": {

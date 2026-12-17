@@ -10,7 +10,7 @@
   },
   "cases": [
     {
-      "id": "https-flag-server-name-port-path-query-and-fragment",
+      "id": "the-https-flag-and-every-server-value-build-the-uri",
       "input": {
         "server": {
           "HTTPS": "on",
@@ -72,7 +72,7 @@
       }
     },
     {
-      "id": "https-flag-on-with-server-name",
+      "id": "the-https-flag-on-sets-https",
       "input": {
         "server": {
           "HTTPS": "on",
@@ -127,7 +127,7 @@
       }
     },
     {
-      "id": "no-query-string-and-no-fragment",
+      "id": "no-query-string-and-no-fragment-leave-both-empty",
       "input": {
         "server": {
           "SERVER_NAME": "example.com",
@@ -145,7 +145,7 @@
       }
     },
     {
-      "id": "host-header-with-a-port-and-a-request-uri-with-a-query",
+      "id": "a-host-header-port-and-a-request-uri-query-are-split-out",
       "input": {
         "server": {
           "REQUEST_URI": "/path?q=1",

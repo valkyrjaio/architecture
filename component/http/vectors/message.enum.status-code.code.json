@@ -3,312 +3,312 @@
   "returns": "int",
   "cases": [
     {
-      "id": "code-of-continue",
+      "id": "the-continue-case-is-100",
       "input": "CONTINUE",
       "expect": 100
     },
     {
-      "id": "code-of-switching-protocols",
+      "id": "the-switching-protocols-case-is-101",
       "input": "SWITCHING_PROTOCOLS",
       "expect": 101
     },
     {
-      "id": "code-of-processing",
+      "id": "the-processing-case-is-102",
       "input": "PROCESSING",
       "expect": 102
     },
     {
-      "id": "code-of-early-hints",
+      "id": "the-early-hints-case-is-103",
       "input": "EARLY_HINTS",
       "expect": 103
     },
     {
-      "id": "code-of-ok",
+      "id": "the-ok-case-is-200",
       "input": "OK",
       "expect": 200
     },
     {
-      "id": "code-of-created",
+      "id": "the-created-case-is-201",
       "input": "CREATED",
       "expect": 201
     },
     {
-      "id": "code-of-accepted",
+      "id": "the-accepted-case-is-202",
       "input": "ACCEPTED",
       "expect": 202
     },
     {
-      "id": "code-of-non-authoritative-information",
+      "id": "the-non-authoritative-information-case-is-203",
       "input": "NON_AUTHORITATIVE_INFORMATION",
       "expect": 203
     },
     {
-      "id": "code-of-no-content",
+      "id": "the-no-content-case-is-204",
       "input": "NO_CONTENT",
       "expect": 204
     },
     {
-      "id": "code-of-reset-content",
+      "id": "the-reset-content-case-is-205",
       "input": "RESET_CONTENT",
       "expect": 205
     },
     {
-      "id": "code-of-partial-content",
+      "id": "the-partial-content-case-is-206",
       "input": "PARTIAL_CONTENT",
       "expect": 206
     },
     {
-      "id": "code-of-multi-status",
+      "id": "the-multi-status-case-is-207",
       "input": "MULTI_STATUS",
       "expect": 207
     },
     {
-      "id": "code-of-already-reported",
+      "id": "the-already-reported-case-is-208",
       "input": "ALREADY_REPORTED",
       "expect": 208
     },
     {
-      "id": "code-of-im-used",
+      "id": "the-im-used-case-is-226",
       "input": "IM_USED",
       "expect": 226
     },
     {
-      "id": "code-of-multiple-choices",
+      "id": "the-multiple-choices-case-is-300",
       "input": "MULTIPLE_CHOICES",
       "expect": 300
     },
     {
-      "id": "code-of-moved-permanently",
+      "id": "the-moved-permanently-case-is-301",
       "input": "MOVED_PERMANENTLY",
       "expect": 301
     },
     {
-      "id": "code-of-found",
+      "id": "the-found-case-is-302",
       "input": "FOUND",
       "expect": 302
     },
     {
-      "id": "code-of-see-other",
+      "id": "the-see-other-case-is-303",
       "input": "SEE_OTHER",
       "expect": 303
     },
     {
-      "id": "code-of-not-modified",
+      "id": "the-not-modified-case-is-304",
       "input": "NOT_MODIFIED",
       "expect": 304
     },
     {
-      "id": "code-of-use-proxy",
+      "id": "the-use-proxy-case-is-305",
       "input": "USE_PROXY",
       "expect": 305
     },
     {
-      "id": "code-of-temporary-redirect",
+      "id": "the-temporary-redirect-case-is-307",
       "input": "TEMPORARY_REDIRECT",
       "expect": 307
     },
     {
-      "id": "code-of-permanent-redirect",
+      "id": "the-permanent-redirect-case-is-308",
       "input": "PERMANENT_REDIRECT",
       "expect": 308
     },
     {
-      "id": "code-of-bad-request",
+      "id": "the-bad-request-case-is-400",
       "input": "BAD_REQUEST",
       "expect": 400
     },
     {
-      "id": "code-of-unauthorized",
+      "id": "the-unauthorized-case-is-401",
       "input": "UNAUTHORIZED",
       "expect": 401
     },
     {
-      "id": "code-of-payment-required",
+      "id": "the-payment-required-case-is-402",
       "input": "PAYMENT_REQUIRED",
       "expect": 402
     },
     {
-      "id": "code-of-forbidden",
+      "id": "the-forbidden-case-is-403",
       "input": "FORBIDDEN",
       "expect": 403
     },
     {
-      "id": "code-of-not-found",
+      "id": "the-not-found-case-is-404",
       "input": "NOT_FOUND",
       "expect": 404
     },
     {
-      "id": "code-of-method-not-allowed",
+      "id": "the-method-not-allowed-case-is-405",
       "input": "METHOD_NOT_ALLOWED",
       "expect": 405
     },
     {
-      "id": "code-of-not-acceptable",
+      "id": "the-not-acceptable-case-is-406",
       "input": "NOT_ACCEPTABLE",
       "expect": 406
     },
     {
-      "id": "code-of-proxy-authentication-required",
+      "id": "the-proxy-authentication-required-case-is-407",
       "input": "PROXY_AUTHENTICATION_REQUIRED",
       "expect": 407
     },
     {
-      "id": "code-of-request-timeout",
+      "id": "the-request-timeout-case-is-408",
       "input": "REQUEST_TIMEOUT",
       "expect": 408
     },
     {
-      "id": "code-of-conflict",
+      "id": "the-conflict-case-is-409",
       "input": "CONFLICT",
       "expect": 409
     },
     {
-      "id": "code-of-gone",
+      "id": "the-gone-case-is-410",
       "input": "GONE",
       "expect": 410
     },
     {
-      "id": "code-of-length-required",
+      "id": "the-length-required-case-is-411",
       "input": "LENGTH_REQUIRED",
       "expect": 411
     },
     {
-      "id": "code-of-precondition-failed",
+      "id": "the-precondition-failed-case-is-412",
       "input": "PRECONDITION_FAILED",
       "expect": 412
     },
     {
-      "id": "code-of-payload-too-large",
+      "id": "the-payload-too-large-case-is-413",
       "input": "PAYLOAD_TOO_LARGE",
       "expect": 413
     },
     {
-      "id": "code-of-uri-too-long",
+      "id": "the-uri-too-long-case-is-414",
       "input": "URI_TOO_LONG",
       "expect": 414
     },
     {
-      "id": "code-of-unsupported-media-type",
+      "id": "the-unsupported-media-type-case-is-415",
       "input": "UNSUPPORTED_MEDIA_TYPE",
       "expect": 415
     },
     {
-      "id": "code-of-range-not-satisfiable",
+      "id": "the-range-not-satisfiable-case-is-416",
       "input": "RANGE_NOT_SATISFIABLE",
       "expect": 416
     },
     {
-      "id": "code-of-expectation-failed",
+      "id": "the-expectation-failed-case-is-417",
       "input": "EXPECTATION_FAILED",
       "expect": 417
     },
     {
-      "id": "code-of-i-am-a-teapot",
+      "id": "the-i-am-a-teapot-case-is-418",
       "input": "I_AM_A_TEAPOT",
       "expect": 418
     },
     {
-      "id": "code-of-misdirected-request",
+      "id": "the-misdirected-request-case-is-421",
       "input": "MISDIRECTED_REQUEST",
       "expect": 421
     },
     {
-      "id": "code-of-unprocessable-entity",
+      "id": "the-unprocessable-entity-case-is-422",
       "input": "UNPROCESSABLE_ENTITY",
       "expect": 422
     },
     {
-      "id": "code-of-locked",
+      "id": "the-locked-case-is-423",
       "input": "LOCKED",
       "expect": 423
     },
     {
-      "id": "code-of-failed-dependency",
+      "id": "the-failed-dependency-case-is-424",
       "input": "FAILED_DEPENDENCY",
       "expect": 424
     },
     {
-      "id": "code-of-too-early",
+      "id": "the-too-early-case-is-425",
       "input": "TOO_EARLY",
       "expect": 425
     },
     {
-      "id": "code-of-upgrade-required",
+      "id": "the-upgrade-required-case-is-426",
       "input": "UPGRADE_REQUIRED",
       "expect": 426
     },
     {
-      "id": "code-of-precondition-required",
+      "id": "the-precondition-required-case-is-428",
       "input": "PRECONDITION_REQUIRED",
       "expect": 428
     },
     {
-      "id": "code-of-too-many-requests",
+      "id": "the-too-many-requests-case-is-429",
       "input": "TOO_MANY_REQUESTS",
       "expect": 429
     },
     {
-      "id": "code-of-request-header-fields-too-large",
+      "id": "the-request-header-fields-too-large-case-is-431",
       "input": "REQUEST_HEADER_FIELDS_TOO_LARGE",
       "expect": 431
     },
     {
-      "id": "code-of-unavailable-for-legal-reasons",
+      "id": "the-unavailable-for-legal-reasons-case-is-451",
       "input": "UNAVAILABLE_FOR_LEGAL_REASONS",
       "expect": 451
     },
     {
-      "id": "code-of-internal-server-error",
+      "id": "the-internal-server-error-case-is-500",
       "input": "INTERNAL_SERVER_ERROR",
       "expect": 500
     },
     {
-      "id": "code-of-not-implemented",
+      "id": "the-not-implemented-case-is-501",
       "input": "NOT_IMPLEMENTED",
       "expect": 501
     },
     {
-      "id": "code-of-bad-gateway",
+      "id": "the-bad-gateway-case-is-502",
       "input": "BAD_GATEWAY",
       "expect": 502
     },
     {
-      "id": "code-of-service-unavailable",
+      "id": "the-service-unavailable-case-is-503",
       "input": "SERVICE_UNAVAILABLE",
       "expect": 503
     },
     {
-      "id": "code-of-gateway-timeout",
+      "id": "the-gateway-timeout-case-is-504",
       "input": "GATEWAY_TIMEOUT",
       "expect": 504
     },
     {
-      "id": "code-of-http-version-not-supported",
+      "id": "the-http-version-not-supported-case-is-505",
       "input": "HTTP_VERSION_NOT_SUPPORTED",
       "expect": 505
     },
     {
-      "id": "code-of-variant-also-negotiates",
+      "id": "the-variant-also-negotiates-case-is-506",
       "input": "VARIANT_ALSO_NEGOTIATES",
       "expect": 506
     },
     {
-      "id": "code-of-insufficient-storage",
+      "id": "the-insufficient-storage-case-is-507",
       "input": "INSUFFICIENT_STORAGE",
       "expect": 507
     },
     {
-      "id": "code-of-loop-detected",
+      "id": "the-loop-detected-case-is-508",
       "input": "LOOP_DETECTED",
       "expect": 508
     },
     {
-      "id": "code-of-not-extended-obsoleted",
+      "id": "the-not-extended-obsoleted-case-is-510",
       "input": "NOT_EXTENDED_OBSOLETED",
       "expect": 510
     },
     {
-      "id": "code-of-network-authentication-required",
+      "id": "the-network-authentication-required-case-is-511",
       "input": "NETWORK_AUTHENTICATION_REQUIRED",
       "expect": 511
     }

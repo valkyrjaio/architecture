@@ -19,7 +19,7 @@
       "expect": "d.pdf"
     },
     {
-      "id": "get-of-a-missing-key",
+      "id": "a-missing-key-is-rejected",
       "input": {
         "files": {
           "avatar": {

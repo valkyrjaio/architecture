@@ -11,19 +11,19 @@
   },
   "cases": [
     {
-      "id": "neither-a-file-nor-a-stream-without-an-upload-error",
+      "id": "neither-a-file-nor-a-stream-without-an-upload-error-is-rejected",
       "input": {},
       "throws": "UploadedFileInvalidUploadedFileException"
     },
     {
-      "id": "neither-a-file-nor-a-stream-with-the-ok-error",
+      "id": "neither-a-file-nor-a-stream-with-the-ok-error-is-rejected",
       "input": {
         "error": "OK"
       },
       "throws": "UploadedFileInvalidUploadedFileException"
     },
     {
-      "id": "a-stream-with-every-field-set",
+      "id": "a-stream-with-every-field-set-reports-every-field",
       "input": {
         "stream": "data",
         "size": 4,
@@ -41,7 +41,7 @@
       }
     },
     {
-      "id": "a-file-path-with-every-field-set",
+      "id": "a-file-path-with-every-field-set-reports-every-field",
       "input": {
         "file": "/tmp/upload",
         "size": 42,

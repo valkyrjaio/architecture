@@ -106,7 +106,7 @@
       }
     },
     {
-      "id": "caller-host-header-with-an-empty-uri",
+      "id": "a-caller-host-header-is-kept-with-an-empty-uri",
       "input": {
         "headers": [
           {

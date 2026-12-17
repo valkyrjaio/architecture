@@ -3,7 +3,7 @@
   "returns": "list<[key, clientFilename]> in collection order",
   "cases": [
     {
-      "id": "get-only-one-key",
+      "id": "only-one-key-returns-that-file",
       "input": {
         "files": {
           "avatar": {
@@ -19,7 +19,7 @@
       "expect": [["avatar", "a.png"]]
     },
     {
-      "id": "get-only-several-keys",
+      "id": "only-several-keys-returns-those-files",
       "input": {
         "files": {
           "a": {

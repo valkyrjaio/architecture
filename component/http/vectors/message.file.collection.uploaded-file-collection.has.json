@@ -3,7 +3,7 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "has-a-present-key",
+      "id": "a-present-key-is-found",
       "input": {
         "files": {
           "avatar": {
@@ -19,7 +19,7 @@
       "expect": true
     },
     {
-      "id": "has-a-missing-key",
+      "id": "a-missing-key-is-not-found",
       "input": {
         "files": {
           "avatar": {
@@ -35,7 +35,7 @@
       "expect": false
     },
     {
-      "id": "has-on-an-empty-collection",
+      "id": "an-empty-collection-holds-no-key",
       "input": {
         "files": {},
         "call": "has",

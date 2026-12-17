@@ -9,7 +9,7 @@
   },
   "cases": [
     {
-      "id": "single-value",
+      "id": "one-value-is-the-header-line",
       "input": {
         "name": "Host",
         "values": ["test"]

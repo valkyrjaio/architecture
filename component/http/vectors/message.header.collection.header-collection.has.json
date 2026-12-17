@@ -3,7 +3,7 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "exact-name",
+      "id": "an-exact-name-is-found",
       "input": {
         "headers": [
           {
@@ -20,7 +20,7 @@
       "expect": true
     },
     {
-      "id": "lowercase-name",
+      "id": "a-lowercase-name-is-found",
       "input": {
         "headers": [
           {
@@ -37,7 +37,7 @@
       "expect": true
     },
     {
-      "id": "uppercase-name",
+      "id": "an-uppercase-name-is-found",
       "input": {
         "headers": [
           {
@@ -54,7 +54,7 @@
       "expect": true
     },
     {
-      "id": "missing-name",
+      "id": "a-missing-name-is-not-found",
       "input": {
         "headers": [
           {

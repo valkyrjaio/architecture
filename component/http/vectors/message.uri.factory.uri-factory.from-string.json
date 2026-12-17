@@ -62,7 +62,7 @@
       }
     },
     {
-      "id": "scheme-relative-url-with-a-path",
+      "id": "a-scheme-relative-url-with-a-path-keeps-the-path",
       "input": "//example.com/path",
       "expect": {
         "scheme": "",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "id": "https-url-with-every-part",
+      "id": "an-https-url-with-every-part-parses-every-part",
       "input": "https://username:password@example.com:9090/path?arg=value#anchor",
       "expect": {
         "scheme": "https",
@@ -94,7 +94,7 @@
       }
     },
     {
-      "id": "http-url-with-every-part-and-a-non-standard-port",
+      "id": "an-http-url-with-every-part-keeps-the-non-standard-port",
       "input": "http://user:pass@example.com:8080/path?q=1#frag",
       "expect": {
         "scheme": "http",
@@ -110,7 +110,7 @@
       }
     },
     {
-      "id": "user-info-with-only-a-username",
+      "id": "user-info-with-only-a-username-has-no-password",
       "input": "https://username@example.com",
       "expect": {
         "scheme": "https",
@@ -126,7 +126,7 @@
       }
     },
     {
-      "id": "user-info-with-only-a-username-and-a-root-path",
+      "id": "user-info-with-only-a-username-and-a-root-path-has-no-password",
       "input": "http://user@example.com/",
       "expect": {
         "scheme": "http",
@@ -142,7 +142,7 @@
       }
     },
     {
-      "id": "https-url-with-a-path",
+      "id": "an-https-url-with-a-path-keeps-the-path",
       "input": "https://host/path",
       "expect": {
         "scheme": "https",
@@ -158,7 +158,7 @@
       }
     },
     {
-      "id": "root-path-only",
+      "id": "a-root-path-alone-parses-into-a-path",
       "input": "/",
       "expect": {
         "scheme": "",
@@ -174,7 +174,7 @@
       }
     },
     {
-      "id": "absolute-path-only",
+      "id": "an-absolute-path-alone-parses-into-a-path",
       "input": "/path/to/thing",
       "expect": {
         "scheme": "",

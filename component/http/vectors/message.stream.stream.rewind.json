@@ -47,7 +47,7 @@
       "expect": [3, null, "ab", null, "abc"]
     },
     {
-      "id": "rewind-after-close",
+      "id": "rewind-after-close-is-rejected",
       "input": {
         "steps": [
           {

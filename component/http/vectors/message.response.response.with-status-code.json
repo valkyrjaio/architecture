@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "status-change-to-created",
+      "id": "status-change-to-201-sets-the-created-phrase",
       "input": {
         "status": 200,
         "newStatus": 201
@@ -28,7 +28,7 @@
       }
     },
     {
-      "id": "status-change-to-not-found",
+      "id": "status-change-to-404-sets-the-not-found-phrase",
       "input": {
         "status": 200,
         "newStatus": 404

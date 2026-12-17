@@ -3,37 +3,37 @@
   "returns": "null",
   "cases": [
     {
-      "id": "empty-path",
+      "id": "an-empty-path-is-valid",
       "input": "",
       "expect": null
     },
     {
-      "id": "root-path",
+      "id": "the-root-path-is-valid",
       "input": "/",
       "expect": null
     },
     {
-      "id": "absolute-path",
+      "id": "an-absolute-path-is-valid",
       "input": "/path",
       "expect": null
     },
     {
-      "id": "absolute-path-with-segments",
+      "id": "an-absolute-path-with-segments-is-valid",
       "input": "/path/to/resource",
       "expect": null
     },
     {
-      "id": "relative-path",
+      "id": "a-relative-path-is-valid",
       "input": "relative/path",
       "expect": null
     },
     {
-      "id": "path-with-a-query-string",
+      "id": "a-path-with-a-query-string-is-rejected",
       "input": "/path?query",
       "throws": "HttpUriInvalidPathException"
     },
     {
-      "id": "path-with-a-fragment",
+      "id": "a-path-with-a-fragment-is-rejected",
       "input": "/path#fragment",
       "throws": "HttpUriInvalidPathException"
     }

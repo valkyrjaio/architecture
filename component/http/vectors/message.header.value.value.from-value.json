@@ -6,7 +6,7 @@
   },
   "cases": [
     {
-      "id": "one-component",
+      "id": "one-component-parses-into-one-component",
       "input": "test",
       "expect": {
         "components": ["test"],
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "spaced-components",
+      "id": "spaced-components-parse-without-their-spaces",
       "input": "a; b; c",
       "expect": {
         "components": ["a", "b", "c"],

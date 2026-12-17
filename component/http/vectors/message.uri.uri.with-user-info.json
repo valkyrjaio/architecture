@@ -7,7 +7,7 @@
   },
   "cases": [
     {
-      "id": "username-and-password",
+      "id": "a-username-and-a-password-make-the-user-info",
       "input": {
         "uri": {
           "host": "www.example.com"
@@ -24,7 +24,7 @@
       }
     },
     {
-      "id": "another-username-and-password",
+      "id": "another-username-and-password-make-the-user-info",
       "input": {
         "uri": {
           "host": "www.example.com"
@@ -60,7 +60,7 @@
       }
     },
     {
-      "id": "username-without-a-password",
+      "id": "a-username-without-a-password-is-the-user-info",
       "input": {
         "uri": {},
         "value": {

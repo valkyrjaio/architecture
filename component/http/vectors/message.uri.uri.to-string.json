@@ -10,7 +10,7 @@
       "expect": "//www.example.com"
     },
     {
-      "id": "https-with-the-default-port",
+      "id": "https-with-the-default-port-omits-the-port",
       "input": {
         "scheme": "https",
         "host": "www.example.com"
@@ -18,7 +18,7 @@
       "expect": "https://www.example.com"
     },
     {
-      "id": "http-with-the-default-port",
+      "id": "http-with-the-default-port-omits-the-port",
       "input": {
         "scheme": "http",
         "host": "www.example.com"
@@ -26,7 +26,7 @@
       "expect": "http://www.example.com"
     },
     {
-      "id": "every-part",
+      "id": "every-part-is-written-in-order",
       "input": {
         "scheme": "https",
         "username": "username",
@@ -40,7 +40,7 @@
       "expect": "https://username:password@example.com:9090/path?arg=value#anchor"
     },
     {
-      "id": "host-and-root-path",
+      "id": "a-host-and-a-root-path-are-written-with-an-authority-prefix",
       "input": {
         "host": "www.example.com",
         "path": "/"
@@ -56,7 +56,7 @@
       "expect": "//www.example.com/test"
     },
     {
-      "id": "every-part-with-a-non-standard-port",
+      "id": "every-part-with-a-non-standard-port-is-written",
       "input": {
         "scheme": "https",
         "host": "example.com",
@@ -68,7 +68,7 @@
       "expect": "https://example.com:8080/path?key=value#section"
     },
     {
-      "id": "user-info-and-a-non-standard-port",
+      "id": "user-info-and-a-non-standard-port-are-written",
       "input": {
         "scheme": "https",
         "username": "user",
@@ -82,7 +82,7 @@
       "expect": "https://user:pass@example.com:8080/path?q=1#frag"
     },
     {
-      "id": "http-every-part-with-a-non-standard-port",
+      "id": "http-with-every-part-and-a-non-standard-port-is-written",
       "input": {
         "scheme": "http",
         "host": "host",
@@ -94,7 +94,7 @@
       "expect": "http://host:8080/p?q=1#f"
     },
     {
-      "id": "http-with-a-non-standard-port-and-an-empty-path",
+      "id": "http-with-a-non-standard-port-and-an-empty-path-writes-no-path",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -103,12 +103,12 @@
       "expect": "http://example.com:8080"
     },
     {
-      "id": "empty-uri",
+      "id": "an-empty-uri-writes-an-empty-string",
       "input": {},
       "expect": ""
     },
     {
-      "id": "path-only",
+      "id": "a-path-alone-is-written-as-the-path",
       "input": {
         "path": "/path"
       },
@@ -122,7 +122,7 @@
       "expect": "/relative"
     },
     {
-      "id": "scheme-and-host",
+      "id": "a-scheme-and-a-host-are-written",
       "input": {
         "scheme": "https",
         "host": "example.com"
@@ -130,21 +130,21 @@
       "expect": "https://example.com"
     },
     {
-      "id": "scheme-only",
+      "id": "a-scheme-alone-is-written-with-a-colon",
       "input": {
         "scheme": "https"
       },
       "expect": "https:"
     },
     {
-      "id": "query-only",
+      "id": "a-query-alone-is-written-with-a-question-mark",
       "input": {
         "query": "key=value"
       },
       "expect": "?key=value"
     },
     {
-      "id": "fragment-only",
+      "id": "a-fragment-alone-is-written-with-a-hash",
       "input": {
         "fragment": "section"
       },

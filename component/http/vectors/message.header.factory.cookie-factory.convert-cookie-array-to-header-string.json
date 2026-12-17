@@ -3,14 +3,14 @@
   "returns": "string",
   "cases": [
     {
-      "id": "one-cookie",
+      "id": "one-cookie-writes-one-pair",
       "input": {
         "test": "foo"
       },
       "expect": "test=foo"
     },
     {
-      "id": "two-cookies-in-order",
+      "id": "two-cookies-are-written-in-order",
       "input": {
         "test": "foo",
         "test2": "bar"
@@ -18,7 +18,7 @@
       "expect": "test=foo; test2=bar"
     },
     {
-      "id": "no-cookies",
+      "id": "no-cookies-write-an-empty-string",
       "input": {},
       "expect": ""
     }

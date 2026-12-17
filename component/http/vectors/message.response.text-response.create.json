@@ -9,7 +9,7 @@
   },
   "cases": [
     {
-      "id": "text-create-with-no-arguments",
+      "id": "text-create-with-no-arguments-is-an-empty-200-text-response",
       "input": {},
       "expect": {
         "status": 200,

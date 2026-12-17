@@ -28,7 +28,7 @@
       }
     },
     {
-      "id": "no-headers",
+      "id": "no-headers-make-an-empty-collection",
       "input": {
         "headers": []
       },

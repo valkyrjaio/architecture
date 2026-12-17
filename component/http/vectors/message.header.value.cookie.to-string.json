@@ -108,7 +108,7 @@
       "expect": "test=test; path=/; httponly; samesite=lax"
     },
     {
-      "id": "same-site-strict",
+      "id": "same-site-strict-writes-samesite-strict",
       "input": {
         "now": 1734553175,
         "cookie": {
@@ -120,7 +120,7 @@
       "expect": "test=test; path=/; httponly; samesite=strict"
     },
     {
-      "id": "same-site-none",
+      "id": "same-site-none-writes-samesite-none",
       "input": {
         "now": 1734553175,
         "cookie": {
@@ -132,7 +132,7 @@
       "expect": "test=test; path=/; httponly; samesite=none"
     },
     {
-      "id": "every-attribute-in-order",
+      "id": "every-attribute-is-written-in-order",
       "input": {
         "now": 1734553175,
         "cookie": {

@@ -56,7 +56,7 @@
       }
     },
     {
-      "id": "with-a-value-that-is-not-an-uploaded-file",
+      "id": "with-rejects-a-value-that-is-not-an-uploaded-file",
       "input": {
         "files": {
           "avatar": {

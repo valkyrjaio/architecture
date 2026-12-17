@@ -9,7 +9,7 @@
   },
   "cases": [
     {
-      "id": "one-value",
+      "id": "one-value-parses-into-one-header-value",
       "input": "Accept: text/html",
       "expect": {
         "name": "Accept",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "id": "value-without-a-space-after-the-colon",
+      "id": "a-value-without-a-space-after-the-colon-is-parsed",
       "input": "Host:test",
       "expect": {
         "name": "Host",

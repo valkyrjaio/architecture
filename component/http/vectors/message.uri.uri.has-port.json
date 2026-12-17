@@ -3,7 +3,7 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "no-scheme-and-no-port",
+      "id": "no-scheme-and-no-port-has-no-port",
       "input": {
         "host": "www.example.com"
       },
@@ -26,12 +26,12 @@
       "expect": true
     },
     {
-      "id": "empty-uri",
+      "id": "an-empty-uri-has-no-port",
       "input": {},
       "expect": false
     },
     {
-      "id": "http-with-a-non-standard-port",
+      "id": "http-with-a-non-standard-port-has-a-port",
       "input": {
         "scheme": "http",
         "host": "h",
@@ -40,7 +40,7 @@
       "expect": true
     },
     {
-      "id": "no-scheme-with-a-port",
+      "id": "no-scheme-with-a-port-has-a-port",
       "input": {
         "host": "h",
         "port": 8080

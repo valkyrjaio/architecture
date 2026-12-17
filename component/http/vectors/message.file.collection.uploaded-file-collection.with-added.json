@@ -69,7 +69,7 @@
       }
     },
     {
-      "id": "with-added-a-value-that-is-not-an-uploaded-file",
+      "id": "with-added-rejects-a-value-that-is-not-an-uploaded-file",
       "input": {
         "files": {
           "avatar": {

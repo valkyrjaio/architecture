@@ -6,7 +6,7 @@
   },
   "cases": [
     {
-      "id": "no-server-and-no-headers",
+      "id": "no-server-and-no-headers-give-an-empty-host-and-no-port",
       "input": {
         "server": {},
         "headers": {}
@@ -17,7 +17,7 @@
       }
     },
     {
-      "id": "server-name-and-port-9090",
+      "id": "the-server-name-and-port-9090-are-used",
       "input": {
         "server": {
           "SERVER_NAME": "host",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "id": "ipv6-server-address-with-a-server-port",
+      "id": "an-ipv6-server-address-takes-the-server-port",
       "input": {
         "server": {
           "SERVER_NAME": "[::1]",
@@ -104,7 +104,7 @@
       }
     },
     {
-      "id": "bracketed-server-address-without-a-colon",
+      "id": "a-bracketed-server-address-without-a-colon-defaults-to-port-80",
       "input": {
         "server": {
           "SERVER_NAME": "[abcd]",
@@ -132,7 +132,7 @@
       }
     },
     {
-      "id": "host-header-without-a-port",
+      "id": "a-host-header-without-a-port-gives-no-port",
       "input": {
         "server": {},
         "headers": {
@@ -145,7 +145,7 @@
       }
     },
     {
-      "id": "server-name-without-a-port",
+      "id": "a-server-name-without-a-port-gives-no-port",
       "input": {
         "server": {
           "SERVER_NAME": "example.com"
@@ -174,7 +174,7 @@
       }
     },
     {
-      "id": "host-header-with-an-ip-literal-and-a-port",
+      "id": "a-host-header-with-an-ip-literal-splits-off-the-port",
       "input": {
         "server": {},
         "headers": {

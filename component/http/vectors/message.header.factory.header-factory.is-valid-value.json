@@ -3,47 +3,47 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "lowercase-word",
+      "id": "a-lowercase-word-is-a-valid-value",
       "input": "test",
       "expect": true
     },
     {
-      "id": "capitalized-word",
+      "id": "a-capitalized-word-is-a-valid-value",
       "input": "Test",
       "expect": true
     },
     {
-      "id": "hyphenated-word",
+      "id": "a-hyphenated-word-is-a-valid-value",
       "input": "Test-Header",
       "expect": true
     },
     {
-      "id": "underscored-word",
+      "id": "an-underscored-word-is-a-valid-value",
       "input": "Test_Header",
       "expect": true
     },
     {
-      "id": "words-with-a-space",
+      "id": "words-with-a-space-are-a-valid-value",
       "input": "normal value",
       "expect": true
     },
     {
-      "id": "bare-carriage-return",
+      "id": "a-bare-carriage-return-is-not-a-valid-value",
       "input": "\r",
       "expect": false
     },
     {
-      "id": "bare-line-feed",
+      "id": "a-bare-line-feed-is-not-a-valid-value",
       "input": "\n",
       "expect": false
     },
     {
-      "id": "carriage-return-line-feed-at-the-end",
+      "id": "a-carriage-return-line-feed-at-the-end-is-not-a-valid-value",
       "input": "\r\n",
       "expect": false
     },
     {
-      "id": "line-feed-then-carriage-return",
+      "id": "a-line-feed-then-a-carriage-return-is-not-a-valid-value",
       "input": "\n\r",
       "expect": false
     },
@@ -63,32 +63,32 @@
       "expect": false
     },
     {
-      "id": "carriage-return-line-feed-not-followed-by-whitespace",
+      "id": "a-carriage-return-line-feed-not-followed-by-whitespace-is-not-a-valid-value",
       "input": "a\r\nb",
       "expect": false
     },
     {
-      "id": "horizontal-tab",
+      "id": "a-horizontal-tab-is-a-valid-value",
       "input": "\t",
       "expect": true
     },
     {
-      "id": "start-of-heading-character",
+      "id": "a-start-of-heading-character-is-not-a-valid-value",
       "input": "a\u0001b",
       "expect": false
     },
     {
-      "id": "first-latin-1-supplement-character",
+      "id": "the-first-latin-1-supplement-character-is-a-valid-value",
       "input": "",
       "expect": true
     },
     {
-      "id": "latin-small-thorn",
+      "id": "a-latin-small-thorn-is-a-valid-value",
       "input": "þ",
       "expect": true
     },
     {
-      "id": "delete-character",
+      "id": "a-delete-character-is-not-a-valid-value",
       "input": "",
       "expect": false
     },
@@ -98,7 +98,7 @@
       "expect": true
     },
     {
-      "id": "empty-value",
+      "id": "an-empty-value-is-valid",
       "input": "",
       "expect": true
     }

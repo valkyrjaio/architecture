@@ -98,7 +98,7 @@
       "expect": [11, null, "hello", " world"]
     },
     {
-      "id": "get-contents-after-close",
+      "id": "get-contents-after-close-is-rejected",
       "input": {
         "steps": [
           {
@@ -112,7 +112,7 @@
       "throws": "HttpStreamUnreadableStreamException"
     },
     {
-      "id": "get-contents-after-detach",
+      "id": "get-contents-after-detach-is-rejected",
       "input": {
         "steps": [
           {
@@ -126,7 +126,7 @@
       "throws": "HttpStreamUnreadableStreamException"
     },
     {
-      "id": "get-contents-on-a-write-only-stream",
+      "id": "get-contents-on-a-write-only-stream-is-rejected",
       "input": {
         "mode": "w",
         "steps": [

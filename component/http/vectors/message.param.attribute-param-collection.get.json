@@ -3,7 +3,7 @@
   "returns": "scalar | null | map (a nested collection projected with getAll)",
   "cases": [
     {
-      "id": "present-key",
+      "id": "a-present-key-returns-its-value",
       "input": {
         "params": {
           "name": "John"
@@ -23,7 +23,7 @@
       "expect": null
     },
     {
-      "id": "integer-value",
+      "id": "an-integer-value-is-returned-as-an-integer",
       "input": {
         "params": {
           "port": 443
@@ -33,7 +33,7 @@
       "expect": 443
     },
     {
-      "id": "boolean-value",
+      "id": "a-boolean-value-is-returned-as-a-boolean",
       "input": {
         "params": {
           "secure": true
@@ -43,7 +43,7 @@
       "expect": true
     },
     {
-      "id": "nested-collection",
+      "id": "a-nested-collection-is-returned-as-a-collection",
       "input": {
         "params": {
           "filter": {

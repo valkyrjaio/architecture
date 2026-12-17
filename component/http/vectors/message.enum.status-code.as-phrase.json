@@ -3,312 +3,312 @@
   "returns": "string",
   "cases": [
     {
-      "id": "phrase-for-100",
+      "id": "100-reads-continue",
       "input": 100,
       "expect": "Continue"
     },
     {
-      "id": "phrase-for-101",
+      "id": "101-reads-switching-protocols",
       "input": 101,
       "expect": "Switching Protocols"
     },
     {
-      "id": "phrase-for-102",
+      "id": "102-reads-processing",
       "input": 102,
       "expect": "Processing"
     },
     {
-      "id": "phrase-for-103",
+      "id": "103-reads-early-hints",
       "input": 103,
       "expect": "Early Hints"
     },
     {
-      "id": "phrase-for-200",
+      "id": "200-reads-ok",
       "input": 200,
       "expect": "OK"
     },
     {
-      "id": "phrase-for-201",
+      "id": "201-reads-created",
       "input": 201,
       "expect": "Created"
     },
     {
-      "id": "phrase-for-202",
+      "id": "202-reads-accepted",
       "input": 202,
       "expect": "Accepted"
     },
     {
-      "id": "phrase-for-203",
+      "id": "203-reads-non-authoritative-information",
       "input": 203,
       "expect": "Non-Authoritative Information"
     },
     {
-      "id": "phrase-for-204",
+      "id": "204-reads-no-content",
       "input": 204,
       "expect": "No Content"
     },
     {
-      "id": "phrase-for-205",
+      "id": "205-reads-reset-content",
       "input": 205,
       "expect": "Reset Content"
     },
     {
-      "id": "phrase-for-206",
+      "id": "206-reads-partial-content",
       "input": 206,
       "expect": "Partial Content"
     },
     {
-      "id": "phrase-for-207",
+      "id": "207-reads-multi-status",
       "input": 207,
       "expect": "Multi-Status"
     },
     {
-      "id": "phrase-for-208",
+      "id": "208-reads-already-reported",
       "input": 208,
       "expect": "Already Reported"
     },
     {
-      "id": "phrase-for-226",
+      "id": "226-reads-im-used",
       "input": 226,
       "expect": "IM Used"
     },
     {
-      "id": "phrase-for-300",
+      "id": "300-reads-multiple-choices",
       "input": 300,
       "expect": "Multiple Choices"
     },
     {
-      "id": "phrase-for-301",
+      "id": "301-reads-moved-permanently",
       "input": 301,
       "expect": "Moved Permanently"
     },
     {
-      "id": "phrase-for-302",
+      "id": "302-reads-found",
       "input": 302,
       "expect": "Found"
     },
     {
-      "id": "phrase-for-303",
+      "id": "303-reads-see-other",
       "input": 303,
       "expect": "See Other"
     },
     {
-      "id": "phrase-for-304",
+      "id": "304-reads-not-modified",
       "input": 304,
       "expect": "Not Modified"
     },
     {
-      "id": "phrase-for-305",
+      "id": "305-reads-use-proxy",
       "input": 305,
       "expect": "Use Proxy"
     },
     {
-      "id": "phrase-for-307",
+      "id": "307-reads-temporary-redirect",
       "input": 307,
       "expect": "Temporary Redirect"
     },
     {
-      "id": "phrase-for-308",
+      "id": "308-reads-permanent-redirect",
       "input": 308,
       "expect": "Permanent Redirect"
     },
     {
-      "id": "phrase-for-400",
+      "id": "400-reads-bad-request",
       "input": 400,
       "expect": "Bad Request"
     },
     {
-      "id": "phrase-for-401",
+      "id": "401-reads-unauthorized",
       "input": 401,
       "expect": "Unauthorized"
     },
     {
-      "id": "phrase-for-402",
+      "id": "402-reads-payment-required",
       "input": 402,
       "expect": "Payment Required"
     },
     {
-      "id": "phrase-for-403",
+      "id": "403-reads-forbidden",
       "input": 403,
       "expect": "Forbidden"
     },
     {
-      "id": "phrase-for-404",
+      "id": "404-reads-not-found",
       "input": 404,
       "expect": "Not Found"
     },
     {
-      "id": "phrase-for-405",
+      "id": "405-reads-method-not-allowed",
       "input": 405,
       "expect": "Method Not Allowed"
     },
     {
-      "id": "phrase-for-406",
+      "id": "406-reads-not-acceptable",
       "input": 406,
       "expect": "Not Acceptable"
     },
     {
-      "id": "phrase-for-407",
+      "id": "407-reads-proxy-authentication-required",
       "input": 407,
       "expect": "Proxy Authentication Required"
     },
     {
-      "id": "phrase-for-408",
+      "id": "408-reads-request-timeout",
       "input": 408,
       "expect": "Request Timeout"
     },
     {
-      "id": "phrase-for-409",
+      "id": "409-reads-conflict",
       "input": 409,
       "expect": "Conflict"
     },
     {
-      "id": "phrase-for-410",
+      "id": "410-reads-gone",
       "input": 410,
       "expect": "Gone"
     },
     {
-      "id": "phrase-for-411",
+      "id": "411-reads-length-required",
       "input": 411,
       "expect": "Length Required"
     },
     {
-      "id": "phrase-for-412",
+      "id": "412-reads-precondition-failed",
       "input": 412,
       "expect": "Precondition Failed"
     },
     {
-      "id": "phrase-for-413",
+      "id": "413-reads-content-too-large",
       "input": 413,
       "expect": "Content Too Large"
     },
     {
-      "id": "phrase-for-414",
+      "id": "414-reads-uri-too-long",
       "input": 414,
       "expect": "URI Too Long"
     },
     {
-      "id": "phrase-for-415",
+      "id": "415-reads-unsupported-media-type",
       "input": 415,
       "expect": "Unsupported Media Type"
     },
     {
-      "id": "phrase-for-416",
+      "id": "416-reads-range-not-satisfiable",
       "input": 416,
       "expect": "Range Not Satisfiable"
     },
     {
-      "id": "phrase-for-417",
+      "id": "417-reads-expectation-failed",
       "input": 417,
       "expect": "Expectation Failed"
     },
     {
-      "id": "phrase-for-418",
+      "id": "418-reads-im-a-teapot",
       "input": 418,
       "expect": "I'm a teapot"
     },
     {
-      "id": "phrase-for-421",
+      "id": "421-reads-misdirected-request",
       "input": 421,
       "expect": "Misdirected Request"
     },
     {
-      "id": "phrase-for-422",
+      "id": "422-reads-unprocessable-content",
       "input": 422,
       "expect": "Unprocessable Content"
     },
     {
-      "id": "phrase-for-423",
+      "id": "423-reads-locked",
       "input": 423,
       "expect": "Locked"
     },
     {
-      "id": "phrase-for-424",
+      "id": "424-reads-failed-dependency",
       "input": 424,
       "expect": "Failed Dependency"
     },
     {
-      "id": "phrase-for-425",
+      "id": "425-reads-too-early",
       "input": 425,
       "expect": "Too Early"
     },
     {
-      "id": "phrase-for-426",
+      "id": "426-reads-upgrade-required",
       "input": 426,
       "expect": "Upgrade Required"
     },
     {
-      "id": "phrase-for-428",
+      "id": "428-reads-precondition-required",
       "input": 428,
       "expect": "Precondition Required"
     },
     {
-      "id": "phrase-for-429",
+      "id": "429-reads-too-many-requests",
       "input": 429,
       "expect": "Too Many Requests"
     },
     {
-      "id": "phrase-for-431",
+      "id": "431-reads-request-header-fields-too-large",
       "input": 431,
       "expect": "Request Header Fields Too Large"
     },
     {
-      "id": "phrase-for-451",
+      "id": "451-reads-unavailable-for-legal-reasons",
       "input": 451,
       "expect": "Unavailable For Legal Reasons"
     },
     {
-      "id": "phrase-for-500",
+      "id": "500-reads-internal-server-error",
       "input": 500,
       "expect": "Internal Server Error"
     },
     {
-      "id": "phrase-for-501",
+      "id": "501-reads-not-implemented",
       "input": 501,
       "expect": "Not Implemented"
     },
     {
-      "id": "phrase-for-502",
+      "id": "502-reads-bad-gateway",
       "input": 502,
       "expect": "Bad Gateway"
     },
     {
-      "id": "phrase-for-503",
+      "id": "503-reads-service-unavailable",
       "input": 503,
       "expect": "Service Unavailable"
     },
     {
-      "id": "phrase-for-504",
+      "id": "504-reads-gateway-timeout",
       "input": 504,
       "expect": "Gateway Timeout"
     },
     {
-      "id": "phrase-for-505",
+      "id": "505-reads-http-version-not-supported",
       "input": 505,
       "expect": "HTTP Version Not Supported"
     },
     {
-      "id": "phrase-for-506",
+      "id": "506-reads-variant-also-negotiates",
       "input": 506,
       "expect": "Variant Also Negotiates"
     },
     {
-      "id": "phrase-for-507",
+      "id": "507-reads-insufficient-storage",
       "input": 507,
       "expect": "Insufficient Storage"
     },
     {
-      "id": "phrase-for-508",
+      "id": "508-reads-loop-detected",
       "input": 508,
       "expect": "Loop Detected"
     },
     {
-      "id": "phrase-for-510",
+      "id": "510-reads-not-extended",
       "input": 510,
       "expect": "Not Extended"
     },
     {
-      "id": "phrase-for-511",
+      "id": "511-reads-network-authentication-required",
       "input": 511,
       "expect": "Network Authentication Required"
     }

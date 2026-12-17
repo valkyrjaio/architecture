@@ -3,22 +3,22 @@
   "returns": "bool",
   "cases": [
     {
-      "id": "every-token-character",
+      "id": "every-token-character-is-a-valid-name",
       "input": "a-zA-Z0-9'`#$%&*+.^_|~!-",
       "expect": true
     },
     {
-      "id": "common-name",
+      "id": "a-common-name-is-valid",
       "input": "Content-Type",
       "expect": true
     },
     {
-      "id": "empty-name",
+      "id": "an-empty-name-is-not-valid",
       "input": "",
       "expect": false
     },
     {
-      "id": "null-character",
+      "id": "a-null-character-is-not-a-valid-name",
       "input": "\u0000",
       "expect": false
     },
@@ -28,17 +28,17 @@
       "expect": false
     },
     {
-      "id": "carriage-return-line-feed",
+      "id": "a-carriage-return-line-feed-is-not-a-valid-name",
       "input": "\r\n",
       "expect": false
     },
     {
-      "id": "line-feed",
+      "id": "a-line-feed-is-not-a-valid-name",
       "input": "\n",
       "expect": false
     },
     {
-      "id": "trailing-line-feed",
+      "id": "a-trailing-line-feed-is-not-valid",
       "input": "test\n",
       "expect": false
     },
@@ -48,7 +48,7 @@
       "expect": false
     },
     {
-      "id": "name-with-a-space",
+      "id": "a-name-with-a-space-is-not-valid",
       "input": "bad name",
       "expect": false
     },
@@ -78,7 +78,7 @@
       "expect": false
     },
     {
-      "id": "non-ascii-letter",
+      "id": "a-non-ascii-letter-is-not-a-valid-name",
       "input": "é",
       "expect": false
     }

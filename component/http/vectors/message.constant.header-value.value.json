@@ -3,7 +3,7 @@
   "returns": "string",
   "cases": [
     {
-      "id": "bearer-is-bearer",
+      "id": "the-bearer-constant-is-written-bearer",
       "input": "BEARER",
       "expect": "Bearer"
     }

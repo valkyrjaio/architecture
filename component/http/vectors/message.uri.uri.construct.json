@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "path-only",
+      "id": "a-path-alone-makes-a-path-only-uri",
       "input": {
         "path": "/path"
       },
@@ -73,7 +73,7 @@
       }
     },
     {
-      "id": "https-with-a-non-standard-port",
+      "id": "https-with-a-non-standard-port-keeps-the-port",
       "input": {
         "scheme": "https",
         "username": "user",
@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "http-with-a-non-standard-port",
+      "id": "http-with-a-non-standard-port-keeps-the-port",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -242,14 +242,14 @@
       }
     },
     {
-      "id": "port-one-above-the-tcp-range",
+      "id": "port-65536-one-above-the-tcp-range-is-rejected",
       "input": {
         "port": 65536
       },
       "throws": "HttpUriInvalidPortException"
     },
     {
-      "id": "port-above-the-tcp-range",
+      "id": "port-70000-above-the-tcp-range-is-rejected",
       "input": {
         "scheme": "http",
         "host": "example.com",
@@ -258,28 +258,28 @@
       "throws": "HttpUriInvalidPortException"
     },
     {
-      "id": "negative-port",
+      "id": "a-negative-port-is-rejected",
       "input": {
         "port": -1
       },
       "throws": "HttpUriInvalidPortException"
     },
     {
-      "id": "path-with-a-query-string",
+      "id": "a-path-with-a-query-string-is-rejected",
       "input": {
         "path": "/path?query=test"
       },
       "throws": "HttpUriInvalidPathException"
     },
     {
-      "id": "path-with-a-fragment",
+      "id": "a-path-with-a-fragment-is-rejected",
       "input": {
         "path": "/path#anchor"
       },
       "throws": "HttpUriInvalidPathException"
     },
     {
-      "id": "query-with-a-fragment",
+      "id": "a-query-with-a-fragment-is-rejected",
       "input": {
         "query": "a=1#b"
       },

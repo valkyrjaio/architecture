@@ -20,7 +20,7 @@
       "expect": "HTTP/1.1 201 Created"
     },
     {
-      "id": "http-line-for-a-default-response",
+      "id": "a-default-response-writes-http-1-1-200-ok",
       "input": {},
       "expect": "HTTP/1.1 200 OK"
     }

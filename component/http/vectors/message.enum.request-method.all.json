@@ -3,7 +3,7 @@
   "returns": "list<string>",
   "cases": [
     {
-      "id": "every-concrete-method-in-order-without-any",
+      "id": "all-lists-every-concrete-method-in-order-without-any",
       "input": null,
       "expect": [
         "GET",

@@ -149,7 +149,7 @@
       "expect": [3, null, 5]
     },
     {
-      "id": "seek-to-a-negative-position-from-the-start",
+      "id": "seek-to-a-negative-position-from-the-start-is-rejected",
       "input": {
         "steps": [
           {
@@ -165,7 +165,7 @@
       "throws": "HttpStreamStreamSeekException"
     },
     {
-      "id": "seek-to-a-negative-position-from-the-current-position",
+      "id": "seek-to-a-negative-position-from-the-current-position-is-rejected",
       "input": {
         "steps": [
           {
@@ -181,7 +181,7 @@
       "throws": "HttpStreamStreamSeekException"
     },
     {
-      "id": "seek-to-a-negative-position-from-the-end",
+      "id": "seek-to-a-negative-position-from-the-end-is-rejected",
       "input": {
         "steps": [
           {
@@ -197,7 +197,7 @@
       "throws": "HttpStreamStreamSeekException"
     },
     {
-      "id": "seek-with-an-unknown-whence",
+      "id": "seek-with-an-unknown-whence-is-rejected",
       "input": {
         "steps": [
           {
@@ -213,7 +213,7 @@
       "throws": "HttpStreamStreamSeekException"
     },
     {
-      "id": "seek-after-close",
+      "id": "seek-after-close-is-rejected",
       "input": {
         "steps": [
           {
@@ -228,7 +228,7 @@
       "throws": "HttpStreamUnseekableStreamException"
     },
     {
-      "id": "seek-after-detach",
+      "id": "seek-after-detach-is-rejected",
       "input": {
         "steps": [
           {
