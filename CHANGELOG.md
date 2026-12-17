@@ -1,6 +1,10 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.0.43...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.0.44...26.x)
+
+## [v26.0.44](https://github.com/valkyrjaio/architecture/compare/v26.0.43...v26.0.44) - 2026-12-17
+
+* [Component] docs: Correct the statements a port contradicts by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/257
 
 ## [v26.0.43](https://github.com/valkyrjaio/architecture/compare/v26.0.42...v26.0.43) - 2026-12-16
 
