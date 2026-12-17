@@ -166,9 +166,9 @@ Two ports then test different inputs and report the same case id.
 
 ### An outcome, when the ports represent a result differently
 
-A port can report one result in its own way. PHP reports an upload error as an
-integer, and another port reports the same error as an object. When no document
-defines the representation, the case states only the outcome:
+A port can report one failure in its own way. PHP and TypeScript each throw a
+different throwable for one upload error. When the ports throw different
+throwables and no document names one, the case states only the outcome:
 
 ```json
 {
@@ -180,10 +180,12 @@ defines the representation, the case states only the outcome:
 
 A case with `"fails": true` passes when the operation throws, or, in a language
 that returns an error instead, when the operation returns one. A test does not
-read a returned value as a failure. A projection reduces a result that is not a
-failure to a boolean instead, such as
-`"failed": true`. Each use of an outcome records a difference between the
-ports, and the record goes to the audit of the component's contracts.
+read a returned value as a failure.
+
+When a port reports a condition as a value, not as a failure, the projection
+exposes the condition as a boolean field, such as `"failed": true`. Each use of
+an outcome records a difference between the ports, and the record goes to the
+audit of the component's contracts.
 
 ---
 
@@ -196,7 +198,7 @@ port's code with each input:
 ```php
 public static function provideFromValueVectors(): array
 {
-    return VectorLoader::provide('http.message.header.header.from-value');
+    return VectorLoaderFixture::provide('http.message.header.header.from-value');
 }
 
 #[DataProvider('provideFromValueVectors')]
