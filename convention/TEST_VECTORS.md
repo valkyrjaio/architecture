@@ -38,12 +38,14 @@ component/http/
 │   └── uploaded-file/
 │       └── file-content.txt
 └── vectors/
-    ├── message.header.from-value.json
-    └── message.uri.validate-port.json
+    ├── message.header.header.from-value.json
+    └── message.uri.factory.uri-factory.validate-port.json
 ```
 
-One file holds the cases for one **operation**. An operation is one method on
-one contract. The file name is the operation id without the component segment.
+One file holds the cases for one **operation**. An operation is one public
+method of one class: a method on a contract, a static method of a factory, or
+the value of a constant or an enum case. The file name is the operation id
+without the component segment.
 
 Every vector file and every manifest is JSON. Most languages parse JSON with no
 library, so a loader adds the fewest dependencies to a port.
@@ -57,7 +59,7 @@ the cases:
 
 ```json
 {
-  "operation": "http.message.header.from-value",
+  "operation": "http.message.header.header.from-value",
   "returns": { "name": "string", "values": "list<string>" },
   "cases": [
     {
@@ -73,7 +75,8 @@ A case that must fail names the throwable instead of a result:
 
 ```json
 {
-  "operation": "http.message.uri.validate-port",
+  "operation": "http.message.uri.factory.uri-factory.validate-port",
+  "returns": "null",
   "cases": [
     {
       "id": "port-above-the-tcp-range",
@@ -86,19 +89,25 @@ A case that must fail names the throwable instead of a result:
 
 The rules:
 
-- **The operation id is `<component>.<segment path>.<contract>.<method>`**, in
-  kebab case, with the `Contract` suffix removed.
+- **The operation id is `<component>.<segment path>.<class>.<method>`**, in
+  kebab case, with the `Contract` suffix removed. A constant or an enum case
+  uses the method `value`.
+- **An expected value comes from a document**: the component document, a
+  convention, or an RFC. It never comes from what one port does. When the
+  ports agree and no document covers the behavior, the agreed value stands.
 - **A case id is a sentence in kebab case** that states the behavior. A failing
   case names the behavior, and the reader does not have to open the file.
 - **A case id never changes.** A port can refer to the id in a commit message.
 - **`expect` holds neutral data only**: a string, a number, a boolean, null, a
   list, or a map. No value names a type of one language.
-- **`throws` names the canonical throwable**, as the component document spells
-  it. A port matches the name after the transformation that
-  [`PORTS.md`](PORTS.md) permits.
-- **`returns` states the projection** from the result to neutral data. The
-  test of each port reads the result through the getters that the projection
-  names.
+- **`throws` names the canonical throwable**, by the naming rules in
+  [`THROWABLES.md`](THROWABLES.md). A port matches the name after the
+  transformation that [`PORTS.md`](PORTS.md) permits.
+- **`returns` states the projection** from the result to neutral data. It is a
+  type when `expect` is one value, such as `"bool"` or `"list<string>"`, and
+  `"null"` when the operation returns nothing. It is a map of field to type when
+  `expect` is a map of named fields. The test of each port reads each field
+  through the getter that the field names.
 
 ### Constructors, partial results, and sequences
 
@@ -107,13 +116,17 @@ Three shapes extend the basic case:
 - **A constructor is the method `construct`.** The operation id is
   `http.message.response.text-response.construct`, and `input` names each
   argument.
-- **`"compare": "subset"` compares only the fields that a case lists.** Use it
+- **`"compare": "subset"` compares only the fields that a case lists.** The key
+  sits at the top level of the file, beside `returns`, and it applies to every
+  case in the file. Use it
   when the full projection holds a value that no document defines. Warning: a
   full projection copied from one port puts that port's behavior into the
   vector. The subset keeps the expected value independent of every port.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
   object, in order. `expect` holds one result for each step, and a call with no
-  result gives `null`. A `throws` applies to the last step only:
+  result gives `null`. When `returns` is a map of fields, `expect` holds those
+  fields as they stand after the last step instead. A `throws` applies to the
+  last step only:
 
 ```json
 {
@@ -178,18 +191,21 @@ port's code with each input:
 ```php
 public static function provideFromValueVectors(): array
 {
-    return VectorLoader::provide('http.message.header.from-value');
+    return VectorLoader::provide('http.message.header.header.from-value');
 }
 
 #[DataProvider('provideFromValueVectors')]
-public function testFromValueVectors(mixed $input, mixed $expect, ?string $throws): void
+public function testFromValueVectors(array $case): void
 {
-    $header = Header::fromValue($input);
+    // assertVector compares the projection with expect, or checks throws and fails.
+    self::assertVector($case, static function (mixed $input): array {
+        $header = Header::fromValue((string) $input);
 
-    self::assertSame($expect, [
-        'name'   => $header->getName(),
-        'values' => array_map(strval(...), $header->getValues()),
-    ]);
+        return [
+            'name'   => $header->getName(),
+            'values' => array_map(strval(...), $header->getValues()),
+        ];
+    });
 }
 ```
 
@@ -219,6 +235,7 @@ the components and the adapters that the port implements:
 
 ```json
 {
+  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
   "components": ["container", "event", "http"],
   "adapters": { "view": ["php"] }
 }
@@ -230,7 +247,6 @@ A parity test in the port's own suite reads the manifest and applies these rules
 | ------------------------------------------------------- | ------------------------------ |
 | A declared component, and a case fails                  | Failure                        |
 | A declared component, and no test consumes an operation | Failure                        |
-| A required component that the manifest leaves out       | Failure                        |
 | A component that is not declared, and a case fails      | A gap, reported and not failed |
 
 A port declares a component only when the port passes every vector for it.
@@ -260,8 +276,8 @@ loader reads:
 }
 ```
 
-A change to this repository opens a pull request in each port that moves the
-pin. That pull request fails until the port passes the new vectors. The failing
+Each port moves its pin in a pull request of its own. That pull request fails
+until the port passes the new vectors. The failing
 pull request is the visible record of the drift, and other work in the port
 continues.
 
