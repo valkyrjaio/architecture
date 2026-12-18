@@ -279,9 +279,12 @@ has not run for that id. The child resolves that target itself in two cases:
 A child built from the registrations of the parent holds the singleton bindings
 and the publishers of the parent, but not the factories. A child that reads the
 maps of the parent directly always meets the second half of each case. A child
-with neither meets the second half only through its own registrations. The two
-cases keep one unit of work from holding one object for the alias and a
-different object for the target.
+with neither meets the second half only through its own registrations.
+
+The two cases keep one unit of work from building the target two times, one time
+in the parent and one time in the child. Every other target resolves in the
+parent. When the child shadows such a target with its own instance or binding,
+the alias and the target give different objects in the child.
 
 ---
 
