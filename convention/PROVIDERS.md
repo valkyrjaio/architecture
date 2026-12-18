@@ -16,15 +16,18 @@ ComponentProviderContract              — top-level aggregator per component
   ├── ServiceProviderContract          — container bindings (publishers map)
   └── ListenerProviderContract         — event listeners
 
-HttpComponentProviderContract          — extends ComponentProviderContract
-  └── HttpRouteProviderContract        — HTTP routes and controllers
+Http/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+  └── HttpRouteProviderContract                                 — HTTP routes and controllers
 
-CliComponentProviderContract           — extends ComponentProviderContract
-  └── CliRouteProviderContract         — CLI commands and controllers
+Cli/Application/Provider/Contract/ComponentProviderContract     — extends ComponentProviderContract
+  └── CliRouteProviderContract                                  — CLI commands and controllers
 
-GrpcComponentProviderContract          — extends ComponentProviderContract
-QueueComponentProviderContract         — extends ComponentProviderContract
+Grpc/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+Queue/Application/Provider/Contract/ComponentProviderContract   — extends ComponentProviderContract
 ```
+
+The shared `ComponentProviderContract` lives in `Application/Provider/Contract`. Each protocol's contract lives in that
+protocol's `Application` subcomponent, and carries the same name.
 
 A `ComponentProvider` groups the leaf providers for a given component. It is the entry point the application config
 references. The leaf providers are the ones that register things.
@@ -47,24 +50,26 @@ interface ComponentProviderContract
 ```
 
 Each protocol has its own contract. The protocol contract extends the shared contract and adds one getter for the
-protocol's route providers:
+protocol's route providers. The protocol contract has the shared contract's name, so the port qualifies the shared one:
 
 ```php
 // PHP
-interface HttpComponentProviderContract extends ComponentProviderContract
+namespace Valkyrja\Http\Application\Provider\Contract;
+
+use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
+
+interface ComponentProviderContract extends ParentComponentProviderContract
 {
     public function getHttpProviders(ApplicationContract $app): array;
 }
 ```
 
-| Contract                         | Adds                  |
-| -------------------------------- | --------------------- |
-| `HttpComponentProviderContract`  | `getHttpProviders()`  |
-| `CliComponentProviderContract`   | `getCliProviders()`   |
-| `GrpcComponentProviderContract`  | `getGrpcProviders()`  |
-| `QueueComponentProviderContract` | `getQueueProviders()` |
-
-All four contracts live in the `Application/Provider/Contract` segment.
+| Contract                                                        | Adds                  |
+| --------------------------------------------------------------- | --------------------- |
+| `Http/Application/Provider/Contract/ComponentProviderContract`  | `getHttpProviders()`  |
+| `Cli/Application/Provider/Contract/ComponentProviderContract`   | `getCliProviders()`   |
+| `Grpc/Application/Provider/Contract/ComponentProviderContract`  | `getGrpcProviders()`  |
+| `Queue/Application/Provider/Contract/ComponentProviderContract` | `getQueueProviders()` |
 
 **A component implements only the protocol contracts for which it returns routes.** A component that declares no
 routes implements the shared contract alone. No component returns an empty list for a protocol that it does not serve.
@@ -77,7 +82,11 @@ listed components are fully registered before this component's providers are reg
 manually ordering providers in the app config.
 
 ```php
-class HttpComponentProvider implements HttpComponentProviderContract
+namespace Valkyrja\Http\Provider;
+
+use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
+
+class HttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
@@ -110,8 +119,8 @@ class HttpComponentProvider implements HttpComponentProviderContract
 }
 ```
 
-The example declares no `getCliProviders()`, because the component declares no CLI routes and does not implement
-`CliComponentProviderContract`.
+The example declares no `getCliProviders()`, because the component declares no CLI routes and does not implement Cli's
+`ComponentProviderContract`.
 
 **One ComponentProvider per component.** The application config lists only the ComponentProviders it directly uses —
 transitive dependencies are resolved automatically via `getComponentProviders()`:
@@ -535,7 +544,7 @@ HttpComponentProvider.getComponentProviders()
 HttpComponentProvider.getContainerProviders()
   → [HttpServiceProvider, HttpMiddlewareProvider]
 
-HttpComponentProvider.getHttpProviders()   // HttpComponentProvider implements HttpComponentProviderContract
+HttpComponentProvider.getHttpProviders()   // HttpComponentProvider implements Http's ComponentProviderContract
   → [UserHttpRoutesProvider, OrderHttpRoutesProvider]
 
 HttpComponentProvider.getEventProviders()
@@ -552,8 +561,8 @@ UserHttpRoutesProvider.getControllerClasses()   // where the language declares a
 ```
 
 A protocol application reads a protocol getter only from the component providers that implement that protocol's
-component provider contract. The HTTP application calls `getHttpProviders()` on each provider that implements
-`HttpComponentProviderContract`, and passes over every other provider.
+component provider contract. The HTTP application calls `getHttpProviders()` on each provider that implements Http's
+`ComponentProviderContract`, and passes over every other provider.
 
 At runtime (no cache) — the framework traverses this tree on every boot.
 With cache — Sindri traverses this tree once at build time and writes the data classes. The framework loads the
