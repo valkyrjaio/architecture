@@ -1,0 +1,14 @@
+{
+  "operation": "cli.routing.data.option-parameter.with-short-names",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "replaces-the-short-names",
+      "input": {
+        "shortNames": ["s"],
+        "replacement": ["ss"]
+      },
+      "expect": ["ss"]
+    }
+  ]
+}

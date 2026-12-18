@@ -1,0 +1,63 @@
+{
+  "operation": "http.routing.factory.route-factory.from-route",
+  "returns": {
+    "dynamic": "boolean",
+    "path": "string",
+    "name": "string",
+    "methods": "list<string>",
+    "parameters": "list<string> (parameter names)"
+  },
+  "cases": [
+    {
+      "id": "a-static-path-gives-a-static-route",
+      "input": {
+        "path": "/users",
+        "name": "users",
+        "methods": ["GET"]
+      },
+      "expect": {
+        "dynamic": false,
+        "path": "/users",
+        "name": "users",
+        "methods": ["GET"],
+        "parameters": []
+      }
+    },
+    {
+      "id": "a-path-with-a-parameter-gives-a-dynamic-route",
+      "input": {
+        "path": "/users/{id}",
+        "name": "user",
+        "methods": ["GET"]
+      },
+      "expect": {
+        "dynamic": true,
+        "path": "/users/{id}",
+        "name": "user",
+        "methods": ["GET"],
+        "parameters": []
+      }
+    },
+    {
+      "id": "a-dynamic-route-keeps-its-parameters",
+      "input": {
+        "path": "/users/{id}",
+        "name": "user",
+        "methods": ["POST"],
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "dynamic": true,
+        "path": "/users/{id}",
+        "name": "user",
+        "methods": ["POST"],
+        "parameters": ["id"]
+      }
+    }
+  ]
+}

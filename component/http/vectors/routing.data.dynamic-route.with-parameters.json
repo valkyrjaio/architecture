@@ -1,0 +1,55 @@
+{
+  "operation": "http.routing.data.dynamic-route.with-parameters",
+  "returns": "list<string> (parameter names in order)",
+  "cases": [
+    {
+      "id": "the-parameters-are-replaced",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "c",
+            "regex": "SLUG"
+          }
+        ]
+      },
+      "expect": ["c"]
+    },
+    {
+      "id": "an-empty-list-clears-the-parameters",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "parameters": []
+      },
+      "expect": []
+    }
+  ]
+}

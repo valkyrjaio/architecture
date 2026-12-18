@@ -1,0 +1,105 @@
+{
+  "operation": "cli.routing.data.argument-parameter.are-values-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-optional-parameter-with-no-value-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": []
+      },
+      "expect": true
+    },
+    {
+      "id": "an-optional-parameter-with-one-value-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": ["a"]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-default-parameter-with-two-values-is-invalid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": ["a", "b"]
+      },
+      "expect": false
+    },
+    {
+      "id": "an-array-parameter-with-two-values-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "arguments": ["a", "b"]
+      },
+      "expect": true
+    },
+    {
+      "id": "an-array-parameter-with-no-value-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "arguments": []
+      },
+      "expect": true
+    },
+    {
+      "id": "a-required-parameter-with-no-value-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "arguments": []
+      },
+      "expect": false
+    },
+    {
+      "id": "a-required-parameter-with-one-value-is-valid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "arguments": ["a"]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-required-default-parameter-with-two-values-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "arguments": ["a", "b"]
+      },
+      "expect": false
+    },
+    {
+      "id": "a-required-array-parameter-with-no-value-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "ARRAY",
+        "arguments": []
+      },
+      "expect": false
+    },
+    {
+      "id": "a-required-array-parameter-with-two-values-is-valid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "ARRAY",
+        "arguments": ["a", "b"]
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-string-value-counts-as-a-value",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "arguments": [""]
+      },
+      "expect": true
+    }
+  ]
+}

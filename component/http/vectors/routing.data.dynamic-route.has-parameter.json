@@ -1,0 +1,50 @@
+{
+  "operation": "http.routing.data.dynamic-route.has-parameter",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "a-declared-parameter-is-present",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "name": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-undeclared-parameter-is-absent",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "name": "c"
+      },
+      "expect": false
+    }
+  ]
+}

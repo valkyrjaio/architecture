@@ -1,0 +1,46 @@
+{
+  "operation": "application.kernel.valkyrja.get-cli-providers",
+  "returns": "list<string> (the provider id of each collected provider, in order)",
+  "cases": [
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "cli-route-providers-are-collected",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cli-route-component"]
+      },
+      "expect": ["cli-route"]
+    },
+    {
+      "id": "a-nested-tree-collects-the-cli-route-providers-of-a-dependency",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"]
+      },
+      "expect": ["cli-route"]
+    },
+    {
+      "id": "a-component-with-no-cli-route-providers-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["http-route-component"]
+      },
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "operation": "cli.interaction.input.input.without-argument",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "removes-the-argument-with-the-value",
+      "input": {
+        "arguments": ["test", "test2"],
+        "value": "test2"
+      },
+      "expect": ["test"]
+    },
+    {
+      "id": "removes-every-argument-with-the-value",
+      "input": {
+        "arguments": ["a", "b", "a"],
+        "value": "a"
+      },
+      "expect": ["b"]
+    },
+    {
+      "id": "a-missing-value-changes-nothing",
+      "input": {
+        "arguments": ["a"],
+        "value": "b"
+      },
+      "expect": ["a"]
+    },
+    {
+      "id": "the-remaining-arguments-are-a-list-from-the-first-index",
+      "input": {
+        "arguments": ["a", "b"],
+        "value": "a"
+      },
+      "expect": ["b"]
+    }
+  ]
+}

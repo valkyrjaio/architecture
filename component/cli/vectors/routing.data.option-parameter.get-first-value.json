@@ -1,0 +1,84 @@
+{
+  "operation": "cli.routing.data.option-parameter.get-first-value",
+  "returns": {
+    "isProvided": "bool",
+    "hasFirstValue": "bool",
+    "firstValue": "string",
+    "values": "list<string>"
+  },
+  "cases": [
+    {
+      "id": "no-options-give-an-empty-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": []
+      },
+      "expect": {
+        "isProvided": false,
+        "hasFirstValue": false,
+        "firstValue": "",
+        "values": []
+      }
+    },
+    {
+      "id": "a-flag-is-provided-with-no-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "name",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "isProvided": true,
+        "hasFirstValue": false,
+        "firstValue": "",
+        "values": [""]
+      }
+    },
+    {
+      "id": "an-option-with-a-value-gives-the-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "name",
+            "value": "value",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "isProvided": true,
+        "hasFirstValue": true,
+        "firstValue": "value",
+        "values": ["value"]
+      }
+    },
+    {
+      "id": "a-declared-default-value-is-not-the-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [],
+        "defaultValue": "d"
+      },
+      "expect": {
+        "isProvided": false,
+        "hasFirstValue": false,
+        "firstValue": "",
+        "values": []
+      }
+    }
+  ]
+}

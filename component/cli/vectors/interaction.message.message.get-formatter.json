@@ -1,0 +1,13 @@
+{
+  "operation": "cli.interaction.message.message.get-formatter",
+  "returns": "formats of the formatter",
+  "cases": [
+    {
+      "id": "a-message-without-a-formatter-has-none",
+      "input": {
+        "text": "text"
+      },
+      "throws": "CliInteractionNoFormatterException"
+    }
+  ]
+}

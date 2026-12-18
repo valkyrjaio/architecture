@@ -1,0 +1,166 @@
+{
+  "operation": "event.collection.listener-collection.set-from-data",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "set-from-data-replaces-the-state-and-keeps-the-recorded-order",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "other-event",
+                "name": "dropped"
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "events": {
+                  "plain-event": ["third", "first", "second"]
+                },
+                "listeners": {
+                  "first": {
+                    "event": "plain-event",
+                    "name": "first"
+                  },
+                  "second": {
+                    "event": "plain-event",
+                    "name": "second"
+                  },
+                  "third": {
+                    "event": "plain-event",
+                    "name": "third"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["first"]
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["dropped"]
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "third",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "third",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          }
+        ],
+        true,
+        false,
+        ["plain-event"],
+        {
+          "events": {
+            "plain-event": ["third", "first", "second"]
+          },
+          "listeners": ["first", "second", "third"]
+        }
+      ]
+    },
+    {
+      "id": "set-from-data-with-empty-data-empties-the-collection",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "events": {},
+                "listeners": {}
+              }
+            ]
+          },
+          {
+            "call": "getListeners"
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "getEventsWithListeners"
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [],
+        [],
+        [],
+        [],
+        {
+          "events": {},
+          "listeners": []
+        }
+      ]
+    }
+  ]
+}

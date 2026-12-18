@@ -1,0 +1,15 @@
+{
+  "operation": "application.kernel.child-application.get-environment",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-child-answers-with-the-parent-environment",
+      "input": {
+        "parent": {
+          "environment": "testing"
+        }
+      },
+      "expect": "testing"
+    }
+  ]
+}

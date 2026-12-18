@@ -1,0 +1,86 @@
+{
+  "operation": "cli.interaction.enum.background-color.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "black",
+      "input": "BLACK",
+      "expect": 40
+    },
+    {
+      "id": "red",
+      "input": "RED",
+      "expect": 41
+    },
+    {
+      "id": "green",
+      "input": "GREEN",
+      "expect": 42
+    },
+    {
+      "id": "yellow",
+      "input": "YELLOW",
+      "expect": 43
+    },
+    {
+      "id": "blue",
+      "input": "BLUE",
+      "expect": 44
+    },
+    {
+      "id": "magenta",
+      "input": "MAGENTA",
+      "expect": 45
+    },
+    {
+      "id": "cyan",
+      "input": "CYAN",
+      "expect": 46
+    },
+    {
+      "id": "white",
+      "input": "WHITE",
+      "expect": 47
+    },
+    {
+      "id": "dark-gray",
+      "input": "DARK_GRAY",
+      "expect": 100
+    },
+    {
+      "id": "light-red",
+      "input": "LIGHT_RED",
+      "expect": 101
+    },
+    {
+      "id": "light-green",
+      "input": "LIGHT_GREEN",
+      "expect": 102
+    },
+    {
+      "id": "light-yellow",
+      "input": "LIGHT_YELLOW",
+      "expect": 103
+    },
+    {
+      "id": "light-blue",
+      "input": "LIGHT_BLUE",
+      "expect": 104
+    },
+    {
+      "id": "light-magenta",
+      "input": "LIGHT_MAGENTA",
+      "expect": 105
+    },
+    {
+      "id": "light-cyan",
+      "input": "LIGHT_CYAN",
+      "expect": 106
+    },
+    {
+      "id": "light-white",
+      "input": "LIGHT_WHITE",
+      "expect": 107
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "operation": "http.routing.provider.http-routing-component-provider.get-queue-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "queue-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

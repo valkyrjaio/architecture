@@ -1,0 +1,31 @@
+{
+  "operation": "cli.interaction.enum.style.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "bold",
+      "input": "BOLD",
+      "expect": 1
+    },
+    {
+      "id": "underscore",
+      "input": "UNDERSCORE",
+      "expect": 4
+    },
+    {
+      "id": "blink",
+      "input": "BLINK",
+      "expect": 5
+    },
+    {
+      "id": "inverse",
+      "input": "INVERSE",
+      "expect": 7
+    },
+    {
+      "id": "conceal",
+      "input": "CONCEAL",
+      "expect": 8
+    }
+  ]
+}

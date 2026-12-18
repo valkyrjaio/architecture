@@ -1,0 +1,36 @@
+{
+  "operation": "application.kernel.valkyrja.get-grpc-providers",
+  "returns": "list<string> (the provider id of each collected provider, in order)",
+  "cases": [
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "grpc-route-providers-are-collected",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["grpc-route-component"]
+      },
+      "expect": ["grpc-route"]
+    },
+    {
+      "id": "a-component-with-no-grpc-route-providers-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"]
+      },
+      "expect": []
+    }
+  ]
+}

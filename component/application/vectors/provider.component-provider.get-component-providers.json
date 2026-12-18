@@ -1,0 +1,85 @@
+{
+  "operation": "application.provider.component-provider.get-component-providers",
+  "returns": "list<string> (provider ids, in order)",
+  "cases": [
+    {
+      "id": "the-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "application"
+      },
+      "expect": ["container", "event"]
+    },
+    {
+      "id": "the-http-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "http-application"
+      },
+      "expect": [
+        "application",
+        "http-message",
+        "http-middleware",
+        "http-routing",
+        "http-routing-cli",
+        "http-server",
+        "log",
+        "view"
+      ]
+    },
+    {
+      "id": "the-cli-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "cli-application"
+      },
+      "expect": [
+        "application",
+        "cli-interaction",
+        "cli-middleware",
+        "cli-routing",
+        "cli-server",
+        "log"
+      ]
+    },
+    {
+      "id": "the-cli-with-http-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "cli-with-http-application"
+      },
+      "expect": [
+        "cli-application",
+        "http-message",
+        "http-middleware",
+        "http-routing",
+        "http-routing-cli",
+        "http-server"
+      ]
+    },
+    {
+      "id": "the-grpc-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "grpc-application"
+      },
+      "expect": [
+        "application",
+        "grpc-middleware",
+        "grpc-routing",
+        "grpc-server",
+        "log"
+      ]
+    },
+    {
+      "id": "the-queue-application-aggregator-names-its-components-in-dependency-order",
+      "input": {
+        "provider": "queue-application"
+      },
+      "expect": [
+        "application",
+        "queue-message",
+        "queue-client",
+        "queue-middleware",
+        "queue-routing",
+        "queue-server",
+        "log"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "operation": "http.routing.data.parameter.get-cast",
+  "returns": {
+    "type": "string",
+    "convert": "boolean"
+  },
+  "cases": [
+    {
+      "id": "a-parameter-with-no-cast-throws",
+      "input": {
+        "name": "id",
+        "regex": "NUM"
+      },
+      "throws": "HttpRoutingNoCastException"
+    },
+    {
+      "id": "a-parameter-returns-its-cast",
+      "input": {
+        "name": "id",
+        "regex": "NUM",
+        "cast": {
+          "type": "int",
+          "convert": false
+        }
+      },
+      "expect": {
+        "type": "int",
+        "convert": false
+      }
+    }
+  ]
+}

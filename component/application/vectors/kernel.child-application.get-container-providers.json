@@ -1,0 +1,23 @@
+{
+  "operation": "application.kernel.child-application.get-container-providers",
+  "returns": "list<string> (provider ids, in order)",
+  "cases": [
+    {
+      "id": "the-child-answers-with-the-parent-collection",
+      "input": {
+        "parent": {
+          "tree": {
+            "fixture": "provider-tree/providers.json"
+          },
+          "providers": ["root"]
+        }
+      },
+      "expect": [
+        "cli-container-data",
+        "cli-routing-data",
+        "http-container-data",
+        "http-routing-data"
+      ]
+    }
+  ]
+}

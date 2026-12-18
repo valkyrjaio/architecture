@@ -1,0 +1,38 @@
+{
+  "operation": "cli.routing.collection.route-collection.get",
+  "returns": "string: getName of the returned route",
+  "cases": [
+    {
+      "id": "returns-the-route-with-the-name",
+      "input": {
+        "routes": ["a", "b"],
+        "name": "b"
+      },
+      "expect": "b"
+    },
+    {
+      "id": "a-missing-name-is-rejected",
+      "input": {
+        "routes": ["a"],
+        "name": "missing"
+      },
+      "throws": "CliRoutingInvalidRouteNameException"
+    },
+    {
+      "id": "the-name-match-is-case-sensitive",
+      "input": {
+        "routes": ["list"],
+        "name": "LIST"
+      },
+      "throws": "CliRoutingInvalidRouteNameException"
+    },
+    {
+      "id": "a-name-like-an-inherited-method-is-rejected",
+      "input": {
+        "routes": ["list"],
+        "name": "toString"
+      },
+      "throws": "CliRoutingInvalidRouteNameException"
+    }
+  ]
+}

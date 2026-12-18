@@ -1,0 +1,41 @@
+{
+  "operation": "cli.routing.collection.route-collection.all",
+  "returns": "list<string>: getName of each route, in order",
+  "cases": [
+    {
+      "id": "an-empty-collection-has-no-routes",
+      "input": {
+        "routes": []
+      },
+      "expect": []
+    },
+    {
+      "id": "returns-the-routes-in-the-order-added",
+      "input": {
+        "routes": ["b", "a", "c"]
+      },
+      "expect": ["b", "a", "c"]
+    },
+    {
+      "id": "a-numeric-name-keeps-the-order-added",
+      "input": {
+        "routes": ["b", "10", "2"]
+      },
+      "expect": ["b", "10", "2"]
+    },
+    {
+      "id": "a-route-added-again-replaces-the-first-and-keeps-its-place",
+      "input": {
+        "routes": [
+          "a",
+          "b",
+          {
+            "name": "a",
+            "description": "second"
+          }
+        ]
+      },
+      "expect": ["a", "b"]
+    }
+  ]
+}

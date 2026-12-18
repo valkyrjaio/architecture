@@ -1,0 +1,30 @@
+{
+  "operation": "http.routing.data.route.with-route-dispatched-middleware",
+  "returns": "list<string> (fixture names)",
+  "cases": [
+    {
+      "id": "the-middleware-is-replaced",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "routeDispatchedMiddleware": ["FirstMiddlewareFixture"]
+        },
+        "middleware": ["SecondMiddlewareFixture"]
+      },
+      "expect": ["SecondMiddlewareFixture"]
+    },
+    {
+      "id": "an-empty-list-clears-the-middleware",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "routeDispatchedMiddleware": ["FirstMiddlewareFixture"]
+        },
+        "middleware": []
+      },
+      "expect": []
+    }
+  ]
+}

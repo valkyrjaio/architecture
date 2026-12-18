@@ -1,0 +1,49 @@
+{
+  "operation": "cli.interaction.message.answer.construct",
+  "returns": {
+    "defaultResponse": "string",
+    "userResponse": "string",
+    "allowedResponses": "list<string>",
+    "hasBeenAnswered": "bool"
+  },
+  "cases": [
+    {
+      "id": "the-default-response-is-the-user-response-and-is-allowed",
+      "input": {
+        "defaultResponse": "yes"
+      },
+      "expect": {
+        "defaultResponse": "yes",
+        "userResponse": "yes",
+        "allowedResponses": ["yes"],
+        "hasBeenAnswered": false
+      }
+    },
+    {
+      "id": "the-default-response-is-appended-to-the-allowed-responses",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"]
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "no",
+        "allowedResponses": ["yes", "no"],
+        "hasBeenAnswered": false
+      }
+    },
+    {
+      "id": "an-allowed-default-response-is-not-added-twice",
+      "input": {
+        "defaultResponse": "yes",
+        "allowedResponses": ["yes", "no"]
+      },
+      "expect": {
+        "defaultResponse": "yes",
+        "userResponse": "yes",
+        "allowedResponses": ["yes", "no"],
+        "hasBeenAnswered": false
+      }
+    }
+  ]
+}

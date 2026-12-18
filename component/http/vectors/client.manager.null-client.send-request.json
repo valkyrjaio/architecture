@@ -1,0 +1,18 @@
+{
+  "operation": "http.client.manager.null-client.send-request",
+  "returns": {
+    "status": "int"
+  },
+  "cases": [
+    {
+      "id": "a-request-gives-an-empty-response",
+      "input": {
+        "method": "GET",
+        "uri": "https://example.com/"
+      },
+      "expect": {
+        "status": 204
+      }
+    }
+  ]
+}

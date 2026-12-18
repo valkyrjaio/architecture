@@ -1,0 +1,14 @@
+{
+  "operation": "cli.routing.data.option-parameter.get-cast",
+  "returns": "the cast",
+  "cases": [
+    {
+      "id": "a-parameter-without-a-cast-has-none",
+      "input": {
+        "name": "name",
+        "description": "description"
+      },
+      "throws": "CliRoutingNoCastException"
+    }
+  ]
+}

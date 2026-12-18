@@ -1,0 +1,167 @@
+{
+  "operation": "cli.server.middleware.input-received.check-global-interaction-options-middleware.input-received",
+  "returns": {
+    "isInteractive": "bool",
+    "isQuiet": "bool",
+    "isSilent": "bool"
+  },
+  "cases": [
+    {
+      "id": "no-option-keeps-the-defaults",
+      "input": {
+        "options": []
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": false
+      }
+    },
+    {
+      "id": "the-no-interaction-option-turns-interaction-off",
+      "input": {
+        "options": [
+          {
+            "name": "no-interaction",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": false,
+        "isQuiet": false,
+        "isSilent": false
+      }
+    },
+    {
+      "id": "the-no-interaction-short-option-turns-interaction-off",
+      "input": {
+        "options": [
+          {
+            "name": "N",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": false,
+        "isQuiet": false,
+        "isSilent": false
+      }
+    },
+    {
+      "id": "the-quiet-option-turns-quiet-on",
+      "input": {
+        "options": [
+          {
+            "name": "quiet",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": true,
+        "isSilent": false
+      }
+    },
+    {
+      "id": "the-quiet-short-option-turns-quiet-on",
+      "input": {
+        "options": [
+          {
+            "name": "q",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": true,
+        "isSilent": false
+      }
+    },
+    {
+      "id": "the-silent-option-turns-silent-on",
+      "input": {
+        "options": [
+          {
+            "name": "silent",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": true
+      }
+    },
+    {
+      "id": "the-silent-short-option-turns-silent-on",
+      "input": {
+        "options": [
+          {
+            "name": "s",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": true
+      }
+    },
+    {
+      "id": "every-option-applies-together",
+      "input": {
+        "options": [
+          {
+            "name": "N",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "q",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "s",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": false,
+        "isQuiet": true,
+        "isSilent": true
+      }
+    },
+    {
+      "id": "a-lowercase-n-is-not-the-no-interaction-short-option",
+      "input": {
+        "options": [
+          {
+            "name": "n",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": false
+      }
+    }
+  ]
+}

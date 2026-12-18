@@ -1,0 +1,15 @@
+{
+  "operation": "application.kernel.valkyrja.get-container",
+  "returns": {
+    "isGivenContainer": "bool (the result is the container the application was constructed with)"
+  },
+  "cases": [
+    {
+      "id": "the-container-is-the-one-the-application-was-given",
+      "input": {},
+      "expect": {
+        "isGivenContainer": true
+      }
+    }
+  ]
+}

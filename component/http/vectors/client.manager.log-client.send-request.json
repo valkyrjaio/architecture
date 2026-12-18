@@ -1,0 +1,20 @@
+{
+  "operation": "http.client.manager.log-client.send-request",
+  "returns": {
+    "status": "int",
+    "logged": "int (the count of info messages logged)"
+  },
+  "cases": [
+    {
+      "id": "a-request-is-logged-once-and-gives-an-empty-response",
+      "input": {
+        "method": "GET",
+        "uri": "https://example.com/"
+      },
+      "expect": {
+        "status": 204,
+        "logged": 1
+      }
+    }
+  ]
+}

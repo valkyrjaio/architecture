@@ -1,0 +1,11 @@
+{
+  "operation": "http.server.provider.http-server-component-provider.get-queue-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "queue-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

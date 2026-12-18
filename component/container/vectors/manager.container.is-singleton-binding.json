@@ -1,0 +1,42 @@
+{
+  "operation": "container.manager.container.is-singleton-binding",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-singleton-binding-is-false-for-a-set-instance",
+      "input": {
+        "steps": [
+          {
+            "call": "setSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, false]
+    },
+    {
+      "id": "is-singleton-binding-stays-true-after-the-singleton-is-built",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", true]
+    }
+  ]
+}

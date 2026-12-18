@@ -1,0 +1,88 @@
+{
+  "operation": "cli.server.handler.input-handler.handle",
+  "compare": "subset",
+  "returns": {
+    "exitCode": "ExitCode case name"
+  },
+  "cases": [
+    {
+      "id": "a-matched-command-returns-the-handler-exit-code",
+      "input": {
+        "routes": [
+          {
+            "name": "run"
+          }
+        ],
+        "input": {
+          "commandName": "run",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS"
+      }
+    },
+    {
+      "id": "an-unknown-command-returns-the-error-exit-code",
+      "input": {
+        "routes": [
+          {
+            "name": "run"
+          }
+        ],
+        "input": {
+          "commandName": "missing",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-validation-failure-returns-the-error-exit-code-and-does-not-throw",
+      "input": {
+        "routes": [
+          {
+            "name": "run",
+            "arguments": [
+              {
+                "name": "required",
+                "mode": "REQUIRED"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "run",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-handler-that-throws-returns-the-error-exit-code",
+      "input": {
+        "routes": [
+          {
+            "name": "boom",
+            "handler": "throws"
+          }
+        ],
+        "input": {
+          "commandName": "boom",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    }
+  ]
+}

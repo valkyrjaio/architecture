@@ -1,0 +1,194 @@
+{
+  "operation": "cli.interaction.option.factory.option-factory.from-arg",
+  "returns": "list<{name: string, value: string, type: OptionType case name}>",
+  "cases": [
+    {
+      "id": "long-option",
+      "input": "--value",
+      "expect": [
+        {
+          "name": "value",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "long-option-with-a-value",
+      "input": "--value2=something",
+      "expect": [
+        {
+          "name": "value2",
+          "value": "something",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "long-option-with-an-empty-value-has-no-value",
+      "input": "--value=",
+      "expect": [
+        {
+          "name": "value",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "long-option-keeps-every-equals-sign-after-the-first-in-the-value",
+      "input": "--expr=a=b",
+      "expect": [
+        {
+          "name": "expr",
+          "value": "a=b",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "long-option-keeps-a-longer-value-with-several-equals-signs",
+      "input": "--filter=name=a=b",
+      "expect": [
+        {
+          "name": "filter",
+          "value": "name=a=b",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "long-option-with-one-character",
+      "input": "--a",
+      "expect": [
+        {
+          "name": "a",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "extra-leading-dashes-are-not-part-of-the-name",
+      "input": "---triple",
+      "expect": [
+        {
+          "name": "triple",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "a-trailing-dash-is-part-of-a-long-option-name",
+      "input": "--dry-run-",
+      "expect": [
+        {
+          "name": "dry-run-",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "short-option",
+      "input": "-v",
+      "expect": [
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        }
+      ]
+    },
+    {
+      "id": "short-option-with-a-value",
+      "input": "-v=value",
+      "expect": [
+        {
+          "name": "v",
+          "value": "value",
+          "type": "SHORT"
+        }
+      ]
+    },
+    {
+      "id": "short-option-with-an-empty-value-has-no-value",
+      "input": "-v=",
+      "expect": [
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        }
+      ]
+    },
+    {
+      "id": "combined-short-options-split-into-one-option-each",
+      "input": "-vwf",
+      "expect": [
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        },
+        {
+          "name": "w",
+          "value": "",
+          "type": "SHORT"
+        },
+        {
+          "name": "f",
+          "value": "",
+          "type": "SHORT"
+        }
+      ]
+    },
+    {
+      "id": "a-repeated-short-option-gives-one-option-for-each",
+      "input": "-vv",
+      "expect": [
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        },
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        }
+      ]
+    },
+    {
+      "id": "combined-short-options-with-a-value-are-rejected",
+      "input": "-vwf=value",
+      "throws": "CliInteractionInvalidEmptyValueException"
+    },
+    {
+      "id": "an-arg-without-a-leading-dash-is-rejected",
+      "input": "value",
+      "throws": "CliInteractionInvalidOptionNameException"
+    },
+    {
+      "id": "a-lone-dash-has-no-name",
+      "input": "-",
+      "throws": "CliInteractionInvalidNonEmptyValueException"
+    },
+    {
+      "id": "a-double-dash-has-no-name",
+      "input": "--",
+      "throws": "CliInteractionInvalidNonEmptyValueException"
+    },
+    {
+      "id": "a-long-option-with-only-a-value-has-no-name",
+      "input": "--=value",
+      "throws": "CliInteractionInvalidNonEmptyValueException"
+    },
+    {
+      "id": "a-short-option-with-only-a-value-has-no-name",
+      "input": "-=value",
+      "throws": "CliInteractionInvalidNonEmptyValueException"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "operation": "http.routing.data.route.with-request-methods",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "the-methods-are-replaced",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "methods": ["POST"]
+      },
+      "expect": ["POST"]
+    },
+    {
+      "id": "the-methods-are-replaced-in-the-given-order",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "methods": ["PUT", "PATCH"]
+      },
+      "expect": ["PUT", "PATCH"]
+    }
+  ]
+}

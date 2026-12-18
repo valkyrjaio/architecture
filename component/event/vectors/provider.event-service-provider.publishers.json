@@ -1,0 +1,27 @@
+{
+  "operation": "event.provider.event-service-provider.publishers",
+  "returns": "bool (the publishers hold the binding key the input names)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-dispatcher",
+      "input": {
+        "key": "EventDispatcherContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-listener-collection",
+      "input": {
+        "key": "ListenerCollectionContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-event-data",
+      "input": {
+        "key": "EventData"
+      },
+      "expect": true
+    }
+  ]
+}

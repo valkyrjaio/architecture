@@ -1,0 +1,154 @@
+{
+  "operation": "cli.interaction.output.output.write-messages",
+  "compare": "subset",
+  "returns": {
+    "stdout": "string: the bytes the output wrote, UTF-8",
+    "written": "list<string>: getText of each written message",
+    "unwritten": "int"
+  },
+  "cases": [
+    {
+      "id": "writes-each-message-in-order-and-marks-it-written",
+      "input": {
+        "messages": ["a", "b"]
+      },
+      "expect": {
+        "stdout": "ab",
+        "written": ["a", "b"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-silent-output-writes-nothing-and-still-marks-the-messages-written",
+      "input": {
+        "isSilent": true,
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-silent-output-writes-nothing-for-a-failed-run",
+      "input": {
+        "isSilent": true,
+        "exitCode": "ERROR",
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-quiet-output-writes-nothing-for-a-successful-run",
+      "input": {
+        "isQuiet": true,
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-quiet-output-writes-everything-for-a-failed-run",
+      "input": {
+        "isQuiet": true,
+        "exitCode": "ERROR",
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "a",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-quiet-output-writes-everything-for-any-failing-code",
+      "input": {
+        "isQuiet": true,
+        "exitCode": "USAGE_ERROR",
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "a",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-quiet-output-treats-the-integer-zero-as-success",
+      "input": {
+        "isQuiet": true,
+        "exitCode": 0,
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-quiet-output-treats-a-non-zero-integer-as-failure",
+      "input": {
+        "isQuiet": true,
+        "exitCode": 3,
+        "messages": ["a"]
+      },
+      "expect": {
+        "stdout": "a",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-second-write-writes-nothing-new",
+      "input": {
+        "messages": ["a"],
+        "times": 2
+      },
+      "expect": {
+        "stdout": "a",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "a-formatted-message-writes-its-formatted-text",
+      "input": {
+        "messages": [
+          {
+            "text": "a",
+            "formats": [
+              {
+                "textColor": "RED"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "stdout": "\u001b[31ma\u001b[39m",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "no-messages-write-nothing",
+      "input": {
+        "messages": []
+      },
+      "expect": {
+        "stdout": "",
+        "written": [],
+        "unwritten": 0
+      }
+    }
+  ]
+}

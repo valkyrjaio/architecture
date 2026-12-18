@@ -1,0 +1,51 @@
+{
+  "operation": "cli.interaction.option.option.construct",
+  "returns": {
+    "name": "string",
+    "value": "string",
+    "hasValue": "bool",
+    "type": "OptionType case name"
+  },
+  "cases": [
+    {
+      "id": "defaults-to-no-value-and-the-long-type",
+      "input": {
+        "name": "name"
+      },
+      "expect": {
+        "name": "name",
+        "value": "",
+        "hasValue": false,
+        "type": "LONG"
+      }
+    },
+    {
+      "id": "a-value-is-reported",
+      "input": {
+        "name": "name",
+        "value": "value",
+        "type": "SHORT"
+      },
+      "expect": {
+        "name": "name",
+        "value": "value",
+        "hasValue": true,
+        "type": "SHORT"
+      }
+    },
+    {
+      "id": "an-empty-value-is-no-value",
+      "input": {
+        "name": "name",
+        "value": "",
+        "type": "LONG"
+      },
+      "expect": {
+        "name": "name",
+        "value": "",
+        "hasValue": false,
+        "type": "LONG"
+      }
+    }
+  ]
+}

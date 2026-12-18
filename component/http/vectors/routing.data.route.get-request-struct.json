@@ -1,0 +1,27 @@
+{
+  "operation": "http.routing.data.route.get-request-struct",
+  "returns": "string (fixture name)",
+  "cases": [
+    {
+      "id": "a-route-with-no-request-struct-throws",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        }
+      },
+      "throws": "HttpRoutingNoRequestStructException"
+    },
+    {
+      "id": "a-route-returns-its-request-struct",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "requestStruct": "QueryRequestStructFixture"
+        }
+      },
+      "expect": "QueryRequestStructFixture"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "operation": "cli.routing.data.option-parameter.with-options",
+  "returns": "list<string>: getValues of the returned parameter",
+  "cases": [
+    {
+      "id": "a-valueless-parameter-takes-options-with-no-value",
+      "input": {
+        "valueMode": "NONE",
+        "options": [
+          {
+            "name": "flag",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "flag",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": ["", ""]
+    },
+    {
+      "id": "a-valueless-parameter-rejects-an-option-with-a-value",
+      "input": {
+        "valueMode": "NONE",
+        "options": [
+          {
+            "name": "flag",
+            "value": "nope",
+            "type": "LONG"
+          }
+        ]
+      },
+      "throws": "CliRoutingInvalidOptionWithValueException"
+    },
+    {
+      "id": "a-default-parameter-takes-an-option-with-a-value",
+      "input": {
+        "valueMode": "DEFAULT",
+        "options": [
+          {
+            "name": "name",
+            "value": "value",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": ["value"]
+    },
+    {
+      "id": "the-options-replace-the-earlier-options",
+      "input": {
+        "valueMode": "ARRAY",
+        "existing": [
+          {
+            "name": "a",
+            "value": "1",
+            "type": "LONG"
+          }
+        ],
+        "options": [
+          {
+            "name": "b",
+            "value": "2",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": ["2"]
+    }
+  ]
+}

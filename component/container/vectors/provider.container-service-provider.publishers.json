@@ -1,0 +1,11 @@
+{
+  "operation": "container.provider.container-service-provider.publishers",
+  "returns": "list<string> (the canonical name of each binding key)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-container-data-only",
+      "input": {},
+      "expect": ["ContainerData"]
+    }
+  ]
+}

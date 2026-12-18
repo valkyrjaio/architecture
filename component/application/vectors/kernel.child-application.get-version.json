@@ -1,0 +1,15 @@
+{
+  "operation": "application.kernel.child-application.get-version",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-child-answers-with-the-parent-version",
+      "input": {
+        "parent": {
+          "version": "9.9.9"
+        }
+      },
+      "expect": "9.9.9"
+    }
+  ]
+}

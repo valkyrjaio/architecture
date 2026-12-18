@@ -1,0 +1,76 @@
+{
+  "operation": "application.kernel.valkyrja.get-container-providers",
+  "returns": "list<string> (the provider id of each collected provider, in order)",
+  "cases": [
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-component-with-no-service-providers-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["event-component"]
+      },
+      "expect": []
+    },
+    {
+      "id": "service-providers-are-collected-in-walk-order",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"]
+      },
+      "expect": [
+        "cli-container-data",
+        "cli-routing-data",
+        "http-container-data",
+        "http-routing-data"
+      ]
+    },
+    {
+      "id": "a-shared-dependency-contributes-its-service-providers-under-each-parent",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["shared-a", "shared-b"]
+      },
+      "expect": [
+        "shared-leaf-service",
+        "shared-a-service",
+        "shared-leaf-service",
+        "shared-b-service"
+      ]
+    },
+    {
+      "id": "a-service-provider-named-by-two-components-is-collected-twice",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["duplicate-leaf-a", "duplicate-leaf-b"]
+      },
+      "expect": ["shared-service", "shared-service"]
+    },
+    {
+      "id": "a-cycle-throws",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cycle-a"]
+      },
+      "throws": "ApplicationProviderCycleException"
+    }
+  ]
+}

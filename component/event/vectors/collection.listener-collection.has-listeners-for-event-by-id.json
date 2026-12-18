@@ -1,0 +1,108 @@
+{
+  "operation": "event.collection.listener-collection.has-listeners-for-event-by-id",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "an-unknown-event-has-no-listeners",
+      "input": {
+        "steps": [
+          {
+            "call": "hasListenersForEventById",
+            "args": ["unknown-event"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["unknown-event"]
+          }
+        ]
+      },
+      "expect": [false, []]
+    },
+    {
+      "id": "an-event-whose-listeners-were-all-removed-has-no-listeners",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "removeListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [null, null, false, []]
+    },
+    {
+      "id": "an-event-whose-listener-was-removed-by-id-has-no-listeners",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "removeListenerById",
+            "args": ["listener"]
+          },
+          {
+            "call": "hasListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [null, null, false]
+    },
+    {
+      "id": "an-event-imported-with-no-listener-has-no-listeners",
+      "input": {
+        "steps": [
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "events": {
+                  "plain-event": []
+                },
+                "listeners": {}
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [null, false, []]
+    }
+  ]
+}

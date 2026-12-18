@@ -1,0 +1,17 @@
+{
+  "operation": "http.routing.data.route.with-name",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-name-is-replaced",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "old"
+        },
+        "name": "new"
+      },
+      "expect": "new"
+    }
+  ]
+}

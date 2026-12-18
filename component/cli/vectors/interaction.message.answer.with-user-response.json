@@ -1,0 +1,24 @@
+{
+  "operation": "cli.interaction.message.answer.with-user-response",
+  "returns": {
+    "defaultResponse": "string",
+    "userResponse": "string",
+    "allowedResponses": "list<string>",
+    "hasBeenAnswered": "bool"
+  },
+  "cases": [
+    {
+      "id": "sets-the-user-response-and-marks-the-answer-answered",
+      "input": {
+        "defaultResponse": "no",
+        "userResponse": "yes"
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "yes",
+        "allowedResponses": ["no"],
+        "hasBeenAnswered": true
+      }
+    }
+  ]
+}

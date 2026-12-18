@@ -1,0 +1,117 @@
+{
+  "operation": "cli.server.middleware.input-received.check-for-help-options-middleware.input-received",
+  "compare": "subset",
+  "returns": {
+    "commandName": "string",
+    "arguments": "list<string>",
+    "options": "list<{name: string, value: string, type: OptionType case name}>"
+  },
+  "cases": [
+    {
+      "id": "no-help-option-leaves-the-input-unchanged",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "run",
+        "arguments": [],
+        "options": [
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-help-option-routes-to-the-help-command-with-the-command-option",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "help",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "help",
+        "arguments": [],
+        "options": [
+          {
+            "name": "command",
+            "value": "run",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-help-short-option-routes-to-the-help-command",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "h",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "help",
+        "arguments": [],
+        "options": [
+          {
+            "name": "command",
+            "value": "run",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-help-option-replaces-every-other-option",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "help",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "q",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "help",
+        "arguments": [],
+        "options": [
+          {
+            "name": "command",
+            "value": "run",
+            "type": "LONG"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "operation": "cli.interaction.input.input.without-option",
+  "returns": "list<{name: string, value: string, type: OptionType case name}>",
+  "cases": [
+    {
+      "id": "removes-the-option-with-the-name",
+      "input": {
+        "options": [
+          {
+            "name": "test",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "test2",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "test2"
+      },
+      "expect": [
+        {
+          "name": "test",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "removes-every-option-with-the-name",
+      "input": {
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "quiet",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "verbose"
+      },
+      "expect": [
+        {
+          "name": "quiet",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "a-missing-name-changes-nothing",
+      "input": {
+        "options": [
+          {
+            "name": "a",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "b"
+      },
+      "expect": [
+        {
+          "name": "a",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "the-remaining-options-are-a-list-from-the-first-index",
+      "input": {
+        "options": [
+          {
+            "name": "a",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "b",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "a"
+      },
+      "expect": [
+        {
+          "name": "b",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    }
+  ]
+}

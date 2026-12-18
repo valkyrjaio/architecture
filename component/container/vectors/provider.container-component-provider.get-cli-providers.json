@@ -1,0 +1,11 @@
+{
+  "operation": "container.provider.container-component-provider.get-cli-providers",
+  "returns": "list<string> (the class name of each provider, in order)",
+  "cases": [
+    {
+      "id": "cli-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

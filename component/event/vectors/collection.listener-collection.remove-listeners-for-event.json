@@ -1,0 +1,90 @@
+{
+  "operation": "event.collection.listener-collection.remove-listeners-for-event",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "remove-listeners-for-event-removes-the-listeners-and-the-event",
+      "input": {
+        "steps": [
+          {
+            "call": "setListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              },
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "removeListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["listener"]
+          },
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "getEvents"
+          }
+        ]
+      },
+      "expect": [null, null, false, false, []]
+    },
+    {
+      "id": "remove-listeners-for-event-leaves-other-events-alone",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "other-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "removeListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["second"]
+          }
+        ]
+      },
+      "expect": [null, null, null, ["other-event"], true]
+    }
+  ]
+}

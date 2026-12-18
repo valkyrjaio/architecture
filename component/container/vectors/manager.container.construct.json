@@ -1,0 +1,129 @@
+{
+  "operation": "container.manager.container.construct",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "a-container-built-from-data-holds-its-registrations",
+      "input": {
+        "steps": [
+          {
+            "call": "construct",
+            "args": [
+              {
+                "callbacks": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true,
+        {
+          "aliases": {},
+          "callbacks": ["provided"],
+          "services": [],
+          "singletons": []
+        }
+      ]
+    },
+    {
+      "id": "construct-accepts-an-alias-map-that-does-not-return",
+      "input": {
+        "steps": [
+          {
+            "call": "construct",
+            "args": [
+              {
+                "aliases": {
+                  "first": "second",
+                  "second": "service-a"
+                }
+              }
+            ]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["first"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["second"]
+          }
+        ]
+      },
+      "expect": [null, "second", "service-a"]
+    },
+    {
+      "id": "construct-throws-for-a-cyclic-alias-map",
+      "input": {
+        "steps": [
+          {
+            "call": "construct",
+            "args": [
+              {
+                "aliases": {
+                  "first": "second",
+                  "second": "first"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "construct-throws-for-an-alias-of-itself-in-the-map",
+      "input": {
+        "steps": [
+          {
+            "call": "construct",
+            "args": [
+              {
+                "aliases": {
+                  "service-a": "service-a"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "construct-throws-for-a-cycle-that-an-earlier-alias-only-reaches",
+      "input": {
+        "steps": [
+          {
+            "call": "construct",
+            "args": [
+              {
+                "aliases": {
+                  "third": "first",
+                  "first": "second",
+                  "second": "first"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    }
+  ]
+}
