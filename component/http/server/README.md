@@ -28,14 +28,15 @@ requestHandler.run(request)
 An entry point for the runtime you deploy on resolves the handler and calls
 `run`.
 
-The two terminal methods each carry their stage's name. The stage-6 method is
-`sendingResponse`, and the stage-7 method is `responseSent`.
+`send` sends the response, and `terminate` ends the request after the response
+is sent.
 
 Warning: `handle` stops after stage 5. A caller that takes `handle` owes stage 6
-and stage 7. That caller calls `sendingResponse` first, then **writes the
-response that `sendingResponse` returned**, then passes that same response to
-`responseSent`. A caller that writes the response it already held discards every
-change stage 6 made. Call `run` everywhere else.
+and stage 7. That caller calls `sendingResponse` on the `SendingResponse` stage
+handler first, and sets the response it returns in the container. Then it
+**sends the response that the stage returned** through `send`, then passes that
+same response to `terminate`. A caller that sends the response it already held
+discards every change stage 6 made. Call `run` everywhere else.
 
 ## The middleware the component ships
 

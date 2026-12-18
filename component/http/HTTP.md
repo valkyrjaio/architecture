@@ -437,6 +437,12 @@ The handler sets the matched route on the container before it calls the route's
 handler, so a route is reachable from the container as well as from the handler's
 own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
+**Debug mode is the one exception to the stages that always run.** With debug
+mode on, the request handler rethrows a throwable instead of mapping it to a
+response. So `ThrowableCaught`, `SendingResponse` and `ResponseSent` do not run
+for that request, and the throwable reaches the runtime. A developer then sees
+the throwable itself, rather than the default error response.
+
 ---
 
 ## Structs

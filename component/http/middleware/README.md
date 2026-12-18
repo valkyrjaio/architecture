@@ -146,6 +146,11 @@ Warning: `SendingResponse` and `ResponseSent` **always run**, including after an
 answer at `RequestReceived` and after a throwable. Code at either stage cannot
 assume a route matched or a handler ran.
 
+Warning: debug mode is the one exception. With debug mode on, the request
+handler rethrows a throwable instead of mapping it to a response, so
+`ThrowableCaught`, `SendingResponse` and `ResponseSent` do not run for that
+request.
+
 ## Globally, per stage
 
 The application's config declares one list per stage. Each list names classes,
