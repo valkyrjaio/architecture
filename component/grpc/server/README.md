@@ -7,8 +7,9 @@ subcomponent works with the others.
 
 The service handler declares `run` as the entry point an adapter calls, and
 `handle` as the method that produces the response from the first five stages.
-The terminal methods carry their stage names, `sendingResponse` and
-`responseSent`, and the adapter calls each one around its own write.
+`run` calls `send` itself. Under the buffered model, an adapter that calls
+`handle` instead calls `send` with the response, writes the response that `send`
+returns, then passes that same response to `terminate`.
 
 ## The adapter
 
