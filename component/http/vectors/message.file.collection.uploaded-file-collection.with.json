@@ -83,7 +83,7 @@
         "call": "with",
         "args": [
           {
-            "invalid": null
+            "invalid": [null]
           }
         ]
       },

@@ -39,7 +39,7 @@
               "fileName": "a.png"
             }
           ],
-          "invalid": null
+          "invalid": [null]
         }
       },
       "throws": "UploadedFileInvalidParamException"

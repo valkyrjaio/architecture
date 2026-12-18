@@ -61,7 +61,7 @@
         "call": "withAdded",
         "args": [
           {
-            "invalid": null
+            "invalid": [null]
           }
         ]
       },
