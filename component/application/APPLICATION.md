@@ -475,9 +475,10 @@ their commands are in [`CLI.md`](../cli/CLI.md#commands-that-read-another-protoc
 ## How each port expresses it
 
 [`PORTS.md`](../../convention/PORTS.md) requires every port to express a shape
-before it is settled. This shape needs four things: a contract that extends a
-contract, a check of whether a value implements a contract, a field that holds a
-config of another protocol, and a way to name two classes that share a name.
+before it is settled. This shape needs three things: a contract that extends a
+contract, a check of whether a value implements a contract, and a way to name
+two classes that share a name. The table states how each port expresses each
+one.
 
 | Port       | Protocol application                                                                                    | Protocol check                      | Shared class of the same name |
 | ---------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------- |
