@@ -395,7 +395,7 @@ method = request.getMethod()      // a RequestMethod value
 path   = request.getUri().getPath()
 ```
 
-**The query, the form and the cookies map each name to a list of values.** A
+**The query, the form, the cookies and the uploaded files map each name to a list of values.** A
 name is a literal string, so `filter[tag]` names one parameter, and a name can
 repeat. `get` returns the first value, `getValues` returns every value in order,
 and `withAdded` appends a value rather than replacing the name:
