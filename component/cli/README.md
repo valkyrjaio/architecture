@@ -648,8 +648,8 @@ integer. The process exits with the code the output reports.
 | `ERROR`          | 1     | a general error                    |
 | `USAGE_ERROR`    | 64    | a command used incorrectly         |
 | `DATA_ERROR`     | 65    | bad input data                     |
-| `NO_INPUT`       | 67    | an input that was not found        |
-| `NO_USER`        | 68    | a user that does not exist         |
+| `NO_INPUT`       | 66    | an input that was not found        |
+| `NO_USER`        | 67    | a user that does not exist         |
 | `UNAVAILABLE`    | 69    | a service that is unavailable      |
 | `SOFTWARE_ERROR` | 70    | an internal software error         |
 | `OS_ERROR`       | 71    | an operating system error          |
