@@ -1,0 +1,245 @@
+{
+  "operation": "http.routing.url.url.get-url",
+  "returns": {
+    "url": "string"
+  },
+  "cases": [
+    {
+      "id": "a-static-route-gives-its-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "home",
+        "data": {}
+      },
+      "expect": "/"
+    },
+    {
+      "id": "a-parameter-is-substituted",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "user",
+        "data": {
+          "id": "5"
+        }
+      },
+      "expect": "/users/5"
+    },
+    {
+      "id": "a-number-is-substituted-as-text",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "user",
+        "data": {
+          "id": 5
+        }
+      },
+      "expect": "/users/5"
+    },
+    {
+      "id": "two-parameters-are-substituted",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "comment",
+        "data": {
+          "post": 1,
+          "comment": 2
+        }
+      },
+      "expect": "/posts/1/comments/2"
+    },
+    {
+      "id": "data-the-path-does-not-name-is-ignored",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "home",
+        "data": {
+          "id": 5
+        }
+      },
+      "expect": "/"
+    },
+    {
+      "id": "an-unknown-route-name-throws",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home"
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/posts/{post}/comments/{comment}",
+            "name": "comment",
+            "parameters": [
+              {
+                "name": "post",
+                "regex": "NUM"
+              },
+              {
+                "name": "comment",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "missing",
+        "data": {}
+      },
+      "throws": "HttpRoutingInvalidRouteNameException"
+    }
+  ]
+}

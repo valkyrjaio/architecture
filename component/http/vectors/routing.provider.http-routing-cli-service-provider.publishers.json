@@ -1,0 +1,13 @@
+{
+  "operation": "http.routing.provider.http-routing-cli-service-provider.publishers",
+  "returns": {
+    "bindings": "list<string> (binding short names, compared as a set)"
+  },
+  "cases": [
+    {
+      "id": "publishers-bind-every-service-of-the-subcomponent",
+      "input": {},
+      "expect": ["ListCommand"]
+    }
+  ]
+}

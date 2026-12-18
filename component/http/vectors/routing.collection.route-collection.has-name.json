@@ -1,0 +1,83 @@
+{
+  "operation": "http.routing.collection.route-collection.has-name",
+  "returns": {
+    "result": "boolean"
+  },
+  "cases": [
+    {
+      "id": "a-static-route-name-is-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "home"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-dynamic-route-name-is-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "user"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-unknown-name-is-not-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "missing"
+      },
+      "expect": false
+    }
+  ]
+}

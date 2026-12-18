@@ -1,0 +1,136 @@
+{
+  "operation": "http.routing.collection.route-collection.has-path",
+  "returns": {
+    "result": "boolean"
+  },
+  "cases": [
+    {
+      "id": "a-static-path-is-found-for-its-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "GET"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-static-path-is-not-found-for-another-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "POST"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-static-path-is-found-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-unknown-path-is-not-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/missing",
+        "method": "ANY"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-route-for-any-is-found-for-every-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/any",
+            "name": "any",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "/any",
+        "method": "DELETE"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-collection-has-no-path",
+      "input": {
+        "routes": [],
+        "path": "/",
+        "method": "GET"
+      },
+      "expect": false
+    }
+  ]
+}

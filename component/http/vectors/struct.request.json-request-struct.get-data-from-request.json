@@ -1,0 +1,65 @@
+{
+  "operation": "http.struct.request.json-request-struct.get-data-from-request",
+  "returns": {
+    "data": "map<string, mixed> (only the declared fields)"
+  },
+  "cases": [
+    {
+      "id": "only-the-declared-fields-are-returned",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {
+          "first": "a",
+          "second": "b",
+          "third": "c",
+          "fourth": "d"
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": "b",
+        "third": "c"
+      }
+    },
+    {
+      "id": "a-missing-field-is-left-out",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {
+          "first": "a"
+        }
+      },
+      "expect": {
+        "first": "a"
+      }
+    },
+    {
+      "id": "no-data-gives-an-empty-map",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {}
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-request-that-is-not-json-throws",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a"
+          ]
+        }
+      },
+      "throws": "HttpStructJsonServerRequestExpectedException"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "operation": "http.routing.matcher.matcher.match-dynamic",
+  "returns": {
+    "name": "string; the whole result is null when no dynamic route matches",
+    "parameters": "map<string, mixed>"
+  },
+  "cases": [
+    {
+      "id": "a-dynamic-path-matches-dynamically",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "static"
+          },
+          {
+            "path": "/{dynamic}",
+            "name": "dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/dynamic",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "dynamic",
+        "parameters": {
+          "dynamic": "dynamic"
+        }
+      }
+    },
+    {
+      "id": "a-static-path-does-not-match-dynamically",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "static"
+          },
+          {
+            "path": "/{dynamic}",
+            "name": "dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "an-empty-collection-matches-nothing-dynamically",
+      "input": {
+        "routes": [],
+        "path": "/dynamic",
+        "method": "ANY"
+      },
+      "expect": null
+    }
+  ]
+}

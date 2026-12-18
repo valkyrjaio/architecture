@@ -1,0 +1,13 @@
+{
+  "operation": "http.middleware.provider.http-middleware-component-provider.get-queue-providers",
+  "returns": {
+    "providers": "list<string> (class short names)"
+  },
+  "cases": [
+    {
+      "id": "queue-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "operation": "http.middleware.handler.response-sent-handler.response-sent",
+  "returns": {
+    "ran": "list<string> (the fixture names, in the order they ran)"
+  },
+  "cases": [
+    {
+      "id": "no-middleware-passes-the-input-through",
+      "input": {
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "ran": []
+      }
+    },
+    {
+      "id": "constructor-middleware-runs-in-order",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"],
+        "added": []
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"]
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-constructor-middleware",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture"],
+        "added": [["SecondMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"]
+      }
+    },
+    {
+      "id": "each-add-appends-in-order",
+      "input": {
+        "middleware": [],
+        "added": [["SecondMiddlewareFixture"], ["FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["SecondMiddlewareFixture", "FirstMiddlewareFixture"]
+      }
+    },
+    {
+      "id": "a-middleware-added-twice-runs-twice",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture"],
+        "added": [["FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "FirstMiddlewareFixture"]
+      }
+    },
+    {
+      "id": "a-middleware-listed-twice-in-one-add-runs-twice",
+      "input": {
+        "middleware": [],
+        "added": [["FirstMiddlewareFixture", "FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "FirstMiddlewareFixture"]
+      }
+    }
+  ]
+}

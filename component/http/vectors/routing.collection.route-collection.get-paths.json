@@ -1,0 +1,96 @@
+{
+  "operation": "http.routing.collection.route-collection.get-paths",
+  "returns": {
+    "paths": "map<string, string> (path to route name)"
+  },
+  "cases": [
+    {
+      "id": "the-static-paths-of-a-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "GET"
+      },
+      "expect": {
+        "/": "home"
+      }
+    },
+    {
+      "id": "a-method-with-no-static-path-has-none",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "POST"
+      },
+      "expect": {}
+    },
+    {
+      "id": "any-returns-the-static-and-the-dynamic-paths",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "ANY"
+      },
+      "expect": {
+        "/": "home",
+        "/users/{id}": "user"
+      }
+    },
+    {
+      "id": "an-empty-collection-has-no-paths",
+      "input": {
+        "routes": [],
+        "method": "ANY"
+      },
+      "expect": {}
+    }
+  ]
+}

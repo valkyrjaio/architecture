@@ -1,0 +1,57 @@
+{
+  "operation": "http.server.handler.request-handler.handle",
+  "returns": {
+    "status": "int (the response status)"
+  },
+  "cases": [
+    {
+      "id": "a-matched-route-gives-its-response",
+      "input": {
+        "handler": "ok",
+        "path": "/"
+      },
+      "expect": {
+        "status": 200
+      }
+    },
+    {
+      "id": "an-unknown-path-gives-not-found",
+      "input": {
+        "handler": "ok",
+        "path": "/missing"
+      },
+      "expect": {
+        "status": 404
+      }
+    },
+    {
+      "id": "an-unknown-throwable-gives-a-server-error",
+      "input": {
+        "handler": "throws",
+        "path": "/"
+      },
+      "expect": {
+        "status": 500
+      }
+    },
+    {
+      "id": "an-http-exception-gives-its-status",
+      "input": {
+        "handler": "throws-http-418",
+        "path": "/"
+      },
+      "expect": {
+        "status": 418
+      }
+    },
+    {
+      "id": "debug-mode-rethrows-the-throwable",
+      "input": {
+        "handler": "throws",
+        "path": "/",
+        "debug": true
+      },
+      "fails": true
+    }
+  ]
+}

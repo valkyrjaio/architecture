@@ -1,0 +1,35 @@
+{
+  "operation": "http.routing.data.dynamic-route.with-added-parameters",
+  "returns": {
+    "parameters": "list<string> (parameter names in order)"
+  },
+  "cases": [
+    {
+      "id": "a-parameter-is-appended",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "c",
+            "regex": "SLUG"
+          }
+        ]
+      },
+      "expect": ["a", "b", "c"]
+    }
+  ]
+}

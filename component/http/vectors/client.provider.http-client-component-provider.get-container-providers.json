@@ -1,0 +1,13 @@
+{
+  "operation": "http.client.provider.http-client-component-provider.get-container-providers",
+  "returns": {
+    "providers": "list<string> (class short names)"
+  },
+  "cases": [
+    {
+      "id": "container-providers-hold-the-http-client-service-provider",
+      "input": {},
+      "expect": ["HttpClientServiceProvider"]
+    }
+  ]
+}

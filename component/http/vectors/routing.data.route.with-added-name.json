@@ -1,0 +1,30 @@
+{
+  "operation": "http.routing.data.route.with-added-name",
+  "returns": {
+    "name": "string"
+  },
+  "cases": [
+    {
+      "id": "the-name-is-appended-with-no-separator",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "users"
+        },
+        "name": ".show"
+      },
+      "expect": "users.show"
+    },
+    {
+      "id": "an-empty-addition-keeps-the-name",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "users"
+        },
+        "name": ""
+      },
+      "expect": "users"
+    }
+  ]
+}

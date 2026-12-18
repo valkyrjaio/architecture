@@ -1,0 +1,54 @@
+{
+  "operation": "http.routing.data.parameter.construct",
+  "returns": {
+    "name": "string",
+    "regex": "string (a Regex constant name)",
+    "hasCast": "boolean",
+    "isOptional": "boolean",
+    "shouldCapture": "boolean",
+    "default": "mixed",
+    "value": "mixed"
+  },
+  "cases": [
+    {
+      "id": "a-parameter-defaults-to-required-capturing-with-no-cast-default-or-value",
+      "input": {
+        "name": "id",
+        "regex": "NUM"
+      },
+      "expect": {
+        "name": "id",
+        "regex": "NUM",
+        "hasCast": false,
+        "isOptional": false,
+        "shouldCapture": true,
+        "default": null,
+        "value": null
+      }
+    },
+    {
+      "id": "every-constructor-argument-is-kept",
+      "input": {
+        "name": "id",
+        "regex": "NUM",
+        "cast": {
+          "type": "int",
+          "convert": true
+        },
+        "isOptional": true,
+        "shouldCapture": false,
+        "default": "1",
+        "value": "2"
+      },
+      "expect": {
+        "name": "id",
+        "regex": "NUM",
+        "hasCast": true,
+        "isOptional": true,
+        "shouldCapture": false,
+        "default": "1",
+        "value": "2"
+      }
+    }
+  ]
+}

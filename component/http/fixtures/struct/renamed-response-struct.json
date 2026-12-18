@@ -1,0 +1,4 @@
+{
+  "description": "A response struct with one field. The field writes its value under a different output name.",
+  "fields": { "first": "firstName" }
+}

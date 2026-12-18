@@ -1,0 +1,13 @@
+{
+  "operation": "http.routing.provider.http-routing-component-provider.get-component-providers",
+  "returns": {
+    "providers": "list<string> (class short names)"
+  },
+  "cases": [
+    {
+      "id": "component-providers-hold-the-type-component-provider",
+      "input": {},
+      "expect": ["TypeComponentProvider"]
+    }
+  ]
+}

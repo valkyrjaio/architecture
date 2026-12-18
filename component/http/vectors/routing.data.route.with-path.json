@@ -1,0 +1,74 @@
+{
+  "operation": "http.routing.data.route.with-path",
+  "returns": {
+    "path": "string"
+  },
+  "cases": [
+    {
+      "id": "the-root-stays-the-root",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "/"
+      },
+      "expect": "/"
+    },
+    {
+      "id": "an-empty-path-becomes-the-root",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": ""
+      },
+      "expect": "/"
+    },
+    {
+      "id": "a-missing-leading-slash-is-added",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "users"
+      },
+      "expect": "/users"
+    },
+    {
+      "id": "a-trailing-slash-is-removed",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "/users/"
+      },
+      "expect": "/users"
+    },
+    {
+      "id": "repeated-outer-slashes-are-removed",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "//users//"
+      },
+      "expect": "/users"
+    },
+    {
+      "id": "a-path-of-zero-is-kept",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "/0"
+      },
+      "expect": "/0"
+    }
+  ]
+}

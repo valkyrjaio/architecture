@@ -1,0 +1,33 @@
+{
+  "operation": "http.server.middleware.sending-response.no-cache-response-middleware.sending-response",
+  "returns": {
+    "headers": "map<string, string> (the header line of Expires, Cache-Control and Pragma)"
+  },
+  "cases": [
+    {
+      "id": "the-no-cache-headers-are-set",
+      "input": {
+        "headers": {}
+      },
+      "expect": {
+        "Expires": "Sun, 01 Jan 2014 00:00:00 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+        "Pragma": "no-cache"
+      }
+    },
+    {
+      "id": "existing-cache-headers-are-replaced",
+      "input": {
+        "headers": {
+          "Cache-Control": "max-age=60",
+          "Pragma": "public"
+        }
+      },
+      "expect": {
+        "Expires": "Sun, 01 Jan 2014 00:00:00 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+        "Pragma": "no-cache"
+      }
+    }
+  ]
+}

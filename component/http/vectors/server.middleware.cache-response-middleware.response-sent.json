@@ -1,0 +1,34 @@
+{
+  "operation": "http.server.middleware.cache-response-middleware.response-sent",
+  "returns": {
+    "nextRan": "boolean (the next response-sent middleware ran)"
+  },
+  "cases": [
+    {
+      "id": "the-chain-continues-after-a-response-is-cached",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "status": 200
+      },
+      "expect": {
+        "nextRan": true
+      }
+    },
+    {
+      "id": "the-chain-continues-after-a-server-error-is-not-cached",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "status": 500
+      },
+      "expect": {
+        "nextRan": true
+      }
+    }
+  ]
+}

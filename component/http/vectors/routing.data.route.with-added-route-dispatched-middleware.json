@@ -1,0 +1,32 @@
+{
+  "operation": "http.routing.data.route.with-added-route-dispatched-middleware",
+  "returns": {
+    "middleware": "list<string> (fixture names)"
+  },
+  "cases": [
+    {
+      "id": "the-middleware-is-appended",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "routeDispatchedMiddleware": ["FirstMiddlewareFixture"]
+        },
+        "middleware": ["SecondMiddlewareFixture"]
+      },
+      "expect": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"]
+    },
+    {
+      "id": "a-repeated-middleware-is-appended-again-and-never-deduplicated",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "routeDispatchedMiddleware": ["FirstMiddlewareFixture"]
+        },
+        "middleware": ["FirstMiddlewareFixture"]
+      },
+      "expect": ["FirstMiddlewareFixture", "FirstMiddlewareFixture"]
+    }
+  ]
+}

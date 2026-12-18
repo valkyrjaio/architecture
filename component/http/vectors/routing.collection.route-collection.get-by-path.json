@@ -1,0 +1,158 @@
+{
+  "operation": "http.routing.collection.route-collection.get-by-path",
+  "returns": {
+    "name": "string (the route's name)"
+  },
+  "cases": [
+    {
+      "id": "a-static-path-returns-its-route",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "GET"
+      },
+      "expect": "home"
+    },
+    {
+      "id": "a-static-path-returns-its-route-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": "home"
+    },
+    {
+      "id": "an-unknown-path-throws",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/missing",
+        "method": "GET"
+      },
+      "throws": "HttpRoutingInvalidRoutePathException"
+    },
+    {
+      "id": "an-unknown-path-throws-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/missing",
+        "method": "ANY"
+      },
+      "throws": "HttpRoutingInvalidRoutePathException"
+    },
+    {
+      "id": "a-path-for-another-method-throws",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "POST"
+      },
+      "throws": "HttpRoutingInvalidRoutePathException"
+    },
+    {
+      "id": "a-later-route-with-the-same-path-and-method-replaces-the-earlier",
+      "input": {
+        "routes": [
+          {
+            "path": "/dup",
+            "name": "first",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/dup",
+            "name": "second",
+            "methods": ["GET"]
+          }
+        ],
+        "path": "/dup",
+        "method": "GET"
+      },
+      "expect": "second"
+    }
+  ]
+}

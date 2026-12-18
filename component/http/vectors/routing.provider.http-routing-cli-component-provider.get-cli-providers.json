@@ -1,0 +1,13 @@
+{
+  "operation": "http.routing.provider.http-routing-cli-component-provider.get-cli-providers",
+  "returns": {
+    "providers": "list<string> (class short names)"
+  },
+  "cases": [
+    {
+      "id": "cli-providers-hold-the-http-routing-cli-route-provider",
+      "input": {},
+      "expect": ["HttpRoutingCliRouteProvider"]
+    }
+  ]
+}
