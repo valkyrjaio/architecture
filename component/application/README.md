@@ -284,14 +284,16 @@ on the declaring class rather than the subclass takes that second route.
 4. Sets the default timezone from `timezone`. An id that does not exist throws
    `ApplicationInvalidTimezoneIdException`.
 5. Constructs the container.
-6. Constructs the protocol's application. This is the one step each protocol's
-   entry supplies.
+6. Constructs the protocol's application.
 7. Registers the config, the container and the application on the container.
    The application goes in under the shared contract and under its protocol's
    contract.
 8. Registers the config under its protocol's config contract.
 9. Runs each callback the config names.
 10. Loads the container data.
+
+Each protocol's entry supplies three steps: step 6, the protocol binding in
+step 7, and step 8. The shared boot does every other step.
 
 Steps 5 through 10 are one operation of their own, `app`. It takes the config
 and returns the booted application. `start` runs steps 1 through 4 and then

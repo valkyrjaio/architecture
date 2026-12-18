@@ -25,11 +25,12 @@ subcomponent of the protocol's own component
 installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
-Three places know the application exists: this component, the protocol
+Three places construct or boot an application: this component, the protocol
 `Application` subcomponents, and a Cli subcomponent that reads another protocol.
 That Cli subcomponent boots the other protocol's application through its entry
 point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
-component is handed what it needs and never reaches upward.
+component reads an application only through a contract that the container
+resolves: the shared `ApplicationContract`, or its own protocol's contract.
 
 ---
 
@@ -350,10 +351,11 @@ application runs one protocol, and Cli reads another protocol by booting it
 
 ### Each entry builds its own protocol's application
 
-The boot in `Entry/Abstract/App` stays shared. **Only the step that constructs
-the application belongs to the protocol.** Each protocol's `Entry/App`
-constructs its own protocol's application, and binds the protocol's application
-contract and config contract. Each worker base constructs the same protocol
+The boot in `Entry/Abstract/App` stays shared. **Three steps belong to the
+protocol.** Each protocol's `Entry/App` constructs its own protocol's
+application, binds that application under the protocol's application contract,
+and binds the config under the protocol's config contract. The shared boot does
+every other step, and it binds the application under the shared contract. Each worker base constructs the same protocol
 application. A runtime entry extends a worker base, so it inherits the
 protocol's application with no code of its own.
 
@@ -485,7 +487,7 @@ one.
 | PHP        | an interface extends the shared `ApplicationContract`; the class extends `Abstract\<Framework>`         | `instanceof`                        | a `use` alias                 |
 | Java       | an interface extends the shared `ApplicationContract`; the class extends `abstract_.<Framework>`        | `instanceof` with a pattern         | the fully qualified name      |
 | TypeScript | an interface extends the shared `ApplicationContract`; the class extends the abstract class             | a type guard on the protocol getter | an import alias               |
-| Go         | an interface embeds the shared `ApplicationContract`; the struct embeds the shared struct               | a type assertion                    | the package name              |
+| Go         | an interface embeds the shared `ApplicationContract`; the struct embeds the shared struct               | a type assertion                    | an import alias               |
 | Python     | an abstract base class subclasses the shared `ApplicationContract`; the class subclasses the shared one | `isinstance`                        | a module alias                |
 
 **Go composes.** Go has one shared application struct, which every protocol

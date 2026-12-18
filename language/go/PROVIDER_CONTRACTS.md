@@ -75,7 +75,7 @@ type ComponentProviderContract interface {
 ```
 
 Each protocol has its own contract in its `application/provider/contract` package, under the same name. The protocol
-contract embeds the shared `ComponentProviderContract`, which the package name qualifies, and adds one getter. The Cli,
+contract embeds the shared `ComponentProviderContract`, which an import alias qualifies, and adds one getter. The Cli,
 Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```go
