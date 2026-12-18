@@ -41,7 +41,7 @@ class Config extends CliConfig implements CliHttpConfigContract {
 ```
 
 Warning: `CliHttpConfigContract` has no default. `CliHttpServiceProvider` throws
-when your config does not implement it. Add the component provider only with
+`CliHttpMissingConfigException` when your config does not implement it. Add the component provider only with
 the contract.
 
 ## How `http:list` reads the routes
@@ -94,7 +94,8 @@ class CliHttpServiceProvider implements ServiceProviderContract {
             return
         }
 
-        // The contract has no default, so the provider throws here.
+        // The contract has no default, so the provider throws.
+        throw new CliHttpMissingConfigException("The application config does not implement CliHttpConfigContract")
     }
 }
 ```

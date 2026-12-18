@@ -4,10 +4,10 @@
 
 ## Statistics
 
-- **Total Files:** 1,223
-- **Total PHP Files:** 1,188
+- **Total Files:** 1,227
+- **Total PHP Files:** 1,192
 - **Total Markdown Files:** 35
-- **Total Directories:** 639
+- **Total Directories:** 643
 - **Modules:** 24
 
 Each tree below shows every directory and every file in the module. The file
@@ -297,7 +297,7 @@ _20 files, 12 directories_
 
 ### 7. CLI Module (`Cli/`)
 
-_186 files, 97 directories_
+_190 files, 101 directories_
 
 ```
 ├── Application/
@@ -326,6 +326,14 @@ _186 files, 97 directories_
 │   │   ├── CliHttpCliRouteProvider.php
 │   │   ├── CliHttpComponentProvider.php
 │   │   └── CliHttpServiceProvider.php
+│   ├── Throwable/
+│   │   ├── Contract/
+│   │   │   └── CliHttpThrowable.php
+│   │   └── Exception/
+│   │       ├── Abstract/
+│   │       │   ├── CliHttpInvalidArgumentException.php
+│   │       │   └── CliHttpRuntimeException.php
+│   │       └── CliHttpMissingConfigException.php
 │   └── README.md
 ├── Interaction/
 │   ├── Argument/

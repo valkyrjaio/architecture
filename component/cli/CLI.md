@@ -352,13 +352,17 @@ Cli holds one subcomponent for each protocol that a command reads. `Http` is the
 subcomponent for HTTP. A `Grpc` or a `Queue` subcomponent takes the same shape
 when a command reads that protocol.
 
-| Class                                      | Is                                                       |
-| ------------------------------------------ | -------------------------------------------------------- |
-| `Http/Data/Contract/CliHttpConfigContract` | holds `httpConfig`, the HTTP config that a command boots |
-| `Http/Command/ListCommand`                 | `http:list`, which lists the HTTP routes                 |
-| `Http/Provider/CliHttpComponentProvider`   | the component provider an application adds to read HTTP  |
-| `Http/Provider/CliHttpServiceProvider`     | binds the config contract and the command                |
-| `Http/Provider/CliHttpCliRouteProvider`    | declares the command                                     |
+| Class                                                               | Is                                                                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `Http/Data/Contract/CliHttpConfigContract`                          | holds `httpConfig`, the HTTP config that a command boots          |
+| `Http/Command/ListCommand`                                          | `http:list`, which lists the HTTP routes                          |
+| `Http/Provider/CliHttpComponentProvider`                            | the component provider an application adds to read HTTP           |
+| `Http/Provider/CliHttpServiceProvider`                              | binds the config contract and the command                         |
+| `Http/Provider/CliHttpCliRouteProvider`                             | declares the command                                              |
+| `Http/Throwable/Contract/CliHttpThrowable`                          | the subcomponent's throwable contract                             |
+| `Http/Throwable/Exception/Abstract/CliHttpInvalidArgumentException` | the caller's-failure base                                         |
+| `Http/Throwable/Exception/Abstract/CliHttpRuntimeException`         | the run-time-failure base                                         |
+| `Http/Throwable/Exception/CliHttpMissingConfigException`            | the application config does not implement `CliHttpConfigContract` |
 
 **Nothing registers the subcomponent by default.** An application adds
 `CliHttpComponentProvider` to its Cli config's providers, and its Cli config
@@ -367,8 +371,12 @@ adds neither.
 
 **`CliHttpConfigContract` has no usable default**, so it has no default
 implementation. `CliHttpServiceProvider` binds the application's config when
-the config implements the contract, and throws when it does not
+the config implements the contract. It throws `CliHttpMissingConfigException`
+when the config does not implement the contract
 ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+
+`Http` is a component name too, so each throwable of the subcomponent carries
+the `CliHttp` prefix ([`THROWABLES.md`](../../convention/THROWABLES.md)).
 
 **A command boots a fresh application for the protocol it reads.** `http:list`
 calls `app` on `Http/Application/Entry/App` with `httpConfig`. It then reads the
