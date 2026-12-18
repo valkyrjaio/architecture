@@ -25,9 +25,11 @@ subcomponent of the protocol's own component
 installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
-This component and the protocol `Application` subcomponents are the only code
-that knows the application exists. Every other component is handed what it
-needs and never reaches upward.
+Three places know the application exists: this component, the protocol
+`Application` subcomponents, and a Cli subcomponent that reads another protocol.
+That Cli subcomponent boots the other protocol's application through its entry
+point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
+component is handed what it needs and never reaches upward.
 
 ---
 
