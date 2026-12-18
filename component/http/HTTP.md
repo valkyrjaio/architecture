@@ -298,9 +298,12 @@ list.** The WHATWG `application/x-www-form-urlencoded` parser reads a query
 string or a form body as an ordered list of name and value pairs. RFC 7578 lets
 several parts of a `multipart/form-data` body share one name, and RFC 6265 lets
 a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
-names one parameter and is never a path into a tree. Each of these collections maps a name to the list of its values, in the order the request sent them. The collection keeps the names in the order each name first appears. The value lists match
-Java's parameter map, Go's `url.Values`, and Python's `parse_qs` with blank
-values kept. The name order is this contract's own rule, because a Go map and
+names one parameter and is never a path into a tree.
+
+Each of these collections maps a name to the list of its values, in the order
+the request sent them. The collection keeps the names in the order each name
+first appears. The value lists match Java's parameter map, Go's `url.Values`,
+and Python's `parse_qs` with blank values kept. The name order is this contract's own rule, because a Go map and
 the Java `Map` contract promise no order.
 
 Grouping by name drops the order between two names, so `a=1&b=2&a=3` cannot be
