@@ -195,6 +195,13 @@ The method still takes the name of its own work. So `RequestHandler`
 and `ServiceHandler` declare `send` and `terminate`, `JobHandler` declares
 `settle` and `terminate`, and `InputHandler` declares `exit`.
 
+**Each terminal method runs one stage, and the stage is the same in every
+protocol.** `send` and `settle` run stage 6, set the outcome that stage 6
+returns in the container, and return that outcome. `terminate` and `exit` run
+stage 7. A caller that takes `handle` instead of `run` passes the outcome of
+`handle` to `send` or `settle`, then passes the outcome they return to
+`terminate`. The caller never runs stage 6 itself.
+
 Warning: a port that still carries a different name for one of these is behind
 this document, not an exception to it.
 
