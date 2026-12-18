@@ -165,7 +165,7 @@ A step can carry two more keys:
   `parent`.
 - **`"catches": true` gives the name of the throwable that the step threw, or
   `null`.** The sequence continues, so a later step checks the state after the
-  failure.
+  failure. The key applies to a step in a nested list of steps too.
 
 Two calls are not operations of the contract. The test of each port implements
 them:
@@ -185,13 +185,14 @@ The container vectors describe a factory or an object as neutral data. An id is
 a neutral string, such as `service-a`, and a port with class keys maps each id
 to a fixture class. A resolve gives the label of the object:
 
-- **`bind` and `bindSingleton` take `[id, factory?]`.** With no factory, the
-  factory returns a new object with the label `id` on each call.
-  `{"builds": "x"}` returns a new object with the label `x` on each call.
+- **`bind` and `bindSingleton` take `[id, factory?]`.** With no factory spec,
+  the container builds a new object with the label `id` on each call.
+  `{"builds": "x"}` builds a new object with the label `x` on each call.
   `{"returns": "x"}` returns the case object `x`, the same object on each call.
   `{"returnsNothing": true}` returns the empty value of the language.
   `{"runs": [steps]}` runs those steps on the container that the factory
-  receives, before the factory returns.
+  receives. With `runs` alone, the factory then builds a new object with the
+  label `id`. With `builds` or `returns` as well, the steps run first.
 - **`setSingleton` takes `[id, object?]`.** With no object, it sets a new object
   with the label `id`. With `"x"`, it sets the case object `x`. The first use of
   a case object label creates the object.
