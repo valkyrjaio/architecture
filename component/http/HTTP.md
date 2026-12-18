@@ -303,8 +303,8 @@ true for 300 to 399. `isClientError` is true for 400 to 499, and
 classes.
 
 **A cookie that sets no attribute gets safe defaults.** The path is `/`,
-`HttpOnly` is set, and `SameSite` is `Lax`. The header line percent-encodes
-the name and the value, so `/` becomes `%2F` and `=` becomes `%3D`.
+`HttpOnly` is set, and `SameSite` is `Lax`. The header line encodes the name
+and the value, so `/` becomes `%2F` and `=` becomes `%3D`.
 
 ---
 
