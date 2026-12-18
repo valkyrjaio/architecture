@@ -1,0 +1,77 @@
+{
+  "operation": "container.manager.child-container.get-aliased-id",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "get-aliased-id-reads-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliasedId",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliasedId",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [null, null, "service-a", null]
+    },
+    {
+      "id": "the-child-alias-takes-precedence-over-the-parent-alias",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["shared", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "bindAlias",
+            "args": ["shared", "service-b"]
+          },
+          {
+            "on": "child",
+            "call": "getAliasedId",
+            "args": ["shared"]
+          },
+          {
+            "on": "parent",
+            "call": "getAliasedId",
+            "args": ["shared"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-b", "service-a"]
+    }
+  ]
+}

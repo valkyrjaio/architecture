@@ -1,0 +1,116 @@
+{
+  "operation": "container.manager.container.get-data",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "a-new-container-exports-empty-data",
+      "input": {
+        "steps": [
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "aliases": {},
+          "callbacks": [],
+          "services": [],
+          "singletons": []
+        }
+      ]
+    },
+    {
+      "id": "get-data-exports-the-deferred-callbacks",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "aliases": {},
+          "callbacks": ["provided"],
+          "services": [],
+          "singletons": []
+        }
+      ]
+    },
+    {
+      "id": "get-data-exports-services-singletons-and-aliases",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        {
+          "aliases": {
+            "alias-a": "service-a"
+          },
+          "callbacks": [],
+          "services": ["service-a", "singleton-a"],
+          "singletons": ["singleton-a"]
+        }
+      ]
+    },
+    {
+      "id": "get-data-does-not-export-a-built-instance",
+      "input": {
+        "steps": [
+          {
+            "call": "setSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "aliases": {},
+          "callbacks": [],
+          "services": [],
+          "singletons": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "operation": "container.manager.container.set-from-data",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "set-from-data-imports-deferred-callbacks",
+      "input": {
+        "steps": [
+          {
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        null,
+        true,
+        "provided",
+        {
+          "aliases": {},
+          "callbacks": ["provided"],
+          "services": [],
+          "singletons": []
+        }
+      ]
+    },
+    {
+      "id": "set-from-data-merges-with-what-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "service-b": {}
+                }
+              }
+            ]
+          },
+          {
+            "call": "isService",
+            "args": ["service-a"]
+          },
+          {
+            "call": "isService",
+            "args": ["service-b"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true]
+    },
+    {
+      "id": "set-from-data-imports-singleton-markers",
+      "input": {
+        "steps": [
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "singleton-a": {}
+                },
+                "singletons": ["singleton-a"]
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [1, 2]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", "singleton-a", true]
+    },
+    {
+      "id": "set-from-data-throws-for-a-cyclic-alias-map",
+      "input": {
+        "steps": [
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "first": "second",
+                  "second": "first"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "set-from-data-leaves-the-alias-map-alone-when-it-is-cyclic",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["kept", "service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "first": "second",
+                  "second": "first"
+                }
+              }
+            ],
+            "catches": true
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["kept"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["first"]
+          }
+        ]
+      },
+      "expect": [null, "ContainerCyclicAliasException", "service-a", null]
+    },
+    {
+      "id": "set-from-data-walks-on-past-an-alias-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["middle", "service-a"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "outer": "middle"
+                }
+              }
+            ]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["outer"]
+          }
+        ]
+      },
+      "expect": [null, null, "middle"]
+    },
+    {
+      "id": "set-from-data-throws-for-a-chain-that-returns-through-an-alias-the-container-holds",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["middle", "outer"]
+          },
+          {
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "outer": "middle"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    }
+  ]
+}

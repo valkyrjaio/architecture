@@ -1,0 +1,148 @@
+{
+  "operation": "container.manager.child-container.get-service",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "get-service-delegates-to-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getService",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getService",
+            "args": ["service-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          }
+        ]
+      },
+      "expect": [null, null, "service-a", "service-a", false]
+    },
+    {
+      "id": "get-service-resolves-a-child-service",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getService",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isService",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "service-a", false]
+    },
+    {
+      "id": "get-service-delegates-when-the-parent-already-published",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "service-a": [
+                    {
+                      "call": "bind",
+                      "args": ["service-a"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getService",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, "service-a", null, true, "service-a"]
+    },
+    {
+      "id": "get-of-an-id-no-container-holds-throws",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "operation": "container.manager.container.is-deferred",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-deferred-is-false-for-an-id-that-no-provider-publishes",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["service-a"]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [null, false, false]
+    },
+    {
+      "id": "is-deferred-is-false-after-the-id-is-published",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["provided"]
+          },
+          {
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, true, "provided", false]
+    }
+  ]
+}

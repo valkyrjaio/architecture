@@ -1,0 +1,227 @@
+{
+  "operation": "container.manager.container.bind-alias",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "an-alias-resolves-the-id-it-names",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "has",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "isAlias",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "isService",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true, false, "service-a", "service-a"]
+    },
+    {
+      "id": "an-alias-of-a-service-builds-a-new-object-each-time",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          },
+          {
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 5]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        "service-a",
+        "service-a",
+        false,
+        "service-a",
+        false
+      ]
+    },
+    {
+      "id": "an-alias-of-a-singleton-returns-the-singleton",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          }
+        ]
+      },
+      "expect": [null, null, "singleton-a", "singleton-a", true]
+    },
+    {
+      "id": "an-alias-may-be-bound-before-its-target",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "get",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "service-a"]
+    },
+    {
+      "id": "a-chain-that-does-not-return-is-accepted",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "service-a"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["first"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["second"]
+          }
+        ]
+      },
+      "expect": [null, null, "second", "service-a"]
+    },
+    {
+      "id": "an-alias-of-itself-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["service-a", "service-a"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "a-chain-that-returns-to-the-alias-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "first"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "a-longer-chain-that-returns-to-the-alias-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "third"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["third", "first"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "a-rejected-alias-is-not-recorded",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "first"],
+            "catches": true
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["second"]
+          }
+        ]
+      },
+      "expect": [null, "ContainerCyclicAliasException", null]
+    }
+  ]
+}

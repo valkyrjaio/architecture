@@ -1,0 +1,13 @@
+{
+  "operation": "container.provider.container-component-provider.get-http-providers",
+  "returns": {
+    "providers": "list<string> (the class name of each provider, in order)"
+  },
+  "cases": [
+    {
+      "id": "http-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

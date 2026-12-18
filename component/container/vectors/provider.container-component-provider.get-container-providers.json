@@ -1,0 +1,13 @@
+{
+  "operation": "container.provider.container-component-provider.get-container-providers",
+  "returns": {
+    "providers": "list<string> (the class name of each provider, in order)"
+  },
+  "cases": [
+    {
+      "id": "container-providers-hold-the-container-service-provider",
+      "input": {},
+      "expect": ["ContainerServiceProvider"]
+    }
+  ]
+}

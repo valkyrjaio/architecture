@@ -1,0 +1,13 @@
+{
+  "operation": "container.provider.container-component-provider.get-grpc-providers",
+  "returns": {
+    "providers": "list<string> (the class name of each provider, in order)"
+  },
+  "cases": [
+    {
+      "id": "grpc-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}
