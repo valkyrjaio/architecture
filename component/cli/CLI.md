@@ -356,6 +356,7 @@ when a command reads that protocol.
 | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `Http/Data/Contract/CliHttpConfigContract`                          | holds `httpConfig`, the HTTP config that a command boots          |
 | `Http/Command/ListCommand`                                          | `http:list`, which lists the HTTP routes                          |
+| `Http/Command/Constant/CommandName`                                 | the name of `http:list`, which an application does not rename     |
 | `Http/Provider/CliHttpComponentProvider`                            | the component provider an application adds to read HTTP           |
 | `Http/Provider/CliHttpServiceProvider`                              | binds the config contract and the command                         |
 | `Http/Provider/CliHttpCliRouteProvider`                             | declares the command                                              |

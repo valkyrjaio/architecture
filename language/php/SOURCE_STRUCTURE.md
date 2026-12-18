@@ -4,10 +4,10 @@
 
 ## Statistics
 
-- **Total Files:** 1,227
-- **Total PHP Files:** 1,192
+- **Total Files:** 1,228
+- **Total PHP Files:** 1,193
 - **Total Markdown Files:** 35
-- **Total Directories:** 643
+- **Total Directories:** 644
 - **Modules:** 24
 
 Each tree below shows every directory and every file in the module. The file
@@ -297,7 +297,7 @@ _20 files, 12 directories_
 
 ### 7. CLI Module (`Cli/`)
 
-_190 files, 101 directories_
+_191 files, 102 directories_
 
 ```
 ├── Application/
@@ -318,6 +318,8 @@ _190 files, 101 directories_
 │   └── README.md
 ├── Http/
 │   ├── Command/
+│   │   ├── Constant/
+│   │   │   └── CommandName.php
 │   │   └── ListCommand.php
 │   ├── Data/
 │   │   └── Contract/

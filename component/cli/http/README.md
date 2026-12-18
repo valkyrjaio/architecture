@@ -13,6 +13,9 @@ CLI one. Nothing registers it by default.
 | ----------- | ------------------------------------------------------- |
 | `http:list` | lists the routes of the HTTP application, by its config |
 
+`http:list` is a listing command, so it takes its name from the `CommandName`
+constant, and an application does not rename it.
+
 ## Adding the commands
 
 Do two things in your CLI config:
