@@ -20,15 +20,15 @@ application code attaches middleware to a stage by that name
 
 The component is seven areas:
 
-| Area          | Holds                                                           |
-| ------------- | --------------------------------------------------------------- |
-| `Message`     | the value types a request and a response are made of            |
-| `Routing`     | the routes, and everything that turns a request into one        |
-| `Server`      | the handler that runs a unit of work end to end                 |
-| `Middleware`  | one contract per pipeline stage, and the handlers               |
-| `Struct`      | the declared shape of a request's input and a response's output |
-| `Client`      | the outbound side, for a request this application sends         |
-| `Application` | the Http application, its config, and its entry points          |
+| Area          | Holds                                                                          |
+| ------------- | ------------------------------------------------------------------------------ |
+| `Message`     | the value types a request and a response are made of                           |
+| `Routing`     | the routes, and everything that turns a request into one                       |
+| `Server`      | the handler that runs a unit of work end to end                                |
+| `Middleware`  | one contract per pipeline stage, and the handlers                              |
+| `Struct`      | the declared shape of a request's input and a response's output                |
+| `Client`      | the outbound side, for a request this application sends                        |
+| `Application` | the Http application, its config, its component provider, and its entry points |
 
 Every message value type is **immutable**. A reader returns the value, and a
 `with` form returns a copy that carries the change. So nothing changes a request
