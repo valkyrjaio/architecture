@@ -141,14 +141,14 @@ and adds one abstract getter. `CliComponentProviderContract`, `GrpcComponentProv
 from abc import abstractmethod
 from typing import TYPE_CHECKING
 
+from valkyrja.application.provider.contract.component_provider_contract import ComponentProviderContract
+
 if TYPE_CHECKING:
     from valkyrja.application.kernel.contract import ApplicationContract
     from valkyrja.http.routing.provider.contract import HttpRouteProviderContract
 
 
 class HttpComponentProviderContract(ComponentProviderContract):
-    """Defines a component provider that declares HTTP routes."""
-
     @abstractmethod
     def get_http_providers(self, app: 'ApplicationContract') -> list['HttpRouteProviderContract']:
         """

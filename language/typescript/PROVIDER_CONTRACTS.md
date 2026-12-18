@@ -104,7 +104,9 @@ have the same shape as the HTTP contract:
 
 ```typescript
 // package: @valkyrja/application/provider/contract
+// file: HttpComponentProviderContract.ts, beside ComponentProviderContract.ts
 import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
+import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
 import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
 
 export interface HttpComponentProviderContract extends ComponentProviderContract {

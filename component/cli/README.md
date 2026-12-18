@@ -670,14 +670,15 @@ The exit code also takes a plain integer, for a code the enum does not name.
 
 ## The commands the component ships
 
-Every port ships the same four.
+Every port ships the same four, and one more for each other protocol it has.
 
-| Command     | Does                                           |
-| ----------- | ---------------------------------------------- |
-| `list`      | lists every command, with its description      |
-| `help`      | prints the help page for one command           |
-| `version`   | reports the application version                |
-| `list:bash` | prints the command names, for shell completion |
+| Command     | Does                                              |
+| ----------- | ------------------------------------------------- |
+| `list`      | lists every command, with its description         |
+| `help`      | prints the help page for one command              |
+| `version`   | reports the application version                   |
+| `list:bash` | prints the command names, for shell completion    |
+| `http:list` | lists the routes of the application's HTTP config |
 
 ```text
 myapp list                     // every command
@@ -713,7 +714,32 @@ The first two rewrite the invocation. An input that carries `--help` becomes a
 `help` command print the same thing. The other three set the run's flags.
 
 Another component ships commands of its own through the same route-provider
-contract. Http routing ships one that lists the application's routes.
+contract.
+
+### Reading another protocol
+
+`http:list` reads the HTTP routes. Cli does not register the HTTP components to
+do it. The command boots a fresh HTTP application from the HTTP config that your
+CLI config holds, and reads the route collection from that application's
+container. So the HTTP application's bindings never reach the CLI application.
+
+Implement the contract for each protocol a command reads:
+
+| Contract                 | Property      | Holds                                  |
+| ------------------------ | ------------- | -------------------------------------- |
+| `CliHttpConfigContract`  | `httpConfig`  | the HTTP config `http:list` boots      |
+| `CliGrpcConfigContract`  | `grpcConfig`  | the gRPC config a gRPC command boots   |
+| `CliQueueConfigContract` | `queueConfig` | the queue config a queue command boots |
+
+```text
+class Config extends CliConfig implements CliHttpConfigContract {
+    httpConfig = new HttpAppConfig()
+}
+```
+
+A command whose contract your config does not implement writes an error and
+ends with the error exit code. Http, gRPC and Queue are optional dependencies of
+Cli, so an application that reads none of them installs none of them.
 
 ## Middleware
 
@@ -935,12 +961,13 @@ Each handler is built, then the config's list for that stage is added to it.
 
 ### Server
 
-| Binding                   | Is                                                  |
-| ------------------------- | --------------------------------------------------- |
-| `InputHandlerContract`    | the handler that runs an invocation end to end      |
-| each built-in command     | bound under its own name                            |
-| each server middleware    | bound under its own name                            |
-| the five config contracts | your application's own config class, or the default |
+| Binding                                                                    | Is                                                                    |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `InputHandlerContract`                                                     | the handler that runs an invocation end to end                        |
+| each built-in command                                                      | bound under its own name                                              |
+| each server middleware                                                     | bound under its own name                                              |
+| the five config contracts                                                  | your application's own config class, or the default                   |
+| `CliHttpConfigContract`, `CliGrpcConfigContract`, `CliQueueConfigContract` | your application's own config class, where it implements the contract |
 
 ```text
 class CliServerServiceProvider implements ServiceProviderContract {

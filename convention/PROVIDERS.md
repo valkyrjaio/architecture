@@ -123,7 +123,6 @@ class AppConfig implements ConfigContract
     {
         return [
             new HttpComponentProvider(),   // Container and Event loaded automatically
-            new CliComponentProvider(),
             new AppComponentProvider(),    // application-defined
         ];
     }
@@ -527,7 +526,7 @@ runs without cache — the provider tree is traversed at runtime instead.
 
 ```
 AppConfig.getProviders()
-  → [HttpComponentProvider, CliComponentProvider, ...]
+  → [HttpComponentProvider, AppComponentProvider]
 
 HttpComponentProvider.getComponentProviders()
   → [ContainerComponentProvider, EventComponentProvider]

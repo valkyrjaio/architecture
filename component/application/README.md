@@ -376,7 +376,7 @@ An application that wants the boot's result without running a unit of work calls
 `start` itself:
 
 ```text
-app = App.start(new Config())
+app = Http.start(new Config())
 
 container = app.getContainer()
 ```
@@ -540,16 +540,16 @@ boot's result is read once and shared, and only the container is per-request.
 
 `WorkerHttp` is what a persistent HTTP runtime shares.
 
-| Operation                 | Does                                                     |
-| ------------------------- | -------------------------------------------------------- |
-| `bootstrap`               | boots once, and returns the application                  |
-| `handle`                  | serves one unit of work on a child                       |
-| `bootstrapParentServices` | resolves the services the parent holds                   |
-| `getChildApplication`     | constructs the child application for a unit of work      |
-| `getChildContainer`       | constructs the child container for a unit of work        |
-| `bootstrapChildContainer` | registers the application and the container on the child |
-| `handleRequest`           | resolves the protocol's handler and runs it              |
-| `getRequest`              | builds the unit of work from the runtime                 |
+| Operation                 | Does                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `bootstrap`               | boots once, and returns the application                                                                       |
+| `handle`                  | serves one unit of work on a child                                                                            |
+| `bootstrapParentServices` | resolves the services the parent holds                                                                        |
+| `getChildApplication`     | constructs the child application for a unit of work                                                           |
+| `getChildContainer`       | constructs the child container for a unit of work                                                             |
+| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
+| `handleRequest`           | resolves the protocol's handler and runs it                                                                   |
+| `getRequest`              | builds the unit of work from the runtime                                                                      |
 
 A runtime entry point extends it, boots once, and calls `handle` per unit of
 work:

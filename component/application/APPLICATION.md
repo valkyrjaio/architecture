@@ -387,7 +387,9 @@ nothing it registers reaches the parent. See
 **A child exists for each protocol that runs in worker mode**: HTTP, gRPC, and
 the queue entries that need a server to receive a delivery. Each one implements
 its protocol's application contract, answers `getContainer` with the child
-container, and forwards every other operation to its parent. Its parent is an
+container, and forwards every other operation to its parent. The worker binds
+the child on the child container under the shared contract and under the
+protocol's contract, so neither resolves to the parent. Its parent is an
 application of the same protocol, so the forwarded reader is always there.
 
 The shared forwarding lives in `Kernel/Abstract/ChildApplication`, and each
@@ -420,11 +422,17 @@ the same way every component binds its config
 ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
 
 A command that reads HTTP resolves `CliHttpConfigContract`, and boots the HTTP
-application from `httpConfig` through the HTTP entry's application step. That
-step builds a new container and binds the HTTP config in it. It skips the
-process-wide steps of `start`, so the Cli process keeps its own throwable
-handler, its own base directory and its own start time. The command then reads
-what it needs from the HTTP application's container.
+application from `httpConfig` with the HTTP entry's `app` operation. `app`
+builds a new container, constructs the HTTP application, binds the config,
+runs the callbacks and loads the container data. It skips the process-wide
+steps of `start`, so the Cli process keeps its own throwable handler, its own
+base directory and its own start time. The command then reads what it needs
+from the HTTP application's container.
+
+Warning: constructing an application sets the default timezone, and the
+timezone is process-wide. The booted application's `timezone` replaces the Cli
+process's own timezone for the rest of the command. Give the protocol's config
+the same `timezone` as the Cli config.
 
 **A command for a protocol that the config does not configure fails.** It
 writes an error and ends with the error exit code, because a literal route list
@@ -443,12 +451,13 @@ before it is settled. This shape needs three things: a contract that extends a
 contract, a check of whether a value implements a contract, and a field that
 holds a config of another protocol.
 
-| Port       | Protocol application                                                                  | Protocol check                      |
-| ---------- | ------------------------------------------------------------------------------------- | ----------------------------------- |
-| PHP        | an interface extends `ApplicationContract`; the class extends `Abstract\<Framework>`  | `instanceof`                        |
-| Java       | an interface extends `ApplicationContract`; the class extends `abstract_.<Framework>` | `instanceof` with a pattern         |
-| TypeScript | an interface extends `ApplicationContract`; the class extends the abstract class      | a type guard on the protocol getter |
-| Go         | an interface embeds `ApplicationContract`; the struct embeds the shared struct        | a type assertion                    |
+| Port       | Protocol application                                                                         | Protocol check                      |
+| ---------- | -------------------------------------------------------------------------------------------- | ----------------------------------- |
+| PHP        | an interface extends `ApplicationContract`; the class extends `Abstract\<Framework>`         | `instanceof`                        |
+| Java       | an interface extends `ApplicationContract`; the class extends `abstract_.<Framework>`        | `instanceof` with a pattern         |
+| TypeScript | an interface extends `ApplicationContract`; the class extends the abstract class             | a type guard on the protocol getter |
+| Go         | an interface embeds `ApplicationContract`; the struct embeds the shared struct               | a type assertion                    |
+| Python     | an abstract base class subclasses `ApplicationContract`; the class subclasses the shared one | `isinstance`                        |
 
 **Go composes.** Go has one shared application struct, which every protocol
 application embeds. The generic entry boots the shared struct, and each protocol
@@ -458,17 +467,22 @@ protocol contract only.
 
 **TypeScript has no interface at run time.** A TypeScript type guard checks the
 protocol getter on the provider, so a provider implements a protocol contract by
-declaring the getter.
+declaring the getter. Go's type assertion reads the method set the same way.
+The build tool makes the same test as each port's run time
+([`SINDRI.md`](../../convention/SINDRI.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
 
 ---
 
 ## Permitted variation
 
-| Variation                    | Reason                                              |
-| ---------------------------- | --------------------------------------------------- |
-| which runtimes have an entry | each ecosystem has its own servers                  |
-| which protocol readers exist | a port declares one per protocol it has             |
-| how a path is resolved       | each language names its own path separator and root |
+| Variation                                          | Reason                                                                                                |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| which runtimes have an entry                       | each ecosystem has its own servers                                                                    |
+| which protocol readers exist                       | a port declares one per protocol it has                                                               |
+| which protocol contracts exist                     | a port declares the application, component provider and Cli config contracts for the protocols it has |
+| how a protocol application shares the shared logic | a port inherits from the abstract application, or composes it as a field (Go)                         |
+| how a provider's protocol is checked               | a nominal port checks the contract; a structural port checks the getter                               |
+| how a path is resolved                             | each language names its own path separator and root                                                   |
 
 Nothing else varies. The config surface and the provider walk are identical in
 every port.

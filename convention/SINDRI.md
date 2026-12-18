@@ -92,10 +92,18 @@ other. This is the same test the protocol's application makes at run time
 ([`APPLICATION.md`](../component/application/APPLICATION.md#each-protocol-has-its-own-component-provider-contract)),
 so the cached and uncached paths collect the same routes.
 
-The tool decides that a class implements the contract from the class
-declaration: the interfaces the class names, the interfaces its parents name,
-and every interface those interfaces extend. A method of the right name on a
-class that does not implement the contract is not a route list.
+The tool decides that a class implements the contract the same way its port
+decides at run time:
+
+| Port       | A class implements the contract when                                                       |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| PHP, Java  | the class, a parent, or an interface either one extends names the contract (nominal)       |
+| TypeScript | the class or a parent declares the protocol's getter (structural, like the run-time guard) |
+| Go         | the type's method set holds the protocol's getter (structural, like the type assertion)    |
+
+A nominal port passes over a method of the right name on a class that does not
+name the contract. A structural port reads it, because its run time reads it
+too.
 
 **A config for one protocol yields that protocol's routing data.** A Cli config
 that holds the HTTP config for `http:list` does not make the tool write HTTP
