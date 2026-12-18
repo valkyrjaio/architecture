@@ -3,7 +3,7 @@
 Implements the `Application` row of
 [`GRPC.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/grpc/GRPC.md),
 in the shape that
-[`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/application/APPLICATION.md#the-protocol-application)
+[`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/component/application/APPLICATION.md#the-protocol-application)
 defines.
 
 ## Introduction

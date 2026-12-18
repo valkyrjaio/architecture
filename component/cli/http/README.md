@@ -1,7 +1,7 @@
 # Cli Http
 
 Implements the `Http` row of
-[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/cli/CLI.md#commands-that-read-another-protocol).
+[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/master/component/cli/CLI.md#commands-that-read-another-protocol).
 
 ## Introduction
 
