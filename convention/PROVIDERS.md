@@ -56,6 +56,7 @@ protocol's route providers. The protocol contract has the shared contract's name
 // PHP
 namespace Valkyrja\Http\Application\Provider\Contract;
 
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
 use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
 
 interface ComponentProviderContract extends ParentComponentProviderContract
@@ -84,6 +85,7 @@ manually ordering providers in the app config.
 ```php
 namespace Valkyrja\Http\Provider;
 
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
 use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
 
 class HttpComponentProvider implements ComponentProviderContract

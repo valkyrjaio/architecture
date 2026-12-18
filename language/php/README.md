@@ -252,6 +252,7 @@ interface ComponentProviderContract
 
 namespace Valkyrja\Http\Application\Provider\Contract;
 
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
 use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
 
 interface ComponentProviderContract extends ParentComponentProviderContract
