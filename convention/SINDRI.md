@@ -95,11 +95,11 @@ so the cached and uncached paths collect the same routes.
 The tool decides that a class implements the contract the same way its port
 decides at run time:
 
-| Port       | A class implements the contract when                                                       |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| PHP, Java  | the class, a parent, or an interface either one extends names the contract (nominal)       |
-| TypeScript | the class or a parent declares the protocol's getter (structural, like the run-time guard) |
-| Go         | the type's method set holds the protocol's getter (structural, like the type assertion)    |
+| Port              | A class implements the contract when                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| PHP, Java, Python | the class, a parent, or an interface either one extends names the contract (nominal)       |
+| TypeScript        | the class or a parent declares the protocol's getter (structural, like the run-time guard) |
+| Go                | the type's method set holds the protocol's getter (structural, like the type assertion)    |
 
 A nominal port passes over a method of the right name on a class that does not
 name the contract. A structural port reads it, because its run time reads it
