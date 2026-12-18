@@ -1,8 +1,6 @@
 {
   "operation": "event.provider.event-service-provider.publishers",
-  "returns": {
-    "bound": "bool (the publishers hold the binding key the input names)"
-  },
+  "returns": "bool (the publishers hold the binding key the input names)",
   "cases": [
     {
       "id": "publishers-bind-the-dispatcher",

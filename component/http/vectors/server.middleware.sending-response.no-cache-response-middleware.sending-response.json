@@ -1,8 +1,6 @@
 {
   "operation": "http.server.middleware.sending-response.no-cache-response-middleware.sending-response",
-  "returns": {
-    "headers": "map<string, string> (the header line of Expires, Cache-Control and Pragma)"
-  },
+  "returns": "map<string, string> (the header line of Expires, Cache-Control and Pragma)",
   "cases": [
     {
       "id": "the-no-cache-headers-are-set",

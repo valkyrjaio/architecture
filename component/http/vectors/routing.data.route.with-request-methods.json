@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.with-request-methods",
-  "returns": {
-    "methods": "list<string>"
-  },
+  "returns": "list<string>",
   "cases": [
     {
       "id": "the-methods-are-replaced",

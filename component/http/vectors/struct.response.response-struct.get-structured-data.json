@@ -1,8 +1,6 @@
 {
   "operation": "http.struct.response.response-struct.get-structured-data",
-  "returns": {
-    "data": "map<string, mixed> (output name to value)"
-  },
+  "returns": "map<string, mixed> (output name to value)",
   "cases": [
     {
       "id": "every-declared-field-is-kept-in-declaration-order",

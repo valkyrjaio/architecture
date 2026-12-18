@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.with-path",
-  "returns": {
-    "path": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "the-root-stays-the-root",

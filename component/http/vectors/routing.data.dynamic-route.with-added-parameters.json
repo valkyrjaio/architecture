@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.dynamic-route.with-added-parameters",
-  "returns": {
-    "parameters": "list<string> (parameter names in order)"
-  },
+  "returns": "list<string> (parameter names in order)",
   "cases": [
     {
       "id": "a-parameter-is-appended",

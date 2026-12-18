@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.has-name",
-  "returns": {
-    "result": "boolean"
-  },
+  "returns": "boolean",
   "cases": [
     {
       "id": "a-static-route-name-is-found",

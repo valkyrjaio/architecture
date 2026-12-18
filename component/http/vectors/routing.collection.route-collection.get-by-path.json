@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.get-by-path",
-  "returns": {
-    "name": "string (the route's name)"
-  },
+  "returns": "string (the route's name)",
   "cases": [
     {
       "id": "a-static-path-returns-its-route",

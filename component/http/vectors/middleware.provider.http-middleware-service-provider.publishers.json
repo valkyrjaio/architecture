@@ -1,8 +1,6 @@
 {
   "operation": "http.middleware.provider.http-middleware-service-provider.publishers",
-  "returns": {
-    "bindings": "list<string> (binding short names, compared as a set)"
-  },
+  "returns": "list<string> (binding short names, compared as a set)",
   "cases": [
     {
       "id": "publishers-bind-every-service-of-the-subcomponent",

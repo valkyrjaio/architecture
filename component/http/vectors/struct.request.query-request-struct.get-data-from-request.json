@@ -1,8 +1,6 @@
 {
   "operation": "http.struct.request.query-request-struct.get-data-from-request",
-  "returns": {
-    "data": "map<string, mixed> (only the declared fields)"
-  },
+  "returns": "map<string, mixed> (only the declared fields)",
   "cases": [
     {
       "id": "only-the-declared-fields-are-returned",

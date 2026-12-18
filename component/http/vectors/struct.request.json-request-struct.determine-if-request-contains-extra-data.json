@@ -1,8 +1,6 @@
 {
   "operation": "http.struct.request.json-request-struct.determine-if-request-contains-extra-data",
-  "returns": {
-    "result": "boolean"
-  },
+  "returns": "boolean",
   "cases": [
     {
       "id": "an-undeclared-field-is-extra-data",

@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.with-added-response-sent-middleware",
-  "returns": {
-    "middleware": "list<string> (fixture names)"
-  },
+  "returns": "list<string> (fixture names)",
   "cases": [
     {
       "id": "the-middleware-is-appended",

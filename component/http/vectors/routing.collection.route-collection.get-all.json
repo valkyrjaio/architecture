@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.get-all",
-  "returns": {
-    "names": "list<string> (the route names, compared as a set)"
-  },
+  "returns": "list<string> (the route names, compared as a set)",
   "cases": [
     {
       "id": "all-routes-of-a-method",

@@ -1,8 +1,6 @@
 {
   "operation": "http.server.middleware.route-matched.response-struct-middleware.route-dispatched",
-  "returns": {
-    "body": "map<string, mixed>|string (the JSON body as a map, or the raw body of a non-JSON response)"
-  },
+  "returns": "map<string, mixed>|string (the JSON body as a map, or the raw body of a non-JSON response)",
   "cases": [
     {
       "id": "a-json-body-is-restructured",

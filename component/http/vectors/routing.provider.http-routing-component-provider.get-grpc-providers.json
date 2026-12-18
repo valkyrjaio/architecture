@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.provider.http-routing-component-provider.get-grpc-providers",
-  "returns": {
-    "providers": "list<string> (class short names)"
-  },
+  "returns": "list<string> (class short names)",
   "cases": [
     {
       "id": "grpc-providers-are-empty",

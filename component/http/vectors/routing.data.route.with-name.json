@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.with-name",
-  "returns": {
-    "name": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "the-name-is-replaced",

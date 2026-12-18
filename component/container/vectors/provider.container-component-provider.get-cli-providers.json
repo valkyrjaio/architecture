@@ -1,8 +1,6 @@
 {
   "operation": "container.provider.container-component-provider.get-cli-providers",
-  "returns": {
-    "providers": "list<string> (the class name of each provider, in order)"
-  },
+  "returns": "list<string> (the class name of each provider, in order)",
   "cases": [
     {
       "id": "cli-providers-are-empty",

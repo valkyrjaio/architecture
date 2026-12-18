@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.get-response-struct",
-  "returns": {
-    "struct": "string (fixture name)"
-  },
+  "returns": "string (fixture name)",
   "cases": [
     {
       "id": "a-route-with-no-response-struct-throws",

@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.dynamic-route.has-parameter",
-  "returns": {
-    "result": "boolean"
-  },
+  "returns": "boolean",
   "cases": [
     {
       "id": "a-declared-parameter-is-present",

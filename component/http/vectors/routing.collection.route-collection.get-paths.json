@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.get-paths",
-  "returns": {
-    "paths": "map<string, string> (path to route name)"
-  },
+  "returns": "map<string, string> (path to route name)",
   "cases": [
     {
       "id": "the-static-paths-of-a-method",

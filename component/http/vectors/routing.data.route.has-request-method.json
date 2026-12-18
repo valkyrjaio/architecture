@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.data.route.has-request-method",
-  "returns": {
-    "result": "boolean"
-  },
+  "returns": "boolean",
   "cases": [
     {
       "id": "a-default-method-is-present",

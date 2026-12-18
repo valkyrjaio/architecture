@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.collection.route-collection.has-path",
-  "returns": {
-    "result": "boolean"
-  },
+  "returns": "boolean",
   "cases": [
     {
       "id": "a-static-path-is-found-for-its-method",

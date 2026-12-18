@@ -1,8 +1,6 @@
 {
   "operation": "http.routing.url.url.get-url",
-  "returns": {
-    "url": "string"
-  },
+  "returns": "string",
   "cases": [
     {
       "id": "a-static-route-gives-its-path",
