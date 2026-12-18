@@ -132,41 +132,43 @@ Two provider kinds, following the existing pairs:
 
 ### Provider aggregation
 
-Route providers are aggregated by the module's own application. A new module adds, in the
-Application component:
+Route providers are aggregated by the module's own application. A new module adds an `Application`
+subcomponent to its own component, in the shape that every protocol takes
+([`APPLICATION.md`](../component/application/APPLICATION.md#the-protocol-application)):
 
-- a `<Module>ApplicationContract` that extends the shared `ApplicationContract` and adds
-  `get<Module>Providers`;
-- a `<Module>ComponentProviderContract` that extends the shared `ComponentProviderContract` and adds
-  the same operation;
-- a `<Module><Framework>` application that extends the shared application and collects the operation
-  from the component providers that implement the module's contract;
-- a `<Module>ChildApplication`, where the module runs in worker mode.
+- `Application/Kernel/Contract/ApplicationContract`, which extends the shared `ApplicationContract` and
+  adds `get<Module>Providers`;
+- `Application/Provider/Contract/ComponentProviderContract`, which extends the shared
+  `ComponentProviderContract` and adds the same operation;
+- `Application/Kernel/<Framework>`, which extends the shared application and collects the operation from
+  the component providers that implement the module's contract;
+- `Application/Kernel/ChildApplication`, where the module runs in worker mode;
+- `Application/Provider/<Module>ApplicationComponentProvider`, which names `ApplicationComponentProvider`
+  first and then the module's own components;
+- `Application/Data/Contract/<Module>ConfigContract` and its default `Application/Data/<Module>Config`.
 
-No existing contract and no existing component provider changes. A component implements the
-module's contract only when it declares the module's routes. See
-[`APPLICATION.md`](../component/application/APPLICATION.md#the-application-surface).
+No existing contract and no existing component provider changes, and the Application component does
+not change. A component implements the module's contract only when it declares the module's routes.
 
 ### Application entry
 
-Provide the entry points, mirroring HTTP's `Http`/`WorkerHttp` and gRPC's `Grpc`/`WorkerGrpc`:
+Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's `App` and
+`Abstract/WorkerApp`:
 
-- Each entry constructs the module's own `<Module><Framework>` application. That is the one boot step a
-  protocol entry supplies; the rest of the boot stays in the shared `App`.
-- A **single-shot** entry for embedding/tests (bootstrap + handle one unit of work).
-- A **worker base** for persistent runtimes: `bootstrap(config)` once, then `dispatch(app, data,
-inbound, …)` per unit of work, creating an isolated child container each time so state never bleeds
-  between units. If the adapter must write between stage 6 and stage 7, pass it a **writer
-  callback** so the write slots into the middle while the child container stays alive.
+- Each entry constructs the module's own application. That is the one boot step a protocol entry
+  supplies; the rest of the boot stays in the shared `Application/Entry/Abstract/App`.
+- A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
+- A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
+  `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so
+  state never bleeds between units. If the adapter must write between stage 6 and stage 7, pass it a
+  **writer callback** so the write slots into the middle while the child container stays alive.
 - If (and only if) the protocol can run on a zero-dependency in-core server, add one (HTTP's
   `Exchange*`). Most protocols cannot and rely entirely on external adapter modules.
 
-Name them on the two axes in
-[`AGENTS.md` § Application entry points](../AGENTS.md#application-entry-points): the framework
-groups by **adapter** with the protocol in the class name (`Entry/OpenSwoole/OpenSwooleGrpc`),
-the starter app and `template` group by **protocol** with the runtime in the class name
-(`App\Grpc\App`, `App\Grpc\OpenSwooleApp`). A new module adds an `App\<Module>` namespace to
-the app, never a per-runtime one.
+Name them as [`AGENTS.md` § Application entry points](../AGENTS.md#application-entry-points) says: the
+runtime goes in the class name in the framework (`Grpc/Application/Entry/OpenSwoole/OpenSwooleApp`) and in
+the starter app and `template` (`App\Grpc\App`, `App\Grpc\OpenSwooleApp`). A new module adds an
+`App\<Module>` namespace to the app, never a per-runtime one.
 
 ## Container mechanics to remember
 
@@ -204,8 +206,10 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Registration: attributes + collector + route-provider contract.
 - [ ] Config + contract; published by the module's service provider.
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
-- [ ] The module's application contract, component provider contract, application and child application.
-- [ ] Single-shot + worker-base application entry, each constructing the module's own application.
+- [ ] The module's `Application` subcomponent: the application contract, the component provider contract,
+      the application, the child application, the component provider and the config.
+- [ ] Single-shot + worker-base application entry in `Application/Entry/`, each constructing the module's
+      own application.
 - [ ] Adapter(s) in separate entry module(s).
 - [ ] Tests mirroring the source tree at 100% coverage, including end-to-end wiring.
 
