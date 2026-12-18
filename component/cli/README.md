@@ -882,7 +882,10 @@ renameable.
 
 ## Service registration
 
-Each of the four areas below carries a provider of its own. The `Http` subcomponent lists its own bindings in [its README](http/README.md#service-registration).
+Each of the four areas below carries a provider of its own. The `Application`
+subcomponent has no service provider, because the Cli entry binds the
+application and its config. The `Http` subcomponent lists its own bindings in
+[its README](http/README.md#service-registration).
 
 ### Interaction
 
