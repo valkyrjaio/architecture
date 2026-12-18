@@ -881,7 +881,7 @@ renameable.
 
 ## Service registration
 
-Each of the component's four areas carries a provider of its own.
+Each of the four areas below carries a provider of its own. The `Http` subcomponent lists its own bindings in [its README](http/README.md#service-registration).
 
 ### Interaction
 
