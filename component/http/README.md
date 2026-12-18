@@ -61,12 +61,11 @@ An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
 ([Http Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
-Warning: `handle` stops after stage 5. A caller that takes `handle` owes stage 6
-and stage 7. That caller calls `sendingResponse` on the `SendingResponse` stage
-handler first, and sets the response it returns in the container. Then it
-**sends the response that the stage returned** through `send`, then passes that
-same response to `terminate`. A caller that sends the response it already held
-discards every change stage 6 made. Call `run` everywhere else.
+Warning: `handle` stops after stage 5. A caller that takes `handle` passes the
+response to `send`, which runs stage 6 and sends the response that stage 6
+returns. Then the caller **passes the response that `send` returns** to
+`terminate`. A caller that terminates with the response it already held gives
+stage 7 a response that was never sent. Call `run` everywhere else.
 
 ## Declaring routes
 
@@ -1224,8 +1223,8 @@ class HttpServerServiceProvider implements ServiceProviderContract {
 
 The **request handler** owns the pipeline. It declares `run` as the entry point
 a runtime calls, and `handle` as the method that produces the response from the
-first five stages. `send` sends the response, and `terminate` ends the request
-after the response is sent.
+first five stages. `send` runs stage 6 and sends the response that stage 6
+returns, and `terminate` runs stage 7 after the response is sent.
 
 A stage handler holds the middleware scheduled at its stage, and `add` is what
 registers one. The middleware provider reads the config and adds each class as
