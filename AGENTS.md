@@ -328,9 +328,10 @@ runtime entry sits beside `App`, with no directory of its own:
 **Never name a runtime entry `App` inside a runtime directory**
 (`App\Http\OpenSwoole\App`). It yields several classes named `App` inside one
 protocol, and a dozen with gRPC and Queue. The variant axis is also not always
-an adapter. Queue tells its defaults apart by **who initiates a delivery**, so
-a polling default and a sent-job default both need a name inside the Queue
-entries, beside a per-runtime variant for the one that needs a server.
+an adapter. Queue tells its entries apart by **who initiates a delivery**. The
+entry for a sent job is `PushApp`, and each processor that a runtime polls gets
+a `<Runtime>App` over the abstract `PullApp`. Each one needs a name inside the
+Queue entries.
 
 ### Structure taxonomy (enforced)
 
