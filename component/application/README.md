@@ -368,7 +368,8 @@ on the declaring class rather than the subclass takes that second route.
 8. Runs each callback the config names.
 9. Loads the container data.
 
-Steps 4 through 9 are one operation of their own, `app`. `start` runs steps 1
+Steps 4 through 9 are one operation of their own, `app`. It takes the config
+and returns the booted application. `start` runs steps 1
 through 3 and then calls `app`. Steps 1 through 3 change the whole process, and
 `app` changes nothing outside the container it builds, apart from the timezone
 in step 5. So a caller that already runs in a booted process, such as a Cli

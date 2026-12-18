@@ -151,6 +151,8 @@ module's contract only when it declares the module's routes. See
 
 Provide the entry points, mirroring HTTP's `Http`/`WorkerHttp` and gRPC's `Grpc`/`WorkerGrpc`:
 
+- Each entry constructs the module's own `<Module><Framework>` application. That is the one boot step a
+  protocol entry supplies; the rest of the boot stays in the shared `App`.
 - A **single-shot** entry for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base** for persistent runtimes: `bootstrap(config)` once, then `dispatch(app, data,
 inbound, …)` per unit of work, creating an isolated child container each time so state never bleeds
@@ -203,7 +205,7 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Config + contract; published by the module's service provider.
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
 - [ ] The module's application contract, component provider contract, application and child application.
-- [ ] Single-shot + worker-base application entry.
+- [ ] Single-shot + worker-base application entry, each constructing the module's own application.
 - [ ] Adapter(s) in separate entry module(s).
 - [ ] Tests mirroring the source tree at 100% coverage, including end-to-end wiring.
 

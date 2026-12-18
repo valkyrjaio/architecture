@@ -210,6 +210,26 @@ A **component provider** declares what a component contributes. It names the
 component providers it depends on, and then the providers it adds for each kind:
 container bindings, event listeners, and the routes for each protocol.
 
+The framework walks that tree from the config, depth first and post-order: a
+provider's whole dependency subtree registers before the provider itself, so
+anything a provider depends on is already registered when it runs.
+
+**The walk keeps a record of the providers it has already visited and passes over
+a repeat.** So a provider reachable from two parents registers once, and a cycle
+terminates rather than recursing without end. The build tool's walk keeps the same
+record, which is what makes the cached and uncached paths agree.
+
+**The config's order decides precedence among siblings**, and the post-order walk
+decides the rest: a provider's dependencies register before it, whatever order the
+config lists them in.
+
+**A provider list holds constructed providers, not references to their types.** The
+build tool reads the construction expression statically and resolves the type from
+it, so the list is still readable without being run.
+
+Each list is a literal with no conditional logic, for that same reason
+([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
+
 ### Each protocol has its own component provider contract
 
 The shared `ComponentProviderContract` declares the three operations that every
@@ -243,26 +263,6 @@ A protocol application collects its own routes from the providers that implement
 its contract, and passes over every other provider. So a component provider that
 an application lists for another protocol's routes registers its bindings and its
 listeners, and nothing reads its routes.
-
-The framework walks that tree from the config, depth first and post-order: a
-provider's whole dependency subtree registers before the provider itself, so
-anything a provider depends on is already registered when it runs.
-
-**The walk keeps a record of the providers it has already visited and passes over
-a repeat.** So a provider reachable from two parents registers once, and a cycle
-terminates rather than recursing without end. The build tool's walk keeps the same
-record, which is what makes the cached and uncached paths agree.
-
-**The config's order decides precedence among siblings**, and the post-order walk
-decides the rest: a provider's dependencies register before it, whatever order the
-config lists them in.
-
-**A provider list holds constructed providers, not references to their types.** The
-build tool reads the construction expression statically and resolves the type from
-it, so the list is still readable without being run.
-
-Each list is a literal with no conditional logic, for that same reason
-([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 ---
 
@@ -423,14 +423,16 @@ config implements, the same way it binds a protocol's config contract. The
 prefix rules of [`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)
 govern a component's own config, so they do not reach these property names.
 
-A command that reads HTTP resolves `CliHttpConfigContract`, and boots the HTTP
-application from `httpConfig` with the HTTP entry's `app` operation, the part
-of the shared boot that follows the process-wide steps. `app`
-builds a new container, constructs the HTTP application, binds the config,
-runs the callbacks and loads the container data. It skips the process-wide
-steps of `start`, so the Cli process keeps its own throwable handler, its own
-base directory and its own start time. The command then reads what it needs
-from the HTTP application's container.
+A command that reads HTTP resolves `CliHttpConfigContract`. It passes
+`httpConfig` to the HTTP entry's `app` operation.
+
+`app` takes a protocol's config and returns that protocol's booted application.
+It builds a new container and constructs the application. It then binds the
+config, runs the callbacks and loads the container data. `app` is the part of
+the boot after the process-wide steps of `start`. So the Cli process keeps its
+own throwable handler, its own base directory and its own start time.
+
+The command then reads what it needs from the HTTP application's container.
 
 Warning: constructing an application sets the default timezone, and the
 timezone is process-wide. The booted application's `timezone` replaces the Cli
@@ -445,12 +447,11 @@ cannot register a command only when the config holds the contract.
 that never runs a command reading HTTP needs no HTTP component. No protocol
 depends on Cli, so HTTP, gRPC and Queue import nothing from Cli.
 
-The dependency is optional at the level of the package a port publishes. A port
-that publishes the whole framework as one package (one Composer package, one
-Java artifact, one Go module, one npm package) compiles `http:list` with HTTP in
-the same package, so the dependency costs nothing. Where a port later publishes
-Cli on its own, HTTP, gRPC and Queue become optional dependencies of that
-package.
+The dependency is optional at the level of the package a port publishes. Today
+each port publishes the whole framework as one package. So `http:list` compiles
+with HTTP in the same package, and the dependency costs nothing. A port that
+publishes Cli on its own makes HTTP, gRPC and Queue optional dependencies of
+that package.
 
 ---
 

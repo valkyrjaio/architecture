@@ -670,7 +670,7 @@ The exit code also takes a plain integer, for a code the enum does not name.
 
 ## The commands the component ships
 
-Every port ships the same four, and `http:list`.
+Every port ships the same four, and `http:list` where the port has HTTP.
 
 | Command     | Does                                              |
 | ----------- | ------------------------------------------------- |
