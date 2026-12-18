@@ -28,8 +28,32 @@ subcomponent holds no child application, no worker base and no runtime entry.
 ## Writing the CLI config
 
 `CliConfigContract` extends `ConfigContract`, and it adds the default command
-name and the middleware at each CLI stage. The Cli README lists each property
-and its default ([The CLI config](../README.md#the-cli-config)).
+name and the middleware at each CLI stage.
+
+| Property                    | Holds                                            | Default                                      |
+| --------------------------- | ------------------------------------------------ | -------------------------------------------- |
+| `defaultCommandName`        | the command that runs where the input names none | `list`                                       |
+| `inputReceivedMiddleware`   | the middleware scheduled at stage 1              | the help, version and interaction middleware |
+| `routeMatchedMiddleware`    | the middleware scheduled at stage 2              | none                                         |
+| `routeNotMatchedMiddleware` | the middleware scheduled at stage 3              | the typo middleware                          |
+| `routeDispatchedMiddleware` | the middleware scheduled at stage 4              | none                                         |
+| `throwableCaughtMiddleware` | the middleware scheduled at stage 5              | the log and output middleware                |
+| `processExitingMiddleware`  | the middleware scheduled at stage 7              | none                                         |
+
+A list you pass replaces the default, so name the defaults you keep.
+
+```text
+class Config implements ConfigContract, CliConfigContract {
+    defaultCommandName = "list"
+
+    inputReceivedMiddleware = [
+        CheckForHelpOptionsMiddleware,
+        CheckForVersionOptionsMiddleware,
+        CheckGlobalInteractionOptionsMiddleware,
+        MaintenanceModeMiddleware,
+    ]
+}
+```
 
 Extend `CliConfig` to take those defaults, and name the CLI component provider
 of your application:

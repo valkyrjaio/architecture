@@ -529,23 +529,9 @@ implementing nothing leaves every default in place.
 
 ### The pipeline config
 
-| Property                    | Holds                               | Default                             |
-| --------------------------- | ----------------------------------- | ----------------------------------- |
-| `jobReceivedMiddleware`     | the middleware at `JobReceived`     | none                                |
-| `routeMatchedMiddleware`    | the middleware at `RouteMatched`    | none                                |
-| `routeNotMatchedMiddleware` | the middleware at `RouteNotMatched` | none                                |
-| `routeDispatchedMiddleware` | the middleware at `RouteDispatched` | none                                |
-| `throwableCaughtMiddleware` | the middleware at `ThrowableCaught` | the log and retry-policy middleware |
-| `settlingResultMiddleware`  | the middleware at `SettlingResult`  | none                                |
-| `resultSettledMiddleware`   | the middleware at `ResultSettled`   | none                                |
-
-Replacing `throwableCaughtMiddleware` replaces the defaults, so a config that
-sets it names the retry-policy middleware again. Without it a throwable never
-becomes a retry.
-
-Which processor a deployment runs on is the **entry's** own configuration. The
-pipeline config holds nothing about a broker, which is what keeps the component
-free of any processor.
+`QueueConfigContract` lives in the `Application` subcomponent, and
+[Writing the queue config](application/README.md#writing-the-queue-config)
+documents it.
 
 ### The client config
 

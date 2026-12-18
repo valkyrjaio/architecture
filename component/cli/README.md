@@ -831,30 +831,9 @@ you override, and implementing nothing leaves every default in place.
 
 ### The CLI config
 
-| Property                    | Holds                                            | Default                                      |
-| --------------------------- | ------------------------------------------------ | -------------------------------------------- |
-| `defaultCommandName`        | the command that runs where the input names none | `list`                                       |
-| `inputReceivedMiddleware`   | the middleware scheduled at stage 1              | the help, version and interaction middleware |
-| `routeMatchedMiddleware`    | the middleware scheduled at stage 2              | none                                         |
-| `routeNotMatchedMiddleware` | the middleware scheduled at stage 3              | the typo middleware                          |
-| `routeDispatchedMiddleware` | the middleware scheduled at stage 4              | none                                         |
-| `throwableCaughtMiddleware` | the middleware scheduled at stage 5              | the log and output middleware                |
-| `processExitingMiddleware`  | the middleware scheduled at stage 7              | none                                         |
-
-A list you pass replaces the default, so name the defaults you keep.
-
-```text
-class Config implements ConfigContract, CliConfigContract {
-    defaultCommandName = "list"
-
-    inputReceivedMiddleware = [
-        CheckForHelpOptionsMiddleware,
-        CheckForVersionOptionsMiddleware,
-        CheckGlobalInteractionOptionsMiddleware,
-        MaintenanceModeMiddleware,
-    ]
-}
-```
+`CliConfigContract` lives in the `Application` subcomponent, and
+[Writing the CLI config](application/README.md#writing-the-cli-config)
+documents it.
 
 ### The interaction config
 

@@ -1106,16 +1106,10 @@ that depends on `ClientContract` runs with no network.
 The component reads the application's HTTP config for the pipeline, plus one
 config contract per concern that configures separately.
 
-**The pipeline config is the application's own.** An HTTP application implements
-`HttpConfigContract` on its config class, and the Http entry point binds that
-class ([Http Application](application/README.md#writing-the-http-config)). The framework ships a config class that implements the contract, and the
-defaults below are that class's own. Extend that class to take those defaults. A
-class that implements the contract from nothing supplies all seven properties
-itself.
-
-Warning: nothing falls back. The boot binds the contract only where the
-application's own config implements it. An application that implements nothing
-has no pipeline config, and the stage handlers then fail to build.
+**The pipeline config is the application's own.** `HttpConfigContract` lives
+in the `Application` subcomponent, and
+[Writing the HTTP config](application/README.md#writing-the-http-config)
+documents it.
 
 Each **per-concern** contract does have a default. Where your config class
 implements one, the component's provider binds your class. Where it does not, the
@@ -1136,24 +1130,6 @@ static publishConfig(container) {
     container.setSingleton(HttpServerConfigContract, new HttpServerConfig())
 }
 ```
-
-### The pipeline config
-
-`HttpConfigContract` declares one list per stage. Each list names the middleware
-classes scheduled globally at that stage.
-
-| Property                    | Holds                            | Default                                                         |
-| --------------------------- | -------------------------------- | --------------------------------------------------------------- |
-| `requestReceivedMiddleware` | the `RequestReceived` middleware | an empty set                                                    |
-| `routeMatchedMiddleware`    | the `RouteMatched` middleware    | an empty set                                                    |
-| `routeNotMatchedMiddleware` | the `RouteNotMatched` middleware | `ViewRouteNotMatchedMiddleware`                                 |
-| `routeDispatchedMiddleware` | the `RouteDispatched` middleware | an empty set                                                    |
-| `throwableCaughtMiddleware` | the `ThrowableCaught` middleware | `LogThrowableCaughtMiddleware`, `ViewThrowableCaughtMiddleware` |
-| `sendingResponseMiddleware` | the `SendingResponse` middleware | an empty set                                                    |
-| `responseSentMiddleware`    | the `ResponseSent` middleware    | an empty set                                                    |
-
-Warning: a list you pass **replaces** the default. Re-list a built-in you keep,
-or the list you pass takes that built-in away.
 
 ### The server config
 

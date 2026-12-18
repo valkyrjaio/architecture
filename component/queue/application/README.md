@@ -31,8 +31,25 @@ Application component, which holds what every protocol's application shares
 ## Writing the queue config
 
 `QueueConfigContract` extends `ConfigContract`, and it adds the middleware at
-each queue stage. The Queue README lists each property and its default
-([The pipeline config](../README.md#the-pipeline-config)).
+each queue stage.
+
+| Property                    | Holds                               | Default                             |
+| --------------------------- | ----------------------------------- | ----------------------------------- |
+| `jobReceivedMiddleware`     | the middleware at `JobReceived`     | none                                |
+| `routeMatchedMiddleware`    | the middleware at `RouteMatched`    | none                                |
+| `routeNotMatchedMiddleware` | the middleware at `RouteNotMatched` | none                                |
+| `routeDispatchedMiddleware` | the middleware at `RouteDispatched` | none                                |
+| `throwableCaughtMiddleware` | the middleware at `ThrowableCaught` | the log and retry-policy middleware |
+| `settlingResultMiddleware`  | the middleware at `SettlingResult`  | none                                |
+| `resultSettledMiddleware`   | the middleware at `ResultSettled`   | none                                |
+
+Replacing `throwableCaughtMiddleware` replaces the defaults, so a config that
+sets it names the retry-policy middleware again. Without it a throwable never
+becomes a retry.
+
+Which processor a deployment runs on is the **entry's** own configuration. The
+pipeline config holds nothing about a broker, which is what keeps the component
+free of any processor.
 
 ```text
 class Config extends QueueConfig {

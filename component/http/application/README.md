@@ -30,9 +30,30 @@ the shared class it extends, the port qualifies the shared class.
 
 ## Writing the HTTP config
 
-`HttpConfigContract` extends `ConfigContract`, and it adds the middleware at each
-HTTP stage. The Http README lists each stage property and its default
-([The pipeline config](../README.md#the-pipeline-config)).
+`HttpConfigContract` extends `ConfigContract`, and it adds one list per HTTP
+stage. Each list names the middleware classes scheduled globally at that stage.
+
+| Property                    | Holds                            | Default                                                         |
+| --------------------------- | -------------------------------- | --------------------------------------------------------------- |
+| `requestReceivedMiddleware` | the `RequestReceived` middleware | an empty set                                                    |
+| `routeMatchedMiddleware`    | the `RouteMatched` middleware    | an empty set                                                    |
+| `routeNotMatchedMiddleware` | the `RouteNotMatched` middleware | `ViewRouteNotMatchedMiddleware`                                 |
+| `routeDispatchedMiddleware` | the `RouteDispatched` middleware | an empty set                                                    |
+| `throwableCaughtMiddleware` | the `ThrowableCaught` middleware | `LogThrowableCaughtMiddleware`, `ViewThrowableCaughtMiddleware` |
+| `sendingResponseMiddleware` | the `SendingResponse` middleware | an empty set                                                    |
+| `responseSentMiddleware`    | the `ResponseSent` middleware    | an empty set                                                    |
+
+Warning: a list you pass **replaces** the default. Re-list a built-in you keep,
+or the list you pass takes that built-in away.
+
+The Http entry point binds your config class under `HttpConfigContract`.
+`HttpConfig` implements the contract, and the defaults above are that class's
+own. A class that implements the contract from nothing supplies all seven
+properties itself.
+
+Warning: nothing falls back. The boot binds the contract only where the
+application's own config implements it. An application that implements nothing
+has no pipeline config, and the stage handlers then fail to build.
 
 Extend `HttpConfig` to take those defaults, and name the HTTP component provider
 of your application:

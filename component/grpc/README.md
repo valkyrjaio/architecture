@@ -439,41 +439,10 @@ starts the adapter, and it hands the service handler over.
 
 ## Configuration
 
-The component reads the application's gRPC config for the pipeline and for the
-inbound message limit.
-
-Your application has one config class. Where it implements this contract, the
-provider binds your class. Where it does not, the provider binds the component's
-own default. So implementing the contract is how you override, and implementing
-nothing leaves every default in place.
-
-| Property                    | Holds                                   | Default            |
-| --------------------------- | --------------------------------------- | ------------------ |
-| `maxInboundMessages`        | the inbound messages one call may carry | 1000               |
-| `callReceivedMiddleware`    | the middleware at `CallReceived`        | none               |
-| `routeMatchedMiddleware`    | the middleware at `RouteMatched`        | none               |
-| `routeNotMatchedMiddleware` | the middleware at `RouteNotMatched`     | none               |
-| `routeDispatchedMiddleware` | the middleware at `RouteDispatched`     | none               |
-| `throwableCaughtMiddleware` | the middleware at `ThrowableCaught`     | the log middleware |
-| `sendingResponseMiddleware` | the middleware at `SendingResponse`     | none               |
-| `responseSentMiddleware`    | the middleware at `ResponseSent`        | none               |
-
-```text
-class Config implements ConfigContract, GrpcConfigContract {
-    maxInboundMessages = 200
-
-    routeMatchedMiddleware = [AppAuthMiddleware]
-}
-```
-
-`maxInboundMessages` bounds the inbound side. Under the buffered model the
-adapter rejects a call that exceeds the bound with `RESOURCE_EXHAUSTED`. Under
-the streaming model the value bounds the flow-control window, and it rejects no
-call.
-
-Replacing `throwableCaughtMiddleware` replaces the default, so a config that
-sets it names the log middleware again where a failure still has to be recorded
-([Log](../log/README.md)).
+`GrpcConfigContract` is the application's gRPC config. It lives in the
+`Application` subcomponent, and
+[Writing the gRPC config](application/README.md#writing-the-grpc-config)
+documents it.
 
 ## Service registration
 
