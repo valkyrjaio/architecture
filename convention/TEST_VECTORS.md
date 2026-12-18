@@ -157,24 +157,47 @@ Three shapes extend the basic case:
 }
 ```
 
-A step can carry three more keys, and two calls are not operations of the
-contract. The test of each port implements them:
+A step can carry two more keys:
 
 - **`"on"` names the object that runs the step.** A sequence over more than one
   object, such as a parent container and its child, names the object in each
-  step.
+  step. A step with no `"on"` runs on the first object, which other steps name
+  `parent`.
 - **`"catches": true` gives the name of the throwable that the step threw, or
   `null`.** The sequence continues, so a later step checks the state after the
   failure.
+
+Two calls are not operations of the contract. The test of each port implements
+them:
+
 - **`createChild` with `[name, {"snapshot": bool}]` creates a child of the
-  object that `"on"` names.** With `true`, the child receives the data of the
-  parent. With `false`, the child receives empty data.
+  object that `"on"` names.** The child reads through its parent in both cases.
+  With `true`, the child also receives a copy of the data of the parent. With
+  `false`, the child receives no copy.
 - **`same` with `[i, j]` gives `true` when steps `i` and `j` returned the same
-  object.**
+  object.** Steps count from 0.
 
 ```json
 { "on": "parent", "call": "createChild", "args": ["child", { "snapshot": true }] }
 ```
+
+The container vectors describe a factory or an object as neutral data. An id is
+a neutral string, such as `service-a`, and a port with class keys maps each id
+to a fixture class. A resolve gives the label of the object:
+
+- **`bind` and `bindSingleton` take `[id, factory?]`.** With no factory, the
+  factory returns a new object with the label `id` on each call.
+  `{"builds": "x"}` returns a new object with the label `x` on each call.
+  `{"returns": "x"}` returns the case object `x`, the same object on each call.
+  `{"returnsNothing": true}` returns the empty value of the language.
+  `{"runs": [steps]}` runs those steps on the container that the factory
+  receives, before the factory returns.
+- **`setSingleton` takes `[id, object?]`.** With no object, it sets a new object
+  with the label `id`. With `"x"`, it sets the case object `x`. The first use of
+  a case object label creates the object.
+- **`register` takes `{"publishers": {id: steps | null}}`.** Each publisher runs
+  its steps on the container that it receives. `[]` is a publisher that
+  registers nothing, and `null` is a publisher that cannot be called.
 
 ### Every input comes from this repository
 
