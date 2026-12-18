@@ -4,10 +4,10 @@
 
 ## Statistics
 
-- **Total Files:** 1,217
-- **Total PHP Files:** 1,185
-- **Total Markdown Files:** 32
-- **Total Directories:** 617
+- **Total Files:** 1,223
+- **Total PHP Files:** 1,188
+- **Total Markdown Files:** 35
+- **Total Directories:** 639
 - **Modules:** 24
 
 Each tree below shows every directory and every file in the module. The file
@@ -58,53 +58,30 @@ _13 files, 12 directories_
 
 ### 2. Application Module (`Application/`)
 
-_34 files, 19 directories_
+_14 files, 16 directories_
 
 ```
 ├── Constant/
 │   └── ApplicationInfo.php
 ├── Data/
 │   ├── Contract/
-│   │   ├── CliConfigContract.php
-│   │   ├── CliHttpConfigContract.php
-│   │   ├── ConfigContract.php
-│   │   └── HttpConfigContract.php
-│   ├── CliConfig.php
-│   ├── Config.php
-│   └── HttpConfig.php
+│   │   └── ConfigContract.php
+│   └── Config.php
 ├── Directory/
 │   └── Directory.php
 ├── Entry/
-│   ├── Abstract/
-│   │   ├── App.php
-│   │   └── WorkerHttp.php
-│   ├── FrankenPhp/
-│   │   └── FrankenPhpHttp.php
-│   ├── OpenSwoole/
-│   │   └── OpenSwooleHttp.php
-│   ├── RoadRunner/
-│   │   └── RoadRunnerHttp.php
-│   ├── Cli.php
-│   └── Http.php
+│   └── Abstract/
+│       └── App.php
 ├── Kernel/
 │   ├── Abstract/
 │   │   ├── ChildApplication.php
 │   │   └── Valkyrja.php
-│   ├── Contract/
-│   │   ├── ApplicationContract.php
-│   │   ├── CliApplicationContract.php
-│   │   └── HttpApplicationContract.php
-│   ├── CliValkyrja.php
-│   ├── HttpChildApplication.php
-│   └── HttpValkyrja.php
+│   └── Contract/
+│       └── ApplicationContract.php
 ├── Provider/
 │   ├── Contract/
-│   │   ├── CliComponentProviderContract.php
-│   │   ├── ComponentProviderContract.php
-│   │   └── HttpComponentProviderContract.php
-│   ├── ApplicationComponentProvider.php
-│   ├── CliApplicationComponentProvider.php
-│   └── HttpApplicationComponentProvider.php
+│   │   └── ComponentProviderContract.php
+│   └── ApplicationComponentProvider.php
 ├── Throwable/
 │   ├── Contract/
 │   │   └── ApplicationThrowable.php
@@ -320,9 +297,36 @@ _20 files, 12 directories_
 
 ### 7. CLI Module (`Cli/`)
 
-_173 files, 84 directories_
+_186 files, 97 directories_
 
 ```
+├── Application/
+│   ├── Data/
+│   │   ├── Contract/
+│   │   │   └── CliConfigContract.php
+│   │   └── CliConfig.php
+│   ├── Entry/
+│   │   └── App.php
+│   ├── Kernel/
+│   │   ├── Contract/
+│   │   │   └── ApplicationContract.php
+│   │   └── Valkyrja.php
+│   ├── Provider/
+│   │   ├── Contract/
+│   │   │   └── ComponentProviderContract.php
+│   │   └── CliApplicationComponentProvider.php
+│   └── README.md
+├── Http/
+│   ├── Command/
+│   │   └── ListCommand.php
+│   ├── Data/
+│   │   └── Contract/
+│   │       └── CliHttpConfigContract.php
+│   ├── Provider/
+│   │   ├── CliHttpCliRouteProvider.php
+│   │   ├── CliHttpComponentProvider.php
+│   │   └── CliHttpServiceProvider.php
+│   └── README.md
 ├── Interaction/
 │   ├── Argument/
 │   │   ├── Contract/
@@ -532,7 +536,6 @@ _173 files, 84 directories_
 ├── Server/
 │   ├── Command/
 │   │   ├── HelpCommand.php
-│   │   ├── HttpListCommand.php
 │   │   ├── ListBashCommand.php
 │   │   ├── ListCommand.php
 │   │   └── VersionCommand.php
@@ -734,9 +737,34 @@ _25 files, 11 directories_
 
 ### 12. HTTP Module (`Http/`)
 
-_295 files, 158 directories_
+_308 files, 170 directories_
 
 ```
+├── Application/
+│   ├── Data/
+│   │   ├── Contract/
+│   │   │   └── HttpConfigContract.php
+│   │   └── HttpConfig.php
+│   ├── Entry/
+│   │   ├── Abstract/
+│   │   │   └── WorkerApp.php
+│   │   ├── FrankenPhp/
+│   │   │   └── FrankenPhpApp.php
+│   │   ├── OpenSwoole/
+│   │   │   └── OpenSwooleApp.php
+│   │   ├── RoadRunner/
+│   │   │   └── RoadRunnerApp.php
+│   │   └── App.php
+│   ├── Kernel/
+│   │   ├── Contract/
+│   │   │   └── ApplicationContract.php
+│   │   ├── ChildApplication.php
+│   │   └── Valkyrja.php
+│   ├── Provider/
+│   │   ├── Contract/
+│   │   │   └── ComponentProviderContract.php
+│   │   └── HttpApplicationComponentProvider.php
+│   └── README.md
 ├── Client/
 │   ├── Data/
 │   │   ├── Contract/
