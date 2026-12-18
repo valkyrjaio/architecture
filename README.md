@@ -20,8 +20,9 @@ How one port spells that rule lives in that port, next to the code.
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | the per-port deltas, one directory per language         |
 
-Each component's directory holds two files, and two directories when the
-component has test vectors:
+Each component's directory holds two files. It holds two more directories when
+the component has test vectors. A protocol component also holds one directory
+for each subcomponent:
 
 | Entry       | Is                                                                            |
 | ----------- | ----------------------------------------------------------------------------- |
@@ -29,20 +30,20 @@ component has test vectors:
 | `README.md` | the master copy of that component's README, which every port carries          |
 | `vectors/`  | the test vectors every port consumes, one file per operation                  |
 | `fixtures/` | the file inputs the vectors name                                              |
+| `<sub>/`    | the master copy of one subcomponent's README                                  |
 
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
 live in each port's own `README.md`, written from the template.
 
 **The master carries the prose, and every port carries the master.** A port
-copies it, fills each `text` fence with that language's example, adds a row for
-what it ships alone, and changes nothing else. So every port's document for one
-component reads alike, and an edit to the prose lands here rather than in one
-port's copy.
+copies it and makes only the edits that
+[`component/README.md`](component/README.md) lists. So every
+port's document for one component reads alike, and an edit to the prose lands
+here rather than in one port's copy.
 
 A port that needs the prose changed changes it here, and every port takes the
-change. `component/README.md` holds the rules a port follows when it copies
-one.
+change.
 
 ### A feature reaches the architecture first
 
