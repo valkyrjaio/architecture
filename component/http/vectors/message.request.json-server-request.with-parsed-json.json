@@ -29,7 +29,7 @@
         "contentType": "application/json",
         "body": "{\"test\":\"foo\"}",
         "parsedBody": {
-          "test": "notFoo"
+          "test": ["notFoo"]
         },
         "parsedJson": {
           "test2": "bar"
