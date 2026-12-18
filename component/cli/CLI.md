@@ -360,7 +360,7 @@ when a command reads that protocol.
 | `Http/Provider/CliHttpComponentProvider`                            | the component provider an application adds to read HTTP           |
 | `Http/Provider/CliHttpServiceProvider`                              | binds the config contract and the command                         |
 | `Http/Provider/CliHttpCliRouteProvider`                             | declares the command                                              |
-| `Http/Throwable/Contract/CliHttpThrowable`                          | the subcomponent's throwable contract                             |
+| `Http/Throwable/Contract/CliHttpThrowable`                          | the subcomponent's throwable contract, extends `CliThrowable`     |
 | `Http/Throwable/Exception/Abstract/CliHttpInvalidArgumentException` | the caller's-failure base                                         |
 | `Http/Throwable/Exception/Abstract/CliHttpRuntimeException`         | the run-time-failure base                                         |
 | `Http/Throwable/Exception/CliHttpMissingConfigException`            | the application config does not implement `CliHttpConfigContract` |
