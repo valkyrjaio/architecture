@@ -1,59 +1,73 @@
 {
   "operation": "http.message.file.collection.uploaded-file-collection.get-all-except",
-  "returns": "list<[key, clientFilename]> in collection order",
+  "returns": "list<[name, list<clientFilename>]> in collection order",
   "cases": [
     {
       "id": "excluding-one-key-returns-the-other-files",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "getAllExcept",
         "args": ["avatar"]
       },
-      "expect": [["document", "d.pdf"]]
+      "expect": [["document", ["d.pdf"]]]
     },
     {
       "id": "excluding-several-keys-returns-the-other-files",
       "input": {
         "files": {
-          "a": {
-            "fileName": "a.txt"
-          },
-          "b": {
-            "fileName": "b.txt"
-          },
-          "c": {
-            "fileName": "c.txt"
-          }
+          "a": [
+            {
+              "fileName": "a.txt"
+            }
+          ],
+          "b": [
+            {
+              "fileName": "b.txt"
+            }
+          ],
+          "c": [
+            {
+              "fileName": "c.txt"
+            }
+          ]
         },
         "call": "getAllExcept",
         "args": ["a", "c"]
       },
-      "expect": [["b", "b.txt"]]
+      "expect": [["b", ["b.txt"]]]
     },
     {
       "id": "get-all-except-a-missing-key-returns-everything",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "getAllExcept",
         "args": ["nonexistent"]
       },
       "expect": [
-        ["avatar", "a.png"],
-        ["document", "d.pdf"]
+        ["avatar", ["a.png"]],
+        ["document", ["d.pdf"]]
       ]
     }
   ]

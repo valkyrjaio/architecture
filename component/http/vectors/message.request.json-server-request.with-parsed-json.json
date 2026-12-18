@@ -2,7 +2,7 @@
   "operation": "http.message.request.json-server-request.with-parsed-json",
   "returns": {
     "parsedJson": "map",
-    "parsedBody": "map"
+    "parsedBody": "map<string, list<string>>"
   },
   "cases": [
     {
@@ -29,7 +29,7 @@
         "contentType": "application/json",
         "body": "{\"test\":\"foo\"}",
         "parsedBody": {
-          "test": "notFoo"
+          "test": ["notFoo"]
         },
         "parsedJson": {
           "test2": "bar"
@@ -40,7 +40,7 @@
           "test2": "bar"
         },
         "parsedBody": {
-          "test": "notFoo"
+          "test": ["notFoo"]
         }
       }
     },

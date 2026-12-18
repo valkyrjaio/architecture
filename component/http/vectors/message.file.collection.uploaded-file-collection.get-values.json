@@ -1,0 +1,75 @@
+{
+  "operation": "http.message.file.collection.uploaded-file-collection.get-values",
+  "returns": "list<clientFilename> in order",
+  "cases": [
+    {
+      "id": "get-values-returns-every-file-of-a-name-in-order",
+      "input": {
+        "files": {
+          "docs[]": [
+            {
+              "fileName": "one.pdf"
+            },
+            {
+              "fileName": "two.pdf"
+            }
+          ],
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ]
+        },
+        "call": "getValues",
+        "args": ["docs[]"]
+      },
+      "expect": ["one.pdf", "two.pdf"]
+    },
+    {
+      "id": "get-values-returns-a-list-of-one-for-a-single-file",
+      "input": {
+        "files": {
+          "docs[]": [
+            {
+              "fileName": "one.pdf"
+            },
+            {
+              "fileName": "two.pdf"
+            }
+          ],
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ]
+        },
+        "call": "getValues",
+        "args": ["avatar"]
+      },
+      "expect": ["a.png"]
+    },
+    {
+      "id": "get-values-returns-an-empty-list-for-a-missing-name",
+      "input": {
+        "files": {
+          "docs[]": [
+            {
+              "fileName": "one.pdf"
+            },
+            {
+              "fileName": "two.pdf"
+            }
+          ],
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ]
+        },
+        "call": "getValues",
+        "args": ["nonexistent"]
+      },
+      "expect": []
+    }
+  ]
+}

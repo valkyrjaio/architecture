@@ -1,34 +1,34 @@
 {
   "operation": "http.message.header.factory.cookie-factory.parse-cookie-header",
-  "returns": "map<string, string>",
+  "returns": "map<string, list<string>> (each name with its values, in order)",
   "cases": [
     {
       "id": "one-cookie-parses-into-one-pair",
       "input": "test=foo",
       "expect": {
-        "test": "foo"
+        "test": ["foo"]
       }
     },
     {
       "id": "two-cookies-parse-into-two-pairs",
       "input": "test=foo; test2=bar",
       "expect": {
-        "test": "foo",
-        "test2": "bar"
+        "test": ["foo"],
+        "test2": ["bar"]
       }
     },
     {
       "id": "value-is-percent-decoded",
       "input": "redirect=%2Fhome",
       "expect": {
-        "redirect": "/home"
+        "redirect": ["/home"]
       }
     },
     {
       "id": "double-quoted-value-loses-its-quotes",
       "input": "a=\"b\"",
       "expect": {
-        "a": "b"
+        "a": ["b"]
       }
     },
     {
@@ -45,20 +45,20 @@
       "id": "an-empty-value-is-kept",
       "input": "a=",
       "expect": {
-        "a": ""
-      }
-    },
-    {
-      "id": "later-duplicate-name-wins",
-      "input": "a=1; a=2",
-      "expect": {
-        "a": "2"
+        "a": [""]
       }
     },
     {
       "id": "an-empty-header-holds-no-cookie",
       "input": "",
       "expect": {}
+    },
+    {
+      "id": "a-repeated-name-keeps-every-value-in-order",
+      "input": "a=1; a=2",
+      "expect": {
+        "a": ["1", "2"]
+      }
     }
   ]
 }

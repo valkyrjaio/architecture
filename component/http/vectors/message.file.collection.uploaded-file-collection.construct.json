@@ -1,6 +1,6 @@
 {
   "operation": "http.message.file.collection.uploaded-file-collection.construct",
-  "returns": "list<[key, clientFilename]> in collection order",
+  "returns": "list<[name, list<clientFilename>]> in collection order",
   "cases": [
     {
       "id": "an-empty-collection-holds-nothing",
@@ -13,30 +13,60 @@
       "id": "the-collection-keeps-the-given-order",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         }
       },
       "expect": [
-        ["avatar", "a.png"],
-        ["document", "d.pdf"]
+        ["avatar", ["a.png"]],
+        ["document", ["d.pdf"]]
       ]
     },
     {
       "id": "a-value-that-is-not-an-uploaded-file-is-rejected",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "invalid": null
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "invalid": [null]
         }
       },
       "throws": "UploadedFileInvalidParamException"
+    },
+    {
+      "id": "a-repeated-name-keeps-every-file-in-order",
+      "input": {
+        "files": {
+          "docs[]": [
+            {
+              "fileName": "one.pdf"
+            },
+            {
+              "fileName": "two.pdf"
+            }
+          ],
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ]
+        }
+      },
+      "expect": [
+        ["docs[]", ["one.pdf", "two.pdf"]],
+        ["avatar", ["a.png"]]
+      ]
     }
   ]
 }

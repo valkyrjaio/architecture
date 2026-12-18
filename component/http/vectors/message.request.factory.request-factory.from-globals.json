@@ -13,7 +13,7 @@
     "query": "string",
     "fragment": "string",
     "headers": "map<string, list<string>>",
-    "cookies": "map<string, string>",
+    "cookies": "map<string, list<string>>",
     "serverParams": "map<string, string>",
     "xhr": "bool"
   },
@@ -543,8 +543,8 @@
       },
       "expect": {
         "cookies": {
-          "sid": "abc123",
-          "theme": "dark"
+          "sid": ["abc123"],
+          "theme": ["dark"]
         },
         "headers": {
           "cookie": ["sid=abc123; theme=dark"]

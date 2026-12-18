@@ -6,12 +6,16 @@
       "id": "a-present-key-is-found",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "has",
         "args": ["avatar"]
@@ -22,12 +26,16 @@
       "id": "a-missing-key-is-not-found",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "has",
         "args": ["nonexistent"]

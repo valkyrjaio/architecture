@@ -1,0 +1,28 @@
+{
+  "operation": "http.message.param.cookie-param-collection.with",
+  "returns": {
+    "result": "map<name, list<string>> (getAll)",
+    "original": "map<name, list<string>> (getAll) (the receiver after the call)"
+  },
+  "cases": [
+    {
+      "id": "with-holds-only-the-lists-passed-and-leaves-the-original-unchanged",
+      "input": {
+        "params": {
+          "id": ["42"]
+        },
+        "replacement": {
+          "page": ["2", "3"]
+        }
+      },
+      "expect": {
+        "result": {
+          "page": ["2", "3"]
+        },
+        "original": {
+          "id": ["42"]
+        }
+      }
+    }
+  ]
+}
