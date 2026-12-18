@@ -300,8 +300,8 @@ several parts of a `multipart/form-data` body share one name, and RFC 6265 lets
 a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
 names one parameter and is never a path into a tree.
 
-Each of these collections maps a name to the list of its values, in the order
-the request sent them. The collection keeps the names in the order each name
+Each of the four list collections maps a name to the list of its values, in the
+order the request sent them. The collection keeps the names in the order each name
 first appears. The value lists match Java's parameter map, Go's `url.Values`,
 and Python's `parse_qs` with blank values kept. The name order is this contract's own rule, because a Go map and
 the Java `Map` contract promise no order.
@@ -335,7 +335,7 @@ apart. `getValues` returns a list of one null for a JSON `null`.
 
 **A port reads the raw source.** A runtime that parses the query, the form or
 the cookies before the port sees them can drop a repeated name or rewrite a name.
-A port builds each of those collections from the raw query string, the raw body and the raw `Cookie` header. This applies wherever the runtime gives access to them.
+A port builds each of those collections from the raw query string, the raw body and the raw `Cookie` header. This applies wherever the runtime gives access to the raw source.
 
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
