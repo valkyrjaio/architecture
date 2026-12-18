@@ -1,0 +1,71 @@
+{
+  "operation": "event.dispatcher.event-dispatcher.dispatch-listener",
+  "returns": {
+    "sameEvent": "bool (the call returned the event it was given)",
+    "dispatches": "list<mixed>|null (what the event collected, in order; null for an event that collects nothing)",
+    "receivedEvent": "bool (the handler found the dispatched event in its map under the key \"event\")",
+    "receivedContainer": "bool (the handler received the container the dispatcher holds)"
+  },
+  "cases": [
+    {
+      "id": "dispatch-listener-runs-one-listener-and-collects-its-result",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [],
+        "given": [
+          {
+            "event": "collectable-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["test"],
+        "receivedEvent": true,
+        "receivedContainer": true
+      }
+    },
+    {
+      "id": "dispatch-listener-returns-an-event-that-collects-nothing",
+      "input": {
+        "event": "plain-event",
+        "listeners": [],
+        "given": [
+          {
+            "event": "plain-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": null,
+        "receivedEvent": true,
+        "receivedContainer": true
+      }
+    },
+    {
+      "id": "dispatch-listener-runs-the-listener-on-a-stopped-event",
+      "input": {
+        "event": "stoppable-event",
+        "listeners": [],
+        "given": [
+          {
+            "event": "stoppable-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["test"],
+        "receivedEvent": true,
+        "receivedContainer": true
+      }
+    }
+  ]
+}

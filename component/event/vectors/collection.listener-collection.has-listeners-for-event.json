@@ -1,0 +1,64 @@
+{
+  "operation": "event.collection.listener-collection.has-listeners-for-event",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "has-listeners-for-event-follows-add-and-remove",
+      "input": {
+        "steps": [
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "other-event"
+              }
+            ]
+          },
+          {
+            "call": "removeListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [false, null, true, false, null, false]
+    }
+  ]
+}
