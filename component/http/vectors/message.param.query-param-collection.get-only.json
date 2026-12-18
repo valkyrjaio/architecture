@@ -1,0 +1,33 @@
+{
+  "operation": "http.message.param.query-param-collection.get-only",
+  "returns": "map<name, list<string>> (getAll)",
+  "cases": [
+    {
+      "id": "get-only-returns-each-name-asked-for-with-its-list",
+      "input": {
+        "params": {
+          "id": ["42", "43"],
+          "page": ["2"],
+          "sort": ["name"]
+        },
+        "keys": ["id", "sort"]
+      },
+      "expect": {
+        "id": ["42", "43"],
+        "sort": ["name"]
+      }
+    },
+    {
+      "id": "get-only-a-missing-name-returns-nothing",
+      "input": {
+        "params": {
+          "id": ["42", "43"],
+          "page": ["2"],
+          "sort": ["name"]
+        },
+        "keys": ["missing"]
+      },
+      "expect": {}
+    }
+  ]
+}
