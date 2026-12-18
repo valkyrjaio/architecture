@@ -422,7 +422,8 @@ the same way every component binds its config
 ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
 
 A command that reads HTTP resolves `CliHttpConfigContract`, and boots the HTTP
-application from `httpConfig` with the HTTP entry's `app` operation. `app`
+application from `httpConfig` with the HTTP entry's `app` operation, the part
+of the shared boot that follows the process-wide steps. `app`
 builds a new container, constructs the HTTP application, binds the config,
 runs the callbacks and loads the container data. It skips the process-wide
 steps of `start`, so the Cli process keeps its own throwable handler, its own
