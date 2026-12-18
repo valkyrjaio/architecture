@@ -1,0 +1,11 @@
+{
+  "operation": "http.message.provider.http-message-component-provider.get-grpc-providers",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "grpc-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

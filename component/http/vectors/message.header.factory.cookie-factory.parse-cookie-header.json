@@ -1,0 +1,64 @@
+{
+  "operation": "http.message.header.factory.cookie-factory.parse-cookie-header",
+  "returns": "map<string, string>",
+  "cases": [
+    {
+      "id": "one-cookie-parses-into-one-pair",
+      "input": "test=foo",
+      "expect": {
+        "test": "foo"
+      }
+    },
+    {
+      "id": "two-cookies-parse-into-two-pairs",
+      "input": "test=foo; test2=bar",
+      "expect": {
+        "test": "foo",
+        "test2": "bar"
+      }
+    },
+    {
+      "id": "value-is-percent-decoded",
+      "input": "redirect=%2Fhome",
+      "expect": {
+        "redirect": "/home"
+      }
+    },
+    {
+      "id": "double-quoted-value-loses-its-quotes",
+      "input": "a=\"b\"",
+      "expect": {
+        "a": "b"
+      }
+    },
+    {
+      "id": "unbalanced-double-quote-is-not-a-cookie",
+      "input": "a=\"b",
+      "expect": {}
+    },
+    {
+      "id": "pairs-must-be-separated-by-a-semicolon-and-a-space",
+      "input": "a=b;c=d",
+      "expect": {}
+    },
+    {
+      "id": "an-empty-value-is-kept",
+      "input": "a=",
+      "expect": {
+        "a": ""
+      }
+    },
+    {
+      "id": "later-duplicate-name-wins",
+      "input": "a=1; a=2",
+      "expect": {
+        "a": "2"
+      }
+    },
+    {
+      "id": "an-empty-header-holds-no-cookie",
+      "input": "",
+      "expect": {}
+    }
+  ]
+}

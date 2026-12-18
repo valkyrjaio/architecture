@@ -1,0 +1,51 @@
+{
+  "operation": "http.message.header.header.with-name",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "replaces-the-name-and-the-normalized-name",
+      "input": {
+        "name": "Host",
+        "values": ["a"],
+        "withName": "Pragma"
+      },
+      "expect": {
+        "name": "Pragma",
+        "normalizedName": "pragma",
+        "values": ["a"],
+        "headerLine": "a",
+        "string": "Pragma: a"
+      }
+    },
+    {
+      "id": "keeps-the-values",
+      "input": {
+        "name": "X-Test",
+        "values": ["a", "b"],
+        "withName": "X-Other"
+      },
+      "expect": {
+        "name": "X-Other",
+        "normalizedName": "x-other",
+        "values": ["a", "b"],
+        "headerLine": "a, b",
+        "string": "X-Other: a, b"
+      }
+    },
+    {
+      "id": "invalid-name-is-rejected",
+      "input": {
+        "name": "Valid",
+        "values": [],
+        "withName": "Bad Name"
+      },
+      "throws": "HttpHeaderInvalidNameException"
+    }
+  ]
+}

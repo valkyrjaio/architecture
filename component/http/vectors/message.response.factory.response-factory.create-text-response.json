@@ -1,0 +1,45 @@
+{
+  "operation": "http.message.response.factory.response-factory.create-text-response",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "factory-text-response-defaults-to-an-empty-200",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "headers": {
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "factory-text-response-keeps-content-status-and-headers",
+      "input": {
+        "content": "test",
+        "status": 201,
+        "headers": [
+          {
+            "name": "test",
+            "values": ["foo"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "headers": {
+          "test": ["foo"],
+          "content-type": ["text/plain; charset=utf-8"]
+        },
+        "body": "test"
+      }
+    }
+  ]
+}

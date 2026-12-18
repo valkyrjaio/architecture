@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.param.cookie-param-collection.get",
+  "returns": "scalar | null | map (a nested collection projected with getAll)",
+  "cases": [
+    {
+      "id": "a-present-key-returns-its-value",
+      "input": {
+        "params": {
+          "theme": "dark"
+        },
+        "key": "theme"
+      },
+      "expect": "dark"
+    },
+    {
+      "id": "an-int-value-is-a-type-error",
+      "input": {
+        "params": {
+          "count": 7
+        },
+        "key": "count"
+      },
+      "fails": true
+    }
+  ]
+}

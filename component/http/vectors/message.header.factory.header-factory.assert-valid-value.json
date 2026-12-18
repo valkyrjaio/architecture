@@ -1,0 +1,31 @@
+{
+  "operation": "http.message.header.factory.header-factory.assert-valid-value",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "valid-value-passes",
+      "input": "valid-value",
+      "expect": null
+    },
+    {
+      "id": "folded-line-is-rejected",
+      "input": "value\r\n with continuation",
+      "throws": "HttpHeaderInvalidValueException"
+    },
+    {
+      "id": "bare-line-feed-is-rejected",
+      "input": "\n",
+      "throws": "HttpHeaderInvalidValueException"
+    },
+    {
+      "id": "carriage-return-line-feed-not-followed-by-whitespace-is-rejected",
+      "input": "a\r\nb",
+      "throws": "HttpHeaderInvalidValueException"
+    },
+    {
+      "id": "control-character-is-rejected",
+      "input": "a\u0001b",
+      "throws": "HttpHeaderInvalidValueException"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "operation": "http.message.header.location.construct",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "uses-its-own-header-name",
+      "input": {
+        "values": ["https://example.com/page"]
+      },
+      "expect": {
+        "name": "Location",
+        "normalizedName": "location",
+        "values": ["https://example.com/page"],
+        "headerLine": "https://example.com/page",
+        "string": "Location: https://example.com/page"
+      }
+    },
+    {
+      "id": "several-values-join-with-a-comma-and-a-space",
+      "input": {
+        "values": ["https://a.com", "https://b.com"]
+      },
+      "expect": {
+        "name": "Location",
+        "normalizedName": "location",
+        "values": ["https://a.com", "https://b.com"],
+        "headerLine": "https://a.com, https://b.com",
+        "string": "Location: https://a.com, https://b.com"
+      }
+    },
+    {
+      "id": "accepts-a-value-object",
+      "input": {
+        "values": [
+          {
+            "components": ["https://example.com"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Location",
+        "normalizedName": "location",
+        "values": ["https://example.com"],
+        "headerLine": "https://example.com",
+        "string": "Location: https://example.com"
+      }
+    },
+    {
+      "id": "no-values-render-empty",
+      "input": {
+        "values": []
+      },
+      "expect": {
+        "name": "Location",
+        "normalizedName": "location",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    }
+  ]
+}

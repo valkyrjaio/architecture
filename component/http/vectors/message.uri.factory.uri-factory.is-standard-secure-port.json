@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.is-standard-secure-port",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "https-with-port-443-is-standard",
+      "input": {
+        "scheme": "https",
+        "port": 443
+      },
+      "expect": true
+    },
+    {
+      "id": "https-with-port-8443-is-not-standard",
+      "input": {
+        "scheme": "https",
+        "port": 8443
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-port-443-is-not-standard",
+      "input": {
+        "scheme": "http",
+        "port": 443
+      },
+      "expect": false
+    },
+    {
+      "id": "https-with-port-0-is-not-standard",
+      "input": {
+        "scheme": "https",
+        "port": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "https-with-a-negative-port-is-not-standard",
+      "input": {
+        "scheme": "https",
+        "port": -1
+      },
+      "expect": false
+    }
+  ]
+}

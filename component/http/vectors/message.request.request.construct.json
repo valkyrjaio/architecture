@@ -1,0 +1,137 @@
+{
+  "operation": "http.message.request.request.construct",
+  "compare": "subset",
+  "returns": {
+    "method": "string",
+    "requestTarget": "string",
+    "uri": "string",
+    "host": "string"
+  },
+  "cases": [
+    {
+      "id": "default-request-is-a-get-for-root",
+      "input": {},
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/",
+        "uri": "",
+        "host": ""
+      }
+    },
+    {
+      "id": "request-target-is-the-path",
+      "input": {
+        "uri": "/path"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/path",
+        "uri": "/path",
+        "host": ""
+      }
+    },
+    {
+      "id": "request-target-adds-the-query",
+      "input": {
+        "uri": "/path?arg=value"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/path?arg=value",
+        "uri": "/path?arg=value",
+        "host": ""
+      }
+    },
+    {
+      "id": "request-target-drops-the-fragment-and-host-comes-from-the-uri",
+      "input": {
+        "uri": "https://www.example.com/path?arg=value#fragment"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/path?arg=value",
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "host": "www.example.com"
+      }
+    },
+    {
+      "id": "host-header-carries-a-non-standard-port",
+      "input": {
+        "uri": "http://example.com:8080/p"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/p",
+        "host": "example.com:8080"
+      }
+    },
+    {
+      "id": "host-header-omits-a-standard-port",
+      "input": {
+        "uri": "http://h.com:80/"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/",
+        "host": "h.com"
+      }
+    },
+    {
+      "id": "host-header-keeps-port-443-on-http",
+      "input": {
+        "uri": "http://h.com:443/"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/",
+        "host": "h.com:443"
+      }
+    },
+    {
+      "id": "caller-host-header-wins-over-the-uri",
+      "input": {
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["www.test.com"]
+          }
+        ]
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/path?arg=value",
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "host": "www.test.com"
+      }
+    },
+    {
+      "id": "a-caller-host-header-is-kept-with-an-empty-uri",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["www.test.com"]
+          }
+        ]
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/",
+        "uri": "",
+        "host": "www.test.com"
+      }
+    },
+    {
+      "id": "request-target-for-a-query-without-a-path-starts-with-a-slash",
+      "input": {
+        "uri": "http://h.com?a=1"
+      },
+      "expect": {
+        "method": "GET",
+        "requestTarget": "/?a=1",
+        "host": "h.com"
+      }
+    }
+  ]
+}

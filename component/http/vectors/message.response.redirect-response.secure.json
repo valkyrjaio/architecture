@@ -1,0 +1,42 @@
+{
+  "operation": "http.message.response.redirect-response.secure",
+  "returns": {
+    "uri": "string",
+    "location": "string"
+  },
+  "cases": [
+    {
+      "id": "secure-targets-https-on-the-request-host",
+      "input": {
+        "path": "/new-path",
+        "requestUri": "//www.example.com"
+      },
+      "expect": {
+        "uri": "https://www.example.com/new-path",
+        "location": "https://www.example.com/new-path"
+      }
+    },
+    {
+      "id": "secure-drops-a-standard-http-port",
+      "input": {
+        "path": "/x",
+        "requestUri": "http://example.com/a"
+      },
+      "expect": {
+        "uri": "https://example.com/x",
+        "location": "https://example.com/x"
+      }
+    },
+    {
+      "id": "secure-keeps-a-non-standard-port-as-a-port",
+      "input": {
+        "path": "/x",
+        "requestUri": "http://example.com:8080/a"
+      },
+      "expect": {
+        "uri": "https://example.com:8080/x",
+        "location": "https://example.com:8080/x"
+      }
+    }
+  ]
+}

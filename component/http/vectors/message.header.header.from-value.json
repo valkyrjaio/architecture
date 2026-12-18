@@ -1,0 +1,120 @@
+{
+  "operation": "http.message.header.header.from-value",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "one-value-parses-into-one-header-value",
+      "input": "Accept: text/html",
+      "expect": {
+        "name": "Accept",
+        "normalizedName": "accept",
+        "values": ["text/html"],
+        "headerLine": "text/html",
+        "string": "Accept: text/html"
+      }
+    },
+    {
+      "id": "value-keeps-every-colon-after-the-first",
+      "input": "Host: a:80",
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["a:80"],
+        "headerLine": "a:80",
+        "string": "Host: a:80"
+      }
+    },
+    {
+      "id": "a-value-without-a-space-after-the-colon-is-parsed",
+      "input": "Host:test",
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test"],
+        "headerLine": "test",
+        "string": "Host: test"
+      }
+    },
+    {
+      "id": "comma-separates-values",
+      "input": "Host:test,foo,bar",
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "foo", "bar"],
+        "headerLine": "test, foo, bar",
+        "string": "Host: test, foo, bar"
+      }
+    },
+    {
+      "id": "whitespace-around-each-list-element-is-not-part-of-the-value",
+      "input": "Accept: text/html, application/json",
+      "expect": {
+        "name": "Accept",
+        "normalizedName": "accept",
+        "values": ["text/html", "application/json"],
+        "headerLine": "text/html, application/json",
+        "string": "Accept: text/html, application/json"
+      }
+    },
+    {
+      "id": "empty-list-element-is-kept-as-an-empty-value-and-skipped-in-the-line",
+      "input": "Host:test,,foo",
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "", "foo"],
+        "headerLine": "test, foo",
+        "string": "Host: test, foo"
+      }
+    },
+    {
+      "id": "name-keeps-its-case-and-normalizes-to-lowercase",
+      "input": "Content-Type:text/html",
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["text/html"],
+        "headerLine": "text/html",
+        "string": "Content-Type: text/html"
+      }
+    },
+    {
+      "id": "control-character-in-a-value-is-removed",
+      "input": "X-Test:a\u0001b",
+      "expect": {
+        "name": "X-Test",
+        "normalizedName": "x-test",
+        "values": ["ab"],
+        "headerLine": "ab",
+        "string": "X-Test: ab"
+      }
+    },
+    {
+      "id": "blank-name-is-rejected",
+      "input": " ",
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "empty-input-is-rejected",
+      "input": "",
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "whitespace-between-the-name-and-the-colon-is-rejected",
+      "input": "Host : x",
+      "throws": "HttpHeaderInvalidNameException"
+    },
+    {
+      "id": "leading-whitespace-before-the-name-is-rejected",
+      "input": " Host:x",
+      "throws": "HttpHeaderInvalidNameException"
+    }
+  ]
+}

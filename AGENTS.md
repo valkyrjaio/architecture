@@ -914,8 +914,10 @@ The repository holds three document directories:
 | `language/`   | the per-port deltas, one directory per language         |
 
 A component's directory holds two files. `<NAME>.md` is the contract. `README.md`
-is the master copy of that component's README, which every port carries. "How it
-is organized" in the repository [`README.md`](README.md) covers both.
+is the master copy of that component's README, which every port carries. A
+component with test vectors also holds `vectors/` and `fixtures/`, which
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) defines. "How it is organized"
+in the repository [`README.md`](README.md) covers each entry.
 
 A contract carries no code example, because an example in one language becomes
 the spelling a port copies instead of the contract it must satisfy. The examples
@@ -933,16 +935,17 @@ Read these in order when starting or extending a port:
 8. [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md) — the component config shape
 9. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
 10. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
-11. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
-12. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
-13. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
-14. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
-15. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
-16. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
-17. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
-18. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-19. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-20. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
+11. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
+12. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
+13. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
+14. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
+15. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
+16. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
+17. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
+18. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
+19. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
+20. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
+21. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
 
 Then the component the work touches:
 

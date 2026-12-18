@@ -1,0 +1,68 @@
+{
+  "operation": "http.message.header.collection.header-collection.with-header",
+  "returns": "map<string, {name: string, headerLine: string}> keyed by normalized name",
+  "cases": [
+    {
+      "id": "adds-a-new-header",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "header": {
+          "name": "X-Custom",
+          "values": ["value"]
+        }
+      },
+      "expect": {
+        "host": {
+          "name": "Host",
+          "headerLine": "example.com"
+        },
+        "content-type": {
+          "name": "Content-Type",
+          "headerLine": "application/json"
+        },
+        "x-custom": {
+          "name": "X-Custom",
+          "headerLine": "value"
+        }
+      }
+    },
+    {
+      "id": "replaces-a-header-with-the-same-name",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "header": {
+          "name": "Host",
+          "values": ["new-host.com"]
+        }
+      },
+      "expect": {
+        "host": {
+          "name": "Host",
+          "headerLine": "new-host.com"
+        },
+        "content-type": {
+          "name": "Content-Type",
+          "headerLine": "application/json"
+        }
+      }
+    }
+  ]
+}

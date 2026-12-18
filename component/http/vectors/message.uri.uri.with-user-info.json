@@ -1,0 +1,127 @@
+{
+  "operation": "http.message.uri.uri.with-user-info",
+  "returns": {
+    "username": "string",
+    "password": "string",
+    "userInfo": "string"
+  },
+  "cases": [
+    {
+      "id": "a-username-and-a-password-make-the-user-info",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "username",
+          "password": "password"
+        }
+      },
+      "expect": {
+        "username": "username",
+        "password": "password",
+        "userInfo": "username:password"
+      }
+    },
+    {
+      "id": "another-username-and-password-make-the-user-info",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "username2",
+          "password": "password2"
+        }
+      },
+      "expect": {
+        "username": "username2",
+        "password": "password2",
+        "userInfo": "username2:password2"
+      }
+    },
+    {
+      "id": "empty-username-clears-the-password",
+      "input": {
+        "uri": {
+          "username": "username2",
+          "password": "password2",
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "",
+          "password": "password3"
+        }
+      },
+      "expect": {
+        "username": "",
+        "password": "",
+        "userInfo": ""
+      }
+    },
+    {
+      "id": "a-username-without-a-password-is-the-user-info",
+      "input": {
+        "uri": {},
+        "value": {
+          "user": "user"
+        }
+      },
+      "expect": {
+        "username": "user",
+        "password": "",
+        "userInfo": "user"
+      }
+    },
+    {
+      "id": "encodes-a-space-and-an-at-sign",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "user name",
+          "password": "p@ss"
+        }
+      },
+      "expect": {
+        "username": "user name",
+        "password": "p@ss",
+        "userInfo": "user%20name:p%40ss"
+      }
+    },
+    {
+      "id": "keeps-the-separator-colon",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "user",
+          "password": "pass"
+        }
+      },
+      "expect": {
+        "username": "user",
+        "password": "pass",
+        "userInfo": "user:pass"
+      }
+    },
+    {
+      "id": "does-not-encode-an-encoded-username-again",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": {
+          "user": "us%C3%A9r"
+        }
+      },
+      "expect": {
+        "username": "us%C3%A9r",
+        "password": "",
+        "userInfo": "us%C3%A9r"
+      }
+    }
+  ]
+}

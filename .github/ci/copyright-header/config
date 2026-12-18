@@ -18,4 +18,8 @@ EXCLUDED=(
     '*.md'
     '*.yml'
     '*.gitignore'
+    # A test vector is data, and JSON holds no comment.
+    '*.json'
+    # A test compares a fixture byte for byte, so a fixture holds no header.
+    'component/*/fixtures/*'
 )

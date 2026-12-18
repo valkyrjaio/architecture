@@ -1,0 +1,137 @@
+{
+  "operation": "http.message.stream.stream.is-readable",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "a-new-default-stream-is-readable",
+      "input": {
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-r-is-readable",
+      "input": {
+        "mode": "r",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-r-plus-is-readable",
+      "input": {
+        "mode": "r+",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-w-is-not-readable",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "mode-w-plus-is-readable",
+      "input": {
+        "mode": "w+",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-a-is-not-readable",
+      "input": {
+        "mode": "a",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "mode-a-plus-is-readable",
+      "input": {
+        "mode": "a+",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-x-is-not-readable",
+      "input": {
+        "mode": "x",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "mode-x-plus-is-readable",
+      "input": {
+        "mode": "x+",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-c-is-not-readable",
+      "input": {
+        "mode": "c",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "mode-c-plus-is-readable",
+      "input": {
+        "mode": "c+",
+        "steps": [
+          {
+            "call": "isReadable"
+          }
+        ]
+      },
+      "expect": [true]
+    }
+  ]
+}

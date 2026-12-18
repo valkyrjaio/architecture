@@ -1,0 +1,103 @@
+{
+  "operation": "http.message.stream.stream.eof",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "eof-is-false-after-a-rewind-of-a-stream-with-content",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "eof"
+          }
+        ]
+      },
+      "expect": [3, null, false]
+    },
+    {
+      "id": "eof-is-true-after-get-contents",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getContents"
+          },
+          {
+            "call": "eof"
+          }
+        ]
+      },
+      "expect": [3, null, "pie", true]
+    },
+    {
+      "id": "eof-is-true-after-a-read-past-the-end",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [10]
+          },
+          {
+            "call": "eof"
+          }
+        ]
+      },
+      "expect": [3, null, "abc", true]
+    },
+    {
+      "id": "eof-is-true-after-close",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "eof"
+          }
+        ]
+      },
+      "expect": [3, null, true]
+    },
+    {
+      "id": "eof-is-true-after-detach",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "detach"
+          },
+          {
+            "call": "eof"
+          }
+        ]
+      },
+      "expect": [3, true, true]
+    }
+  ]
+}

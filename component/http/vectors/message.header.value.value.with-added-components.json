@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.header.value.value.with-added-components",
+  "returns": {
+    "components": "list<string>",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "appends-one-component",
+      "input": {
+        "components": ["test"],
+        "withAddedComponents": ["bar3"]
+      },
+      "expect": {
+        "components": ["test", "bar3"],
+        "string": "test; bar3"
+      }
+    },
+    {
+      "id": "appends-several-components",
+      "input": {
+        "components": ["test"],
+        "withAddedComponents": ["foo2", "foo3"]
+      },
+      "expect": {
+        "components": ["test", "foo2", "foo3"],
+        "string": "test; foo2; foo3"
+      }
+    },
+    {
+      "id": "appends-a-component-object",
+      "input": {
+        "components": ["original"],
+        "withAddedComponents": [
+          {
+            "token": "added"
+          }
+        ]
+      },
+      "expect": {
+        "components": ["original", "added"],
+        "string": "original; added"
+      }
+    }
+  ]
+}

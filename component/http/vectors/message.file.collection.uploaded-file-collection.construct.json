@@ -1,0 +1,42 @@
+{
+  "operation": "http.message.file.collection.uploaded-file-collection.construct",
+  "returns": "list<[key, clientFilename]> in collection order",
+  "cases": [
+    {
+      "id": "an-empty-collection-holds-nothing",
+      "input": {
+        "files": {}
+      },
+      "expect": []
+    },
+    {
+      "id": "the-collection-keeps-the-given-order",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        }
+      },
+      "expect": [
+        ["avatar", "a.png"],
+        ["document", "d.pdf"]
+      ]
+    },
+    {
+      "id": "a-value-that-is-not-an-uploaded-file-is-rejected",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "invalid": null
+        }
+      },
+      "throws": "UploadedFileInvalidParamException"
+    }
+  ]
+}

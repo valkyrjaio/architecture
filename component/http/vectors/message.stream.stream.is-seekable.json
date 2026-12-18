@@ -1,0 +1,17 @@
+{
+  "operation": "http.message.stream.stream.is-seekable",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "a-new-default-stream-is-seekable",
+      "input": {
+        "steps": [
+          {
+            "call": "isSeekable"
+          }
+        ]
+      },
+      "expect": [true]
+    }
+  ]
+}

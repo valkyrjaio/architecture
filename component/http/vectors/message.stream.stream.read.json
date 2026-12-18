@@ -1,0 +1,156 @@
+{
+  "operation": "http.message.stream.stream.read",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "read-on-an-empty-stream-returns-an-empty-string",
+      "input": {
+        "steps": [
+          {
+            "call": "read",
+            "args": [4096]
+          }
+        ]
+      },
+      "expect": [""]
+    },
+    {
+      "id": "read-returns-the-requested-bytes-and-advances-the-position",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [2]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [5, null, "he", 2]
+    },
+    {
+      "id": "read-returns-only-the-bytes-that-remain",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [10]
+          }
+        ]
+      },
+      "expect": [3, null, "abc"]
+    },
+    {
+      "id": "read-at-the-end-returns-an-empty-string",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "read",
+            "args": [10]
+          }
+        ]
+      },
+      "expect": [3, ""]
+    },
+    {
+      "id": "read-of-zero-bytes-returns-an-empty-string",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [0]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, "", 0]
+    },
+    {
+      "id": "read-of-a-negative-length-on-an-empty-stream-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "read",
+            "args": [-1]
+          }
+        ]
+      },
+      "throws": "HttpStreamInvalidLengthException"
+    },
+    {
+      "id": "read-of-a-negative-length-on-a-stream-with-content-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [-1]
+          }
+        ]
+      },
+      "throws": "HttpStreamInvalidLengthException"
+    },
+    {
+      "id": "read-of-a-negative-length-after-close-reports-the-length-first",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "read",
+            "args": [-1]
+          }
+        ]
+      },
+      "throws": "HttpStreamInvalidLengthException"
+    },
+    {
+      "id": "read-on-a-write-only-stream-is-rejected",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "read",
+            "args": [1]
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    }
+  ]
+}

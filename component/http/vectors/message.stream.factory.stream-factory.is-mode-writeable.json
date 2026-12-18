@@ -1,0 +1,56 @@
+{
+  "operation": "http.message.stream.factory.stream-factory.is-mode-writeable",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "mode-x-is-writeable",
+      "input": "x",
+      "expect": true
+    },
+    {
+      "id": "mode-w-is-writeable",
+      "input": "w",
+      "expect": true
+    },
+    {
+      "id": "mode-c-is-writeable",
+      "input": "c",
+      "expect": true
+    },
+    {
+      "id": "mode-a-is-writeable",
+      "input": "a",
+      "expect": true
+    },
+    {
+      "id": "mode-r-plus-is-writeable",
+      "input": "r+",
+      "expect": true
+    },
+    {
+      "id": "plus-flag-alone-is-writeable",
+      "input": "+",
+      "expect": true
+    },
+    {
+      "id": "mode-r-is-not-writeable",
+      "input": "r",
+      "expect": false
+    },
+    {
+      "id": "mode-rb-with-a-translation-flag-is-not-writeable",
+      "input": "rb",
+      "expect": false
+    },
+    {
+      "id": "close-on-exec-flag-alone-is-not-writeable",
+      "input": "e",
+      "expect": false
+    },
+    {
+      "id": "empty-mode-is-not-writeable",
+      "input": "",
+      "expect": false
+    }
+  ]
+}

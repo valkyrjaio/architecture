@@ -1,0 +1,11 @@
+{
+  "operation": "http.message.provider.http-message-service-provider.publishers",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "publishers-bind-the-response-factory-only",
+      "input": {},
+      "expect": ["ResponseFactoryContract"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.constant.port.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "min-is-1",
+      "input": "MIN",
+      "expect": 1
+    },
+    {
+      "id": "max-is-65535",
+      "input": "MAX",
+      "expect": 65535
+    },
+    {
+      "id": "http-is-80",
+      "input": "HTTP",
+      "expect": 80
+    },
+    {
+      "id": "https-is-443",
+      "input": "HTTPS",
+      "expect": 443
+    }
+  ]
+}

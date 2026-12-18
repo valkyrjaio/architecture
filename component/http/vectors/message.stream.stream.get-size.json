@@ -1,0 +1,116 @@
+{
+  "operation": "http.message.stream.stream.get-size",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "get-size-of-a-new-stream-is-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [0]
+    },
+    {
+      "id": "get-size-grows-with-each-write",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "getSize"
+          },
+          {
+            "call": "write",
+            "args": ["test"]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [3, 3, 4, 7]
+    },
+    {
+      "id": "get-size-does-not-grow-when-a-write-overwrites",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "write",
+            "args": ["XY"]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [5, null, 2, 5]
+    },
+    {
+      "id": "get-size-does-not-change-on-a-seek-past-the-end",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [10]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [3, null, 3]
+    },
+    {
+      "id": "get-size-after-close-is-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "close"
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [3, null, 0]
+    },
+    {
+      "id": "get-size-after-detach-is-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "detach"
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [3, true, 0]
+    }
+  ]
+}

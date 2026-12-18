@@ -1,0 +1,26 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-query",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "an-empty-query-is-valid",
+      "input": "",
+      "expect": null
+    },
+    {
+      "id": "one-pair-is-a-valid-query",
+      "input": "key=value",
+      "expect": null
+    },
+    {
+      "id": "two-pairs-are-a-valid-query",
+      "input": "key1=value1&key2=value2",
+      "expect": null
+    },
+    {
+      "id": "a-query-with-a-fragment-is-rejected",
+      "input": "query=value#fragment",
+      "throws": "HttpUriInvalidQueryException"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "operation": "http.message.header.collection.header-collection.get-header-line",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-present-header-returns-its-line",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "Host"
+      },
+      "expect": "example.com"
+    },
+    {
+      "id": "missing-header-is-empty",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "X-Missing"
+      },
+      "expect": ""
+    }
+  ]
+}

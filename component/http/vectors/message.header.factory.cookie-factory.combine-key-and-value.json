@@ -1,0 +1,22 @@
+{
+  "operation": "http.message.header.factory.cookie-factory.combine-key-and-value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "joins-with-an-equals-sign",
+      "input": {
+        "key": "k",
+        "value": "v"
+      },
+      "expect": "k=v"
+    },
+    {
+      "id": "empty-value-keeps-the-equals-sign",
+      "input": {
+        "key": "k",
+        "value": ""
+      },
+      "expect": "k="
+    }
+  ]
+}

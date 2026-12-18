@@ -1,0 +1,47 @@
+{
+  "operation": "http.message.header.value.value.with-components",
+  "returns": {
+    "components": "list<string>",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "replaces-with-one-component",
+      "input": {
+        "components": ["test"],
+        "withComponents": ["foo"]
+      },
+      "expect": {
+        "components": ["foo"],
+        "string": "foo"
+      }
+    },
+    {
+      "id": "replaces-with-several-components",
+      "input": {
+        "components": ["test"],
+        "withComponents": ["bar", "bar2"]
+      },
+      "expect": {
+        "components": ["bar", "bar2"],
+        "string": "bar; bar2"
+      }
+    },
+    {
+      "id": "accepts-a-component-object",
+      "input": {
+        "components": ["original"],
+        "withComponents": [
+          {
+            "token": "new",
+            "text": "value"
+          }
+        ]
+      },
+      "expect": {
+        "components": ["new=value"],
+        "string": "new=value"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "operation": "http.message.file.collection.uploaded-file-collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-present-key-is-found",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "has",
+        "args": ["avatar"]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-missing-key-is-not-found",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "has",
+        "args": ["nonexistent"]
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-collection-holds-no-key",
+      "input": {
+        "files": {},
+        "call": "has",
+        "args": ["avatar"]
+      },
+      "expect": false
+    }
+  ]
+}

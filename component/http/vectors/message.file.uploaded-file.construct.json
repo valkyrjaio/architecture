@@ -1,0 +1,214 @@
+{
+  "operation": "http.message.file.uploaded-file.construct",
+  "returns": {
+    "size": "int",
+    "hasSize": "bool",
+    "clientFilename": "string",
+    "hasClientFilename": "bool",
+    "clientMediaType": "string",
+    "hasClientMediaType": "bool",
+    "failed": "bool (true when the upload reports an error)"
+  },
+  "cases": [
+    {
+      "id": "neither-a-file-nor-a-stream-without-an-upload-error-is-rejected",
+      "input": {},
+      "throws": "UploadedFileInvalidUploadedFileException"
+    },
+    {
+      "id": "neither-a-file-nor-a-stream-with-the-ok-error-is-rejected",
+      "input": {
+        "error": "OK"
+      },
+      "throws": "UploadedFileInvalidUploadedFileException"
+    },
+    {
+      "id": "a-stream-with-every-field-set-reports-every-field",
+      "input": {
+        "stream": "data",
+        "size": 4,
+        "fileName": "report.txt",
+        "mediaType": "text/plain"
+      },
+      "expect": {
+        "size": 4,
+        "hasSize": true,
+        "clientFilename": "report.txt",
+        "hasClientFilename": true,
+        "clientMediaType": "text/plain",
+        "hasClientMediaType": true,
+        "failed": false
+      }
+    },
+    {
+      "id": "a-file-path-with-every-field-set-reports-every-field",
+      "input": {
+        "file": "/tmp/upload",
+        "size": 42,
+        "fileName": "photo.png",
+        "mediaType": "image/png"
+      },
+      "expect": {
+        "size": 42,
+        "hasSize": true,
+        "clientFilename": "photo.png",
+        "hasClientFilename": true,
+        "clientMediaType": "image/png",
+        "hasClientMediaType": true,
+        "failed": false
+      }
+    },
+    {
+      "id": "omitted-fields-take-their-empty-defaults",
+      "input": {
+        "stream": "data"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": false
+      }
+    },
+    {
+      "id": "a-size-of-zero-has-no-size",
+      "input": {
+        "stream": "data",
+        "size": 0
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": false
+      }
+    },
+    {
+      "id": "an-upload-error-with-a-stream-is-reported",
+      "input": {
+        "stream": "",
+        "error": "PARTIAL"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-ini-size-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "INI_SIZE"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-form-size-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "FORM_SIZE"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-partial-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "PARTIAL"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-no-file-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "NO_FILE"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-no-tmp-dir-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "NO_TMP_DIR"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-cant-write-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "CANT_WRITE"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    },
+    {
+      "id": "the-extension-upload-error-needs-neither-a-file-nor-a-stream",
+      "input": {
+        "error": "EXTENSION"
+      },
+      "expect": {
+        "size": 0,
+        "hasSize": false,
+        "clientFilename": "",
+        "hasClientFilename": false,
+        "clientMediaType": "",
+        "hasClientMediaType": false,
+        "failed": true
+      }
+    }
+  ]
+}

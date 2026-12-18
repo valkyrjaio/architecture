@@ -1,0 +1,334 @@
+# Test Vectors
+
+A **test vector** states one behavior of a contract as data: an input, and the
+result every port must produce. The vectors live in this repository. The unit
+tests of each port load the vectors as data, so every port checks the same
+behavior with its own tests.
+
+A component document says what a contract is. A vector says what the contract
+does. Together they are the definition of a component, and a port is measured
+against both.
+
+---
+
+## Why vectors exist
+
+Warning: a fix that lands in one port and not in the others is drift. A port
+test cannot catch it, because each port tests only itself.
+
+A vector catches it. A fix starts as a new vector in this repository. Every port
+that declares the component then fails that vector until the port has the fix.
+A forgotten fix becomes a failing check.
+
+This makes item 4 of [`PORT_PARITY.md`](PORT_PARITY.md#what-parity-means)
+checkable. "The same behavior the other ports' tests cover" is the set of
+vectors for the component.
+
+---
+
+## Where a vector lives
+
+Each component keeps its vectors beside its contract document:
+
+```text
+component/http/
+├── HTTP.md
+├── README.md
+├── fixtures/
+│   └── uploaded-file/
+│       └── file-content.txt
+└── vectors/
+    ├── message.header.header.from-value.json
+    └── message.uri.factory.uri-factory.validate-port.json
+```
+
+One file holds the cases for one **operation**. An operation is one public
+method of one class: a method on a contract, a static method of a factory, or
+the value of a constant or an enum case. The file name is the operation id
+without the component segment.
+
+Every vector file and every manifest is JSON. Most languages parse JSON with no
+library, so a loader adds the fewest dependencies to a port.
+
+---
+
+## The vector file
+
+A vector file names the operation, states the shape of the result, and lists
+the cases:
+
+```json
+{
+  "operation": "http.message.header.header.from-value",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "value-keeps-every-colon-after-the-first",
+      "input": "Host: a:80",
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["a:80"],
+        "headerLine": "a:80",
+        "string": "Host: a:80"
+      }
+    }
+  ]
+}
+```
+
+A case that must fail names the throwable instead of a result:
+
+```json
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-port",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "port-70000-above-the-tcp-range-is-rejected",
+      "input": 70000,
+      "throws": "HttpUriInvalidPortException"
+    }
+  ]
+}
+```
+
+The rules:
+
+- **The operation id is `<component>.<segment path>.<class>.<method>`**, in
+  kebab case, with the `Contract` suffix removed. A constant or an enum case
+  uses the method `value`.
+- **An expected value comes from a document**: the component document, a
+  convention, or an RFC. It never comes from what one port does. When the
+  ports agree and no document covers the behavior, the agreed value stands.
+- **A case id is a sentence in kebab case** that states the behavior. A failing
+  case names the behavior, and the reader does not have to open the file.
+- **A case id never changes.** A port can refer to the id in a commit message.
+- **`expect` holds neutral data only**: a string, a number, a boolean, null, a
+  list, or a map. No value names a type of one language.
+- **`throws` names the throwable that the ports share.** A port matches the
+  name after the transformation that [`PORTS.md`](PORTS.md) permits. A shared
+  name that breaks the naming rules in [`THROWABLES.md`](THROWABLES.md) stays in
+  the vector, and the name goes to the audit of the component's contracts. The
+  rename then changes the vector and every port together.
+- **`returns` states the projection** from the result to neutral data. It is a
+  type when `expect` is one value, such as `"bool"` or `"list<string>"`, and
+  `"null"` when the operation returns nothing. It is a map of field to type when
+  `expect` is a map of named fields. The test of each port reads each field
+  through the getter that the field names. `returns` is for the author of a
+  test, so a note can follow the type. No loader parses `returns`.
+
+### Constructors, partial results, and sequences
+
+Three shapes extend the basic case:
+
+- **A constructor is the method `construct`.** The operation id is
+  `http.message.response.text-response.construct`, and `input` names each
+  argument.
+- **`"compare": "subset"` compares only the fields that a case lists.** The key
+  sits at the top level of the file, beside `returns`, and it applies to every
+  case in the file. Use it
+  when the full projection holds a value that no document defines. Warning: a
+  full projection copied from one port puts that port's behavior into the
+  vector. The subset keeps the expected value independent of every port.
+- **A stateful object takes a sequence.** `input.steps` lists the calls on one
+  object, in order. `expect` holds one result for each step, and a call with no
+  result gives `null`. When `returns` is a map of fields, `expect` holds those
+  fields as they stand after the last step instead. A `throws` applies to the
+  last step only:
+
+```json
+{
+  "id": "seek-from-the-start-sets-the-position",
+  "input": {
+    "steps": [
+      { "call": "write", "args": ["hello"] },
+      { "call": "seek", "args": [1, 0] },
+      { "call": "tell" }
+    ]
+  },
+  "expect": [5, null, 1]
+}
+```
+
+### Every input comes from this repository
+
+Warning: an input that each port writes for itself drifts like any other copy.
+Two ports then test different inputs and report the same case id.
+
+- **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
+  and the case names the fixture by its path in that directory. A test copies
+  the fixture to a temporary directory before the test changes it.
+- **An enumerated input is the canonical case name.** A case writes
+  `"error": "INI_SIZE"`, never the integer that one port stores.
+
+```json
+{
+  "id": "a-file-backed-file-returns-the-file-content-and-leaves-the-file-unchanged",
+  "input": { "file": { "fixture": "uploaded-file/file-content.txt" } },
+  "expect": { "content": "file-content\n", "sourceAfter": "file-content\n" }
+}
+```
+
+### An outcome, when the ports represent a result differently
+
+A port can report one failure in its own way. PHP and TypeScript each throw a
+different throwable for one upload error. When the ports throw different
+throwables and no document names one, the case states only the outcome:
+
+```json
+{
+  "id": "the-ini-size-upload-error-blocks-the-stream",
+  "input": { "stream": "test", "error": "INI_SIZE" },
+  "fails": true
+}
+```
+
+A case with `"fails": true` passes when the operation throws, or, in a language
+that returns an error instead, when the operation returns one. A test does not
+read a returned value as a failure.
+
+When a port reports a condition as a value, not as a failure, the projection
+exposes the condition as a boolean field, such as `"failed": true`. Each use of
+an outcome records a difference between the ports, and the record goes to the
+audit of the component's contracts.
+
+---
+
+## Consuming a vector
+
+A port does not run vectors in a separate harness. The port's own unit test
+loads the cases of one operation as its data provider, and the test calls the
+port's code with each input:
+
+```php
+public static function provideFromValueVectors(): array
+{
+    return VectorLoaderFixture::provide('http.message.header.header.from-value');
+}
+
+#[DataProvider('provideFromValueVectors')]
+public function testFromValueVectors(array $case): void
+{
+    // assertVector compares the projection with expect, or checks throws and fails.
+    self::assertVector($case, static function (mixed $input): array {
+        $header = Header::fromValue((string) $input);
+
+        return [
+            'name'           => $header->getName(),
+            'normalizedName' => $header->getNormalizedName(),
+            'values'         => array_map(strval(...), $header->getValues()),
+            'headerLine'     => $header->getHeaderLine(),
+            'string'         => (string) $header,
+        ];
+    });
+}
+```
+
+The test names the operation, and the test decides which code to run against
+it. A vector therefore runs in the normal test suite and counts toward normal
+coverage. A drift fails the same check as any other broken test.
+
+The rules:
+
+- **Each port has one loader.** The loader reads the pinned revision of this
+  repository and returns the cases of one operation.
+- **A test names the operation id as a literal string.** The parity check finds
+  the consumers of an operation by that string.
+- **A case that names `throws` passes only when the operation throws** that
+  throwable.
+
+Warning: a test that adds logic hides drift. The test calls the code and
+projects the result. It does not correct the result, and it does not skip a
+case.
+
+---
+
+## The manifest
+
+Each port repository holds a `parity.json` at its root. The manifest declares
+the components and the adapters that the port implements:
+
+```json
+{
+  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "components": ["container", "event", "http"],
+  "adapters": { "view": ["php"] }
+}
+```
+
+A parity test in the port's own suite reads the manifest and applies these rules:
+
+| State                                                   | Result                         |
+| ------------------------------------------------------- | ------------------------------ |
+| A declared component, and a case fails                  | Failure                        |
+| A declared component, and no test consumes an operation | Failure                        |
+| A component that is not declared, and a case fails      | A gap, reported and not failed |
+
+A port declares a component only when the port passes every vector for it.
+There is no partial component, and no case is skipped. A failing case of an
+undeclared component still runs, and the test reports it as incomplete. The gap
+stays visible in the report, so a port grows one component at a time and the
+reader sees what is missing.
+
+Warning: a declared component that fails a case fails the build. Declare a
+component in the same pull request that fixes its last failing case.
+
+---
+
+## Which revision a port tests against
+
+Warning: a port that reads this repository at the tip of the branch fails on
+every pull request as soon as a new vector lands. Unrelated work then stops in
+every port at once.
+
+Each port pins, in its manifest, the revision of this repository that its
+loader reads:
+
+```json
+{
+  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "components": ["container"]
+}
+```
+
+Each port moves its pin in a pull request of its own. That pull request fails
+until the port passes the new vectors. The failing
+pull request is the visible record of the drift, and other work in the port
+continues.
+
+---
+
+## Vectors for `sindri`
+
+`sindri` generates code, and the generated code differs in each language by
+design. A `sindri` vector therefore compares the **resolved data**, not the
+generated text: the routes, the bindings, the listeners, and the middleware in
+order.
+
+- **The input** is a fixture application: an `AppConfig` and its providers.
+- **The expected result** is the resolved data as neutral data.
+- **The test** runs `sindri` on the fixture, and it projects the generated data
+  class to neutral data.
+
+The runtime collector of the framework produces the same data without the
+cache. The same vector therefore checks the framework and `sindri`, and a
+difference between the two is a failure in both.
+
+---
+
+## Changing a vector
+
+A vector is a contract, so a change to a vector follows the rules for a
+cross-language change in [`AGENTS.md`](../AGENTS.md) §7:
+
+- **A new case** states a behavior that every port must have. Add it here first.
+- **A changed `expect`** changes the behavior of every port. The change is a
+  fix or a break, and the commit type says which.
+- **A removed case** drops a guarantee. A port can keep its own test for it.

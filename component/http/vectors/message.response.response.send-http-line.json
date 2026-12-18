@@ -1,0 +1,28 @@
+{
+  "operation": "http.message.response.response.send-http-line",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "http-line-uses-the-custom-reason-phrase",
+      "input": {
+        "protocol": "1.1",
+        "status": 201,
+        "reason": "Created Phrase"
+      },
+      "expect": "HTTP/1.1 201 Created Phrase"
+    },
+    {
+      "id": "http-line-uses-the-status-phrase-by-default",
+      "input": {
+        "protocol": "1.1",
+        "status": 201
+      },
+      "expect": "HTTP/1.1 201 Created"
+    },
+    {
+      "id": "a-default-response-writes-http-1-1-200-ok",
+      "input": {},
+      "expect": "HTTP/1.1 200 OK"
+    }
+  ]
+}

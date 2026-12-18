@@ -1,0 +1,77 @@
+{
+  "operation": "http.message.response.json-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "json-response-encodes-the-data",
+      "input": {
+        "data": {
+          "test": ["foo", "bar"]
+        },
+        "headers": [
+          {
+            "name": "Random-Header",
+            "values": ["test"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "random-header": ["test"],
+          "content-type": ["application/json"]
+        },
+        "body": "{\"test\":[\"foo\",\"bar\"]}"
+      }
+    },
+    {
+      "id": "json-response-replaces-a-caller-content-type",
+      "input": {
+        "data": {
+          "key": "value"
+        },
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": "{\"key\":\"value\"}"
+      }
+    },
+    {
+      "id": "json-response-keeps-a-given-status",
+      "input": {
+        "data": {
+          "k": "v"
+        },
+        "status": 202
+      },
+      "expect": {
+        "status": 202,
+        "reason": "Accepted",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": "{\"k\":\"v\"}"
+      }
+    }
+  ]
+}

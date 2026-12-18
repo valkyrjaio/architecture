@@ -609,10 +609,11 @@ created  = new JsonResponse({ id: 42 }, StatusCode.CREATED)
 it rather than for the stream-based construction.
 
 Every status is a value rather than a number. The value reports its own code,
-its phrase, and whether it is an error or a redirect.
+its phrase, and its class. `isRedirect` covers 3xx, `isClientError` covers 4xx,
+and `isServerError` covers 5xx. `isError` covers 4xx and 5xx together.
 
 ```text
-if (response.getStatusCode().isError()) {
+if (response.getStatusCode().isServerError()) {
     logger.warning("Upstream failed", { status: response.getStatusCode().code() })
 }
 ```

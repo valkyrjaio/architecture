@@ -1,0 +1,32 @@
+{
+  "operation": "http.message.param.param-collection.get-only",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "named-keys-return-their-params",
+      "input": {
+        "params": {
+          "a": "one",
+          "b": "two",
+          "c": "three"
+        },
+        "keys": ["a", "c"]
+      },
+      "expect": {
+        "a": "one",
+        "c": "three"
+      }
+    },
+    {
+      "id": "missing-key-yields-nothing",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "keys": ["nonexistent"]
+      },
+      "expect": {}
+    }
+  ]
+}

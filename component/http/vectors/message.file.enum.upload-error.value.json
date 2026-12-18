@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.file.enum.upload-error.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "ok-is-0",
+      "input": "OK",
+      "expect": 0
+    },
+    {
+      "id": "ini-size-is-1",
+      "input": "INI_SIZE",
+      "expect": 1
+    },
+    {
+      "id": "form-size-is-2",
+      "input": "FORM_SIZE",
+      "expect": 2
+    },
+    {
+      "id": "partial-is-3",
+      "input": "PARTIAL",
+      "expect": 3
+    },
+    {
+      "id": "no-file-is-4",
+      "input": "NO_FILE",
+      "expect": 4
+    },
+    {
+      "id": "no-tmp-dir-is-6",
+      "input": "NO_TMP_DIR",
+      "expect": 6
+    },
+    {
+      "id": "cant-write-is-7",
+      "input": "CANT_WRITE",
+      "expect": 7
+    },
+    {
+      "id": "extension-is-8",
+      "input": "EXTENSION",
+      "expect": 8
+    }
+  ]
+}

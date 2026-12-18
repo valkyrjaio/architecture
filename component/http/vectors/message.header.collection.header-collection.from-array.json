@@ -1,0 +1,30 @@
+{
+  "operation": "http.message.header.collection.header-collection.from-array",
+  "returns": "map<string, {name: string, headerLine: string}> keyed by normalized name",
+  "cases": [
+    {
+      "id": "builds-from-headers",
+      "input": {
+        "x-test": {
+          "header": {
+            "name": "X-Test",
+            "values": ["value"]
+          }
+        }
+      },
+      "expect": {
+        "x-test": {
+          "name": "X-Test",
+          "headerLine": "value"
+        }
+      }
+    },
+    {
+      "id": "non-header-value-is-rejected",
+      "input": {
+        "invalid": "not-a-header"
+      },
+      "throws": "HttpHeaderInvalidHeaderParamException"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "operation": "http.message.throwable.exception.http-not-found-response-exception.construct",
+  "returns": {
+    "status": "int",
+    "message": "string",
+    "response": "null|{status: int, location: string}"
+  },
+  "cases": [
+    {
+      "id": "defaults-to-404",
+      "input": {},
+      "expect": {
+        "status": 404,
+        "message": "",
+        "response": null
+      }
+    },
+    {
+      "id": "default-status-keeps-a-message",
+      "input": {
+        "message": "missing"
+      },
+      "expect": {
+        "status": 404,
+        "message": "missing",
+        "response": null
+      }
+    },
+    {
+      "id": "given-status-and-message-are-kept",
+      "input": {
+        "status": 410,
+        "message": "Gone"
+      },
+      "expect": {
+        "status": 410,
+        "message": "Gone",
+        "response": null
+      }
+    }
+  ]
+}

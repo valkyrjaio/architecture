@@ -1,0 +1,67 @@
+{
+  "operation": "http.message.header.collection.header-collection.get-only",
+  "returns": "map<string, {name: string, headerLine: string}> keyed by normalized name",
+  "cases": [
+    {
+      "id": "a-named-header-is-returned",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "names": ["host"]
+      },
+      "expect": {
+        "host": {
+          "name": "Host",
+          "headerLine": "example.com"
+        }
+      }
+    },
+    {
+      "id": "missing-name-yields-nothing",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "names": ["x-nonexistent"]
+      },
+      "expect": {}
+    },
+    {
+      "id": "name-matches-case-insensitively",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "names": ["Host"]
+      },
+      "expect": {
+        "host": {
+          "name": "Host",
+          "headerLine": "example.com"
+        }
+      }
+    }
+  ]
+}

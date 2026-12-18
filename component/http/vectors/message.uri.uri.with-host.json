@@ -1,0 +1,66 @@
+{
+  "operation": "http.message.uri.uri.with-host",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "sets-localhost",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "localhost"
+      },
+      "expect": "localhost"
+    },
+    {
+      "id": "sets-a-domain",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "website.com"
+      },
+      "expect": "website.com"
+    },
+    {
+      "id": "sets-a-subdomain",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "www.host.com"
+      },
+      "expect": "www.host.com"
+    },
+    {
+      "id": "lowercases-the-host",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "EXAMPLE.COM"
+      },
+      "expect": "example.com"
+    },
+    {
+      "id": "encodes-a-space",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "exa mple.com"
+      },
+      "expect": "exa%20mple.com"
+    },
+    {
+      "id": "keeps-an-ip-literal",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "[::1]"
+      },
+      "expect": "[::1]"
+    }
+  ]
+}

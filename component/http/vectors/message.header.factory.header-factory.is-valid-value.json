@@ -1,0 +1,106 @@
+{
+  "operation": "http.message.header.factory.header-factory.is-valid-value",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-lowercase-word-is-a-valid-value",
+      "input": "test",
+      "expect": true
+    },
+    {
+      "id": "a-capitalized-word-is-a-valid-value",
+      "input": "Test",
+      "expect": true
+    },
+    {
+      "id": "a-hyphenated-word-is-a-valid-value",
+      "input": "Test-Header",
+      "expect": true
+    },
+    {
+      "id": "an-underscored-word-is-a-valid-value",
+      "input": "Test_Header",
+      "expect": true
+    },
+    {
+      "id": "words-with-a-space-are-a-valid-value",
+      "input": "normal value",
+      "expect": true
+    },
+    {
+      "id": "a-bare-carriage-return-is-not-a-valid-value",
+      "input": "\r",
+      "expect": false
+    },
+    {
+      "id": "a-bare-line-feed-is-not-a-valid-value",
+      "input": "\n",
+      "expect": false
+    },
+    {
+      "id": "a-carriage-return-line-feed-at-the-end-is-not-a-valid-value",
+      "input": "\r\n",
+      "expect": false
+    },
+    {
+      "id": "a-line-feed-then-a-carriage-return-is-not-a-valid-value",
+      "input": "\n\r",
+      "expect": false
+    },
+    {
+      "id": "folded-line-is-invalid-with-one-space",
+      "input": "\r\n ",
+      "expect": false
+    },
+    {
+      "id": "folded-line-is-invalid-with-two-spaces",
+      "input": "\r\n  ",
+      "expect": false
+    },
+    {
+      "id": "folded-line-is-invalid-inside-a-value",
+      "input": "value\r\n with continuation",
+      "expect": false
+    },
+    {
+      "id": "a-carriage-return-line-feed-not-followed-by-whitespace-is-not-a-valid-value",
+      "input": "a\r\nb",
+      "expect": false
+    },
+    {
+      "id": "a-horizontal-tab-is-a-valid-value",
+      "input": "\t",
+      "expect": true
+    },
+    {
+      "id": "a-start-of-heading-character-is-not-a-valid-value",
+      "input": "a\u0001b",
+      "expect": false
+    },
+    {
+      "id": "the-first-latin-1-supplement-character-is-a-valid-value",
+      "input": "",
+      "expect": true
+    },
+    {
+      "id": "a-latin-small-thorn-is-a-valid-value",
+      "input": "þ",
+      "expect": true
+    },
+    {
+      "id": "a-delete-character-is-not-a-valid-value",
+      "input": "",
+      "expect": false
+    },
+    {
+      "id": "a-tilde-is-a-valid-value",
+      "input": "~",
+      "expect": true
+    },
+    {
+      "id": "an-empty-value-is-valid",
+      "input": "",
+      "expect": true
+    }
+  ]
+}

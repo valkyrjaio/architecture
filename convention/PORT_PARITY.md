@@ -18,6 +18,8 @@ Two ports are at parity for a component when all of these hold:
 3. Every canonical name matches, transformed only as
    [`PORTS.md`](PORTS.md) permits.
 4. The component's tests cover the same behavior the other ports' tests cover.
+   The tests consume every test vector of the component
+   ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
 5. Coverage is 100%, line and branch
    ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md)).
 6. The component's `README.md` is the master at `component/<NAME>/README.md`,
@@ -110,6 +112,8 @@ A repository is not at parity on its source alone. Each port also carries:
 - the full CI gate its language has, with every check in it
 - 100% coverage, line and branch, measured per file
 - a `README.md` per component
+- a `parity.json` manifest, and a loader that its tests read the test vectors
+  through ([`TEST_VECTORS.md`](TEST_VECTORS.md))
 - a `LIFECYCLE.md` describing that port's entry points and bootstrap
 - the license header on every source file
 - a `template` repository its new repos are scaffolded from

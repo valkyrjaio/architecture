@@ -1,0 +1,54 @@
+{
+  "operation": "http.message.uri.factory.marshal-uri-factory.get-header",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "finds-a-header-by-name",
+      "input": {
+        "name": "String",
+        "headers": {
+          "String": "string"
+        }
+      },
+      "expect": "string"
+    },
+    {
+      "id": "returns-the-whole-header-line",
+      "input": {
+        "name": "Array",
+        "headers": {
+          "Array": "test1, test2"
+        }
+      },
+      "expect": "test1, test2"
+    },
+    {
+      "id": "missing-header-is-empty",
+      "input": {
+        "name": "NonExistent",
+        "headers": {}
+      },
+      "expect": ""
+    },
+    {
+      "id": "finds-a-header-case-insensitively",
+      "input": {
+        "name": "Host",
+        "headers": {
+          "host": "example.com"
+        }
+      },
+      "expect": "example.com"
+    },
+    {
+      "id": "missing-header-among-others-is-empty",
+      "input": {
+        "name": "missing",
+        "headers": {
+          "host": "example.com"
+        }
+      },
+      "expect": ""
+    }
+  ]
+}

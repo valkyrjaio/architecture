@@ -1,0 +1,64 @@
+{
+  "operation": "http.message.header.value.value.construct",
+  "returns": {
+    "components": "list<string>",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "one-component-is-the-whole-string",
+      "input": ["test"],
+      "expect": {
+        "components": ["test"],
+        "string": "test"
+      }
+    },
+    {
+      "id": "two-components-join-with-a-semicolon-and-a-space",
+      "input": ["test2", "test3"],
+      "expect": {
+        "components": ["test2", "test3"],
+        "string": "test2; test3"
+      }
+    },
+    {
+      "id": "component-objects-render-as-token-equals-text",
+      "input": [
+        {
+          "token": "key",
+          "text": "value"
+        },
+        {
+          "token": "foo",
+          "text": "bar"
+        }
+      ],
+      "expect": {
+        "components": ["key=value", "foo=bar"],
+        "string": "key=value; foo=bar"
+      }
+    },
+    {
+      "id": "strings-and-component-objects-join-into-one-component-list",
+      "input": [
+        "a",
+        {
+          "token": "k",
+          "text": "v"
+        }
+      ],
+      "expect": {
+        "components": ["a", "k=v"],
+        "string": "a; k=v"
+      }
+    },
+    {
+      "id": "control-character-in-a-component-is-removed",
+      "input": ["a\u0001b"],
+      "expect": {
+        "components": ["ab"],
+        "string": "ab"
+      }
+    }
+  ]
+}

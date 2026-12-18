@@ -1,0 +1,111 @@
+{
+  "operation": "http.message.header.factory.header-factory.filter-value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "plain-value-is-unchanged",
+      "input": "test",
+      "expect": "test"
+    },
+    {
+      "id": "trailing-space-is-kept",
+      "input": "test ",
+      "expect": "test "
+    },
+    {
+      "id": "inner-space-is-kept",
+      "input": "test foo",
+      "expect": "test foo"
+    },
+    {
+      "id": "line-feed-without-a-carriage-return-is-removed",
+      "input": "test\n foo",
+      "expect": "test foo"
+    },
+    {
+      "id": "trailing-line-feed-is-removed",
+      "input": "test foo\n",
+      "expect": "test foo"
+    },
+    {
+      "id": "folded-line-with-one-space-loses-its-line-break",
+      "input": "test\r\n foo",
+      "expect": "test foo"
+    },
+    {
+      "id": "folded-line-with-several-spaces-loses-its-line-break",
+      "input": "test\r\n   foo",
+      "expect": "test   foo"
+    },
+    {
+      "id": "folded-line-with-a-tab-loses-its-line-break",
+      "input": "test\r\n\tvalue",
+      "expect": "test\tvalue"
+    },
+    {
+      "id": "carriage-return-without-a-line-feed-is-removed",
+      "input": "test\rvalue",
+      "expect": "testvalue"
+    },
+    {
+      "id": "carriage-return-line-feed-not-followed-by-whitespace-is-removed",
+      "input": "a\r\nXb",
+      "expect": "aXb"
+    },
+    {
+      "id": "trailing-carriage-return-is-removed",
+      "input": "ab\r",
+      "expect": "ab"
+    },
+    {
+      "id": "trailing-carriage-return-line-feed-is-removed",
+      "input": "ab\r\n",
+      "expect": "ab"
+    },
+    {
+      "id": "delete-character-is-removed",
+      "input": "test",
+      "expect": "test"
+    },
+    {
+      "id": "null-character-is-removed",
+      "input": "te\u0000st",
+      "expect": "test"
+    },
+    {
+      "id": "start-of-heading-character-is-removed",
+      "input": "te\u0001st",
+      "expect": "test"
+    },
+    {
+      "id": "unit-separator-character-is-removed",
+      "input": "te\u001fst",
+      "expect": "test"
+    },
+    {
+      "id": "tab-is-kept",
+      "input": "te\tst",
+      "expect": "te\tst"
+    },
+    {
+      "id": "visible-punctuation-is-kept",
+      "input": " !\"#$%&",
+      "expect": " !\"#$%&"
+    },
+    {
+      "id": "tilde-is-kept",
+      "input": "~",
+      "expect": "~"
+    },
+    {
+      "id": "latin-1-supplement-characters-are-kept",
+      "input": "þ",
+      "expect": "þ"
+    },
+    {
+      "id": "empty-value-stays-empty",
+      "input": "",
+      "expect": ""
+    }
+  ]
+}

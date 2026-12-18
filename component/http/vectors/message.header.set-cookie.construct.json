@@ -1,0 +1,43 @@
+{
+  "operation": "http.message.header.set-cookie.construct",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "uses-the-set-cookie-header-name",
+      "input": {
+        "cookies": [
+          {
+            "name": "session",
+            "value": "abc"
+          }
+        ]
+      },
+      "expect": {
+        "name": "Set-Cookie",
+        "normalizedName": "set-cookie",
+        "values": ["session=abc; path=/; httponly; samesite=lax"],
+        "headerLine": "session=abc; path=/; httponly; samesite=lax",
+        "string": "Set-Cookie: session=abc; path=/; httponly; samesite=lax"
+      }
+    },
+    {
+      "id": "no-cookies-render-empty",
+      "input": {
+        "cookies": []
+      },
+      "expect": {
+        "name": "Set-Cookie",
+        "normalizedName": "set-cookie",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    }
+  ]
+}

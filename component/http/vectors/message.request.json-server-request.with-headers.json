@@ -1,0 +1,29 @@
+{
+  "operation": "http.message.request.json-server-request.with-headers",
+  "returns": {
+    "parsedJson": "map"
+  },
+  "cases": [
+    {
+      "id": "replaced-parsed-json-survives-a-header-change",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"a\":1}",
+        "parsedJson": {
+          "x": 9
+        },
+        "newHeaders": [
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ]
+      },
+      "expect": {
+        "parsedJson": {
+          "x": 9
+        }
+      }
+    }
+  ]
+}

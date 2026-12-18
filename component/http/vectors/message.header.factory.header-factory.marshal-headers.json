@@ -1,0 +1,60 @@
+{
+  "operation": "http.message.header.factory.header-factory.marshal-headers",
+  "returns": "map<string, string> (normalized name to header line)",
+  "cases": [
+    {
+      "id": "http-and-content-keys-become-headers",
+      "input": {
+        "HTTP_SOMETHING": "HTTP_SOMETHING",
+        "HTTP_SOMETHING_ELSE": "HTTP_SOMETHING_ELSE",
+        "CONTENT_TYPE": "CONTENT_TYPE",
+        "BLAH": "BLAH"
+      },
+      "expect": {
+        "something": "HTTP_SOMETHING",
+        "something-else": "HTTP_SOMETHING_ELSE",
+        "content-type": "CONTENT_TYPE"
+      }
+    },
+    {
+      "id": "empty-http-value-is-kept",
+      "input": {
+        "HTTP_EMPTY": "",
+        "HTTP_NOT_EMPTY": "value"
+      },
+      "expect": {
+        "empty": "",
+        "not-empty": "value"
+      }
+    },
+    {
+      "id": "empty-content-value-is-kept",
+      "input": {
+        "CONTENT_TYPE": "",
+        "CONTENT_LENGTH": "100"
+      },
+      "expect": {
+        "content-type": "",
+        "content-length": "100"
+      }
+    },
+    {
+      "id": "key-without-a-header-prefix-is-ignored",
+      "input": {
+        "HTTP_X_CUSTOM": "value",
+        "CONTENT_TYPE": "text/html",
+        "NON_HEADER": "ignored",
+        "REQUEST_METHOD": "GET"
+      },
+      "expect": {
+        "x-custom": "value",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "id": "no-server-values-yield-no-headers",
+      "input": {},
+      "expect": {}
+    }
+  ]
+}

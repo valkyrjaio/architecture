@@ -1,0 +1,137 @@
+{
+  "operation": "http.message.stream.stream.is-writable",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "a-new-default-stream-is-writable",
+      "input": {
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-r-is-not-writable",
+      "input": {
+        "mode": "r",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "mode-r-plus-is-writable",
+      "input": {
+        "mode": "r+",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-w-is-writable",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-w-plus-is-writable",
+      "input": {
+        "mode": "w+",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-a-is-writable",
+      "input": {
+        "mode": "a",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-a-plus-is-writable",
+      "input": {
+        "mode": "a+",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-x-is-writable",
+      "input": {
+        "mode": "x",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-x-plus-is-writable",
+      "input": {
+        "mode": "x+",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-c-is-writable",
+      "input": {
+        "mode": "c",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "mode-c-plus-is-writable",
+      "input": {
+        "mode": "c+",
+        "steps": [
+          {
+            "call": "isWritable"
+          }
+        ]
+      },
+      "expect": [true]
+    }
+  ]
+}

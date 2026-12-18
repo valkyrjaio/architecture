@@ -1,0 +1,616 @@
+{
+  "operation": "http.message.response.redirect-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "uri": "string",
+    "location": "string",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "default-redirect-is-302-to-root",
+      "input": {},
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-sets-the-location-from-the-uri",
+      "input": {
+        "uri": "/home"
+      },
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "/home",
+        "location": "/home",
+        "body": ""
+      }
+    },
+    {
+      "id": "a-caller-location-header-is-replaced",
+      "input": {
+        "uri": "/",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text"]
+          },
+          {
+            "name": "Location",
+            "values": ["uri.com"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "empty-uri-redirects-to-root",
+      "input": {
+        "uri": ""
+      },
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-300-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 300
+      },
+      "expect": {
+        "status": 300,
+        "reason": "Multiple Choices",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-301-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 301
+      },
+      "expect": {
+        "status": 301,
+        "reason": "Moved Permanently",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-302-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 302
+      },
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-303-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 303
+      },
+      "expect": {
+        "status": 303,
+        "reason": "See Other",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-304-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 304
+      },
+      "expect": {
+        "status": 304,
+        "reason": "Not Modified",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-305-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 305
+      },
+      "expect": {
+        "status": 305,
+        "reason": "Use Proxy",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-307-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 307
+      },
+      "expect": {
+        "status": 307,
+        "reason": "Temporary Redirect",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "redirect-status-308-is-accepted",
+      "input": {
+        "uri": "/",
+        "status": 308
+      },
+      "expect": {
+        "status": 308,
+        "reason": "Permanent Redirect",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "non-redirect-status-100-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 100
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-101-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 101
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-102-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 102
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-103-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 103
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-200-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 200
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-201-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 201
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-202-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 202
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-203-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 203
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-204-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 204
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-205-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 205
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-206-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 206
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-207-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 207
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-208-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 208
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-226-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 226
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-400-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 400
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-401-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 401
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-402-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 402
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-403-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 403
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-404-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 404
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-405-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 405
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-406-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 406
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-407-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 407
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-408-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 408
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-409-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 409
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-410-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 410
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-411-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 411
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-412-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 412
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-413-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 413
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-414-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 414
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-415-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 415
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-416-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 416
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-417-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 417
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-418-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 418
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-421-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 421
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-422-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 422
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-423-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 423
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-424-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 424
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-425-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 425
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-426-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 426
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-428-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 428
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-429-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 429
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-431-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 431
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-451-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 451
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-500-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 500
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-501-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 501
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-502-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 502
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-503-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 503
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-504-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 504
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-505-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 505
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-506-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 506
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-507-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 507
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-508-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 508
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-510-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 510
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    },
+    {
+      "id": "non-redirect-status-511-is-rejected",
+      "input": {
+        "uri": "/",
+        "status": 511
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-query",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "keeps-the-unreserved-characters",
+      "input": "a=Z0-_.~",
+      "expect": "a=Z0-_.~"
+    },
+    {
+      "id": "keeps-the-sub-delimiters",
+      "input": "!$&'()*+,;=",
+      "expect": "!$&'()*+,;="
+    },
+    {
+      "id": "keeps-a-colon-and-an-at-sign",
+      "input": "a=b:c@d",
+      "expect": "a=b:c@d"
+    },
+    {
+      "id": "keeps-a-slash",
+      "input": "a=b/c",
+      "expect": "a=b/c"
+    },
+    {
+      "id": "keeps-a-plain-query",
+      "input": "query=value",
+      "expect": "query=value"
+    },
+    {
+      "id": "strips-the-leading-question-mark",
+      "input": "?query=value",
+      "expect": "query=value"
+    },
+    {
+      "id": "keeps-an-inner-question-mark",
+      "input": "?a=b?c",
+      "expect": "a=b?c"
+    },
+    {
+      "id": "keeps-an-empty-query",
+      "input": "",
+      "expect": ""
+    },
+    {
+      "id": "encodes-a-space",
+      "input": "a=b c&d=e",
+      "expect": "a=b%20c&d=e"
+    },
+    {
+      "id": "encodes-a-multibyte-character",
+      "input": "a=café",
+      "expect": "a=caf%C3%A9"
+    },
+    {
+      "id": "keeps-a-valid-triplet",
+      "input": "a=%C3%A9",
+      "expect": "a=%C3%A9"
+    },
+    {
+      "id": "uppercases-a-triplet",
+      "input": "a=%c3%a9",
+      "expect": "a=%C3%A9"
+    },
+    {
+      "id": "encodes-a-lone-percent-sign",
+      "input": "a=100%",
+      "expect": "a=100%25"
+    },
+    {
+      "id": "encodes-a-bracket",
+      "input": "a[]=b",
+      "expect": "a%5B%5D=b"
+    },
+    {
+      "id": "an-encoded-value-is-not-encoded-again",
+      "input": "a=b%20c&d=100%25",
+      "expect": "a=b%20c&d=100%25"
+    },
+    {
+      "id": "rejects-a-fragment",
+      "input": "query=value#fragment",
+      "throws": "HttpUriInvalidQueryException"
+    },
+    {
+      "id": "rejects-a-fragment-after-a-leading-question-mark",
+      "input": "?query=test#anchor",
+      "throws": "HttpUriInvalidQueryException"
+    }
+  ]
+}
