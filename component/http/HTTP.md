@@ -289,7 +289,7 @@ kind of parameter. A collection is a first-class immutable type, never a bare ma
 a caller reaches into.
 
 **A parameter collection is typed by its source.** Query, server, cookie,
-attribute, parsed body and parsed JSON each get their own collection, because
+attribute, parsed body (the form) and parsed JSON each get their own collection, because
 each has a different trust level and a different lifetime. A port does not merge
 them into one bag.
 
