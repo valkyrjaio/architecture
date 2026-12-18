@@ -237,10 +237,10 @@ A provider that two parents name registers under each parent, in the order of
 the tree. A cycle throws `ApplicationProviderCycleException`:
 
 ```text
-class AProvider implements ComponentProviderContract {
+class AppHttpComponentProvider implements ComponentProviderContract {
     getComponentProviders(app) {
-        // BProvider names AProvider, so the walk throws.
-        return [new BProvider()]
+        // AppHttpRoutingComponentProvider names AppHttpComponentProvider, so the walk throws.
+        return [new AppHttpRoutingComponentProvider()]
     }
 }
 ```

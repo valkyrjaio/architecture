@@ -227,7 +227,9 @@ and uncached paths agree.
 
 **A cycle throws `ApplicationProviderCycleException`.** A cycle is a provider that
 names itself, directly or through its dependencies. The walk tracks only the
-providers on the current path from the config to the provider it walks. It never
+providers on the current path from the config to the provider it walks, and it
+compares them by class, because a provider list constructs a new instance each
+time it runs. It never
 removes a provider and never changes the order. A provider that repeats outside
 the current path is a repeat, not a cycle.
 

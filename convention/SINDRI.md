@@ -45,14 +45,16 @@ providers the application registers.
 So the tool and the framework read the **same declaration**. The framework walks
 it at run time; the tool reads it statically. One source, two readers.
 
-**Both walks keep a record of the providers they have visited, and pass over a
-repeat.** So a provider reachable from two parents registers once, and a cycle in
-the tree terminates instead of recursing without end.
+**Both walks register a provider each time the tree names it, and neither
+dedupes.** A provider that two parents name registers under each parent, in the
+order of the tree. Both walks fail on a cycle, and the framework throws
+`ApplicationProviderCycleException` ([`APPLICATION.md`](../component/application/APPLICATION.md)).
 
-That is the normative behavior, and it is the tool's today. A framework walk that
-keeps no such record collects a repeat twice and does not survive a cycle, which
-makes the cached and uncached paths disagree — a defect in the port, not a
-difference to preserve.
+A walk detects a cycle from the providers on the current path from the config to
+the provider it walks. It compares providers by class, not by instance, because a
+provider list constructs a new instance each time it runs. A walk that dedupes,
+or that does not throw for a cycle, makes the cached and uncached paths disagree.
+That is a defect in the port, not a difference to preserve.
 
 ---
 
@@ -63,7 +65,7 @@ The tool **reads** a declaration. It never runs one.
 It resolves the config class to a file, parses that file into a syntax tree, and
 reads the return value of each provider list method. It then resolves each
 provider named there to its own file and repeats, depth first, in declaration
-order, skipping a provider it has already visited.
+order. It reads a provider again each time a list names it.
 
 **A list must be a plain literal** — no variable, no method call, no conditional,
 no loop. This is a hard contract, not a preference: a syntax-tree reader can read

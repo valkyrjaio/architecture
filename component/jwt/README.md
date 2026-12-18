@@ -114,9 +114,8 @@ Warning: the port need not ship a key set for every algorithm. A key set's
 property prefix names the algorithms it covers, so an algorithm whose prefix
 carries no properties here has no key set. An algorithm with no key set signs and
 verifies with the application config's `key`
-([Application](../application/README.md)), which ships as a placeholder every
-installation carries. So naming such an algorithm and setting no keys signs the
-token with a value an attacker knows, and reports nothing.
+([Application](../application/README.md)), which has no default. So naming such
+an algorithm and setting no keys signs the token with the application `key`.
 
 ```text
 class Config implements ConfigContract, JwtConfigContract, Jwt<Library>ConfigContract, JwtRsConfigContract {
