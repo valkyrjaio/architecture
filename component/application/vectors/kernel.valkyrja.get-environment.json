@@ -1,0 +1,18 @@
+{
+  "operation": "application.kernel.valkyrja.get-environment",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-default-config-is-production",
+      "input": {},
+      "expect": "production"
+    },
+    {
+      "id": "the-configured-environment-is-returned",
+      "input": {
+        "environment": "testing"
+      },
+      "expect": "testing"
+    }
+  ]
+}

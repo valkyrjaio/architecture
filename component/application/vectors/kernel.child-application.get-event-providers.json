@@ -1,0 +1,18 @@
+{
+  "operation": "application.kernel.child-application.get-event-providers",
+  "returns": "list<string> (provider ids, in order)",
+  "cases": [
+    {
+      "id": "the-child-answers-with-the-parent-collection",
+      "input": {
+        "parent": {
+          "tree": {
+            "fixture": "provider-tree/providers.json"
+          },
+          "providers": ["event-component"]
+        }
+      },
+      "expect": ["listener"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "operation": "application.kernel.valkyrja.get-debug-mode",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-default-config-is-off",
+      "input": {},
+      "expect": false
+    },
+    {
+      "id": "the-configured-debug-mode-is-returned",
+      "input": {
+        "debugMode": true
+      },
+      "expect": true
+    }
+  ]
+}

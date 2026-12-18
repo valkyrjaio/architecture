@@ -1,0 +1,187 @@
+{
+  "operation": "application.entry.abstract.app.start",
+  "compare": "subset",
+  "returns": {
+    "configContract": "bool (ConfigContract resolves to the given config)",
+    "configClass": "bool (the config's own class resolves to the given config)",
+    "containerContract": "bool (ContainerContract resolves to the application's container)",
+    "applicationContract": "bool (ApplicationContract resolves to the returned application)",
+    "httpConfigContract": "bool (HttpConfigContract resolves to the given config)",
+    "cliConfigContract": "bool (CliConfigContract resolves to the given config)",
+    "grpcConfigContract": "bool (GrpcConfigContract resolves to the given config)",
+    "queueConfigContract": "bool (QueueConfigContract resolves to the given config)",
+    "basePath": "string (the Directory base path)",
+    "defaultTimezone": "string (the process default timezone id)",
+    "defaultExceptionHandlerCalled": "bool (the entry's default exception handler step ran)",
+    "callbackCalls": "int (how many times the recording callbacks ran)",
+    "containerDataFromCallback": "bool (the container data the boot loaded is the one a callback registered)"
+  },
+  "cases": [
+    {
+      "id": "the-boot-registers-the-config-the-container-and-the-application",
+      "input": {
+        "config": "config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": false,
+        "cliConfigContract": false,
+        "grpcConfigContract": false,
+        "queueConfigContract": false
+      }
+    },
+    {
+      "id": "an-http-config-is-registered-under-the-http-config-contract",
+      "input": {
+        "config": "http-config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": true,
+        "cliConfigContract": false,
+        "grpcConfigContract": false,
+        "queueConfigContract": false
+      }
+    },
+    {
+      "id": "a-cli-config-is-registered-under-the-cli-config-contract",
+      "input": {
+        "config": "cli-config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": false,
+        "cliConfigContract": true,
+        "grpcConfigContract": false,
+        "queueConfigContract": false
+      }
+    },
+    {
+      "id": "a-grpc-config-is-registered-under-the-grpc-config-contract",
+      "input": {
+        "config": "grpc-config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": false,
+        "cliConfigContract": false,
+        "grpcConfigContract": true,
+        "queueConfigContract": false
+      }
+    },
+    {
+      "id": "a-queue-config-is-registered-under-the-queue-config-contract",
+      "input": {
+        "config": "queue-config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": false,
+        "cliConfigContract": false,
+        "grpcConfigContract": false,
+        "queueConfigContract": true
+      }
+    },
+    {
+      "id": "the-base-path-is-set-from-dir",
+      "input": {
+        "config": "config",
+        "args": {
+          "dir": "/app/test/path"
+        }
+      },
+      "expect": {
+        "basePath": "/app/test/path"
+      }
+    },
+    {
+      "id": "the-default-timezone-is-set-from-timezone",
+      "input": {
+        "config": "config",
+        "args": {
+          "timezone": "America/Denver"
+        }
+      },
+      "expect": {
+        "defaultTimezone": "America/Denver"
+      }
+    },
+    {
+      "id": "debug-mode-runs-the-default-exception-handler-step",
+      "input": {
+        "config": "config",
+        "args": {
+          "debugMode": true
+        }
+      },
+      "expect": {
+        "defaultExceptionHandlerCalled": true
+      }
+    },
+    {
+      "id": "without-debug-mode-the-default-exception-handler-step-does-not-run",
+      "input": {
+        "config": "config",
+        "args": {
+          "debugMode": false
+        }
+      },
+      "expect": {
+        "defaultExceptionHandlerCalled": false
+      }
+    },
+    {
+      "id": "each-config-callback-runs-once",
+      "input": {
+        "config": "config",
+        "args": {
+          "providers": []
+        },
+        "callbacks": ["record", "record"]
+      },
+      "expect": {
+        "callbackCalls": 2
+      }
+    },
+    {
+      "id": "container-data-a-callback-registers-is-the-data-the-boot-loads",
+      "input": {
+        "config": "config",
+        "args": {
+          "providers": []
+        },
+        "callbacks": ["publish-container-data"]
+      },
+      "expect": {
+        "containerDataFromCallback": true
+      }
+    },
+    {
+      "id": "without-a-callback-the-boot-builds-the-container-data-itself",
+      "input": {
+        "config": "config",
+        "args": {
+          "providers": []
+        }
+      },
+      "expect": {
+        "containerDataFromCallback": false
+      }
+    }
+  ]
+}

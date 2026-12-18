@@ -1,0 +1,116 @@
+{
+  "operation": "application.data.queue-config.construct",
+  "compare": "subset",
+  "returns": {
+    "namespace": "string",
+    "dir": "string",
+    "version": "string",
+    "versionIsFrameworkVersion": "bool (version equals the framework's own version constant)",
+    "environment": "string",
+    "debugMode": "bool",
+    "timezone": "string",
+    "key": "string",
+    "keyIsSet": "bool (key holds a value that is not empty)",
+    "dataPath": "string",
+    "dataNamespace": "string",
+    "providers": "list<string> (provider ids)",
+    "callbacks": "int (the number of callbacks)",
+    "jobReceivedMiddleware": "list<string> (middleware ids, in order)",
+    "routeMatchedMiddleware": "list<string> (middleware ids, in order)",
+    "routeNotMatchedMiddleware": "list<string> (middleware ids, in order)",
+    "routeDispatchedMiddleware": "list<string> (middleware ids, in order)",
+    "throwableCaughtMiddleware": "list<string> (middleware ids, in order)",
+    "settlingResultMiddleware": "list<string> (middleware ids, in order)",
+    "resultSettledMiddleware": "list<string> (middleware ids, in order)"
+  },
+  "cases": [
+    {
+      "id": "the-defaults",
+      "input": {},
+      "expect": {
+        "namespace": "App",
+        "versionIsFrameworkVersion": true,
+        "environment": "production",
+        "debugMode": false,
+        "timezone": "UTC",
+        "keyIsSet": false,
+        "callbacks": 0,
+        "providers": ["queue-application"],
+        "jobReceivedMiddleware": [],
+        "routeMatchedMiddleware": [],
+        "routeNotMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [
+          "log-throwable-caught",
+          "retry-policy-throwable-caught"
+        ],
+        "settlingResultMiddleware": [],
+        "resultSettledMiddleware": []
+      }
+    },
+    {
+      "id": "every-base-setting-takes-the-given-value",
+      "input": {
+        "namespace": "Custom",
+        "dir": "/tmp/app",
+        "version": "9.9.9",
+        "environment": "testing",
+        "debugMode": true,
+        "timezone": "America/Denver",
+        "key": "key",
+        "dataPath": "data/path",
+        "dataNamespace": "data.path",
+        "providers": ["cli-component"],
+        "callbacks": 1,
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        }
+      },
+      "expect": {
+        "namespace": "Custom",
+        "dir": "/tmp/app",
+        "version": "9.9.9",
+        "environment": "testing",
+        "debugMode": true,
+        "timezone": "America/Denver",
+        "key": "key",
+        "keyIsSet": true,
+        "dataPath": "data/path",
+        "dataNamespace": "data.path",
+        "versionIsFrameworkVersion": false,
+        "providers": ["cli-component"],
+        "callbacks": 1
+      }
+    },
+    {
+      "id": "a-provider-list-replaces-the-default-list",
+      "input": {
+        "providers": ["cli-component", "http-component"],
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        }
+      },
+      "expect": {
+        "providers": ["cli-component", "http-component"]
+      }
+    },
+    {
+      "id": "an-empty-provider-list-replaces-the-default-list",
+      "input": {
+        "providers": []
+      },
+      "expect": {
+        "providers": []
+      }
+    },
+    {
+      "id": "a-stage-list-replaces-the-default-list",
+      "input": {
+        "throwableCaughtMiddleware": ["first-middleware"]
+      },
+      "expect": {
+        "throwableCaughtMiddleware": ["first-middleware"]
+      }
+    }
+  ]
+}
