@@ -1,35 +1,41 @@
 {
   "operation": "http.message.file.collection.uploaded-file-collection.with",
   "returns": {
-    "result": "list<[key, clientFilename]> in collection order",
-    "original": "list<[key, clientFilename]> in collection order (the receiver after the call)"
+    "result": "list<[name, list<clientFilename>]> in collection order",
+    "original": "list<[name, list<clientFilename>]> in collection order (the receiver after the call)"
   },
   "cases": [
     {
       "id": "with-replaces-every-file-and-leaves-the-original-unchanged",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "with",
         "args": [
           {
-            "new": {
-              "fileName": "n.txt"
-            }
+            "new": [
+              {
+                "fileName": "n.txt"
+              }
+            ]
           }
         ]
       },
       "expect": {
-        "result": [["new", "n.txt"]],
+        "result": [["new", ["n.txt"]]],
         "original": [
-          ["avatar", "a.png"],
-          ["document", "d.pdf"]
+          ["avatar", ["a.png"]],
+          ["document", ["d.pdf"]]
         ]
       }
     },
@@ -37,12 +43,16 @@
       "id": "with-an-empty-map-empties-the-result",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "with",
         "args": [{}]
@@ -50,8 +60,8 @@
       "expect": {
         "result": [],
         "original": [
-          ["avatar", "a.png"],
-          ["document", "d.pdf"]
+          ["avatar", ["a.png"]],
+          ["document", ["d.pdf"]]
         ]
       }
     },
@@ -59,12 +69,16 @@
       "id": "with-rejects-a-value-that-is-not-an-uploaded-file",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "with",
         "args": [

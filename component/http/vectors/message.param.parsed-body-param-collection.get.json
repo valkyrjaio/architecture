@@ -1,30 +1,56 @@
 {
   "operation": "http.message.param.parsed-body-param-collection.get",
-  "returns": "scalar | null | map (a nested collection projected with getAll)",
+  "returns": "string | null",
   "cases": [
     {
       "id": "a-present-key-returns-its-value",
       "input": {
         "params": {
-          "title": "Hello"
+          "title": ["Hello"]
         },
         "key": "title"
       },
       "expect": "Hello"
     },
     {
-      "id": "a-nested-collection-is-returned-as-a-collection",
+      "id": "a-repeated-name-returns-its-first-value",
       "input": {
         "params": {
-          "filter": {
-            "min": "10"
-          }
+          "id": ["42", "43"]
+        },
+        "key": "id"
+      },
+      "expect": "42"
+    },
+    {
+      "id": "a-bracket-name-is-a-literal-name",
+      "input": {
+        "params": {
+          "filter[tag]": ["a"]
+        },
+        "key": "filter[tag]"
+      },
+      "expect": "a"
+    },
+    {
+      "id": "a-bracket-prefix-names-no-value",
+      "input": {
+        "params": {
+          "filter[tag]": ["a"]
         },
         "key": "filter"
       },
-      "expect": {
-        "min": "10"
-      }
+      "expect": null
+    },
+    {
+      "id": "a-missing-name-returns-null",
+      "input": {
+        "params": {
+          "title": ["Hello"]
+        },
+        "key": "missing"
+      },
+      "expect": null
     }
   ]
 }

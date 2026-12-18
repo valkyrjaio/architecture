@@ -1,0 +1,36 @@
+{
+  "operation": "http.message.param.query-param-collection.get-values",
+  "returns": "list<string> in order",
+  "cases": [
+    {
+      "id": "get-values-returns-every-value-of-a-name-in-order",
+      "input": {
+        "params": {
+          "id": ["42", "43"]
+        },
+        "key": "id"
+      },
+      "expect": ["42", "43"]
+    },
+    {
+      "id": "get-values-returns-a-list-of-one-for-a-single-value",
+      "input": {
+        "params": {
+          "page": ["1"]
+        },
+        "key": "page"
+      },
+      "expect": ["1"]
+    },
+    {
+      "id": "get-values-returns-an-empty-list-for-a-missing-name",
+      "input": {
+        "params": {
+          "page": ["1"]
+        },
+        "key": "missing"
+      },
+      "expect": []
+    }
+  ]
+}
