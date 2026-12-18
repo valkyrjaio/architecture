@@ -74,7 +74,7 @@ one.
 | `environment`   | which environment this is                           | `production`                   |
 | `debugMode`     | whether the application reports detail on a failure | off                            |
 | `timezone`      | the default timezone                                | `UTC`                          |
-| `key`           | the application secret                              | a placeholder                  |
+| `key`           | the application secret                              | none                           |
 | `dataPath`      | where the generated data classes are written        | a path under the application   |
 | `dataNamespace` | the namespace matching that path                    | the namespace for that path    |
 | `providers`     | the component providers to register                 | the framework's own aggregator |
@@ -87,9 +87,12 @@ own.
 Warning: the shipped `dir` is never the project root. Set `dir` to the project
 root in every application config.
 
-Warning: the default `key` is a placeholder, and every installation of the
-framework carries the same one. Set `key` to a secret of the application's own
-before the application serves anything.
+Warning: `key` has no default. A default key is a published key, because every
+installation of the framework carries the same one. Set `key` to a secret of the
+application's own. The Crypt component throws when it runs with no key.
+
+An invalid `timezone` id throws `ApplicationInvalidTimezoneIdException` when the
+application sets the default timezone.
 
 The contract that carries `applicationName` varies. A port holds it on the base
 config, or on the config of the protocol that prints it. A port that shows no
@@ -213,6 +216,8 @@ listing components itself.
 | `HttpApplicationComponentProvider`        | the application aggregator, and the HTTP, Log and View components |
 | `CliApplicationComponentProvider`         | the application aggregator, and the CLI and Log components        |
 | `CliWithHttpApplicationComponentProvider` | the CLI aggregator, and the HTTP components                       |
+| `GrpcApplicationComponentProvider`        | the application aggregator, and the gRPC and Log components       |
+| `QueueApplicationComponentProvider`       | the application aggregator, and the Queue and Log components      |
 
 A port adds one aggregator per protocol it supports, and one per combination an
 application runs together.
@@ -226,6 +231,19 @@ already registered when it runs.
 The config's order decides precedence among siblings. A later provider's binding
 for the same id replaces an earlier one's, so order the list by what depends on
 what.
+
+The walk registers a provider each time the tree names it, and it never dedupes.
+A provider that two parents name registers under each parent, in the order of
+the tree. A cycle throws `ApplicationProviderCycleException`:
+
+```text
+class AProvider implements ComponentProviderContract {
+    getComponentProviders(app) {
+        // BProvider names AProvider, so the walk throws.
+        return [new BProvider()]
+    }
+}
+```
 
 A provider list holds **constructed providers**, and it carries no conditional
 logic. The build tool reads the construction expression without running it.
