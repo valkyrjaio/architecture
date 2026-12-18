@@ -22,7 +22,7 @@ so nothing configures this component and nothing binds a default.
 
 A protocol struct is what usually drives the validator. A struct declares its
 fields and the rules each field satisfies, and the boundary runs those rules for
-you. [Http](../http/README.md) covers the struct.
+you. [Http](../http/struct/README.md) covers the struct.
 
 ## A rule is an object, not a string
 
@@ -288,7 +288,7 @@ each failure as it happens.
 
 A struct declares its fields, and returns the rules each field satisfies. The
 boundary then reads as a declaration, and the validator runs underneath the
-struct. [Http](../http/README.md) covers the struct.
+struct. [Http](../http/struct/README.md) covers the struct.
 
 ```text
 enum CreateMemberStruct implements RequestStructContract {

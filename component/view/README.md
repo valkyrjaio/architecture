@@ -19,7 +19,7 @@ development while another renders in production, with no call site changing.
 
 The component owns the rendering, and it owns no response. Turning rendered text
 into a response is one factory's job, and the response itself belongs to
-[Http](../http/README.md).
+[Http](../http/message/README.md).
 
 This document assumes the framework, where the container resolves a renderer and
 a provider builds it. Used standalone, the component needs none of that:
@@ -274,7 +274,7 @@ template.escape(order.reference)
 
 Build the response through `ViewResponseFactoryContract`, so the status and the
 content type are set once rather than at each call site. What the factory returns
-is an [Http](../http/README.md) response.
+is an [Http](../http/message/README.md) response.
 
 ```text
 factory = container.getSingleton(ViewResponseFactoryContract)

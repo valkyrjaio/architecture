@@ -15,7 +15,7 @@ total, or an array you pass as it is.
 
 `ApiContract` maps a value into the envelope. Each mapping comes in two forms:
 one returns the envelope, and one returns a response carrying it
-([Http](../http/README.md)).
+([Http](../http/message/README.md)).
 
 The component owns the envelope and the mapping into it. It owns no routing. A
 throwable reaches the envelope in middleware rather than at a call site, so
