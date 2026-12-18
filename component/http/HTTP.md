@@ -297,6 +297,11 @@ them into one bag.
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
 
+**A status code reports its class by the ranges of RFC 9110.** `isRedirect` is
+true for 300 to 399. `isClientError` is true for 400 to 499, and
+`isServerError` is true for 500 to 599. `isError` is true for both error
+classes.
+
 ---
 
 ## The stream

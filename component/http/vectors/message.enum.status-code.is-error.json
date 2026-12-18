@@ -13,17 +13,22 @@
       "expect": false
     },
     {
-      "id": "not-found-is-not-an-error",
+      "id": "bad-request-is-the-first-error",
+      "input": 400,
+      "expect": true
+    },
+    {
+      "id": "not-found-is-an-error",
       "input": 404,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "unavailable-for-legal-reasons-is-not-an-error",
+      "id": "unavailable-for-legal-reasons-is-an-error",
       "input": 451,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "internal-server-error-is-the-first-error",
+      "id": "internal-server-error-is-an-error",
       "input": 500,
       "expect": true
     },
@@ -133,139 +138,134 @@
       "expect": false
     },
     {
-      "id": "status-400-is-not-an-error",
-      "input": 400,
-      "expect": false
-    },
-    {
-      "id": "status-401-is-not-an-error",
+      "id": "status-401-is-an-error",
       "input": 401,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-402-is-not-an-error",
+      "id": "status-402-is-an-error",
       "input": 402,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-403-is-not-an-error",
+      "id": "status-403-is-an-error",
       "input": 403,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-405-is-not-an-error",
+      "id": "status-405-is-an-error",
       "input": 405,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-406-is-not-an-error",
+      "id": "status-406-is-an-error",
       "input": 406,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-407-is-not-an-error",
+      "id": "status-407-is-an-error",
       "input": 407,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-408-is-not-an-error",
+      "id": "status-408-is-an-error",
       "input": 408,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-409-is-not-an-error",
+      "id": "status-409-is-an-error",
       "input": 409,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-410-is-not-an-error",
+      "id": "status-410-is-an-error",
       "input": 410,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-411-is-not-an-error",
+      "id": "status-411-is-an-error",
       "input": 411,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-412-is-not-an-error",
+      "id": "status-412-is-an-error",
       "input": 412,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-413-is-not-an-error",
+      "id": "status-413-is-an-error",
       "input": 413,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-414-is-not-an-error",
+      "id": "status-414-is-an-error",
       "input": 414,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-415-is-not-an-error",
+      "id": "status-415-is-an-error",
       "input": 415,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-416-is-not-an-error",
+      "id": "status-416-is-an-error",
       "input": 416,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-417-is-not-an-error",
+      "id": "status-417-is-an-error",
       "input": 417,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-418-is-not-an-error",
+      "id": "status-418-is-an-error",
       "input": 418,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-421-is-not-an-error",
+      "id": "status-421-is-an-error",
       "input": 421,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-422-is-not-an-error",
+      "id": "status-422-is-an-error",
       "input": 422,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-423-is-not-an-error",
+      "id": "status-423-is-an-error",
       "input": 423,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-424-is-not-an-error",
+      "id": "status-424-is-an-error",
       "input": 424,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-425-is-not-an-error",
+      "id": "status-425-is-an-error",
       "input": 425,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-426-is-not-an-error",
+      "id": "status-426-is-an-error",
       "input": 426,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-428-is-not-an-error",
+      "id": "status-428-is-an-error",
       "input": 428,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-429-is-not-an-error",
+      "id": "status-429-is-an-error",
       "input": 429,
-      "expect": false
+      "expect": true
     },
     {
-      "id": "status-431-is-not-an-error",
+      "id": "status-431-is-an-error",
       "input": 431,
-      "expect": false
+      "expect": true
     },
     {
       "id": "status-501-is-an-error",

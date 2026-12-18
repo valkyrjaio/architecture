@@ -1,0 +1,316 @@
+{
+  "operation": "http.message.enum.status-code.is-client-error",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ok-is-not-a-client-error",
+      "input": 200,
+      "expect": false
+    },
+    {
+      "id": "found-is-not-a-client-error",
+      "input": 302,
+      "expect": false
+    },
+    {
+      "id": "bad-request-is-the-first-client-error",
+      "input": 400,
+      "expect": true
+    },
+    {
+      "id": "not-found-is-a-client-error",
+      "input": 404,
+      "expect": true
+    },
+    {
+      "id": "unavailable-for-legal-reasons-is-a-client-error",
+      "input": 451,
+      "expect": true
+    },
+    {
+      "id": "internal-server-error-is-not-a-client-error",
+      "input": 500,
+      "expect": false
+    },
+    {
+      "id": "network-authentication-required-is-not-a-client-error",
+      "input": 511,
+      "expect": false
+    },
+    {
+      "id": "status-100-is-not-a-client-error",
+      "input": 100,
+      "expect": false
+    },
+    {
+      "id": "status-101-is-not-a-client-error",
+      "input": 101,
+      "expect": false
+    },
+    {
+      "id": "status-102-is-not-a-client-error",
+      "input": 102,
+      "expect": false
+    },
+    {
+      "id": "status-103-is-not-a-client-error",
+      "input": 103,
+      "expect": false
+    },
+    {
+      "id": "status-201-is-not-a-client-error",
+      "input": 201,
+      "expect": false
+    },
+    {
+      "id": "status-202-is-not-a-client-error",
+      "input": 202,
+      "expect": false
+    },
+    {
+      "id": "status-203-is-not-a-client-error",
+      "input": 203,
+      "expect": false
+    },
+    {
+      "id": "status-204-is-not-a-client-error",
+      "input": 204,
+      "expect": false
+    },
+    {
+      "id": "status-205-is-not-a-client-error",
+      "input": 205,
+      "expect": false
+    },
+    {
+      "id": "status-206-is-not-a-client-error",
+      "input": 206,
+      "expect": false
+    },
+    {
+      "id": "status-207-is-not-a-client-error",
+      "input": 207,
+      "expect": false
+    },
+    {
+      "id": "status-208-is-not-a-client-error",
+      "input": 208,
+      "expect": false
+    },
+    {
+      "id": "status-226-is-not-a-client-error",
+      "input": 226,
+      "expect": false
+    },
+    {
+      "id": "status-300-is-not-a-client-error",
+      "input": 300,
+      "expect": false
+    },
+    {
+      "id": "status-301-is-not-a-client-error",
+      "input": 301,
+      "expect": false
+    },
+    {
+      "id": "status-303-is-not-a-client-error",
+      "input": 303,
+      "expect": false
+    },
+    {
+      "id": "status-304-is-not-a-client-error",
+      "input": 304,
+      "expect": false
+    },
+    {
+      "id": "status-305-is-not-a-client-error",
+      "input": 305,
+      "expect": false
+    },
+    {
+      "id": "status-307-is-not-a-client-error",
+      "input": 307,
+      "expect": false
+    },
+    {
+      "id": "status-308-is-not-a-client-error",
+      "input": 308,
+      "expect": false
+    },
+    {
+      "id": "status-401-is-a-client-error",
+      "input": 401,
+      "expect": true
+    },
+    {
+      "id": "status-402-is-a-client-error",
+      "input": 402,
+      "expect": true
+    },
+    {
+      "id": "status-403-is-a-client-error",
+      "input": 403,
+      "expect": true
+    },
+    {
+      "id": "status-405-is-a-client-error",
+      "input": 405,
+      "expect": true
+    },
+    {
+      "id": "status-406-is-a-client-error",
+      "input": 406,
+      "expect": true
+    },
+    {
+      "id": "status-407-is-a-client-error",
+      "input": 407,
+      "expect": true
+    },
+    {
+      "id": "status-408-is-a-client-error",
+      "input": 408,
+      "expect": true
+    },
+    {
+      "id": "status-409-is-a-client-error",
+      "input": 409,
+      "expect": true
+    },
+    {
+      "id": "status-410-is-a-client-error",
+      "input": 410,
+      "expect": true
+    },
+    {
+      "id": "status-411-is-a-client-error",
+      "input": 411,
+      "expect": true
+    },
+    {
+      "id": "status-412-is-a-client-error",
+      "input": 412,
+      "expect": true
+    },
+    {
+      "id": "status-413-is-a-client-error",
+      "input": 413,
+      "expect": true
+    },
+    {
+      "id": "status-414-is-a-client-error",
+      "input": 414,
+      "expect": true
+    },
+    {
+      "id": "status-415-is-a-client-error",
+      "input": 415,
+      "expect": true
+    },
+    {
+      "id": "status-416-is-a-client-error",
+      "input": 416,
+      "expect": true
+    },
+    {
+      "id": "status-417-is-a-client-error",
+      "input": 417,
+      "expect": true
+    },
+    {
+      "id": "status-418-is-a-client-error",
+      "input": 418,
+      "expect": true
+    },
+    {
+      "id": "status-421-is-a-client-error",
+      "input": 421,
+      "expect": true
+    },
+    {
+      "id": "status-422-is-a-client-error",
+      "input": 422,
+      "expect": true
+    },
+    {
+      "id": "status-423-is-a-client-error",
+      "input": 423,
+      "expect": true
+    },
+    {
+      "id": "status-424-is-a-client-error",
+      "input": 424,
+      "expect": true
+    },
+    {
+      "id": "status-425-is-a-client-error",
+      "input": 425,
+      "expect": true
+    },
+    {
+      "id": "status-426-is-a-client-error",
+      "input": 426,
+      "expect": true
+    },
+    {
+      "id": "status-428-is-a-client-error",
+      "input": 428,
+      "expect": true
+    },
+    {
+      "id": "status-429-is-a-client-error",
+      "input": 429,
+      "expect": true
+    },
+    {
+      "id": "status-431-is-a-client-error",
+      "input": 431,
+      "expect": true
+    },
+    {
+      "id": "status-501-is-not-a-client-error",
+      "input": 501,
+      "expect": false
+    },
+    {
+      "id": "status-502-is-not-a-client-error",
+      "input": 502,
+      "expect": false
+    },
+    {
+      "id": "status-503-is-not-a-client-error",
+      "input": 503,
+      "expect": false
+    },
+    {
+      "id": "status-504-is-not-a-client-error",
+      "input": 504,
+      "expect": false
+    },
+    {
+      "id": "status-505-is-not-a-client-error",
+      "input": 505,
+      "expect": false
+    },
+    {
+      "id": "status-506-is-not-a-client-error",
+      "input": 506,
+      "expect": false
+    },
+    {
+      "id": "status-507-is-not-a-client-error",
+      "input": 507,
+      "expect": false
+    },
+    {
+      "id": "status-508-is-not-a-client-error",
+      "input": 508,
+      "expect": false
+    },
+    {
+      "id": "status-510-is-not-a-client-error",
+      "input": 510,
+      "expect": false
+    }
+  ]
+}
