@@ -47,7 +47,7 @@ The component is four areas.
 | -------------- | -------------------------------------------------------------- |
 | `Interaction/` | the value types an invocation and its output are made of       |
 | `Routing/`     | the commands, and everything that turns an invocation into one |
-| `Server/`      | the handler that runs an invocation end to end                 |
+| `Server/`      | the handler that runs an invocation, and the built-in commands |
 | `Middleware/`  | one contract per pipeline stage, and the handlers              |
 
 An invocation's input and the output written back are both values, so they sit
@@ -335,6 +335,31 @@ wants to.
 **The help and version commands carry a configurable name**, as do the built-in
 options, so an application renames one it conflicts with. The two listing
 commands take their names from a constant and are not renameable.
+
+### Commands that read another protocol
+
+Cli also ships the commands that read another protocol, such as `http:list`,
+which lists the HTTP routes. These commands live in Cli, in `Server/Command/`,
+and never in the protocol they read.
+
+**Such a command boots a fresh application for the protocol it reads.** It
+reads the protocol's config from the Cli config contract for that protocol,
+boots the protocol's application with its own container, and reads what it needs
+from that container. Cli never registers another protocol's components in its
+own application. The contracts and the boot are in
+[`APPLICATION.md`](../application/APPLICATION.md#cli-boots-another-protocols-application).
+
+| Command     | Reads                     | Config contract         |
+| ----------- | ------------------------- | ----------------------- |
+| `http:list` | the HTTP route collection | `CliHttpConfigContract` |
+
+**Cli lists Http, Grpc and Queue as optional dependencies.** An application that
+runs no command reading a protocol needs nothing from that protocol. No protocol
+imports anything from Cli.
+
+Warning: a command for a protocol that the Cli config does not configure writes
+an error and ends with the error exit code. A route list is a literal, so it
+cannot register the command only when the config holds the contract.
 
 ---
 

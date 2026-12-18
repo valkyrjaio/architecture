@@ -27,12 +27,12 @@ is handed what it needs and never reaches upward.
 
 | Subcomponent | Holds                                                   |
 | ------------ | ------------------------------------------------------- |
-| `Kernel`     | the application itself, and the child application       |
+| `Kernel`     | the applications, one per protocol, and the children    |
 | `Entry`      | the entry points, one per protocol and per runtime      |
 | `Data`       | the config contracts, and their default implementations |
 | `Directory`  | the resolver for a path inside the project              |
 | `Constant`   | the framework's own version and identity values         |
-| `Provider`   | the component provider contract                         |
+| `Provider`   | the component provider contracts                        |
 | `Throwable`  | the component's throwable contract and its exceptions   |
 
 ---
@@ -43,11 +43,15 @@ Every class a port builds, where it sits, and what it does.
 
 | Class                                                              | Is                                                         |
 | ------------------------------------------------------------------ | ---------------------------------------------------------- |
-| `Kernel/Contract/ApplicationContract`                              | the application contract                                   |
-| `Kernel/<Framework>`                                               | the application, named for the framework                   |
-| `Kernel/ChildApplication`                                          | the application scoped to one unit of work                 |
+| `Kernel/Contract/ApplicationContract`                              | the shared application contract                            |
+| `Kernel/Contract/<Protocol>ApplicationContract`                    | one per protocol, extending the shared contract            |
+| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework            |
+| `Kernel/<Protocol><Framework>`                                     | one application per protocol                               |
+| `Kernel/Abstract/ChildApplication`                                 | the shared child application                               |
+| `Kernel/<Protocol>ChildApplication`                                | one child per protocol that runs in worker mode            |
 | `Data/Contract/ConfigContract`                                     | the config contract every application implements           |
 | `Data/Contract/<Protocol>ConfigContract`                           | one per protocol an application may run                    |
+| `Data/Contract/Cli<Protocol>ConfigContract`                        | one per protocol that Cli can boot to read                 |
 | `Data/<Framework>Config`                                           | the config a port ships, where the application writes none |
 | `Data/<Protocol>Config`                                            | one per protocol, on the same footing                      |
 | `Directory/Directory`                                              | resolves a path inside the project                         |
@@ -56,6 +60,7 @@ Every class a port builds, where it sits, and what it does.
 | `Entry/<Protocol>`                                                 | one entry point per protocol                               |
 | `Entry/<Runtime>/<Runtime><Protocol>`                              | one per runtime that needs its own server                  |
 | `Provider/Contract/ComponentProviderContract`                      | the contract every component aggregator implements         |
+| `Provider/Contract/<Protocol>ComponentProviderContract`            | one per protocol, extending the shared contract            |
 | `Provider/<Protocol>ApplicationComponentProvider`                  | the components one protocol's application needs            |
 | `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                         |
 | `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                  |
@@ -89,16 +94,20 @@ look.
 
 ### One component provider per protocol
 
-A port ships an aggregator for each shape of application it supports: one for
-the protocol alone, and one per combination an application runs together. Each
-names the components that shape needs, so an application names one provider
-rather than listing components itself.
+A port ships one aggregator for each protocol. Each aggregator names the
+components that protocol's application needs, so an application names one
+provider rather than listing components itself.
+
+A port ships no aggregator for a combination of protocols. An application runs
+one protocol, and Cli reads another protocol by booting it
+([Cli boots another protocol's application](#cli-boots-another-protocols-application)).
 
 ### Order
 
 | In                          | The order is                                      |
 | --------------------------- | ------------------------------------------------- |
 | the config contracts        | the application's own, then one per protocol      |
+| the application contracts   | the shared one, then one per protocol             |
 | the entry points            | the abstract, the protocols, then the runtimes    |
 | a provider's component list | the components it depends on, in dependency order |
 | the throwables              | the contract, then the two bases                  |
@@ -201,6 +210,40 @@ A **component provider** declares what a component contributes. It names the
 component providers it depends on, and then the providers it adds for each kind:
 container bindings, event listeners, and the routes for each protocol.
 
+### Each protocol has its own component provider contract
+
+The shared `ComponentProviderContract` declares the three operations that every
+component has:
+
+| Operation               | Returns                                           |
+| ----------------------- | ------------------------------------------------- |
+| `getComponentProviders` | the component providers this component depends on |
+| `getContainerProviders` | the component's service providers                 |
+| `getEventProviders`     | the component's listener providers                |
+
+Each protocol gets its own contract, which extends the shared one and adds one
+operation:
+
+| Contract                         | Adds                |
+| -------------------------------- | ------------------- |
+| `HttpComponentProviderContract`  | `getHttpProviders`  |
+| `CliComponentProviderContract`   | `getCliProviders`   |
+| `GrpcComponentProviderContract`  | `getGrpcProviders`  |
+| `QueueComponentProviderContract` | `getQueueProviders` |
+
+**A component implements only the protocol contracts it supports.** A component
+that declares HTTP routes implements the HTTP contract. A component that
+declares no routes implements the shared contract alone. No component returns an
+empty list for a protocol it does not serve.
+
+Every operation takes the shared `ApplicationContract`, so a provider that varies
+by environment reads the environment from it.
+
+A protocol application collects its own routes from the providers that implement
+its contract, and passes over every other provider. So a component provider that
+an application lists for another protocol's routes registers its bindings and its
+listeners, and nothing reads its routes.
+
 The framework walks that tree from the config, depth first and post-order: a
 provider's whole dependency subtree registers before the provider itself, so
 anything a provider depends on is already registered when it runs.
@@ -225,7 +268,13 @@ Each list is a literal with no conditional logic, for that same reason
 
 ## The application surface
 
-Every port declares these on the application, with no addition and no omission:
+The application has two layers: a thin shared contract, and one contract per
+protocol.
+
+### The shared application
+
+Every port declares these on the shared `ApplicationContract`, with no addition
+and no omission:
 
 | Operation                  | Answers                                          |
 | -------------------------- | ------------------------------------------------ |
@@ -233,15 +282,55 @@ Every port declares these on the application, with no addition and no omission:
 | `getProviders`             | every component provider collected from the tree |
 | `getContainerProviders`    | the service providers collected from the tree    |
 | `getEventProviders`        | the listener providers collected from the tree   |
-| `getHttpProviders`         | the HTTP route providers collected from the tree |
-| `getCliProviders`          | the CLI route providers collected from the tree  |
 | `publishProviderCallbacks` | run the config's publish callbacks               |
 | `getEnvironment`           | which environment this is                        |
 | `getDebugMode`             | whether debug mode is on                         |
 | `getVersion`               | the application's version                        |
 
-A port adds one reader per protocol it supports, named for that protocol. A port
-with gRPC adds the gRPC one; a port without it does not.
+The shared contract has no protocol reader. A component that needs only the
+container, the environment or the debug mode depends on the shared contract.
+
+### One application per protocol
+
+Each protocol gets its own application contract. It extends the shared contract
+and adds the one reader for its routes:
+
+| Contract                   | Adds                | Answers                                           |
+| -------------------------- | ------------------- | ------------------------------------------------- |
+| `HttpApplicationContract`  | `getHttpProviders`  | the HTTP route providers collected from the tree  |
+| `CliApplicationContract`   | `getCliProviders`   | the CLI route providers collected from the tree   |
+| `GrpcApplicationContract`  | `getGrpcProviders`  | the gRPC route providers collected from the tree  |
+| `QueueApplicationContract` | `getQueueProviders` | the queue route providers collected from the tree |
+
+A port declares one application contract per protocol it supports, and none for
+a protocol it does not have.
+
+**The reader collects from the providers that implement the protocol's own
+component provider contract.** The HTTP application asks each collected
+component provider whether it implements `HttpComponentProviderContract`, and
+reads `getHttpProviders` from the ones that do.
+
+**Each protocol's routing reads its own application.** The routing service
+provider for HTTP resolves `HttpApplicationContract` from the container, and
+never the shared contract. The boot binds the application under the shared
+contract and under the protocol's contract, so both resolve to the same object.
+
+The shared logic lives in `Kernel/Abstract/<Framework>`: the walk, the
+collection of service and listener providers, the callbacks and the config
+readers. Each protocol application extends it and adds its reader. A port that
+composes instead of inheriting gives each protocol application the shared one as
+a field (see [How each port expresses it](#how-each-port-expresses-it)).
+
+### Each entry builds its own protocol's application
+
+The boot in `Entry/Abstract/App` stays shared. It builds the container, binds
+the config, runs the callbacks and loads the container data. **Only the step
+that constructs the application moves to the protocol entries.** Each protocol
+entry constructs its own protocol's application, so `Entry/Http` boots an
+`Http<Framework>`, and `Entry/Cli` boots a `Cli<Framework>`.
+
+An entry for a runtime extends the protocol's worker base, so it inherits the
+protocol's application with no code of its own.
 
 ---
 
@@ -294,6 +383,82 @@ same way a child container does.
 The boot happens once, in the parent. Each unit of work then gets a child, and
 nothing it registers reaches the parent. See
 [`CONTAINER.md`](../container/CONTAINER.md).
+
+**A child exists for each protocol that runs in worker mode**: HTTP, gRPC, and
+the queue entries that need a server to receive a delivery. Each one implements
+its protocol's application contract, answers `getContainer` with the child
+container, and forwards every other operation to its parent. Its parent is an
+application of the same protocol, so the forwarded reader is always there.
+
+The shared forwarding lives in `Kernel/Abstract/ChildApplication`, and each
+protocol child adds its reader. A port that composes instead of inheriting may
+write the forwarding out in each child.
+
+**Cli has no child.** A Cli process runs one command and exits, so it never runs
+in worker mode.
+
+---
+
+## Cli boots another protocol's application
+
+A command that reads another protocol's routes, such as the HTTP route list,
+belongs to Cli. **Cli reads that protocol by booting a fresh application for
+it**, with its own container. Cli never registers another protocol's components
+in its own application.
+
+Cli learns how to boot each protocol from a config contract:
+
+| Contract                 | Property      | Holds                                       |
+| ------------------------ | ------------- | ------------------------------------------- |
+| `CliHttpConfigContract`  | `httpConfig`  | the HTTP config to boot the HTTP app with   |
+| `CliGrpcConfigContract`  | `grpcConfig`  | the gRPC config to boot the gRPC app with   |
+| `CliQueueConfigContract` | `queueConfig` | the queue config to boot the queue app with |
+
+An application's Cli config implements the contract for each protocol it wants
+Cli to read. Cli's service provider binds each contract the config implements,
+the same way every component binds its config
+([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+
+A command that reads HTTP resolves `CliHttpConfigContract`, and boots the HTTP
+application from `httpConfig` through the HTTP entry's application step. That
+step builds a new container and binds the HTTP config in it. It skips the
+process-wide steps of `start`, so the Cli process keeps its own throwable
+handler, its own base directory and its own start time. The command then reads
+what it needs from the HTTP application's container.
+
+**A command for a protocol that the config does not configure fails.** It
+writes an error and ends with the error exit code, because a literal route list
+cannot register a command only when the config holds the contract.
+
+**Cli lists HTTP, gRPC and Queue as optional dependencies.** An application
+that never runs a command reading HTTP needs no HTTP component. No protocol
+depends on Cli, so HTTP, gRPC and Queue import nothing from Cli.
+
+---
+
+## How each port expresses it
+
+[`PORTS.md`](../../convention/PORTS.md) requires every port to express a shape
+before it is settled. This shape needs three things: a contract that extends a
+contract, a check of whether a value implements a contract, and a field that
+holds a config of another protocol.
+
+| Port       | Protocol application                                                                  | Protocol check                      |
+| ---------- | ------------------------------------------------------------------------------------- | ----------------------------------- |
+| PHP        | an interface extends `ApplicationContract`; the class extends `Abstract\<Framework>`  | `instanceof`                        |
+| Java       | an interface extends `ApplicationContract`; the class extends `abstract_.<Framework>` | `instanceof` with a pattern         |
+| TypeScript | an interface extends `ApplicationContract`; the class extends the abstract class      | a type guard on the protocol getter |
+| Go         | an interface embeds `ApplicationContract`; the struct embeds the shared struct        | a type assertion                    |
+
+**Go composes.** Go has one shared application struct, which every protocol
+application embeds. The generic entry boots the shared struct, and each protocol
+entry wraps it in its own protocol struct before the boot binds it. The shared
+entry is typed by the shared contract, and the protocol reader sits on the
+protocol contract only.
+
+**TypeScript has no interface at run time.** A TypeScript type guard checks the
+protocol getter on the provider, so a provider implements a protocol contract by
+declaring the getter.
 
 ---
 

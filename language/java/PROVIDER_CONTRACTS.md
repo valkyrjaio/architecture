@@ -15,7 +15,8 @@ Java provider contracts differ from PHP in several important ways:
 ### Java Works Without Cache
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
-reflection, no string lookup, no registry needed:
+reflection, no string lookup, no registry needed. The HTTP application collects HTTP route providers only from the
+component providers that implement `HttpComponentProviderContract`:
 
 ```java
 // framework bootstrap — direct method calls, no cache needed
@@ -25,7 +26,10 @@ for (ComponentProviderContract component : componentProviders) {
             container.bind(entry.getKey(), entry.getValue()); // direct call ✅
         }
     }
-    for (HttpRouteProviderContract provider : component.getHttpProviders(app)) {
+    if (!(component instanceof HttpComponentProviderContract httpComponent)) {
+        continue; // the component serves no HTTP routes
+    }
+    for (HttpRouteProviderContract provider : httpComponent.getHttpProviders(app)) {
         for (RouteContract route : provider.getRoutes()) { // direct call ✅
             router.register(route);
         }
@@ -48,10 +52,8 @@ expression — Sindri reads `ObjectCreationExpr.type` to extract the provider cl
 package io.valkyrja.application.provider.contract;
 
 import io.valkyrja.application.kernel.contract.ApplicationContract;
-import io.valkyrja.cli.routing.provider.contract.CliRouteProviderContract;
 import io.valkyrja.container.provider.contract.ServiceProviderContract;
 import io.valkyrja.event.provider.contract.ListenerProviderContract;
-import io.valkyrja.http.routing.provider.contract.HttpRouteProviderContract;
 
 import java.util.List;
 
@@ -77,12 +79,23 @@ public interface ComponentProviderContract {
      * Must return a simple List.of() literal — no conditional logic.
      */
     List<ListenerProviderContract> getEventProviders(ApplicationContract app);
+}
+```
 
-    /**
-     * Get the component's CLI route providers.
-     * Must return a simple List.of() literal — no conditional logic.
-     */
-    List<CliRouteProviderContract> getCliProviders(ApplicationContract app);
+Each protocol has its own contract in the same package. The protocol contract extends `ComponentProviderContract` and
+adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
+have the same shape as the HTTP contract:
+
+```java
+// package: io.valkyrja.application.provider.contract
+package io.valkyrja.application.provider.contract;
+
+import io.valkyrja.application.kernel.contract.ApplicationContract;
+import io.valkyrja.http.routing.provider.contract.HttpRouteProviderContract;
+
+import java.util.List;
+
+public interface HttpComponentProviderContract extends ComponentProviderContract {
 
     /**
      * Get the component's HTTP route providers.
@@ -92,6 +105,9 @@ public interface ComponentProviderContract {
 }
 ```
 
+A component implements only the protocol contracts for which it returns routes. A component with no routes implements
+`ComponentProviderContract` alone.
+
 ### HttpComponentProvider Implementation
 
 ```java
@@ -99,14 +115,14 @@ package io.valkyrja.http.provider;
 
 import io.valkyrja.application.kernel.contract.ApplicationContract;
 import io.valkyrja.application.provider.contract.ComponentProviderContract;
-import io.valkyrja.cli.routing.provider.contract.CliRouteProviderContract;
+import io.valkyrja.application.provider.contract.HttpComponentProviderContract;
 import io.valkyrja.container.provider.contract.ServiceProviderContract;
 import io.valkyrja.event.provider.contract.ListenerProviderContract;
 import io.valkyrja.http.routing.provider.contract.HttpRouteProviderContract;
 
 import java.util.List;
 
-public class HttpComponentProvider implements ComponentProviderContract {
+public class HttpComponentProvider implements HttpComponentProviderContract {
 
     @Override
     public List<ComponentProviderContract> getComponentProviders(ApplicationContract app) {
@@ -129,11 +145,6 @@ public class HttpComponentProvider implements ComponentProviderContract {
         return List.of(
                 new HttpEventProvider()
         );
-    }
-
-    @Override
-    public List<CliRouteProviderContract> getCliProviders(ApplicationContract app) {
-        return List.of();
     }
 
     @Override

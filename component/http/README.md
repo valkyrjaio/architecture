@@ -170,11 +170,12 @@ A `Route` and a `DynamicRoute` take the same arguments the marker takes:
 
 ### Listing the providers
 
-The application's component provider returns the route providers from
-`getHttpProviders`, and the application's config lists the component provider.
+The application's component provider implements `HttpComponentProviderContract`
+and returns the route providers from `getHttpProviders`. The application's
+config lists the component provider.
 
 ```text
-class AppComponentProvider implements ComponentProviderContract {
+class AppComponentProvider implements HttpComponentProviderContract {
 
     getHttpProviders(app) {
         return [new UserRouteProvider()]
@@ -184,7 +185,7 @@ class AppComponentProvider implements ComponentProviderContract {
         return [new UserServiceProvider()]
     }
 
-    // ...one method per kind of provider, each returning a list
+    // ...the component and event operations, each returning a list
 }
 ```
 

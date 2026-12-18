@@ -134,12 +134,17 @@ export interface ComponentProviderContract {
     getContainerProviders(app: ApplicationContract): ServiceProviderContract[]
 
     getEventProviders(app: ApplicationContract): ListenerProviderContract[]
+}
 
-    getCliProviders(app: ApplicationContract): CliRouteProviderContract[]
-
+export interface HttpComponentProviderContract extends ComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 ```
+
+`CliComponentProviderContract`, `GrpcComponentProviderContract`, and
+`QueueComponentProviderContract` have the same shape, and each adds the getter
+for its protocol. A component implements only the protocol contracts for which
+it returns routes.
 
 ### ServiceProviderContract
 
@@ -202,9 +207,12 @@ them and calls their methods directly at runtime:
 
 ```typescript
 // framework bootstrap — walk the tree, no cache, no string lookup
-for (const provider of component.getHttpProviders(app)) {
-    for (const route of provider.getRoutes()) {
-        router.register(route)
+// a type guard on getHttpProviders passes over a component with no HTTP routes
+if (isHttpComponentProvider(component)) {
+    for (const provider of component.getHttpProviders(app)) {
+        for (const route of provider.getRoutes()) {
+            router.register(route)
+        }
     }
 }
 ```

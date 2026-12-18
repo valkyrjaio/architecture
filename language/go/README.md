@@ -144,10 +144,19 @@ return NewRouter(c.GetSingleton(EventDispatcherClass).(EventDispatcherContract))
 type ComponentProviderContract interface {
 GetContainerProviders(app ApplicationContract) []ServiceProviderContract
 GetEventProviders(app ApplicationContract) []ListenerProviderContract
-GetCliProviders(app ApplicationContract) []CliRouteProviderContract
+}
+
+type HttpComponentProviderContract interface {
+ComponentProviderContract
 GetHttpProviders(app ApplicationContract) []HttpRouteProviderContract
 }
 ```
+
+`CliComponentProviderContract`, `GrpcComponentProviderContract`, and
+`QueueComponentProviderContract` embed `ComponentProviderContract` the same way,
+and each adds the getter for its protocol. A component implements only the
+protocol contracts for which it returns routes. The framework checks each
+component with a type assertion.
 
 ### ServiceProviderContract
 

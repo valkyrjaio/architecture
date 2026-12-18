@@ -57,8 +57,10 @@ class GreeterController {
 
 ### Declaring methods in a provider
 
-A route provider returns the classes to scan and any prebuilt route, and the
-application lists that provider in its config
+A route provider returns the classes to scan and any prebuilt route. A
+component provider that implements `GrpcComponentProviderContract` returns the
+route provider from `getGrpcProviders`, and the application lists that
+component provider in its config
 ([`PROVIDERS.md`](https://github.com/valkyrjaio/architecture/blob/26.x/convention/PROVIDERS.md)).
 The component discovers nothing on its own.
 

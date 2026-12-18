@@ -6,7 +6,7 @@ PHP provider contracts previously used static methods with `::class` string refe
 returning provider instances directly, aligning with all other Valkyrja language ports:
 
 - `new X()` used in array literals — PHP-Parser's `Expr\New_` AST node carries the class name directly
-- Instance methods on `ComponentProviderContract` — the framework instantiates providers and calls methods directly
+- Instance methods on `ComponentProviderContract` and each protocol contract that extends it — the framework instantiates providers and calls methods directly
 - `publishers()` is an instance method returning a map of binding key to static callable reference
 - `#[Handler]` on annotated controller methods, and `#[ListenerHandler]` on annotated listener methods — build
   tool reads attribute argument from AST
@@ -15,7 +15,8 @@ returning provider instances directly, aligning with all other Valkyrja language
 ### PHP Works Without Cache
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
-string lookup, no registry needed:
+string lookup, no registry needed. The HTTP application collects HTTP route providers only from the component providers
+that implement `HttpComponentProviderContract`:
 
 ```php
 // framework bootstrap — direct method calls, no cache needed
@@ -24,6 +25,9 @@ foreach ($app->getProviders() as $component) {
         foreach ($provider->publishers() as $key => $callback) {
             $container->bind($key, $callback); // direct call ✅
         }
+    }
+    if (! $component instanceof HttpComponentProviderContract) {
+        continue; // the component serves no HTTP routes
     }
     foreach ($component->getHttpProviders($app) as $provider) {
         foreach ($provider->getRoutes() as $route) { // direct call ✅
@@ -49,10 +53,8 @@ Sindri reads `Expr\New_.class` (a `Name` node) to extract the provider class nam
 namespace Valkyrja\Application\Provider\Contract;
 
 use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Cli\Routing\Provider\Contract\CliRouteProviderContract;
 use Valkyrja\Container\Provider\Contract\ServiceProviderContract;
 use Valkyrja\Event\Provider\Contract\ListenerProviderContract;
-use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
 
 interface ComponentProviderContract
 {
@@ -82,15 +84,22 @@ interface ComponentProviderContract
      * @return array<ListenerProviderContract>
      */
     public function getEventProviders(ApplicationContract $app): array;
+}
+```
 
-    /**
-     * Get the component's CLI route providers.
-     * Must return a simple array literal — no conditional logic.
-     *
-     * @return array<CliRouteProviderContract>
-     */
-    public function getCliProviders(ApplicationContract $app): array;
+Each protocol has its own contract in the same namespace. The protocol contract extends `ComponentProviderContract` and
+adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
+have the same shape as the HTTP contract:
 
+```php
+// package: Valkyrja\Application\Provider\Contract
+namespace Valkyrja\Application\Provider\Contract;
+
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
+use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
+
+interface HttpComponentProviderContract extends ComponentProviderContract
+{
     /**
      * Get the component's HTTP route providers.
      * Must return a simple array literal — no conditional logic.
@@ -101,19 +110,21 @@ interface ComponentProviderContract
 }
 ```
 
+A component implements only the protocol contracts for which it returns routes. A component with no routes implements
+`ComponentProviderContract` alone.
+
 ### HttpComponentProvider Implementation
 
 ```php
 namespace Valkyrja\Http\Provider;
 
 use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Application\Provider\Contract\ComponentProviderContract;
-use Valkyrja\Cli\Routing\Provider\Contract\CliRouteProviderContract;
+use Valkyrja\Application\Provider\Contract\HttpComponentProviderContract;
 use Valkyrja\Container\Provider\Contract\ServiceProviderContract;
 use Valkyrja\Event\Provider\Contract\ListenerProviderContract;
 use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
 
-class HttpComponentProvider implements ComponentProviderContract
+class HttpComponentProvider implements HttpComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
@@ -136,11 +147,6 @@ class HttpComponentProvider implements ComponentProviderContract
         return [
             new HttpEventProvider(),
         ];
-    }
-
-    public function getCliProviders(ApplicationContract $app): array
-    {
-        return [];
     }
 
     public function getHttpProviders(ApplicationContract $app): array

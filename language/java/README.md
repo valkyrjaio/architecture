@@ -103,12 +103,17 @@ public interface ComponentProviderContract {
     List<ServiceProviderContract> getContainerProviders(ApplicationContract app);
 
     List<ListenerProviderContract> getEventProviders(ApplicationContract app);
+}
 
-    List<CliRouteProviderContract> getCliProviders(ApplicationContract app);
-
+public interface HttpComponentProviderContract extends ComponentProviderContract {
     List<HttpRouteProviderContract> getHttpProviders(ApplicationContract app);
 }
 ```
+
+`CliComponentProviderContract`, `GrpcComponentProviderContract`, and
+`QueueComponentProviderContract` have the same shape, and each adds the getter
+for its protocol. A component implements only the protocol contracts for which
+it returns routes.
 
 ### ServiceProviderContract
 

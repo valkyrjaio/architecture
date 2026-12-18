@@ -15,21 +15,29 @@ Go provider contracts differ from PHP/Java in several important ways:
 ### Go Works Without Cache
 
 Go interface methods are called directly on provider structs at runtime — no reflection, no string lookup, no registry
-needed. The framework traverses the provider tree by direct method calls:
+needed. The framework traverses the provider tree by direct method calls. The HTTP application collects HTTP route
+providers only from the component providers that implement `HttpComponentProviderContract`, which a type assertion
+checks:
 
 ```go
 // framework bootstrap — direct method calls, no cache needed
 for _, componentProvider := range componentProviders {
-for _, HttpProvider := range componentProvider.GetHttpProviders(app) {
-for _, route := range HttpProvider.GetRoutes() {  // direct method call ✅
-router.Register(route)
-}
-}
-for _, ServiceProvider := range componentProvider.GetContainerProviders(app) {
-for key, publisher := range ServiceProvider.Publishers() {
-container.Bind(key, publisher) // direct function call ✅
-}
-}
+	for _, serviceProvider := range componentProvider.GetContainerProviders(app) {
+		for key, publisher := range serviceProvider.Publishers() {
+			container.Bind(key, publisher) // direct function call ✅
+		}
+	}
+
+	httpComponentProvider, ok := componentProvider.(HttpComponentProviderContract)
+	if !ok {
+		continue // the component serves no HTTP routes
+	}
+
+	for _, httpProvider := range httpComponentProvider.GetHttpProviders(app) {
+		for _, route := range httpProvider.GetRoutes() { // direct method call ✅
+			router.Register(route)
+		}
+	}
 }
 ```
 
@@ -62,14 +70,33 @@ type ComponentProviderContract interface {
 
 	// GetEventProviders returns the component's event listener providers.
 	GetEventProviders(app appContract.ApplicationContract) []ListenerProviderContract
-
-	// GetCliProviders returns the component's CLI route providers.
-	GetCliProviders(app appContract.ApplicationContract) []CliRouteProviderContract
-
-	// GetHttpProviders returns the component's HTTP route providers.
-	GetHttpProviders(app appContract.ApplicationContract) []HttpRouteProviderContract
 }
 ```
+
+Each protocol has its own contract in the same package. The protocol contract embeds `ComponentProviderContract` and
+adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
+have the same shape as the HTTP contract:
+
+```go
+// package: github.com/valkyrjaio/valkyrja-go/vN/application/provider/contract
+package contract
+
+import (
+	appContract "github.com/valkyrjaio/valkyrja-go/vN/application/kernel/contract"
+	httpContract "github.com/valkyrjaio/valkyrja-go/vN/http/routing/provider/contract"
+)
+
+// HttpComponentProviderContract defines a component provider that declares HTTP routes.
+type HttpComponentProviderContract interface {
+	ComponentProviderContract
+
+	// GetHttpProviders returns the component's HTTP route providers.
+	GetHttpProviders(app appContract.ApplicationContract) []httpContract.HttpRouteProviderContract
+}
+```
+
+A component implements only the protocol contracts for which it returns routes. A component with no routes implements
+`ComponentProviderContract` alone.
 
 ### HttpComponentProvider Implementation
 
@@ -78,7 +105,6 @@ package provider
 
 import (
 	appContract "github.com/valkyrjaio/valkyrja-go/vN/application/kernel/contract"
-	cliContract "github.com/valkyrjaio/valkyrja-go/vN/cli/routing/provider/contract"
 	ctnContract "github.com/valkyrjaio/valkyrja-go/vN/container/provider/contract"
 	evtContract "github.com/valkyrjaio/valkyrja-go/vN/event/provider/contract"
 	httpContract "github.com/valkyrjaio/valkyrja-go/vN/http/routing/provider/contract"
@@ -110,12 +136,6 @@ func (p *HttpComponentProvider) GetEventProviders(
 	return []evtContract.ListenerProviderContract{
 		&HttpEventProvider{},
 	}
-}
-
-func (p *HttpComponentProvider) GetCliProviders(
-	app appContract.ApplicationContract,
-) []cliContract.CliRouteProviderContract {
-	return []cliContract.CliRouteProviderContract{}
 }
 
 func (p *HttpComponentProvider) GetHttpProviders(

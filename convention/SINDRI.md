@@ -83,6 +83,25 @@ reading, because the tool will not tell you.
 registered there reaches the uncached run only. See
 [`DATA_CACHE.md`](DATA_CACHE.md).
 
+### The tool reads a protocol's routes where the application does
+
+**The tool reads a protocol's route list only from a provider that implements
+that protocol's component provider contract.** It reads `getHttpProviders` from
+a provider whose class implements `HttpComponentProviderContract`, and from no
+other. This is the same test the protocol's application makes at run time
+([`APPLICATION.md`](../component/application/APPLICATION.md#each-protocol-has-its-own-component-provider-contract)),
+so the cached and uncached paths collect the same routes.
+
+The tool decides that a class implements the contract from the class
+declaration: the interfaces the class names, the interfaces its parents name,
+and every interface those interfaces extend. A method of the right name on a
+class that does not implement the contract is not a route list.
+
+**A config for one protocol yields that protocol's routing data.** A Cli config
+that holds the HTTP config for `http:list` does not make the tool write HTTP
+routing data for the Cli application. Run the tool on the HTTP config to cache
+the HTTP application that Cli boots.
+
 ---
 
 ## How a port reads source

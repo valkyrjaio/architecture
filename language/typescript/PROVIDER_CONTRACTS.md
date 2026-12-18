@@ -14,15 +14,27 @@ TypeScript provider contracts differ from PHP/Java in several important ways:
 ### TypeScript Works Without Cache
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
-string lookup, no registry needed:
+string lookup, no registry needed. The HTTP application collects HTTP route providers only from the component providers
+that implement `HttpComponentProviderContract`. TypeScript has no interface at run time, so a type guard checks for the
+protocol getter:
 
 ```typescript
+// a component provider implements HttpComponentProviderContract when it declares the getter
+function isHttpComponentProvider(
+    component: ComponentProviderContract,
+): component is HttpComponentProviderContract {
+    return 'getHttpProviders' in component
+}
+
 // framework bootstrap — direct method calls, no cache needed
 for (const component of componentProviders) {
     for (const provider of component.getContainerProviders(app)) { // already an instance ✅
         for (const [key, callback] of Object.entries(provider.publishers())) {
             container.bind(key, callback) // direct call ✅
         }
+    }
+    if (!isHttpComponentProvider(component)) {
+        continue // the component serves no HTTP routes
     }
     for (const provider of component.getHttpProviders(app)) { // already an instance ✅
         for (const route of provider.getRoutes()) { // direct method call ✅
@@ -70,8 +82,6 @@ be a `new X()` expression — Sindri reads `NewExpression.expression` to extract
 import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
 import type {ServiceProviderContract} from '@valkyrja/container/provider/contract'
 import type {ListenerProviderContract} from '@valkyrja/event/provider/contract'
-import type {CliRouteProviderContract} from '@valkyrja/cli/routing/provider/contract'
-import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
 
 /**
  * Defines what a component provider must implement.
@@ -85,24 +95,40 @@ export interface ComponentProviderContract {
     getContainerProviders(app: ApplicationContract): ServiceProviderContract[]
 
     getEventProviders(app: ApplicationContract): ListenerProviderContract[]
+}
+```
 
-    getCliProviders(app: ApplicationContract): CliRouteProviderContract[]
+Each protocol has its own contract in the same module. The protocol contract extends `ComponentProviderContract` and
+adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
+have the same shape as the HTTP contract:
 
+```typescript
+// package: @valkyrja/application/provider/contract
+import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
+import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
+
+export interface HttpComponentProviderContract extends ComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 ```
+
+A component implements only the protocol contracts for which it returns routes. A component with no routes implements
+`ComponentProviderContract` alone.
 
 ### HttpComponentProvider Implementation
 
 ```typescript
 import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
+import type {
+    ComponentProviderContract,
+    HttpComponentProviderContract,
+} from '@valkyrja/application/provider/contract'
 import {HttpContainerProvider} from './HttpContainerProvider'
 import {HttpMiddlewareProvider} from './HttpMiddlewareProvider'
 import {HttpEventProvider} from './HttpEventProvider'
 import {HttpRouteProvider} from './HttpRouteProvider'
 
-export class HttpComponentProvider implements ComponentProviderContract {
+export class HttpComponentProvider implements HttpComponentProviderContract {
 
     getComponentProviders(app: ApplicationContract): ComponentProviderContract[] {
         return [
@@ -122,10 +148,6 @@ export class HttpComponentProvider implements ComponentProviderContract {
         return [
             new HttpEventProvider(),
         ]
-    }
-
-    getCliProviders(app: ApplicationContract): CliRouteProviderContract[] {
-        return []
     }
 
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[] {

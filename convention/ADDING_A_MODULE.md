@@ -130,14 +130,22 @@ Two provider kinds, following the existing pairs:
   otherwise per-route middleware in stages 6 and 7 silently never fires.
 - **Component providers** group the service providers and declare the module's route providers.
 
-### Provider aggregation (the invasive part)
+### Provider aggregation
 
-Route providers are aggregated by the application. Adding a new module means adding a `get<Module>
-Providers` method to the shared `ComponentProviderContract` and `ApplicationContract`, a backing field
+Route providers are aggregated by the module's own application. A new module adds, in the
+Application component:
 
-- method in the kernel, a delegating override in the child application, and — because these are
-  abstract to keep every provider explicit — a `return []` in **every** existing implementor. It is
-  mechanical but wide; do it in one pass and compile to confirm.
+- a `<Module>ApplicationContract` that extends the shared `ApplicationContract` and adds
+  `get<Module>Providers`;
+- a `<Module>ComponentProviderContract` that extends the shared `ComponentProviderContract` and adds
+  the same operation;
+- a `<Module><Framework>` application that extends the shared application and collects the operation
+  from the component providers that implement the module's contract;
+- a `<Module>ChildApplication`, where the module runs in worker mode.
+
+No existing contract and no existing component provider changes. A component implements the
+module's contract only when it declares the module's routes. See
+[`APPLICATION.md`](../component/application/APPLICATION.md#the-application-surface).
 
 ### Application entry
 
@@ -194,7 +202,7 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Registration: attributes + collector + route-provider contract.
 - [ ] Config + contract; published by the module's service provider.
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
-- [ ] `get<Module>Providers` across the shared contracts, kernel, child app, and every implementor.
+- [ ] The module's application contract, component provider contract, application and child application.
 - [ ] Single-shot + worker-base application entry.
 - [ ] Adapter(s) in separate entry module(s).
 - [ ] Tests mirroring the source tree at 100% coverage, including end-to-end wiring.

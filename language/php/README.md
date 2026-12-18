@@ -233,7 +233,7 @@ name and pattern.
 
 **Reference:** `DATA_CACHE.md`
 
-### Implement ComponentProviderContract
+### Implement ComponentProviderContract and the protocol contracts
 
 ```php
 interface ComponentProviderContract
@@ -248,15 +248,22 @@ interface ComponentProviderContract
     public function getComponentProviders(ApplicationContract $app): array;
     public function getContainerProviders(ApplicationContract $app): array;
     public function getEventProviders(ApplicationContract $app): array;
-    public function getCliProviders(ApplicationContract $app): array;
+}
+
+interface HttpComponentProviderContract extends ComponentProviderContract
+{
     public function getHttpProviders(ApplicationContract $app): array;
 }
 ```
 
+`CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract` have the same
+shape, and each adds the getter for its protocol. A component implements only the protocol contracts for which it
+returns routes.
+
 Example implementation:
 
 ```php
-class HttpComponentProvider implements ComponentProviderContract
+class HttpComponentProvider implements HttpComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
@@ -277,11 +284,6 @@ class HttpComponentProvider implements ComponentProviderContract
     public function getEventProviders(ApplicationContract $app): array
     {
         return [new HttpListenersProvider()];
-    }
-
-    public function getCliProviders(ApplicationContract $app): array
-    {
-        return [];
     }
 
     public function getHttpProviders(ApplicationContract $app): array

@@ -166,20 +166,32 @@ merge makes the registered set unpredictable.
 A component provider says what one component contributes. It names the component
 providers it depends on, and then the providers it adds for each kind.
 
+`ComponentProviderContract` declares what every component has:
+
 | Operation               | Returns                                           |
 | ----------------------- | ------------------------------------------------- |
 | `getComponentProviders` | the component providers this component depends on |
 | `getContainerProviders` | the component's service providers                 |
 | `getEventProviders`     | the component's listener providers                |
-| `getHttpProviders`      | the component's HTTP route providers              |
-| `getCliProviders`       | the component's CLI route providers               |
-| `getQueueProviders`     | the component's queue route providers             |
 
-Each one takes the application, so a provider that varies by environment reads
-the environment from it.
+Each protocol has its own contract, which extends that one and adds the reader
+for the protocol's routes:
+
+| Contract                         | Adds                |
+| -------------------------------- | ------------------- |
+| `HttpComponentProviderContract`  | `getHttpProviders`  |
+| `CliComponentProviderContract`   | `getCliProviders`   |
+| `GrpcComponentProviderContract`  | `getGrpcProviders`  |
+| `QueueComponentProviderContract` | `getQueueProviders` |
+
+Implement only the contracts for the protocols the component serves. A component
+with no routes implements `ComponentProviderContract` alone.
+
+Each operation takes the application, so a provider that varies by environment
+reads the environment from it.
 
 ```text
-class AppHttpComponentProvider implements ComponentProviderContract {
+class AppHttpComponentProvider implements HttpComponentProviderContract {
 
     getComponentProviders(app) {
         return [
@@ -199,23 +211,58 @@ class AppHttpComponentProvider implements ComponentProviderContract {
         ]
     }
 
-    // ...the event, cli and queue operations return an empty list
+    getEventProviders(app) {
+        return []
+    }
 }
 ```
 
-The framework ships an aggregator per shape of application. Each one names the
-components that shape needs, so an application names one provider rather than
-listing components itself.
+The framework ships an aggregator per protocol. Each one names the components
+that protocol's application needs, so an application names one provider rather
+than listing components itself.
 
-| Aggregator                                | Names                                                             |
-| ----------------------------------------- | ----------------------------------------------------------------- |
-| `ApplicationComponentProvider`            | Container, and Event                                              |
-| `HttpApplicationComponentProvider`        | the application aggregator, and the HTTP, Log and View components |
-| `CliApplicationComponentProvider`         | the application aggregator, and the CLI and Log components        |
-| `CliWithHttpApplicationComponentProvider` | the CLI aggregator, and the HTTP components                       |
+| Aggregator                         | Names                                                             |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `ApplicationComponentProvider`     | Container, and Event                                              |
+| `HttpApplicationComponentProvider` | the application aggregator, and the HTTP, Log and View components |
+| `CliApplicationComponentProvider`  | the application aggregator, and the CLI and Log components        |
 
-A port adds one aggregator per protocol it supports, and one per combination an
-application runs together.
+A port adds one aggregator per protocol it supports. It adds none for a
+combination of protocols, because a Cli command that reads another protocol
+boots that protocol's own application
+([Reading another protocol from Cli](#reading-another-protocol-from-cli)).
+
+### Reading another protocol from Cli
+
+A Cli command such as `http:list` reads the routes of another protocol. Cli does
+not register that protocol's components. It boots a fresh application for the
+protocol, from a config that the application's Cli config holds:
+
+| Contract                 | Property      | Holds                    |
+| ------------------------ | ------------- | ------------------------ |
+| `CliHttpConfigContract`  | `httpConfig`  | the HTTP config to boot  |
+| `CliGrpcConfigContract`  | `grpcConfig`  | the gRPC config to boot  |
+| `CliQueueConfigContract` | `queueConfig` | the queue config to boot |
+
+Implement the contract for each protocol that Cli reads:
+
+```text
+class Config extends CliConfig implements CliHttpConfigContract {
+
+    // The config the application's own HTTP entry runs with.
+    httpConfig = new HttpAppConfig()
+
+    construct() {
+        super(
+            // ...the rest of the config
+        )
+    }
+}
+```
+
+The fresh application has its own container, so nothing it registers reaches the
+Cli application. A command for a protocol that the config does not hold writes
+an error and ends with the error exit code.
 
 ### The framework walks the tree
 
@@ -312,8 +359,11 @@ on the declaring class rather than the subclass takes that second route.
 2. Records the time the application started.
 3. Sets the project's base path from `dir`.
 4. Constructs the container.
-5. Constructs the application, which sets the default timezone from `timezone`.
+5. Constructs the protocol's application, which sets the default timezone from
+   `timezone`. This is the one step each protocol's entry supplies.
 6. Registers the config, the container and the application on the container.
+   The application goes in under the shared contract and under its protocol's
+   contract.
 7. Registers the protocol's config contract, where the config implements it.
 8. Runs each callback the config names.
 9. Loads the container data.
@@ -333,21 +383,32 @@ container = app.getContainer()
 
 ### What the application answers
 
-| Operation                  | Answers                                           |
-| -------------------------- | ------------------------------------------------- |
-| `getContainer`             | the container this application built              |
-| `getProviders`             | every component provider the tree collected       |
-| `getContainerProviders`    | the service providers collected from the tree     |
-| `getEventProviders`        | the listener providers collected from the tree    |
-| `getHttpProviders`         | the HTTP route providers collected from the tree  |
-| `getCliProviders`          | the CLI route providers collected from the tree   |
-| `getQueueProviders`        | the queue route providers collected from the tree |
-| `publishProviderCallbacks` | runs the config's publish callbacks               |
-| `getEnvironment`           | which environment this is                         |
-| `getDebugMode`             | whether debug mode is on                          |
-| `getVersion`               | the application's version                         |
+`ApplicationContract` is what every application answers:
 
-A port declares one reader per protocol it supports, named for that protocol.
+| Operation                  | Answers                                        |
+| -------------------------- | ---------------------------------------------- |
+| `getContainer`             | the container this application built           |
+| `getProviders`             | every component provider the tree collected    |
+| `getContainerProviders`    | the service providers collected from the tree  |
+| `getEventProviders`        | the listener providers collected from the tree |
+| `publishProviderCallbacks` | runs the config's publish callbacks            |
+| `getEnvironment`           | which environment this is                      |
+| `getDebugMode`             | whether debug mode is on                       |
+| `getVersion`               | the application's version                      |
+
+Each protocol's entry boots that protocol's own application, which adds the
+reader for its routes:
+
+| Contract                   | Adds                | Answers                                           |
+| -------------------------- | ------------------- | ------------------------------------------------- |
+| `HttpApplicationContract`  | `getHttpProviders`  | the HTTP route providers collected from the tree  |
+| `CliApplicationContract`   | `getCliProviders`   | the CLI route providers collected from the tree   |
+| `GrpcApplicationContract`  | `getGrpcProviders`  | the gRPC route providers collected from the tree  |
+| `QueueApplicationContract` | `getQueueProviders` | the queue route providers collected from the tree |
+
+A port declares one application per protocol it supports. A protocol's reader
+reads only the component providers that implement that protocol's component
+provider contract.
 
 `getProviders` walks the tree on the first call and keeps the result. The other
 collecting operations read that result, and each one keeps its own collection.
@@ -468,10 +529,14 @@ The boot happens once, in the parent. Each unit of work then gets a child, and
 nothing the child registers reaches the parent. A child container gives the
 container the same scope ([Container](../container/README.md)).
 
-`ChildApplication` is constructed with the parent and the child container. It
-answers `getContainer` with the child container, and it forwards every other
-operation to the parent. So the boot's result is read once and shared, and only
-the container is per-request.
+Each protocol that runs in worker mode has its own child: `HttpChildApplication`,
+`GrpcChildApplication`, and `QueueChildApplication` for a queue entry that needs
+a server. Cli runs one command per process, so it has none.
+
+A child is constructed with a parent of the same protocol and the child
+container. It answers `getContainer` with the child container, and it forwards
+every other operation to the parent, the protocol's reader included. So the
+boot's result is read once and shared, and only the container is per-request.
 
 `WorkerHttp` is what a persistent HTTP runtime shares.
 
@@ -534,14 +599,16 @@ process is the scope.
 The component ships no service provider. The boot registers what the rest of the
 framework resolves, before any provider runs:
 
-| Binding               | Is                                         |
-| --------------------- | ------------------------------------------ |
-| `ConfigContract`      | the application's own config class         |
-| the config's class    | the same object, under its own name        |
-| `ContainerContract`   | the container the boot built               |
-| `ApplicationContract` | the application the boot built             |
-| `HttpConfigContract`  | the config, where the config implements it |
-| `CliConfigContract`   | the config, where the config implements it |
+| Binding                   | Is                                             |
+| ------------------------- | ---------------------------------------------- |
+| `ConfigContract`          | the application's own config class             |
+| the config's class        | the same object, under its own name            |
+| `ContainerContract`       | the container the boot built                   |
+| `ApplicationContract`     | the application the boot built                 |
+| `HttpApplicationContract` | the same application, where it is the HTTP one |
+| `CliApplicationContract`  | the same application, where it is the CLI one  |
+| `HttpConfigContract`      | the config, where the config implements it     |
+| `CliConfigContract`       | the config, where the config implements it     |
 
 A port adds a row per protocol it supports. The boot registers that protocol's
 config contract where the application's config implements it.
