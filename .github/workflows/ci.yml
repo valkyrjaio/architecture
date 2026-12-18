@@ -26,7 +26,7 @@ jobs:
   trailing-newline-check:
     name: Trailing Newline Check
     if: github.event_name == 'pull_request'
-    uses: valkyrjaio/.github/.github/workflows/_trailing-newline-check.yml@770ed55286e18a92d555f3fabd1ce7cf11f116a6
+    uses: valkyrjaio/.github/.github/workflows/_trailing-newline-check.yml@6f7ac9edc5fece74c422a03796fbfbbc2c7a502e
     permissions:
       pull-requests: write
       contents: read
@@ -37,7 +37,7 @@ jobs:
   markdown-check:
     name: Markdown Check
     if: github.event_name == 'pull_request'
-    uses: valkyrjaio/.github/.github/workflows/_markdown-check.yml@770ed55286e18a92d555f3fabd1ce7cf11f116a6
+    uses: valkyrjaio/.github/.github/workflows/_markdown-check.yml@6f7ac9edc5fece74c422a03796fbfbbc2c7a502e
     permissions:
       pull-requests: write
       contents: read
@@ -52,7 +52,7 @@ jobs:
   copyright-header-check:
     name: Copyright Header Check
     if: github.event_name == 'pull_request'
-    uses: valkyrjaio/.github/.github/workflows/_copyright-header-check.yml@770ed55286e18a92d555f3fabd1ce7cf11f116a6
+    uses: valkyrjaio/.github/.github/workflows/_copyright-header-check.yml@6f7ac9edc5fece74c422a03796fbfbbc2c7a502e
     permissions:
       pull-requests: write
       contents: read
