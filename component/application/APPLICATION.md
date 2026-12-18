@@ -440,7 +440,7 @@ nothing it registers reaches the parent. See
 [`CONTAINER.md`](../container/CONTAINER.md).
 
 **A child exists for each protocol that runs in worker mode**: HTTP, gRPC, and
-the queue entries that need a server to receive a delivery. Each one implements
+the queue entries that run in a persistent process. Each one implements
 its protocol's application contract, answers `getContainer` with the child
 container, and forwards every other operation to its parent. The worker binds
 the child on the child container under the shared contract and under the
