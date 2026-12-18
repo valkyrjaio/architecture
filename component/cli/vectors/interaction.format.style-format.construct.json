@@ -1,0 +1,33 @@
+{
+  "operation": "cli.interaction.format.style-format.construct",
+  "returns": {
+    "setCode": "string",
+    "unsetCode": "string"
+  },
+  "cases": [
+    {
+      "id": "bold-sets-1-and-resets-22",
+      "input": "BOLD",
+      "expect": {
+        "setCode": "1",
+        "unsetCode": "22"
+      }
+    },
+    {
+      "id": "underscore-sets-4-and-resets-24",
+      "input": "UNDERSCORE",
+      "expect": {
+        "setCode": "4",
+        "unsetCode": "24"
+      }
+    },
+    {
+      "id": "conceal-sets-8-and-resets-28",
+      "input": "CONCEAL",
+      "expect": {
+        "setCode": "8",
+        "unsetCode": "28"
+      }
+    }
+  ]
+}

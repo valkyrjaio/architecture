@@ -1,0 +1,87 @@
+{
+  "operation": "cli.server.middleware.route-not-matched.check-command-for-typo-middleware.route-not-matched",
+  "compare": "subset",
+  "returns": {
+    "asked": "bool: the middleware wrote a question to the output",
+    "exitCode": "ExitCode case name of the returned output"
+  },
+  "cases": [
+    {
+      "id": "no-similar-command-asks-nothing",
+      "input": {
+        "routes": ["list", "help"],
+        "commandName": "zzzzzz"
+      },
+      "expect": {
+        "asked": false,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-command-that-shares-one-letter-in-four-asks-nothing",
+      "input": {
+        "routes": ["help"],
+        "commandName": "list"
+      },
+      "expect": {
+        "asked": false,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "two-adjacent-letters-swapped-asks-to-run-the-command",
+      "input": {
+        "routes": ["list"],
+        "commandName": "lsit"
+      },
+      "expect": {
+        "asked": true,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "one-missing-letter-asks-to-run-the-command",
+      "input": {
+        "routes": ["version"],
+        "commandName": "versin"
+      },
+      "expect": {
+        "asked": true,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "one-wrong-letter-asks-to-run-the-command",
+      "input": {
+        "routes": ["cache:clear"],
+        "commandName": "cache:cleer"
+      },
+      "expect": {
+        "asked": true,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-prefix-of-two-thirds-of-the-name-asks-to-run-the-command",
+      "input": {
+        "routes": ["list"],
+        "commandName": "ls"
+      },
+      "expect": {
+        "asked": true,
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-non-interactive-run-keeps-the-not-found-output",
+      "input": {
+        "routes": ["list"],
+        "commandName": "lsit",
+        "isInteractive": false
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    }
+  ]
+}

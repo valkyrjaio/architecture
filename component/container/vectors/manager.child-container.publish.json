@@ -1,0 +1,132 @@
+{
+  "operation": "container.manager.child-container.publish",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "publish-of-an-id-with-no-publisher-does-nothing",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "publish",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "isPublished",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, false]
+    },
+    {
+      "id": "a-parent-provider-publishes-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, "provided", true, false, false]
+    },
+    {
+      "id": "a-child-provider-publishes-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, "provided", false]
+    }
+  ]
+}

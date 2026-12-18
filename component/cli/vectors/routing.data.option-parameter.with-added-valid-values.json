@@ -1,0 +1,22 @@
+{
+  "operation": "cli.routing.data.option-parameter.with-added-valid-values",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "appends-a-new-valid-value",
+      "input": {
+        "validValues": ["a"],
+        "added": ["b"]
+      },
+      "expect": ["a", "b"]
+    },
+    {
+      "id": "skips-a-valid-value-that-is-present",
+      "input": {
+        "validValues": ["a"],
+        "added": ["a", "c"]
+      },
+      "expect": ["a", "c"]
+    }
+  ]
+}

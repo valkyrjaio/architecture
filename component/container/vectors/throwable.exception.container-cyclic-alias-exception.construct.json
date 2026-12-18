@@ -1,0 +1,28 @@
+{
+  "operation": "container.throwable.exception.container-cyclic-alias-exception.construct",
+  "returns": {
+    "message": "string"
+  },
+  "cases": [
+    {
+      "id": "the-message-names-the-alias-and-the-id",
+      "input": {
+        "alias": "alias-a",
+        "id": "service-a"
+      },
+      "expect": {
+        "message": "Alias `alias-a` cannot reach `service-a`, because the chain from `service-a` returns to `alias-a`."
+      }
+    },
+    {
+      "id": "the-message-for-an-alias-of-itself",
+      "input": {
+        "alias": "alias-a",
+        "id": "alias-a"
+      },
+      "expect": {
+        "message": "Alias `alias-a` cannot point at itself."
+      }
+    }
+  ]
+}

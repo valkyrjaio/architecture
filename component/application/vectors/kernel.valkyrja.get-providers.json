@@ -1,0 +1,148 @@
+{
+  "operation": "application.kernel.valkyrja.get-providers",
+  "returns": "list<string> (the provider id of each collected component provider, in order)",
+  "cases": [
+    {
+      "id": "the-default-config-collects-the-application-aggregator-after-its-dependencies",
+      "input": {},
+      "expect": ["container", "event", "application"]
+    },
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-provider-with-no-dependencies-collects-itself",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cli-component"]
+      },
+      "expect": ["cli-component"]
+    },
+    {
+      "id": "dependencies-register-before-the-provider-that-names-them",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"]
+      },
+      "expect": ["cli-component", "http-component", "root"]
+    },
+    {
+      "id": "siblings-keep-the-config-order",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["http-component", "cli-component"]
+      },
+      "expect": ["http-component", "cli-component"]
+    },
+    {
+      "id": "a-nested-tree-is-walked-depth-first-and-post-order",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["deep"]
+      },
+      "expect": [
+        "cli-component",
+        "http-component",
+        "root",
+        "event-component",
+        "deep"
+      ]
+    },
+    {
+      "id": "a-dependency-listed-again-after-its-parent-registers-again",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root", "cli-component"]
+      },
+      "expect": ["cli-component", "http-component", "root", "cli-component"]
+    },
+    {
+      "id": "a-dependency-listed-before-its-parent-registers-each-time",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cli-component", "root"]
+      },
+      "expect": ["cli-component", "cli-component", "http-component", "root"]
+    },
+    {
+      "id": "a-provider-listed-twice-registers-twice",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cli-component", "cli-component"]
+      },
+      "expect": ["cli-component", "cli-component"]
+    },
+    {
+      "id": "a-provider-reachable-from-two-parents-registers-under-each-parent",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["shared-a", "shared-b"]
+      },
+      "expect": ["shared-leaf", "shared-a", "shared-leaf", "shared-b"]
+    },
+    {
+      "id": "a-cycle-between-two-providers-throws",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["cycle-a"]
+      },
+      "throws": "ApplicationProviderCycleException"
+    },
+    {
+      "id": "a-provider-that-names-itself-throws",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["self-cycle"]
+      },
+      "throws": "ApplicationProviderCycleException"
+    },
+    {
+      "id": "a-second-call-returns-the-same-list",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"],
+        "steps": [
+          {
+            "call": "getProviders"
+          },
+          {
+            "call": "getProviders"
+          }
+        ]
+      },
+      "expect": [
+        ["cli-component", "http-component", "root"],
+        ["cli-component", "http-component", "root"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "operation": "http.routing.collection.route-collection.get-by-name",
+  "returns": "string (the route's path)",
+  "cases": [
+    {
+      "id": "a-static-route-is-returned-by-name",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "home"
+      },
+      "expect": "/"
+    },
+    {
+      "id": "a-dynamic-route-is-returned-by-name",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "user"
+      },
+      "expect": "/users/{id}"
+    },
+    {
+      "id": "an-unknown-name-throws",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "name": "missing"
+      },
+      "throws": "HttpRoutingInvalidRouteNameException"
+    }
+  ]
+}

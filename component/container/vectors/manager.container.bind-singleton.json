@@ -1,0 +1,191 @@
+{
+  "operation": "container.manager.container.bind-singleton",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "bind-singleton-registers-a-published-unbuilt-singleton",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "has",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isAlias",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, true, true, true, false, true, false]
+    },
+    {
+      "id": "a-singleton-binding-is-also-a-service",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isService",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, true]
+    },
+    {
+      "id": "a-singleton-returns-the-same-object-for-each-resolution",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [1, 2]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [1, 4]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", "singleton-a", true, "singleton-a", true]
+    },
+    {
+      "id": "resolving-a-singleton-builds-and-caches-the-instance",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", true, true]
+    },
+    {
+      "id": "a-singleton-factory-that-returns-nothing-caches-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "returnsNothing": true
+              }
+            ]
+          },
+          {
+            "call": "isSingletonBinding",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, true, false]
+    },
+    {
+      "id": "a-singleton-factory-that-returns-nothing-fails-to-resolve",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "returnsNothing": true
+              }
+            ]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "an-instance-the-factory-sets-for-its-own-id-wins",
+      "input": {
+        "steps": [
+          {
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "builds": "built",
+                "runs": [
+                  {
+                    "call": "setSingleton",
+                    "args": ["singleton-a", "registered"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "get",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, "registered", "registered"]
+    }
+  ]
+}

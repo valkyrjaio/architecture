@@ -1,0 +1,29 @@
+{
+  "operation": "cli.server.command.help-command.run",
+  "compare": "subset",
+  "returns": {
+    "exitCode": "ExitCode case name"
+  },
+  "cases": [
+    {
+      "id": "an-unknown-command-is-an-error",
+      "input": {
+        "routes": ["help"],
+        "command": "missing"
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-known-command-succeeds",
+      "input": {
+        "routes": ["help", "list"],
+        "command": "list"
+      },
+      "expect": {
+        "exitCode": "SUCCESS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "operation": "container.manager.container.has",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "has-is-false-for-an-unknown-id",
+      "input": {
+        "steps": [
+          {
+            "call": "has",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "has-is-true-for-a-deferred-id",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "has",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, true]
+    },
+    {
+      "id": "has-is-true-for-an-alias-whose-target-is-unregistered",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "has",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "has",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, true, false]
+    },
+    {
+      "id": "has-is-false-for-an-id-that-names-a-built-in-member",
+      "input": {
+        "steps": [
+          {
+            "call": "has",
+            "args": ["toString"]
+          }
+        ]
+      },
+      "expect": [false]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "operation": "cli.interaction.input.input.has-option",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "true-for-a-present-name",
+      "input": {
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "verbose"
+      },
+      "expect": true
+    },
+    {
+      "id": "false-for-a-missing-name",
+      "input": {
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "missing"
+      },
+      "expect": false
+    },
+    {
+      "id": "false-for-an-input-with-no-options",
+      "input": {
+        "options": [],
+        "name": "x"
+      },
+      "expect": false
+    },
+    {
+      "id": "true-for-a-short-option-with-the-name",
+      "input": {
+        "options": [
+          {
+            "name": "q",
+            "value": "",
+            "type": "SHORT"
+          }
+        ],
+        "name": "q"
+      },
+      "expect": true
+    }
+  ]
+}

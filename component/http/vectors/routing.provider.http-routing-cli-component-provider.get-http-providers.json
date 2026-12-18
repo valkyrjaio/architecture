@@ -1,0 +1,11 @@
+{
+  "operation": "http.routing.provider.http-routing-cli-component-provider.get-http-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "http-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "operation": "http.server.middleware.request-received.redirect-trailing-slash-middleware.request-received",
+  "returns": {
+    "redirected": "boolean (the result is a response)",
+    "status": "int|null (the response status)",
+    "location": "string|null (the Location header line)"
+  },
+  "cases": [
+    {
+      "id": "a-path-with-a-trailing-slash-redirects-without-it",
+      "input": {
+        "path": "/foo/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/foo"
+      }
+    },
+    {
+      "id": "a-nested-path-with-a-trailing-slash-redirects-without-it",
+      "input": {
+        "path": "/foo/bar/"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/foo/bar"
+      }
+    },
+    {
+      "id": "repeated-trailing-slashes-are-all-removed",
+      "input": {
+        "path": "/foo//"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/foo"
+      }
+    },
+    {
+      "id": "the-query-and-the-fragment-are-kept",
+      "input": {
+        "path": "/foo/",
+        "query": "a=1",
+        "fragment": "top"
+      },
+      "expect": {
+        "redirected": true,
+        "status": 302,
+        "location": "/foo?a=1#top"
+      }
+    },
+    {
+      "id": "a-path-with-no-trailing-slash-passes-through",
+      "input": {
+        "path": "/foo"
+      },
+      "expect": {
+        "redirected": false,
+        "status": null,
+        "location": null
+      }
+    },
+    {
+      "id": "the-root-path-passes-through",
+      "input": {
+        "path": "/"
+      },
+      "expect": {
+        "redirected": false,
+        "status": null,
+        "location": null
+      }
+    }
+  ]
+}

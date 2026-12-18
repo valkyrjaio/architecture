@@ -1,0 +1,81 @@
+{
+  "operation": "cli.interaction.formatter.formatter.format-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "no-format-returns-the-text-unchanged",
+      "input": {
+        "formats": [],
+        "text": "text"
+      },
+      "expect": "text"
+    },
+    {
+      "id": "one-format-wraps-the-text-in-its-set-and-unset-codes",
+      "input": {
+        "formats": [
+          {
+            "textColor": "RED"
+          }
+        ],
+        "text": "text"
+      },
+      "expect": "\u001b[31mtext\u001b[39m"
+    },
+    {
+      "id": "formats-join-with-a-semicolon-in-the-given-order",
+      "input": {
+        "formats": [
+          {
+            "textColor": "LIGHT_WHITE"
+          },
+          {
+            "backgroundColor": "RED"
+          }
+        ],
+        "text": "text"
+      },
+      "expect": "\u001b[97;41mtext\u001b[39;49m"
+    },
+    {
+      "id": "a-style-uses-its-own-reset",
+      "input": {
+        "formats": [
+          {
+            "style": "BOLD"
+          },
+          {
+            "style": "UNDERSCORE"
+          }
+        ],
+        "text": "x"
+      },
+      "expect": "\u001b[1;4mx\u001b[22;24m"
+    },
+    {
+      "id": "a-generic-format-uses-the-given-codes",
+      "input": {
+        "formats": [
+          {
+            "setCode": "1",
+            "unsetCode": "22"
+          }
+        ],
+        "text": "text"
+      },
+      "expect": "\u001b[1mtext\u001b[22m"
+    },
+    {
+      "id": "empty-text-is-still-wrapped",
+      "input": {
+        "formats": [
+          {
+            "textColor": "GREEN"
+          }
+        ],
+        "text": ""
+      },
+      "expect": "\u001b[32m\u001b[39m"
+    }
+  ]
+}

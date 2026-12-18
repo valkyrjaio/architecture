@@ -1,0 +1,81 @@
+{
+  "operation": "http.routing.collection.route-collection.get-all",
+  "returns": "list<string> (the route names, compared as a set)",
+  "cases": [
+    {
+      "id": "all-routes-of-a-method",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "GET"
+      },
+      "expect": ["home"]
+    },
+    {
+      "id": "all-routes-for-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "ANY"
+      },
+      "expect": ["home", "user"]
+    },
+    {
+      "id": "no-routes-for-a-method-with-none",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET", "POST"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "method": "DELETE"
+      },
+      "expect": []
+    }
+  ]
+}

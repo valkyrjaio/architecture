@@ -1,0 +1,11 @@
+{
+  "operation": "http.routing.provider.http-routing-cli-component-provider.get-grpc-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "grpc-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

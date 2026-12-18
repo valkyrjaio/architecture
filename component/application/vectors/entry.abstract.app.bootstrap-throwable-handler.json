@@ -1,0 +1,26 @@
+{
+  "operation": "application.entry.abstract.app.bootstrap-throwable-handler",
+  "returns": {
+    "throwableHandlerBound": "bool (ThrowableHandlerContract resolves to the handler the step built)"
+  },
+  "cases": [
+    {
+      "id": "debug-mode-registers-the-throwable-handler",
+      "input": {
+        "debugMode": true
+      },
+      "expect": {
+        "throwableHandlerBound": true
+      }
+    },
+    {
+      "id": "without-debug-mode-no-throwable-handler-is-registered",
+      "input": {
+        "debugMode": false
+      },
+      "expect": {
+        "throwableHandlerBound": false
+      }
+    }
+  ]
+}

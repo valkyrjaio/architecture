@@ -1,0 +1,337 @@
+{
+  "operation": "cli.interaction.input.factory.input-factory.from-globals",
+  "returns": {
+    "caller": "string",
+    "commandName": "string",
+    "arguments": "list<string>",
+    "options": "list<{name: string, value: string, type: OptionType case name}>"
+  },
+  "cases": [
+    {
+      "id": "an-empty-vector-keeps-the-defaults",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "args": []
+      },
+      "expect": {
+        "caller": "valkyrja",
+        "commandName": "list",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "the-default-application-name-is-the-caller-when-the-vector-names-none",
+      "input": {
+        "applicationName": "test",
+        "commandName": "list",
+        "args": []
+      },
+      "expect": {
+        "caller": "test",
+        "commandName": "list",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "the-default-command-name-stands-when-the-vector-names-none",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "test",
+        "args": []
+      },
+      "expect": {
+        "caller": "valkyrja",
+        "commandName": "test",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "the-caller-and-no-arguments-keep-the-default-command-name",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": []
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "list",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "the-first-slot-is-the-command-and-the-rest-are-options-and-arguments",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": [
+          "command",
+          "-t",
+          "-v=value",
+          "--value",
+          "--value2=test",
+          "argument",
+          "argument2"
+        ]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "command",
+        "arguments": ["argument", "argument2"],
+        "options": [
+          {
+            "name": "t",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "v",
+            "value": "value",
+            "type": "SHORT"
+          },
+          {
+            "name": "value",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "value2",
+            "value": "test",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "options-and-arguments-can-interleave",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["deploy", "a", "--env=prod", "b"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "deploy",
+        "arguments": ["a", "b"],
+        "options": [
+          {
+            "name": "env",
+            "value": "prod",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "an-option-in-the-command-slot-keeps-the-default-command-name",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["--verbose", "make"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "list",
+        "arguments": ["make"],
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-short-option-in-the-command-slot-keeps-the-default-command-name",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["-v"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "list",
+        "arguments": [],
+        "options": [
+          {
+            "name": "v",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "combined-short-options-split-into-one-option-each",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "-abc"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": [],
+        "options": [
+          {
+            "name": "a",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "b",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "c",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-end-of-options-marker-makes-every-later-arg-an-argument",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "--", "--force", "-x"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["--force", "-x"],
+        "options": []
+      }
+    },
+    {
+      "id": "a-second-end-of-options-marker-is-an-argument",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "--", "a", "--"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["a", "--"],
+        "options": []
+      }
+    },
+    {
+      "id": "options-before-the-end-of-options-marker-are-still-options",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "-q", "--", "-q"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["-q"],
+        "options": [
+          {
+            "name": "q",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-end-of-options-marker-in-the-command-slot-keeps-the-default-command-name",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["--", "run"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "list",
+        "arguments": ["run"],
+        "options": []
+      }
+    },
+    {
+      "id": "a-lone-dash-is-an-argument",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["cat", "-"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "cat",
+        "arguments": ["-"],
+        "options": []
+      }
+    },
+    {
+      "id": "a-lone-dash-in-the-command-slot-is-the-command-name",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["-"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "-",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "an-invalid-option-after-the-end-of-options-marker-is-an-argument",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "--", "-ab=1"]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["-ab=1"],
+        "options": []
+      }
+    },
+    {
+      "id": "combined-short-options-with-a-value-are-rejected",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "-ab=1"]
+      },
+      "throws": "CliInteractionInvalidEmptyValueException"
+    },
+    {
+      "id": "an-option-with-no-name-is-rejected",
+      "input": {
+        "applicationName": "valkyrja",
+        "commandName": "list",
+        "caller": "cli",
+        "args": ["run", "--=value"]
+      },
+      "throws": "CliInteractionInvalidNonEmptyValueException"
+    }
+  ]
+}

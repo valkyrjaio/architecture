@@ -23,8 +23,9 @@ Two ports are at parity for a component when all of these hold:
 5. Coverage is 100%, line and branch
    ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md)).
 6. The component's `README.md` is the master at `component/<NAME>/README.md`,
-   copied, with each `text` fence filled with this port's example and a row added
-   for what this port ships alone. Nothing else differs from the master.
+   copied under the rules in [`component/README.md`](../component/README.md). A
+   protocol component also carries each subcomponent's master, from
+   `component/<NAME>/<sub>/README.md`, copied under the same rules.
 
 Parity is per component, not per repository. A port is "at parity for Http" or it
 is not.

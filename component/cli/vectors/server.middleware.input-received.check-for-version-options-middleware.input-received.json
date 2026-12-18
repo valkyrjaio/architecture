@@ -1,0 +1,73 @@
+{
+  "operation": "cli.server.middleware.input-received.check-for-version-options-middleware.input-received",
+  "compare": "subset",
+  "returns": {
+    "commandName": "string",
+    "arguments": "list<string>",
+    "options": "list<{name: string, value: string, type: OptionType case name}>"
+  },
+  "cases": [
+    {
+      "id": "no-version-option-leaves-the-input-unchanged",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-version-option-routes-to-the-version-command-with-no-options",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "version",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "version",
+        "options": []
+      }
+    },
+    {
+      "id": "the-version-short-option-routes-to-the-version-command",
+      "input": {
+        "commandName": "run",
+        "options": [
+          {
+            "name": "v",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "force",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": {
+        "commandName": "version",
+        "options": []
+      }
+    }
+  ]
+}

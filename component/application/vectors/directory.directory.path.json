@@ -1,0 +1,34 @@
+{
+  "operation": "application.directory.directory.path",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "no-path-returns-an-empty-string",
+      "input": {
+        "path": null
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-empty-path-returns-an-empty-string",
+      "input": {
+        "path": ""
+      },
+      "expect": ""
+    },
+    {
+      "id": "a-relative-path-gains-a-leading-separator",
+      "input": {
+        "path": "sub/path"
+      },
+      "expect": "/sub/path"
+    },
+    {
+      "id": "a-path-with-a-leading-separator-is-returned-as-given",
+      "input": {
+        "path": "/sub/path"
+      },
+      "expect": "/sub/path"
+    }
+  ]
+}

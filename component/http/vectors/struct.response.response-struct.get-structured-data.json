@@ -1,0 +1,131 @@
+{
+  "operation": "http.struct.response.response-struct.get-structured-data",
+  "returns": "map<string, mixed> (output name to value)",
+  "cases": [
+    {
+      "id": "every-declared-field-is-kept-in-declaration-order",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {
+          "third": "c",
+          "first": "a",
+          "second": null
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": null,
+        "third": "c"
+      }
+    },
+    {
+      "id": "an-undeclared-field-is-dropped",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {
+          "first": "a",
+          "second": "b",
+          "third": "c",
+          "fourth": "d"
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": "b",
+        "third": "c"
+      }
+    },
+    {
+      "id": "a-missing-field-is-null-when-all-fields-are-included",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {
+          "first": "a",
+          "third": "c"
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": null,
+        "third": "c"
+      }
+    },
+    {
+      "id": "a-missing-field-is-left-out-when-not-all-fields-are-included",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {
+          "first": "a",
+          "third": "c"
+        },
+        "includeAll": false
+      },
+      "expect": {
+        "first": "a",
+        "third": "c"
+      }
+    },
+    {
+      "id": "no-data-gives-every-field-as-null",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {}
+      },
+      "expect": {
+        "first": null,
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "no-data-gives-an-empty-map-when-not-all-fields-are-included",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {},
+        "includeAll": false
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-field-is-renamed-to-its-output-name",
+      "input": {
+        "struct": {
+          "fixture": "struct/renamed-response-struct.json"
+        },
+        "data": {
+          "first": "a"
+        }
+      },
+      "expect": {
+        "firstName": "a"
+      }
+    },
+    {
+      "id": "a-null-value-is-kept-when-not-all-fields-are-included",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "data": {
+          "second": null
+        },
+        "includeAll": false
+      },
+      "expect": {
+        "second": null
+      }
+    }
+  ]
+}

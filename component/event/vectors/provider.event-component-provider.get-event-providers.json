@@ -1,0 +1,11 @@
+{
+  "operation": "event.provider.event-component-provider.get-event-providers",
+  "returns": "list<string> (the class name of each provider, in order)",
+  "cases": [
+    {
+      "id": "event-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

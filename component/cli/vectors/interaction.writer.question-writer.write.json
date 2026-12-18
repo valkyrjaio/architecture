@@ -1,0 +1,44 @@
+{
+  "operation": "cli.interaction.writer.question-writer.write",
+  "returns": {
+    "callbackResponse": "string: the user response of the answer the question callback received"
+  },
+  "cases": [
+    {
+      "id": "a-non-interactive-output-gives-the-callback-the-default-answer",
+      "input": {
+        "isInteractive": false,
+        "question": "Proceed?",
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"]
+      },
+      "expect": {
+        "callbackResponse": "no"
+      }
+    },
+    {
+      "id": "a-quiet-output-gives-the-callback-the-default-answer",
+      "input": {
+        "isQuiet": true,
+        "question": "Proceed?",
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"]
+      },
+      "expect": {
+        "callbackResponse": "no"
+      }
+    },
+    {
+      "id": "a-silent-output-gives-the-callback-the-default-answer",
+      "input": {
+        "isSilent": true,
+        "question": "Proceed?",
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"]
+      },
+      "expect": {
+        "callbackResponse": "no"
+      }
+    }
+  ]
+}

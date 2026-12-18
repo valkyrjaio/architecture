@@ -1,0 +1,33 @@
+{
+  "operation": "cli.routing.data.argument-parameter.validate-values",
+  "returns": "list<string>: getValues of the returned parameter",
+  "cases": [
+    {
+      "id": "a-valid-parameter-returns-its-values",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": ["a"]
+      },
+      "expect": ["a"]
+    },
+    {
+      "id": "a-required-parameter-with-no-value-is-rejected",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "arguments": []
+      },
+      "throws": "CliRoutingArgumentValuesValidationException"
+    },
+    {
+      "id": "a-default-parameter-with-two-values-is-rejected",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": ["a", "b"]
+      },
+      "throws": "CliRoutingArgumentValuesValidationException"
+    }
+  ]
+}

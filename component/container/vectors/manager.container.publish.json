@@ -1,0 +1,129 @@
+{
+  "operation": "container.manager.container.publish",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "publish-runs-the-publisher-and-marks-the-id-published",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true]
+    },
+    {
+      "id": "publish-runs-only-the-publisher-of-the-given-id",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ],
+                  "provided-secondary": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-secondary"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided-secondary"]
+          },
+          {
+            "call": "publish",
+            "args": ["provided-secondary"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided-secondary"]
+          }
+        ]
+      },
+      "expect": [null, null, true, false, null, true]
+    },
+    {
+      "id": "publish-of-an-id-with-no-publisher-does-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, false, null, null, true]
+    }
+  ]
+}

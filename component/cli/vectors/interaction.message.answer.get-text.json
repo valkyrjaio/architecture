@@ -1,0 +1,52 @@
+{
+  "operation": "cli.interaction.message.answer.get-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-default-text-shows-the-default-response",
+      "input": {
+        "defaultResponse": "yes"
+      },
+      "expect": "You answered: `yes`"
+    },
+    {
+      "id": "the-text-shows-the-user-response",
+      "input": {
+        "defaultResponse": "yes",
+        "userResponse": "no"
+      },
+      "expect": "You answered: `no`"
+    },
+    {
+      "id": "a-custom-text-takes-the-response-at-its-placeholder",
+      "input": {
+        "defaultResponse": "y",
+        "text": "Picked %s."
+      },
+      "expect": "Picked y."
+    },
+    {
+      "id": "a-text-without-a-placeholder-is-unchanged",
+      "input": {
+        "defaultResponse": "y",
+        "text": "Done"
+      },
+      "expect": "Done"
+    },
+    {
+      "id": "a-response-with-a-percent-sign-is-shown-as-given",
+      "input": {
+        "defaultResponse": "50%"
+      },
+      "expect": "You answered: `50%`"
+    },
+    {
+      "id": "a-response-with-replacement-tokens-is-shown-as-given",
+      "input": {
+        "defaultResponse": "no",
+        "userResponse": "$&-$'-$1"
+      },
+      "expect": "You answered: `$&-$'-$1`"
+    }
+  ]
+}

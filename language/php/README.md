@@ -242,8 +242,8 @@ interface ComponentProviderContract
      * Get the component providers this component depends on.
      * The framework ensures all listed components are fully registered
      * before this component's providers are registered.
-     * Sindri uses this during the dependency resolution pass (Step 1a) to build
-     * the full ordered, deduplicated component list before walking any providers.
+     * Sindri reads this list during the dependency resolution pass (Step 1a), in
+     * the order it is declared, and reads a provider each time a list names it.
      */
     public function getComponentProviders(ApplicationContract $app): array;
     public function getContainerProviders(ApplicationContract $app): array;

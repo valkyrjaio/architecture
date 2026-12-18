@@ -1,0 +1,25 @@
+{
+  "operation": "cli.interaction.message.message.get-formatted-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "no-formatter-returns-the-text",
+      "input": {
+        "text": "text"
+      },
+      "expect": "text"
+    },
+    {
+      "id": "a-formatter-formats-the-text",
+      "input": {
+        "text": "text",
+        "formats": [
+          {
+            "textColor": "RED"
+          }
+        ]
+      },
+      "expect": "\u001b[31mtext\u001b[39m"
+    }
+  ]
+}

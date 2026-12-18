@@ -1,0 +1,256 @@
+{
+  "operation": "container.manager.child-container.get-singleton",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "a-child-builds-an-unbuilt-parent-singleton-and-caches-it-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 3]
+          },
+          {
+            "on": "child",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "singleton-a", "singleton-a", true, true, false]
+    },
+    {
+      "id": "a-child-returns-the-instance-the-parent-holds",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setSingleton",
+            "args": ["singleton-a", "shared"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, "shared"]
+    },
+    {
+      "id": "a-child-shares-a-singleton-the-parent-built-before-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [1, 3]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", null, "singleton-a", true]
+    },
+    {
+      "id": "a-child-instance-overrides-the-parent-instance",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setSingleton",
+            "args": ["singleton-a", "parent-object"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setSingleton",
+            "args": ["singleton-a", "child-object"]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "child-object"]
+    },
+    {
+      "id": "each-child-builds-its-own-copy-of-an-unbuilt-parent-singleton",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "first",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "second",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "first",
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "second",
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "singleton-a", "singleton-a", false, false]
+    },
+    {
+      "id": "an-instance-a-parent-factory-sets-lands-in-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "builds": "built",
+                "runs": [
+                  {
+                    "call": "setSingleton",
+                    "args": ["singleton-a", "registered"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 4]
+          }
+        ]
+      },
+      "expect": [null, null, "built", "registered", "built", true]
+    }
+  ]
+}

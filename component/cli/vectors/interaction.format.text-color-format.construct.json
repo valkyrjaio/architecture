@@ -1,0 +1,25 @@
+{
+  "operation": "cli.interaction.format.text-color-format.construct",
+  "returns": {
+    "setCode": "string",
+    "unsetCode": "string"
+  },
+  "cases": [
+    {
+      "id": "red-sets-31-and-resets-39",
+      "input": "RED",
+      "expect": {
+        "setCode": "31",
+        "unsetCode": "39"
+      }
+    },
+    {
+      "id": "light-white-sets-97-and-resets-39",
+      "input": "LIGHT_WHITE",
+      "expect": {
+        "setCode": "97",
+        "unsetCode": "39"
+      }
+    }
+  ]
+}

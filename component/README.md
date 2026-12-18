@@ -1,11 +1,14 @@
 # Components
 
-One directory per component, lowercase, holding two files.
+One directory per component, lowercase, holding two files. A component with test
+vectors also holds `vectors/` and `fixtures/`, and a protocol component also
+holds one lowercase directory per subcomponent.
 
-| File        | Is                                                                        |
+| Entry       | Is                                                                        |
 | ----------- | ------------------------------------------------------------------------- |
 | `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port builds |
 | `README.md` | the master copy of that component's README, which every port carries      |
+| `<sub>/`    | the master copy of one subcomponent's README, in `<sub>/README.md`        |
 
 ## The contract
 
@@ -22,7 +25,7 @@ port.
 carries it so that every port's README for one component reads alike, and a
 reader who knows one port recognizes another.
 
-A port copies the file and changes four things:
+A port copies the file and changes five things:
 
 1. Tags each `text` fence with the language, and fills it with that port's
    example.
@@ -30,6 +33,8 @@ A port copies the file and changes four things:
    ships and the others do not.
 3. Names the port's own classes where the master names a role.
 4. Repoints the contract link at the branch this port targets.
+5. Repoints each link between a component README and a subcomponent README at
+   the way this port spells the subcomponent's directory.
 
 A port changes nothing else. The prose is the same in every port, so an edit to
 it belongs in the master rather than in one port's copy. A port that needs the
@@ -57,14 +62,45 @@ wrong one.
 
 ## What goes in which file
 
-| Statement                                | Belongs in  |
-| ---------------------------------------- | ----------- |
-| the subcomponents and what each holds    | `<NAME>.md` |
-| the canonical operation names            | both        |
-| why an operation exists                  | `<NAME>.md` |
-| what a reader does to use the component  | `README.md` |
-| the config properties and their defaults | `README.md` |
-| what the provider binds                  | `README.md` |
-| what a port may legitimately vary        | `<NAME>.md` |
+| Statement                                | Belongs in                                                                 |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| the subcomponents and what each holds    | `<NAME>.md`                                                                |
+| the canonical operation names            | both                                                                       |
+| why an operation exists                  | `<NAME>.md`                                                                |
+| what a reader does to use the component  | `README.md`                                                                |
+| the config properties and their defaults | `README.md`, or `<sub>/README.md` for a subcomponent's own config contract |
+| what the provider binds                  | `README.md`                                                                |
+| the detail of one protocol subcomponent  | `<sub>/README.md`                                                          |
+| what a port may legitimately vary        | `<NAME>.md`                                                                |
 
 A port's reader reads the README. A port's author reads the contract.
+
+## The subcomponent READMEs
+
+A protocol component (HTTP, CLI, gRPC and Queue) gets one master README for each
+row of its contract's Hierarchy table, in `component/<name>/<sub>/README.md`.
+`<sub>` is the row's name in lowercase. A division inside a subcomponent, such
+as the request inside `Message`, gets no README of its own.
+
+A port puts each copy in that subcomponent's directory, spelled the way the port
+spells the segment. PHP puts the Http `Message` README in
+`src/Valkyrja/Http/Message/README.md`, and Java puts it in
+`src/main/java/io/valkyrja/http/message/README.md`. The port copies it under the
+same rules as the component's README.
+
+The two levels hold different things:
+
+| README           | Holds                                                                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| the component's  | how the subcomponents work together: the flow from an entry point to its result, and one end-to-end example |
+| a subcomponent's | the detail of that subcomponent: its operations, its options, and its examples                              |
+
+The component's README ends each part of the flow with a link to the
+subcomponent README that covers it. A statement lives in one README only. The
+component's README does not repeat the detail, and a subcomponent's README does
+not repeat the flow.
+
+The component's README lists the component config and every binding that its
+service provider publishes. A subcomponent with a config contract of its own
+documents that contract in its own README, and the component's README links to
+it.

@@ -1,0 +1,56 @@
+{
+  "operation": "http.routing.data.dynamic-route.get-parameter",
+  "returns": {
+    "name": "string",
+    "regex": "string (a Regex constant name)"
+  },
+  "cases": [
+    {
+      "id": "a-parameter-is-returned-by-name",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "name": "b"
+      },
+      "expect": {
+        "name": "b",
+        "regex": "ALPHA"
+      }
+    },
+    {
+      "id": "an-unknown-parameter-throws",
+      "input": {
+        "route": {
+          "path": "/{a}/{b}",
+          "name": "d",
+          "regex": "",
+          "parameters": [
+            {
+              "name": "a",
+              "regex": "NUM"
+            },
+            {
+              "name": "b",
+              "regex": "ALPHA"
+            }
+          ]
+        },
+        "name": "c"
+      },
+      "throws": "HttpRoutingInvalidRouteParameterException"
+    }
+  ]
+}

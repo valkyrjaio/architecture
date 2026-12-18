@@ -1,0 +1,57 @@
+{
+  "operation": "cli.interaction.output.file-output.write-messages",
+  "compare": "subset",
+  "returns": {
+    "fileAfter": "string: the file content after the write, UTF-8",
+    "written": "list<string>: getText of each written message"
+  },
+  "cases": [
+    {
+      "id": "appends-the-formatted-text-to-the-file",
+      "input": {
+        "file": {
+          "fixture": "output/existing-content.txt"
+        },
+        "messages": [
+          "a",
+          {
+            "text": "b",
+            "formats": [
+              {
+                "textColor": "RED"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "fileAfter": "existing\na\u001b[31mb\u001b[39m",
+        "written": ["a", "b"]
+      }
+    },
+    {
+      "id": "a-silent-output-leaves-the-file-unchanged",
+      "input": {
+        "file": {
+          "fixture": "output/existing-content.txt"
+        },
+        "isSilent": true,
+        "messages": ["a"]
+      },
+      "expect": {
+        "fileAfter": "existing\n",
+        "written": ["a"]
+      }
+    },
+    {
+      "id": "a-file-in-a-missing-directory-is-rejected",
+      "input": {
+        "file": {
+          "missingDirectory": true
+        },
+        "messages": ["a"]
+      },
+      "throws": "CliInteractionFileWriteException"
+    }
+  ]
+}

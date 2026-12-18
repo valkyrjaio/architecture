@@ -1,0 +1,105 @@
+{
+  "operation": "event.dispatcher.event-dispatcher.dispatch-by-id",
+  "returns": {
+    "eventId": "string (the id of the event the call returned)",
+    "returnsTheResolvedEvent": "bool (the call returned the object the container resolved)",
+    "dispatches": "list<mixed>|null (what the event collected, in order; null for an event that collects nothing)"
+  },
+  "cases": [
+    {
+      "id": "dispatch-by-id-resolves-the-event-and-dispatches-it",
+      "input": {
+        "eventId": "collectable-event",
+        "listeners": [
+          {
+            "event": "collectable-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "eventId": "collectable-event",
+        "returnsTheResolvedEvent": true,
+        "dispatches": ["test"]
+      }
+    },
+    {
+      "id": "dispatch-by-id-of-a-stoppable-event-stops-after-the-first-listener",
+      "input": {
+        "eventId": "stoppable-event",
+        "listeners": [
+          {
+            "event": "stoppable-event",
+            "name": "first",
+            "returns": "one"
+          },
+          {
+            "event": "stoppable-event",
+            "name": "second",
+            "returns": "two"
+          },
+          {
+            "event": "stoppable-event",
+            "name": "third",
+            "returns": "three"
+          }
+        ]
+      },
+      "expect": {
+        "eventId": "stoppable-event",
+        "returnsTheResolvedEvent": true,
+        "dispatches": ["one"]
+      }
+    },
+    {
+      "id": "dispatch-by-id-returns-an-event-that-collects-nothing",
+      "input": {
+        "eventId": "plain-event",
+        "listeners": [
+          {
+            "event": "plain-event",
+            "name": "listener",
+            "returns": "one"
+          }
+        ]
+      },
+      "expect": {
+        "eventId": "plain-event",
+        "returnsTheResolvedEvent": true,
+        "dispatches": null
+      }
+    },
+    {
+      "id": "dispatch-by-id-of-an-unbound-id-throws",
+      "input": {
+        "eventId": "plain-event",
+        "listeners": [],
+        "bindings": {}
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "dispatch-by-id-throws-when-the-container-resolves-another-event",
+      "input": {
+        "eventId": "plain-event",
+        "listeners": [],
+        "bindings": {
+          "plain-event": "other-event"
+        }
+      },
+      "throws": "EventInvalidEventException"
+    },
+    {
+      "id": "dispatch-by-id-throws-when-the-container-resolves-something-that-is-not-an-event",
+      "input": {
+        "eventId": "plain-event",
+        "listeners": [],
+        "bindings": {
+          "plain-event": "not-an-event"
+        }
+      },
+      "throws": "EventInvalidEventException"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "operation": "cli.routing.data.route.get-argument",
+  "returns": "string: getName of the returned argument parameter",
+  "cases": [
+    {
+      "id": "returns-the-declared-argument",
+      "input": {
+        "arguments": [
+          {
+            "name": "a",
+            "arguments": []
+          },
+          {
+            "name": "b",
+            "arguments": []
+          }
+        ],
+        "name": "b"
+      },
+      "expect": "b"
+    },
+    {
+      "id": "an-undeclared-argument-is-rejected",
+      "input": {
+        "arguments": [],
+        "name": "missing"
+      },
+      "throws": "CliRoutingInvalidArgumentNameException"
+    }
+  ]
+}

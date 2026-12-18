@@ -1,0 +1,4 @@
+{
+  "description": "A response struct with three fields. Each field keeps its name in the output.",
+  "fields": { "first": "first", "second": "second", "third": "third" }
+}

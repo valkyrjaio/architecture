@@ -1,0 +1,91 @@
+{
+  "operation": "cli.interaction.enum.exit-code.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "success",
+      "input": "SUCCESS",
+      "expect": 0
+    },
+    {
+      "id": "error",
+      "input": "ERROR",
+      "expect": 1
+    },
+    {
+      "id": "usage-error",
+      "input": "USAGE_ERROR",
+      "expect": 64
+    },
+    {
+      "id": "data-error",
+      "input": "DATA_ERROR",
+      "expect": 65
+    },
+    {
+      "id": "no-input",
+      "input": "NO_INPUT",
+      "expect": 66
+    },
+    {
+      "id": "no-user",
+      "input": "NO_USER",
+      "expect": 67
+    },
+    {
+      "id": "unavailable",
+      "input": "UNAVAILABLE",
+      "expect": 69
+    },
+    {
+      "id": "software-error",
+      "input": "SOFTWARE_ERROR",
+      "expect": 70
+    },
+    {
+      "id": "os-error",
+      "input": "OS_ERROR",
+      "expect": 71
+    },
+    {
+      "id": "os-file-error",
+      "input": "OS_FILE_ERROR",
+      "expect": 72
+    },
+    {
+      "id": "cant-create",
+      "input": "CANT_CREATE",
+      "expect": 73
+    },
+    {
+      "id": "io-error",
+      "input": "IO_ERROR",
+      "expect": 74
+    },
+    {
+      "id": "temp-fail",
+      "input": "TEMP_FAIL",
+      "expect": 75
+    },
+    {
+      "id": "protocol-error",
+      "input": "PROTOCOL_ERROR",
+      "expect": 76
+    },
+    {
+      "id": "no-permission",
+      "input": "NO_PERMISSION",
+      "expect": 77
+    },
+    {
+      "id": "config-error",
+      "input": "CONFIG_ERROR",
+      "expect": 78
+    },
+    {
+      "id": "auto-exit",
+      "input": "AUTO_EXIT",
+      "expect": 255
+    }
+  ]
+}

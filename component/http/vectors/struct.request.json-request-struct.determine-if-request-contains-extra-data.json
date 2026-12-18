@@ -1,0 +1,56 @@
+{
+  "operation": "http.struct.request.json-request-struct.determine-if-request-contains-extra-data",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "an-undeclared-field-is-extra-data",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {
+          "first": "a",
+          "fourth": "d"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "declared-fields-only-are-not-extra-data",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {
+          "first": "a",
+          "second": "b"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "no-data-is-not-extra-data",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedJson": {}
+      },
+      "expect": false
+    },
+    {
+      "id": "a-request-that-is-not-json-throws",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a"
+          ]
+        }
+      },
+      "throws": "HttpStructJsonServerRequestExpectedException"
+    }
+  ]
+}

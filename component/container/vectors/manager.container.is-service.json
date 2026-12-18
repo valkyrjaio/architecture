@@ -1,0 +1,53 @@
+{
+  "operation": "container.manager.container.is-service",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-service-is-false-for-an-unknown-id",
+      "input": {
+        "steps": [
+          {
+            "call": "isService",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "is-service-is-false-for-a-deferred-id-before-publish",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "bind",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "isService",
+            "args": ["provided"]
+          },
+          {
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "call": "isService",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, false, null, true]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "operation": "cli.interaction.output.output.construct",
+  "returns": {
+    "isInteractive": "bool",
+    "isQuiet": "bool",
+    "isSilent": "bool",
+    "exitCode": "ExitCode case name",
+    "written": "int",
+    "unwritten": "int"
+  },
+  "cases": [
+    {
+      "id": "defaults-to-an-interactive-successful-output-with-no-messages",
+      "input": {},
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": false,
+        "exitCode": "SUCCESS",
+        "written": 0,
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "the-given-messages-are-unwritten",
+      "input": {
+        "messages": ["a", "b"]
+      },
+      "expect": {
+        "isInteractive": true,
+        "isQuiet": false,
+        "isSilent": false,
+        "exitCode": "SUCCESS",
+        "written": 0,
+        "unwritten": 2
+      }
+    }
+  ]
+}

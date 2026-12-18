@@ -1,0 +1,11 @@
+{
+  "operation": "container.provider.container-component-provider.get-component-providers",
+  "returns": "list<string> (the class name of each provider, in order)",
+  "cases": [
+    {
+      "id": "component-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

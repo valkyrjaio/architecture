@@ -1,0 +1,9 @@
+{
+  "description": "A request struct with three fields. Each field reads the request parameter of the same name.",
+  "fields": ["first", "second", "third"],
+  "rules": {
+    "first": ["required", "not-empty"],
+    "second": ["is-numeric"],
+    "third": ["is-string"]
+  }
+}

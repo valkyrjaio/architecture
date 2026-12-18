@@ -1,0 +1,46 @@
+{
+  "operation": "application.kernel.valkyrja.get-event-providers",
+  "returns": "list<string> (the provider id of each collected provider, in order)",
+  "cases": [
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "listener-providers-are-collected",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["event-component"]
+      },
+      "expect": ["listener"]
+    },
+    {
+      "id": "a-nested-tree-collects-the-listener-providers-of-every-level",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["deep"]
+      },
+      "expect": ["listener"]
+    },
+    {
+      "id": "a-shared-dependency-contributes-its-listener-providers-under-each-parent",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["shared-a", "shared-b"]
+      },
+      "expect": ["shared-leaf-listener", "shared-leaf-listener"]
+    }
+  ]
+}

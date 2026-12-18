@@ -1,0 +1,184 @@
+{
+  "operation": "http.server.middleware.cache-response-middleware.request-received",
+  "returns": {
+    "served": "boolean (the middleware returned a cached response)",
+    "status": "int|null (the served status)"
+  },
+  "cases": [
+    {
+      "id": "nothing-cached-passes-through",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": null
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    },
+    {
+      "id": "a-cached-ok-response-is-served",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 200
+        }
+      },
+      "expect": {
+        "served": true,
+        "status": 200
+      }
+    },
+    {
+      "id": "a-cached-redirect-response-is-served",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 302
+        }
+      },
+      "expect": {
+        "served": true,
+        "status": 302
+      }
+    },
+    {
+      "id": "a-cached-client-error-response-is-served",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 404
+        }
+      },
+      "expect": {
+        "served": true,
+        "status": 404
+      }
+    },
+    {
+      "id": "a-server-error-response-is-never-cached",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 500
+        }
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    },
+    {
+      "id": "a-service-unavailable-response-is-never-cached",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 503
+        }
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    },
+    {
+      "id": "another-path-is-not-served-from-the-cache",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/b"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 200
+        }
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    },
+    {
+      "id": "another-method-is-not-served-from-the-cache",
+      "input": {
+        "request": {
+          "method": "POST",
+          "path": "/a"
+        },
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 200
+        }
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    },
+    {
+      "id": "debug-mode-never-serves-from-the-cache",
+      "input": {
+        "request": {
+          "method": "GET",
+          "path": "/a"
+        },
+        "debug": true,
+        "cached": {
+          "request": {
+            "method": "GET",
+            "path": "/a"
+          },
+          "status": 200
+        }
+      },
+      "expect": {
+        "served": false,
+        "status": null
+      }
+    }
+  ]
+}

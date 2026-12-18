@@ -1,0 +1,70 @@
+{
+  "operation": "container.manager.container.get-aliased-id",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "get-aliased-id-reads-one-hop",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["first"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "second"]
+    },
+    {
+      "id": "get-aliased-id-gives-null-for-a-service",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "getAliasedId",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null]
+    },
+    {
+      "id": "get-aliased-id-gives-null-for-an-unknown-id",
+      "input": {
+        "steps": [
+          {
+            "call": "getAliasedId",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [null]
+    },
+    {
+      "id": "get-aliased-id-gives-null-for-an-id-that-names-a-built-in-member",
+      "input": {
+        "steps": [
+          {
+            "call": "getAliasedId",
+            "args": ["toString"]
+          }
+        ]
+      },
+      "expect": [null]
+    }
+  ]
+}

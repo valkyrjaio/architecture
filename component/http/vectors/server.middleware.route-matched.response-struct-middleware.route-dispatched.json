@@ -1,0 +1,47 @@
+{
+  "operation": "http.server.middleware.route-matched.response-struct-middleware.route-dispatched",
+  "returns": "map<string, mixed>|string (the JSON body as a map, or the raw body of a non-JSON response)",
+  "cases": [
+    {
+      "id": "a-json-body-is-restructured",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "json": {
+          "first": "a",
+          "fourth": "d"
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": null,
+        "third": null
+      }
+    },
+    {
+      "id": "a-route-with-no-response-struct-keeps-the-json-body",
+      "input": {
+        "struct": null,
+        "json": {
+          "first": "a",
+          "fourth": "d"
+        }
+      },
+      "expect": {
+        "first": "a",
+        "fourth": "d"
+      }
+    },
+    {
+      "id": "a-non-json-response-is-not-restructured",
+      "input": {
+        "struct": {
+          "fixture": "struct/response-struct.json"
+        },
+        "text": "plain"
+      },
+      "expect": "plain"
+    }
+  ]
+}

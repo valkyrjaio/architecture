@@ -1,0 +1,84 @@
+{
+  "operation": "http.routing.matcher.matcher.match-static",
+  "returns": {
+    "name": "string; the whole result is null when no static route matches",
+    "parameters": "map<string, mixed>"
+  },
+  "cases": [
+    {
+      "id": "a-static-path-matches-statically",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "static"
+          },
+          {
+            "path": "/{dynamic}",
+            "name": "dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-dynamic-path-does-not-match-statically",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "static"
+          },
+          {
+            "path": "/{dynamic}",
+            "name": "dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/dynamic",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "an-empty-collection-matches-nothing-statically",
+      "input": {
+        "routes": [],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "match-static-does-not-remove-a-trailing-slash",
+      "input": {
+        "routes": [
+          {
+            "path": "/foo",
+            "name": "foo",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "/foo/",
+        "method": "ANY"
+      },
+      "expect": null
+    }
+  ]
+}

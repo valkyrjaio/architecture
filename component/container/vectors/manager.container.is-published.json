@@ -1,0 +1,70 @@
+{
+  "operation": "container.manager.container.is-published",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-published-is-true-after-bind-and-after-set-singleton",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "setSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["service-a"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true, false]
+    },
+    {
+      "id": "a-bound-id-is-not-published-again-by-its-provider",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": [
+              "provided",
+              {
+                "builds": "from-bind"
+              }
+            ]
+          },
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, "from-bind"]
+    }
+  ]
+}
