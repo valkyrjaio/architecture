@@ -250,20 +250,26 @@ interface ComponentProviderContract
     public function getEventProviders(ApplicationContract $app): array;
 }
 
-interface HttpComponentProviderContract extends ComponentProviderContract
+namespace Valkyrja\Http\Application\Provider\Contract;
+
+use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
+
+interface ComponentProviderContract extends ParentComponentProviderContract
 {
     public function getHttpProviders(ApplicationContract $app): array;
 }
 ```
 
-`CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract` have the same
-shape, and each adds the getter for its protocol. A component implements only the protocol contracts for which it
-returns routes.
+The `ComponentProviderContract` of `Cli\Application\Provider\Contract`, `Grpc\Application\Provider\Contract` and
+`Queue\Application\Provider\Contract` has the same shape, and each adds the getter for its protocol. A component
+implements only the protocol contracts for which it returns routes.
 
 Example implementation:
 
 ```php
-class HttpComponentProvider implements HttpComponentProviderContract
+use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
+
+class HttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {

@@ -16,8 +16,8 @@ Go provider contracts differ from PHP/Java in several important ways:
 
 Go interface methods are called directly on provider structs at runtime — no reflection, no string lookup, no registry
 needed. The framework traverses the provider tree by direct method calls. The HTTP application collects HTTP route
-providers only from the component providers that implement `HttpComponentProviderContract`, which a type assertion
-checks:
+providers only from the component providers that implement the `ComponentProviderContract` of the
+`http/application/provider/contract` package, which a type assertion checks:
 
 ```go
 // framework bootstrap — direct method calls, no cache needed
@@ -28,7 +28,8 @@ for _, componentProvider := range componentProviders {
 		}
 	}
 
-	httpComponentProvider, ok := componentProvider.(HttpComponentProviderContract)
+	// httpAppContract is http/application/provider/contract.
+	httpComponentProvider, ok := componentProvider.(httpAppContract.ComponentProviderContract)
 	if !ok {
 		continue // the component serves no HTTP routes
 	}
@@ -73,22 +74,23 @@ type ComponentProviderContract interface {
 }
 ```
 
-Each protocol has its own contract in the same package. The protocol contract embeds `ComponentProviderContract` and
-adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
-have the same shape as the HTTP contract:
+Each protocol has its own contract in its `application/provider/contract` package, under the same name. The protocol
+contract embeds the shared `ComponentProviderContract`, which the package name qualifies, and adds one getter. The Cli,
+Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```go
-// package: github.com/valkyrjaio/valkyrja-go/vN/application/provider/contract
+// package: github.com/valkyrjaio/valkyrja-go/vN/http/application/provider/contract
 package contract
 
 import (
 	appContract "github.com/valkyrjaio/valkyrja-go/vN/application/kernel/contract"
+	appProviderContract "github.com/valkyrjaio/valkyrja-go/vN/application/provider/contract"
 	httpContract "github.com/valkyrjaio/valkyrja-go/vN/http/routing/provider/contract"
 )
 
-// HttpComponentProviderContract defines a component provider that declares HTTP routes.
-type HttpComponentProviderContract interface {
-	ComponentProviderContract
+// ComponentProviderContract defines a component provider that declares HTTP routes.
+type ComponentProviderContract interface {
+	appProviderContract.ComponentProviderContract
 
 	// GetHttpProviders returns the component's HTTP route providers.
 	GetHttpProviders(app appContract.ApplicationContract) []httpContract.HttpRouteProviderContract

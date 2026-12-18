@@ -15,11 +15,14 @@ TypeScript provider contracts differ from PHP/Java in several important ways:
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
 string lookup, no registry needed. The HTTP application collects HTTP route providers only from the component providers
-that implement `HttpComponentProviderContract`. TypeScript has no interface at run time, so a type guard checks for the
-protocol getter:
+that implement Http's `ComponentProviderContract`. TypeScript has no interface at run time, so a type guard checks for
+the protocol getter:
 
 ```typescript
-// a component provider implements HttpComponentProviderContract when it declares the getter
+import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
+import type {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrja/http/application/provider/contract'
+
+// a component provider implements Http's contract when it declares the getter
 function isHttpComponentProvider(
     component: ComponentProviderContract,
 ): component is HttpComponentProviderContract {
@@ -98,18 +101,17 @@ export interface ComponentProviderContract {
 }
 ```
 
-Each protocol has its own contract in the same module. The protocol contract extends `ComponentProviderContract` and
-adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
-have the same shape as the HTTP contract:
+Each protocol has its own contract in its `application/provider/contract` module, under the same name. The protocol
+contract extends the shared `ComponentProviderContract`, which an import alias qualifies, and adds one getter. The Cli,
+Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```typescript
-// package: @valkyrja/application/provider/contract
-// file: HttpComponentProviderContract.ts, beside ComponentProviderContract.ts
+// package: @valkyrja/http/application/provider/contract
 import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
+import type {ComponentProviderContract as ParentComponentProviderContract} from '@valkyrja/application/provider/contract'
 import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
 
-export interface HttpComponentProviderContract extends ComponentProviderContract {
+export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 ```
@@ -121,10 +123,8 @@ A component implements only the protocol contracts for which it returns routes. 
 
 ```typescript
 import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {
-    ComponentProviderContract,
-    HttpComponentProviderContract,
-} from '@valkyrja/application/provider/contract'
+import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
+import type {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrja/http/application/provider/contract'
 import {HttpContainerProvider} from './HttpContainerProvider'
 import {HttpMiddlewareProvider} from './HttpMiddlewareProvider'
 import {HttpEventProvider} from './HttpEventProvider'

@@ -16,7 +16,7 @@ Java provider contracts differ from PHP in several important ways:
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
 reflection, no string lookup, no registry needed. The HTTP application collects HTTP route providers only from the
-component providers that implement `HttpComponentProviderContract`:
+component providers that implement `io.valkyrja.http.application.provider.contract.ComponentProviderContract`:
 
 ```java
 // framework bootstrap — direct method calls, no cache needed
@@ -26,7 +26,7 @@ for (ComponentProviderContract component : componentProviders) {
             container.bind(entry.getKey(), entry.getValue()); // direct call ✅
         }
     }
-    if (!(component instanceof HttpComponentProviderContract httpComponent)) {
+    if (!(component instanceof io.valkyrja.http.application.provider.contract.ComponentProviderContract httpComponent)) {
         continue; // the component serves no HTTP routes
     }
     for (HttpRouteProviderContract provider : httpComponent.getHttpProviders(app)) {
@@ -82,20 +82,21 @@ public interface ComponentProviderContract {
 }
 ```
 
-Each protocol has its own contract in the same package. The protocol contract extends `ComponentProviderContract` and
-adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
-have the same shape as the HTTP contract:
+Each protocol has its own contract in its `application.provider.contract` package, under the same name. The protocol
+contract extends the shared `ComponentProviderContract`, which it names by its fully qualified name, and adds one getter.
+The Cli, Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```java
-// package: io.valkyrja.application.provider.contract
-package io.valkyrja.application.provider.contract;
+// package: io.valkyrja.http.application.provider.contract
+package io.valkyrja.http.application.provider.contract;
 
 import io.valkyrja.application.kernel.contract.ApplicationContract;
 import io.valkyrja.http.routing.provider.contract.HttpRouteProviderContract;
 
 import java.util.List;
 
-public interface HttpComponentProviderContract extends ComponentProviderContract {
+public interface ComponentProviderContract
+        extends io.valkyrja.application.provider.contract.ComponentProviderContract {
 
     /**
      * Get the component's HTTP route providers.
@@ -115,14 +116,14 @@ package io.valkyrja.http.provider;
 
 import io.valkyrja.application.kernel.contract.ApplicationContract;
 import io.valkyrja.application.provider.contract.ComponentProviderContract;
-import io.valkyrja.application.provider.contract.HttpComponentProviderContract;
 import io.valkyrja.container.provider.contract.ServiceProviderContract;
 import io.valkyrja.event.provider.contract.ListenerProviderContract;
 import io.valkyrja.http.routing.provider.contract.HttpRouteProviderContract;
 
 import java.util.List;
 
-public class HttpComponentProvider implements HttpComponentProviderContract {
+public class HttpComponentProvider
+        implements io.valkyrja.http.application.provider.contract.ComponentProviderContract {
 
     @Override
     public List<ComponentProviderContract> getComponentProviders(ApplicationContract app) {

@@ -6,7 +6,7 @@ PHP provider contracts previously used static methods with `::class` string refe
 returning provider instances directly, aligning with all other Valkyrja language ports:
 
 - `new X()` used in array literals — PHP-Parser's `Expr\New_` AST node carries the class name directly
-- Instance methods on `ComponentProviderContract` and each protocol contract that extends it — the framework instantiates providers and calls methods directly
+- Instance methods on `ComponentProviderContract` and each protocol's `ComponentProviderContract` that extends it — the framework instantiates providers and calls methods directly
 - `publishers()` is an instance method returning a map of binding key to static callable reference
 - `#[Handler]` on annotated controller methods, and `#[ListenerHandler]` on annotated listener methods — build
   tool reads attribute argument from AST
@@ -16,9 +16,11 @@ returning provider instances directly, aligning with all other Valkyrja language
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls — no
 string lookup, no registry needed. The HTTP application collects HTTP route providers only from the component providers
-that implement `HttpComponentProviderContract`:
+that implement Http's `ComponentProviderContract`:
 
 ```php
+use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract as HttpComponentProviderContract;
+
 // framework bootstrap — direct method calls, no cache needed
 foreach ($app->getProviders() as $component) {
     foreach ($component->getContainerProviders($app) as $provider) {
@@ -87,18 +89,19 @@ interface ComponentProviderContract
 }
 ```
 
-Each protocol has its own contract in the same namespace. The protocol contract extends `ComponentProviderContract` and
-adds one getter. `CliComponentProviderContract`, `GrpcComponentProviderContract`, and `QueueComponentProviderContract`
-have the same shape as the HTTP contract:
+Each protocol has its own contract in its `Application\Provider\Contract` namespace, under the same name. The protocol
+contract extends the shared `ComponentProviderContract` and adds one getter. A `use` alias qualifies the shared contract.
+The Cli, Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```php
-// package: Valkyrja\Application\Provider\Contract
-namespace Valkyrja\Application\Provider\Contract;
+// package: Valkyrja\Http\Application\Provider\Contract
+namespace Valkyrja\Http\Application\Provider\Contract;
 
 use Valkyrja\Application\Kernel\Contract\ApplicationContract;
+use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
 use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
 
-interface HttpComponentProviderContract extends ComponentProviderContract
+interface ComponentProviderContract extends ParentComponentProviderContract
 {
     /**
      * Get the component's HTTP route providers.
@@ -119,12 +122,12 @@ A component implements only the protocol contracts for which it returns routes. 
 namespace Valkyrja\Http\Provider;
 
 use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Application\Provider\Contract\HttpComponentProviderContract;
 use Valkyrja\Container\Provider\Contract\ServiceProviderContract;
 use Valkyrja\Event\Provider\Contract\ListenerProviderContract;
+use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
 use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
 
-class HttpComponentProvider implements HttpComponentProviderContract
+class HttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {

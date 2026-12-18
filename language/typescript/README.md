@@ -136,14 +136,16 @@ export interface ComponentProviderContract {
     getEventProviders(app: ApplicationContract): ListenerProviderContract[]
 }
 
-export interface HttpComponentProviderContract extends ComponentProviderContract {
+// @valkyrja/http/application/provider/contract, where an import alias names the
+// shared contract ParentComponentProviderContract
+export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 ```
 
-`CliComponentProviderContract`, `GrpcComponentProviderContract`, and
-`QueueComponentProviderContract` have the same shape, and each adds the getter
-for its protocol. A component implements only the protocol contracts for which
+The `ComponentProviderContract` in the `application/provider/contract` module of
+Cli, Grpc and Queue has the same shape, and each adds the getter for its
+protocol. A component implements only the protocol contracts for which
 it returns routes.
 
 ### ServiceProviderContract

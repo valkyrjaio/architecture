@@ -119,8 +119,8 @@ def class_(cls) -> str:
 ```python
 get_container_providers() -> list[type]  # class objects
 get_event_providers()     -> list[type]
-get_cli_providers()       -> list[type]  # CliComponentProviderContract only
-get_http_providers()      -> list[type]  # HttpComponentProviderContract only
+get_cli_providers()       -> list[type]  # Cli's ComponentProviderContract only
+get_http_providers()      -> list[type]  # Http's ComponentProviderContract only
 get_controller_classes()  -> list[type]  # classes with @handler decorators
 get_listener_classes()    -> list[type]
 get_routes()              -> list[RouteContract]  # concrete route objects
@@ -139,14 +139,15 @@ class ComponentProviderContract(ABC):
     def get_event_providers(app: ApplicationContract) -> list[type]: ...
 
 
-class HttpComponentProviderContract(ComponentProviderContract):
+# package valkyrja.http.application.provider.contract
+class ComponentProviderContract(application_contract.ComponentProviderContract):
     @staticmethod @ abstractmethod
     def get_http_providers(app: ApplicationContract) -> list[type]: ...
 ```
 
-`CliComponentProviderContract`, `GrpcComponentProviderContract`, and
-`QueueComponentProviderContract` subclass `ComponentProviderContract` the same
-way, and each adds the getter for its protocol. A component implements only the
+The `ComponentProviderContract` in the `application.provider.contract` package
+of Cli, Grpc and Queue subclasses the shared contract the same way, through a
+module alias, and each adds the getter for its protocol. A component implements only the
 protocol contracts for which it returns routes.
 
 ### ServiceProviderContract
