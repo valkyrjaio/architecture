@@ -1,0 +1,49 @@
+{
+  "operation": "cli.server.command.list-command.run",
+  "compare": "subset",
+  "returns": {
+    "exitCode": "ExitCode case name"
+  },
+  "cases": [
+    {
+      "id": "a-collection-with-routes-succeeds",
+      "input": {
+        "routes": ["list", "help"],
+        "namespace": null
+      },
+      "expect": {
+        "exitCode": "SUCCESS"
+      }
+    },
+    {
+      "id": "no-routes-is-an-error",
+      "input": {
+        "routes": [],
+        "namespace": null
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-namespace-that-matches-nothing-is-an-error",
+      "input": {
+        "routes": ["list"],
+        "namespace": "make:"
+      },
+      "expect": {
+        "exitCode": "ERROR"
+      }
+    },
+    {
+      "id": "a-namespace-that-matches-succeeds",
+      "input": {
+        "routes": ["list", "make:model"],
+        "namespace": "make:"
+      },
+      "expect": {
+        "exitCode": "SUCCESS"
+      }
+    }
+  ]
+}

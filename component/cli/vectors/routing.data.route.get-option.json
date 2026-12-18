@@ -1,0 +1,45 @@
+{
+  "operation": "cli.routing.data.route.get-option",
+  "returns": "string: getName of the returned option parameter",
+  "cases": [
+    {
+      "id": "returns-the-declared-option",
+      "input": {
+        "options": [
+          {
+            "name": "a",
+            "options": []
+          },
+          {
+            "name": "b",
+            "options": []
+          }
+        ],
+        "name": "b"
+      },
+      "expect": "b"
+    },
+    {
+      "id": "an-undeclared-option-is-rejected",
+      "input": {
+        "options": [],
+        "name": "missing"
+      },
+      "throws": "CliRoutingInvalidOptionNameException"
+    },
+    {
+      "id": "a-short-name-does-not-find-the-option",
+      "input": {
+        "options": [
+          {
+            "name": "force",
+            "shortNames": ["f"],
+            "options": []
+          }
+        ],
+        "name": "f"
+      },
+      "throws": "CliRoutingInvalidOptionNameException"
+    }
+  ]
+}

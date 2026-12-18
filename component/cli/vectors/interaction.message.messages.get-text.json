@@ -1,0 +1,20 @@
+{
+  "operation": "cli.interaction.message.messages.get-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "joins-the-text-of-each-message-with-nothing-between",
+      "input": {
+        "messages": ["a", "b", "c"]
+      },
+      "expect": "abc"
+    },
+    {
+      "id": "no-messages-give-empty-text",
+      "input": {
+        "messages": []
+      },
+      "expect": ""
+    }
+  ]
+}

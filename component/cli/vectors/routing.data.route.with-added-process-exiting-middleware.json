@@ -1,0 +1,30 @@
+{
+  "operation": "cli.routing.data.route.with-added-process-exiting-middleware",
+  "returns": "list<string>: the middleware fixture labels, in order",
+  "cases": [
+    {
+      "id": "appends-after-the-declared-middleware",
+      "input": {
+        "middleware": ["first"],
+        "added": ["second"]
+      },
+      "expect": ["first", "second"]
+    },
+    {
+      "id": "a-middleware-added-twice-is-kept-twice",
+      "input": {
+        "middleware": ["first"],
+        "added": ["first"]
+      },
+      "expect": ["first", "first"]
+    },
+    {
+      "id": "adds-to-a-route-with-no-middleware",
+      "input": {
+        "middleware": [],
+        "added": ["first"]
+      },
+      "expect": ["first"]
+    }
+  ]
+}

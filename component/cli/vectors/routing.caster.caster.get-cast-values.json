@@ -1,0 +1,13 @@
+{
+  "operation": "cli.routing.caster.caster.get-cast-values",
+  "returns": "list",
+  "cases": [
+    {
+      "id": "a-parameter-without-a-cast-returns-the-raw-values",
+      "input": {
+        "arguments": ["a", "b"]
+      },
+      "expect": ["a", "b"]
+    }
+  ]
+}

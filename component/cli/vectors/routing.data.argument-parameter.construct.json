@@ -1,0 +1,26 @@
+{
+  "operation": "cli.routing.data.argument-parameter.construct",
+  "returns": {
+    "name": "string",
+    "description": "string",
+    "mode": "ArgumentMode case name",
+    "valueMode": "ArgumentValueMode case name",
+    "hasCast": "bool"
+  },
+  "cases": [
+    {
+      "id": "the-defaults-are-optional-and-default",
+      "input": {
+        "name": "name",
+        "description": "description"
+      },
+      "expect": {
+        "name": "name",
+        "description": "description",
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "hasCast": false
+      }
+    }
+  ]
+}

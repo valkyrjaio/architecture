@@ -1,0 +1,46 @@
+{
+  "operation": "cli.server.command.list-bash-command.run",
+  "returns": "string: the text of the output messages joined",
+  "cases": [
+    {
+      "id": "lists-every-command-name-separated-by-a-space",
+      "input": {
+        "routes": ["help", "list", "make:controller"],
+        "namespace": null
+      },
+      "expect": "help list make:controller"
+    },
+    {
+      "id": "a-namespace-filters-by-prefix-and-strips-it-to-the-colon",
+      "input": {
+        "routes": ["help", "make:controller", "make:model"],
+        "namespace": "make:"
+      },
+      "expect": "controller model"
+    },
+    {
+      "id": "a-namespace-without-a-colon-filters-and-keeps-the-names",
+      "input": {
+        "routes": ["help", "make:controller", "list"],
+        "namespace": "make"
+      },
+      "expect": "make:controller"
+    },
+    {
+      "id": "no-command-matching-gives-empty-text",
+      "input": {
+        "routes": ["help"],
+        "namespace": "make:"
+      },
+      "expect": ""
+    },
+    {
+      "id": "no-namespace-lists-every-command-in-collection-order",
+      "input": {
+        "routes": ["b", "a"],
+        "namespace": null
+      },
+      "expect": "b a"
+    }
+  ]
+}

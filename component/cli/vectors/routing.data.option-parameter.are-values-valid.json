@@ -1,0 +1,258 @@
+{
+  "operation": "cli.routing.data.option-parameter.are-values-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-optional-parameter-with-no-option-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": []
+      },
+      "expect": true
+    },
+    {
+      "id": "an-optional-parameter-with-one-option-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "option",
+            "value": "1",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-default-parameter-with-two-options-is-invalid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "option",
+            "value": "1",
+            "type": "LONG"
+          },
+          {
+            "name": "option2",
+            "value": "2",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    },
+    {
+      "id": "an-array-parameter-with-two-options-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "validValues": [],
+        "options": [
+          {
+            "name": "option",
+            "value": "1",
+            "type": "LONG"
+          },
+          {
+            "name": "option2",
+            "value": "2",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-required-parameter-with-no-option-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": []
+      },
+      "expect": false
+    },
+    {
+      "id": "a-required-default-parameter-with-two-options-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "option",
+            "value": "1",
+            "type": "LONG"
+          },
+          {
+            "name": "option2",
+            "value": "2",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    },
+    {
+      "id": "empty-valid-values-impose-no-constraint",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": [
+          {
+            "name": "option3",
+            "value": "c",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-member-of-the-valid-values-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "a",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-value-outside-the-valid-values-is-invalid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option3",
+            "value": "c",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    },
+    {
+      "id": "an-array-parameter-with-only-valid-values-is-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "a",
+            "type": "LONG"
+          },
+          {
+            "name": "option2",
+            "value": "b",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "an-array-parameter-with-one-invalid-value-is-invalid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "a",
+            "type": "LONG"
+          },
+          {
+            "name": "option2",
+            "value": "b",
+            "type": "LONG"
+          },
+          {
+            "name": "option3",
+            "value": "c",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    },
+    {
+      "id": "valid-values-with-no-option-are-valid",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": []
+      },
+      "expect": true
+    },
+    {
+      "id": "a-required-member-value-is-valid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "a",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "a-required-non-member-value-is-invalid",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option3",
+            "value": "c",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    },
+    {
+      "id": "the-valid-values-match-is-case-sensitive",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a"],
+        "options": [
+          {
+            "name": "option",
+            "value": "A",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": false
+    }
+  ]
+}

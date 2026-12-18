@@ -1,0 +1,58 @@
+{
+  "operation": "cli.routing.data.option-parameter.validate-values",
+  "returns": "list<string>: getValues of the returned parameter",
+  "cases": [
+    {
+      "id": "a-valid-parameter-returns-its-values",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-required-parameter-with-no-option-is-rejected",
+      "input": {
+        "mode": "REQUIRED",
+        "valueMode": "DEFAULT",
+        "validValues": [],
+        "options": []
+      },
+      "throws": "CliRoutingOptionValuesValidationException"
+    },
+    {
+      "id": "a-value-outside-the-valid-values-is-rejected",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "c",
+            "type": "LONG"
+          }
+        ]
+      },
+      "throws": "CliRoutingOptionValuesValidationException"
+    },
+    {
+      "id": "a-member-of-the-valid-values-passes",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "validValues": ["a", "b"],
+        "options": [
+          {
+            "name": "option",
+            "value": "a",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": ["a"]
+    }
+  ]
+}

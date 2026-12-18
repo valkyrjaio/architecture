@@ -1,0 +1,48 @@
+{
+  "operation": "cli.interaction.input.input.construct",
+  "returns": {
+    "caller": "string",
+    "commandName": "string",
+    "arguments": "list<string>",
+    "options": "list<{name: string, value: string, type: OptionType case name}>"
+  },
+  "cases": [
+    {
+      "id": "the-defaults-are-valkyrja-and-list",
+      "input": {},
+      "expect": {
+        "caller": "valkyrja",
+        "commandName": "list",
+        "arguments": [],
+        "options": []
+      }
+    },
+    {
+      "id": "every-field-takes-the-given-value",
+      "input": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["a"],
+        "options": [
+          {
+            "name": "v",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      },
+      "expect": {
+        "caller": "cli",
+        "commandName": "run",
+        "arguments": ["a"],
+        "options": [
+          {
+            "name": "v",
+            "value": "",
+            "type": "SHORT"
+          }
+        ]
+      }
+    }
+  ]
+}

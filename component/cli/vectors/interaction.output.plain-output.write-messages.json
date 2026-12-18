@@ -1,0 +1,42 @@
+{
+  "operation": "cli.interaction.output.plain-output.write-messages",
+  "compare": "subset",
+  "returns": {
+    "stdout": "string: the bytes the output wrote, UTF-8",
+    "written": "list<string>: getText of each written message",
+    "unwritten": "int"
+  },
+  "cases": [
+    {
+      "id": "writes-the-text-without-formatting",
+      "input": {
+        "messages": [
+          {
+            "text": "a",
+            "formats": [
+              {
+                "textColor": "RED"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "stdout": "a",
+        "written": ["a"],
+        "unwritten": 0
+      }
+    },
+    {
+      "id": "angle-brackets-in-the-text-are-kept",
+      "input": {
+        "messages": ["Usage: run <name> [--force]"]
+      },
+      "expect": {
+        "stdout": "Usage: run <name> [--force]",
+        "written": ["Usage: run <name> [--force]"],
+        "unwritten": 0
+      }
+    }
+  ]
+}

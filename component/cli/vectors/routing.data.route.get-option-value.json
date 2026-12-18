@@ -1,0 +1,151 @@
+{
+  "operation": "cli.routing.data.route.get-option-value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "an-undeclared-option-gives-an-empty-string",
+      "input": {
+        "options": [],
+        "name": "namespace"
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-undeclared-option-gives-the-call-site-default",
+      "input": {
+        "options": [],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "a-declared-option-with-no-input-gives-the-call-site-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": []
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "a-provided-value-wins-over-the-call-site-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": ["db:"]
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "db:"
+    },
+    {
+      "id": "a-provided-flag-with-no-value-gives-the-call-site-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": [""]
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "the-declared-default-applies-when-no-value-and-no-call-site-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "defaultValue": "app:",
+            "options": []
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": "app:"
+    },
+    {
+      "id": "a-call-site-default-wins-over-the-declared-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "defaultValue": "app:",
+            "options": []
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "a-declared-option-with-no-default-gives-an-empty-string",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": []
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-empty-call-site-default-suppresses-the-declared-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "defaultValue": "app:",
+            "options": []
+          }
+        ],
+        "name": "namespace",
+        "default": ""
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-omitted-call-site-default-reaches-the-declared-default",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "defaultValue": "app:",
+            "options": []
+          }
+        ],
+        "name": "namespace",
+        "default": null
+      },
+      "expect": "app:"
+    },
+    {
+      "id": "the-first-of-several-values-is-the-value",
+      "input": {
+        "options": [
+          {
+            "name": "tag",
+            "valueMode": "ARRAY",
+            "options": ["a", "b"]
+          }
+        ],
+        "name": "tag"
+      },
+      "expect": "a"
+    }
+  ]
+}

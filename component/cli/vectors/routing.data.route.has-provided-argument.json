@@ -1,0 +1,53 @@
+{
+  "operation": "cli.routing.data.route.has-provided-argument",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-undeclared-argument-is-not-provided",
+      "input": {
+        "arguments": [],
+        "name": "namespace"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-declared-argument-with-no-input-is-not-provided",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": []
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-declared-argument-with-a-value-is-provided",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": ["db:"]
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-argument-is-provided",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": [""]
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": true
+    }
+  ]
+}

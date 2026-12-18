@@ -1,0 +1,38 @@
+{
+  "operation": "cli.routing.data.option-parameter.construct",
+  "returns": {
+    "name": "string",
+    "description": "string",
+    "mode": "OptionMode case name",
+    "valueMode": "OptionValueMode case name",
+    "shortNames": "list<string>",
+    "validValues": "list<string>",
+    "defaultValue": "string",
+    "hasDefaultValue": "bool",
+    "valueDisplayName": "string",
+    "hasValueDisplayName": "bool",
+    "hasCast": "bool"
+  },
+  "cases": [
+    {
+      "id": "the-defaults-are-optional-default-and-empty",
+      "input": {
+        "name": "name",
+        "description": "description"
+      },
+      "expect": {
+        "name": "name",
+        "description": "description",
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "shortNames": [],
+        "validValues": [],
+        "defaultValue": "",
+        "hasDefaultValue": false,
+        "valueDisplayName": "",
+        "hasValueDisplayName": false,
+        "hasCast": false
+      }
+    }
+  ]
+}

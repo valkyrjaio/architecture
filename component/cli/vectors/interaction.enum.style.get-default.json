@@ -1,0 +1,31 @@
+{
+  "operation": "cli.interaction.enum.style.get-default",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "bold-resets-with-22",
+      "input": "BOLD",
+      "expect": 22
+    },
+    {
+      "id": "underscore-resets-with-24",
+      "input": "UNDERSCORE",
+      "expect": 24
+    },
+    {
+      "id": "blink-resets-with-25",
+      "input": "BLINK",
+      "expect": 25
+    },
+    {
+      "id": "inverse-resets-with-27",
+      "input": "INVERSE",
+      "expect": 27
+    },
+    {
+      "id": "conceal-resets-with-28",
+      "input": "CONCEAL",
+      "expect": 28
+    }
+  ]
+}

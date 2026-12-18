@@ -1,0 +1,55 @@
+{
+  "operation": "cli.routing.data.option-parameter.with-added-options",
+  "returns": "list<string>: getValues of the returned parameter",
+  "cases": [
+    {
+      "id": "appends-to-the-earlier-options",
+      "input": {
+        "valueMode": "ARRAY",
+        "existing": [
+          {
+            "name": "a",
+            "value": "1",
+            "type": "LONG"
+          }
+        ],
+        "options": [
+          {
+            "name": "b",
+            "value": "2",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": ["1", "2"]
+    },
+    {
+      "id": "a-valueless-parameter-rejects-an-added-option-with-a-value",
+      "input": {
+        "valueMode": "NONE",
+        "options": [
+          {
+            "name": "flag",
+            "value": "nope",
+            "type": "LONG"
+          }
+        ]
+      },
+      "throws": "CliRoutingInvalidOptionWithValueException"
+    },
+    {
+      "id": "a-valueless-parameter-takes-an-added-option-with-no-value",
+      "input": {
+        "valueMode": "NONE",
+        "options": [
+          {
+            "name": "flag",
+            "value": "",
+            "type": "LONG"
+          }
+        ]
+      },
+      "expect": [""]
+    }
+  ]
+}

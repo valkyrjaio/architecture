@@ -1,0 +1,22 @@
+{
+  "operation": "cli.routing.data.route.with-process-exiting-middleware",
+  "returns": "list<string>: the middleware fixture labels, in order",
+  "cases": [
+    {
+      "id": "replaces-the-declared-middleware",
+      "input": {
+        "middleware": ["first"],
+        "replacement": ["second"]
+      },
+      "expect": ["second"]
+    },
+    {
+      "id": "keeps-a-duplicate-in-the-replacement",
+      "input": {
+        "middleware": [],
+        "replacement": ["first", "first"]
+      },
+      "expect": ["first", "first"]
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "operation": "cli.routing.dispatcher.router.dispatch",
+  "compare": "subset",
+  "returns": {
+    "exitCode": "ExitCode case name",
+    "matched": "bool: the handler ran",
+    "arguments": "map<string, list<string>>: values bound to each declared argument",
+    "options": "map<string, list<string>>: values bound to each declared option"
+  },
+  "cases": [
+    {
+      "id": "an-unknown-command-gives-the-error-exit-code",
+      "input": {
+        "routes": [],
+        "input": {
+          "commandName": "non-existing-command",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR",
+        "matched": false
+      }
+    },
+    {
+      "id": "an-unknown-command-reports-that-it-was-not-found",
+      "input": {
+        "routes": [
+          {
+            "name": "list"
+          }
+        ],
+        "input": {
+          "commandName": "missing",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR",
+        "matched": false,
+        "text": "\n                                        \n    Command `missing` was not found.    \n                                        \n"
+      }
+    },
+    {
+      "id": "a-known-command-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command"
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {}
+      }
+    },
+    {
+      "id": "the-command-name-match-is-case-sensitive",
+      "input": {
+        "routes": [
+          {
+            "name": "list"
+          }
+        ],
+        "input": {
+          "commandName": "LIST",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR",
+        "matched": false
+      }
+    },
+    {
+      "id": "a-command-named-like-an-object-member-is-unknown",
+      "input": {
+        "routes": [
+          {
+            "name": "list"
+          }
+        ],
+        "input": {
+          "commandName": "constructor",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "ERROR",
+        "matched": false
+      }
+    },
+    {
+      "id": "arguments-bind-in-order-and-an-array-argument-takes-the-rest",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "arg1"
+              },
+              {
+                "name": "argArray",
+                "valueMode": "ARRAY"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": ["arg1", "arg2", "arg3"],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {
+          "arg1": ["arg1"],
+          "argArray": ["arg2", "arg3"]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fewer-arguments-than-parameters-leave-the-rest-empty",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "first"
+              },
+              {
+                "name": "second"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": ["only"],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {
+          "first": ["only"],
+          "second": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a-parameter-after-an-array-argument-receives-nothing",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "rest",
+                "valueMode": "ARRAY"
+              },
+              {
+                "name": "after"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": ["a", "b"],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {
+          "rest": ["a", "b"],
+          "after": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "an-array-argument-with-no-input-is-empty",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "rest",
+                "valueMode": "ARRAY"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {
+          "rest": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "arguments-beyond-the-declared-parameters-are-ignored",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "first"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": ["a", "b"],
+          "options": []
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {
+          "first": ["a"]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a-missing-required-argument-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "arguments": [
+              {
+                "name": "required",
+                "mode": "REQUIRED"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "throws": "CliRoutingArgumentValuesValidationException"
+    },
+    {
+      "id": "an-option-binds-by-its-name",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "option"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "option",
+              "value": "value",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {
+          "option": ["value"]
+        }
+      }
+    },
+    {
+      "id": "an-option-binds-by-a-short-name",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "force",
+                "shortNames": ["f"]
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "f",
+              "value": "",
+              "type": "SHORT"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {
+          "force": [""]
+        }
+      }
+    },
+    {
+      "id": "an-array-option-binds-every-repeat-in-order",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "tag",
+                "valueMode": "ARRAY"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "tag",
+              "value": "a",
+              "type": "LONG"
+            },
+            {
+              "name": "tag",
+              "value": "b",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {
+          "tag": ["a", "b"]
+        }
+      }
+    },
+    {
+      "id": "an-array-option-binds-the-long-and-the-short-spelling-in-input-order",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "tag",
+                "shortNames": ["t"],
+                "valueMode": "ARRAY"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "t",
+              "value": "a",
+              "type": "SHORT"
+            },
+            {
+              "name": "tag",
+              "value": "b",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {
+          "tag": ["a", "b"]
+        }
+      }
+    },
+    {
+      "id": "an-option-that-is-not-given-binds-nothing",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "unused"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "other",
+              "value": "",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {
+          "unused": []
+        }
+      }
+    },
+    {
+      "id": "an-undeclared-option-is-ignored",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command"
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "other",
+              "value": "",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "exitCode": "SUCCESS",
+        "matched": true,
+        "arguments": {},
+        "options": {}
+      }
+    },
+    {
+      "id": "a-valueless-option-given-a-value-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "flag",
+                "valueMode": "NONE"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "flag",
+              "value": "nope",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "throws": "CliRoutingInvalidOptionWithValueException"
+    },
+    {
+      "id": "a-missing-required-option-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "required",
+                "mode": "REQUIRED"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": []
+        }
+      },
+      "throws": "CliRoutingOptionValuesValidationException"
+    },
+    {
+      "id": "a-single-value-option-given-twice-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "single"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "single",
+              "value": "a",
+              "type": "LONG"
+            },
+            {
+              "name": "single",
+              "value": "b",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "throws": "CliRoutingOptionValuesValidationException"
+    },
+    {
+      "id": "a-value-outside-the-valid-values-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "test-command",
+            "options": [
+              {
+                "name": "env",
+                "validValues": ["dev", "prod"]
+              }
+            ]
+          }
+        ],
+        "input": {
+          "commandName": "test-command",
+          "arguments": [],
+          "options": [
+            {
+              "name": "env",
+              "value": "test",
+              "type": "LONG"
+            }
+          ]
+        }
+      },
+      "throws": "CliRoutingOptionValuesValidationException"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "operation": "cli.routing.collection.route-collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "true-for-an-added-name",
+      "input": {
+        "routes": ["a"],
+        "name": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "false-for-a-missing-name",
+      "input": {
+        "routes": ["a"],
+        "name": "b"
+      },
+      "expect": false
+    },
+    {
+      "id": "false-for-an-empty-collection",
+      "input": {
+        "routes": [],
+        "name": "a"
+      },
+      "expect": false
+    },
+    {
+      "id": "false-for-a-name-like-an-object-member",
+      "input": {
+        "routes": [],
+        "name": "constructor"
+      },
+      "expect": false
+    },
+    {
+      "id": "false-for-a-name-like-an-inherited-method",
+      "input": {
+        "routes": ["list"],
+        "name": "toString"
+      },
+      "expect": false
+    }
+  ]
+}

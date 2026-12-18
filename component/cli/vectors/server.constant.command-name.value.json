@@ -1,0 +1,26 @@
+{
+  "operation": "cli.server.constant.command-name.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "help",
+      "input": "HELP",
+      "expect": "help"
+    },
+    {
+      "id": "list",
+      "input": "LIST",
+      "expect": "list"
+    },
+    {
+      "id": "list-bash",
+      "input": "LIST_BASH",
+      "expect": "list:bash"
+    },
+    {
+      "id": "version",
+      "input": "VERSION",
+      "expect": "version"
+    }
+  ]
+}

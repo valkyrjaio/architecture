@@ -1,0 +1,51 @@
+{
+  "operation": "cli.interaction.output.stream-output.write-messages",
+  "compare": "subset",
+  "returns": {
+    "streamAfter": "string: the bytes the stream received, UTF-8",
+    "written": "list<string>: getText of each written message"
+  },
+  "cases": [
+    {
+      "id": "writes-the-formatted-text-to-the-stream",
+      "input": {
+        "stream": "writable",
+        "messages": [
+          "a",
+          {
+            "text": "b",
+            "formats": [
+              {
+                "textColor": "RED"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "streamAfter": "a\u001b[31mb\u001b[39m",
+        "written": ["a", "b"]
+      }
+    },
+    {
+      "id": "a-quiet-output-writes-nothing-to-the-stream-for-a-successful-run",
+      "input": {
+        "stream": "writable",
+        "isQuiet": true,
+        "messages": ["a"]
+      },
+      "expect": {
+        "streamAfter": "",
+        "written": ["a"]
+      }
+    },
+    {
+      "id": "a-closed-stream-fails-loud",
+      "input": {
+        "stream": "closed",
+        "messages": ["a"]
+      },
+      "fails": true
+    }
+  ]
+}
