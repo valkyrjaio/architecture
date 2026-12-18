@@ -522,10 +522,11 @@ own over `ClientContract`, and binds that contract to the second client.
 The component reads the application's Queue config for the pipeline, one config
 contract of its own for the client, and one per client.
 
-Your application has one config class. Where it implements one of these
-contracts, the provider binds your class. Where it does not, the provider binds
-the component's own default. So implementing a contract is how you override, and
-implementing nothing leaves every default in place.
+Your application has one config class. Where it implements a client contract,
+the provider binds your class. Where it does not, the provider binds the
+component's own default. So implementing a client contract is how you override,
+and implementing nothing leaves every client default in place. The Queue entry
+binds the pipeline config.
 
 ### The pipeline config
 
