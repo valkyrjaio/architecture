@@ -1,0 +1,57 @@
+{
+  "operation": "http.message.response.factory.response-factory.create-jsonp-response",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "factory-jsonp-response-defaults-to-200-javascript",
+      "input": {
+        "callback": "callbackMethod"
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "headers": {
+          "content-type": ["text/javascript"]
+        }
+      }
+    },
+    {
+      "id": "factory-jsonp-response-wraps-the-data",
+      "input": {
+        "callback": "callbackMethod",
+        "data": {
+          "test": "bar"
+        },
+        "status": 201,
+        "headers": [
+          {
+            "name": "test",
+            "values": ["foo"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "headers": {
+          "test": ["foo"],
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/callbackMethod({\"test\":\"bar\"});"
+      }
+    },
+    {
+      "id": "factory-jsonp-response-rejects-an-invalid-callback",
+      "input": {
+        "callback": "not valid"
+      },
+      "throws": "HttpRequestInvalidJsonCallbackException"
+    }
+  ]
+}

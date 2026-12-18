@@ -1,0 +1,11 @@
+{
+  "operation": "http.message.provider.http-message-component-provider.get-event-providers",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "event-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

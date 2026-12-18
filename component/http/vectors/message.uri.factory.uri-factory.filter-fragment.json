@@ -1,0 +1,71 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-fragment",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "keeps-the-unreserved-characters",
+      "input": "aZ0-_.~",
+      "expect": "aZ0-_.~"
+    },
+    {
+      "id": "keeps-a-colon-and-an-at-sign",
+      "input": "a:b@c",
+      "expect": "a:b@c"
+    },
+    {
+      "id": "keeps-a-slash-and-a-question-mark",
+      "input": "a/b?c",
+      "expect": "a/b?c"
+    },
+    {
+      "id": "keeps-a-plain-fragment",
+      "input": "fragment",
+      "expect": "fragment"
+    },
+    {
+      "id": "strips-the-leading-hash",
+      "input": "#fragment",
+      "expect": "fragment"
+    },
+    {
+      "id": "keeps-an-empty-fragment",
+      "input": "",
+      "expect": ""
+    },
+    {
+      "id": "encodes-a-space-after-stripping-the-hash",
+      "input": "#a b",
+      "expect": "a%20b"
+    },
+    {
+      "id": "encodes-a-multibyte-character",
+      "input": "café",
+      "expect": "caf%C3%A9"
+    },
+    {
+      "id": "keeps-a-valid-triplet",
+      "input": "%C3%A9",
+      "expect": "%C3%A9"
+    },
+    {
+      "id": "uppercases-a-triplet",
+      "input": "%c3%a9",
+      "expect": "%C3%A9"
+    },
+    {
+      "id": "encodes-a-lone-percent-sign",
+      "input": "100%",
+      "expect": "100%25"
+    },
+    {
+      "id": "an-encoded-value-is-not-encoded-again",
+      "input": "a%20b%20100%25",
+      "expect": "a%20b%20100%25"
+    },
+    {
+      "id": "encodes-an-inner-hash",
+      "input": "a#b",
+      "expect": "a%23b"
+    }
+  ]
+}

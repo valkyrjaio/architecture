@@ -1,0 +1,60 @@
+{
+  "operation": "http.message.param.param-collection.with-added",
+  "returns": "map<string, scalar | null | nested map> (getAll, nested collections projected recursively)",
+  "cases": [
+    {
+      "id": "adds-a-param",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "withAdded": {
+          "extra": "added"
+        }
+      },
+      "expect": {
+        "foo": "bar",
+        "baz": "qux",
+        "extra": "added"
+      }
+    },
+    {
+      "id": "replaces-a-param-with-the-same-key",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "withAdded": {
+          "foo": "x"
+        }
+      },
+      "expect": {
+        "foo": "x",
+        "baz": "qux"
+      }
+    },
+    {
+      "id": "adds-a-nested-collection",
+      "input": {
+        "params": {
+          "foo": "bar",
+          "baz": "qux"
+        },
+        "withAdded": {
+          "nested": {
+            "inner": "value"
+          }
+        }
+      },
+      "expect": {
+        "foo": "bar",
+        "baz": "qux",
+        "nested": {
+          "inner": "value"
+        }
+      }
+    }
+  ]
+}

@@ -471,6 +471,7 @@ fixtures.
 
 - [ ] `valkyrja-<lang>` + `sindri-<lang>` from the template
 - [ ] Ports in component order, code+tests together, 100% coverage
+- [ ] `parity.json` and a test vector loader; every vector operation has a consumer ([`TEST_VECTORS.md`](TEST_VECTORS.md))
 - [ ] `publish` job wired into the framework repo's `release-new-version.yml` (if publishing)
 - [ ] Build tool: `Ast → Generate → Generator` pipeline; cache classes extend framework base
       data classes; `bin`/CLI distribution; depends on the _published_ framework

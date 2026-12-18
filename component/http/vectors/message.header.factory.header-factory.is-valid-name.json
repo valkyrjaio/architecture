@@ -1,0 +1,86 @@
+{
+  "operation": "http.message.header.factory.header-factory.is-valid-name",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "every-token-character-is-a-valid-name",
+      "input": "a-zA-Z0-9'`#$%&*+.^_|~!-",
+      "expect": true
+    },
+    {
+      "id": "a-common-name-is-valid",
+      "input": "Content-Type",
+      "expect": true
+    },
+    {
+      "id": "an-empty-name-is-not-valid",
+      "input": "",
+      "expect": false
+    },
+    {
+      "id": "a-null-character-is-not-a-valid-name",
+      "input": "\u0000",
+      "expect": false
+    },
+    {
+      "id": "a-colon-is-an-invalid-name",
+      "input": ":",
+      "expect": false
+    },
+    {
+      "id": "a-carriage-return-line-feed-is-not-a-valid-name",
+      "input": "\r\n",
+      "expect": false
+    },
+    {
+      "id": "a-line-feed-is-not-a-valid-name",
+      "input": "\n",
+      "expect": false
+    },
+    {
+      "id": "a-trailing-line-feed-is-not-valid",
+      "input": "test\n",
+      "expect": false
+    },
+    {
+      "id": "a-space-is-an-invalid-name",
+      "input": " ",
+      "expect": false
+    },
+    {
+      "id": "a-name-with-a-space-is-not-valid",
+      "input": "bad name",
+      "expect": false
+    },
+    {
+      "id": "open-parenthesis-is-a-delimiter",
+      "input": "X(",
+      "expect": false
+    },
+    {
+      "id": "double-quote-is-a-delimiter",
+      "input": "X\"",
+      "expect": false
+    },
+    {
+      "id": "slash-is-a-delimiter",
+      "input": "X/Y",
+      "expect": false
+    },
+    {
+      "id": "at-sign-is-a-delimiter",
+      "input": "X@Y",
+      "expect": false
+    },
+    {
+      "id": "brace-is-a-delimiter",
+      "input": "X{",
+      "expect": false
+    },
+    {
+      "id": "a-non-ascii-letter-is-not-a-valid-name",
+      "input": "é",
+      "expect": false
+    }
+  ]
+}

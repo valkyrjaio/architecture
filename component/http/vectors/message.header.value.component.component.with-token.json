@@ -1,0 +1,35 @@
+{
+  "operation": "http.message.header.value.component.component.with-token",
+  "returns": {
+    "token": "string",
+    "text": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "sets-a-token-on-an-empty-component",
+      "input": {
+        "token": "",
+        "withToken": "test2"
+      },
+      "expect": {
+        "token": "test2",
+        "text": "",
+        "string": "test2"
+      }
+    },
+    {
+      "id": "replaces-the-token-and-keeps-the-text",
+      "input": {
+        "token": "key",
+        "text": "value",
+        "withToken": "other"
+      },
+      "expect": {
+        "token": "other",
+        "text": "value",
+        "string": "other=value"
+      }
+    }
+  ]
+}

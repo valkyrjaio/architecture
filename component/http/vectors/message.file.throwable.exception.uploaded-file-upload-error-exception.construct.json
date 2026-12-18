@@ -1,0 +1,11 @@
+{
+  "operation": "http.message.file.throwable.exception.uploaded-file-upload-error-exception.construct",
+  "returns": "string (the exception message)",
+  "cases": [
+    {
+      "id": "the-ok-code-is-not-an-upload-error",
+      "input": "OK",
+      "throws": "UploadedFileInvalidUploadErrorException"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "operation": "http.message.header.content-type.construct",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "uses-its-own-header-name",
+      "input": {
+        "values": ["application/json"]
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["application/json"],
+        "headerLine": "application/json",
+        "string": "Content-Type: application/json"
+      }
+    },
+    {
+      "id": "several-values-join-with-a-comma-and-a-space",
+      "input": {
+        "values": ["text/html", "charset=utf-8"]
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["text/html", "charset=utf-8"],
+        "headerLine": "text/html, charset=utf-8",
+        "string": "Content-Type: text/html, charset=utf-8"
+      }
+    },
+    {
+      "id": "accepts-a-value-object",
+      "input": {
+        "values": [
+          {
+            "components": ["text/plain"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": ["text/plain"],
+        "headerLine": "text/plain",
+        "string": "Content-Type: text/plain"
+      }
+    },
+    {
+      "id": "no-values-render-empty",
+      "input": {
+        "values": []
+      },
+      "expect": {
+        "name": "Content-Type",
+        "normalizedName": "content-type",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    }
+  ]
+}

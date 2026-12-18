@@ -1,0 +1,46 @@
+{
+  "operation": "http.message.response.json-response.with-status-code",
+  "returns": {
+    "status": "int",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "status-change-keeps-the-replaced-json-body",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "newData": {
+          "b": 2
+        },
+        "newStatus": 201
+      },
+      "expect": {
+        "status": 201,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "body": "{\"b\":2}"
+      }
+    },
+    {
+      "id": "status-change-keeps-the-callback-body",
+      "input": {
+        "data": {
+          "a": 1
+        },
+        "callback": "cb",
+        "newStatus": 201
+      },
+      "expect": {
+        "status": 201,
+        "headers": {
+          "content-type": ["text/javascript"]
+        },
+        "body": "/**/cb({\"a\":1});"
+      }
+    }
+  ]
+}

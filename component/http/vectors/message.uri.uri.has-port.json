@@ -1,0 +1,51 @@
+{
+  "operation": "http.message.uri.uri.has-port",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "no-scheme-and-no-port-has-no-port",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "https-takes-the-default-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "http-takes-the-default-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-uri-has-no-port",
+      "input": {},
+      "expect": false
+    },
+    {
+      "id": "http-with-a-non-standard-port-has-a-port",
+      "input": {
+        "scheme": "http",
+        "host": "h",
+        "port": 8080
+      },
+      "expect": true
+    },
+    {
+      "id": "no-scheme-with-a-port-has-a-port",
+      "input": {
+        "host": "h",
+        "port": 8080
+      },
+      "expect": true
+    }
+  ]
+}

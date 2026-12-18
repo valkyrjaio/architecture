@@ -1,0 +1,206 @@
+{
+  "operation": "http.message.file.uploaded-file.move-to",
+  "returns": {
+    "target": "string (content of the target file after the last step)",
+    "sourceExists": "bool|null (whether the source file still exists; null when stream-backed)",
+    "streamReadable": "bool|null (isReadable of the original stream; null when file-backed)"
+  },
+  "cases": [
+    {
+      "id": "a-stream-backed-file-writes-its-content-to-the-target-and-closes-the-stream",
+      "input": {
+        "stream": "payload",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "expect": {
+        "target": "payload",
+        "sourceExists": null,
+        "streamReadable": false
+      }
+    },
+    {
+      "id": "a-stream-backed-file-writes-the-whole-content-from-any-position",
+      "input": {
+        "stream": "payload",
+        "position": 3,
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "expect": {
+        "target": "payload",
+        "sourceExists": null,
+        "streamReadable": false
+      }
+    },
+    {
+      "id": "a-file-backed-file-moves-its-content-and-removes-the-source",
+      "input": {
+        "file": {
+          "fixture": "uploaded-file/data.txt"
+        },
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["dest.txt"]
+          }
+        ]
+      },
+      "expect": {
+        "target": "data\n",
+        "sourceExists": false,
+        "streamReadable": null
+      }
+    },
+    {
+      "id": "a-second-move-is-rejected",
+      "input": {
+        "stream": "payload",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          },
+          {
+            "call": "moveTo",
+            "args": ["again.txt"]
+          }
+        ]
+      },
+      "throws": "UploadedFileAlreadyMovedException"
+    },
+    {
+      "id": "a-target-in-a-missing-directory-is-rejected",
+      "input": {
+        "stream": "data",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["missing-dir/out.txt"]
+          }
+        ]
+      },
+      "throws": "UploadedFileInvalidDirectoryException"
+    },
+    {
+      "id": "a-target-that-is-an-existing-directory-cannot-be-written",
+      "input": {
+        "stream": "data",
+        "directories": ["subdir"],
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["subdir"]
+          }
+        ]
+      },
+      "throws": "UploadedFileUnableToWriteFileException"
+    },
+    {
+      "id": "the-ini-size-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "INI_SIZE",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-form-size-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "FORM_SIZE",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-partial-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "PARTIAL",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-no-file-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "NO_FILE",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-no-tmp-dir-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "NO_TMP_DIR",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-cant-write-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "CANT_WRITE",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-extension-upload-error-blocks-the-move",
+      "input": {
+        "stream": "test",
+        "error": "EXTENSION",
+        "steps": [
+          {
+            "call": "moveTo",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "operation": "http.message.header.value.cookie.delete",
+  "returns": "string (the deleted cookie rendered with to-string)",
+  "cases": [
+    {
+      "id": "deleted-cookie-expires-a-year-ago-with-the-value-delete",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "test",
+          "value": "foo"
+        }
+      },
+      "expect": "test=delete; expires=Tue, 19 Dec 2023 20:19:34 GMT; path=/; httponly; samesite=lax"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "operation": "http.message.response.redirect-response.back",
+  "returns": {
+    "uri": "string",
+    "location": "string"
+  },
+  "cases": [
+    {
+      "id": "back-uses-a-relative-referer",
+      "input": {
+        "requestUri": "",
+        "referer": "/path"
+      },
+      "expect": {
+        "uri": "/path",
+        "location": "/path"
+      }
+    },
+    {
+      "id": "back-without-a-referer-goes-to-root",
+      "input": {
+        "requestUri": ""
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
+      "id": "back-with-an-empty-referer-goes-to-root",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": ""
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
+      "id": "back-from-an-external-host-goes-to-root",
+      "input": {
+        "requestUri": "",
+        "referer": "//www.external-uri.com/path"
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
+      "id": "back-from-another-host-goes-to-root",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": "http://other.com/elsewhere"
+      },
+      "expect": {
+        "uri": "/",
+        "location": "/"
+      }
+    },
+    {
+      "id": "back-uses-a-referer-on-the-same-host",
+      "input": {
+        "requestUri": "//www.example.com",
+        "referer": "//www.example.com/path"
+      },
+      "expect": {
+        "uri": "//www.example.com/path",
+        "location": "//www.example.com/path"
+      }
+    },
+    {
+      "id": "back-uses-an-absolute-referer-on-the-same-host",
+      "input": {
+        "requestUri": "https://example.com/",
+        "referer": "https://example.com/page"
+      },
+      "expect": {
+        "uri": "https://example.com/page",
+        "location": "https://example.com/page"
+      }
+    }
+  ]
+}

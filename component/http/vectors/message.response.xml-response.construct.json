@@ -1,0 +1,68 @@
+{
+  "operation": "http.message.response.xml-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "xml-response-sets-the-xml-content-type",
+      "input": {
+        "xml": "<?xml version=\"1.0\" encoding=\"\" ?><test></test>",
+        "headers": [
+          {
+            "name": "Random-Header",
+            "values": ["test"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "random-header": ["test"],
+          "content-type": ["application/xml; charset=utf-8"]
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"\" ?><test></test>"
+      }
+    },
+    {
+      "id": "xml-response-replaces-a-caller-content-type",
+      "input": {
+        "xml": "<x/>",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["xml"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/xml; charset=utf-8"]
+        },
+        "body": "<x/>"
+      }
+    },
+    {
+      "id": "xml-response-defaults-to-an-empty-body",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["application/xml; charset=utf-8"]
+        },
+        "body": ""
+      }
+    }
+  ]
+}

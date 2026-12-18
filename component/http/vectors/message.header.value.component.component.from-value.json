@@ -1,0 +1,55 @@
+{
+  "operation": "http.message.header.value.component.component.from-value",
+  "returns": {
+    "token": "string",
+    "text": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "an-empty-input-makes-an-empty-component",
+      "input": "",
+      "expect": {
+        "token": "",
+        "text": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "a-token-alone-parses-into-the-token",
+      "input": "token",
+      "expect": {
+        "token": "token",
+        "text": "",
+        "string": "token"
+      }
+    },
+    {
+      "id": "a-token-and-text-split-on-the-equals-sign",
+      "input": "token=text",
+      "expect": {
+        "token": "token",
+        "text": "text",
+        "string": "token=text"
+      }
+    },
+    {
+      "id": "whitespace-around-the-equals-sign-is-trimmed",
+      "input": "name = bob",
+      "expect": {
+        "token": "name",
+        "text": "bob",
+        "string": "name=bob"
+      }
+    },
+    {
+      "id": "text-keeps-every-equals-sign-after-the-first",
+      "input": "key=value=extra",
+      "expect": {
+        "token": "key",
+        "text": "value=extra",
+        "string": "key=value=extra"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "operation": "http.message.response.response.with-body",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "new-body-replaces-the-old-body",
+      "input": {
+        "body": "original",
+        "newBody": "replacement"
+      },
+      "expect": "replacement"
+    }
+  ]
+}

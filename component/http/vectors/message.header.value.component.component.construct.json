@@ -1,0 +1,80 @@
+{
+  "operation": "http.message.header.value.component.component.construct",
+  "returns": {
+    "token": "string",
+    "text": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "an-empty-token-writes-an-empty-string",
+      "input": {
+        "token": ""
+      },
+      "expect": {
+        "token": "",
+        "text": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "a-token-alone-writes-the-token",
+      "input": {
+        "token": "token"
+      },
+      "expect": {
+        "token": "token",
+        "text": "",
+        "string": "token"
+      }
+    },
+    {
+      "id": "a-token-and-text-join-with-an-equals-sign",
+      "input": {
+        "token": "key",
+        "text": "value"
+      },
+      "expect": {
+        "token": "key",
+        "text": "value",
+        "string": "key=value"
+      }
+    },
+    {
+      "id": "text-without-a-token-renders-empty",
+      "input": {
+        "token": "",
+        "text": "test"
+      },
+      "expect": {
+        "token": "",
+        "text": "test",
+        "string": ""
+      }
+    },
+    {
+      "id": "line-feeds-are-removed",
+      "input": {
+        "token": "\n",
+        "text": "\n"
+      },
+      "expect": {
+        "token": "",
+        "text": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "control-character-is-removed",
+      "input": {
+        "token": "a\u0001b",
+        "text": "c\u0001d"
+      },
+      "expect": {
+        "token": "ab",
+        "text": "cd",
+        "string": "ab=cd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "operation": "http.message.uri.uri.with-username",
+  "returns": {
+    "username": "string",
+    "password": "string",
+    "userInfo": "string"
+  },
+  "cases": [
+    {
+      "id": "sets-the-username",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "username"
+      },
+      "expect": {
+        "username": "username",
+        "password": "",
+        "userInfo": "username"
+      }
+    },
+    {
+      "id": "sets-another-username",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "username2"
+      },
+      "expect": {
+        "username": "username2",
+        "password": "",
+        "userInfo": "username2"
+      }
+    },
+    {
+      "id": "keeps-the-password",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "username": "user",
+          "password": "pass",
+          "host": "example.com"
+        },
+        "value": "other"
+      },
+      "expect": {
+        "username": "other",
+        "password": "pass",
+        "userInfo": "other:pass"
+      }
+    },
+    {
+      "id": "empty-username-clears-the-password",
+      "input": {
+        "uri": {
+          "username": "test",
+          "password": "password2",
+          "host": "www.example.com"
+        },
+        "value": ""
+      },
+      "expect": {
+        "username": "",
+        "password": "",
+        "userInfo": ""
+      }
+    }
+  ]
+}

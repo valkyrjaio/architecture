@@ -1,0 +1,61 @@
+{
+  "operation": "http.message.constant.content-type-value.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-application-json-constant-is-written-application-json",
+      "input": "APPLICATION_JSON",
+      "expect": "application/json"
+    },
+    {
+      "id": "the-application-javascript-constant-is-written-application-javascript",
+      "input": "APPLICATION_JAVASCRIPT",
+      "expect": "application/javascript"
+    },
+    {
+      "id": "the-application-xml-constant-is-written-application-xml",
+      "input": "APPLICATION_XML",
+      "expect": "application/xml"
+    },
+    {
+      "id": "the-application-xml-utf8-constant-is-written-application-xml-charset-utf-8",
+      "input": "APPLICATION_XML_UTF8",
+      "expect": "application/xml; charset=utf-8"
+    },
+    {
+      "id": "the-application-x-www-form-constant-is-written-application-x-www-form-urlencoded",
+      "input": "APPLICATION_X_WWW_FORM",
+      "expect": "application/x-www-form-urlencoded"
+    },
+    {
+      "id": "the-multipart-form-data-constant-is-written-multipart-form-data",
+      "input": "MULTIPART_FORM_DATA",
+      "expect": "multipart/form-data"
+    },
+    {
+      "id": "the-text-html-constant-is-written-text-html",
+      "input": "TEXT_HTML",
+      "expect": "text/html"
+    },
+    {
+      "id": "the-text-html-utf8-constant-is-written-text-html-charset-utf-8",
+      "input": "TEXT_HTML_UTF8",
+      "expect": "text/html; charset=utf-8"
+    },
+    {
+      "id": "the-text-javascript-constant-is-written-text-javascript",
+      "input": "TEXT_JAVASCRIPT",
+      "expect": "text/javascript"
+    },
+    {
+      "id": "the-text-plain-constant-is-written-text-plain",
+      "input": "TEXT_PLAIN",
+      "expect": "text/plain"
+    },
+    {
+      "id": "the-text-plain-utf8-constant-is-written-text-plain-charset-utf-8",
+      "input": "TEXT_PLAIN_UTF8",
+      "expect": "text/plain; charset=utf-8"
+    }
+  ]
+}

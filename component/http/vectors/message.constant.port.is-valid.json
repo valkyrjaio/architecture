@@ -1,0 +1,41 @@
+{
+  "operation": "http.message.constant.port.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "zero-is-below-the-range",
+      "input": 0,
+      "expect": false
+    },
+    {
+      "id": "one-is-the-lowest-port",
+      "input": 1,
+      "expect": true
+    },
+    {
+      "id": "port-80-is-valid",
+      "input": 80,
+      "expect": true
+    },
+    {
+      "id": "port-65535-at-the-top-of-the-tcp-range-is-valid",
+      "input": 65535,
+      "expect": true
+    },
+    {
+      "id": "port-65536-above-the-tcp-range-is-not-valid",
+      "input": 65536,
+      "expect": false
+    },
+    {
+      "id": "port-70000-far-above-the-tcp-range-is-not-valid",
+      "input": 70000,
+      "expect": false
+    },
+    {
+      "id": "a-negative-port-is-not-valid",
+      "input": -1,
+      "expect": false
+    }
+  ]
+}

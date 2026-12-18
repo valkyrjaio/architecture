@@ -1,0 +1,74 @@
+{
+  "operation": "http.message.header.collection.header-collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-exact-name-is-found",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "Host"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-lowercase-name-is-found",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "host"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-uppercase-name-is-found",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "HOST"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-missing-name-is-not-found",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["example.com"]
+          },
+          {
+            "name": "Content-Type",
+            "values": ["application/json"]
+          }
+        ],
+        "name": "X-Custom"
+      },
+      "expect": false
+    }
+  ]
+}

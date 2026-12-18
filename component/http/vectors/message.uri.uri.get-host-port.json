@@ -1,0 +1,73 @@
+{
+  "operation": "http.message.uri.uri.get-host-port",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-host-alone-is-written-without-a-port",
+      "input": {
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "https-with-the-default-port-omits-the-port",
+      "input": {
+        "scheme": "https",
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "http-with-the-default-port-omits-the-port",
+      "input": {
+        "scheme": "http",
+        "host": "www.example.com"
+      },
+      "expect": "www.example.com"
+    },
+    {
+      "id": "a-non-standard-port-is-appended-to-the-host",
+      "input": {
+        "scheme": "https",
+        "username": "username",
+        "password": "password",
+        "host": "example.com",
+        "port": 9090,
+        "path": "/path",
+        "query": "arg=value",
+        "fragment": "anchor"
+      },
+      "expect": "example.com:9090"
+    },
+    {
+      "id": "no-host-writes-an-empty-string",
+      "input": {
+        "scheme": "http"
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-empty-uri-writes-an-empty-string",
+      "input": {},
+      "expect": ""
+    },
+    {
+      "id": "http-with-an-explicit-port-80-omits-the-port",
+      "input": {
+        "scheme": "http",
+        "host": "h",
+        "port": 80
+      },
+      "expect": "h"
+    },
+    {
+      "id": "http-with-port-8080-appends-the-port",
+      "input": {
+        "scheme": "http",
+        "host": "h",
+        "port": 8080
+      },
+      "expect": "h:8080"
+    }
+  ]
+}

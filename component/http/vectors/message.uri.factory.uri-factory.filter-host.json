@@ -1,0 +1,86 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-host",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "lowercases-the-reg-name",
+      "input": "EXAMPLE.COM",
+      "expect": "example.com"
+    },
+    {
+      "id": "lowercases-a-mixed-case-reg-name",
+      "input": "EXAMPLE.com",
+      "expect": "example.com"
+    },
+    {
+      "id": "keeps-a-lowercase-reg-name",
+      "input": "example.com",
+      "expect": "example.com"
+    },
+    {
+      "id": "keeps-an-empty-host",
+      "input": "",
+      "expect": ""
+    },
+    {
+      "id": "keeps-the-sub-delimiters",
+      "input": "a!$&'()*+,;=b",
+      "expect": "a!$&'()*+,;=b"
+    },
+    {
+      "id": "encodes-a-space",
+      "input": "exa mple.com",
+      "expect": "exa%20mple.com"
+    },
+    {
+      "id": "encodes-a-colon",
+      "input": "example.com:x",
+      "expect": "example.com%3Ax"
+    },
+    {
+      "id": "encodes-a-multibyte-character",
+      "input": "café.com",
+      "expect": "caf%C3%A9.com"
+    },
+    {
+      "id": "keeps-a-valid-triplet",
+      "input": "caf%C3%A9.com",
+      "expect": "caf%C3%A9.com"
+    },
+    {
+      "id": "encodes-a-lone-percent-sign",
+      "input": "100%.com",
+      "expect": "100%25.com"
+    },
+    {
+      "id": "keeps-an-ip-literal",
+      "input": "[::1]",
+      "expect": "[::1]"
+    },
+    {
+      "id": "lowercases-an-ip-literal",
+      "input": "[2001:DB8::FF00:42:8329]",
+      "expect": "[2001:db8::ff00:42:8329]"
+    },
+    {
+      "id": "an-opening-bracket-alone-is-a-reg-name",
+      "input": "[::1",
+      "expect": "%5B%3A%3A1"
+    },
+    {
+      "id": "a-closing-bracket-alone-is-a-reg-name",
+      "input": "::1]",
+      "expect": "%3A%3A1%5D"
+    },
+    {
+      "id": "an-encoded-value-is-not-encoded-again",
+      "input": "exa%20mple.com",
+      "expect": "exa%20mple.com"
+    },
+    {
+      "id": "uppercases-a-triplet-after-lowercasing-the-host",
+      "input": "CAF%c3%a9.COM",
+      "expect": "caf%C3%A9.com"
+    }
+  ]
+}

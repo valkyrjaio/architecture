@@ -1,0 +1,80 @@
+{
+  "operation": "http.message.throwable.exception.http-response-exception.construct",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "message": "string",
+    "response": "null|{status: int, location: string}"
+  },
+  "cases": [
+    {
+      "id": "defaults-to-500-with-no-response",
+      "input": {},
+      "expect": {
+        "status": 500,
+        "message": "",
+        "response": null
+      }
+    },
+    {
+      "id": "given-status-and-message-are-kept",
+      "input": {
+        "status": 404,
+        "message": "Nope"
+      },
+      "expect": {
+        "status": 404,
+        "message": "Nope",
+        "response": null
+      }
+    },
+    {
+      "id": "status-comes-from-the-response-when-none-is-given",
+      "input": {
+        "response": {
+          "status": 302
+        }
+      },
+      "expect": {
+        "status": 302,
+        "message": "",
+        "response": {
+          "status": 302
+        }
+      }
+    },
+    {
+      "id": "status-comes-from-an-empty-response",
+      "input": {
+        "message": "msg",
+        "response": {
+          "status": 204
+        }
+      },
+      "expect": {
+        "status": 204,
+        "message": "msg",
+        "response": {
+          "status": 204
+        }
+      }
+    },
+    {
+      "id": "given-status-overrides-the-response-status",
+      "input": {
+        "status": 400,
+        "message": "bad",
+        "response": {
+          "status": 204
+        }
+      },
+      "expect": {
+        "status": 400,
+        "message": "bad",
+        "response": {
+          "status": 400
+        }
+      }
+    }
+  ]
+}

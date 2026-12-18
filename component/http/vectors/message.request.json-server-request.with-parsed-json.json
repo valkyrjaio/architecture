@@ -1,0 +1,62 @@
+{
+  "operation": "http.message.request.json-server-request.with-parsed-json",
+  "returns": {
+    "parsedJson": "map",
+    "parsedBody": "map"
+  },
+  "cases": [
+    {
+      "id": "new-parsed-json-replaces-the-parsed-body-json",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"test\":\"foo\"}",
+        "parsedJson": {
+          "test2": "bar",
+          "foo2": 1
+        }
+      },
+      "expect": {
+        "parsedJson": {
+          "test2": "bar",
+          "foo2": 1
+        },
+        "parsedBody": {}
+      }
+    },
+    {
+      "id": "new-parsed-json-leaves-the-parsed-body",
+      "input": {
+        "contentType": "application/json",
+        "body": "{\"test\":\"foo\"}",
+        "parsedBody": {
+          "test": "notFoo"
+        },
+        "parsedJson": {
+          "test2": "bar"
+        }
+      },
+      "expect": {
+        "parsedJson": {
+          "test2": "bar"
+        },
+        "parsedBody": {
+          "test": "notFoo"
+        }
+      }
+    },
+    {
+      "id": "new-parsed-json-is-set-on-a-default-request",
+      "input": {
+        "parsedJson": {
+          "b": 2
+        }
+      },
+      "expect": {
+        "parsedJson": {
+          "b": 2
+        },
+        "parsedBody": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.filter-path",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "keeps-the-unreserved-characters",
+      "input": "/aZ0-_.~",
+      "expect": "/aZ0-_.~"
+    },
+    {
+      "id": "keeps-the-sub-delimiters",
+      "input": "/!$&'()*+,;=",
+      "expect": "/!$&'()*+,;="
+    },
+    {
+      "id": "keeps-a-colon-and-an-at-sign",
+      "input": "/a:b@c",
+      "expect": "/a:b@c"
+    },
+    {
+      "id": "keeps-the-segment-separator",
+      "input": "/a/b/c",
+      "expect": "/a/b/c"
+    },
+    {
+      "id": "keeps-an-absolute-path",
+      "input": "/path",
+      "expect": "/path"
+    },
+    {
+      "id": "keeps-a-relative-path-without-encoding",
+      "input": "path",
+      "expect": "path"
+    },
+    {
+      "id": "keeps-an-empty-path",
+      "input": "",
+      "expect": ""
+    },
+    {
+      "id": "encodes-a-space",
+      "input": "/foo bar",
+      "expect": "/foo%20bar"
+    },
+    {
+      "id": "encodes-a-multibyte-character",
+      "input": "/café",
+      "expect": "/caf%C3%A9"
+    },
+    {
+      "id": "keeps-a-valid-triplet",
+      "input": "/foo%20bar",
+      "expect": "/foo%20bar"
+    },
+    {
+      "id": "uppercases-a-triplet",
+      "input": "/foo%2fbar",
+      "expect": "/foo%2Fbar"
+    },
+    {
+      "id": "encodes-a-lone-percent-sign",
+      "input": "/100%/x",
+      "expect": "/100%25/x"
+    },
+    {
+      "id": "encodes-a-bracket",
+      "input": "/a[b]c",
+      "expect": "/a%5Bb%5Dc"
+    },
+    {
+      "id": "collapses-two-leading-slashes",
+      "input": "//normalized",
+      "expect": "/normalized"
+    },
+    {
+      "id": "collapses-three-leading-slashes",
+      "input": "///path",
+      "expect": "/path"
+    },
+    {
+      "id": "collapses-four-leading-slashes",
+      "input": "////multiple",
+      "expect": "/multiple"
+    },
+    {
+      "id": "collapses-the-leading-slashes-and-encodes",
+      "input": "///a b",
+      "expect": "/a%20b"
+    },
+    {
+      "id": "keeps-a-relative-path",
+      "input": "a b",
+      "expect": "a%20b"
+    },
+    {
+      "id": "an-encoded-value-is-not-encoded-again",
+      "input": "/foo%20bar/100%25",
+      "expect": "/foo%20bar/100%25"
+    },
+    {
+      "id": "rejects-a-query-string",
+      "input": "/path?with=query",
+      "throws": "HttpUriInvalidPathException"
+    },
+    {
+      "id": "rejects-a-fragment",
+      "input": "/path#frag",
+      "throws": "HttpUriInvalidPathException"
+    }
+  ]
+}

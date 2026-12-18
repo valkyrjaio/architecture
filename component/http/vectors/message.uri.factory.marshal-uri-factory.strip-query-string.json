@@ -1,0 +1,21 @@
+{
+  "operation": "http.message.uri.factory.marshal-uri-factory.strip-query-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-path-without-a-query-is-unchanged",
+      "input": "/path",
+      "expect": "/path"
+    },
+    {
+      "id": "a-path-with-a-query-loses-the-query",
+      "input": "/path?query=string",
+      "expect": "/path"
+    },
+    {
+      "id": "a-path-with-a-short-query-loses-the-query",
+      "input": "/path?q=1",
+      "expect": "/path"
+    }
+  ]
+}

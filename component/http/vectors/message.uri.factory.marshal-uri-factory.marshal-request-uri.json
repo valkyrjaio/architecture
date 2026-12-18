@@ -1,0 +1,101 @@
+{
+  "operation": "http.message.uri.factory.marshal-uri-factory.marshal-request-uri",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-iis-unencoded-url-is-used",
+      "input": {
+        "IIS_WasUrlRewritten": "1",
+        "UNENCODED_URL": "/unencodedUrl"
+      },
+      "expect": "/unencodedUrl"
+    },
+    {
+      "id": "empty-iis-unencoded-url-falls-through",
+      "input": {
+        "IIS_WasUrlRewritten": "1",
+        "UNENCODED_URL": "",
+        "REQUEST_URI": "/fallthrough"
+      },
+      "expect": "/fallthrough"
+    },
+    {
+      "id": "the-x-rewrite-url-header-is-used",
+      "input": {
+        "HTTP_X_REWRITE_URL": "/httpXRewriteUrl"
+      },
+      "expect": "/httpXRewriteUrl"
+    },
+    {
+      "id": "empty-rewrite-url-falls-through",
+      "input": {
+        "HTTP_X_REWRITE_URL": "",
+        "REQUEST_URI": "/r"
+      },
+      "expect": "/r"
+    },
+    {
+      "id": "the-x-original-url-header-is-used",
+      "input": {
+        "HTTP_X_ORIGINAL_URL": "/httpXOriginalUrl"
+      },
+      "expect": "/httpXOriginalUrl"
+    },
+    {
+      "id": "the-request-uri-is-used",
+      "input": {
+        "REQUEST_URI": "/requestUri"
+      },
+      "expect": "/requestUri"
+    },
+    {
+      "id": "request-uri-loses-its-scheme-and-host",
+      "input": {
+        "REQUEST_URI": "http://example.com/path"
+      },
+      "expect": "/path"
+    },
+    {
+      "id": "orig-path-info-is-used",
+      "input": {
+        "ORIG_PATH_INFO": "/origPathInfo"
+      },
+      "expect": "/origPathInfo"
+    },
+    {
+      "id": "empty-original-path-info-is-the-root-path",
+      "input": {
+        "ORIG_PATH_INFO": ""
+      },
+      "expect": "/"
+    },
+    {
+      "id": "no-server-values-is-the-root-path",
+      "input": {},
+      "expect": "/"
+    },
+    {
+      "id": "empty-request-uri-is-the-root-path",
+      "input": {
+        "REQUEST_URI": ""
+      },
+      "expect": "/"
+    },
+    {
+      "id": "rewrite-url-wins-over-the-request-uri",
+      "input": {
+        "HTTP_X_REWRITE_URL": "/rewrite",
+        "REQUEST_URI": "/request"
+      },
+      "expect": "/rewrite"
+    },
+    {
+      "id": "unencoded-url-needs-the-iis-rewrite-flag",
+      "input": {
+        "UNENCODED_URL": "/unencoded",
+        "REQUEST_URI": "/request"
+      },
+      "expect": "/request"
+    }
+  ]
+}

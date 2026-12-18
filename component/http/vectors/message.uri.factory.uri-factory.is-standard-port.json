@@ -1,0 +1,141 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.is-standard-port",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "no-scheme-with-a-host-and-no-port-is-standard",
+      "input": {
+        "scheme": "",
+        "host": "example.com",
+        "port": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "no-scheme-with-a-host-and-a-negative-port-is-standard",
+      "input": {
+        "scheme": "",
+        "host": "example.com",
+        "port": -1
+      },
+      "expect": true
+    },
+    {
+      "id": "no-scheme-and-no-host-is-not-standard",
+      "input": {
+        "scheme": "",
+        "host": "",
+        "port": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "no-scheme-no-host-and-a-negative-port-is-not-standard",
+      "input": {
+        "scheme": "",
+        "host": "",
+        "port": -1
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-port-80-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 80
+      },
+      "expect": true
+    },
+    {
+      "id": "http-with-a-non-standard-port-is-not-standard",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 8080
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-no-port-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "http-with-a-negative-port-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "example.com",
+        "port": -1
+      },
+      "expect": true
+    },
+    {
+      "id": "https-with-port-443-is-standard",
+      "input": {
+        "scheme": "https",
+        "host": "example.com",
+        "port": 443
+      },
+      "expect": true
+    },
+    {
+      "id": "https-with-a-non-standard-port-is-not-standard",
+      "input": {
+        "scheme": "https",
+        "host": "example.com",
+        "port": 8443
+      },
+      "expect": false
+    },
+    {
+      "id": "http-with-no-host-and-no-port-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "",
+        "port": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "https-with-no-host-and-no-port-is-standard",
+      "input": {
+        "scheme": "https",
+        "host": "",
+        "port": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "http-with-no-host-and-a-negative-port-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "",
+        "port": -1
+      },
+      "expect": true
+    },
+    {
+      "id": "https-with-no-host-and-a-negative-port-is-standard",
+      "input": {
+        "scheme": "https",
+        "host": "",
+        "port": -1
+      },
+      "expect": true
+    },
+    {
+      "id": "http-with-no-host-and-port-80-is-standard",
+      "input": {
+        "scheme": "http",
+        "host": "",
+        "port": 80
+      },
+      "expect": true
+    }
+  ]
+}

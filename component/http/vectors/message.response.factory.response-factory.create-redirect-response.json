@@ -1,0 +1,53 @@
+{
+  "operation": "http.message.response.factory.response-factory.create-redirect-response",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "factory-redirect-defaults-to-302-to-root",
+      "input": {},
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "headers": {
+          "location": ["/"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "factory-redirect-keeps-uri-status-and-headers",
+      "input": {
+        "uri": "/redirect-path",
+        "status": 308,
+        "headers": [
+          {
+            "name": "test",
+            "values": ["foo"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 308,
+        "reason": "Permanent Redirect",
+        "headers": {
+          "test": ["foo"],
+          "location": ["/redirect-path"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "factory-redirect-rejects-a-non-redirect-status",
+      "input": {
+        "uri": "/here",
+        "status": 200
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    }
+  ]
+}

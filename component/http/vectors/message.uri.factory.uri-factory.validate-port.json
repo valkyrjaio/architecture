@@ -1,0 +1,56 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-port",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "port-65535-at-the-top-of-the-tcp-range-is-valid",
+      "input": 65535,
+      "expect": null
+    },
+    {
+      "id": "port-70000-above-the-tcp-range-is-rejected",
+      "input": 70000,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-1-at-the-bottom-of-the-tcp-range-is-valid",
+      "input": 1,
+      "expect": null
+    },
+    {
+      "id": "the-standard-http-port-is-valid",
+      "input": 80,
+      "expect": null
+    },
+    {
+      "id": "the-standard-https-port-is-valid",
+      "input": 443,
+      "expect": null
+    },
+    {
+      "id": "the-alternate-http-port-is-valid",
+      "input": 8080,
+      "expect": null
+    },
+    {
+      "id": "port-zero-is-rejected",
+      "input": 0,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "a-negative-port-is-rejected",
+      "input": -1,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-65536-one-above-the-tcp-range-is-rejected",
+      "input": 65536,
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "a-five-digit-port-above-the-tcp-range-is-rejected",
+      "input": 99999,
+      "throws": "HttpUriInvalidPortException"
+    }
+  ]
+}

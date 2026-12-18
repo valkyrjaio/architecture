@@ -1,0 +1,38 @@
+{
+  "operation": "http.message.header.value.cookie.get-max-age",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "no-expiry-is-zero",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "s"
+        }
+      },
+      "expect": 0
+    },
+    {
+      "id": "future-expiry-is-the-seconds-left",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "s",
+          "expire": 1734554175
+        }
+      },
+      "expect": 1000
+    },
+    {
+      "id": "past-expiry-is-negative",
+      "input": {
+        "now": 1734553175,
+        "cookie": {
+          "name": "s",
+          "expire": 10
+        }
+      },
+      "expect": -1734553165
+    }
+  ]
+}

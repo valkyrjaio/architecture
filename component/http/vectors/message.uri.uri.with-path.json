@@ -1,0 +1,67 @@
+{
+  "operation": "http.message.uri.uri.with-path",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "sets-a-path",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "/path"
+      },
+      "expect": "/path"
+    },
+    {
+      "id": "sets-another-path",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "/another-path"
+      },
+      "expect": "/another-path"
+    },
+    {
+      "id": "sets-the-root-path",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "/"
+      },
+      "expect": "/"
+    },
+    {
+      "id": "sets-a-short-path",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": "/new"
+      },
+      "expect": "/new"
+    },
+    {
+      "id": "rejects-a-query-string",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "/path?query=test"
+      },
+      "throws": "HttpUriInvalidPathException"
+    },
+    {
+      "id": "rejects-a-fragment",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "/path#anchor"
+      },
+      "throws": "HttpUriInvalidPathException"
+    }
+  ]
+}

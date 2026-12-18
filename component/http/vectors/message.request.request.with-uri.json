@@ -1,0 +1,157 @@
+{
+  "operation": "http.message.request.request.with-uri",
+  "compare": "subset",
+  "returns": {
+    "uri": "string",
+    "host": "string"
+  },
+  "cases": [
+    {
+      "id": "absolute-uri-derives-the-host-header",
+      "input": {
+        "newUri": "https://www.example.com/path?arg=value#fragment"
+      },
+      "expect": {
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "host": "www.example.com"
+      }
+    },
+    {
+      "id": "relative-uri-adds-no-host-header",
+      "input": {
+        "newUri": "/path?arg=value#fragment"
+      },
+      "expect": {
+        "uri": "/path?arg=value#fragment",
+        "host": ""
+      }
+    },
+    {
+      "id": "uri-port-goes-into-the-host-header",
+      "input": {
+        "newUri": "https://www.example.com:8080/path?arg=value#fragment"
+      },
+      "expect": {
+        "uri": "https://www.example.com:8080/path?arg=value#fragment",
+        "host": "www.example.com:8080"
+      }
+    },
+    {
+      "id": "new-host-replaces-an-existing-host-header",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["www.test.com"]
+          }
+        ],
+        "newUri": "https://www.example.com/path?arg=value#fragment"
+      },
+      "expect": {
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "host": "www.example.com"
+      }
+    },
+    {
+      "id": "preserve-host-keeps-an-existing-host-header",
+      "input": {
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["www.test.com"]
+          }
+        ],
+        "newUri": "https://www.example.com/path?arg=value#fragment",
+        "preserveHost": true
+      },
+      "expect": {
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "host": "www.test.com"
+      }
+    },
+    {
+      "id": "relative-uri-keeps-an-existing-host-header",
+      "input": {
+        "uri": "https://www.example.com/path?arg=value#fragment",
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["www.test.com"]
+          }
+        ],
+        "newUri": "/path?arg=value#fragment"
+      },
+      "expect": {
+        "uri": "/path?arg=value#fragment",
+        "host": "www.test.com"
+      }
+    },
+    {
+      "id": "host-only-uri-yields-a-bare-host",
+      "input": {
+        "uri": "//original.test",
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["original.test"]
+          }
+        ],
+        "newUri": "//new.test"
+      },
+      "expect": {
+        "host": "new.test"
+      }
+    },
+    {
+      "id": "host-only-uri-with-port-yields-host-and-port",
+      "input": {
+        "uri": "//original.test",
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["original.test"]
+          }
+        ],
+        "newUri": "//new.test:9090"
+      },
+      "expect": {
+        "host": "new.test:9090"
+      }
+    },
+    {
+      "id": "empty-uri-keeps-an-existing-host-header",
+      "input": {
+        "uri": "//original.test",
+        "headers": [
+          {
+            "name": "Host",
+            "values": ["original.test"]
+          }
+        ],
+        "newUri": ""
+      },
+      "expect": {
+        "host": "original.test"
+      }
+    },
+    {
+      "id": "preserve-host-without-a-host-header-derives-one",
+      "input": {
+        "newUri": "//new.test:8080",
+        "preserveHost": true
+      },
+      "expect": {
+        "host": "new.test:8080"
+      }
+    },
+    {
+      "id": "standard-port-is-left-out-of-the-host-header",
+      "input": {
+        "newUri": "http://h.com:80/"
+      },
+      "expect": {
+        "host": "h.com"
+      }
+    }
+  ]
+}

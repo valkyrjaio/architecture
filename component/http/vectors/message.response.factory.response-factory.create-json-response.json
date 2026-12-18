@@ -1,0 +1,47 @@
+{
+  "operation": "http.message.response.factory.response-factory.create-json-response",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "factory-json-response-defaults-to-200-json",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "headers": {
+          "content-type": ["application/json"]
+        }
+      }
+    },
+    {
+      "id": "factory-json-response-keeps-data-status-and-headers",
+      "input": {
+        "data": {
+          "test": "bar"
+        },
+        "status": 201,
+        "headers": [
+          {
+            "name": "test",
+            "values": ["foo"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "headers": {
+          "test": ["foo"],
+          "content-type": ["application/json"]
+        },
+        "body": "{\"test\":\"bar\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "operation": "http.message.header.header.with-added-values",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "appends-one-value",
+      "input": {
+        "name": "Host",
+        "values": ["test"],
+        "withAddedValues": ["bar3"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "bar3"],
+        "headerLine": "test, bar3",
+        "string": "Host: test, bar3"
+      }
+    },
+    {
+      "id": "appends-several-values",
+      "input": {
+        "name": "Host",
+        "values": ["test"],
+        "withAddedValues": ["foo2", "foo3"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["test", "foo2", "foo3"],
+        "headerLine": "test, foo2, foo3",
+        "string": "Host: test, foo2, foo3"
+      }
+    },
+    {
+      "id": "appends-a-value-object",
+      "input": {
+        "name": "Host",
+        "values": ["original"],
+        "withAddedValues": [
+          {
+            "components": ["added"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["original", "added"],
+        "headerLine": "original, added",
+        "string": "Host: original, added"
+      }
+    },
+    {
+      "id": "appended-empty-value-object-is-kept-and-skipped-when-rendered",
+      "input": {
+        "name": "Host",
+        "values": ["original"],
+        "withAddedValues": [
+          {
+            "components": [""]
+          },
+          {
+            "components": ["added"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["original", "", "added"],
+        "headerLine": "original, added",
+        "string": "Host: original, added"
+      }
+    },
+    {
+      "id": "appends-to-a-header-with-no-values",
+      "input": {
+        "name": "Host",
+        "values": [],
+        "withAddedValues": ["a"]
+      },
+      "expect": {
+        "name": "Host",
+        "normalizedName": "host",
+        "values": ["a"],
+        "headerLine": "a",
+        "string": "Host: a"
+      }
+    }
+  ]
+}

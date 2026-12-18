@@ -1,0 +1,316 @@
+{
+  "operation": "http.message.enum.status-code.is-redirect",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ok-is-not-a-redirect",
+      "input": 200,
+      "expect": false
+    },
+    {
+      "id": "im-used-is-not-a-redirect",
+      "input": 226,
+      "expect": false
+    },
+    {
+      "id": "multiple-choices-is-the-first-redirect",
+      "input": 300,
+      "expect": true
+    },
+    {
+      "id": "found-is-a-redirect",
+      "input": 302,
+      "expect": true
+    },
+    {
+      "id": "not-modified-is-a-redirect",
+      "input": 304,
+      "expect": true
+    },
+    {
+      "id": "permanent-redirect-is-the-last-redirect",
+      "input": 308,
+      "expect": true
+    },
+    {
+      "id": "bad-request-is-not-a-redirect",
+      "input": 400,
+      "expect": false
+    },
+    {
+      "id": "internal-server-error-is-not-a-redirect",
+      "input": 500,
+      "expect": false
+    },
+    {
+      "id": "status-100-is-not-a-redirect",
+      "input": 100,
+      "expect": false
+    },
+    {
+      "id": "status-101-is-not-a-redirect",
+      "input": 101,
+      "expect": false
+    },
+    {
+      "id": "status-102-is-not-a-redirect",
+      "input": 102,
+      "expect": false
+    },
+    {
+      "id": "status-103-is-not-a-redirect",
+      "input": 103,
+      "expect": false
+    },
+    {
+      "id": "status-201-is-not-a-redirect",
+      "input": 201,
+      "expect": false
+    },
+    {
+      "id": "status-202-is-not-a-redirect",
+      "input": 202,
+      "expect": false
+    },
+    {
+      "id": "status-203-is-not-a-redirect",
+      "input": 203,
+      "expect": false
+    },
+    {
+      "id": "status-204-is-not-a-redirect",
+      "input": 204,
+      "expect": false
+    },
+    {
+      "id": "status-205-is-not-a-redirect",
+      "input": 205,
+      "expect": false
+    },
+    {
+      "id": "status-206-is-not-a-redirect",
+      "input": 206,
+      "expect": false
+    },
+    {
+      "id": "status-207-is-not-a-redirect",
+      "input": 207,
+      "expect": false
+    },
+    {
+      "id": "status-208-is-not-a-redirect",
+      "input": 208,
+      "expect": false
+    },
+    {
+      "id": "status-301-is-a-redirect",
+      "input": 301,
+      "expect": true
+    },
+    {
+      "id": "status-303-is-a-redirect",
+      "input": 303,
+      "expect": true
+    },
+    {
+      "id": "status-305-is-a-redirect",
+      "input": 305,
+      "expect": true
+    },
+    {
+      "id": "status-307-is-a-redirect",
+      "input": 307,
+      "expect": true
+    },
+    {
+      "id": "status-401-is-not-a-redirect",
+      "input": 401,
+      "expect": false
+    },
+    {
+      "id": "status-402-is-not-a-redirect",
+      "input": 402,
+      "expect": false
+    },
+    {
+      "id": "status-403-is-not-a-redirect",
+      "input": 403,
+      "expect": false
+    },
+    {
+      "id": "status-404-is-not-a-redirect",
+      "input": 404,
+      "expect": false
+    },
+    {
+      "id": "status-405-is-not-a-redirect",
+      "input": 405,
+      "expect": false
+    },
+    {
+      "id": "status-406-is-not-a-redirect",
+      "input": 406,
+      "expect": false
+    },
+    {
+      "id": "status-407-is-not-a-redirect",
+      "input": 407,
+      "expect": false
+    },
+    {
+      "id": "status-408-is-not-a-redirect",
+      "input": 408,
+      "expect": false
+    },
+    {
+      "id": "status-409-is-not-a-redirect",
+      "input": 409,
+      "expect": false
+    },
+    {
+      "id": "status-410-is-not-a-redirect",
+      "input": 410,
+      "expect": false
+    },
+    {
+      "id": "status-411-is-not-a-redirect",
+      "input": 411,
+      "expect": false
+    },
+    {
+      "id": "status-412-is-not-a-redirect",
+      "input": 412,
+      "expect": false
+    },
+    {
+      "id": "status-413-is-not-a-redirect",
+      "input": 413,
+      "expect": false
+    },
+    {
+      "id": "status-414-is-not-a-redirect",
+      "input": 414,
+      "expect": false
+    },
+    {
+      "id": "status-415-is-not-a-redirect",
+      "input": 415,
+      "expect": false
+    },
+    {
+      "id": "status-416-is-not-a-redirect",
+      "input": 416,
+      "expect": false
+    },
+    {
+      "id": "status-417-is-not-a-redirect",
+      "input": 417,
+      "expect": false
+    },
+    {
+      "id": "status-418-is-not-a-redirect",
+      "input": 418,
+      "expect": false
+    },
+    {
+      "id": "status-421-is-not-a-redirect",
+      "input": 421,
+      "expect": false
+    },
+    {
+      "id": "status-422-is-not-a-redirect",
+      "input": 422,
+      "expect": false
+    },
+    {
+      "id": "status-423-is-not-a-redirect",
+      "input": 423,
+      "expect": false
+    },
+    {
+      "id": "status-424-is-not-a-redirect",
+      "input": 424,
+      "expect": false
+    },
+    {
+      "id": "status-425-is-not-a-redirect",
+      "input": 425,
+      "expect": false
+    },
+    {
+      "id": "status-426-is-not-a-redirect",
+      "input": 426,
+      "expect": false
+    },
+    {
+      "id": "status-428-is-not-a-redirect",
+      "input": 428,
+      "expect": false
+    },
+    {
+      "id": "status-429-is-not-a-redirect",
+      "input": 429,
+      "expect": false
+    },
+    {
+      "id": "status-431-is-not-a-redirect",
+      "input": 431,
+      "expect": false
+    },
+    {
+      "id": "status-451-is-not-a-redirect",
+      "input": 451,
+      "expect": false
+    },
+    {
+      "id": "status-501-is-not-a-redirect",
+      "input": 501,
+      "expect": false
+    },
+    {
+      "id": "status-502-is-not-a-redirect",
+      "input": 502,
+      "expect": false
+    },
+    {
+      "id": "status-503-is-not-a-redirect",
+      "input": 503,
+      "expect": false
+    },
+    {
+      "id": "status-504-is-not-a-redirect",
+      "input": 504,
+      "expect": false
+    },
+    {
+      "id": "status-505-is-not-a-redirect",
+      "input": 505,
+      "expect": false
+    },
+    {
+      "id": "status-506-is-not-a-redirect",
+      "input": 506,
+      "expect": false
+    },
+    {
+      "id": "status-507-is-not-a-redirect",
+      "input": 507,
+      "expect": false
+    },
+    {
+      "id": "status-508-is-not-a-redirect",
+      "input": 508,
+      "expect": false
+    },
+    {
+      "id": "status-510-is-not-a-redirect",
+      "input": 510,
+      "expect": false
+    },
+    {
+      "id": "status-511-is-not-a-redirect",
+      "input": 511,
+      "expect": false
+    }
+  ]
+}

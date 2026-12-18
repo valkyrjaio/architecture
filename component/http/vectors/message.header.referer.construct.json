@@ -1,0 +1,86 @@
+{
+  "operation": "http.message.header.referer.construct",
+  "returns": {
+    "name": "string",
+    "normalizedName": "string",
+    "values": "list<string>",
+    "headerLine": "string",
+    "string": "string"
+  },
+  "cases": [
+    {
+      "id": "uses-its-own-header-name",
+      "input": {
+        "values": ["https://example.com/path?query=value"]
+      },
+      "expect": {
+        "name": "Referer",
+        "normalizedName": "referer",
+        "values": ["https://example.com/path?query=value"],
+        "headerLine": "https://example.com/path?query=value",
+        "string": "Referer: https://example.com/path?query=value"
+      }
+    },
+    {
+      "id": "several-values-join-with-a-comma-and-a-space",
+      "input": {
+        "values": ["https://example.com/page1", "https://example.com/page2"]
+      },
+      "expect": {
+        "name": "Referer",
+        "normalizedName": "referer",
+        "values": ["https://example.com/page1", "https://example.com/page2"],
+        "headerLine": "https://example.com/page1, https://example.com/page2",
+        "string": "Referer: https://example.com/page1, https://example.com/page2"
+      }
+    },
+    {
+      "id": "accepts-a-value-object",
+      "input": {
+        "values": [
+          {
+            "components": ["https://example.com"]
+          }
+        ]
+      },
+      "expect": {
+        "name": "Referer",
+        "normalizedName": "referer",
+        "values": ["https://example.com"],
+        "headerLine": "https://example.com",
+        "string": "Referer: https://example.com"
+      }
+    },
+    {
+      "id": "no-values-render-empty",
+      "input": {
+        "values": []
+      },
+      "expect": {
+        "name": "Referer",
+        "normalizedName": "referer",
+        "values": [],
+        "headerLine": "",
+        "string": ""
+      }
+    },
+    {
+      "id": "mixes-value-objects-and-strings",
+      "input": {
+        "values": [
+          {
+            "components": ["https://example.com/first"]
+          },
+          "https://example.com/second"
+        ]
+      },
+      "expect": {
+        "name": "Referer",
+        "normalizedName": "referer",
+        "values": ["https://example.com/first", "https://example.com/second"],
+        "headerLine": "https://example.com/first, https://example.com/second",
+        "string": "Referer: https://example.com/first, https://example.com/second"
+      }
+    }
+  ]
+}

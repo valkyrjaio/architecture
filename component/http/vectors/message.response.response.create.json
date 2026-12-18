@@ -1,0 +1,67 @@
+{
+  "operation": "http.message.response.response.create",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "create-with-no-arguments-is-an-empty-200",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {},
+        "body": ""
+      }
+    },
+    {
+      "id": "create-writes-content-status-and-headers",
+      "input": {
+        "content": "plain content",
+        "status": 202,
+        "headers": [
+          {
+            "name": "X-Trace",
+            "values": ["abc"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 202,
+        "reason": "Accepted",
+        "protocol": "1.1",
+        "headers": {
+          "x-trace": ["abc"]
+        },
+        "body": "plain content"
+      }
+    },
+    {
+      "id": "create-keeps-a-caller-content-type",
+      "input": {
+        "content": "test",
+        "status": 201,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text/html"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/html"]
+        },
+        "body": "test"
+      }
+    }
+  ]
+}

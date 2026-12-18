@@ -1,0 +1,67 @@
+{
+  "operation": "http.message.uri.uri.with-query",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "sets-a-query",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "arg=value"
+      },
+      "expect": "arg=value"
+    },
+    {
+      "id": "strips-the-question-mark-and-encodes-brackets",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "?some=bar&foo[]=1&foo[]=2"
+      },
+      "expect": "some=bar&foo%5B%5D=1&foo%5B%5D=2"
+    },
+    {
+      "id": "sets-another-query",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "another=three"
+      },
+      "expect": "another=three"
+    },
+    {
+      "id": "sets-a-short-query",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": "b=2"
+      },
+      "expect": "b=2"
+    },
+    {
+      "id": "strips-the-question-mark",
+      "input": {
+        "uri": {
+          "path": "/path"
+        },
+        "value": "?a=b"
+      },
+      "expect": "a=b"
+    },
+    {
+      "id": "rejects-a-fragment",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "?query=test#anchor"
+      },
+      "throws": "HttpUriInvalidQueryException"
+    }
+  ]
+}

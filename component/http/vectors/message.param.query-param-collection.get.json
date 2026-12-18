@@ -1,0 +1,30 @@
+{
+  "operation": "http.message.param.query-param-collection.get",
+  "returns": "scalar | null | map (a nested collection projected with getAll)",
+  "cases": [
+    {
+      "id": "a-present-key-returns-its-value",
+      "input": {
+        "params": {
+          "page": "1"
+        },
+        "key": "page"
+      },
+      "expect": "1"
+    },
+    {
+      "id": "a-nested-collection-is-returned-as-a-collection",
+      "input": {
+        "params": {
+          "filter": {
+            "min": "10"
+          }
+        },
+        "key": "filter"
+      },
+      "expect": {
+        "min": "10"
+      }
+    }
+  ]
+}

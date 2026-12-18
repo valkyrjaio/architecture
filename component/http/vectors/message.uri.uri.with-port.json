@@ -1,0 +1,121 @@
+{
+  "operation": "http.message.uri.uri.with-port",
+  "returns": {
+    "port": "int",
+    "hasPort": "bool"
+  },
+  "cases": [
+    {
+      "id": "port-80-without-a-scheme-shows-the-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": 80
+      },
+      "expect": {
+        "port": 80,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "port-90-without-a-scheme-shows-the-port",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": 90
+      },
+      "expect": {
+        "port": 90,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "https-with-port-443-hides-the-port",
+      "input": {
+        "uri": {
+          "scheme": "https",
+          "host": "www.example.com"
+        },
+        "value": 443
+      },
+      "expect": {
+        "port": 0,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "http-with-port-80-hides-the-port",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "www.example.com"
+        },
+        "value": 80
+      },
+      "expect": {
+        "port": 0,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "http-with-a-non-standard-port-shows-the-port",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": 8443
+      },
+      "expect": {
+        "port": 8443,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "a-port-on-a-path-only-uri-shows-the-port",
+      "input": {
+        "uri": {
+          "path": "/path"
+        },
+        "value": 9090
+      },
+      "expect": {
+        "port": 9090,
+        "hasPort": true
+      }
+    },
+    {
+      "id": "a-negative-port-is-rejected",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": -1
+      },
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-zero-is-rejected",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": 0
+      },
+      "throws": "HttpUriInvalidPortException"
+    },
+    {
+      "id": "port-65536-one-above-the-tcp-range-is-rejected",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": 65536
+      },
+      "throws": "HttpUriInvalidPortException"
+    }
+  ]
+}

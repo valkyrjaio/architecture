@@ -1,0 +1,251 @@
+{
+  "operation": "http.message.constant.header-name.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-accept-constant-is-written-accept",
+      "input": "ACCEPT",
+      "expect": "Accept"
+    },
+    {
+      "id": "the-accept-charset-constant-is-written-accept-charset",
+      "input": "ACCEPT_CHARSET",
+      "expect": "Accept-Charset"
+    },
+    {
+      "id": "the-accept-encoding-constant-is-written-accept-encoding",
+      "input": "ACCEPT_ENCODING",
+      "expect": "Accept-Encoding"
+    },
+    {
+      "id": "the-accept-language-constant-is-written-accept-language",
+      "input": "ACCEPT_LANGUAGE",
+      "expect": "Accept-Language"
+    },
+    {
+      "id": "the-accept-ranges-constant-is-written-accept-ranges",
+      "input": "ACCEPT_RANGES",
+      "expect": "Accept-Ranges"
+    },
+    {
+      "id": "the-age-constant-is-written-age",
+      "input": "AGE",
+      "expect": "Age"
+    },
+    {
+      "id": "the-allow-constant-is-written-allow",
+      "input": "ALLOW",
+      "expect": "Allow"
+    },
+    {
+      "id": "the-authorization-constant-is-written-authorization",
+      "input": "AUTHORIZATION",
+      "expect": "Authorization"
+    },
+    {
+      "id": "the-cache-control-constant-is-written-cache-control",
+      "input": "CACHE_CONTROL",
+      "expect": "Cache-Control"
+    },
+    {
+      "id": "the-connection-constant-is-written-connection",
+      "input": "CONNECTION",
+      "expect": "Connection"
+    },
+    {
+      "id": "the-content-encoding-constant-is-written-content-encoding",
+      "input": "CONTENT_ENCODING",
+      "expect": "Content-Encoding"
+    },
+    {
+      "id": "the-content-language-constant-is-written-content-language",
+      "input": "CONTENT_LANGUAGE",
+      "expect": "Content-Language"
+    },
+    {
+      "id": "the-content-length-constant-is-written-content-length",
+      "input": "CONTENT_LENGTH",
+      "expect": "Content-Length"
+    },
+    {
+      "id": "the-content-location-constant-is-written-content-location",
+      "input": "CONTENT_LOCATION",
+      "expect": "Content-Location"
+    },
+    {
+      "id": "the-content-md5-constant-is-written-content-md5",
+      "input": "CONTENT_MD5",
+      "expect": "Content-MD5"
+    },
+    {
+      "id": "the-content-range-constant-is-written-content-range",
+      "input": "CONTENT_RANGE",
+      "expect": "Content-Range"
+    },
+    {
+      "id": "the-content-type-constant-is-written-content-type",
+      "input": "CONTENT_TYPE",
+      "expect": "Content-Type"
+    },
+    {
+      "id": "the-date-constant-is-written-date",
+      "input": "DATE",
+      "expect": "Date"
+    },
+    {
+      "id": "the-expect-constant-is-written-expect",
+      "input": "EXPECT",
+      "expect": "Expect"
+    },
+    {
+      "id": "the-expires-constant-is-written-expires",
+      "input": "EXPIRES",
+      "expect": "Expires"
+    },
+    {
+      "id": "the-e-tag-constant-is-written-etag",
+      "input": "E_TAG",
+      "expect": "ETag"
+    },
+    {
+      "id": "the-from-constant-is-written-from",
+      "input": "FROM",
+      "expect": "From"
+    },
+    {
+      "id": "the-host-constant-is-written-host",
+      "input": "HOST",
+      "expect": "Host"
+    },
+    {
+      "id": "the-if-match-constant-is-written-if-match",
+      "input": "IF_MATCH",
+      "expect": "If-Match"
+    },
+    {
+      "id": "the-if-modified-since-constant-is-written-if-modified-since",
+      "input": "IF_MODIFIED_SINCE",
+      "expect": "If-Modified-Since"
+    },
+    {
+      "id": "the-if-none-match-constant-is-written-if-none-match",
+      "input": "IF_NONE_MATCH",
+      "expect": "If-None-Match"
+    },
+    {
+      "id": "the-if-range-constant-is-written-if-range",
+      "input": "IF_RANGE",
+      "expect": "If-Range"
+    },
+    {
+      "id": "the-if-unmodified-since-constant-is-written-if-unmodified-since",
+      "input": "IF_UNMODIFIED_SINCE",
+      "expect": "If-Unmodified-Since"
+    },
+    {
+      "id": "the-last-modified-constant-is-written-last-modified",
+      "input": "LAST_MODIFIED",
+      "expect": "Last-Modified"
+    },
+    {
+      "id": "the-location-constant-is-written-location",
+      "input": "LOCATION",
+      "expect": "Location"
+    },
+    {
+      "id": "the-max-forwards-constant-is-written-max-forwards",
+      "input": "MAX_FORWARDS",
+      "expect": "Max-Forwards"
+    },
+    {
+      "id": "the-pragma-constant-is-written-pragma",
+      "input": "PRAGMA",
+      "expect": "Pragma"
+    },
+    {
+      "id": "the-proxy-authenticate-constant-is-written-proxy-authenticate",
+      "input": "PROXY_AUTHENTICATE",
+      "expect": "Proxy-Authenticate"
+    },
+    {
+      "id": "the-proxy-authorization-constant-is-written-proxy-authorization",
+      "input": "PROXY_AUTHORIZATION",
+      "expect": "Proxy-Authorization"
+    },
+    {
+      "id": "the-range-constant-is-written-range",
+      "input": "RANGE",
+      "expect": "Range"
+    },
+    {
+      "id": "the-referer-constant-is-written-referer",
+      "input": "REFERER",
+      "expect": "Referer"
+    },
+    {
+      "id": "the-retry-after-constant-is-written-retry-after",
+      "input": "RETRY_AFTER",
+      "expect": "Retry-After"
+    },
+    {
+      "id": "the-server-constant-is-written-server",
+      "input": "SERVER",
+      "expect": "Server"
+    },
+    {
+      "id": "the-set-cookie-constant-is-written-set-cookie",
+      "input": "SET_COOKIE",
+      "expect": "Set-Cookie"
+    },
+    {
+      "id": "the-te-constant-is-written-te",
+      "input": "TE",
+      "expect": "TE"
+    },
+    {
+      "id": "the-trailer-constant-is-written-trailer",
+      "input": "TRAILER",
+      "expect": "Trailer"
+    },
+    {
+      "id": "the-transfer-encoding-constant-is-written-transfer-encoding",
+      "input": "TRANSFER_ENCODING",
+      "expect": "Transfer-Encoding"
+    },
+    {
+      "id": "the-upgrade-constant-is-written-upgrade",
+      "input": "UPGRADE",
+      "expect": "Upgrade"
+    },
+    {
+      "id": "the-user-agent-constant-is-written-user-agent",
+      "input": "USER_AGENT",
+      "expect": "User-Agent"
+    },
+    {
+      "id": "the-vary-constant-is-written-vary",
+      "input": "VARY",
+      "expect": "Vary"
+    },
+    {
+      "id": "the-via-constant-is-written-via",
+      "input": "VIA",
+      "expect": "Via"
+    },
+    {
+      "id": "the-warning-constant-is-written-warning",
+      "input": "WARNING",
+      "expect": "Warning"
+    },
+    {
+      "id": "the-www-authenticate-constant-is-written-www-authenticate",
+      "input": "WWW_AUTHENTICATE",
+      "expect": "WWW-Authenticate"
+    },
+    {
+      "id": "the-x-requested-with-constant-is-written-x-requested-with",
+      "input": "X_REQUESTED_WITH",
+      "expect": "X-Requested-With"
+    }
+  ]
+}

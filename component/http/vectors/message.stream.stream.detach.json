@@ -1,0 +1,79 @@
+{
+  "operation": "http.message.stream.stream.detach",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "detach-returns-the-underlying-handle",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "detach-a-second-time-returns-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "detach"
+          }
+        ]
+      },
+      "expect": [true, false]
+    },
+    {
+      "id": "detach-after-close-returns-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "detach"
+          }
+        ]
+      },
+      "expect": [null, false]
+    },
+    {
+      "id": "detach-makes-the-stream-unreadable-unwritable-and-unseekable",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "isReadable"
+          },
+          {
+            "call": "isWritable"
+          },
+          {
+            "call": "isSeekable"
+          }
+        ]
+      },
+      "expect": [true, false, false, false]
+    },
+    {
+      "id": "detach-empties-the-metadata",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "getMetadata"
+          }
+        ]
+      },
+      "expect": [true, 0]
+    }
+  ]
+}

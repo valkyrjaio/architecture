@@ -1,0 +1,316 @@
+{
+  "operation": "http.message.enum.status-code.as-phrase",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "100-reads-continue",
+      "input": 100,
+      "expect": "Continue"
+    },
+    {
+      "id": "101-reads-switching-protocols",
+      "input": 101,
+      "expect": "Switching Protocols"
+    },
+    {
+      "id": "102-reads-processing",
+      "input": 102,
+      "expect": "Processing"
+    },
+    {
+      "id": "103-reads-early-hints",
+      "input": 103,
+      "expect": "Early Hints"
+    },
+    {
+      "id": "200-reads-ok",
+      "input": 200,
+      "expect": "OK"
+    },
+    {
+      "id": "201-reads-created",
+      "input": 201,
+      "expect": "Created"
+    },
+    {
+      "id": "202-reads-accepted",
+      "input": 202,
+      "expect": "Accepted"
+    },
+    {
+      "id": "203-reads-non-authoritative-information",
+      "input": 203,
+      "expect": "Non-Authoritative Information"
+    },
+    {
+      "id": "204-reads-no-content",
+      "input": 204,
+      "expect": "No Content"
+    },
+    {
+      "id": "205-reads-reset-content",
+      "input": 205,
+      "expect": "Reset Content"
+    },
+    {
+      "id": "206-reads-partial-content",
+      "input": 206,
+      "expect": "Partial Content"
+    },
+    {
+      "id": "207-reads-multi-status",
+      "input": 207,
+      "expect": "Multi-Status"
+    },
+    {
+      "id": "208-reads-already-reported",
+      "input": 208,
+      "expect": "Already Reported"
+    },
+    {
+      "id": "226-reads-im-used",
+      "input": 226,
+      "expect": "IM Used"
+    },
+    {
+      "id": "300-reads-multiple-choices",
+      "input": 300,
+      "expect": "Multiple Choices"
+    },
+    {
+      "id": "301-reads-moved-permanently",
+      "input": 301,
+      "expect": "Moved Permanently"
+    },
+    {
+      "id": "302-reads-found",
+      "input": 302,
+      "expect": "Found"
+    },
+    {
+      "id": "303-reads-see-other",
+      "input": 303,
+      "expect": "See Other"
+    },
+    {
+      "id": "304-reads-not-modified",
+      "input": 304,
+      "expect": "Not Modified"
+    },
+    {
+      "id": "305-reads-use-proxy",
+      "input": 305,
+      "expect": "Use Proxy"
+    },
+    {
+      "id": "307-reads-temporary-redirect",
+      "input": 307,
+      "expect": "Temporary Redirect"
+    },
+    {
+      "id": "308-reads-permanent-redirect",
+      "input": 308,
+      "expect": "Permanent Redirect"
+    },
+    {
+      "id": "400-reads-bad-request",
+      "input": 400,
+      "expect": "Bad Request"
+    },
+    {
+      "id": "401-reads-unauthorized",
+      "input": 401,
+      "expect": "Unauthorized"
+    },
+    {
+      "id": "402-reads-payment-required",
+      "input": 402,
+      "expect": "Payment Required"
+    },
+    {
+      "id": "403-reads-forbidden",
+      "input": 403,
+      "expect": "Forbidden"
+    },
+    {
+      "id": "404-reads-not-found",
+      "input": 404,
+      "expect": "Not Found"
+    },
+    {
+      "id": "405-reads-method-not-allowed",
+      "input": 405,
+      "expect": "Method Not Allowed"
+    },
+    {
+      "id": "406-reads-not-acceptable",
+      "input": 406,
+      "expect": "Not Acceptable"
+    },
+    {
+      "id": "407-reads-proxy-authentication-required",
+      "input": 407,
+      "expect": "Proxy Authentication Required"
+    },
+    {
+      "id": "408-reads-request-timeout",
+      "input": 408,
+      "expect": "Request Timeout"
+    },
+    {
+      "id": "409-reads-conflict",
+      "input": 409,
+      "expect": "Conflict"
+    },
+    {
+      "id": "410-reads-gone",
+      "input": 410,
+      "expect": "Gone"
+    },
+    {
+      "id": "411-reads-length-required",
+      "input": 411,
+      "expect": "Length Required"
+    },
+    {
+      "id": "412-reads-precondition-failed",
+      "input": 412,
+      "expect": "Precondition Failed"
+    },
+    {
+      "id": "413-reads-content-too-large",
+      "input": 413,
+      "expect": "Content Too Large"
+    },
+    {
+      "id": "414-reads-uri-too-long",
+      "input": 414,
+      "expect": "URI Too Long"
+    },
+    {
+      "id": "415-reads-unsupported-media-type",
+      "input": 415,
+      "expect": "Unsupported Media Type"
+    },
+    {
+      "id": "416-reads-range-not-satisfiable",
+      "input": 416,
+      "expect": "Range Not Satisfiable"
+    },
+    {
+      "id": "417-reads-expectation-failed",
+      "input": 417,
+      "expect": "Expectation Failed"
+    },
+    {
+      "id": "418-reads-im-a-teapot",
+      "input": 418,
+      "expect": "I'm a teapot"
+    },
+    {
+      "id": "421-reads-misdirected-request",
+      "input": 421,
+      "expect": "Misdirected Request"
+    },
+    {
+      "id": "422-reads-unprocessable-content",
+      "input": 422,
+      "expect": "Unprocessable Content"
+    },
+    {
+      "id": "423-reads-locked",
+      "input": 423,
+      "expect": "Locked"
+    },
+    {
+      "id": "424-reads-failed-dependency",
+      "input": 424,
+      "expect": "Failed Dependency"
+    },
+    {
+      "id": "425-reads-too-early",
+      "input": 425,
+      "expect": "Too Early"
+    },
+    {
+      "id": "426-reads-upgrade-required",
+      "input": 426,
+      "expect": "Upgrade Required"
+    },
+    {
+      "id": "428-reads-precondition-required",
+      "input": 428,
+      "expect": "Precondition Required"
+    },
+    {
+      "id": "429-reads-too-many-requests",
+      "input": 429,
+      "expect": "Too Many Requests"
+    },
+    {
+      "id": "431-reads-request-header-fields-too-large",
+      "input": 431,
+      "expect": "Request Header Fields Too Large"
+    },
+    {
+      "id": "451-reads-unavailable-for-legal-reasons",
+      "input": 451,
+      "expect": "Unavailable For Legal Reasons"
+    },
+    {
+      "id": "500-reads-internal-server-error",
+      "input": 500,
+      "expect": "Internal Server Error"
+    },
+    {
+      "id": "501-reads-not-implemented",
+      "input": 501,
+      "expect": "Not Implemented"
+    },
+    {
+      "id": "502-reads-bad-gateway",
+      "input": 502,
+      "expect": "Bad Gateway"
+    },
+    {
+      "id": "503-reads-service-unavailable",
+      "input": 503,
+      "expect": "Service Unavailable"
+    },
+    {
+      "id": "504-reads-gateway-timeout",
+      "input": 504,
+      "expect": "Gateway Timeout"
+    },
+    {
+      "id": "505-reads-http-version-not-supported",
+      "input": 505,
+      "expect": "HTTP Version Not Supported"
+    },
+    {
+      "id": "506-reads-variant-also-negotiates",
+      "input": 506,
+      "expect": "Variant Also Negotiates"
+    },
+    {
+      "id": "507-reads-insufficient-storage",
+      "input": 507,
+      "expect": "Insufficient Storage"
+    },
+    {
+      "id": "508-reads-loop-detected",
+      "input": 508,
+      "expect": "Loop Detected"
+    },
+    {
+      "id": "510-reads-not-extended",
+      "input": 510,
+      "expect": "Not Extended"
+    },
+    {
+      "id": "511-reads-network-authentication-required",
+      "input": 511,
+      "expect": "Network Authentication Required"
+    }
+  ]
+}

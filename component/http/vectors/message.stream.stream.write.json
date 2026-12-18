@@ -1,0 +1,210 @@
+{
+  "operation": "http.message.stream.stream.write",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "write-returns-the-number-of-bytes-written",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          }
+        ]
+      },
+      "expect": [3]
+    },
+    {
+      "id": "write-of-an-empty-string-returns-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": [""]
+          }
+        ]
+      },
+      "expect": [0]
+    },
+    {
+      "id": "write-counts-bytes-not-characters",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["é"]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [2, 2]
+    },
+    {
+      "id": "write-advances-the-position-to-the-end-of-the-written-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, 3]
+    },
+    {
+      "id": "write-at-the-start-overwrites-the-leading-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "write",
+            "args": ["XY"]
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [5, null, 2, "XYllo"]
+    },
+    {
+      "id": "write-in-the-middle-keeps-the-trailing-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello world"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "write",
+            "args": ["HI"]
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [11, null, 2, "HIllo world"]
+    },
+    {
+      "id": "write-longer-than-the-remaining-bytes-extends-the-stream",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "write",
+            "args": ["REPLACED"]
+          },
+          {
+            "call": "toString"
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [5, null, 8, "REPLACED", 8]
+    },
+    {
+      "id": "write-after-a-seek-past-the-end-fills-the-gap-with-zero-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [5]
+          },
+          {
+            "call": "write",
+            "args": ["Z"]
+          },
+          {
+            "call": "getSize"
+          },
+          {
+            "call": "toString"
+          }
+        ]
+      },
+      "expect": [3, null, 1, 6, "abc\u0000\u0000Z"]
+    },
+    {
+      "id": "write-in-append-mode-always-writes-at-the-end",
+      "input": {
+        "mode": "a+",
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "write",
+            "args": ["X"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [5, null, 1, null, "helloX"]
+    },
+    {
+      "id": "write-on-a-write-only-stream-succeeds",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "write",
+            "args": ["ab"]
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [2, 2]
+    },
+    {
+      "id": "write-on-a-read-only-stream-is-rejected",
+      "input": {
+        "mode": "r",
+        "steps": [
+          {
+            "call": "write",
+            "args": ["x"]
+          }
+        ]
+      },
+      "throws": "HttpStreamUnwritableStreamException"
+    }
+  ]
+}

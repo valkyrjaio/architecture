@@ -1,0 +1,246 @@
+{
+  "operation": "http.message.stream.stream.seek",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "seek-from-the-start-sets-the-position",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "seek",
+            "args": [1, 0]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [5, null, 1]
+    },
+    {
+      "id": "seek-without-a-whence-seeks-from-the-start",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [1]
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [3, null, "ie"]
+    },
+    {
+      "id": "seek-from-the-current-position-adds-the-offset",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "seek",
+            "args": [1, 0]
+          },
+          {
+            "call": "seek",
+            "args": [2, 1]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [5, null, null, 3]
+    },
+    {
+      "id": "seek-from-the-end-adds-the-offset-to-the-size",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "seek",
+            "args": [-1, 2]
+          },
+          {
+            "call": "tell"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [5, null, 4, "o"]
+    },
+    {
+      "id": "seek-to-exactly-the-size-is-allowed",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [3]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, 3]
+    },
+    {
+      "id": "seek-past-the-end-is-allowed",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [10]
+          },
+          {
+            "call": "tell"
+          },
+          {
+            "call": "getContents"
+          },
+          {
+            "call": "getSize"
+          }
+        ]
+      },
+      "expect": [3, null, 10, "", 3]
+    },
+    {
+      "id": "seek-from-the-end-past-the-end-is-allowed",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [2, 2]
+          },
+          {
+            "call": "tell"
+          }
+        ]
+      },
+      "expect": [3, null, 5]
+    },
+    {
+      "id": "seek-to-a-negative-position-from-the-start-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [-1]
+          }
+        ]
+      },
+      "throws": "HttpStreamStreamSeekException"
+    },
+    {
+      "id": "seek-to-a-negative-position-from-the-current-position-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [-5, 1]
+          }
+        ]
+      },
+      "throws": "HttpStreamStreamSeekException"
+    },
+    {
+      "id": "seek-to-a-negative-position-from-the-end-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["abc"]
+          },
+          {
+            "call": "seek",
+            "args": [-5, 2]
+          }
+        ]
+      },
+      "throws": "HttpStreamStreamSeekException"
+    },
+    {
+      "id": "seek-with-an-unknown-whence-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello"]
+          },
+          {
+            "call": "seek",
+            "args": [0, 99]
+          }
+        ]
+      },
+      "throws": "HttpStreamStreamSeekException"
+    },
+    {
+      "id": "seek-after-close-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "seek",
+            "args": [0]
+          }
+        ]
+      },
+      "throws": "HttpStreamUnseekableStreamException"
+    },
+    {
+      "id": "seek-after-detach-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "seek",
+            "args": [1]
+          }
+        ]
+      },
+      "throws": "HttpStreamUnseekableStreamException"
+    }
+  ]
+}

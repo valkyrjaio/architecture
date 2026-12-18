@@ -1,0 +1,11 @@
+{
+  "operation": "http.message.constant.header-value.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-bearer-constant-is-written-bearer",
+      "input": "BEARER",
+      "expect": "Bearer"
+    }
+  ]
+}

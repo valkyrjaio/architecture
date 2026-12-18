@@ -1,0 +1,141 @@
+{
+  "operation": "http.message.stream.stream.get-contents",
+  "returns": "list<step result>, one per step: string, int, bool, or null for a void call; detach projects to bool (a handle came back), getMetadata projects to int (entry count)",
+  "cases": [
+    {
+      "id": "get-contents-returns-everything-after-a-rewind",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [3, null, "pie"]
+    },
+    {
+      "id": "get-contents-returns-the-rest-from-the-position",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "seek",
+            "args": [2]
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [3, null, "e"]
+    },
+    {
+      "id": "get-contents-at-the-end-returns-an-empty-string",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [3, ""]
+    },
+    {
+      "id": "get-contents-twice-returns-an-empty-string-the-second-time",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["pie"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "getContents"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [3, null, "pie", ""]
+    },
+    {
+      "id": "get-contents-after-a-partial-read-returns-the-rest",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["hello world"]
+          },
+          {
+            "call": "rewind"
+          },
+          {
+            "call": "read",
+            "args": [5]
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "expect": [11, null, "hello", " world"]
+    },
+    {
+      "id": "get-contents-after-close-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "close"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    },
+    {
+      "id": "get-contents-after-detach-is-rejected",
+      "input": {
+        "steps": [
+          {
+            "call": "detach"
+          },
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    },
+    {
+      "id": "get-contents-on-a-write-only-stream-is-rejected",
+      "input": {
+        "mode": "w",
+        "steps": [
+          {
+            "call": "getContents"
+          }
+        ]
+      },
+      "throws": "HttpStreamUnreadableStreamException"
+    }
+  ]
+}

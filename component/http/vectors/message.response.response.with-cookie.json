@@ -1,0 +1,41 @@
+{
+  "operation": "http.message.response.response.with-cookie",
+  "returns": "map<string, list<string>>",
+  "cases": [
+    {
+      "id": "cookie-adds-a-set-cookie-value",
+      "input": {
+        "cookies": [
+          {
+            "name": "foo",
+            "value": "bar"
+          }
+        ]
+      },
+      "expect": {
+        "set-cookie": ["foo=bar; path=/; httponly; samesite=lax"]
+      }
+    },
+    {
+      "id": "two-cookies-stay-two-set-cookie-values",
+      "input": {
+        "cookies": [
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "2"
+          }
+        ]
+      },
+      "expect": {
+        "set-cookie": [
+          "a=1; path=/; httponly; samesite=lax",
+          "b=2; path=/; httponly; samesite=lax"
+        ]
+      }
+    }
+  ]
+}

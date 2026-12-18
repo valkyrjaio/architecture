@@ -1,0 +1,96 @@
+{
+  "operation": "http.message.throwable.exception.http-redirect-response-exception.construct",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "message": "string",
+    "uri": "string",
+    "response": "{status: int, location: string}"
+  },
+  "cases": [
+    {
+      "id": "defaults-to-a-302-redirect-to-root",
+      "input": {},
+      "expect": {
+        "status": 302,
+        "message": "Redirect",
+        "uri": "/",
+        "response": {
+          "status": 302,
+          "location": "/"
+        }
+      }
+    },
+    {
+      "id": "given-uri-is-the-redirect-target",
+      "input": {
+        "uri": "/target"
+      },
+      "expect": {
+        "status": 302,
+        "message": "Redirect",
+        "uri": "/target",
+        "response": {
+          "status": 302,
+          "location": "/target"
+        }
+      }
+    },
+    {
+      "id": "given-uri-and-status-build-the-response",
+      "input": {
+        "uri": "/target",
+        "status": 301
+      },
+      "expect": {
+        "status": 301,
+        "message": "Redirect",
+        "uri": "/target",
+        "response": {
+          "status": 301,
+          "location": "/target"
+        }
+      }
+    },
+    {
+      "id": "missing-uri-with-a-status-targets-root",
+      "input": {
+        "status": 301
+      },
+      "expect": {
+        "status": 301,
+        "message": "Redirect",
+        "uri": "/",
+        "response": {
+          "status": 301,
+          "location": "/"
+        }
+      }
+    },
+    {
+      "id": "given-response-takes-the-given-status",
+      "input": {
+        "uri": "/x",
+        "status": 301,
+        "response": {
+          "status": 204
+        }
+      },
+      "expect": {
+        "status": 301,
+        "message": "Redirect",
+        "uri": "/x",
+        "response": {
+          "status": 301
+        }
+      }
+    },
+    {
+      "id": "non-redirect-status-without-a-response-is-rejected",
+      "input": {
+        "status": 200
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "operation": "http.message.response.html-response.construct",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "protocol": "string",
+    "headers": "map<string, list<string>>",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "html-response-sets-the-html-content-type",
+      "input": {
+        "html": "<html lang=\"en\"></html>",
+        "headers": [
+          {
+            "name": "Random-Header",
+            "values": ["test"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "random-header": ["test"],
+          "content-type": ["text/html; charset=utf-8"]
+        },
+        "body": "<html lang=\"en\"></html>"
+      }
+    },
+    {
+      "id": "html-response-replaces-a-caller-content-type",
+      "input": {
+        "html": "<p>hi</p>",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "values": ["text"]
+          }
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/html; charset=utf-8"]
+        },
+        "body": "<p>hi</p>"
+      }
+    },
+    {
+      "id": "html-response-defaults-to-an-empty-body",
+      "input": {},
+      "expect": {
+        "status": 200,
+        "reason": "OK",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/html; charset=utf-8"]
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "html-response-keeps-a-given-status",
+      "input": {
+        "html": "x",
+        "status": 201
+      },
+      "expect": {
+        "status": 201,
+        "reason": "Created",
+        "protocol": "1.1",
+        "headers": {
+          "content-type": ["text/html; charset=utf-8"]
+        },
+        "body": "x"
+      }
+    }
+  ]
+}

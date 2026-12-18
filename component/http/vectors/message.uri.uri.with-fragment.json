@@ -1,0 +1,47 @@
+{
+  "operation": "http.message.uri.uri.with-fragment",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "sets-a-fragment",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "anchor"
+      },
+      "expect": "anchor"
+    },
+    {
+      "id": "strips-the-hash",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "#something"
+      },
+      "expect": "something"
+    },
+    {
+      "id": "strips-the-hash-from-another-fragment",
+      "input": {
+        "uri": {
+          "host": "www.example.com"
+        },
+        "value": "#another"
+      },
+      "expect": "another"
+    },
+    {
+      "id": "sets-a-short-fragment",
+      "input": {
+        "uri": {
+          "scheme": "http",
+          "host": "example.com"
+        },
+        "value": "top"
+      },
+      "expect": "top"
+    }
+  ]
+}

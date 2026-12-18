@@ -1,0 +1,38 @@
+{
+  "operation": "http.message.file.collection.uploaded-file-collection.get",
+  "returns": "string (clientFilename of the returned file)",
+  "cases": [
+    {
+      "id": "get-returns-the-file-for-the-key",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "get",
+        "args": ["document"]
+      },
+      "expect": "d.pdf"
+    },
+    {
+      "id": "a-missing-key-is-rejected",
+      "input": {
+        "files": {
+          "avatar": {
+            "fileName": "a.png"
+          },
+          "document": {
+            "fileName": "d.pdf"
+          }
+        },
+        "call": "get",
+        "args": ["nonexistent"]
+      },
+      "throws": "UploadedFileInvalidKeyException"
+    }
+  ]
+}

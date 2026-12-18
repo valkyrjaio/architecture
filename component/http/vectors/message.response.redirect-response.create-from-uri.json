@@ -1,0 +1,45 @@
+{
+  "operation": "http.message.response.redirect-response.create-from-uri",
+  "returns": {
+    "status": "int",
+    "reason": "string",
+    "uri": "string",
+    "location": "string",
+    "body": "string"
+  },
+  "cases": [
+    {
+      "id": "create-from-uri-defaults-to-302-to-root",
+      "input": {},
+      "expect": {
+        "status": 302,
+        "reason": "Found",
+        "uri": "/",
+        "location": "/",
+        "body": ""
+      }
+    },
+    {
+      "id": "create-from-uri-keeps-the-uri-and-status",
+      "input": {
+        "uri": "/next",
+        "status": 308
+      },
+      "expect": {
+        "status": 308,
+        "reason": "Permanent Redirect",
+        "uri": "/next",
+        "location": "/next",
+        "body": ""
+      }
+    },
+    {
+      "id": "create-from-uri-rejects-a-non-redirect-status",
+      "input": {
+        "uri": "/next",
+        "status": 200
+      },
+      "throws": "HttpRequestInvalidRedirectStatusCodeException"
+    }
+  ]
+}

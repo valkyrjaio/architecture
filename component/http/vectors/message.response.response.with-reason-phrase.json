@@ -1,0 +1,53 @@
+{
+  "operation": "http.message.response.response.with-reason-phrase",
+  "returns": {
+    "status": "int",
+    "reason": "string"
+  },
+  "cases": [
+    {
+      "id": "custom-phrase-overrides-the-default",
+      "input": {
+        "status": 404,
+        "reason": "Totally Missing"
+      },
+      "expect": {
+        "status": 404,
+        "reason": "Totally Missing"
+      }
+    },
+    {
+      "id": "a-custom-phrase-is-kept-on-a-changed-status",
+      "input": {
+        "status": 201,
+        "reason": "pie"
+      },
+      "expect": {
+        "status": 201,
+        "reason": "pie"
+      }
+    },
+    {
+      "id": "empty-phrase-restores-the-status-phrase",
+      "input": {
+        "status": 404,
+        "reason": ""
+      },
+      "expect": {
+        "status": 404,
+        "reason": "Not Found"
+      }
+    },
+    {
+      "id": "empty-phrase-restores-ok",
+      "input": {
+        "status": 200,
+        "reason": ""
+      },
+      "expect": {
+        "status": 200,
+        "reason": "OK"
+      }
+    }
+  ]
+}

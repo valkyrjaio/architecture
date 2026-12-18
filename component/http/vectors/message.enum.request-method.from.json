@@ -1,0 +1,56 @@
+{
+  "operation": "http.message.enum.request-method.from",
+  "returns": "string (the case value)",
+  "cases": [
+    {
+      "id": "resolves-get",
+      "input": "GET",
+      "expect": "GET"
+    },
+    {
+      "id": "resolves-head",
+      "input": "HEAD",
+      "expect": "HEAD"
+    },
+    {
+      "id": "resolves-post",
+      "input": "POST",
+      "expect": "POST"
+    },
+    {
+      "id": "resolves-put",
+      "input": "PUT",
+      "expect": "PUT"
+    },
+    {
+      "id": "resolves-delete",
+      "input": "DELETE",
+      "expect": "DELETE"
+    },
+    {
+      "id": "resolves-connect",
+      "input": "CONNECT",
+      "expect": "CONNECT"
+    },
+    {
+      "id": "resolves-options",
+      "input": "OPTIONS",
+      "expect": "OPTIONS"
+    },
+    {
+      "id": "resolves-trace",
+      "input": "TRACE",
+      "expect": "TRACE"
+    },
+    {
+      "id": "resolves-patch",
+      "input": "PATCH",
+      "expect": "PATCH"
+    },
+    {
+      "id": "resolves-any",
+      "input": "ANY",
+      "expect": "ANY"
+    }
+  ]
+}

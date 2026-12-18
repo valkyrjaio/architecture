@@ -1,0 +1,31 @@
+{
+  "operation": "http.message.response.redirect-response.with-uri",
+  "returns": {
+    "uri": "string",
+    "location": "string"
+  },
+  "cases": [
+    {
+      "id": "new-uri-replaces-the-location",
+      "input": {
+        "uri": "/old",
+        "newUri": "/new"
+      },
+      "expect": {
+        "uri": "/new",
+        "location": "/new"
+      }
+    },
+    {
+      "id": "new-empty-uri-sets-a-root-location",
+      "input": {
+        "uri": "/old",
+        "newUri": ""
+      },
+      "expect": {
+        "uri": "",
+        "location": "/"
+      }
+    }
+  ]
+}

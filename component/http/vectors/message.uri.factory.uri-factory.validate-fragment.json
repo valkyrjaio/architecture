@@ -1,0 +1,21 @@
+{
+  "operation": "http.message.uri.factory.uri-factory.validate-fragment",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "an-empty-fragment-is-valid",
+      "input": "",
+      "expect": null
+    },
+    {
+      "id": "a-plain-fragment-is-valid",
+      "input": "section",
+      "expect": null
+    },
+    {
+      "id": "a-fragment-with-special-characters-is-valid",
+      "input": "section-with-special-chars!@#",
+      "expect": null
+    }
+  ]
+}
