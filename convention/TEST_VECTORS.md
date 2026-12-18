@@ -157,6 +157,25 @@ Three shapes extend the basic case:
 }
 ```
 
+A step can carry three more keys, and two calls are not operations of the
+contract. The test of each port implements them:
+
+- **`"on"` names the object that runs the step.** A sequence over more than one
+  object, such as a parent container and its child, names the object in each
+  step.
+- **`"catches": true` gives the name of the throwable that the step threw, or
+  `null`.** The sequence continues, so a later step checks the state after the
+  failure.
+- **`createChild` with `[name, {"snapshot": bool}]` creates a child of the
+  object that `"on"` names.** With `true`, the child receives the data of the
+  parent. With `false`, the child receives empty data.
+- **`same` with `[i, j]` gives `true` when steps `i` and `j` returned the same
+  object.**
+
+```json
+{ "on": "parent", "call": "createChild", "args": ["child", { "snapshot": true }] }
+```
+
 ### Every input comes from this repository
 
 Warning: an input that each port writes for itself drifts like any other copy.
