@@ -447,11 +447,10 @@ cannot register a command only when the config holds the contract.
 that never runs a command reading HTTP needs no HTTP component. No protocol
 depends on Cli, so HTTP, gRPC and Queue import nothing from Cli.
 
-The dependency is optional at the level of the package a port publishes. Today
-each port publishes the whole framework as one package. So `http:list` compiles
-with HTTP in the same package, and the dependency costs nothing. A port that
-publishes Cli on its own makes HTTP, gRPC and Queue optional dependencies of
-that package.
+The dependency is optional at the level of the published package. Where Cli
+and HTTP ship in one package, `http:list` compiles with HTTP, and the dependency
+costs nothing. A package that ships Cli alone lists HTTP, gRPC and Queue as its
+optional dependencies.
 
 ---
 

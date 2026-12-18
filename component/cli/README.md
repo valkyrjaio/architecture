@@ -739,7 +739,7 @@ class Config extends CliConfig implements CliHttpConfigContract {
 
 A command whose contract your config does not implement writes an error and
 ends with the error exit code. Http, gRPC and Queue are optional dependencies of
-Cli, so an application that reads none of them installs none of them.
+Cli, so an application that reads none of them needs none of them.
 
 ## Middleware
 
