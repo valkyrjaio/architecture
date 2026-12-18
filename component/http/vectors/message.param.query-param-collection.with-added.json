@@ -1,0 +1,48 @@
+{
+  "operation": "http.message.param.query-param-collection.with-added",
+  "returns": {
+    "result": "map<name, list<string>> (getAll)",
+    "original": "map<name, list<string>> (getAll, the receiver after the call)"
+  },
+  "cases": [
+    {
+      "id": "with-added-appends-a-value-to-an-existing-name",
+      "input": {
+        "params": {
+          "id": ["42"]
+        },
+        "added": {
+          "id": ["43"]
+        }
+      },
+      "expect": {
+        "result": {
+          "id": ["42", "43"]
+        },
+        "original": {
+          "id": ["42"]
+        }
+      }
+    },
+    {
+      "id": "with-added-adds-a-new-name-after-the-others",
+      "input": {
+        "params": {
+          "id": ["42"]
+        },
+        "added": {
+          "page": ["2"]
+        }
+      },
+      "expect": {
+        "result": {
+          "id": ["42"],
+          "page": ["2"]
+        },
+        "original": {
+          "id": ["42"]
+        }
+      }
+    }
+  ]
+}

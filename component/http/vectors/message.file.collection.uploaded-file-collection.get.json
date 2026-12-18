@@ -6,12 +6,16 @@
       "id": "get-returns-the-file-for-the-key",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "get",
         "args": ["document"]
@@ -22,17 +26,44 @@
       "id": "a-missing-key-is-rejected",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "get",
         "args": ["nonexistent"]
       },
       "throws": "UploadedFileInvalidKeyException"
+    },
+    {
+      "id": "get-returns-the-first-file-of-a-repeated-name",
+      "input": {
+        "files": {
+          "docs[]": [
+            {
+              "fileName": "one.pdf"
+            },
+            {
+              "fileName": "two.pdf"
+            }
+          ],
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ]
+        },
+        "call": "get",
+        "args": ["docs[]"]
+      },
+      "expect": "one.pdf"
     }
   ]
 }

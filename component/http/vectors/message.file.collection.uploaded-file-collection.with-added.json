@@ -1,70 +1,45 @@
 {
   "operation": "http.message.file.collection.uploaded-file-collection.with-added",
   "returns": {
-    "result": "list<[key, clientFilename]> in collection order",
-    "original": "list<[key, clientFilename]> in collection order (the receiver after the call)"
+    "result": "list<[name, list<clientFilename>]> in collection order",
+    "original": "list<[name, list<clientFilename>]> in collection order (the receiver after the call)"
   },
   "cases": [
     {
       "id": "with-added-appends-and-leaves-the-original-unchanged",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "withAdded",
         "args": [
           {
-            "extra": {
-              "fileName": "e.txt"
-            }
+            "extra": [
+              {
+                "fileName": "e.txt"
+              }
+            ]
           }
         ]
       },
       "expect": {
         "result": [
-          ["avatar", "a.png"],
-          ["document", "d.pdf"],
-          ["extra", "e.txt"]
+          ["avatar", ["a.png"]],
+          ["document", ["d.pdf"]],
+          ["extra", ["e.txt"]]
         ],
         "original": [
-          ["avatar", "a.png"],
-          ["document", "d.pdf"]
-        ]
-      }
-    },
-    {
-      "id": "with-added-replaces-an-existing-key-in-place",
-      "input": {
-        "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
-        },
-        "call": "withAdded",
-        "args": [
-          {
-            "avatar": {
-              "fileName": "a2.png"
-            }
-          }
-        ]
-      },
-      "expect": {
-        "result": [
-          ["avatar", "a2.png"],
-          ["document", "d.pdf"]
-        ],
-        "original": [
-          ["avatar", "a.png"],
-          ["document", "d.pdf"]
+          ["avatar", ["a.png"]],
+          ["document", ["d.pdf"]]
         ]
       }
     },
@@ -72,21 +47,62 @@
       "id": "with-added-rejects-a-value-that-is-not-an-uploaded-file",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "withAdded",
         "args": [
           {
-            "invalid": null
+            "invalid": [null]
           }
         ]
       },
       "throws": "UploadedFileInvalidParamException"
+    },
+    {
+      "id": "with-added-appends-a-file-to-an-existing-name",
+      "input": {
+        "files": {
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
+        },
+        "call": "withAdded",
+        "args": [
+          {
+            "avatar": [
+              {
+                "fileName": "a2.png"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": [
+          ["avatar", ["a.png", "a2.png"]],
+          ["document", ["d.pdf"]]
+        ],
+        "original": [
+          ["avatar", ["a.png"]],
+          ["document", ["d.pdf"]]
+        ]
+      }
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "operation": "http.message.param.cookie-param-collection.get",
-  "returns": "scalar | null | map (a nested collection projected with getAll)",
+  "returns": "string | null",
   "cases": [
     {
       "id": "a-present-key-returns-its-value",
       "input": {
         "params": {
-          "theme": "dark"
+          "theme": ["dark"]
         },
         "key": "theme"
       },
@@ -16,11 +16,51 @@
       "id": "an-int-value-is-a-type-error",
       "input": {
         "params": {
-          "count": 7
+          "count": [7]
         },
         "key": "count"
       },
       "fails": true
+    },
+    {
+      "id": "a-repeated-name-returns-its-first-value",
+      "input": {
+        "params": {
+          "id": ["42", "43"]
+        },
+        "key": "id"
+      },
+      "expect": "42"
+    },
+    {
+      "id": "a-bracket-name-is-a-literal-name",
+      "input": {
+        "params": {
+          "filter[tag]": ["a"]
+        },
+        "key": "filter[tag]"
+      },
+      "expect": "a"
+    },
+    {
+      "id": "a-bracket-prefix-names-no-value",
+      "input": {
+        "params": {
+          "filter[tag]": ["a"]
+        },
+        "key": "filter"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-missing-name-returns-null",
+      "input": {
+        "params": {
+          "theme": ["dark"]
+        },
+        "key": "missing"
+      },
+      "expect": null
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "operation": "http.message.param.parsed-body-param-collection.get-all-except",
+  "returns": "map<name, list<string>> (getAll)",
+  "cases": [
+    {
+      "id": "get-all-except-returns-the-other-names-with-their-lists",
+      "input": {
+        "params": {
+          "id": ["42", "43"],
+          "page": ["2"],
+          "sort": ["name"]
+        },
+        "keys": ["page"]
+      },
+      "expect": {
+        "id": ["42", "43"],
+        "sort": ["name"]
+      }
+    },
+    {
+      "id": "get-all-except-a-missing-name-returns-everything",
+      "input": {
+        "params": {
+          "id": ["42", "43"],
+          "page": ["2"],
+          "sort": ["name"]
+        },
+        "keys": ["missing"]
+      },
+      "expect": {
+        "id": ["42", "43"],
+        "page": ["2"],
+        "sort": ["name"]
+      }
+    }
+  ]
+}

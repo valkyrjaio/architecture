@@ -1,77 +1,97 @@
 {
   "operation": "http.message.file.collection.uploaded-file-collection.get-only",
-  "returns": "list<[key, clientFilename]> in collection order",
+  "returns": "list<[name, list<clientFilename>]> in collection order",
   "cases": [
     {
       "id": "only-one-key-returns-that-file",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "getOnly",
         "args": ["avatar"]
       },
-      "expect": [["avatar", "a.png"]]
+      "expect": [["avatar", ["a.png"]]]
     },
     {
       "id": "only-several-keys-returns-those-files",
       "input": {
         "files": {
-          "a": {
-            "fileName": "a.txt"
-          },
-          "b": {
-            "fileName": "b.txt"
-          },
-          "c": {
-            "fileName": "c.txt"
-          }
+          "a": [
+            {
+              "fileName": "a.txt"
+            }
+          ],
+          "b": [
+            {
+              "fileName": "b.txt"
+            }
+          ],
+          "c": [
+            {
+              "fileName": "c.txt"
+            }
+          ]
         },
         "call": "getOnly",
         "args": ["a", "c"]
       },
       "expect": [
-        ["a", "a.txt"],
-        ["c", "c.txt"]
+        ["a", ["a.txt"]],
+        ["c", ["c.txt"]]
       ]
     },
     {
       "id": "get-only-keeps-the-collection-order-not-the-argument-order",
       "input": {
         "files": {
-          "a": {
-            "fileName": "a.txt"
-          },
-          "b": {
-            "fileName": "b.txt"
-          },
-          "c": {
-            "fileName": "c.txt"
-          }
+          "a": [
+            {
+              "fileName": "a.txt"
+            }
+          ],
+          "b": [
+            {
+              "fileName": "b.txt"
+            }
+          ],
+          "c": [
+            {
+              "fileName": "c.txt"
+            }
+          ]
         },
         "call": "getOnly",
         "args": ["c", "a"]
       },
       "expect": [
-        ["a", "a.txt"],
-        ["c", "c.txt"]
+        ["a", ["a.txt"]],
+        ["c", ["c.txt"]]
       ]
     },
     {
       "id": "get-only-a-missing-key-returns-nothing",
       "input": {
         "files": {
-          "avatar": {
-            "fileName": "a.png"
-          },
-          "document": {
-            "fileName": "d.pdf"
-          }
+          "avatar": [
+            {
+              "fileName": "a.png"
+            }
+          ],
+          "document": [
+            {
+              "fileName": "d.pdf"
+            }
+          ]
         },
         "call": "getOnly",
         "args": ["nonexistent"]
