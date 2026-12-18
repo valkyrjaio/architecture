@@ -347,19 +347,42 @@ commands take their names from a constant and are not renameable.
 
 ### Commands that read another protocol
 
-Cli also ships the commands that read another protocol, such as `http:list`,
-which lists the HTTP routes. These commands live in Cli, in `Server/Command/`,
-and never in the protocol they read.
+A command that reads another protocol, such as `http:list`, belongs to Cli.
+Cli holds one subcomponent for each protocol that a command reads. `Http` is the
+subcomponent for HTTP. A `Grpc` or a `Queue` subcomponent takes the same shape
+when a command reads that protocol.
 
-**Such a command boots a fresh application for the protocol it reads.** It
-reads the protocol's config from the Cli config contract for that protocol,
-boots the protocol's application with its own container, and reads what it needs
-from that container. Cli never registers another protocol's components in its
-own application. The contracts and the boot are in
-[`APPLICATION.md`](../application/APPLICATION.md#cli-boots-another-protocols-application).
+| Class                                      | Is                                                       |
+| ------------------------------------------ | -------------------------------------------------------- |
+| `Http/Data/Contract/CliHttpConfigContract` | holds `httpConfig`, the HTTP config that a command boots |
+| `Http/Command/ListCommand`                 | `http:list`, which lists the HTTP routes                 |
+| `Http/Provider/CliHttpComponentProvider`   | the component provider an application adds to read HTTP  |
+| `Http/Provider/CliHttpServiceProvider`     | binds the config contract and the command                |
+| `Http/Provider/CliHttpCliRouteProvider`    | declares the command                                     |
 
-| Command     | Reads                     | Config contract         |
-| ----------- | ------------------------- | ----------------------- |
+**Nothing registers the subcomponent by default.** An application adds
+`CliHttpComponentProvider` to its Cli config's providers, and its Cli config
+implements `CliHttpConfigContract`. An application with no HTTP application
+adds neither.
+
+**`CliHttpConfigContract` has no usable default**, so it has no default
+implementation. `CliHttpServiceProvider` binds the application's config when
+the config implements the contract, and throws when it does not
+([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+
+**A command boots a fresh application for the protocol it reads.** `http:list`
+calls `app` on `Http/Application/Entry/App` with `httpConfig`. It then reads the
+route collection from that application's container. Cli never registers another
+protocol's components in its own application, and `app` leaves the Cli
+process's own process-wide state as it is
+([`APPLICATION.md`](../application/APPLICATION.md#booting)).
+
+**Cli lists Http, Grpc and Queue as optional dependencies.** An application that
+runs no command reading a protocol needs nothing from that protocol. Http, Grpc
+and Queue import nothing from Cli. A package that ships Cli alone lists them as
+its optional dependencies.
+
+----------- | ------------------------- | ----------------------- |
 | `http:list` | the HTTP route collection | `CliHttpConfigContract` |
 
 **Cli lists Http, Grpc and Queue as optional dependencies.** An application that

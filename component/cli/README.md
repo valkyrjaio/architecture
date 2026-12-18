@@ -663,15 +663,14 @@ The exit code also takes a plain integer, for a code the enum does not name.
 
 ## The commands the component ships
 
-Every port ships the same four, and `http:list` where the port has HTTP.
+Every port ships the same four.
 
-| Command     | Does                                              |
-| ----------- | ------------------------------------------------- |
-| `list`      | lists every command, with its description         |
-| `help`      | prints the help page for one command              |
-| `version`   | reports the application version                   |
-| `list:bash` | prints the command names, for shell completion    |
-| `http:list` | lists the routes of the application's HTTP config |
+| Command     | Does                                           |
+| ----------- | ---------------------------------------------- |
+| `list`      | lists every command, with its description      |
+| `help`      | prints the help page for one command           |
+| `version`   | reports the application version                |
+| `list:bash` | prints the command names, for shell completion |
 
 ```text
 myapp list                     // every command
@@ -711,28 +710,9 @@ contract.
 
 ### Reading another protocol
 
-`http:list` reads the HTTP routes. Cli does not register the HTTP components to
-do it. The command boots a fresh HTTP application from the HTTP config that your
-CLI config holds, and reads the route collection from that application's
-container. So the HTTP application's bindings never reach the CLI application.
-
-Implement the contract for each protocol a command reads:
-
-| Contract                 | Property      | Holds                                  |
-| ------------------------ | ------------- | -------------------------------------- |
-| `CliHttpConfigContract`  | `httpConfig`  | the HTTP config `http:list` boots      |
-| `CliGrpcConfigContract`  | `grpcConfig`  | the gRPC config a gRPC command boots   |
-| `CliQueueConfigContract` | `queueConfig` | the queue config a queue command boots |
-
-```text
-class Config extends CliConfig implements CliHttpConfigContract {
-    httpConfig = new HttpAppConfig()
-}
-```
-
-A command whose contract your config does not implement writes an error and
-ends with the error exit code. Http, gRPC and Queue are optional dependencies of
-Cli, so an application that reads none of them needs none of them.
+A command that reads another protocol, such as `http:list`, comes from a Cli
+subcomponent that your application adds on purpose. Nothing registers it by
+default. [Cli Http](http/README.md) covers the HTTP commands.
 
 ## Middleware
 
