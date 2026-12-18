@@ -606,16 +606,17 @@ process is the scope.
 The component ships no service provider. The boot registers what the rest of the
 framework resolves, before any provider runs:
 
-| Binding                   | Is                                             |
-| ------------------------- | ---------------------------------------------- |
-| `ConfigContract`          | the application's own config class             |
-| the config's class        | the same object, under its own name            |
-| `ContainerContract`       | the container the boot built                   |
-| `ApplicationContract`     | the application the boot built                 |
-| `HttpApplicationContract` | the same application, where it is the HTTP one |
-| `CliApplicationContract`  | the same application, where it is the CLI one  |
-| `HttpConfigContract`      | the config, where the config implements it     |
-| `CliConfigContract`       | the config, where the config implements it     |
+| Binding                                                                    | Is                                             |
+| -------------------------------------------------------------------------- | ---------------------------------------------- |
+| `ConfigContract`                                                           | the application's own config class             |
+| the config's class                                                         | the same object, under its own name            |
+| `ContainerContract`                                                        | the container the boot built                   |
+| `ApplicationContract`                                                      | the application the boot built                 |
+| `HttpApplicationContract`                                                  | the same application, where it is the HTTP one |
+| `CliApplicationContract`                                                   | the same application, where it is the CLI one  |
+| `HttpConfigContract`                                                       | the config, where the config implements it     |
+| `CliConfigContract`                                                        | the config, where the config implements it     |
+| `CliHttpConfigContract`, `CliGrpcConfigContract`, `CliQueueConfigContract` | the config, where the config implements it     |
 
 A port adds a row per protocol it supports. The boot registers that protocol's
 config contract where the application's config implements it.

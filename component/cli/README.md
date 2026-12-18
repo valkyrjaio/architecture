@@ -961,13 +961,12 @@ Each handler is built, then the config's list for that stage is added to it.
 
 ### Server
 
-| Binding                                                                    | Is                                                                    |
-| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `InputHandlerContract`                                                     | the handler that runs an invocation end to end                        |
-| each built-in command                                                      | bound under its own name                                              |
-| each server middleware                                                     | bound under its own name                                              |
-| the five config contracts                                                  | your application's own config class, or the default                   |
-| `CliHttpConfigContract`, `CliGrpcConfigContract`, `CliQueueConfigContract` | your application's own config class, where it implements the contract |
+| Binding                   | Is                                                  |
+| ------------------------- | --------------------------------------------------- |
+| `InputHandlerContract`    | the handler that runs an invocation end to end      |
+| each built-in command     | bound under its own name                            |
+| each server middleware    | bound under its own name                            |
+| the five config contracts | your application's own config class, or the default |
 
 ```text
 class CliServerServiceProvider implements ServiceProviderContract {

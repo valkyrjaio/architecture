@@ -417,9 +417,11 @@ Cli learns how to boot each protocol from a config contract:
 | `CliQueueConfigContract` | `queueConfig` | the queue config to boot the queue app with |
 
 An application's Cli config implements the contract for each protocol it wants
-Cli to read. Cli's service provider binds each contract the config implements,
-the same way every component binds its config
-([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+Cli to read. These are application configs, like `CliConfigContract`, so
+`Data/Contract/` in this component holds them and the boot binds each one the
+config implements, the same way it binds a protocol's config contract. The
+prefix rules of [`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)
+govern a component's own config, so they do not reach these property names.
 
 A command that reads HTTP resolves `CliHttpConfigContract`, and boots the HTTP
 application from `httpConfig` with the HTTP entry's `app` operation, the part
@@ -442,6 +444,13 @@ cannot register a command only when the config holds the contract.
 **Cli lists HTTP, gRPC and Queue as optional dependencies.** An application
 that never runs a command reading HTTP needs no HTTP component. No protocol
 depends on Cli, so HTTP, gRPC and Queue import nothing from Cli.
+
+The dependency is optional at the level of the package a port publishes. A port
+that publishes the whole framework as one package (one Composer package, one
+Java artifact, one Go module, one npm package) compiles `http:list` with HTTP in
+the same package, so the dependency costs nothing. Where a port later publishes
+Cli on its own, HTTP, gRPC and Queue become optional dependencies of that
+package.
 
 ---
 

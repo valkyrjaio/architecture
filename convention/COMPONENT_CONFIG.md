@@ -30,7 +30,9 @@ These rules govern a component's own config and its adapter configs. They do
 not reach an application config, which
 [`ADDING_A_MODULE.md`](ADDING_A_MODULE.md) covers: `HttpConfigContract`,
 `CliConfigContract` and `QueueConfigContract` live in `Application\Data\`
-rather than in a component, and `App` binds each one separately.
+rather than in a component, and `App` binds each one separately. So do
+`CliHttpConfigContract`, `CliGrpcConfigContract` and `CliQueueConfigContract`,
+which hold the protocol config a Cli command boots.
 
 A contract lives in the `Data\Contract\` segment of whatever it configures, and
 a default implementation lives in the `Data\` segment beside it. A component's
