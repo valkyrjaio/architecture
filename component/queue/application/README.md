@@ -134,9 +134,13 @@ child container, and it forwards every other operation to the parent,
 
 `WorkerApp` is what a persistent queue runtime shares.
 
+`bootstrap` runs `start`, not `app` alone. So the worker runs the process-wide
+steps once, and sets the default timezone
+([Booting](../../application/README.md#booting)).
+
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | boots once, and returns the application                                                                       |
+| `bootstrap`               | runs `start` once, and returns the application                                                                |
 | `handle`                  | runs one job on a child, and settles its outcome                                                              |
 | `handleJob`               | resolves the job handler and runs it                                                                          |
 | `settle`                  | sends the outcome back to the processor                                                                       |

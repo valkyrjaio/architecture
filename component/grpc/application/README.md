@@ -118,9 +118,13 @@ child container, and it forwards every other operation to the parent,
 
 `WorkerApp` is what a persistent gRPC runtime shares.
 
+`bootstrap` runs `start`, not `app` alone. So the worker runs the process-wide
+steps once, and sets the default timezone
+([Booting](../../application/README.md#booting)).
+
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | boots once, and returns the application                                                                       |
+| `bootstrap`               | runs `start` once, and returns the application                                                                |
 | `dispatch`                | serves one buffered call on a child, and hands the response to a writer                                       |
 | `dispatchStreaming`       | serves one streaming call on a child                                                                          |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |

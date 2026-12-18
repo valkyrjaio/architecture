@@ -149,9 +149,13 @@ child container, and it forwards every other operation to the parent,
 
 `WorkerApp` is what a persistent HTTP runtime shares.
 
+`bootstrap` runs `start`, not `app` alone. So the worker runs the process-wide
+steps once, and sets the default timezone
+([Booting](../../application/README.md#booting)).
+
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | boots once, and returns the application                                                                       |
+| `bootstrap`               | runs `start` once, and returns the application                                                                |
 | `handle`                  | serves one request on a child                                                                                 |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |
 | `getChildApplication`     | constructs the child application for a request                                                                |
