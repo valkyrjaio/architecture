@@ -638,6 +638,6 @@ handler that runs it. Two instances means that middleware never runs, and
 nothing reports it.
 
 The job handler declares `run` as the entry point a consumer calls, and `handle`
-as the method that produces the outcome from the first five stages. `settle`
-settles the result, and `terminate` ends the job after the result is settled.
-The entry calls each one around its own settlement.
+as the method that produces the outcome from the first five stages. The entry
+calls `settle` with the result, settles the result that `settle` returns, then
+passes that same result to `terminate`.

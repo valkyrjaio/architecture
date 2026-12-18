@@ -515,8 +515,8 @@ nothing reports it.
 
 The service handler declares `run` as the entry point an adapter calls, and
 `handle` as the method that produces the response from the first five stages.
-`send` sends the response, and `terminate` ends the call after the response is
-written. The adapter calls each one around its own write.
+The adapter calls `send` with the response, writes the response that `send`
+returns, then passes that same response to `terminate`.
 
 Warning: a port that invokes the handler reflectively **rethrows the handler's
 own throwable**. A reflective call wraps whatever the target threw, so

@@ -60,9 +60,10 @@ An entry point for the runtime you deploy on resolves the handler and calls
 `run`.
 
 Warning: `handle` stops after stage 5. A caller that takes `handle` owes stage 6
-and stage 7. That caller runs the `SendingResponse` stage first, then **sends
-the response that the stage returned** through `send`, then passes that same
-response to `terminate`. A caller that sends the response it already held
+and stage 7. That caller calls `sendingResponse` on the `SendingResponse` stage
+handler first, and sets the response it returns in the container. Then it
+**sends the response that the stage returned** through `send`, then passes that
+same response to `terminate`. A caller that sends the response it already held
 discards every change stage 6 made. Call `run` everywhere else.
 
 ## Declaring routes
