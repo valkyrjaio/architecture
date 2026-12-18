@@ -2,7 +2,7 @@
   "operation": "http.message.request.json-server-request.construct",
   "returns": {
     "parsedJson": "map",
-    "parsedBody": "map"
+    "parsedBody": "map<string, list<string>>"
   },
   "cases": [
     {
@@ -65,7 +65,7 @@
           "test": "foo"
         },
         "parsedBody": {
-          "test": "notFoo"
+          "test": ["notFoo"]
         }
       }
     },
