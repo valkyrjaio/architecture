@@ -364,7 +364,8 @@ on the declaring class rather than the subclass takes that second route.
 6. Registers the config, the container and the application on the container.
    The application goes in under the shared contract and under its protocol's
    contract.
-7. Registers the protocol's config contract, where the config implements it.
+7. Registers each protocol config contract the config implements, the Cli
+   ones that name another protocol's config included.
 8. Runs each callback the config names.
 9. Loads the container data.
 
