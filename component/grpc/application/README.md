@@ -30,10 +30,9 @@ Application component, which holds what every protocol's application shares
 `GrpcConfigContract` extends `ConfigContract`, and it adds the inbound message
 limit and the middleware at each gRPC stage.
 
-Your application has one config class. Where it implements this contract, the
-provider binds your class. Where it does not, the provider binds the component's
-own default. So implementing the contract is how you override, and implementing
-nothing leaves every default in place.
+Your application has one config class, and the gRPC entry binds it under this
+contract. Extend `GrpcConfig` to take the defaults in the table, and set only
+the properties you change.
 
 | Property                    | Holds                                   | Default            |
 | --------------------------- | --------------------------------------- | ------------------ |
@@ -47,7 +46,7 @@ nothing leaves every default in place.
 | `responseSentMiddleware`    | the middleware at `ResponseSent`        | none               |
 
 ```text
-class Config implements ConfigContract, GrpcConfigContract {
+class Config extends GrpcConfig {
     maxInboundMessages = 200
 
     routeMatchedMiddleware = [AppAuthMiddleware]
