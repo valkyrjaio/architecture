@@ -293,9 +293,13 @@ The mapping for a sent job takes the framework's **own** normalized request type
 never a runtime's native request, so it reuses Http's existing runtime mapping
 and never repeats that work.
 
-**The dependency runs one way.** Queue never imports Http types, apart from the
-entry that receives a sent job. That entry, `Application/Entry/PushApp`, is the
-one place the two meet, so a polling-only deployment loads no HTTP stack.
+**The dependency runs one way.** Http imports nothing from Queue. Queue imports
+Http types in one class only: `Application/Entry/PushApp`, the entry that
+receives a sent job.
+
+**Queue lists Http as an optional dependency, for `PushApp` only.** A
+deployment that only polls never loads `PushApp`, so it needs no Http. A
+package that ships Queue alone lists Http as its optional dependency.
 
 ---
 

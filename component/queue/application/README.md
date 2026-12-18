@@ -121,6 +121,10 @@ SqsApp.run(new Config())
 
 Point your web server at `PushApp` where the processor sends each job.
 
+`PushApp` is the one class in Queue that uses Http, so Http is an optional
+dependency of Queue. Install Http only for a deployment that runs `PushApp`. A
+deployment that only polls needs no Http.
+
 ## Serving many jobs from one process
 
 A persistent runtime boots once and runs each job on a child application.
