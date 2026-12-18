@@ -267,16 +267,21 @@ parent can run a publisher and cache a singleton in its own maps. Nothing that
 the child registers reaches the parent.
 
 The target of that alias is the first id in the alias chain that the parent can
-answer. The child resolves that target itself in two cases:
+answer, or the last id when the parent can answer none. The parent can answer an
+id when it holds a singleton binding, an instance, a service, or a publisher it
+has not run for that id. The child resolves that target itself in two cases:
 
 - The parent has a singleton binding for the target and has not built it, and
   the child also has a singleton binding for the target.
 - The parent has a publisher for the target and has not run it, and the child
   also has a publisher for the target.
 
-A child built from a snapshot of the parent has the singleton bindings and the
-publishers of the parent. The two cases keep one unit of work from holding one
-object for the alias and a different object for the target.
+A child built from the registrations of the parent holds the singleton bindings
+and the publishers of the parent, but not the factories. A child that reads the
+maps of the parent directly always meets the second half of each case. A child
+with neither meets the second half only through its own registrations. The two
+cases keep one unit of work from holding one object for the alias and a
+different object for the target.
 
 ---
 
