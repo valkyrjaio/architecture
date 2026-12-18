@@ -18,6 +18,21 @@
       }
     },
     {
+      "id": "get-only-keeps-the-collection-order-not-the-argument-order",
+      "input": {
+        "params": {
+          "id": ["42", "43"],
+          "page": ["2"],
+          "sort": ["name"]
+        },
+        "keys": ["sort", "id"]
+      },
+      "expect": {
+        "id": ["42", "43"],
+        "sort": ["name"]
+      }
+    },
+    {
       "id": "get-only-a-missing-name-returns-nothing",
       "input": {
         "params": {
