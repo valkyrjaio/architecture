@@ -122,7 +122,7 @@ for has no keys of its own to read. It uses the application config's `key` for
 both signing and verifying
 ([`APPLICATION.md`](../application/APPLICATION.md)).
 
-Warning: a config that names such an algorithm and sets no keys signs with the
+A config that names such an algorithm and sets no keys signs with the
 application `key`. The application `key` has no default, so set it to a secret
 of the application's own.
 
