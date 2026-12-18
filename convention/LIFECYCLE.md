@@ -188,11 +188,12 @@ takes: `RequestHandler`, `ServiceHandler`, `JobHandler`, `InputHandler`. Each
 declares `run` as the entry point a runtime calls, and `handle` as the method
 that produces the outcome from stages 1 to 5.
 
-**The terminal methods carry their stage names**, the same rule the stage
-handlers follow: the stage-6 method is named for stage 6 and the stage-7 method
-for stage 7. So a server handler declares `sendingResponse` and `responseSent`,
-or `settlingResult` and `resultSettled`, or `processExiting`, according to the
-stages its protocol has.
+**A server handler names its terminal methods for what the handler does.** The
+stage names belong to the middleware and to the stage handlers. A server
+handler's method runs a stage on its way, as `Router::dispatch` runs the routing
+stages, and the method still takes the name of its own work. So `RequestHandler`
+and `ServiceHandler` declare `send` and `terminate`, `JobHandler` declares
+`settle` and `terminate`, and `InputHandler` declares `exit`.
 
 Warning: a port that still carries a different name for one of these is behind
 this document, not an exception to it.
