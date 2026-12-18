@@ -382,17 +382,6 @@ runs no command reading a protocol needs nothing from that protocol. Http, Grpc
 and Queue import nothing from Cli. A package that ships Cli alone lists them as
 its optional dependencies.
 
------------ | ------------------------- | ----------------------- |
-| `http:list` | the HTTP route collection | `CliHttpConfigContract` |
-
-**Cli lists Http, Grpc and Queue as optional dependencies.** An application that
-runs no command reading a protocol needs nothing from that protocol. No protocol
-imports anything from Cli.
-
-Warning: a command for a protocol that the Cli config does not configure writes
-an error and ends with the error exit code. A route list is a literal, so it
-cannot register the command only when the config holds the contract.
-
 ---
 
 ## Why Cli has no stage 6
