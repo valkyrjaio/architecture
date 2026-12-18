@@ -5,7 +5,8 @@
     "exitCode": "ExitCode case name",
     "matched": "bool: the handler ran",
     "arguments": "map<string, list<string>>: values bound to each declared argument",
-    "options": "map<string, list<string>>: values bound to each declared option"
+    "options": "map<string, list<string>>: values bound to each declared option",
+    "text": "string: the text the output wrote"
   },
   "cases": [
     {
