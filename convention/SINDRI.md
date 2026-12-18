@@ -51,8 +51,9 @@ order of the tree. Both walks fail on a cycle, and the framework throws
 `ApplicationProviderCycleException` ([`APPLICATION.md`](../component/application/APPLICATION.md)).
 
 A walk detects a cycle from the providers on the current path from the config to
-the provider it walks. It compares providers by class, not by instance, because a
-provider list constructs a new instance each time it runs. A walk that dedupes,
+the provider it walks. It compares providers by class, not by instance, because
+the framework's provider list constructs a new instance each time it runs, and
+the tool reads a class name. A walk that dedupes,
 or that does not throw for a cycle, makes the cached and uncached paths disagree.
 That is a defect in the port, not a difference to preserve.
 
