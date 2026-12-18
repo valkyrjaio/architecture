@@ -385,10 +385,12 @@ protocol's components in its own application, and `app` leaves the Cli
 process's own process-wide state as it is
 ([`APPLICATION.md`](../application/APPLICATION.md#booting)).
 
-**Cli lists Http, Grpc and Queue as optional dependencies.** An application that
-runs no command reading a protocol needs nothing from that protocol. Http, Grpc
-and Queue import nothing from Cli. A package that ships Cli alone lists them as
-its optional dependencies.
+**Each `Cli/<Protocol>` subcomponent makes its protocol an optional dependency
+of Cli.** The `Http` subcomponent makes Http one. A `Grpc` or a `Queue`
+subcomponent makes its protocol one in the same way. An application that runs
+no command reading a protocol needs nothing from that protocol. No protocol
+imports anything from Cli. A package that ships Cli alone lists each such
+protocol as its optional dependency.
 
 ---
 
