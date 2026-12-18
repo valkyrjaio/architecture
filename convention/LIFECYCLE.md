@@ -190,8 +190,8 @@ that produces the outcome from stages 1 to 5.
 
 **A server handler names its terminal methods for what the handler does.** The
 stage names belong to the middleware and to the stage handlers. A server
-handler's method runs a stage on its way, as `Router::dispatch` runs the routing
-stages, and the method still takes the name of its own work. So `RequestHandler`
+handler method can run a stage, as `Router::dispatch` runs the routing stages.
+The method still takes the name of its own work. So `RequestHandler`
 and `ServiceHandler` declare `send` and `terminate`, `JobHandler` declares
 `settle` and `terminate`, and `InputHandler` declares `exit`.
 
