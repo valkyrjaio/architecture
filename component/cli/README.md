@@ -824,10 +824,11 @@ register your middleware the same way you register a command class.
 The component reads the application's CLI config, the interaction config, and
 one config contract per renameable built-in.
 
-Your application has one config class. Where it implements one of these
-contracts, the component's provider binds your class. Where it does not, the
-provider binds the component's own default. So implementing a contract is how
-you override, and implementing nothing leaves every default in place.
+Your application has one config class. Where it implements the interaction
+contract or a built-in's contract, the component's provider binds your class.
+Where it does not, the provider binds the component's own default. So
+implementing one of those contracts is how you override, and implementing
+nothing leaves every default in place. The Cli entry binds the CLI config.
 
 ### The CLI config
 
