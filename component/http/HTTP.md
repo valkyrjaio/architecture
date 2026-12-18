@@ -26,15 +26,19 @@ component a request; the component never binds a port or reads a socket.
 
 ## Hierarchy
 
-| Subcomponent | Holds                                                      |
-| ------------ | ---------------------------------------------------------- |
-| `Message`    | the request, the response, and every value type they carry |
-| `Routing`    | route data, collection, matching, and dispatch             |
-| `Middleware` | the stage contracts and the stage handlers                 |
-| `Server`     | the request handler that runs the pipeline                 |
-| `Client`     | the outbound client, for a request this application sends  |
-| `Struct`     | typed request and response data, validated at the boundary |
-| `Throwable`  | the component's throwable contract and its exceptions      |
+| Subcomponent  | Holds                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `Message`     | the request, the response, and every value type they carry                                |
+| `Routing`     | route data, collection, matching, and dispatch                                            |
+| `Middleware`  | the stage contracts and the stage handlers                                                |
+| `Server`      | the request handler that runs the pipeline                                                |
+| `Client`      | the outbound client, for a request this application sends                                 |
+| `Struct`      | typed request and response data, validated at the boundary                                |
+| `Throwable`   | the component's throwable contract and its exceptions                                     |
+| `Application` | the HTTP application, its entry points, its component provider and its application config |
+
+`Application` takes the shape that every protocol's application takes
+([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
 
 `Message` and `Routing` each divide again. `Message` holds `Request`,
 `Response`, `Header`, `Param`, `File`, `Stream` and `Uri`. `Routing` holds
@@ -45,17 +49,18 @@ component a request; the component never binds a port or reads a socket.
 
 ## Structure
 
-The component is six areas. Each holds one concern, and the shape inside each
+The component is seven areas. Each holds one concern, and the shape inside each
 repeats.
 
-| Area          | Holds                                                           |
-| ------------- | --------------------------------------------------------------- |
-| `Message/`    | the value types a request and a response are made of            |
-| `Routing/`    | the routes, and everything that turns a request into one        |
-| `Server/`     | the handler that runs a unit of work end to end                 |
-| `Middleware/` | one contract per pipeline stage, and the handlers               |
-| `Struct/`     | the declared shape of a request's input and a response's output |
-| `Client/`     | the outbound side: the framework making a request itself        |
+| Area           | Holds                                                                         |
+| -------------- | ----------------------------------------------------------------------------- |
+| `Message/`     | the value types a request and a response are made of                          |
+| `Routing/`     | the routes, and everything that turns a request into one                      |
+| `Server/`      | the handler that runs a unit of work end to end                               |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                             |
+| `Struct/`      | the declared shape of a request's input and a response's output               |
+| `Client/`      | the outbound side: the framework making a request itself                      |
+| `Application/` | the HTTP application, its entry points, its component provider and its config |
 
 ### `Message/`
 

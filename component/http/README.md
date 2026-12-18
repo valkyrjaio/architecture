@@ -57,7 +57,8 @@ requestHandler.run(request)
 | `handle` | produces the response from the first five stages, and sends nothing |
 
 An entry point for the runtime you deploy on resolves the handler and calls
-`run`.
+`run`. The `Application` subcomponent holds the entry points
+([Http Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
 Warning: `handle` stops after stage 5. A caller that takes `handle` owes stage 6
 and stage 7. That caller calls `sendingResponse` first, then **writes the
@@ -170,24 +171,11 @@ A `Route` and a `DynamicRoute` take the same arguments the marker takes:
 
 ### Listing the providers
 
-The application's component provider implements `HttpComponentProviderContract`
-and returns the route providers from `getHttpProviders`. The application's
-config lists the component provider.
-
-```text
-class AppComponentProvider implements HttpComponentProviderContract {
-
-    getHttpProviders(app) {
-        return [new UserRouteProvider()]
-    }
-
-    getContainerProviders(app) {
-        return [new UserServiceProvider()]
-    }
-
-    // ...the component and event operations, each returning a list
-}
-```
+The application's component provider implements Http's
+`ComponentProviderContract` and returns the route providers from
+`getHttpProviders`. The application's config lists the component provider.
+[The component provider](application/README.md#the-component-provider) shows
+the contract and an example.
 
 `getContainerProviders` returns the service providers that bind the controllers
 and the middleware. Every class a handler or a stage resolves needs a binding.
@@ -1119,8 +1107,8 @@ The component reads the application's HTTP config for the pipeline, plus one
 config contract per concern that configures separately.
 
 **The pipeline config is the application's own.** An HTTP application implements
-`HttpConfigContract` on its config class, and the application's boot binds that
-class. The framework ships a config class that implements the contract, and the
+`HttpConfigContract` on its config class, and the Http entry point binds that
+class ([Http Application](application/README.md#writing-the-http-config)). The framework ships a config class that implements the contract, and the
 defaults below are that class's own. Extend that class to take those defaults. A
 class that implements the contract from nothing supplies all seven properties
 itself.

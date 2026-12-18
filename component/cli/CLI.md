@@ -26,13 +26,15 @@ collection and the same dispatch.
 
 ## Hierarchy
 
-| Subcomponent  | Holds                                                         |
-| ------------- | ------------------------------------------------------------- |
-| `Interaction` | the input, the output, and everything a person reads or types |
-| `Routing`     | route data, collection, matching, and dispatch                |
-| `Middleware`  | the stage contracts and the stage handlers                    |
-| `Server`      | the input handler, and the built-in commands                  |
-| `Throwable`   | the component's throwable contract and its exceptions         |
+| Subcomponent  | Holds                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `Interaction` | the input, the output, and everything a person reads or types                           |
+| `Routing`     | route data, collection, matching, and dispatch                                          |
+| `Middleware`  | the stage contracts and the stage handlers                                              |
+| `Server`      | the input handler, and the built-in commands                                            |
+| `Throwable`   | the component's throwable contract and its exceptions                                   |
+| `Application` | the CLI application, its entry point, its component provider and its application config |
+| `Http`        | the opt-in commands that read an HTTP application                                       |
 
 `Interaction` is Cli's name for what Http calls `Message`. The unit of work is a
 conversation rather than a message, so the subcomponent is named for that.
@@ -41,14 +43,21 @@ conversation rather than a message, so the subcomponent is named for that.
 
 ## Structure
 
-The component is four areas.
+The component is six areas.
 
-| Area           | Holds                                                          |
-| -------------- | -------------------------------------------------------------- |
-| `Interaction/` | the value types an invocation and its output are made of       |
-| `Routing/`     | the commands, and everything that turns an invocation into one |
-| `Server/`      | the handler that runs an invocation, and the built-in commands |
-| `Middleware/`  | one contract per pipeline stage, and the handlers              |
+| Area           | Holds                                                                       |
+| -------------- | --------------------------------------------------------------------------- |
+| `Interaction/` | the value types an invocation and its output are made of                    |
+| `Routing/`     | the commands, and everything that turns an invocation into one              |
+| `Server/`      | the handler that runs an invocation, and the built-in commands              |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                           |
+| `Application/` | the CLI application, its entry point, its component provider and its config |
+| `Http/`        | the opt-in commands that read an HTTP application                           |
+
+`Application` takes the shape that every protocol's application takes
+([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
+`Http` is opt-in
+([Commands that read another protocol](#commands-that-read-another-protocol)).
 
 An invocation's input and the output written back are both values, so they sit
 together.

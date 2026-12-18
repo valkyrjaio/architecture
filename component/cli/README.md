@@ -84,18 +84,11 @@ class AppCliRouteProvider implements CliRouteProviderContract {
 The list is a literal with no conditional logic. The build tool reads it as
 written rather than running it.
 
-A component provider implements `CliComponentProviderContract` and returns the
-route providers from `getCliProviders`. The application's CLI config lists the
-component providers ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
-
-```text
-class AppComponentProvider implements CliComponentProviderContract {
-
-    getCliProviders(app) {
-        return [new AppCliRouteProvider()]
-    }
-}
-```
+A component provider implements Cli's `ComponentProviderContract` and returns
+the route providers from `getCliProviders`. The application's CLI config lists
+the component providers.
+[The component provider](application/README.md#the-component-provider) shows
+the contract and an example.
 
 ### Declaring on the method that runs the command
 

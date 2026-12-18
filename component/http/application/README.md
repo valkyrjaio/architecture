@@ -1,0 +1,197 @@
+# Http Application
+
+Implements the `Application` row of
+[`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/http/HTTP.md),
+in the shape that
+[`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/application/APPLICATION.md#the-protocol-application)
+defines.
+
+## Introduction
+
+The `Application` subcomponent boots an HTTP application. It builds on the
+Application component, which holds what every protocol's application shares
+([Application](../../application/README.md)).
+
+| Class                                         | Is                                                        |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `Kernel/Contract/ApplicationContract`         | the HTTP application contract                             |
+| `Kernel/<Framework>`                          | the HTTP application                                      |
+| `Kernel/ChildApplication`                     | the HTTP application scoped to one request                |
+| `Provider/Contract/ComponentProviderContract` | the contract of a component provider with HTTP routes     |
+| `Provider/HttpApplicationComponentProvider`   | the components an HTTP application needs                  |
+| `Data/Contract/HttpConfigContract`            | the HTTP application config                               |
+| `Data/HttpConfig`                             | the default implementation of the HTTP application config |
+| `Entry/App`                                   | the default entry point                                   |
+| `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                      |
+| `Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                 |
+
+Each class here has the name of the role it fills. Where it has the same name as
+the shared class it extends, the port qualifies the shared class.
+
+## Writing the HTTP config
+
+`HttpConfigContract` extends `ConfigContract`, and it adds the middleware at each
+HTTP stage. The Http README lists each stage property and its default
+([The pipeline config](../README.md#the-pipeline-config)).
+
+Extend `HttpConfig` to take those defaults, and name the HTTP component provider
+of your application:
+
+```text
+class Config extends HttpConfig {
+
+    construct() {
+        super(
+            dir: "/srv/orders",
+            key: "a secret this environment holds",
+            providers: [
+                new AppHttpComponentProvider(),
+            ],
+            requestReceivedMiddleware: [
+                CacheResponseMiddleware,
+            ],
+        )
+    }
+}
+```
+
+## The component provider
+
+`HttpApplicationComponentProvider` names `ApplicationComponentProvider` first,
+and then the HTTP, Log and View components. Name it first in your own
+application's component provider.
+
+A component provider that declares HTTP routes implements Http's
+`ComponentProviderContract`. That contract extends the shared one and adds
+`getHttpProviders`:
+
+```text
+// ComponentProviderContract is Http's, in Http/Application/Provider/Contract.
+
+class AppHttpComponentProvider implements ComponentProviderContract {
+
+    getComponentProviders(app) {
+        return [
+            new HttpApplicationComponentProvider(),
+        ]
+    }
+
+    getContainerProviders(app) {
+        return [
+            new AppHttpServiceProvider(),
+        ]
+    }
+
+    getEventProviders(app) {
+        return []
+    }
+
+    getHttpProviders(app) {
+        return [
+            new AppHttpRouteProvider(),
+        ]
+    }
+}
+```
+
+Warning: the HTTP application reads `getHttpProviders` only from a component
+provider that implements Http's `ComponentProviderContract`. A component
+provider that declares the getter and implements only the shared contract
+registers its bindings, and no route of it reaches the HTTP application.
+
+## The application
+
+Http's `ApplicationContract` extends the shared `ApplicationContract`, and adds
+one reader:
+
+| Operation          | Answers                                          |
+| ------------------ | ------------------------------------------------ |
+| `getHttpProviders` | the HTTP route providers collected from the tree |
+
+The boot binds the application under the shared contract and under Http's
+contract, so both resolve to the same object. The HTTP routing resolves Http's
+contract.
+
+```text
+// ApplicationContract is Http's, in Http/Application/Kernel/Contract.
+app = container.getSingleton(ApplicationContract)
+
+routeProviders = app.getHttpProviders()
+```
+
+## Pointing a runtime at an entry point
+
+`Entry/App` serves HTTP on the language's own server. Point the runtime at it
+from the project's HTTP entry file:
+
+```text
+// The project's HTTP entry file, which the web server serves.
+// App is Http/Application/Entry/App.
+App.run(new Config())
+```
+
+| Entry                          | Runs                                            |
+| ------------------------------ | ----------------------------------------------- |
+| `Entry/App`                    | HTTP on the language's own server               |
+| `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares |
+| `Entry/<Runtime>/<Runtime>App` | HTTP on that runtime's server                   |
+
+Each runtime that needs its own server gets a directory, and its entry takes the
+runtime's name: `OpenSwoole/OpenSwooleApp`. A port names the runtimes its own
+ecosystem has.
+
+## Serving many requests from one process
+
+A persistent runtime boots once and serves each request on a child application.
+`Kernel/ChildApplication` is the HTTP child. It answers `getContainer` with the
+child container, and it forwards every other operation to the parent,
+`getHttpProviders` included.
+
+`WorkerApp` is what a persistent HTTP runtime shares.
+
+| Operation                 | Does                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `bootstrap`               | boots once, and returns the application                                                                       |
+| `handle`                  | serves one request on a child                                                                                 |
+| `bootstrapParentServices` | resolves the services the parent holds                                                                        |
+| `getChildApplication`     | constructs the child application for a request                                                                |
+| `getChildContainer`       | constructs the child container for a request                                                                  |
+| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
+| `handleRequest`           | resolves the request handler and runs it                                                                      |
+| `getRequest`              | builds the request from the runtime                                                                           |
+
+A runtime entry point extends it, boots once, and calls `handle` per request:
+
+```text
+// WorkerApp is Http/Application/Entry/Abstract/WorkerApp.
+class CustomApp extends WorkerApp {
+
+    static run(config) {
+        app = self.bootstrap(config)
+        data = app.getContainer().getData()
+
+        // The runtime's own loop.
+        while (runtime.hasRequest()) {
+            self.handle(app, data, self.getRequest())
+        }
+    }
+}
+```
+
+`bootstrap` resolves the services that belong in the parent before it returns,
+so each request reads them rather than building them again. Override
+`bootstrapParentServices` to add one of the application's own:
+
+```text
+class CustomApp extends WorkerApp {
+
+    static bootstrapParentServices(app) {
+        app.getContainer().getSingleton(RouteCollectionContract)
+        app.getContainer().getSingleton(OrderRepository)
+    }
+}
+```
+
+An override replaces the base's own list. Repeat what the base resolves where
+the application still needs it. A service that no override resolves is built on
+the child instead, once for each request.

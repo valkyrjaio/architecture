@@ -70,10 +70,10 @@ holds the jobs of one area.
 ### Declaring routes in a provider
 
 A route provider returns the classes to scan and any prebuilt route. A
-component provider that implements `QueueComponentProviderContract` returns the
-route provider from `getQueueProviders`, and the application lists that
+component provider that implements Queue's `ComponentProviderContract` returns
+the route provider from `getQueueProviders`, and the application lists that
 component provider in its config
-([`PROVIDERS.md`](https://github.com/valkyrjaio/architecture/blob/26.x/convention/PROVIDERS.md)).
+([Queue Application](application/README.md#the-component-provider)).
 The component discovers nothing on its own.
 
 ```text
@@ -273,7 +273,9 @@ than mutating what the caller holds.
 ## Running a consumer
 
 Running a consumer is the deployment's job. The framework ships the entry
-points, and it ships neither a server nor a long-running command.
+points, and it ships neither a server nor a long-running command. The
+`Application` subcomponent holds the entry points
+([Queue Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
 | Deployment     | Means                                                  |
 | -------------- | ------------------------------------------------------ |
