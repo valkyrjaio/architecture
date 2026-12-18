@@ -1,6 +1,19 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.0.44...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.1.0...26.x)
+
+## [v26.1.0](https://github.com/valkyrjaio/architecture/compare/v26.0.44...v26.1.0) - 2026-12-18
+
+* [Workflow] ci: Update .github workflow refs to v26.28.1 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/270
+* [Workflow] ci: Run the cherry-pick when a pull request merges by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/263
+* [Review] docs: Open a labeled pull request as a draft, then mark it ready by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/267
+* [Constant] docs: Settle what a binding key holder is called by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/229
+* [Http] docs!: Flatten the query, form, cookie and uploaded file collections by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/269
+* [Workflow] ci: Update .github workflow refs to v26.28.2 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/271
+* [TestVector] docs: Add the test vector convention and the Http message vectors by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/268
+* [Workflow] ci: Update .github workflow refs to v26.28.3 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/273
+* [Http] fix: Rewrite the collection vectors for the multimap by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/275
+* [Component] docs: State that each protocol subcomponent gets a master README by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/276
 
 ## [v26.0.44](https://github.com/valkyrjaio/architecture/compare/v26.0.43...v26.0.44) - 2026-12-17
 
