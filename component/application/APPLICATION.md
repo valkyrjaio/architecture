@@ -22,8 +22,8 @@ provider names the Container and the Event components, and nothing else.
 Each protocol builds its own application on this component, in an `Application`
 subcomponent of the protocol's own component
 ([The protocol application](#the-protocol-application)). So an application that
-installs Http installs this component and the Container, and Http builds on
-them.
+installs Http installs this component, the Container and the Event
+components, and Http builds on them.
 
 This component and the protocol `Application` subcomponents are the only code
 that knows the application exists. Every other component is handed what it

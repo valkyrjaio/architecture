@@ -11,7 +11,9 @@ entry point runs, and the light component provider.
 
 Each protocol builds its own application on this component. The protocol's
 `Application` subcomponent holds that application, its entry points, its
-component provider and its config contract:
+component provider and its config contract. So an application that installs
+Http installs this component, the Container and the Event components, and Http
+builds on them.
 
 | Protocol | README                                              |
 | -------- | --------------------------------------------------- |
