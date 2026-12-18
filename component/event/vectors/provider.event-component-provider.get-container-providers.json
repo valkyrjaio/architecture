@@ -1,0 +1,11 @@
+{
+  "operation": "event.provider.event-component-provider.get-container-providers",
+  "returns": "list<string> (the class name of each provider, in order)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-event-service-provider",
+      "input": {},
+      "expect": ["EventServiceProvider"]
+    }
+  ]
+}

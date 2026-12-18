@@ -1,0 +1,49 @@
+{
+  "operation": "event.dispatcher.event-dispatcher.dispatch-by-id-if-has-listeners",
+  "returns": {
+    "eventId": "string (the id of the event the call returned)",
+    "returnsTheResolvedEvent": "bool (the call returned the object the container resolved)",
+    "dispatches": "list<mixed>|null (what the event collected, in order; null for an event that collects nothing)"
+  },
+  "cases": [
+    {
+      "id": "dispatch-by-id-if-has-listeners-resolves-the-event-and-skips-the-listeners-when-it-has-none",
+      "input": {
+        "eventId": "collectable-event",
+        "listeners": []
+      },
+      "expect": {
+        "eventId": "collectable-event",
+        "returnsTheResolvedEvent": true,
+        "dispatches": []
+      }
+    },
+    {
+      "id": "dispatch-by-id-if-has-listeners-dispatches-when-the-event-has-listeners",
+      "input": {
+        "eventId": "collectable-event",
+        "listeners": [
+          {
+            "event": "collectable-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "eventId": "collectable-event",
+        "returnsTheResolvedEvent": true,
+        "dispatches": ["test"]
+      }
+    },
+    {
+      "id": "dispatch-by-id-if-has-listeners-resolves-the-event-before-it-checks-the-listeners",
+      "input": {
+        "eventId": "plain-event",
+        "listeners": [],
+        "bindings": {}
+      },
+      "throws": "ContainerInvalidReferenceException"
+    }
+  ]
+}

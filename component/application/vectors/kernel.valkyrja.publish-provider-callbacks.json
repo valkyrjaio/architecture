@@ -1,0 +1,29 @@
+{
+  "operation": "application.kernel.valkyrja.publish-provider-callbacks",
+  "returns": {
+    "calls": "int (how many times the recording callbacks ran)",
+    "received": "string (\"application\" when every call received the application itself)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "each-callback-runs-once-with-the-application",
+      "input": {
+        "callbacks": 2
+      },
+      "expect": {
+        "calls": 2,
+        "received": "application"
+      }
+    },
+    {
+      "id": "no-callbacks-runs-nothing",
+      "input": {
+        "callbacks": 0
+      },
+      "expect": {
+        "calls": 0
+      }
+    }
+  ]
+}

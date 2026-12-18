@@ -1,0 +1,54 @@
+{
+  "operation": "cli.middleware.handler.route-not-matched-handler.route-not-matched",
+  "returns": "list<string>: the label of each middleware fixture that ran, in order",
+  "cases": [
+    {
+      "id": "no-middleware-runs-nothing",
+      "input": {
+        "middleware": [],
+        "added": []
+      },
+      "expect": []
+    },
+    {
+      "id": "runs-the-middleware-in-the-order-given",
+      "input": {
+        "middleware": ["first", "second"],
+        "added": []
+      },
+      "expect": ["first", "second"]
+    },
+    {
+      "id": "a-middleware-scheduled-twice-runs-twice",
+      "input": {
+        "middleware": ["first", "first"],
+        "added": []
+      },
+      "expect": ["first", "first"]
+    },
+    {
+      "id": "added-middleware-runs-after-the-constructed-middleware",
+      "input": {
+        "middleware": ["first"],
+        "added": ["second"]
+      },
+      "expect": ["first", "second"]
+    },
+    {
+      "id": "a-middleware-added-again-runs-again",
+      "input": {
+        "middleware": ["first"],
+        "added": ["first"]
+      },
+      "expect": ["first", "first"]
+    },
+    {
+      "id": "a-middleware-that-does-not-call-the-handler-ends-the-chain",
+      "input": {
+        "middleware": ["first", "stop", "second"],
+        "added": []
+      },
+      "expect": ["first", "stop"]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "operation": "http.routing.processor.processor.route",
+  "returns": {
+    "path": "string",
+    "dynamic": "boolean (the result is a dynamic route)",
+    "hasRegex": "boolean|null (getRegex() is not empty; null for a static route)"
+  },
+  "cases": [
+    {
+      "id": "the-root-path-stays-the-root",
+      "input": {
+        "path": "/",
+        "name": "root"
+      },
+      "expect": {
+        "path": "/",
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "a-missing-leading-slash-is-added",
+      "input": {
+        "path": "some/path",
+        "name": "p"
+      },
+      "expect": {
+        "path": "/some/path",
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "a-trailing-slash-is-removed",
+      "input": {
+        "path": "/some/path/",
+        "name": "p"
+      },
+      "expect": {
+        "path": "/some/path",
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "repeated-outer-slashes-are-removed",
+      "input": {
+        "path": "//some/path//",
+        "name": "p"
+      },
+      "expect": {
+        "path": "/some/path",
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "a-static-route-with-a-brace-stays-static",
+      "input": {
+        "path": "/{notDynamic}",
+        "name": "p"
+      },
+      "expect": {
+        "path": "/{notDynamic}",
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "a-dynamic-route-with-a-placeholder-gets-a-pattern",
+      "input": {
+        "path": "/user/{id}",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "path": "/user/{id}",
+        "dynamic": true,
+        "hasRegex": true
+      }
+    },
+    {
+      "id": "a-dynamic-route-without-a-placeholder-gets-no-pattern",
+      "input": {
+        "path": "/static/path",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "path": "/static/path",
+        "dynamic": true,
+        "hasRegex": false
+      }
+    },
+    {
+      "id": "a-dynamic-route-path-is-normalized",
+      "input": {
+        "path": "user/{id}/",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "path": "/user/{id}",
+        "dynamic": true,
+        "hasRegex": true
+      }
+    },
+    {
+      "id": "a-parameter-missing-from-the-path-throws",
+      "input": {
+        "path": "/{val}",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "value",
+            "regex": "ALPHA"
+          }
+        ]
+      },
+      "throws": "HttpRoutingInvalidRoutePathException"
+    },
+    {
+      "id": "an-optional-parameter-needs-a-question-mark-in-the-path",
+      "input": {
+        "path": "/{opt}",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "opt",
+            "regex": "ALPHA",
+            "isOptional": true
+          }
+        ]
+      },
+      "throws": "HttpRoutingInvalidRoutePathException"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "operation": "cli.interaction.output.empty-output.write-messages",
+  "compare": "subset",
+  "returns": {
+    "stdout": "string: the bytes the output wrote, UTF-8",
+    "written": "list<string>: getText of each written message",
+    "unwritten": "int"
+  },
+  "cases": [
+    {
+      "id": "writes-nothing-and-marks-the-messages-written",
+      "input": {
+        "messages": ["a", "b"]
+      },
+      "expect": {
+        "stdout": "",
+        "written": ["a", "b"],
+        "unwritten": 0
+      }
+    }
+  ]
+}

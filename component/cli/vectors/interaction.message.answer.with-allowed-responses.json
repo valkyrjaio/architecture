@@ -1,0 +1,39 @@
+{
+  "operation": "cli.interaction.message.answer.with-allowed-responses",
+  "returns": {
+    "defaultResponse": "string",
+    "userResponse": "string",
+    "allowedResponses": "list<string>",
+    "hasBeenAnswered": "bool"
+  },
+  "cases": [
+    {
+      "id": "replaces-the-list-and-keeps-the-default-response",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["a"],
+        "newAllowed": ["yes", "maybe"]
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "no",
+        "allowedResponses": ["yes", "maybe", "no"],
+        "hasBeenAnswered": false
+      }
+    },
+    {
+      "id": "an-empty-list-keeps-only-the-default-response",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["a"],
+        "newAllowed": []
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "no",
+        "allowedResponses": ["no"],
+        "hasBeenAnswered": false
+      }
+    }
+  ]
+}

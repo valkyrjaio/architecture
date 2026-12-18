@@ -1,0 +1,86 @@
+{
+  "operation": "cli.interaction.enum.text-color.get-default",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "black-resets-with-39",
+      "input": "BLACK",
+      "expect": 39
+    },
+    {
+      "id": "red-resets-with-39",
+      "input": "RED",
+      "expect": 39
+    },
+    {
+      "id": "green-resets-with-39",
+      "input": "GREEN",
+      "expect": 39
+    },
+    {
+      "id": "yellow-resets-with-39",
+      "input": "YELLOW",
+      "expect": 39
+    },
+    {
+      "id": "blue-resets-with-39",
+      "input": "BLUE",
+      "expect": 39
+    },
+    {
+      "id": "magenta-resets-with-39",
+      "input": "MAGENTA",
+      "expect": 39
+    },
+    {
+      "id": "cyan-resets-with-39",
+      "input": "CYAN",
+      "expect": 39
+    },
+    {
+      "id": "white-resets-with-39",
+      "input": "WHITE",
+      "expect": 39
+    },
+    {
+      "id": "dark-gray-resets-with-39",
+      "input": "DARK_GRAY",
+      "expect": 39
+    },
+    {
+      "id": "light-red-resets-with-39",
+      "input": "LIGHT_RED",
+      "expect": 39
+    },
+    {
+      "id": "light-green-resets-with-39",
+      "input": "LIGHT_GREEN",
+      "expect": 39
+    },
+    {
+      "id": "light-yellow-resets-with-39",
+      "input": "LIGHT_YELLOW",
+      "expect": 39
+    },
+    {
+      "id": "light-blue-resets-with-39",
+      "input": "LIGHT_BLUE",
+      "expect": 39
+    },
+    {
+      "id": "light-magenta-resets-with-39",
+      "input": "LIGHT_MAGENTA",
+      "expect": 39
+    },
+    {
+      "id": "light-cyan-resets-with-39",
+      "input": "LIGHT_CYAN",
+      "expect": 39
+    },
+    {
+      "id": "light-white-resets-with-39",
+      "input": "LIGHT_WHITE",
+      "expect": 39
+    }
+  ]
+}

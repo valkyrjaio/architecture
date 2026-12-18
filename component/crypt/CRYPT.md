@@ -132,6 +132,11 @@ Every value the component ever wrote is readable by whoever holds the key, and
 unreadable once it is lost. The key comes from the application's config, which is
 where a deployment supplies it from its own secret store.
 
+**An operation that runs with no key throws `CryptMissingKeyException`.** The
+application config has no default key, because a default key is a published key.
+An empty key and an unset key are both no key. The adapter does not fall back to
+another value. The exception extends `CryptRuntimeException`.
+
 ### Expect a rotation to need a migration
 
 A new key cannot read what the old one wrote. Rotating means reading with the old

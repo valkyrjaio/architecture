@@ -1,0 +1,17 @@
+{
+  "operation": "application.kernel.child-application.get-container",
+  "returns": {
+    "isChildContainer": "bool (the result is the child container the child was constructed with)",
+    "isParentContainer": "bool (the result is the parent's container)"
+  },
+  "cases": [
+    {
+      "id": "the-child-answers-with-its-own-container",
+      "input": {},
+      "expect": {
+        "isChildContainer": true,
+        "isParentContainer": false
+      }
+    }
+  ]
+}

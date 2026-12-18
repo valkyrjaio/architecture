@@ -1,0 +1,157 @@
+{
+  "componentProviders": {
+    "root": {
+      "components": ["cli-component", "http-component"],
+      "container": [],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "cli-component": {
+      "components": [],
+      "container": ["cli-container-data", "cli-routing-data"],
+      "event": [],
+      "cli": ["cli-route"],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "http-component": {
+      "components": [],
+      "container": ["http-container-data", "http-routing-data"],
+      "event": [],
+      "cli": [],
+      "http": ["http-route"],
+      "queue": [],
+      "grpc": []
+    },
+    "event-component": {
+      "components": [],
+      "container": [],
+      "event": ["listener"],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "cli-route-component": {
+      "components": [],
+      "container": [],
+      "event": [],
+      "cli": ["cli-route"],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "http-route-component": {
+      "components": [],
+      "container": [],
+      "event": [],
+      "cli": [],
+      "http": ["http-route"],
+      "queue": [],
+      "grpc": []
+    },
+    "queue-route-component": {
+      "components": [],
+      "container": [],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": ["queue-route"],
+      "grpc": []
+    },
+    "grpc-route-component": {
+      "components": [],
+      "container": [],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": ["grpc-route"]
+    },
+    "deep": {
+      "components": ["root", "event-component"],
+      "container": [],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "shared-a": {
+      "components": ["shared-leaf"],
+      "container": ["shared-a-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "shared-b": {
+      "components": ["shared-leaf"],
+      "container": ["shared-b-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "shared-leaf": {
+      "components": [],
+      "container": ["shared-leaf-service"],
+      "event": ["shared-leaf-listener"],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "cycle-a": {
+      "components": ["cycle-b"],
+      "container": ["cycle-a-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "cycle-b": {
+      "components": ["cycle-a"],
+      "container": ["cycle-b-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "self-cycle": {
+      "components": ["self-cycle"],
+      "container": ["self-cycle-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "duplicate-leaf-a": {
+      "components": [],
+      "container": ["shared-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    },
+    "duplicate-leaf-b": {
+      "components": [],
+      "container": ["shared-service"],
+      "event": [],
+      "cli": [],
+      "http": [],
+      "queue": [],
+      "grpc": []
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "operation": "cli.routing.data.option-parameter.with-added-short-names",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "appends-a-new-short-name",
+      "input": {
+        "shortNames": ["s"],
+        "added": ["ss"]
+      },
+      "expect": ["s", "ss"]
+    },
+    {
+      "id": "adds-to-an-empty-list",
+      "input": {
+        "shortNames": [],
+        "added": ["ss"]
+      },
+      "expect": ["ss"]
+    },
+    {
+      "id": "skips-a-short-name-that-is-present",
+      "input": {
+        "shortNames": ["s"],
+        "added": ["s", "t"]
+      },
+      "expect": ["s", "t"]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "operation": "cli.interaction.message.answer.with-default-response",
+  "returns": {
+    "defaultResponse": "string",
+    "userResponse": "string",
+    "allowedResponses": "list<string>",
+    "hasBeenAnswered": "bool"
+  },
+  "cases": [
+    {
+      "id": "an-unanswered-answer-takes-the-new-default-as-the-user-response",
+      "input": {
+        "defaultResponse": "yes",
+        "newDefault": "no"
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "no",
+        "allowedResponses": ["yes", "no"],
+        "hasBeenAnswered": false
+      }
+    },
+    {
+      "id": "an-answered-answer-keeps-the-user-response",
+      "input": {
+        "defaultResponse": "yes",
+        "userResponse": "maybe",
+        "newDefault": "no"
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "maybe",
+        "allowedResponses": ["yes", "no"],
+        "hasBeenAnswered": true
+      }
+    },
+    {
+      "id": "an-allowed-new-default-is-not-added-twice",
+      "input": {
+        "defaultResponse": "yes",
+        "allowedResponses": ["no"],
+        "newDefault": "no"
+      },
+      "expect": {
+        "defaultResponse": "no",
+        "userResponse": "no",
+        "allowedResponses": ["no", "yes"],
+        "hasBeenAnswered": false
+      }
+    }
+  ]
+}

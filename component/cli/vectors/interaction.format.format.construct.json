@@ -1,0 +1,20 @@
+{
+  "operation": "cli.interaction.format.format.construct",
+  "returns": {
+    "setCode": "string",
+    "unsetCode": "string"
+  },
+  "cases": [
+    {
+      "id": "keeps-the-given-codes",
+      "input": {
+        "setCode": "1",
+        "unsetCode": "22"
+      },
+      "expect": {
+        "setCode": "1",
+        "unsetCode": "22"
+      }
+    }
+  ]
+}

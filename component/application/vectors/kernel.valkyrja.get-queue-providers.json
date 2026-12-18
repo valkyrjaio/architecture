@@ -1,0 +1,36 @@
+{
+  "operation": "application.kernel.valkyrja.get-queue-providers",
+  "returns": "list<string> (the provider id of each collected provider, in order)",
+  "cases": [
+    {
+      "id": "an-empty-provider-list-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": []
+      },
+      "expect": []
+    },
+    {
+      "id": "queue-route-providers-are-collected",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["queue-route-component"]
+      },
+      "expect": ["queue-route"]
+    },
+    {
+      "id": "a-component-with-no-queue-route-providers-collects-nothing",
+      "input": {
+        "tree": {
+          "fixture": "provider-tree/providers.json"
+        },
+        "providers": ["root"]
+      },
+      "expect": []
+    }
+  ]
+}

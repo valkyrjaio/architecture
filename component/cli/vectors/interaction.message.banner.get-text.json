@@ -1,0 +1,20 @@
+{
+  "operation": "cli.interaction.message.banner.get-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "pads-the-text-with-four-spaces-and-a-blank-line-above-and-below",
+      "input": {
+        "text": "Error"
+      },
+      "expect": "\n             \n    Error    \n             \n"
+    },
+    {
+      "id": "empty-text-gives-a-block-of-eight-spaces",
+      "input": {
+        "text": ""
+      },
+      "expect": "\n        \n        \n        \n"
+    }
+  ]
+}

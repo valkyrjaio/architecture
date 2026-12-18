@@ -1,0 +1,31 @@
+{
+  "operation": "application.kernel.valkyrja.construct",
+  "returns": {
+    "defaultTimezone": "string (the process default timezone id after the constructor returns)"
+  },
+  "cases": [
+    {
+      "id": "the-default-config-sets-utc",
+      "input": {},
+      "expect": {
+        "defaultTimezone": "UTC"
+      }
+    },
+    {
+      "id": "the-configured-timezone-becomes-the-default",
+      "input": {
+        "timezone": "America/Denver"
+      },
+      "expect": {
+        "defaultTimezone": "America/Denver"
+      }
+    },
+    {
+      "id": "an-invalid-timezone-id-throws",
+      "input": {
+        "timezone": "Not/AZone"
+      },
+      "throws": "ApplicationInvalidTimezoneIdException"
+    }
+  ]
+}

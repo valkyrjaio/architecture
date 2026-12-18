@@ -1,0 +1,11 @@
+{
+  "operation": "http.routing.provider.http-routing-component-provider.get-container-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-http-routing-service-provider",
+      "input": {},
+      "expect": ["HttpRoutingServiceProvider"]
+    }
+  ]
+}

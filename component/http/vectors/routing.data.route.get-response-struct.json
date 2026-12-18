@@ -1,0 +1,27 @@
+{
+  "operation": "http.routing.data.route.get-response-struct",
+  "returns": "string (fixture name)",
+  "cases": [
+    {
+      "id": "a-route-with-no-response-struct-throws",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        }
+      },
+      "throws": "HttpRoutingNoResponseStructException"
+    },
+    {
+      "id": "a-route-returns-its-response-struct",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r",
+          "responseStruct": "ResponseStructFixture"
+        }
+      },
+      "expect": "ResponseStructFixture"
+    }
+  ]
+}

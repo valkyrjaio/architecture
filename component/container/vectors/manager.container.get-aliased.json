@@ -1,0 +1,109 @@
+{
+  "operation": "container.manager.container.get-aliased",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "get-aliased-of-an-unregistered-id-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "getAliased",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-of-a-service-that-is-not-an-alias-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-of-an-alias-whose-target-is-unregistered-throws",
+      "input": {
+        "steps": [
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-follows-a-chain",
+      "input": {
+        "steps": [
+          {
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["second", "service-a"]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["first"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-a"]
+    },
+    {
+      "id": "get-aliased-publishes-a-deferred-target",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "bindAlias",
+            "args": ["alias-a", "provided"]
+          },
+          {
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, "provided", true]
+    }
+  ]
+}

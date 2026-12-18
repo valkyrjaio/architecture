@@ -1,0 +1,11 @@
+{
+  "operation": "cli.interaction.message.new-line.get-text",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "is-a-line-feed",
+      "input": {},
+      "expect": "\n"
+    }
+  ]
+}

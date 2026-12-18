@@ -1,0 +1,1578 @@
+{
+  "operation": "http.routing.matcher.matcher.match",
+  "returns": {
+    "name": "string (the matched route's name); the whole result is null when no route matches",
+    "parameters": "map<string, mixed> (each parameter's value by name; {} for a static route; a non-converted cast type projects as {\"type\": asValue})"
+  },
+  "cases": [
+    {
+      "id": "an-empty-collection-matches-no-static-path",
+      "input": {
+        "routes": [],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "an-empty-collection-matches-no-dynamic-path",
+      "input": {
+        "routes": [],
+        "path": "/dynamic",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-root-path-matches-a-static-root-route",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "static"
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-static-route-matches-its-exact-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "users"
+          }
+        ],
+        "path": "/users",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "users",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-dynamic-route-binds-the-captured-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{dynamic}",
+            "name": "dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/dynamic",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "dynamic",
+        "parameters": {
+          "dynamic": "dynamic"
+        }
+      }
+    },
+    {
+      "id": "an-optional-parameter-with-no-value-takes-its-default",
+      "input": {
+        "routes": [
+          {
+            "path": "/optional/{dynamic?}",
+            "name": "optional-dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA",
+                "isOptional": true,
+                "default": "default"
+              }
+            ]
+          }
+        ],
+        "path": "/optional",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "optional-dynamic",
+        "parameters": {
+          "dynamic": "default"
+        }
+      }
+    },
+    {
+      "id": "an-optional-parameter-with-a-value-binds-the-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/optional/{dynamic?}",
+            "name": "optional-dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA",
+                "isOptional": true,
+                "default": "default"
+              }
+            ]
+          }
+        ],
+        "path": "/optional/optionalvalue",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "optional-dynamic",
+        "parameters": {
+          "dynamic": "optionalvalue"
+        }
+      }
+    },
+    {
+      "id": "an-optional-parameter-with-no-value-and-no-default-stays-null",
+      "input": {
+        "routes": [
+          {
+            "path": "/optional-null/{dynamic?}",
+            "name": "optional-null-dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA",
+                "isOptional": true
+              }
+            ]
+          }
+        ],
+        "path": "/optional-null",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "optional-null-dynamic",
+        "parameters": {
+          "dynamic": null
+        }
+      }
+    },
+    {
+      "id": "an-optional-parameter-with-no-default-binds-a-given-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/optional-null/{dynamic?}",
+            "name": "optional-null-dynamic",
+            "parameters": [
+              {
+                "name": "dynamic",
+                "regex": "ALPHA",
+                "isOptional": true
+              }
+            ]
+          }
+        ],
+        "path": "/optional-null/optionalvalue",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "optional-null-dynamic",
+        "parameters": {
+          "dynamic": "optionalvalue"
+        }
+      }
+    },
+    {
+      "id": "a-converting-int-cast-binds-an-integer",
+      "input": {
+        "routes": [
+          {
+            "path": "/cast/{first}/{second}",
+            "name": "cast-dynamic",
+            "parameters": [
+              {
+                "name": "first",
+                "regex": "NUM",
+                "cast": {
+                  "type": "int",
+                  "convert": true
+                }
+              },
+              {
+                "name": "second",
+                "regex": "NUM",
+                "cast": {
+                  "type": "int",
+                  "convert": true
+                }
+              }
+            ]
+          }
+        ],
+        "path": "/cast/2/235",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "cast-dynamic",
+        "parameters": {
+          "first": 2,
+          "second": 235
+        }
+      }
+    },
+    {
+      "id": "a-non-converting-int-cast-binds-the-type-object",
+      "input": {
+        "routes": [
+          {
+            "path": "/cast/{first}",
+            "name": "cast-type",
+            "parameters": [
+              {
+                "name": "first",
+                "regex": "NUM",
+                "cast": {
+                  "type": "int",
+                  "convert": false
+                }
+              }
+            ]
+          }
+        ],
+        "path": "/cast/235",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "cast-type",
+        "parameters": {
+          "first": {
+            "type": 235
+          }
+        }
+      }
+    },
+    {
+      "id": "a-cast-type-that-no-service-holds-fails",
+      "input": {
+        "routes": [
+          {
+            "path": "/cast/{first}",
+            "name": "cast-unbound",
+            "parameters": [
+              {
+                "name": "first",
+                "regex": "NUM",
+                "cast": {
+                  "type": "int",
+                  "convert": true
+                }
+              }
+            ]
+          }
+        ],
+        "path": "/cast/2",
+        "method": "ANY",
+        "castTypesBound": false
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "the-num-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/123",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "the-num-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/abc",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-alpha-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/abc",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "abc"
+        }
+      }
+    },
+    {
+      "id": "the-alpha-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/abc1",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-alpha-lowercase-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_LOWERCASE"
+              }
+            ]
+          }
+        ],
+        "path": "/abc",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "abc"
+        }
+      }
+    },
+    {
+      "id": "the-alpha-lowercase-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_LOWERCASE"
+              }
+            ]
+          }
+        ],
+        "path": "/Abc",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-alpha-uppercase-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_UPPERCASE"
+              }
+            ]
+          }
+        ],
+        "path": "/ABC",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "ABC"
+        }
+      }
+    },
+    {
+      "id": "the-alpha-uppercase-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_UPPERCASE"
+              }
+            ]
+          }
+        ],
+        "path": "/abc",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-alpha-num-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/abc123",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "abc123"
+        }
+      }
+    },
+    {
+      "id": "the-alpha-num-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/abc-1",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-alpha-num-underscore-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_NUM_UNDERSCORE"
+              }
+            ]
+          }
+        ],
+        "path": "/abc_123",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "abc_123"
+        }
+      }
+    },
+    {
+      "id": "the-alpha-num-underscore-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ALPHA_NUM_UNDERSCORE"
+              }
+            ]
+          }
+        ],
+        "path": "/abc-1",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-slug-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "SLUG"
+              }
+            ]
+          }
+        ],
+        "path": "/My-slug-1",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "My-slug-1"
+        }
+      }
+    },
+    {
+      "id": "the-slug-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "SLUG"
+              }
+            ]
+          }
+        ],
+        "path": "/has_underscore",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-any-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ANY"
+              }
+            ]
+          }
+        ],
+        "path": "/anything-1.x",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "anything-1.x"
+        }
+      }
+    },
+    {
+      "id": "the-uuid-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID"
+              }
+            ]
+          }
+        ],
+        "path": "/66a39476-b630-4b95-8bfb-355f3d4843c5",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "66a39476-b630-4b95-8bfb-355f3d4843c5"
+        }
+      }
+    },
+    {
+      "id": "the-uuid-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID"
+              }
+            ]
+          }
+        ],
+        "path": "/not-a-uuid",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-uuid-v4-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID_V4"
+              }
+            ]
+          }
+        ],
+        "path": "/78cbd961-d07b-4ef9-89a7-b4ec9d1a70f0",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "78cbd961-d07b-4ef9-89a7-b4ec9d1a70f0"
+        }
+      }
+    },
+    {
+      "id": "the-uuid-v4-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID_V4"
+              }
+            ]
+          }
+        ],
+        "path": "/11111111-1111-1111-1111-111111111111",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-ulid-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ULID"
+              }
+            ]
+          }
+        ],
+        "path": "/01KYGBV64MKWPK63CC1QH0VGF7",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "01KYGBV64MKWPK63CC1QH0VGF7"
+        }
+      }
+    },
+    {
+      "id": "the-ulid-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ULID"
+              }
+            ]
+          }
+        ],
+        "path": "/notaulid",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-vlid-v4-regex-matches-a-valid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "VLID_V4"
+              }
+            ]
+          }
+        ],
+        "path": "/04YHJMN6F5XHM497ZW",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "04YHJMN6F5XHM497ZW"
+        }
+      }
+    },
+    {
+      "id": "the-vlid-v4-regex-rejects-an-invalid-value",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "VLID_V4"
+              }
+            ]
+          }
+        ],
+        "path": "/notavlid",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-uuid-regex-matches-uppercase-hex",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID"
+              }
+            ]
+          }
+        ],
+        "path": "/66A39476-B630-4B95-8BFB-355F3D4843C5",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "66A39476-B630-4B95-8BFB-355F3D4843C5"
+        }
+      }
+    },
+    {
+      "id": "the-uuid-v4-regex-rejects-a-value-with-the-wrong-variant",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "UUID_V4"
+              }
+            ]
+          }
+        ],
+        "path": "/78cbd961-d07b-4ef9-09a7-b4ec9d1a70f0",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-ulid-regex-matches-lowercase-characters",
+      "input": {
+        "routes": [
+          {
+            "path": "/{value}",
+            "name": "typed",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ULID"
+              }
+            ]
+          }
+        ],
+        "path": "/01kygbv64mkwpk63cc1qh0vgf7",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "typed",
+        "parameters": {
+          "value": "01kygbv64mkwpk63cc1qh0vgf7"
+        }
+      }
+    },
+    {
+      "id": "the-any-regex-matches-across-segments",
+      "input": {
+        "routes": [
+          {
+            "path": "/files/{value}",
+            "name": "files",
+            "parameters": [
+              {
+                "name": "value",
+                "regex": "ANY"
+              }
+            ]
+          }
+        ],
+        "path": "/files/a/b.txt",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "files",
+        "parameters": {
+          "value": "a/b.txt"
+        }
+      }
+    },
+    {
+      "id": "a-get-only-dynamic-route-matches-get",
+      "input": {
+        "routes": [
+          {
+            "path": "/{name}",
+            "name": "get-only-dynamic",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/foo",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "get-only-dynamic",
+        "parameters": {
+          "name": "foo"
+        }
+      }
+    },
+    {
+      "id": "a-get-only-dynamic-route-matches-any",
+      "input": {
+        "routes": [
+          {
+            "path": "/{name}",
+            "name": "get-only-dynamic",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/foo",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "get-only-dynamic",
+        "parameters": {
+          "name": "foo"
+        }
+      }
+    },
+    {
+      "id": "a-get-only-dynamic-route-does-not-match-post",
+      "input": {
+        "routes": [
+          {
+            "path": "/{name}",
+            "name": "get-only-dynamic",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/foo",
+        "method": "POST"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-get-only-static-route-matches-get",
+      "input": {
+        "routes": [
+          {
+            "path": "/only-get",
+            "name": "get-only-static",
+            "methods": ["GET"]
+          }
+        ],
+        "path": "/only-get",
+        "method": "GET"
+      },
+      "expect": {
+        "name": "get-only-static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-get-only-static-route-does-not-match-post",
+      "input": {
+        "routes": [
+          {
+            "path": "/only-get",
+            "name": "get-only-static",
+            "methods": ["GET"]
+          }
+        ],
+        "path": "/only-get",
+        "method": "POST"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-route-with-the-default-methods-matches-head",
+      "input": {
+        "routes": [
+          {
+            "path": "/default",
+            "name": "default"
+          }
+        ],
+        "path": "/default",
+        "method": "HEAD"
+      },
+      "expect": {
+        "name": "default",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-route-with-the-default-methods-does-not-match-post",
+      "input": {
+        "routes": [
+          {
+            "path": "/default",
+            "name": "default"
+          }
+        ],
+        "path": "/default",
+        "method": "POST"
+      },
+      "expect": null
+    },
+    {
+      "id": "each-method-selects-its-own-route-on-a-shared-static-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/items",
+            "name": "items-list",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/items",
+            "name": "items-create",
+            "methods": ["POST"]
+          }
+        ],
+        "path": "/items",
+        "method": "POST"
+      },
+      "expect": {
+        "name": "items-create",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "each-method-selects-its-own-route-on-a-shared-dynamic-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/items/{id}",
+            "name": "items-show",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/items/{id}",
+            "name": "items-update",
+            "methods": ["PUT"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/items/7",
+        "method": "PUT"
+      },
+      "expect": {
+        "name": "items-update",
+        "parameters": {
+          "id": "7"
+        }
+      }
+    },
+    {
+      "id": "a-trailing-slash-is-removed-before-a-static-match",
+      "input": {
+        "routes": [
+          {
+            "path": "/foo",
+            "name": "foo-static",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "/foo/",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "foo-static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-trailing-slash-is-removed-before-a-dynamic-match",
+      "input": {
+        "routes": [
+          {
+            "path": "/bar/{x}",
+            "name": "bar-dynamic",
+            "parameters": [
+              {
+                "name": "x",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/bar/abc/",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "bar-dynamic",
+        "parameters": {
+          "x": "abc"
+        }
+      }
+    },
+    {
+      "id": "a-missing-leading-slash-is-added-before-a-match",
+      "input": {
+        "routes": [
+          {
+            "path": "/foo",
+            "name": "foo-static",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "foo",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "foo-static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "repeated-outer-slashes-are-removed-before-a-match",
+      "input": {
+        "routes": [
+          {
+            "path": "/foo",
+            "name": "foo-static",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "//foo//",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "foo-static",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "an-inner-double-slash-is-kept",
+      "input": {
+        "routes": [
+          {
+            "path": "/a/b",
+            "name": "a-b",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "/a//b",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "the-path-match-is-case-sensitive",
+      "input": {
+        "routes": [
+          {
+            "path": "/foo",
+            "name": "foo-static",
+            "methods": ["ANY"]
+          }
+        ],
+        "path": "/Foo",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-static-route-takes-precedence-over-a-dynamic-route",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "static-users",
+            "methods": ["ANY"]
+          },
+          {
+            "path": "/{name}",
+            "name": "any-name",
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/users",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "static-users",
+        "parameters": {}
+      }
+    },
+    {
+      "id": "a-path-with-no-static-route-falls-through-to-the-dynamic-route",
+      "input": {
+        "routes": [
+          {
+            "path": "/users",
+            "name": "static-users",
+            "methods": ["ANY"]
+          },
+          {
+            "path": "/{name}",
+            "name": "any-name",
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/other",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "any-name",
+        "parameters": {
+          "name": "other"
+        }
+      }
+    },
+    {
+      "id": "multiple-parameters-are-bound",
+      "input": {
+        "routes": [
+          {
+            "path": "/a/{x}/b/{y}",
+            "name": "multi",
+            "parameters": [
+              {
+                "name": "x",
+                "regex": "NUM"
+              },
+              {
+                "name": "y",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/a/12/b/two",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "multi",
+        "parameters": {
+          "x": "12",
+          "y": "two"
+        }
+      }
+    },
+    {
+      "id": "adjacent-parameters-are-bound",
+      "input": {
+        "routes": [
+          {
+            "path": "/{x}{y}",
+            "name": "adjacent",
+            "parameters": [
+              {
+                "name": "x",
+                "regex": "NUM"
+              },
+              {
+                "name": "y",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/12ab",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "adjacent",
+        "parameters": {
+          "x": "12",
+          "y": "ab"
+        }
+      }
+    },
+    {
+      "id": "a-parameter-before-a-static-segment-is-bound",
+      "input": {
+        "routes": [
+          {
+            "path": "/{name}/edit",
+            "name": "edit",
+            "parameters": [
+              {
+                "name": "name",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/abc/edit",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "edit",
+        "parameters": {
+          "name": "abc"
+        }
+      }
+    },
+    {
+      "id": "two-optional-parameters-with-no-values-stay-null",
+      "input": {
+        "routes": [
+          {
+            "path": "/{a?}/{b?}",
+            "name": "two-optional",
+            "parameters": [
+              {
+                "name": "a",
+                "regex": "ALPHA",
+                "isOptional": true
+              },
+              {
+                "name": "b",
+                "regex": "ALPHA",
+                "isOptional": true
+              }
+            ]
+          }
+        ],
+        "path": "/",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "two-optional",
+        "parameters": {
+          "a": null,
+          "b": null
+        }
+      }
+    },
+    {
+      "id": "two-optional-parameters-bind-the-first-value-only",
+      "input": {
+        "routes": [
+          {
+            "path": "/x/{a?}/{b?}",
+            "name": "two-optional",
+            "parameters": [
+              {
+                "name": "a",
+                "regex": "ALPHA",
+                "isOptional": true
+              },
+              {
+                "name": "b",
+                "regex": "ALPHA",
+                "isOptional": true
+              }
+            ]
+          }
+        ],
+        "path": "/x/abc",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "two-optional",
+        "parameters": {
+          "a": "abc",
+          "b": null
+        }
+      }
+    },
+    {
+      "id": "an-unmatched-optional-parameter-before-a-bound-one-stays-null",
+      "input": {
+        "routes": [
+          {
+            "path": "/x/{a?}/{b}",
+            "name": "gap",
+            "parameters": [
+              {
+                "name": "a",
+                "regex": "ALPHA",
+                "isOptional": true
+              },
+              {
+                "name": "b",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/x/5",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "gap",
+        "parameters": {
+          "a": null,
+          "b": "5"
+        }
+      }
+    },
+    {
+      "id": "an-unmatched-optional-parameter-before-a-bound-one-takes-its-default",
+      "input": {
+        "routes": [
+          {
+            "path": "/x/{a?}/{b}",
+            "name": "gap",
+            "parameters": [
+              {
+                "name": "a",
+                "regex": "ALPHA",
+                "isOptional": true,
+                "default": "dflt"
+              },
+              {
+                "name": "b",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/x/5",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "gap",
+        "parameters": {
+          "a": "dflt",
+          "b": "5"
+        }
+      }
+    },
+    {
+      "id": "a-question-mark-in-the-path-makes-a-required-parameter-optional",
+      "input": {
+        "routes": [
+          {
+            "path": "/opt/{opt?}",
+            "name": "forced-optional",
+            "parameters": [
+              {
+                "name": "opt",
+                "regex": "ALPHA"
+              }
+            ]
+          }
+        ],
+        "path": "/opt",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "forced-optional",
+        "parameters": {
+          "opt": null
+        }
+      }
+    },
+    {
+      "id": "a-non-capturing-parameter-is-not-bound",
+      "input": {
+        "routes": [
+          {
+            "path": "/{nc}",
+            "name": "non-capture",
+            "parameters": [
+              {
+                "name": "nc",
+                "regex": "ALPHA",
+                "shouldCapture": false
+              }
+            ]
+          }
+        ],
+        "path": "/abc",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "non-capture",
+        "parameters": {
+          "nc": null
+        }
+      }
+    },
+    {
+      "id": "a-non-capturing-parameter-still-constrains-the-path",
+      "input": {
+        "routes": [
+          {
+            "path": "/{cap}/{nc}",
+            "name": "mixed-capture",
+            "parameters": [
+              {
+                "name": "cap",
+                "regex": "ALPHA"
+              },
+              {
+                "name": "nc",
+                "regex": "NUM",
+                "shouldCapture": false
+              }
+            ]
+          }
+        ],
+        "path": "/abc/abc",
+        "method": "ANY"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-parameter-name-with-an-underscore-is-bound",
+      "input": {
+        "routes": [
+          {
+            "path": "/users/{user_id}",
+            "name": "user",
+            "parameters": [
+              {
+                "name": "user_id",
+                "regex": "NUM"
+              }
+            ]
+          }
+        ],
+        "path": "/users/42",
+        "method": "ANY"
+      },
+      "expect": {
+        "name": "user",
+        "parameters": {
+          "user_id": "42"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "operation": "http.server.provider.http-server-service-provider.publishers",
+  "returns": "list<string> (binding short names, compared as a set)",
+  "cases": [
+    {
+      "id": "publishers-bind-every-service-of-the-subcomponent",
+      "input": {},
+      "expect": [
+        "HttpServerConfigContract",
+        "RequestHandlerContract",
+        "LogThrowableCaughtMiddleware",
+        "ViewThrowableCaughtMiddleware",
+        "RequestStructMiddleware",
+        "ResponseStructMiddleware",
+        "ViewRouteNotMatchedMiddleware",
+        "CacheResponseMiddleware",
+        "NoCacheResponseMiddleware",
+        "RedirectTrailingSlashMiddleware"
+      ]
+    }
+  ]
+}

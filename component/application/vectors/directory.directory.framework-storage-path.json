@@ -1,0 +1,38 @@
+{
+  "operation": "application.directory.directory.framework-storage-path",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "no-path-returns-the-directory",
+      "input": {
+        "basePath": "/base/path",
+        "path": null
+      },
+      "expect": "/base/path/storage/framework"
+    },
+    {
+      "id": "an-empty-path-returns-the-directory",
+      "input": {
+        "basePath": "/base/path",
+        "path": ""
+      },
+      "expect": "/base/path/storage/framework"
+    },
+    {
+      "id": "a-relative-path-is-joined-with-a-separator",
+      "input": {
+        "basePath": "/base/path",
+        "path": "sub/path"
+      },
+      "expect": "/base/path/storage/framework/sub/path"
+    },
+    {
+      "id": "a-path-with-a-leading-separator-is-joined-as-given",
+      "input": {
+        "basePath": "/base/path",
+        "path": "/sub/path"
+      },
+      "expect": "/base/path/storage/framework/sub/path"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "operation": "cli.routing.data.route.has-provided-option",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-undeclared-option-is-not-provided",
+      "input": {
+        "options": [],
+        "name": "namespace"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-declared-option-with-no-input-is-not-provided",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": []
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-declared-option-with-a-value-is-provided",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": ["db:"]
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-flag-with-no-value-is-provided",
+      "input": {
+        "options": [
+          {
+            "name": "namespace",
+            "options": [""]
+          }
+        ],
+        "name": "namespace"
+      },
+      "expect": true
+    }
+  ]
+}

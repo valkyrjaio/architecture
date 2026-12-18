@@ -1,0 +1,107 @@
+{
+  "operation": "event.collection.listener-collection.set-listeners-for-event",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "set-listeners-for-event-records-each-listener-under-the-event",
+      "input": {
+        "steps": [
+          {
+            "call": "setListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              },
+              {
+                "event": "other-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["listener"]
+          },
+          {
+            "call": "hasListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "hasListenersForEventById",
+            "args": ["other-event"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true,
+        true,
+        [
+          {
+            "name": "listener",
+            "eventId": "plain-event"
+          }
+        ],
+        false
+      ]
+    },
+    {
+      "id": "set-listeners-for-event-replaces-the-listeners-of-the-event",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "old"
+              }
+            ]
+          },
+          {
+            "call": "setListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              },
+              {
+                "event": "plain-event",
+                "name": "new"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "new",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    }
+  ]
+}

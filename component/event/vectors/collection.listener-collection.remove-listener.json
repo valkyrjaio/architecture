@@ -1,0 +1,69 @@
+{
+  "operation": "event.collection.listener-collection.remove-listener",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "remove-listener-removes-the-listener-and-leaves-the-others",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "removeListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "hasListenerById",
+            "args": ["first"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListeners"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        false,
+        [
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    }
+  ]
+}

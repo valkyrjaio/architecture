@@ -1,0 +1,65 @@
+{
+  "operation": "cli.routing.data.route.get-argument-value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "an-undeclared-argument-gives-an-empty-string",
+      "input": {
+        "arguments": [],
+        "name": "namespace"
+      },
+      "expect": ""
+    },
+    {
+      "id": "an-undeclared-argument-gives-the-call-site-default",
+      "input": {
+        "arguments": [],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "a-declared-argument-with-no-input-gives-the-call-site-default",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": []
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    },
+    {
+      "id": "a-provided-value-wins-over-the-call-site-default",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": ["db:"]
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "db:"
+    },
+    {
+      "id": "an-empty-provided-value-gives-the-call-site-default",
+      "input": {
+        "arguments": [
+          {
+            "name": "namespace",
+            "arguments": [""]
+          }
+        ],
+        "name": "namespace",
+        "default": "all"
+      },
+      "expect": "all"
+    }
+  ]
+}

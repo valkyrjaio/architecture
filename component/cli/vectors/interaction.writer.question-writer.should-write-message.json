@@ -1,0 +1,20 @@
+{
+  "operation": "cli.interaction.writer.question-writer.should-write-message",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-question-is-written-by-the-question-writer",
+      "input": {
+        "message": "question"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-plain-message-is-not",
+      "input": {
+        "message": "message"
+      },
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "operation": "container.manager.child-container.is-published",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-published-reads-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "isPublished",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, true]
+    },
+    {
+      "id": "a-child-publish-does-not-reach-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "isPublished",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, true, false]
+    }
+  ]
+}

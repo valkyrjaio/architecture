@@ -1,0 +1,283 @@
+{
+  "operation": "http.routing.dispatcher.router.dispatch",
+  "returns": {
+    "status": "int (the response status code)",
+    "route": "string|null (the name of the route the container holds after the dispatch; null when none matched)",
+    "hasAllowHeader": "boolean (the response has an Allow header)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-matched-route-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "GET",
+        "path": "/"
+      },
+      "expect": {
+        "status": 200,
+        "route": "home"
+      }
+    },
+    {
+      "id": "a-matched-dynamic-route-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "GET",
+        "path": "/users/7"
+      },
+      "expect": {
+        "status": 200,
+        "route": "user"
+      }
+    },
+    {
+      "id": "an-unknown-path-returns-not-found",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "GET",
+        "path": "/missing"
+      },
+      "expect": {
+        "status": 404,
+        "route": null
+      }
+    },
+    {
+      "id": "a-known-path-with-another-method-returns-method-not-allowed",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "POST",
+        "path": "/"
+      },
+      "expect": {
+        "status": 405,
+        "route": null
+      }
+    },
+    {
+      "id": "a-method-not-allowed-response-has-an-allow-header",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "POST",
+        "path": "/"
+      },
+      "expect": {
+        "hasAllowHeader": true
+      }
+    },
+    {
+      "id": "a-percent-encoded-path-is-decoded-before-the-match",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "GET",
+        "path": "/caf%C3%A9"
+      },
+      "expect": {
+        "status": 200,
+        "route": "cafe"
+      }
+    },
+    {
+      "id": "a-plus-sign-in-the-path-is-not-a-space",
+      "input": {
+        "routes": [
+          {
+            "path": "/",
+            "name": "home",
+            "methods": ["GET", "HEAD"]
+          },
+          {
+            "path": "/users/{id}",
+            "name": "user",
+            "methods": ["GET"],
+            "parameters": [
+              {
+                "name": "id",
+                "regex": "NUM"
+              }
+            ]
+          },
+          {
+            "path": "/café",
+            "name": "cafe",
+            "methods": ["GET"]
+          },
+          {
+            "path": "/a+b",
+            "name": "plus",
+            "methods": ["GET"]
+          }
+        ],
+        "method": "GET",
+        "path": "/a+b"
+      },
+      "expect": {
+        "status": 200,
+        "route": "plus"
+      }
+    }
+  ]
+}

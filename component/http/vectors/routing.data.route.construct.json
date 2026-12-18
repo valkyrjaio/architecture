@@ -1,0 +1,57 @@
+{
+  "operation": "http.routing.data.route.construct",
+  "returns": {
+    "path": "string",
+    "name": "string",
+    "methods": "list<string>",
+    "routeMatchedMiddleware": "list<string>",
+    "routeDispatchedMiddleware": "list<string>",
+    "throwableCaughtMiddleware": "list<string>",
+    "sendingResponseMiddleware": "list<string>",
+    "responseSentMiddleware": "list<string>",
+    "hasRequestStruct": "boolean",
+    "hasResponseStruct": "boolean"
+  },
+  "cases": [
+    {
+      "id": "a-route-defaults-to-head-and-get-with-no-middleware-and-no-structs",
+      "input": {
+        "path": "/",
+        "name": "home"
+      },
+      "expect": {
+        "path": "/",
+        "name": "home",
+        "methods": ["HEAD", "GET"],
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "sendingResponseMiddleware": [],
+        "responseSentMiddleware": [],
+        "hasRequestStruct": false,
+        "hasResponseStruct": false
+      }
+    },
+    {
+      "id": "a-dynamic-route-has-the-same-defaults",
+      "input": {
+        "path": "/{id}",
+        "name": "dyn",
+        "parameters": [],
+        "regex": ""
+      },
+      "expect": {
+        "path": "/{id}",
+        "name": "dyn",
+        "methods": ["HEAD", "GET"],
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "sendingResponseMiddleware": [],
+        "responseSentMiddleware": [],
+        "hasRequestStruct": false,
+        "hasResponseStruct": false
+      }
+    }
+  ]
+}

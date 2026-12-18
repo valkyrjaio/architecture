@@ -1,0 +1,53 @@
+{
+  "operation": "cli.routing.data.argument-parameter.get-first-value",
+  "returns": {
+    "isProvided": "bool",
+    "hasFirstValue": "bool",
+    "firstValue": "string",
+    "values": "list<string>"
+  },
+  "cases": [
+    {
+      "id": "no-arguments-give-an-empty-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": []
+      },
+      "expect": {
+        "isProvided": false,
+        "hasFirstValue": false,
+        "firstValue": "",
+        "values": []
+      }
+    },
+    {
+      "id": "the-first-argument-gives-the-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "ARRAY",
+        "arguments": ["a", "b"]
+      },
+      "expect": {
+        "isProvided": true,
+        "hasFirstValue": true,
+        "firstValue": "a",
+        "values": ["a", "b"]
+      }
+    },
+    {
+      "id": "an-empty-argument-is-provided-with-no-first-value",
+      "input": {
+        "mode": "OPTIONAL",
+        "valueMode": "DEFAULT",
+        "arguments": [""]
+      },
+      "expect": {
+        "isProvided": true,
+        "hasFirstValue": false,
+        "firstValue": "",
+        "values": [""]
+      }
+    }
+  ]
+}

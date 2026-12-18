@@ -1,0 +1,24 @@
+{
+  "operation": "event.data.listener.construct",
+  "returns": {
+    "eventId": "string",
+    "name": "string",
+    "sameHandler": "bool (the copy holds the handler it should)",
+    "originalUnchanged": "bool (the listener the call was made on kept every value)"
+  },
+  "cases": [
+    {
+      "id": "a-listener-holds-its-event-id-name-and-handler",
+      "input": {
+        "eventId": "plain-event",
+        "name": "test"
+      },
+      "expect": {
+        "eventId": "plain-event",
+        "name": "test",
+        "sameHandler": true,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

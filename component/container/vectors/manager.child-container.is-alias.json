@@ -1,0 +1,105 @@
+{
+  "operation": "container.manager.child-container.is-alias",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "is-alias-reads-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "isAlias",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "isAlias",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "expect": [null, null, null, true, false]
+    },
+    {
+      "id": "a-child-alias-does-not-reach-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "isAlias",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isAlias",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, true, false]
+    },
+    {
+      "id": "is-alias-is-false-for-an-id-that-names-a-built-in-member",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "isAlias",
+            "args": ["toString"]
+          }
+        ]
+      },
+      "expect": [null, false]
+    }
+  ]
+}

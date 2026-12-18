@@ -1,0 +1,476 @@
+{
+  "operation": "event.collection.listener-collection.add-listener",
+  "returns": "list<step result>, one per step: a has* call gives bool; a call that reads listeners gives list<{name: string, eventId: string}> in order; getEvents gives list<string> in order; getEventsWithListeners gives list<{event: string, listeners: list<{name, eventId}>}> in order; getData gives {events: map<string, list<string>>, listeners: list<string>} with each list in order; every other call gives null",
+  "cases": [
+    {
+      "id": "a-new-collection-is-empty",
+      "input": {
+        "steps": [
+          {
+            "call": "getData"
+          },
+          {
+            "call": "getListeners"
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "getEventsWithListeners"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "events": {},
+          "listeners": []
+        },
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "add-listener-records-the-listener-under-its-name-and-event",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "listener"
+              }
+            ]
+          },
+          {
+            "call": "getData"
+          },
+          {
+            "call": "getListeners"
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "getEventsWithListeners"
+          },
+          {
+            "call": "getListenersForEvent",
+            "args": [
+              {
+                "event": "plain-event"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "events": {
+            "plain-event": ["listener"]
+          },
+          "listeners": ["listener"]
+        },
+        [
+          {
+            "name": "listener",
+            "eventId": "plain-event"
+          }
+        ],
+        ["plain-event"],
+        [
+          {
+            "event": "plain-event",
+            "listeners": [
+              {
+                "name": "listener",
+                "eventId": "plain-event"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "name": "listener",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "listener",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "listeners-keep-the-order-they-were-added-in",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "charlie"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "alpha"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "bravo"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListeners"
+          },
+          {
+            "call": "getData"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        [
+          {
+            "name": "charlie",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "alpha",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "bravo",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "charlie",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "alpha",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "bravo",
+            "eventId": "plain-event"
+          }
+        ],
+        {
+          "events": {
+            "plain-event": ["charlie", "alpha", "bravo"]
+          },
+          "listeners": ["charlie", "alpha", "bravo"]
+        }
+      ]
+    },
+    {
+      "id": "a-name-that-reads-as-an-integer-keeps-its-place",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "charlie"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "1"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "bravo"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListeners"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        [
+          {
+            "name": "charlie",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "1",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "bravo",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "charlie",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "1",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "bravo",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-listener-of-the-same-name-and-event-keeps-its-place",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "third"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        [
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "third",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-removed-listener-added-again-goes-last",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "third"
+              }
+            ]
+          },
+          {
+            "call": "removeListenerById",
+            "args": ["second"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        [
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "third",
+            "eventId": "plain-event"
+          }
+        ],
+        null,
+        [
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "third",
+            "eventId": "plain-event"
+          },
+          {
+            "name": "second",
+            "eventId": "plain-event"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "the-listeners-of-each-event-are-kept-apart",
+      "input": {
+        "steps": [
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "plain-event",
+                "name": "first"
+              }
+            ]
+          },
+          {
+            "call": "addListener",
+            "args": [
+              {
+                "event": "other-event",
+                "name": "second"
+              }
+            ]
+          },
+          {
+            "call": "getEvents"
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["plain-event"]
+          },
+          {
+            "call": "getListenersForEventById",
+            "args": ["other-event"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        ["plain-event", "other-event"],
+        [
+          {
+            "name": "first",
+            "eventId": "plain-event"
+          }
+        ],
+        [
+          {
+            "name": "second",
+            "eventId": "other-event"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "operation": "http.client.provider.http-client-service-provider.publishers",
+  "returns": "list<string> (binding short names, compared as a set)",
+  "cases": [
+    {
+      "id": "publishers-bind-every-service-of-the-subcomponent",
+      "input": {},
+      "expect": [
+        "HttpClientConfigContract",
+        "HttpClientLogConfigContract",
+        "ClientContract",
+        "GuzzleClient",
+        "Client",
+        "LogClient",
+        "NullClient"
+      ]
+    }
+  ]
+}

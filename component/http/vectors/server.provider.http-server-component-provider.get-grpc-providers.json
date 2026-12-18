@@ -1,0 +1,11 @@
+{
+  "operation": "http.server.provider.http-server-component-provider.get-grpc-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "grpc-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "operation": "http.routing.data.route.with-added-path",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-path-is-appended-to-the-root",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "path": "/users"
+      },
+      "expect": "/users"
+    },
+    {
+      "id": "a-path-is-appended-with-one-slash",
+      "input": {
+        "route": {
+          "path": "/api",
+          "name": "r"
+        },
+        "path": "users"
+      },
+      "expect": "/api/users"
+    },
+    {
+      "id": "slashes-on-both-sides-collapse",
+      "input": {
+        "route": {
+          "path": "/api/",
+          "name": "r"
+        },
+        "path": "/users/"
+      },
+      "expect": "/api/users"
+    },
+    {
+      "id": "adding-the-root-keeps-the-path",
+      "input": {
+        "route": {
+          "path": "/api",
+          "name": "r"
+        },
+        "path": "/"
+      },
+      "expect": "/api"
+    },
+    {
+      "id": "adding-a-segment-of-zero-keeps-it",
+      "input": {
+        "route": {
+          "path": "/api",
+          "name": "r"
+        },
+        "path": "0"
+      },
+      "expect": "/api/0"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "operation": "event.data.listener.with-name",
+  "returns": {
+    "eventId": "string",
+    "name": "string",
+    "sameHandler": "bool (the copy holds the handler it should)",
+    "originalUnchanged": "bool (the listener the call was made on kept every value)"
+  },
+  "cases": [
+    {
+      "id": "with-name-returns-a-copy-with-the-new-name",
+      "input": {
+        "eventId": "plain-event",
+        "name": "test",
+        "with": "test2"
+      },
+      "expect": {
+        "eventId": "plain-event",
+        "name": "test2",
+        "sameHandler": true,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

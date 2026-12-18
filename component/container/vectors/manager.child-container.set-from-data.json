@@ -1,0 +1,140 @@
+{
+  "operation": "container.manager.child-container.set-from-data",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "set-from-data-throws-for-a-chain-that-returns-through-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "second": "first"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "set-from-data-accepts-data-with-no-alias-when-a-chain-already-returns",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "second": "first"
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "child",
+            "call": "setFromData",
+            "args": [
+              {
+                "services": {
+                  "service-a": {}
+                }
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "isService",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, true]
+    },
+    {
+      "id": "set-from-data-accepts-an-alias-that-only-reaches-a-chain-it-is-no-part-of",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "second": "first"
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "child",
+            "call": "setFromData",
+            "args": [
+              {
+                "aliases": {
+                  "fourth": "first"
+                }
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliasedId",
+            "args": ["fourth"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "first"]
+    }
+  ]
+}

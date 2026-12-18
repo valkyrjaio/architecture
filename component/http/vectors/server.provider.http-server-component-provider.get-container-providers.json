@@ -1,0 +1,11 @@
+{
+  "operation": "http.server.provider.http-server-component-provider.get-container-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-http-server-service-provider",
+      "input": {},
+      "expect": ["HttpServerServiceProvider"]
+    }
+  ]
+}

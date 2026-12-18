@@ -1,0 +1,21 @@
+{
+  "operation": "application.kernel.child-application.publish-provider-callbacks",
+  "returns": {
+    "calls": "int",
+    "received": "string (\"parent\" or \"child\": the application each callback received)"
+  },
+  "cases": [
+    {
+      "id": "the-parent-runs-the-callbacks-and-each-receives-the-parent",
+      "input": {
+        "parent": {
+          "callbacks": 1
+        }
+      },
+      "expect": {
+        "calls": 1,
+        "received": "parent"
+      }
+    }
+  ]
+}

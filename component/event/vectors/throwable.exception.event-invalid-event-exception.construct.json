@@ -1,0 +1,17 @@
+{
+  "operation": "event.throwable.exception.event-invalid-event-exception.construct",
+  "returns": {
+    "message": "string"
+  },
+  "cases": [
+    {
+      "id": "the-message-names-the-id",
+      "input": {
+        "id": "plain-event"
+      },
+      "expect": {
+        "message": "Service with `plain-event` is not an event"
+      }
+    }
+  ]
+}

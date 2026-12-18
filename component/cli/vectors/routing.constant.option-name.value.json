@@ -1,0 +1,36 @@
+{
+  "operation": "cli.routing.constant.option-name.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "help",
+      "input": "HELP",
+      "expect": "help"
+    },
+    {
+      "id": "version",
+      "input": "VERSION",
+      "expect": "version"
+    },
+    {
+      "id": "quiet",
+      "input": "QUIET",
+      "expect": "quiet"
+    },
+    {
+      "id": "silent",
+      "input": "SILENT",
+      "expect": "silent"
+    },
+    {
+      "id": "no-interaction",
+      "input": "NO_INTERACTION",
+      "expect": "no-interaction"
+    },
+    {
+      "id": "token",
+      "input": "TOKEN",
+      "expect": "token"
+    }
+  ]
+}

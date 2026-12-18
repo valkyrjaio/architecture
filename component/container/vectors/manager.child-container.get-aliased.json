@@ -1,0 +1,1735 @@
+{
+  "operation": "container.manager.child-container.get-aliased",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "get-aliased-resolves-a-parent-alias",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-a"]
+    },
+    {
+      "id": "get-aliased-resolves-a-child-alias",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isAlias",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-a", false]
+    },
+    {
+      "id": "get-aliased-of-an-alias-no-container-holds-throws",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["unknown"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-follows-a-parent-chain",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["second", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["first"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "service-a"]
+    },
+    {
+      "id": "get-aliased-throws-for-a-parent-alias-whose-target-is-unregistered",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-throws-for-a-parent-chain-that-takes-a-hop-and-dead-ends",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "nothing-declares-this"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "get-aliased-reuses-a-parent-instance",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setSingleton",
+            "args": ["singleton-a", "shared"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "shared"]
+    },
+    {
+      "id": "get-aliased-reuses-a-singleton-the-parent-built",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 4]
+          }
+        ]
+      },
+      "expect": [null, null, "singleton-a", null, "singleton-a", true]
+    },
+    {
+      "id": "an-alias-and-its-unbuilt-parent-singleton-give-one-object-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          },
+          {
+            "on": "child",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        "singleton-a",
+        "singleton-a",
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "a-chain-onto-an-unbuilt-parent-singleton-resolves-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["middle", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "middle"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["outer"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["singleton-a"]
+          },
+          {
+            "call": "same",
+            "args": [4, 5]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        "singleton-a",
+        "singleton-a",
+        true,
+        false
+      ]
+    },
+    {
+      "id": "get-aliased-publishes-a-deferred-parent-target-in-the-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "provided", "provided", true, false, false]
+    },
+    {
+      "id": "get-aliased-reuses-a-target-the-parent-already-published",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [2, 4]
+          }
+        ]
+      },
+      "expect": [null, null, "provided", null, "provided", true]
+    },
+    {
+      "id": "get-aliased-delegates-when-the-parent-already-published-the-target",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, "provided", null, null, true, "provided"]
+    },
+    {
+      "id": "get-aliased-stops-where-the-parent-finds-a-singleton",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "middle"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": [
+              "middle",
+              {
+                "builds": "middle-object"
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["middle", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["middle"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, null, "middle-object", false]
+    },
+    {
+      "id": "get-aliased-stops-where-the-parent-finds-a-service",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "middle"]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": [
+              "middle",
+              {
+                "builds": "middle-object"
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["middle", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, null, "middle-object", false]
+    },
+    {
+      "id": "get-aliased-stops-where-the-parent-finds-an-instance",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "middle"]
+          },
+          {
+            "on": "parent",
+            "call": "setSingleton",
+            "args": ["middle", "shared"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["middle", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, null, "shared"]
+    },
+    {
+      "id": "get-aliased-stops-at-a-deferred-hop",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["provided", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          },
+          {
+            "call": "same",
+            "args": [5, 6]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "provided",
+        "provided",
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "get-aliased-walks-past-a-hop-the-parent-published-without-binding-it",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided": []
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "publish",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["provided", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, null, null, "singleton-a", false]
+    },
+    {
+      "id": "get-aliased-walks-a-second-chain-when-a-publisher-registers-nothing",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setFromData",
+            "args": [
+              {
+                "callbacks": {
+                  "provided": []
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["provided", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["outer"]
+          },
+          {
+            "on": "child",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "singleton-a",
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "a-parent-alias-resolves-to-the-child-instance-when-both-hold-an-instance",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setSingleton",
+            "args": ["singleton-a", "scoped"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [1, 5]
+          }
+        ]
+      },
+      "expect": [null, "singleton-a", null, null, null, "scoped", false]
+    },
+    {
+      "id": "a-parent-alias-resolves-to-the-child-instance-when-the-child-holds-the-target",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setSingleton",
+            "args": ["singleton-a", "shared"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setSingleton",
+            "args": ["singleton-a", "scoped"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "scoped", "scoped"]
+    },
+    {
+      "id": "a-parent-alias-resolves-in-the-child-when-only-the-child-holds-the-target",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "singleton-a"]
+    },
+    {
+      "id": "a-parent-alias-resolves-in-the-child-when-only-the-child-binds-the-target",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "singleton-a"]
+    },
+    {
+      "id": "get-aliased-delegates-when-the-snapshot-omits-the-parent-marker",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "singleton-a", "singleton-a", true, true]
+    },
+    {
+      "id": "get-aliased-delegates-when-the-snapshot-omits-the-parent-callback",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "provided"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "provided", true]
+    },
+    {
+      "id": "a-parent-alias-resolves-to-the-child-binding-when-the-child-shadows-it-with-a-singleton",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "service-a",
+              {
+                "builds": "child-object"
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["service-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "child-object", "child-object"]
+    },
+    {
+      "id": "a-parent-alias-reaches-the-child-binding-when-the-parent-never-built-the-singleton",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": [
+              "service-a",
+              {
+                "builds": "child-object"
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "child-object"]
+    },
+    {
+      "id": "a-parent-factory-resolves-its-dependency-in-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": [
+              "service-a",
+              {
+                "runs": [
+                  {
+                    "call": "get",
+                    "args": ["singleton-a"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "service-a", true]
+    },
+    {
+      "id": "get-aliased-answers-a-factory-that-set-its-own-id-while-it-ran",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": [
+              "cyclic",
+              {
+                "runs": [
+                  {
+                    "call": "setSingleton",
+                    "args": ["cyclic", "parent-instance"]
+                  },
+                  {
+                    "call": "get",
+                    "args": ["cyclic-alias"]
+                  }
+                ],
+                "returns": "parent-instance"
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["cyclic-alias", "cyclic"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "cyclic",
+              {
+                "runs": [
+                  {
+                    "call": "setSingleton",
+                    "args": ["cyclic", "child-instance"]
+                  },
+                  {
+                    "call": "get",
+                    "args": ["cyclic-alias"]
+                  }
+                ],
+                "returns": "child-instance"
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["cyclic-alias"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, "child-instance"]
+    },
+    {
+      "id": "get-aliased-holds-the-outer-target-while-a-nested-alias-resolves",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-b", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "runs": [
+                  {
+                    "call": "get",
+                    "args": ["alias-b"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "expect": [null, null, null, null, null, null, "singleton-a"]
+    },
+    {
+      "id": "get-aliased-throws-for-a-chain-a-factory-closes",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["cyclic"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["cyclic-alias", "cyclic"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "cyclic",
+              {
+                "runs": [
+                  {
+                    "call": "get",
+                    "args": ["cyclic-alias"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["cyclic-alias"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "get-aliased-throws-for-a-chain-a-factory-closes-after-a-nested-alias-returned",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-b", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "runs": [
+                  {
+                    "call": "get",
+                    "args": ["alias-b"]
+                  },
+                  {
+                    "call": "get",
+                    "args": ["alias-a"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "get-aliased-throws-when-two-aliases-onto-one-target-close-a-chain",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first-alias", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["second-alias", "singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "bindSingleton",
+            "args": [
+              "singleton-a",
+              {
+                "runs": [
+                  {
+                    "call": "getAliased",
+                    "args": ["second-alias"]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["first-alias"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "get-aliased-throws-for-a-cycle-a-nested-parent-holds",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "middle",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "middle",
+            "call": "bindAlias",
+            "args": ["second", "first"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "middle",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["first"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "get-aliased-throws-for-a-cycle-two-walks-cross",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "setFromData",
+            "args": [
+              {
+                "singletons": ["first", "second"]
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "middle",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "middle",
+            "call": "bindAlias",
+            "args": ["second", "first"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["first", "second"]
+          },
+          {
+            "on": "middle",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["first"]
+          }
+        ]
+      },
+      "throws": "ContainerCyclicAliasException"
+    },
+    {
+      "id": "an-id-that-names-a-built-in-member-is-not-read-from-the-maps-the-walk-consults",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["outer", "toString"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["outer"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "operation": "http.routing.data.route.has-request-method",
+  "returns": "boolean",
+  "cases": [
+    {
+      "id": "a-default-method-is-present",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "method": "GET"
+      },
+      "expect": true
+    },
+    {
+      "id": "another-method-is-absent",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "method": "POST"
+      },
+      "expect": false
+    },
+    {
+      "id": "any-is-not-a-listed-method",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "method": "ANY"
+      },
+      "expect": false
+    }
+  ]
+}

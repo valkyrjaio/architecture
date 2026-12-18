@@ -1,0 +1,191 @@
+{
+  "operation": "container.manager.child-container.has",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "a-child-reads-the-deferred-callbacks-of-its-snapshot",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "isDeferred",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "isDeferred",
+            "args": ["singleton-a"]
+          }
+        ]
+      },
+      "expect": [null, null, true, true, false]
+    },
+    {
+      "id": "a-child-registration-does-not-reach-the-parent",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "has",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, true, false]
+    },
+    {
+      "id": "a-child-built-without-a-snapshot-does-not-report-the-parent-callbacks",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": false
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "isDeferred",
+            "args": ["provided"]
+          },
+          {
+            "on": "child",
+            "call": "has",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, false, false]
+    },
+    {
+      "id": "a-request-scoped-instance-stays-out-of-the-parent-and-the-next-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "setSingleton",
+            "args": ["scoped", "scoped"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["scoped"]
+          },
+          {
+            "on": "parent",
+            "call": "has",
+            "args": ["scoped"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "next",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "next",
+            "call": "has",
+            "args": ["scoped"]
+          }
+        ]
+      },
+      "expect": [null, null, "scoped", false, null, false]
+    }
+  ]
+}

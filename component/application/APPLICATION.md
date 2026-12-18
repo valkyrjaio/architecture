@@ -60,6 +60,8 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                         |
 | `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                  |
 | `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                  |
+| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                            |
+| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist         |
 
 **The application class carries the framework's own name**, not `Application`.
 The contract is `ApplicationContract`, so the class needs a name of its own, and
@@ -96,12 +98,12 @@ rather than listing components itself.
 
 ### Order
 
-| In                          | The order is                                      |
-| --------------------------- | ------------------------------------------------- |
-| the config contracts        | the application's own, then one per protocol      |
-| the entry points            | the abstract, the protocols, then the runtimes    |
-| a provider's component list | the components it depends on, in dependency order |
-| the throwables              | the contract, then the two bases                  |
+| In                          | The order is                                        |
+| --------------------------- | --------------------------------------------------- |
+| the config contracts        | the application's own, then one per protocol        |
+| the entry points            | the abstract, the protocols, then the runtimes      |
+| a provider's component list | the components it depends on, in dependency order   |
+| the throwables              | the contract, the two bases, then the concrete ones |
 
 ---
 
@@ -127,8 +129,10 @@ before it. Order the list by what depends on what, because that order is the onl
 control over precedence: a later provider's binding for the same id replaces an
 earlier one's.
 
-The walk keeps a record of where it has been, so a provider reachable from two
-parents registers once and a cycle terminates.
+A provider named twice registers twice. A provider that is reachable from two
+parents registers under each parent, and the later registration replaces the
+earlier one. A cycle throws `ApplicationProviderCycleException`, so break the
+cycle in the provider lists.
 
 ### Point a runtime at an entry
 
@@ -161,8 +165,8 @@ The base config declares the application's identity and environment:
 | `version`       | the application's own version                       |
 | `environment`   | which environment this is                           |
 | `debugMode`     | whether the application reports detail on a failure |
-| `timezone`      | the default timezone                                |
-| `key`           | the application secret                              |
+| `timezone`      | the default timezone, as a valid timezone id        |
+| `key`           | the application secret, with no default             |
 | `namespace`     | the application's own source namespace              |
 | `dir`           | the application's source directory                  |
 | `dataPath`      | where the generated data classes are written        |
@@ -174,6 +178,15 @@ The application's own **name** is also configured, and which contract carries it
 varies: a port holds it on the base config, or on the config of the protocol that
 prints it. The name is read where an identity is shown, so either placement
 works, and nothing else reads it.
+
+**An invalid `timezone` id throws.** The application throws
+`ApplicationInvalidTimezoneIdException` when it sets the default timezone from an
+id that does not exist. A port does not fall back to another timezone, and it does
+not set the invalid id.
+
+**`key` has no default.** A default key is a published key, so the application
+supplies the key. The config does not check the key. The Crypt component throws
+when it runs with no key ([`CRYPT.md`](../crypt/CRYPT.md)).
 
 **`providers` replaces rather than extends.** A config that declares the list
 declares the whole list. A port does not merge an application's list into a
@@ -205,10 +218,20 @@ The framework walks that tree from the config, depth first and post-order: a
 provider's whole dependency subtree registers before the provider itself, so
 anything a provider depends on is already registered when it runs.
 
-**The walk keeps a record of the providers it has already visited and passes over
-a repeat.** So a provider reachable from two parents registers once, and a cycle
-terminates rather than recursing without end. The build tool's walk keeps the same
-record, which is what makes the cached and uncached paths agree.
+**The walk registers a provider each time the tree names it, and it never
+dedupes.** A provider named twice in one list registers twice. A provider that two
+parents name registers under each parent. The order of registration is the order
+of the tree, so a later registration replaces an earlier one, the same as for
+middleware. The build tool's walk does the same, which is what makes the cached
+and uncached paths agree.
+
+**A cycle throws `ApplicationProviderCycleException`.** A cycle is a provider that
+names itself, directly or through its dependencies. The walk tracks only the
+providers on the current path from the config to the provider it walks, and it
+compares them by class, because a provider list constructs a new instance each
+time it runs. It never
+removes a provider and never changes the order. A provider that repeats outside
+the current path is a repeat, not a cycle.
 
 **The config's order decides precedence among siblings**, and the post-order walk
 decides the rest: a provider's dependencies register before it, whatever order the

@@ -1,0 +1,70 @@
+{
+  "operation": "http.server.middleware.route-matched.request-struct-middleware.route-matched",
+  "returns": {
+    "passed": "boolean (the result is the route)",
+    "status": "int|null (the response status when the result is a response)"
+  },
+  "cases": [
+    {
+      "id": "a-route-with-no-request-struct-passes",
+      "input": {
+        "struct": null,
+        "query": {
+          "anything": [
+            "x"
+          ]
+        }
+      },
+      "expect": {
+        "passed": true,
+        "status": null
+      }
+    },
+    {
+      "id": "a-valid-request-passes",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            "a"
+          ],
+          "second": [
+            "2"
+          ],
+          "third": [
+            "c"
+          ]
+        }
+      },
+      "expect": {
+        "passed": true,
+        "status": null
+      }
+    },
+    {
+      "id": "a-request-that-fails-a-rule-is-a-bad-request",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "query": {
+          "first": [
+            ""
+          ],
+          "second": [
+            "2"
+          ],
+          "third": [
+            "c"
+          ]
+        }
+      },
+      "expect": {
+        "passed": false,
+        "status": 400
+      }
+    }
+  ]
+}

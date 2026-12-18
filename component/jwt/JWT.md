@@ -122,9 +122,9 @@ for has no keys of its own to read. It uses the application config's `key` for
 both signing and verifying
 ([`APPLICATION.md`](../application/APPLICATION.md)).
 
-Warning: a config that names such an algorithm and sets no keys signs, and
-reports nothing. The application secret ships as a placeholder that every
-installation carries, so the token is signed with a value an attacker knows.
+A config that names such an algorithm and sets no keys signs with the
+application `key`. The application `key` has no default, so set it to a secret
+of the application's own.
 
 ### Order
 

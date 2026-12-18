@@ -1,0 +1,68 @@
+{
+  "operation": "cli.interaction.message.answer.is-valid-response",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-default-response-is-valid",
+      "input": {
+        "defaultResponse": "no"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-allowed-response-is-valid",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"],
+        "userResponse": "yes"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-response-that-is-not-allowed-is-not-valid",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"],
+        "userResponse": "maybe"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-match-is-case-sensitive",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"],
+        "userResponse": "YES"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-validation-callable-that-accepts-makes-any-response-valid",
+      "input": {
+        "defaultResponse": "no",
+        "userResponse": "maybe",
+        "validationAccepts": true
+      },
+      "expect": true
+    },
+    {
+      "id": "a-validation-callable-that-rejects-leaves-an-allowed-response-valid",
+      "input": {
+        "defaultResponse": "no",
+        "allowedResponses": ["yes"],
+        "userResponse": "yes",
+        "validationAccepts": false
+      },
+      "expect": true
+    },
+    {
+      "id": "a-validation-callable-that-rejects-keeps-an-other-response-invalid",
+      "input": {
+        "defaultResponse": "no",
+        "userResponse": "maybe",
+        "validationAccepts": false
+      },
+      "expect": false
+    }
+  ]
+}

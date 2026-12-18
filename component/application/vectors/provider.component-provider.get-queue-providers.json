@@ -1,0 +1,34 @@
+{
+  "operation": "application.provider.component-provider.get-queue-providers",
+  "returns": "list<string> (provider ids)",
+  "cases": [
+    {
+      "id": "the-application-aggregator-adds-none",
+      "input": {
+        "provider": "application"
+      },
+      "expect": []
+    },
+    {
+      "id": "the-http-application-aggregator-adds-none",
+      "input": {
+        "provider": "http-application"
+      },
+      "expect": []
+    },
+    {
+      "id": "the-cli-application-aggregator-adds-none",
+      "input": {
+        "provider": "cli-application"
+      },
+      "expect": []
+    },
+    {
+      "id": "the-cli-with-http-application-aggregator-adds-none",
+      "input": {
+        "provider": "cli-with-http-application"
+      },
+      "expect": []
+    }
+  ]
+}

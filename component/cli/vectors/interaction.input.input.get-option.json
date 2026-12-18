@@ -1,0 +1,130 @@
+{
+  "operation": "cli.interaction.input.input.get-option",
+  "returns": "list<{name: string, value: string, type: OptionType case name}>",
+  "cases": [
+    {
+      "id": "returns-the-option-with-the-name",
+      "input": {
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "verbose"
+      },
+      "expect": [
+        {
+          "name": "verbose",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "returns-an-empty-list-for-a-missing-name",
+      "input": {
+        "options": [
+          {
+            "name": "verbose",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "missing"
+      },
+      "expect": []
+    },
+    {
+      "id": "returns-every-option-with-the-name-in-order",
+      "input": {
+        "options": [
+          {
+            "name": "tag",
+            "value": "a",
+            "type": "LONG"
+          },
+          {
+            "name": "other",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "tag",
+            "value": "b",
+            "type": "LONG"
+          }
+        ],
+        "name": "tag"
+      },
+      "expect": [
+        {
+          "name": "tag",
+          "value": "a",
+          "type": "LONG"
+        },
+        {
+          "name": "tag",
+          "value": "b",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "returns-a-list-when-the-match-is-not-first",
+      "input": {
+        "options": [
+          {
+            "name": "a",
+            "value": "",
+            "type": "LONG"
+          },
+          {
+            "name": "b",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "b"
+      },
+      "expect": [
+        {
+          "name": "b",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    },
+    {
+      "id": "matches-the-name-and-not-the-type",
+      "input": {
+        "options": [
+          {
+            "name": "v",
+            "value": "",
+            "type": "SHORT"
+          },
+          {
+            "name": "v",
+            "value": "",
+            "type": "LONG"
+          }
+        ],
+        "name": "v"
+      },
+      "expect": [
+        {
+          "name": "v",
+          "value": "",
+          "type": "SHORT"
+        },
+        {
+          "name": "v",
+          "value": "",
+          "type": "LONG"
+        }
+      ]
+    }
+  ]
+}

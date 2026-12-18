@@ -1,0 +1,15 @@
+{
+  "operation": "application.kernel.child-application.get-debug-mode",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-child-answers-with-the-parent-debug-mode",
+      "input": {
+        "parent": {
+          "debugMode": true
+        }
+      },
+      "expect": true
+    }
+  ]
+}

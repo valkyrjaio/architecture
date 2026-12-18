@@ -1,0 +1,13 @@
+{
+  "operation": "application.kernel.valkyrja.get-version",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-configured-version-is-returned",
+      "input": {
+        "version": "9.9.9"
+      },
+      "expect": "9.9.9"
+    }
+  ]
+}

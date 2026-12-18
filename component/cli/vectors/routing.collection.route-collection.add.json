@@ -1,0 +1,23 @@
+{
+  "operation": "cli.routing.collection.route-collection.add",
+  "returns": "string: getDescription of the route that get returns for the name",
+  "cases": [
+    {
+      "id": "a-route-added-again-under-the-same-name-replaces-the-first",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "first"
+          },
+          {
+            "name": "a",
+            "description": "second"
+          }
+        ],
+        "name": "a"
+      },
+      "expect": "second"
+    }
+  ]
+}

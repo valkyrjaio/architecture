@@ -1,0 +1,104 @@
+{
+  "operation": "http.middleware.handler.throwable-caught-handler.throwable-caught",
+  "returns": {
+    "ran": "list<string> (the fixture names, in the order they ran)",
+    "shortCircuited": "boolean (a middleware returned its own result without calling the handler; for request-received and route-matched this means the result is a response)"
+  },
+  "cases": [
+    {
+      "id": "no-middleware-passes-the-input-through",
+      "input": {
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "ran": [],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "constructor-middleware-runs-in-order",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"],
+        "added": []
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-constructor-middleware",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture"],
+        "added": [["SecondMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "SecondMiddlewareFixture"],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "each-add-appends-in-order",
+      "input": {
+        "middleware": [],
+        "added": [["SecondMiddlewareFixture"], ["FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["SecondMiddlewareFixture", "FirstMiddlewareFixture"],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "a-middleware-added-twice-runs-twice",
+      "input": {
+        "middleware": ["FirstMiddlewareFixture"],
+        "added": [["FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "FirstMiddlewareFixture"],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "a-middleware-listed-twice-in-one-add-runs-twice",
+      "input": {
+        "middleware": [],
+        "added": [["FirstMiddlewareFixture", "FirstMiddlewareFixture"]]
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "FirstMiddlewareFixture"],
+        "shortCircuited": false
+      }
+    },
+    {
+      "id": "a-short-circuit-stops-the-chain",
+      "input": {
+        "middleware": [
+          "ShortCircuitMiddlewareFixture",
+          "FirstMiddlewareFixture"
+        ],
+        "added": []
+      },
+      "expect": {
+        "ran": ["ShortCircuitMiddlewareFixture"],
+        "shortCircuited": true
+      }
+    },
+    {
+      "id": "a-short-circuit-after-a-middleware-stops-the-rest",
+      "input": {
+        "middleware": [
+          "FirstMiddlewareFixture",
+          "ShortCircuitMiddlewareFixture",
+          "SecondMiddlewareFixture"
+        ],
+        "added": []
+      },
+      "expect": {
+        "ran": ["FirstMiddlewareFixture", "ShortCircuitMiddlewareFixture"],
+        "shortCircuited": true
+      }
+    }
+  ]
+}

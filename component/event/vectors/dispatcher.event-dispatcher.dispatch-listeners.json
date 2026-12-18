@@ -1,0 +1,96 @@
+{
+  "operation": "event.dispatcher.event-dispatcher.dispatch-listeners",
+  "returns": {
+    "sameEvent": "bool (the call returned the event it was given)",
+    "dispatches": "list<mixed>|null (what the event collected, in order; null for an event that collects nothing)"
+  },
+  "cases": [
+    {
+      "id": "dispatch-listeners-runs-the-given-listeners-and-not-the-collection",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [
+          {
+            "event": "collectable-event",
+            "name": "held",
+            "returns": "held"
+          }
+        ],
+        "given": [
+          {
+            "event": "collectable-event",
+            "name": "first",
+            "returns": "one"
+          },
+          {
+            "event": "collectable-event",
+            "name": "second",
+            "returns": "two"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["one", "two"]
+      }
+    },
+    {
+      "id": "dispatch-listeners-runs-a-given-listener-of-another-event",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [],
+        "given": [
+          {
+            "event": "other-event",
+            "name": "first",
+            "returns": "one"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["one"]
+      }
+    },
+    {
+      "id": "dispatch-listeners-with-no-listener-returns-the-event",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [],
+        "given": []
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": []
+      }
+    },
+    {
+      "id": "dispatch-listeners-stops-a-stopped-event-after-the-first-listener",
+      "input": {
+        "event": "stoppable-event",
+        "listeners": [],
+        "given": [
+          {
+            "event": "stoppable-event",
+            "name": "first",
+            "returns": "one"
+          },
+          {
+            "event": "stoppable-event",
+            "name": "second",
+            "returns": "two"
+          },
+          {
+            "event": "stoppable-event",
+            "name": "third",
+            "returns": "three"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["one"]
+      }
+    }
+  ]
+}

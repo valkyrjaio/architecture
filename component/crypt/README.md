@@ -122,7 +122,8 @@ would pass against an unencrypted value.
 | `<cipher>Key` | the key the adapter uses | none    |
 
 The key has no default. A cipher with a default key is a cipher with a published
-key, so the application sets it or the adapter raises.
+key, so the application sets it. An adapter that runs with an empty or unset key
+throws `CryptMissingKeyException`.
 
 ```text
 class Config implements ConfigContract, CryptConfigContract, CryptSodiumConfigContract {

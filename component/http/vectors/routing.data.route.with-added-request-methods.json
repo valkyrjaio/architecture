@@ -1,0 +1,28 @@
+{
+  "operation": "http.routing.data.route.with-added-request-methods",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "a-new-method-is-appended",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "methods": ["POST"]
+      },
+      "expect": ["HEAD", "GET", "POST"]
+    },
+    {
+      "id": "an-existing-method-is-not-added-again",
+      "input": {
+        "route": {
+          "path": "/",
+          "name": "r"
+        },
+        "methods": ["GET", "POST"]
+      },
+      "expect": ["HEAD", "GET", "POST"]
+    }
+  ]
+}

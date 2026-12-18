@@ -1,0 +1,17 @@
+{
+  "operation": "container.throwable.exception.container-invalid-reference-exception.construct",
+  "returns": {
+    "message": "string"
+  },
+  "cases": [
+    {
+      "id": "the-message-names-the-id",
+      "input": {
+        "id": "service-a"
+      },
+      "expect": {
+        "message": "Service with `service-a` not found"
+      }
+    }
+  ]
+}

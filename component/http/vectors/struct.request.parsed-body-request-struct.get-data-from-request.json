@@ -1,0 +1,59 @@
+{
+  "operation": "http.struct.request.parsed-body-request-struct.get-data-from-request",
+  "returns": "map<string, mixed> (only the declared fields)",
+  "cases": [
+    {
+      "id": "only-the-declared-fields-are-returned",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedBody": {
+          "first": [
+            "a"
+          ],
+          "second": [
+            "b"
+          ],
+          "third": [
+            "c"
+          ],
+          "fourth": [
+            "d"
+          ]
+        }
+      },
+      "expect": {
+        "first": "a",
+        "second": "b",
+        "third": "c"
+      }
+    },
+    {
+      "id": "a-missing-field-is-left-out",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedBody": {
+          "first": [
+            "a"
+          ]
+        }
+      },
+      "expect": {
+        "first": "a"
+      }
+    },
+    {
+      "id": "no-data-gives-an-empty-map",
+      "input": {
+        "struct": {
+          "fixture": "struct/request-struct.json"
+        },
+        "parsedBody": {}
+      },
+      "expect": {}
+    }
+  ]
+}

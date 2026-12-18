@@ -1,0 +1,149 @@
+{
+  "operation": "container.manager.container.register",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "register-records-each-publisher-as-deferred-and-runs-none",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ],
+                  "provided-secondary": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided-secondary"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["provided"]
+          },
+          {
+            "call": "isDeferred",
+            "args": ["provided-secondary"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided-secondary"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          },
+          {
+            "call": "has",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, true, true, false, false, false, true]
+    },
+    {
+      "id": "registering-the-same-provider-twice-runs-no-publisher",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "call": "isPublished",
+            "args": ["provided"]
+          },
+          {
+            "call": "isSingletonInstance",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [null, null, false, false]
+    },
+    {
+      "id": "register-throws-for-a-publisher-that-cannot-be-called",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidPublishCallbackException"
+    },
+    {
+      "id": "a-publisher-that-registers-nothing-leaves-the-id-unresolvable",
+      "input": {
+        "steps": [
+          {
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": []
+                }
+              }
+            ]
+          },
+          {
+            "call": "has",
+            "args": ["provided"]
+          },
+          {
+            "call": "get",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "throws": "ContainerInvalidReferenceException"
+    }
+  ]
+}

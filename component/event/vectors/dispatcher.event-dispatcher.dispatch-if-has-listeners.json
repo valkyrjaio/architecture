@@ -1,0 +1,54 @@
+{
+  "operation": "event.dispatcher.event-dispatcher.dispatch-if-has-listeners",
+  "returns": {
+    "sameEvent": "bool (the call returned the event it was given)",
+    "dispatches": "list<mixed>|null (what the event collected, in order; null for an event that collects nothing)"
+  },
+  "cases": [
+    {
+      "id": "dispatch-if-has-listeners-skips-an-event-with-no-listeners",
+      "input": {
+        "event": "collectable-event",
+        "listeners": []
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": []
+      }
+    },
+    {
+      "id": "dispatch-if-has-listeners-skips-an-event-that-only-another-event-has-listeners-for",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [
+          {
+            "event": "other-event",
+            "name": "listener",
+            "returns": "other"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": []
+      }
+    },
+    {
+      "id": "dispatch-if-has-listeners-dispatches-an-event-with-listeners",
+      "input": {
+        "event": "collectable-event",
+        "listeners": [
+          {
+            "event": "collectable-event",
+            "name": "listener",
+            "returns": "test"
+          }
+        ]
+      },
+      "expect": {
+        "sameEvent": true,
+        "dispatches": ["test"]
+      }
+    }
+  ]
+}

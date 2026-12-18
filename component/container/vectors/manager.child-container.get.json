@@ -1,0 +1,222 @@
+{
+  "operation": "container.manager.child-container.get",
+  "returns": "list<step result>, one per step: a resolve gives the label of the object it returned; an is*/has call gives bool; getAliasedId gives string|null; getData gives {aliases: map<string,string>, callbacks: list<string>, services: list<string>, singletons: list<string>} with each list sorted; same gives bool; every other call gives null; a step with catches gives the canonical name of the throwable it caught, or null",
+  "cases": [
+    {
+      "id": "child-operations-leave-the-parent-unchanged",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "register",
+            "args": [
+              {
+                "publishers": {
+                  "provided": [
+                    {
+                      "call": "setSingleton",
+                      "args": ["provided"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "getData"
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getService",
+            "args": ["service-a"]
+          },
+          {
+            "on": "child",
+            "call": "getAliased",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "getSingleton",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["provided"]
+          },
+          {
+            "on": "parent",
+            "call": "getData"
+          },
+          {
+            "on": "parent",
+            "call": "isSingletonInstance",
+            "args": ["singleton-a"]
+          },
+          {
+            "on": "parent",
+            "call": "isPublished",
+            "args": ["provided"]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "aliases": {
+            "alias-a": "service-a"
+          },
+          "callbacks": ["provided"],
+          "services": ["service-a", "singleton-a"],
+          "singletons": ["singleton-a"]
+        },
+        "service-a",
+        "service-a",
+        "service-a",
+        "singleton-a",
+        "provided",
+        {
+          "aliases": {
+            "alias-a": "service-a"
+          },
+          "callbacks": ["provided"],
+          "services": ["service-a", "singleton-a"],
+          "singletons": ["singleton-a"]
+        },
+        false,
+        false
+      ]
+    },
+    {
+      "id": "a-plain-parent-binding-builds-a-new-object-for-each-child",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "first",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "second",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "first",
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "on": "second",
+            "call": "get",
+            "args": ["service-a"]
+          },
+          {
+            "call": "same",
+            "args": [3, 4]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-a", "service-a", false]
+    },
+    {
+      "id": "a-child-resolves-a-parent-alias-and-then-its-own",
+      "input": {
+        "steps": [
+          {
+            "on": "parent",
+            "call": "bind",
+            "args": ["service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "bindAlias",
+            "args": ["alias-a", "service-a"]
+          },
+          {
+            "on": "parent",
+            "call": "createChild",
+            "args": [
+              "child",
+              {
+                "snapshot": true
+              }
+            ]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["alias-a"]
+          },
+          {
+            "on": "child",
+            "call": "bind",
+            "args": ["service-b"]
+          },
+          {
+            "on": "child",
+            "call": "bindAlias",
+            "args": ["alias-b", "service-b"]
+          },
+          {
+            "on": "child",
+            "call": "get",
+            "args": ["alias-b"]
+          }
+        ]
+      },
+      "expect": [null, null, null, "service-a", null, null, "service-b"]
+    }
+  ]
+}
