@@ -309,8 +309,9 @@ Http/Application/Entry/
 └── FrankenPhp/FrankenPhpApp
 ```
 
-Grpc, Queue and Cli each have the same `Application/Entry/` tree, and a
-protocol added later takes it too. Java spells the tree
+Grpc and Queue each have the same `Application/Entry/` tree, and a protocol
+added later takes it too. Cli has only `Entry/App`, because a Cli process runs
+one command and exits. Java spells the tree
 `http.application.entry.netty.NettyApp` and
 `http.application.entry.jetty.JettyApp`, over an
 `http.application.entry.abstract_.WorkerApp`.
