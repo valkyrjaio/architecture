@@ -103,12 +103,19 @@ public interface ComponentProviderContract {
     List<ServiceProviderContract> getContainerProviders(ApplicationContract app);
 
     List<ListenerProviderContract> getEventProviders(ApplicationContract app);
+}
 
-    List<CliRouteProviderContract> getCliProviders(ApplicationContract app);
-
+// package io.valkyrja.http.application.provider.contract
+public interface ComponentProviderContract
+        extends io.valkyrja.application.provider.contract.ComponentProviderContract {
     List<HttpRouteProviderContract> getHttpProviders(ApplicationContract app);
 }
 ```
+
+The `ComponentProviderContract` in the `application.provider.contract` package of
+Cli, Grpc and Queue has the same shape, and each adds the getter for its
+protocol. The fully qualified name tells the shared contract apart. A component implements only the protocol contracts for which
+it returns routes.
 
 ### ServiceProviderContract
 

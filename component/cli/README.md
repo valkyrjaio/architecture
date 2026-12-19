@@ -84,18 +84,11 @@ class AppCliRouteProvider implements CliRouteProviderContract {
 The list is a literal with no conditional logic. The build tool reads it as
 written rather than running it.
 
-A component provider returns the route providers from `getCliProviders`, and
-the application's CLI config lists the component providers
-([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
-
-```text
-class AppComponentProvider implements ComponentProviderContract {
-
-    getCliProviders(app) {
-        return [new AppCliRouteProvider()]
-    }
-}
-```
+A component provider implements Cli's `ComponentProviderContract` and returns
+the route providers from `getCliProviders`. The application's CLI config lists
+the component providers.
+[The component provider](application/README.md#the-component-provider) shows
+the contract and an example.
 
 ### Declaring on the method that runs the command
 
@@ -713,7 +706,13 @@ The first two rewrite the invocation. An input that carries `--help` becomes a
 `help` command print the same thing. The other three set the run's flags.
 
 Another component ships commands of its own through the same route-provider
-contract. Http routing ships one that lists the application's routes.
+contract.
+
+### Reading another protocol
+
+A command that reads another protocol, such as `http:list`, comes from a Cli
+subcomponent that your application adds on purpose. Nothing registers it by
+default. [Cli Http](http/README.md) covers the HTTP commands.
 
 ## Middleware
 
@@ -825,37 +824,17 @@ register your middleware the same way you register a command class.
 The component reads the application's CLI config, the interaction config, and
 one config contract per renameable built-in.
 
-Your application has one config class. Where it implements one of these
-contracts, the component's provider binds your class. Where it does not, the
-provider binds the component's own default. So implementing a contract is how
-you override, and implementing nothing leaves every default in place.
+Your application has one config class. Where it implements the interaction
+contract or a built-in's contract, the component's provider binds your class.
+Where it does not, the provider binds the component's own default. So
+implementing one of those contracts is how you override, and implementing
+nothing leaves every default in place. The Cli entry binds the CLI config.
 
 ### The CLI config
 
-| Property                    | Holds                                            | Default                                      |
-| --------------------------- | ------------------------------------------------ | -------------------------------------------- |
-| `defaultCommandName`        | the command that runs where the input names none | `list`                                       |
-| `inputReceivedMiddleware`   | the middleware scheduled at stage 1              | the help, version and interaction middleware |
-| `routeMatchedMiddleware`    | the middleware scheduled at stage 2              | none                                         |
-| `routeNotMatchedMiddleware` | the middleware scheduled at stage 3              | the typo middleware                          |
-| `routeDispatchedMiddleware` | the middleware scheduled at stage 4              | none                                         |
-| `throwableCaughtMiddleware` | the middleware scheduled at stage 5              | the log and output middleware                |
-| `processExitingMiddleware`  | the middleware scheduled at stage 7              | none                                         |
-
-A list you pass replaces the default, so name the defaults you keep.
-
-```text
-class Config implements ConfigContract, CliConfigContract {
-    defaultCommandName = "list"
-
-    inputReceivedMiddleware = [
-        CheckForHelpOptionsMiddleware,
-        CheckForVersionOptionsMiddleware,
-        CheckGlobalInteractionOptionsMiddleware,
-        MaintenanceModeMiddleware,
-    ]
-}
-```
+`CliConfigContract` lives in the `Application` subcomponent, and
+[Writing the CLI config](application/README.md#writing-the-cli-config)
+documents it.
 
 ### The interaction config
 
@@ -903,7 +882,10 @@ renameable.
 
 ## Service registration
 
-Each of the component's four areas carries a provider of its own.
+Each of the four areas below carries a provider of its own. The `Application`
+subcomponent has no service provider, because the Cli entry binds the
+application and its config. The `Http` subcomponent lists its own bindings in
+[its README](http/README.md#service-registration).
 
 ### Interaction
 

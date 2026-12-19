@@ -29,14 +29,15 @@ the only place a library is named.
 
 ## Hierarchy
 
-| Subcomponent | Holds                                                   |
-| ------------ | ------------------------------------------------------- |
-| `Message`    | the call, the response, and every value type they carry |
-| `Routing`    | route data, collection, matching, and dispatch          |
-| `Middleware` | the stage contracts and the stage handlers              |
-| `Server`     | the service handler, and the transport adapter          |
-| `Support`    | helpers shared across the component                     |
-| `Throwable`  | the component's throwable contract and its exceptions   |
+| Subcomponent  | Holds                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `Message`     | the call, the response, and every value type they carry                                   |
+| `Routing`     | route data, collection, matching, and dispatch                                            |
+| `Middleware`  | the stage contracts and the stage handlers                                                |
+| `Server`      | the service handler, and the transport adapter                                            |
+| `Support`     | helpers shared across the component                                                       |
+| `Throwable`   | the component's throwable contract and its exceptions                                     |
+| `Application` | the gRPC application, its entry points, its component provider and its application config |
 
 `Message` divides into `Call`, `Response`, `Status`, `Metadata`, `Deadline`,
 `Cancellation`, `Peer` and `Stream`. Each is a value type with its own contract.
@@ -45,14 +46,18 @@ the only place a library is named.
 
 ## Structure
 
-The component is the four areas every protocol has.
+The component is the five areas every protocol has.
 
-| Area          | Holds                                                     |
-| ------------- | --------------------------------------------------------- |
-| `Message/`    | the call, and everything that travels with it             |
-| `Routing/`    | the methods, and what turns a call into one               |
-| `Server/`     | the handler that runs a call end to end, and the adapters |
-| `Middleware/` | one contract per pipeline stage, and the handlers         |
+| Area           | Holds                                                                         |
+| -------------- | ----------------------------------------------------------------------------- |
+| `Message/`     | the call, and everything that travels with it                                 |
+| `Routing/`     | the methods, and what turns a call into one                                   |
+| `Server/`      | the handler that runs a call end to end, and the adapters                     |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                             |
+| `Application/` | the gRPC application, its entry points, its component provider and its config |
+
+`Application` takes the shape that every protocol's application takes
+([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
 
 ### `Message/`
 

@@ -26,13 +26,15 @@ collection and the same dispatch.
 
 ## Hierarchy
 
-| Subcomponent  | Holds                                                         |
-| ------------- | ------------------------------------------------------------- |
-| `Interaction` | the input, the output, and everything a person reads or types |
-| `Routing`     | route data, collection, matching, and dispatch                |
-| `Middleware`  | the stage contracts and the stage handlers                    |
-| `Server`      | the input handler, and the built-in commands                  |
-| `Throwable`   | the component's throwable contract and its exceptions         |
+| Subcomponent  | Holds                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `Interaction` | the input, the output, and everything a person reads or types                           |
+| `Routing`     | route data, collection, matching, and dispatch                                          |
+| `Middleware`  | the stage contracts and the stage handlers                                              |
+| `Server`      | the input handler, and the built-in commands                                            |
+| `Throwable`   | the component's throwable contract and its exceptions                                   |
+| `Application` | the CLI application, its entry point, its component provider and its application config |
+| `Http`        | the opt-in commands that read an HTTP application                                       |
 
 `Interaction` is Cli's name for what Http calls `Message`. The unit of work is a
 conversation rather than a message, so the subcomponent is named for that.
@@ -41,14 +43,21 @@ conversation rather than a message, so the subcomponent is named for that.
 
 ## Structure
 
-The component is four areas.
+The component is six areas.
 
-| Area           | Holds                                                          |
-| -------------- | -------------------------------------------------------------- |
-| `Interaction/` | the value types an invocation and its output are made of       |
-| `Routing/`     | the commands, and everything that turns an invocation into one |
-| `Server/`      | the handler that runs an invocation end to end                 |
-| `Middleware/`  | one contract per pipeline stage, and the handlers              |
+| Area           | Holds                                                                       |
+| -------------- | --------------------------------------------------------------------------- |
+| `Interaction/` | the value types an invocation and its output are made of                    |
+| `Routing/`     | the commands, and everything that turns an invocation into one              |
+| `Server/`      | the handler that runs an invocation, and the built-in commands              |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                           |
+| `Application/` | the CLI application, its entry point, its component provider and its config |
+| `Http/`        | the opt-in commands that read an HTTP application                           |
+
+`Application` takes the shape that every protocol's application takes
+([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
+`Http` is opt-in
+([Commands that read another protocol](#commands-that-read-another-protocol)).
 
 An invocation's input and the output written back are both values, so they sit
 together.
@@ -335,6 +344,54 @@ wants to.
 **The help and version commands carry a configurable name**, as do the built-in
 options, so an application renames one it conflicts with. The two listing
 commands take their names from a constant and are not renameable.
+
+### Commands that read another protocol
+
+A command that reads another protocol, such as `http:list`, belongs to Cli.
+Cli holds one subcomponent for each protocol that a command reads. `Http` is the
+subcomponent for HTTP. A `Grpc` or a `Queue` subcomponent takes the same shape
+when a command reads that protocol.
+
+| Class                                                               | Is                                                                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `Http/Data/Contract/CliHttpConfigContract`                          | holds `httpConfig`, the HTTP config that a command boots          |
+| `Http/Command/ListCommand`                                          | `http:list`, which lists the HTTP routes                          |
+| `Http/Command/Constant/CommandName`                                 | the name of `http:list`, which an application does not rename     |
+| `Http/Provider/CliHttpComponentProvider`                            | the component provider an application adds to read HTTP           |
+| `Http/Provider/CliHttpServiceProvider`                              | binds the config contract and the command                         |
+| `Http/Provider/CliHttpCliRouteProvider`                             | declares the command                                              |
+| `Http/Throwable/Contract/CliHttpThrowable`                          | the subcomponent's throwable contract, extends `CliThrowable`     |
+| `Http/Throwable/Exception/Abstract/CliHttpInvalidArgumentException` | the caller's-failure base                                         |
+| `Http/Throwable/Exception/Abstract/CliHttpRuntimeException`         | the run-time-failure base                                         |
+| `Http/Throwable/Exception/CliHttpMissingConfigException`            | the application config does not implement `CliHttpConfigContract` |
+
+**Nothing registers the subcomponent by default.** An application adds
+`CliHttpComponentProvider` to its Cli config's providers, and its Cli config
+implements `CliHttpConfigContract`. An application with no HTTP application
+adds neither.
+
+**`CliHttpConfigContract` has no usable default**, so it has no default
+implementation. `CliHttpServiceProvider` binds the application's config when
+the config implements the contract. It throws `CliHttpMissingConfigException`
+when the config does not implement the contract
+([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+
+`Http` is a component name too, so each throwable of the subcomponent carries
+the `CliHttp` prefix ([`THROWABLES.md`](../../convention/THROWABLES.md)).
+
+**A command boots a fresh application for the protocol it reads.** `http:list`
+calls `app` on `Http/Application/Entry/App` with `httpConfig`. It then reads the
+route collection from that application's container. Cli never registers another
+protocol's components in its own application, and `app` leaves the Cli
+process's own process-wide state as it is
+([`APPLICATION.md`](../application/APPLICATION.md#booting)).
+
+**Each `Cli/<Protocol>` subcomponent makes its protocol an optional dependency
+of Cli.** The `Http` subcomponent makes Http one. A `Grpc` or a `Queue`
+subcomponent makes its protocol one in the same way. An application that runs
+no command reading a protocol needs nothing from that protocol. No protocol
+imports anything from Cli. A package that ships Cli alone lists each such
+protocol as its optional dependency.
 
 ---
 

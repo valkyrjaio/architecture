@@ -23,14 +23,21 @@ the subcomponent, and
 `Valkyrja\Queue\Client\Data\Contract\QueueRedisClientConfigContract`
 configures one adapter of it. An application names its default client through
 the subcomponent contract, and
-`Valkyrja\Application\Data\Contract\QueueConfigContract` is a separate
+`Valkyrja\Queue\Application\Data\Contract\QueueConfigContract` is a separate
 thing: it configures a queue application rather than naming a client.
 
 These rules govern a component's own config and its adapter configs. They do
 not reach an application config, which
-[`ADDING_A_MODULE.md`](ADDING_A_MODULE.md) covers: `HttpConfigContract`,
-`CliConfigContract` and `QueueConfigContract` live in `Application\Data\`
-rather than in a component, and `App` binds each one separately.
+[`ADDING_A_MODULE.md`](ADDING_A_MODULE.md) covers. `HttpConfigContract`,
+`CliConfigContract` and `QueueConfigContract` are application configs. Each one
+lives in the `Application\Data\` segment of its protocol, and the protocol's
+`App` entry binds it.
+
+`Valkyrja\Cli\Http\Data\Contract\CliHttpConfigContract` is not an application
+config. It configures Cli's `Http` subcomponent, so these rules govern it. Its
+one setting has no usable default, so it has no default implementation, and
+`CliHttpServiceProvider` throws when the application config does not implement
+it.
 
 A contract lives in the `Data\Contract\` segment of whatever it configures, and
 a default implementation lives in the `Data\` segment beside it. A component's

@@ -8,25 +8,36 @@ naming convention, and the contracts each provider type must satisfy.
 
 ## Provider Type Hierarchy
 
-There are five provider contract types, each with a distinct responsibility:
+The component provider contracts return the leaf provider contracts. Each contract has a distinct responsibility:
 
 ```
-ComponentProviderContract       — top-level aggregator per component
-  ├── getComponentProviders()   — declares dependencies on other components
-  ├── ServiceProviderContract   — container bindings (publishers map)
-  ├── HttpRouteProviderContract — HTTP routes and controllers
-  ├── CliRouteProviderContract  — CLI commands and controllers
-  └── ListenerProviderContract  — event listeners
+ComponentProviderContract              — top-level aggregator per component
+  ├── getComponentProviders()          — declares dependencies on other components
+  ├── ServiceProviderContract          — container bindings (publishers map)
+  └── ListenerProviderContract         — event listeners
+
+Http/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+  └── HttpRouteProviderContract                                 — HTTP routes and controllers
+
+Cli/Application/Provider/Contract/ComponentProviderContract     — extends ComponentProviderContract
+  └── CliRouteProviderContract                                  — CLI commands and controllers
+
+Grpc/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+Queue/Application/Provider/Contract/ComponentProviderContract   — extends ComponentProviderContract
 ```
 
-A `ComponentProvider` groups the other four types for a given component. It is the entry point the application config
-references. The other four are the leaf providers that actually register things.
+The shared `ComponentProviderContract` lives in `Application/Provider/Contract`. Each protocol's contract lives in that
+protocol's `Application` subcomponent, and carries the same name.
+
+A `ComponentProvider` groups the leaf providers for a given component. It is the entry point the application config
+references. The leaf providers are the ones that register things.
 
 ---
 
 ## ComponentProviderContract
 
-The top-level aggregator. One per component. Returns lists of the four leaf provider types, categorized by concern.
+The top-level aggregator. One per component. The shared contract declares the three operations that every component
+has.
 
 ```php
 // PHP
@@ -35,32 +46,83 @@ interface ComponentProviderContract
     public function getComponentProviders(ApplicationContract $app): array;
     public function getContainerProviders(ApplicationContract $app): array;
     public function getEventProviders(ApplicationContract $app): array;
-    public function getHttpProviders(ApplicationContract $app): array;
-    public function getCliProviders(ApplicationContract $app): array;
 }
 ```
 
-All five methods must return simple list literals — no conditional logic, no variables, no loops. Sindri reads these
-from AST.
+Each protocol has its own contract. The protocol contract extends the shared contract and adds one getter for the
+protocol's route providers. The protocol contract has the shared contract's name, so the port qualifies the shared one:
+
+```php
+// PHP
+namespace Valkyrja\Http\Application\Provider\Contract;
+
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
+use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
+
+interface ComponentProviderContract extends ParentComponentProviderContract
+{
+    public function getHttpProviders(ApplicationContract $app): array;
+}
+```
+
+| Contract                                                        | Adds                  |
+| --------------------------------------------------------------- | --------------------- |
+| `Http/Application/Provider/Contract/ComponentProviderContract`  | `getHttpProviders()`  |
+| `Cli/Application/Provider/Contract/ComponentProviderContract`   | `getCliProviders()`   |
+| `Grpc/Application/Provider/Contract/ComponentProviderContract`  | `getGrpcProviders()`  |
+| `Queue/Application/Provider/Contract/ComponentProviderContract` | `getQueueProviders()` |
+
+**A component implements only the protocol contracts for which it returns routes.** A component that declares no
+routes implements the shared contract alone. No component returns an empty list for a protocol that it does not serve.
+
+Every method must return a simple list literal. Do not use conditional logic, variables, or loops. Sindri reads these
+lists from AST.
 
 **`getComponentProviders()`** — returns the component providers this component depends on. The framework ensures all
 listed components are fully registered before this component's providers are registered. This removes the burden of
 manually ordering providers in the app config.
 
 ```php
+namespace Valkyrja\Http\Provider;
+
+use Valkyrja\Application\Kernel\Contract\ApplicationContract;
+use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
+
 class HttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
         return [
             new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),       // HTTP depends on Event
+            new EventComponentProvider(),      // HTTP depends on Event
         ];
     }
 
-    // ... other methods
+    public function getContainerProviders(ApplicationContract $app): array
+    {
+        return [
+            new HttpServiceProvider(),
+        ];
+    }
+
+    public function getEventProviders(ApplicationContract $app): array
+    {
+        return [
+            new HttpRoutingListenersProvider(),
+        ];
+    }
+
+    public function getHttpProviders(ApplicationContract $app): array
+    {
+        return [
+            new UserHttpRoutesProvider(),
+        ];
+    }
 }
 ```
+
+The example declares no `getCliProviders()`, because the component declares no CLI routes and does not implement Cli's
+`ComponentProviderContract`.
 
 **One ComponentProvider per component.** The application config lists only the ComponentProviders it directly uses —
 transitive dependencies are resolved automatically via `getComponentProviders()`:
@@ -72,7 +134,6 @@ class AppConfig implements ConfigContract
     {
         return [
             new HttpComponentProvider(),   // Container and Event loaded automatically
-            new CliComponentProvider(),
             new AppComponentProvider(),    // application-defined
         ];
     }
@@ -476,7 +537,7 @@ runs without cache — the provider tree is traversed at runtime instead.
 
 ```
 AppConfig.getProviders()
-  → [HttpComponentProvider, CliComponentProvider, ...]
+  → [HttpComponentProvider, AppComponentProvider]
 
 HttpComponentProvider.getComponentProviders()
   → [ContainerComponentProvider, EventComponentProvider]
@@ -485,7 +546,7 @@ HttpComponentProvider.getComponentProviders()
 HttpComponentProvider.getContainerProviders()
   → [HttpServiceProvider, HttpMiddlewareProvider]
 
-HttpComponentProvider.getHttpProviders()
+HttpComponentProvider.getHttpProviders()   // HttpComponentProvider implements Http's ComponentProviderContract
   → [UserHttpRoutesProvider, OrderHttpRoutesProvider]
 
 HttpComponentProvider.getEventProviders()
@@ -500,6 +561,10 @@ UserHttpRoutesProvider.getRoutes()
 UserHttpRoutesProvider.getControllerClasses()   // where the language declares a route on the class
   → [UserController::class, ...]
 ```
+
+A protocol application reads a protocol getter only from the component providers that implement that protocol's
+component provider contract. The HTTP application calls `getHttpProviders()` on each provider that implements Http's
+`ComponentProviderContract`, and passes over every other provider.
 
 At runtime (no cache) — the framework traverses this tree on every boot.
 With cache — Sindri traverses this tree once at build time and writes the data classes. The framework loads the

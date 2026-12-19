@@ -4,10 +4,10 @@
 
 ## Statistics
 
-- **Total Files:** 1,214
-- **Total PHP Files:** 1,182
-- **Total Markdown Files:** 32
-- **Total Directories:** 619
+- **Total Files:** 1,228
+- **Total PHP Files:** 1,193
+- **Total Markdown Files:** 35
+- **Total Directories:** 644
 - **Modules:** 24
 
 Each tree below shows every directory and every file in the module. The file
@@ -58,45 +58,30 @@ _13 files, 12 directories_
 
 ### 2. Application Module (`Application/`)
 
-_27 files, 18 directories_
+_14 files, 16 directories_
 
 ```
 ├── Constant/
 │   └── ApplicationInfo.php
 ├── Data/
 │   ├── Contract/
-│   │   ├── CliConfigContract.php
-│   │   ├── ConfigContract.php
-│   │   └── HttpConfigContract.php
-│   ├── CliConfig.php
-│   ├── Config.php
-│   └── HttpConfig.php
+│   │   └── ConfigContract.php
+│   └── Config.php
 ├── Directory/
 │   └── Directory.php
 ├── Entry/
-│   ├── Abstract/
-│   │   ├── App.php
-│   │   └── WorkerHttp.php
-│   ├── FrankenPhp/
-│   │   └── FrankenPhpHttp.php
-│   ├── OpenSwoole/
-│   │   └── OpenSwooleHttp.php
-│   ├── RoadRunner/
-│   │   └── RoadRunnerHttp.php
-│   ├── Cli.php
-│   └── Http.php
+│   └── Abstract/
+│       └── App.php
 ├── Kernel/
-│   ├── Contract/
-│   │   └── ApplicationContract.php
-│   ├── ChildApplication.php
-│   └── Valkyrja.php
+│   ├── Abstract/
+│   │   ├── ChildApplication.php
+│   │   └── Valkyrja.php
+│   └── Contract/
+│       └── ApplicationContract.php
 ├── Provider/
 │   ├── Contract/
 │   │   └── ComponentProviderContract.php
-│   ├── ApplicationComponentProvider.php
-│   ├── CliApplicationComponentProvider.php
-│   ├── CliWithHttpApplicationComponentProvider.php
-│   └── HttpApplicationComponentProvider.php
+│   └── ApplicationComponentProvider.php
 ├── Throwable/
 │   ├── Contract/
 │   │   └── ApplicationThrowable.php
@@ -312,9 +297,46 @@ _20 files, 12 directories_
 
 ### 7. CLI Module (`Cli/`)
 
-_172 files, 84 directories_
+_191 files, 102 directories_
 
 ```
+├── Application/
+│   ├── Data/
+│   │   ├── Contract/
+│   │   │   └── CliConfigContract.php
+│   │   └── CliConfig.php
+│   ├── Entry/
+│   │   └── App.php
+│   ├── Kernel/
+│   │   ├── Contract/
+│   │   │   └── ApplicationContract.php
+│   │   └── Valkyrja.php
+│   ├── Provider/
+│   │   ├── Contract/
+│   │   │   └── ComponentProviderContract.php
+│   │   └── CliApplicationComponentProvider.php
+│   └── README.md
+├── Http/
+│   ├── Command/
+│   │   ├── Constant/
+│   │   │   └── CommandName.php
+│   │   └── ListCommand.php
+│   ├── Data/
+│   │   └── Contract/
+│   │       └── CliHttpConfigContract.php
+│   ├── Provider/
+│   │   ├── CliHttpCliRouteProvider.php
+│   │   ├── CliHttpComponentProvider.php
+│   │   └── CliHttpServiceProvider.php
+│   ├── Throwable/
+│   │   ├── Contract/
+│   │   │   └── CliHttpThrowable.php
+│   │   └── Exception/
+│   │       ├── Abstract/
+│   │       │   ├── CliHttpInvalidArgumentException.php
+│   │       │   └── CliHttpRuntimeException.php
+│   │       └── CliHttpMissingConfigException.php
+│   └── README.md
 ├── Interaction/
 │   ├── Argument/
 │   │   ├── Contract/
@@ -725,9 +747,34 @@ _25 files, 11 directories_
 
 ### 12. HTTP Module (`Http/`)
 
-_300 files, 161 directories_
+_308 files, 170 directories_
 
 ```
+├── Application/
+│   ├── Data/
+│   │   ├── Contract/
+│   │   │   └── HttpConfigContract.php
+│   │   └── HttpConfig.php
+│   ├── Entry/
+│   │   ├── Abstract/
+│   │   │   └── WorkerApp.php
+│   │   ├── FrankenPhp/
+│   │   │   └── FrankenPhpApp.php
+│   │   ├── OpenSwoole/
+│   │   │   └── OpenSwooleApp.php
+│   │   ├── RoadRunner/
+│   │   │   └── RoadRunnerApp.php
+│   │   └── App.php
+│   ├── Kernel/
+│   │   ├── Contract/
+│   │   │   └── ApplicationContract.php
+│   │   ├── ChildApplication.php
+│   │   └── Valkyrja.php
+│   ├── Provider/
+│   │   ├── Contract/
+│   │   │   └── ComponentProviderContract.php
+│   │   └── HttpApplicationComponentProvider.php
+│   └── README.md
 ├── Client/
 │   ├── Data/
 │   │   ├── Contract/
@@ -1047,11 +1094,6 @@ _300 files, 161 directories_
 │   │   ├── DynamicRoute.php
 │   │   ├── Parameter.php
 │   │   └── Route.php
-│   ├── Cli/
-│   │   └── Command/
-│   │       ├── Constant/
-│   │       │   └── CommandName.php
-│   │       └── ListCommand.php
 │   ├── Collection/
 │   │   ├── Contract/
 │   │   │   └── RouteCollectionContract.php
@@ -1094,9 +1136,6 @@ _300 files, 161 directories_
 │   ├── Provider/
 │   │   ├── Contract/
 │   │   │   └── HttpRouteProviderContract.php
-│   │   ├── HttpRoutingCliComponentProvider.php
-│   │   ├── HttpRoutingCliRouteProvider.php
-│   │   ├── HttpRoutingCliServiceProvider.php
 │   │   ├── HttpRoutingComponentProvider.php
 │   │   └── HttpRoutingServiceProvider.php
 │   ├── Throwable/
