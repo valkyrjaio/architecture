@@ -1,6 +1,11 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.1.0...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.0...26.x)
+
+## [v26.2.0](https://github.com/valkyrjaio/architecture/compare/v26.1.0...v26.2.0) - 2026-12-19
+
+* [TestVector] docs!: Add the Application, Cli, Container, Event and Http routing vectors by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/277
+* [Workflow] ci: Update .github workflow refs to v26.29.0 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/279
 
 ## [v26.1.0](https://github.com/valkyrjaio/architecture/compare/v26.0.44...v26.1.0) - 2026-12-18
 
