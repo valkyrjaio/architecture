@@ -87,7 +87,7 @@ free to return a response directly (short-circuit) or delegate to `next`.
   adapter calls. Orchestrates the stages, runs the top-level try/catch that maps a throwable to a
   response (then through `ThrowableCaught`), and performs any entry-point checks. If the wire write is
   the adapter's job and must sit between stage 6 and stage 7, split the kernel so the adapter
-  can interleave (see gRPC's `handle`/`sending`/`terminate`).
+  can interleave (see gRPC's `handle`/`send`/`terminate`).
 - **Adapter contract** — a tiny `start(handler)/stop()` (or equivalent) interface. Portable even though
   every implementation is per-worker.
 
