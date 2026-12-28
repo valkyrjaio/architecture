@@ -143,8 +143,8 @@ limits it read the same object rather than guessing from arguments.
 ### An authentication attempt carries a password, a code, or both
 
 An authentication attempt gives a retrieval, a password and a code. The password
-and the code are strings. An empty string means that the caller did not fill the
-field.
+and the code are strings, and each one is optional. An empty string means that the
+caller did not fill the field.
 
 | The attempt fills | `authenticate` requires                      |
 | ----------------- | -------------------------------------------- |
@@ -175,10 +175,11 @@ back in an authentication attempt.
 4. It returns the raw code.
 
 `storeOneTimeCode` writes the hash, the expiration and 0 attempts in one write. It
-always writes all three. An `update` writes only the values that changed, so it
-omits the 0 when the user was read with 0, and the new code then keeps an attempt
-that another login added in between. The operation throws when the store holds no
-such user.
+always writes all three. It throws when the store holds no such user.
+
+Do not use `update` for this step, because `update` writes only the values that
+changed. A user that was read with 0 attempts has no change to write. An attempt
+that another login added after that read then counts on the new code.
 
 The stored value is a hash, the same as a stored password. The component does not
 encrypt it.
@@ -217,7 +218,7 @@ A code matches only when all of these are true:
 - The record holds a code.
 - The current time is before the expiration. A code is expired at the exact
   second of its expiration.
-- The limit allows one more attempt, and the store added that attempt.
+- The limit is 0, or the limit allows one more attempt and the store added it.
 - The hasher confirms the raw code against the stored hash.
 
 The checks run in this order. A missing code, an expired code, a wrong code, a
@@ -226,10 +227,12 @@ same message. The component reads the time from the Support clock
 ([`SUPPORT.md`](../support/SUPPORT.md)), so a test controls the expiration.
 
 Warning: the message is the same, but the time is not. A login that reaches the
-hasher takes longer than a login that fails before it, and only a known user makes
-`generateOneTimeCode` hash. An application that must hide which users exist queues
-the step that generates and sends the code, and limits the login requests of each
-caller.
+hasher takes longer than a login that fails before it. The time therefore shows
+whether a user has a live code. `generateOneTimeCode` hashes only for a known user,
+so its time shows whether the user exists.
+
+An application that must hide these facts does two things. It queues the step that
+generates and sends the code. It also limits the login requests of each caller.
 
 ### Limit the attempts
 
@@ -252,8 +255,8 @@ The other login fails, also when its code is correct.
 - **A wrong password** in an attempt that fills both fields does not count. The
   component does not compare the code, so the caller learns nothing about it.
 - **A new code** and **a login that uses the code** each set the number to 0. A
-  login with only a password does not, because it would give a caller that guesses
-  more attempts on the same code.
+  login with only a password keeps the number. A reset there gives more guesses on
+  the same code.
 - **A limit of 0** adds no attempt, and it writes nothing before the comparison.
 
 Warning: a transaction that rolls back when a login fails also removes the
@@ -291,7 +294,8 @@ steps.
 
 A store that holds its records in memory returns a copy from `retrieve`. A store
 that returns the record itself compares the record with itself, so the condition
-is always true.
+is always true. An `update` with that copy writes only the values that changed
+after the read. A copy that writes more restores a consumed code.
 
 Warning: a transaction that rolls back after the login also restores the code.
 Commit the write before the application acts on the login.
@@ -352,10 +356,10 @@ changes the hasher alone.
 
 ### `Data/` holds what a request carries
 
-| Class       | Is                                                   |
-| ----------- | ---------------------------------------------------- |
-| `Attempt`   | what a caller offered: the identifier and the secret |
-| `Retrieval` | what was found for it                                |
+| Class       | Is                                                                    |
+| ----------- | --------------------------------------------------------------------- |
+| `Attempt`   | what a caller offered: the identifier, and a password, a code or both |
+| `Retrieval` | what was found for it                                                 |
 
 An attempt and a retrieval are separate objects, so the component never holds a
 caller's secret beside the record it was checked against.

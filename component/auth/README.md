@@ -144,21 +144,25 @@ the hasher it checks passwords with, and the class of the user it retrieves.
 ### Authenticate through an attempt
 
 Build an attempt and pass it. The authenticator reads the user the attempt
-names, checks the password against the stored hash, and records the decision.
+names, checks each secret the attempt fills against its stored hash, and records
+the decision.
 
 ```text
 attempt = new AuthenticationAttempt(
     new RetrievalByUsername(request.body.username),
-    request.body.password,
+    password: request.body.password,
 )
 
 user = authenticator.authenticate(attempt)
 ```
 
+The password and the code are optional, and each one defaults to an empty string.
+An empty string means that the caller did not fill the field.
+
 A retrieval and an attempt are separate objects. A **retrieval** says which user
-to look for. An **attempt** pairs that retrieval with the secret the caller
-offered, and with nothing else. The store takes the retrieval, so the secret
-never travels to the store beside the record it is checked against.
+to look for. An **attempt** pairs that retrieval with the password, the code or
+both, and with nothing else. The store takes the retrieval, so a raw secret never
+travels to the store beside the record it is checked against.
 
 | Retrieval                  | Finds the user by |
 | -------------------------- | ----------------- |
@@ -221,13 +225,11 @@ Warning: `generateOneTimeCode` throws for a user that does not exist. Catch the
 exception, and give the same answer for a known name and an unknown name. Queue
 the step, because it takes longer for a known name.
 
-Pass the code in the attempt. An empty string means that the caller did not fill
-the field.
+Pass the code in the attempt:
 
 ```text
 attempt = new AuthenticationAttempt(
     new RetrievalByUsername(request.body.username),
-    password: "",
     code: request.body.code,
 )
 
@@ -725,7 +727,7 @@ unchanged. Decide the condition and the write in one step.
 
 ```text
 // Wrong — a second login can read the same code between the read and the write.
-if (this.retrieve(byId, user).code === user.code) {
+if (this.retrieve(new RetrievalById(user.id), User).code === user.code) {
     this.clearOneTimeCode(user)
     return true
 }
@@ -748,7 +750,9 @@ return this.client.updateWhere(
 ```
 
 A store that holds its records in memory returns a copy from `retrieve`. A
-condition on the record itself is always true.
+condition on the record itself is always true. An `update` with that copy writes
+only the values that changed after the read, so it does not restore a consumed
+code.
 
 A store that cannot write a user throws rather than reporting success. Name the
 null store where an environment authenticates nobody.
