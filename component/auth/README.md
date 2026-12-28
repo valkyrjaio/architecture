@@ -243,9 +243,10 @@ user = authenticator.authenticate(attempt)
 | both              | both match; a wrong password leaves the code in place   |
 | neither           | nothing; it throws `AuthMissingPasswordOrCodeException` |
 
-A successful login clears the stored code before it records the user, so the code
-does not work again. When two requests use one code at the same time, at most one
-of them authenticates. A new code replaces the previous one.
+A successful login that uses the code clears the stored code before it records
+the user, so the code does not work again. A login with only a password keeps
+the code. When two requests use one code at the same time, at most one of them
+authenticates. A new code replaces the previous one.
 
 The comparison is exact, and a code holds uppercase letters and digits. Change
 the input to uppercase before you build the attempt when the form accepts
