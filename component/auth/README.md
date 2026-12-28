@@ -206,18 +206,24 @@ A user class that implements only `OneTimeCodeUserContract` declares no limit on
 the attempts. The component does not support it, and `generateOneTimeCode`
 throws.
 
+Name your user class in `defaultUserEntity`
+([Changing the default user entity](#changing-the-default-user-entity)). The
+component's own `User` does not support codes.
+
 Generate a code, and send it to the user. The return value is the only place the
 raw code exists, because the store holds a hash of the code.
 
 ```text
 // AppUser is the application's class. It is mailable, and it supports codes.
 store = container.getSingleton(StoreContract)
+mailer = container.getSingleton(MailerContract)
 retrieval = new RetrievalByUsername(request.body.username)
 
 code = authenticator.generateOneTimeCode(new GenerateOneTimeCodeAttempt(retrieval))
 user = store.retrieve(retrieval, AppUser)
 
-// Send the code. Do not log it, and do not store it.
+// Send the code. Do not log it, and do not store it. The application writes
+// oneTimeCodeMessage, which builds the message.
 mailer.send(oneTimeCodeMessage(user.email, code))
 ```
 
@@ -423,7 +429,8 @@ brings the mailable one with it.
 
 ```text
 // Verifiable requires mailable, so the address comes with the capability.
-class AppUser extends User implements VerifiableUserContract, LockableUserContract {
+class AppUser extends OneTimeCodeAttemptUser
+    implements VerifiableUserContract, LockableUserContract {
 
     email: string
     isVerified: boolean
@@ -736,29 +743,59 @@ Decide the condition and the write in one step. Do not change the user object th
 the operation takes. A later `update` with that object then does not erase a newer
 code.
 
+In these examples, `code`, `codeExpiration` and `codeAttempts` stand for the fields
+that the Orm registry names. `updateWhere` takes the id, the values the record
+must hold, and the values to write. It returns the number of records it changed.
+
 ```text
 // Wrong — a second login can read the same code between the read and the write.
-if (this.retrieve(new RetrievalById(user.id), User).code === user.code) {
-    this.clearOneTimeCode(user)
+consumeOneTimeCode(user) {
+    stored = this.client.read(user.id)
+
+    if (stored.code !== user.code) {
+        return false
+    }
+
+    this.client.write(user.id, { code: null, codeExpiration: null, codeAttempts: 0 })
+
     return true
 }
-
-// Right — the backing decides the condition and the write together.
-return this.client.updateWhere(
-    user.id,
-    { code: user.code },
-    { code: null, codeExpiration: null, codeAttempts: 0 },
-) === 1
 ```
 
 ```text
-// Right — the same shape adds an attempt.
-return this.client.updateWhere(
-    user.id,
-    { code: user.code, codeAttempts: user.codeAttempts },
-    { codeAttempts: user.codeAttempts + 1 },
-) === 1
+// Right — the backing decides the condition and the write together.
+consumeOneTimeCode(user) {
+    return this.client.updateWhere(
+        user.id,
+        { code: user.code },
+        { code: null, codeExpiration: null, codeAttempts: 0 },
+    ) === 1
+}
+
+addCodeAttempt(user) {
+    return this.client.updateWhere(
+        user.id,
+        { code: user.code, codeAttempts: user.codeAttempts },
+        { codeAttempts: user.codeAttempts + 1 },
+    ) === 1
+}
+
+// No condition but the id, because a new code replaces every earlier value.
+storeOneTimeCode(user, hashedCode, expiration) {
+    changed = this.client.updateWhere(
+        user.id,
+        { },
+        { code: hashedCode, codeExpiration: expiration, codeAttempts: 0 },
+    )
+
+    if (changed !== 1) {
+        throw new AuthInvalidRetrievableUserException("No user for the criteria")
+    }
+}
 ```
+
+A user with no stored code makes `consumeOneTimeCode` and `addCodeAttempt` return
+false.
 
 A store that holds its records in memory returns a copy from `retrieve`. A
 condition on the record itself is always true. An `update` with that copy writes

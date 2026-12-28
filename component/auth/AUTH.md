@@ -180,8 +180,10 @@ back in an authentication attempt.
    component does not.
 3. It makes a random code.
 4. It hashes the code with the password hasher.
-5. It passes the hash and the expiration to `storeOneTimeCode`.
-6. It returns the raw code.
+5. It adds the lifetime to the current time. The result is the expiration, a Unix
+   timestamp in seconds.
+6. It passes the hash and the expiration to `storeOneTimeCode`.
+7. It returns the raw code.
 
 `storeOneTimeCode` writes the hash, the expiration and 0 attempts in one write. It
 always writes all three. It throws when the store holds no such user.
