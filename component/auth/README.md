@@ -765,6 +765,10 @@ consumeOneTimeCode(user) {
 ```text
 // Right — the backing decides the condition and the write together.
 consumeOneTimeCode(user) {
+    if (user.code === null) {
+        return false
+    }
+
     return this.client.updateWhere(
         user.id,
         { code: user.code },
@@ -773,6 +777,10 @@ consumeOneTimeCode(user) {
 }
 
 addCodeAttempt(user) {
+    if (user.code === null) {
+        return false
+    }
+
     return this.client.updateWhere(
         user.id,
         { code: user.code, codeAttempts: user.codeAttempts },
