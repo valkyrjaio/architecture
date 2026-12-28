@@ -210,9 +210,12 @@ Generate a code, and send it to the user. The return value is the only place the
 raw code exists, because the store holds a hash of the code.
 
 ```text
+// AppUser is the application's class. It is mailable, and it supports codes.
+store = container.getSingleton(StoreContract)
 retrieval = new RetrievalByUsername(request.body.username)
+
 code = authenticator.generateOneTimeCode(new GenerateOneTimeCodeAttempt(retrieval))
-user = store.retrieve(retrieval, User)
+user = store.retrieve(retrieval, AppUser)
 
 // Send the code. Do not log it, and do not store it.
 mailer.send(oneTimeCodeMessage(user.email, code))
@@ -263,7 +266,10 @@ count as an attempt on the code.
 The limit is a member of the user class. Return 0 for no limit:
 
 ```text
-class User extends OneTimeCodeAttemptUser {
+class AppUser extends OneTimeCodeAttemptUser implements MailableUserContract {
+
+    email: string
+
     getCodeAttemptsLimit(): int {
         return 5
     }

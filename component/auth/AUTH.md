@@ -175,10 +175,13 @@ back in an authentication attempt.
 
 `generateOneTimeCode` takes an attempt that names the user, and does these steps:
 
-1. It makes a random code.
-2. It hashes the code with the password hasher.
-3. It passes the hash and the expiration to `storeOneTimeCode`.
-4. It returns the raw code.
+1. It reads the user from the store. The store throws for an unknown user.
+2. It checks that the component supports the user type, and it throws when the
+   component does not.
+3. It makes a random code.
+4. It hashes the code with the password hasher.
+5. It passes the hash and the expiration to `storeOneTimeCode`.
+6. It returns the raw code.
 
 `storeOneTimeCode` writes the hash, the expiration and 0 attempts in one write. It
 always writes all three. It throws when the store holds no such user.
