@@ -124,6 +124,7 @@ cannot read one back, and that is the property being protected.
 | `retrieve`           | reads the user                                                            |
 | `create`             | writes a new user                                                         |
 | `update`             | writes changes to one                                                     |
+| `storeOneTimeCode`   | replaces a user's one-time code, its expiration and its attempts          |
 | `addCodeAttempt`     | adds one attempt to a user's one-time code, and reports whether it did so |
 | `consumeOneTimeCode` | clears a user's one-time code, and reports whether it did so              |
 
@@ -170,9 +171,14 @@ back in an authentication attempt.
 
 1. It makes a random code.
 2. It hashes the code with the password hasher.
-3. It writes the hash and the expiration to the user's record, and sets the
-   number of attempts to 0.
+3. It passes the hash and the expiration to `storeOneTimeCode`.
 4. It returns the raw code.
+
+`storeOneTimeCode` writes the hash, the expiration and 0 attempts in one write. It
+always writes all three. An `update` writes only the values that changed, so it
+omits the 0 when the user was read with 0, and the new code then keeps an attempt
+that another login added in between. The operation throws when the store holds no
+such user.
 
 The stored value is a hash, the same as a stored password. The component does not
 encrypt it.
@@ -181,8 +187,8 @@ encrypt it.
 not store the raw code, does not log it, and does not put it in an exception
 message. A port that can hide an argument from a stack trace hides the code.
 
-A user has one code at a time. A new code replaces the previous one, and
-the previous one no longer authenticates.
+A user has one code at a time. A new code replaces the previous one, and the
+previous one no longer authenticates.
 
 ### The code
 
@@ -216,14 +222,20 @@ A code matches only when all of these are true:
 
 The checks run in this order. A missing code, an expired code, a wrong code, a
 consumed code and a code with no attempts left give the same exception and the
-same message. The component reads the time from the Support
-clock ([`SUPPORT.md`](../support/SUPPORT.md)), so a test controls the expiration.
+same message. The component reads the time from the Support clock
+([`SUPPORT.md`](../support/SUPPORT.md)), so a test controls the expiration.
+
+Warning: the message is the same, but the time is not. A login that reaches the
+hasher takes longer than a login that fails before it, and only a known user makes
+`generateOneTimeCode` hash. An application that must hide which users exist queues
+the step that generates and sends the code, and limits the login requests of each
+caller.
 
 ### Limit the attempts
 
 A code allows a fixed number of attempts. `getCodeAttemptsLimit` on the user
-contract gives the number, and every implementation defaults to 3. The value 0
-means no limit.
+contract gives the number, and the component's own implementation returns 3. The
+value 0 means no limit, and a value below 0 allows no attempt.
 
 **The component adds the attempt before it compares the code.** `addCodeAttempt`
 adds one in one conditional write. The condition is that the record still holds
@@ -251,6 +263,10 @@ Warning: the limit counts the attempts on one code. A caller that can request ne
 codes gets new attempts, so the application limits those requests before it makes
 the code shorter.
 
+Warning: a caller that knows a username can use up the attempts on each new code,
+and the user then cannot log in with a code. The application limits the login
+requests of each caller, because the component does not know the caller.
+
 ### Consume a code
 
 **A login that uses a code consumes the code.** The authenticator consumes the
@@ -268,10 +284,14 @@ can confirm the code, but only one conditional write finds the hash. The conditi
 protects a newer code: a login that checked the previous code does not clear the
 code that replaced it.
 
-A store must decide the condition and the write as one step, for
-`addCodeAttempt` and for `consumeOneTimeCode`. A store that reads
-the record, compares, and then writes does not satisfy the contract when another
-process can write between those steps.
+A store must decide the condition and the write as one step, for `addCodeAttempt`
+and for `consumeOneTimeCode`. A store that reads the record, compares, and then
+writes does not satisfy the contract when another login can write between those
+steps.
+
+A store that holds its records in memory returns a copy from `retrieve`. A store
+that returns the record itself compares the record with itself, so the condition
+is always true.
 
 Warning: a transaction that rolls back after the login also restores the code.
 Commit the write before the application acts on the login.
@@ -354,7 +374,7 @@ caller's secret beside the record it was checked against.
 
 ### Configure it
 
-The component config names the adapters. The session-backed form and the login
+The component config names the adapters. The session-backed form and the one-time
 code each have their own config
 ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
 

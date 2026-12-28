@@ -88,6 +88,7 @@ class AppAuthServiceProvider implements ServiceProviderContract {
             hasher: container.getSingleton(PasswordHasherContract),
             entity: AdminUser,
             sessionItemId: "auth.admins",
+            oneTimeCodeConfig: container.getSingleton(AuthOneTimeCodeConfigContract),
         ))
     }
 
@@ -132,6 +133,7 @@ the hasher it checks passwords with, and the class of the user it retrieves.
 | `retrieve`              | the store         | reads the user a retrieval names                               |
 | `create`                | the store         | writes a new user                                              |
 | `update`                | the store         | writes changes to one                                          |
+| `storeOneTimeCode`      | the store         | replaces a one-time code, its expiration and its attempts      |
 | `addCodeAttempt`        | the store         | adds an attempt on a one-time code, and answers whether it did |
 | `consumeOneTimeCode`    | the store         | clears a one-time code, and answers whether it did             |
 | `hashPassword`          | the hasher        | turns a password into the value that is stored                 |
@@ -204,16 +206,20 @@ Generate a code, and send it to the user. The return value is the only place the
 raw code exists, because the store holds a hash of the code.
 
 ```text
-code = authenticator.generateOneTimeCode(
-    new GenerateOneTimeCodeAttempt(new RetrievalByUsername(request.body.username)),
-)
+retrieval = new RetrievalByUsername(request.body.username)
+code = authenticator.generateOneTimeCode(new GenerateOneTimeCodeAttempt(retrieval))
+user = store.retrieve(retrieval, User)
 
 // Send the code. Do not log it, and do not store it.
 mailer.send(oneTimeCodeMessage(user.email, code))
 ```
 
+Warning: send the code to the address in the user's record. An address from the
+request sends the code to the caller, whoever the caller is.
+
 Warning: `generateOneTimeCode` throws for a user that does not exist. Catch the
-exception, and give the same answer for a known name and an unknown name.
+exception, and give the same answer for a known name and an unknown name. Queue
+the step, because it takes longer for a known name.
 
 Pass the code in the attempt. An empty string means that the caller did not fill
 the field.
@@ -263,6 +269,9 @@ class User extends OneTimeCodeAttemptUser {
 
 Warning: do not authenticate in a transaction that rolls back when the login
 fails. The rollback removes the attempt, and the limit then stops nothing.
+
+Warning: a caller that knows a username can use up the attempts on each new code.
+Limit the login requests of each caller in the application.
 
 ### Keep the decision between requests
 
@@ -614,6 +623,7 @@ class TokenAuthenticator extends Authenticator {
         hasher: PasswordHasherContract,
         entity: class,
         config: AuthTokenConfigContract,
+        oneTimeCodeConfig: AuthOneTimeCodeConfigContract,
     ) { }
 
     // The base reads the authenticated set from where the authenticator keeps
@@ -657,6 +667,7 @@ class AppAuthServiceProvider implements ServiceProviderContract {
             hasher: container.getSingleton(PasswordHasherContract),
             entity: config.defaultUserEntity,
             config: container.getSingleton(AuthTokenConfigContract),
+            oneTimeCodeConfig: container.getSingleton(AuthOneTimeCodeConfigContract),
         ))
     }
 }
@@ -705,10 +716,12 @@ interface AuthLdapConfigContract {
 }
 ```
 
-`consumeOneTimeCode` clears the code only when the record still holds the value the
-user was read with, and answers whether it did. `addCodeAttempt` adds one attempt
-under the same condition, and the number of attempts must also be unchanged.
-Decide the condition and the write in one step.
+`storeOneTimeCode` always writes the code, its expiration and 0 attempts.
+
+`consumeOneTimeCode` clears the three values only when the record still holds the
+code the user was read with, and answers whether it did. `addCodeAttempt` adds one
+attempt under the same condition, and the number of attempts must also be
+unchanged. Decide the condition and the write in one step.
 
 ```text
 // Wrong — a second login can read the same code between the read and the write.
@@ -718,8 +731,24 @@ if (this.retrieve(byId, user).code === user.code) {
 }
 
 // Right — the backing decides the condition and the write together.
-return this.client.updateWhere(user.id, { code: user.code }, { code: null }) === 1
+return this.client.updateWhere(
+    user.id,
+    { code: user.code },
+    { code: null, codeExpiration: null, codeAttempts: 0 },
+) === 1
 ```
+
+```text
+// Right — the same shape adds an attempt.
+return this.client.updateWhere(
+    user.id,
+    { code: user.code, codeAttempts: user.codeAttempts },
+    { codeAttempts: user.codeAttempts + 1 },
+) === 1
+```
+
+A store that holds its records in memory returns a copy from `retrieve`. A
+condition on the record itself is always true.
 
 A store that cannot write a user throws rather than reporting success. Name the
 null store where an environment authenticates nobody.
