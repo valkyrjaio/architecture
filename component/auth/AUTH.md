@@ -133,8 +133,14 @@ cannot read one back, and that is the property being protected.
 ## Attempts
 
 An **attempt** is a typed request to do one thing, rather than a bag of
-parameters: authenticating, generating a one-time code, resetting a password,
-requesting a reset, locking and unlocking each have their own type.
+parameters. Each of these has its own type:
+
+- authenticating
+- generating a one-time code
+- resetting a password
+- requesting a reset
+- locking
+- unlocking
 
 **The attempt is what makes the operation auditable and validatable.** A typed
 attempt states what was asked, so the thing that logs it and the thing that rate
@@ -178,8 +184,8 @@ back in an authentication attempt.
 always writes all three. It throws when the store holds no such user.
 
 Do not use `update` for this step, because `update` writes only the values that
-changed. A user that was read with 0 attempts has no change to write. An attempt
-that another login added after that read then counts on the new code.
+changed. For a user that was read with 0 attempts, `update` omits the number. The
+new code then keeps an attempt that another login added after that read.
 
 The stored value is a hash, the same as a stored password. The component does not
 encrypt it.
@@ -218,12 +224,19 @@ A code matches only when all of these are true:
 - The record holds a code.
 - The current time is before the expiration. A code is expired at the exact
   second of its expiration.
-- The limit is 0, or the limit allows one more attempt and the store added it.
+- The limit is 0, or the limit allows one more attempt and the store added that attempt.
 - The hasher confirms the raw code against the stored hash.
 
-The checks run in this order. A missing code, an expired code, a wrong code, a
-consumed code and a code with no attempts left give the same exception and the
-same message. The component reads the time from the Support clock
+The checks run in this order. These cases give the same exception and the same
+message:
+
+- a missing code
+- an expired code
+- a wrong code
+- a consumed code
+- a code with no attempts left
+
+The component reads the time from the Support clock
 ([`SUPPORT.md`](../support/SUPPORT.md)), so a test controls the expiration.
 
 Warning: the message is the same, but the time is not. A login that reaches the
@@ -231,8 +244,9 @@ hasher takes longer than a login that fails before it. The time therefore shows
 whether a user has a live code. `generateOneTimeCode` hashes only for a known user,
 so its time shows whether the user exists.
 
-An application that must hide these facts does two things. It queues the step that
-generates and sends the code. It also limits the login requests of each caller.
+Queue the step that generates and sends the code. The queue hides whether the user
+exists. Limit the login requests of each caller. The limit slows a search for live
+codes, but it does not hide them.
 
 ### Limit the attempts
 
@@ -246,7 +260,8 @@ the code and the number of attempts that the authenticator read. The code fails
 when the operation reports that it did not add the attempt.
 
 So parallel logins cannot pass the limit. Two logins that read the same number
-cannot both add the attempt, and only the login that added it compares the code.
+cannot both add the attempt. Only the login that added the attempt compares the
+code.
 The other login fails, also when its code is correct.
 
 - **At the limit**, the stored code no longer authenticates, and the user needs a
@@ -255,8 +270,8 @@ The other login fails, also when its code is correct.
 - **A wrong password** in an attempt that fills both fields does not count. The
   component does not compare the code, so the caller learns nothing about it.
 - **A new code** and **a login that uses the code** each set the number to 0. A
-  login with only a password keeps the number. A reset there gives more guesses on
-  the same code.
+  login with only a password keeps the number. A reset at a password login gives a
+  caller more guesses on the same code.
 - **A limit of 0** adds no attempt, and it writes nothing before the comparison.
 
 Warning: a transaction that rolls back when a login fails also removes the
@@ -266,8 +281,8 @@ Warning: the limit counts the attempts on one code. A caller that can request ne
 codes gets new attempts, so the application limits those requests before it makes
 the code shorter.
 
-Warning: a caller that knows a username can use up the attempts on each new code,
-and the user then cannot log in with a code. The application limits the login
+Warning: a caller that knows a username can use up the attempts on each new code.
+The user then cannot log in with a code. The application limits the login
 requests of each caller, because the component does not know the caller.
 
 ### Consume a code
@@ -289,8 +304,11 @@ code that replaced it.
 
 A store must decide the condition and the write as one step, for `addCodeAttempt`
 and for `consumeOneTimeCode`. A store that reads the record, compares, and then
-writes does not satisfy the contract when another login can write between those
-steps.
+writes does not satisfy the contract. Another login can write between those steps.
+
+**A store operation on a code does not change the user object that it takes.** A
+later `update` with that object then writes nothing to the code fields, so it does
+not erase a newer code.
 
 A store that holds its records in memory returns a copy from `retrieve`. A store
 that returns the record itself compares the record with itself, so the condition
@@ -356,10 +374,10 @@ changes the hasher alone.
 
 ### `Data/` holds what a request carries
 
-| Class       | Is                                                                    |
-| ----------- | --------------------------------------------------------------------- |
-| `Attempt`   | what a caller offered: the identifier, and a password, a code or both |
-| `Retrieval` | what was found for it                                                 |
+| Class       | Is                                                              |
+| ----------- | --------------------------------------------------------------- |
+| `Attempt`   | what a caller offered: the retrieval, and each secret it filled |
+| `Retrieval` | which user to look for                                          |
 
 An attempt and a retrieval are separate objects, so the component never holds a
 caller's secret beside the record it was checked against.

@@ -721,9 +721,13 @@ interface AuthLdapConfigContract {
 `storeOneTimeCode` always writes the code, its expiration and 0 attempts.
 
 `consumeOneTimeCode` clears the three values only when the record still holds the
-code the user was read with, and answers whether it did. `addCodeAttempt` adds one
-attempt under the same condition, and the number of attempts must also be
-unchanged. Decide the condition and the write in one step.
+code that the user was read with. `addCodeAttempt` adds one attempt under the same
+condition, and the number of attempts must also be unchanged. Each one answers
+whether it made the change.
+
+Decide the condition and the write in one step. Do not change the user object that
+the operation takes. A later `update` with that object then does not erase a newer
+code.
 
 ```text
 // Wrong — a second login can read the same code between the read and the write.
