@@ -118,21 +118,24 @@ the hasher it checks passwords with, and the class of the user it retrieves.
 
 ## The operations
 
-| Operation               | On                | Does                                               |
-| ----------------------- | ----------------- | -------------------------------------------------- |
-| `authenticate`          | the authenticator | establishes who the caller is, from an attempt     |
-| `unauthenticate`        | the authenticator | discards the decision for one user id              |
-| `isAuthenticated`       | the authenticator | answers whether anyone is authenticated            |
-| `getAuthenticated`      | the authenticator | returns the user                                   |
-| `getImpersonated`       | the authenticator | returns the user being acted as                    |
-| `getAuthenticatedUsers` | the authenticator | returns the authenticated set                      |
-| `setAuthenticatedUsers` | the authenticator | replaces the authenticated set                     |
-| `hasRetrievable`        | the store         | answers whether a user matching a retrieval exists |
-| `retrieve`              | the store         | reads the user a retrieval names                   |
-| `create`                | the store         | writes a new user                                  |
-| `update`                | the store         | writes changes to one                              |
-| `hashPassword`          | the hasher        | turns a password into the value that is stored     |
-| `confirmPassword`       | the hasher        | checks a supplied password against a stored hash   |
+| Operation               | On                | Does                                                           |
+| ----------------------- | ----------------- | -------------------------------------------------------------- |
+| `authenticate`          | the authenticator | establishes who the caller is, from an attempt                 |
+| `generateOneTimeCode`   | the authenticator | stores a new one-time code, and returns the raw code           |
+| `unauthenticate`        | the authenticator | discards the decision for one user id                          |
+| `isAuthenticated`       | the authenticator | answers whether anyone is authenticated                        |
+| `getAuthenticated`      | the authenticator | returns the user                                               |
+| `getImpersonated`       | the authenticator | returns the user being acted as                                |
+| `getAuthenticatedUsers` | the authenticator | returns the authenticated set                                  |
+| `setAuthenticatedUsers` | the authenticator | replaces the authenticated set                                 |
+| `hasRetrievable`        | the store         | answers whether a user matching a retrieval exists             |
+| `retrieve`              | the store         | reads the user a retrieval names                               |
+| `create`                | the store         | writes a new user                                              |
+| `update`                | the store         | writes changes to one                                          |
+| `addCodeAttempt`        | the store         | adds an attempt on a one-time code, and answers whether it did |
+| `consumeOneTimeCode`    | the store         | clears a one-time code, and answers whether it did             |
+| `hashPassword`          | the hasher        | turns a password into the value that is stored                 |
+| `confirmPassword`       | the hasher        | checks a supplied password against a stored hash               |
 
 **No operation returns a password.** The component cannot read one back.
 
@@ -165,13 +168,14 @@ never travels to the store beside the record it is checked against.
 An attempt is typed per operation rather than shaped as a bag of parameters, so
 the thing that logs it and the thing that rate limits it read one object.
 
-| Attempt                 | Asks to                                               |
-| ----------------------- | ----------------------------------------------------- |
-| `AuthenticationAttempt` | authenticate, with a retrieval and a password         |
-| `ForgotPasswordAttempt` | start a password reset, with a retrieval              |
-| `ResetPasswordAttempt`  | finish a reset, with a retrieval and the new password |
-| `LockAttempt`           | lock the account a retrieval names                    |
-| `UnlockAttempt`         | unlock that account                                   |
+| Attempt                      | Asks to                                                     |
+| ---------------------------- | ----------------------------------------------------------- |
+| `AuthenticationAttempt`      | authenticate, with a retrieval and a password, code or both |
+| `GenerateOneTimeCodeAttempt` | generate a one-time code for the user a retrieval names     |
+| `ForgotPasswordAttempt`      | start a password reset, with a retrieval                    |
+| `ResetPasswordAttempt`       | finish a reset, with a retrieval and the new password       |
+| `LockAttempt`                | lock the account a retrieval names                          |
+| `UnlockAttempt`              | unlock that account                                         |
 
 Warning: an answer that separates an unknown user from a wrong password tells an
 attacker which names exist. A failed attempt throws. Catch it, and report one
@@ -184,6 +188,81 @@ try {
     return response.unauthorized()
 }
 ```
+
+### Authenticate with a one-time code
+
+A one-time code authenticates a user one time. The user class opts in through
+`OneTimeCodeAttemptUserContract`, which extends `OneTimeCodeUserContract`. The
+user's record then holds the hash of the code, its expiration, and the number of
+attempts on it.
+
+A user class that implements only `OneTimeCodeUserContract` declares no limit on
+the attempts. The component does not support it, and `generateOneTimeCode`
+throws.
+
+Generate a code, and send it to the user. The return value is the only place the
+raw code exists, because the store holds a hash of the code.
+
+```text
+code = authenticator.generateOneTimeCode(
+    new GenerateOneTimeCodeAttempt(new RetrievalByUsername(request.body.username)),
+)
+
+// Send the code. Do not log it, and do not store it.
+mailer.send(oneTimeCodeMessage(user.email, code))
+```
+
+Warning: `generateOneTimeCode` throws for a user that does not exist. Catch the
+exception, and give the same answer for a known name and an unknown name.
+
+Pass the code in the attempt. An empty string means that the caller did not fill
+the field.
+
+```text
+attempt = new AuthenticationAttempt(
+    new RetrievalByUsername(request.body.username),
+    password: "",
+    code: request.body.code,
+)
+
+user = authenticator.authenticate(attempt)
+```
+
+| The attempt fills | `authenticate` requires                                 |
+| ----------------- | ------------------------------------------------------- |
+| the password only | the password matches                                    |
+| the code only     | the code matches                                        |
+| both              | both match; a wrong password leaves the code in place   |
+| neither           | nothing; it throws `AuthMissingPasswordOrCodeException` |
+
+A successful login clears the stored code before it records the user, so the code
+does not work again. When two requests use one code at the same time, at most one
+of them authenticates. A new code replaces the previous one.
+
+The comparison is exact, and a code holds uppercase letters and digits. Change
+the input to uppercase before you build the attempt when the form accepts
+lowercase.
+
+An attempt that fills the code fails for a user class that does not implement
+`OneTimeCodeAttemptUserContract`. The component never ignores the code.
+
+One code allows three attempts. After the third wrong code, the stored code no
+longer authenticates, and the user needs a new one. The limit does not lock the
+account, and it does not stop a login with a password. A wrong password does not
+count as an attempt on the code.
+
+The limit is a member of the user class. Return 0 for no limit:
+
+```text
+class User extends OneTimeCodeAttemptUser {
+    getCodeAttemptsLimit(): int {
+        return 5
+    }
+}
+```
+
+Warning: do not authenticate in a transaction that rolls back when the login
+fails. The rollback removes the attempt, and the limit then stops nothing.
 
 ### Keep the decision between requests
 
@@ -314,6 +393,7 @@ the fields each capability below reads.
 | lockable             | `LockableUserContract`            | lock an account after failed attempts                    |
 | two-factor           | `TwoFactorUserContract`           | require a second factor                                  |
 | pin                  | `PinUserContract`                 | authenticate with a short code                           |
+| one-time code        | `OneTimeCodeAttemptUserContract`  | authenticate with a one-time code the component makes    |
 | anti-phish code      | `AntiPhishCodeUserContract`       | show the user a value only the real site knows           |
 | device-authenticated | `DeviceAuthenticatedUserContract` | recognize a known device                                 |
 | last-online          | `LastOnlineUserContract`          | record when the user was last seen                       |
@@ -337,12 +417,13 @@ class AppUser extends User implements VerifiableUserContract, LockableUserContra
 Extend one of the component's own user classes where it already carries what you
 want, and implement the contracts on a class of your own where it does not.
 
-| Class            | Implements                                 |
-| ---------------- | ------------------------------------------ |
-| `User`           | the base contract, and nothing else        |
-| `MailableUser`   | the base contract, and mailable            |
-| `VerifiableUser` | the base contract, mailable and verifiable |
-| `LockableUser`   | the base contract, and lockable            |
+| Class                    | Implements                                     |
+| ------------------------ | ---------------------------------------------- |
+| `User`                   | the base contract, and nothing else            |
+| `MailableUser`           | the base contract, and mailable                |
+| `VerifiableUser`         | the base contract, mailable and verifiable     |
+| `LockableUser`           | the base contract, and lockable                |
+| `OneTimeCodeAttemptUser` | the base contract, one-time code, and attempts |
 
 **A recovery code and a known device are separate records.** Each is an entity
 of its own that the user relates to, declared through `UserRecoveryCodeContract`
@@ -354,8 +435,8 @@ the ones the application uses, and add one when a feature needs it.
 
 ## Configuration
 
-The component reads one config contract of its own, plus one per authenticator
-that has settings.
+The component reads one config contract of its own, one for the one-time code, and
+one per authenticator that has settings.
 
 Your application has one config class. Where it implements one of these
 contracts, the component's provider binds your class. Where it does not, the
@@ -479,6 +560,23 @@ class Config implements ConfigContract, AuthConfigContract, AuthSessionConfigCon
     sessionAllowedClasses = [AuthenticatedUsers]
 }
 ```
+
+### Configuring the one-time code
+
+| Property                   | Holds                                | Default |
+| -------------------------- | ------------------------------------ | ------- |
+| `oneTimeCodeLength`        | the number of characters in a code   | 8       |
+| `oneTimeCodeSecondsToLive` | the seconds until a new code expires | 600     |
+
+```text
+class Config implements ConfigContract, AuthOneTimeCodeConfigContract {
+    oneTimeCodeLength = 10
+    oneTimeCodeSecondsToLive = 300
+}
+```
+
+Warning: the attempt limit applies to one code. Limit how often a user can request
+a code before you make the code shorter.
 
 ### Available stores
 
@@ -607,6 +705,22 @@ interface AuthLdapConfigContract {
 }
 ```
 
+`consumeOneTimeCode` clears the code only when the record still holds the value the
+user was read with, and answers whether it did. `addCodeAttempt` adds one attempt
+under the same condition, and the number of attempts must also be unchanged.
+Decide the condition and the write in one step.
+
+```text
+// Wrong — a second login can read the same code between the read and the write.
+if (this.retrieve(byId, user).code === user.code) {
+    this.clearOneTimeCode(user)
+    return true
+}
+
+// Right — the backing decides the condition and the write together.
+return this.client.updateWhere(user.id, { code: user.code }, { code: null }) === 1
+```
+
 A store that cannot write a user throws rather than reporting success. Name the
 null store where an environment authenticates nobody.
 
@@ -659,6 +773,7 @@ The component's provider binds:
 | each store                | bound under its own name, for an explicit ask |
 | `PasswordHasherContract`  | the port's own hasher                         |
 | the component config      | your application's own config class           |
+| the one-time code config  | your application's own config class           |
 | each authenticator config | your application's own config class           |
 
 ```text
@@ -668,6 +783,7 @@ class AuthServiceProvider implements ServiceProviderContract {
         return {
             AuthConfigContract: [self, "publishConfig"],
             AuthSessionConfigContract: [self, "publishSessionConfig"],
+            AuthOneTimeCodeConfigContract: [self, "publishOneTimeCodeConfig"],
             AuthenticatorContract: [self, "publishAuthenticator"],
             SessionAuthenticator: [self, "publishSessionAuthenticator"],
             StoreContract: [self, "publishStore"],
@@ -700,6 +816,7 @@ class AuthServiceProvider implements ServiceProviderContract {
             entity: config.defaultUserEntity,
             sessionItemId: sessionConfig.sessionItemId,
             allowedClasses: sessionConfig.sessionAllowedClasses,
+            oneTimeCodeConfig: container.getSingleton(AuthOneTimeCodeConfigContract),
         ))
     }
 
