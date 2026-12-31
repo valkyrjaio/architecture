@@ -789,8 +789,8 @@ they frequently do.
 
 `prefix/descriptive-name`, kebab-case. When an issue tracks the work, include it:
 `prefix/ISSUE-{number}-descriptive-name` (e.g. `fix/ISSUE-123-header-normalization`).
-The `prefix` and the PR's base branch are both set by the change type, except
-that every change in the `.github` repository targets its `??.x` branch:
+The change type sets both the `prefix` and the PR's base branch. The `.github` and
+`ci-*` repositories take their base branch from the exception above:
 
 | Change type     | Target (base) branch                                              | Branch prefix  |
 | --------------- | ----------------------------------------------------------------- | -------------- |
