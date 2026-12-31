@@ -255,9 +255,10 @@ posts.create(post)
 id = post.id
 ```
 
-When the entity has no identifier, `create` reads the new one through the manager's
-`lastInsertId`, and it writes the value onto the record in the type of the property. An identifier that the
-application set stays as it is, and `create` does not call `lastInsertId`.
+When the entity has no identifier, `create` reads the new one through the
+manager's `lastInsertId`, and it writes the value onto the record in the type of
+the property. An identifier that the application set stays as it is, and
+`create` does not call `lastInsertId`.
 
 ```text
 tag = new Tag()
