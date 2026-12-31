@@ -61,7 +61,7 @@ Every class a port builds, where it sits, and what it does.
 | `Data/<Framework>Config`                                           | the config a port ships, where the application writes none                   |
 | `Directory/Directory`                                              | resolves a path inside the project                                           |
 | `Constant/<Framework>Info`                                         | the framework's own version and identity                                     |
-| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the application's construction |
+| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the protocol's three steps     |
 | `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                             |
 | `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components         |
 | `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                           |
