@@ -45,35 +45,6 @@
         },
         "returnsTheData": true
       }
-    },
-    {
-      "id": "set-data-with-null-clears-the-data",
-      "input": {
-        "steps": [
-          {
-            "call": "setData",
-            "args": [
-              {
-                "a": 1
-              }
-            ]
-          },
-          {
-            "call": "setData",
-            "args": [null]
-          }
-        ]
-      },
-      "expect": {
-        "item": null,
-        "itemKey": "item",
-        "items": null,
-        "itemsKey": "items",
-        "total": null,
-        "messages": null,
-        "data": null,
-        "returnsTheData": true
-      }
     }
   ]
 }

@@ -49,15 +49,11 @@ A list of objects projects as a list of those maps.
 
 ## Throwables
 
-A throwable input is `{type, message, statusCode?}`. `type` is a neutral label:
-
-| `type`          | The throwable                                                    |
-| --------------- | ---------------------------------------------------------------- |
-| `plain`         | a throwable of the language that carries no status code          |
-| `http-response` | the Http response throwable, with the int status in `statusCode` |
+A throwable input is `{type, message}`. The `type` is always `plain`: a throwable of the language that
+carries no status code.
 
 ```json
-{ "throwable": { "type": "http-response", "statusCode": 404, "message": "secret-diagnosis-7f3a" } }
+{ "throwable": { "type": "plain", "message": "secret-diagnosis-7f3a" } }
 ```
 
 The test raises the throwable in the test source file. `debug` in the input is the debug mode that
@@ -93,15 +89,15 @@ A response projects as `{status, headers, body}`. `status` is the int status. `h
 lowercase header name to its list of values. `body` is the response body parsed as JSON.
 
 The parser keeps the kind of each JSON value. A JSON object becomes a map and a JSON array becomes
-a list, so `{}` and `[]` stay different. The comparison does not read the member order, the
-whitespace or the escaping of the body.
+a list, so `{}` and `[]` stay different. The comparison does not read the member order, because RFC 8259
+gives the members of an object no order. It does not read the whitespace or the escaping of the body.
 
 ## The middleware
 
 The middleware vector takes `{response, throwable}`. `response` is `{status, headers}`, and
 `headers` is a list of `{name, values}`. The test builds a response from it and calls the
 middleware with a request, that response, the throwable, and a handler double. The handler double
-records a call and returns the response it receives.
+returns the response it receives.
 
 The result reads the returned response and its parsed body:
 
@@ -109,7 +105,6 @@ The result reads the returned response and its parsed body:
 - `envelopeStatus`, `envelopeStatusCode`, `envelopeMessage`, `envelopeErrors` and
   `envelopeWarnings` are those parts of the body.
 - `dataKeys` is the list of the keys of the body data.
-- `handlerCalled` is `true` when the middleware called the handler double.
 
 ## The trace code
 

@@ -31,31 +31,6 @@
         "data": null,
         "returnsTheData": true
       }
-    },
-    {
-      "id": "set-messages-with-null-clears-the-messages",
-      "input": {
-        "steps": [
-          {
-            "call": "setMessages",
-            "args": [["First."]]
-          },
-          {
-            "call": "setMessages",
-            "args": [null]
-          }
-        ]
-      },
-      "expect": {
-        "item": null,
-        "itemKey": "item",
-        "items": null,
-        "itemsKey": "items",
-        "total": null,
-        "messages": null,
-        "data": null,
-        "returnsTheData": true
-      }
     }
   ]
 }

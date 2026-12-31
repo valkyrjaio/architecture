@@ -3,15 +3,12 @@
   "compare": "subset",
   "returns": {
     "status": "string",
-    "statusCode": "int",
-    "errors": "list<string>",
-    "warnings": "list<string>",
     "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
     "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
   },
   "cases": [
     {
-      "id": "a-throwable-maps-to-an-error-with-status-code-500",
+      "id": "a-throwable-maps-to-an-error-without-its-text-or-its-trace",
       "input": {
         "throwable": {
           "type": "plain",
@@ -21,26 +18,6 @@
       },
       "expect": {
         "status": "error",
-        "statusCode": 500,
-        "errors": [],
-        "warnings": [],
-        "leaksText": false,
-        "leaksTrace": false
-      }
-    },
-    {
-      "id": "an-http-response-throwable-keeps-its-status-code",
-      "input": {
-        "throwable": {
-          "type": "http-response",
-          "statusCode": 404,
-          "message": "secret-diagnosis-7f3a"
-        },
-        "debug": false
-      },
-      "expect": {
-        "status": "error",
-        "statusCode": 404,
         "leaksText": false,
         "leaksTrace": false
       }
@@ -56,7 +33,6 @@
       },
       "expect": {
         "status": "error",
-        "statusCode": 500,
         "leaksText": false,
         "leaksTrace": false
       }

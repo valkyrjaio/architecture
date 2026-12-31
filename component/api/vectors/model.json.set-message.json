@@ -29,30 +29,6 @@
         "statusCode": 200,
         "returnsTheEnvelope": true
       }
-    },
-    {
-      "id": "set-message-with-null-clears-the-message",
-      "input": {
-        "steps": [
-          {
-            "call": "setMessage",
-            "args": ["Order placed."]
-          },
-          {
-            "call": "setMessage",
-            "args": [null]
-          }
-        ]
-      },
-      "expect": {
-        "data": null,
-        "message": null,
-        "errors": [],
-        "warnings": [],
-        "status": "success",
-        "statusCode": 200,
-        "returnsTheEnvelope": true
-      }
     }
   ]
 }

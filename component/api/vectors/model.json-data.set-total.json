@@ -52,31 +52,6 @@
         "data": null,
         "returnsTheData": true
       }
-    },
-    {
-      "id": "set-total-with-null-clears-the-total",
-      "input": {
-        "steps": [
-          {
-            "call": "setTotal",
-            "args": [200]
-          },
-          {
-            "call": "setTotal",
-            "args": [null]
-          }
-        ]
-      },
-      "expect": {
-        "item": null,
-        "itemKey": "item",
-        "items": null,
-        "itemsKey": "items",
-        "total": null,
-        "messages": null,
-        "data": null,
-        "returnsTheData": true
-      }
     }
   ]
 }

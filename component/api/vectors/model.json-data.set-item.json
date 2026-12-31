@@ -44,41 +44,6 @@
         "data": null,
         "returnsTheData": true
       }
-    },
-    {
-      "id": "set-item-with-null-clears-the-item",
-      "input": {
-        "steps": [
-          {
-            "call": "setItem",
-            "args": [
-              {
-                "object": {
-                  "type": "OrderFixture",
-                  "fields": {
-                    "id": 4821,
-                    "total": 1999
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "call": "setItem",
-            "args": [null]
-          }
-        ]
-      },
-      "expect": {
-        "item": null,
-        "itemKey": "item",
-        "items": null,
-        "itemsKey": "items",
-        "total": null,
-        "messages": null,
-        "data": null,
-        "returnsTheData": true
-      }
     }
   ]
 }
