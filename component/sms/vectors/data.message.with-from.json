@@ -1,0 +1,50 @@
+{
+  "operation": "sms.data.message.with-from",
+  "returns": {
+    "to": "string",
+    "from": "string",
+    "text": "string",
+    "isUnicode": "bool",
+    "originalUnchanged": "bool (see VECTORS.md, With forms)"
+  },
+  "cases": [
+    {
+      "id": "with-from-replaces-the-sender-and-keeps-every-other-part",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "args": ["+15555550111"]
+      },
+      "expect": {
+        "to": "+15555550123",
+        "from": "+15555550111",
+        "text": "Your order has shipped.",
+        "isUnicode": false,
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-from-takes-a-sender-id-that-is-not-a-number",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "args": ["ACME"]
+      },
+      "expect": {
+        "to": "+15555550123",
+        "from": "ACME",
+        "text": "Your order has shipped.",
+        "isUnicode": false,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

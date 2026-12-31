@@ -1,0 +1,53 @@
+{
+  "operation": "sms.messenger.log-messenger.send",
+  "returns": "map<string, bool> (probe to found; see VECTORS.md, Probes)",
+  "cases": [
+    {
+      "id": "send-records-the-sender-the-receiver-and-the-text",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "probes": ["+15555550100", "+15555550123", "Your order has shipped."]
+      },
+      "expect": {
+        "+15555550100": true,
+        "+15555550123": true,
+        "Your order has shipped.": true
+      }
+    },
+    {
+      "id": "send-records-a-sender-id",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "ACME",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "probes": ["ACME"]
+      },
+      "expect": {
+        "ACME": true
+      }
+    },
+    {
+      "id": "send-records-wide-text-unchanged",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Grüße aus Köln 👋",
+          "isUnicode": true
+        },
+        "probes": ["Grüße aus Köln 👋"]
+      },
+      "expect": {
+        "Grüße aus Köln 👋": true
+      }
+    }
+  ]
+}

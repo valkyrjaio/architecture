@@ -1,0 +1,11 @@
+{
+  "operation": "sms.provider.sms-component-provider.get-container-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-sms-service-provider",
+      "input": {},
+      "expect": ["SmsServiceProvider"]
+    }
+  ]
+}

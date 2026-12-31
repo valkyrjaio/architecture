@@ -1,0 +1,24 @@
+{
+  "operation": "sms.data.sms-log-config.construct",
+  "returns": {
+    "smsLogLogger": "string (the label of the class the property names; see VECTORS.md, Class names in a config)"
+  },
+  "cases": [
+    {
+      "id": "the-log-adapter-records-through-the-default-logger-by-default",
+      "input": {},
+      "expect": {
+        "smsLogLogger": "LoggerContract"
+      }
+    },
+    {
+      "id": "the-log-adapter-records-through-the-named-logger",
+      "input": {
+        "smsLogLogger": "NullLogger"
+      },
+      "expect": {
+        "smsLogLogger": "NullLogger"
+      }
+    }
+  ]
+}
