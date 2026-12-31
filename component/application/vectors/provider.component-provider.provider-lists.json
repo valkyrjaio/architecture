@@ -4,10 +4,10 @@
     "components": "list<string> (neutral names, in order)",
     "container": "list<string> (neutral names, in order)",
     "event": "list<string> (neutral names, in order)",
-    "http": "list<string> (neutral names, in order)",
-    "cli": "list<string> (neutral names, in order)",
-    "grpc": "list<string> (neutral names, in order)",
-    "queue": "list<string> (neutral names, in order)"
+    "http": "list<string> (neutral names, in order), or null when the component does not implement the contract",
+    "cli": "list<string> (neutral names, in order), or null when the component does not implement the contract",
+    "grpc": "list<string> (neutral names, in order), or null when the component does not implement the contract",
+    "queue": "list<string> (neutral names, in order), or null when the component does not implement the contract"
   },
   "cases": [
     {
@@ -19,10 +19,10 @@
         "components": ["container", "event"],
         "container": [],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -42,10 +42,10 @@
         ],
         "container": [],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -64,10 +64,10 @@
         ],
         "container": [],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -85,10 +85,10 @@
         ],
         "container": [],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -108,10 +108,10 @@
         ],
         "container": [],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -123,10 +123,10 @@
         "components": [],
         "container": ["container"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -138,10 +138,10 @@
         "components": [],
         "container": ["event"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -153,10 +153,10 @@
         "components": [],
         "container": ["http-message"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -168,10 +168,10 @@
         "components": [],
         "container": ["http-middleware"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -183,10 +183,10 @@
         "components": ["type", "http-message", "http-middleware"],
         "container": ["http-routing"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -198,10 +198,10 @@
         "components": ["http-middleware", "http-routing"],
         "container": ["http-server"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -213,10 +213,10 @@
         "components": ["http-message"],
         "container": ["http-client"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -228,10 +228,10 @@
         "components": [],
         "container": ["cli-interaction"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -243,10 +243,10 @@
         "components": [],
         "container": ["cli-middleware"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -258,10 +258,10 @@
         "components": ["type", "cli-interaction", "cli-middleware"],
         "container": ["cli-routing"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -273,10 +273,10 @@
         "components": ["cli-interaction", "cli-middleware", "cli-routing"],
         "container": ["cli-server"],
         "event": [],
-        "http": [],
+        "http": null,
         "cli": ["cli-server"],
-        "grpc": [],
-        "queue": []
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -288,10 +288,10 @@
         "components": [],
         "container": ["cli-http"],
         "event": [],
-        "http": [],
+        "http": null,
         "cli": ["cli-http"],
-        "grpc": [],
-        "queue": []
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -303,10 +303,10 @@
         "components": [],
         "container": ["grpc-middleware"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -318,10 +318,10 @@
         "components": ["grpc-middleware"],
         "container": ["grpc-routing"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -333,10 +333,10 @@
         "components": ["grpc-middleware", "grpc-routing"],
         "container": ["grpc-server"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -348,10 +348,10 @@
         "components": [],
         "container": ["queue-message"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -363,10 +363,10 @@
         "components": [],
         "container": ["queue-client"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -378,10 +378,10 @@
         "components": [],
         "container": ["queue-middleware"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -393,10 +393,10 @@
         "components": ["queue-middleware"],
         "container": ["queue-routing"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -408,10 +408,10 @@
         "components": ["queue-middleware", "queue-routing"],
         "container": ["queue-server"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -423,10 +423,10 @@
         "components": [],
         "container": ["type"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -438,10 +438,10 @@
         "components": [],
         "container": ["log"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -453,10 +453,10 @@
         "components": [],
         "container": ["cache"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -468,10 +468,10 @@
         "components": [],
         "container": ["session"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -483,10 +483,10 @@
         "components": [],
         "container": ["filesystem"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -498,10 +498,10 @@
         "components": [],
         "container": ["crypt"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -513,10 +513,10 @@
         "components": [],
         "container": ["jwt"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -528,10 +528,10 @@
         "components": [],
         "container": ["mail"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -543,10 +543,10 @@
         "components": [],
         "container": ["sms"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -558,10 +558,10 @@
         "components": [],
         "container": ["broadcast"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -573,10 +573,10 @@
         "components": ["http-message"],
         "container": ["view"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -588,10 +588,10 @@
         "components": ["session", "orm"],
         "container": ["auth"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -603,10 +603,10 @@
         "components": [],
         "container": ["orm"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -618,10 +618,10 @@
         "components": ["http-message"],
         "container": ["api"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -634,10 +634,10 @@
         "components": ["reflection"],
         "container": ["attribute"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     },
     {
@@ -650,10 +650,10 @@
         "components": [],
         "container": ["reflection"],
         "event": [],
-        "http": [],
-        "cli": [],
-        "grpc": [],
-        "queue": []
+        "http": null,
+        "cli": null,
+        "grpc": null,
+        "queue": null
       }
     }
   ]

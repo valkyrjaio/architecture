@@ -533,10 +533,11 @@ One table states what each framework component provider lists, so that no port d
 [`provider.component-provider.provider-lists.json`](../component/application/vectors/provider.component-provider.provider-lists.json),
 and [`VECTORS.md`](../component/application/VECTORS.md) defines how a port tests it.
 
-- **A row states every list, and an empty list is stated too.** A protocol contract that a component does not implement
-  counts as an empty list.
-- **A component lists each component that its bindings need.** A component that only a non-default adapter needs stays
-  out. The application adds that component together with the adapter.
+- **A row states every list, and an empty list is stated too.** The row states `null` for a protocol contract that the
+  component does not implement.
+- **A component lists each component that its bindings need.** A component that only a non-default adapter needs is
+  suggested, and the list leaves it out. It is required when the application uses that adapter, so the application adds
+  the component together with the adapter.
 - **A component that only a default middleware needs is in the protocol's application row.** The application's config
   names the middleware, so the subcomponent that ships the middleware does not list it.
 - **In the table, an optional component is only in the row of another optional component.** A port that has the component

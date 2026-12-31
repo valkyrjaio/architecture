@@ -114,6 +114,7 @@ The operation `application.provider.component-provider.provider-lists` holds one
 
 - `input.component` is the neutral name of the component provider. [`PROVIDERS.md`](../../convention/PROVIDERS.md) defines the name.
 - `expect` holds the neutral names in each list, in order.
+- `null` states that the component provider does not implement the contract of that protocol. The test then checks that the class does not implement the contract. An empty list never stands for `null`.
 
 | Key in `expect` | The operation of the component provider    |
 | --------------- | ------------------------------------------ |
@@ -133,10 +134,10 @@ The operation `application.provider.component-provider.provider-lists` holds one
     "components": ["http-message"],
     "container": ["http-client"],
     "event": [],
-    "http": [],
-    "cli": [],
-    "grpc": [],
-    "queue": []
+    "http": null,
+    "cli": null,
+    "grpc": null,
+    "queue": null
   }
 }
 ```
@@ -146,6 +147,7 @@ The port's test maps each neutral name to a class of the port. The test fails in
 | State                                                                    | Reason                             |
 | ------------------------------------------------------------------------ | ---------------------------------- |
 | A list differs from its row, in a name or in the order                   | the port drifted                   |
+| A component provider implements a protocol contract whose list is `null` | it serves no such protocol         |
 | A component provider of the framework has no row                         | the table must state it first      |
 | A row has no component provider, and `unbuiltProviders` does not name it | the port lost a component provider |
 | `unbuiltProviders` names a component provider that exists                | the port must now pass the row     |
