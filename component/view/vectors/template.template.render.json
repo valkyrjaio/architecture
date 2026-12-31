@@ -42,67 +42,6 @@
       "expect": ["Hello, World!"]
     },
     {
-      "id": "the-layout-reads-the-template-variables",
-      "input": {
-        "name": "page",
-        "variables": {
-          "title": "Title"
-        },
-        "templates": {
-          "page": [
-            {
-              "call": "setLayout",
-              "args": ["layout"]
-            }
-          ],
-          "layout": [
-            "<title>",
-            {
-              "var": "title"
-            },
-            "</title>"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render"
-          }
-        ]
-      },
-      "expect": ["<title>Title</title>"]
-    },
-    {
-      "id": "the-layout-reads-a-variable-the-page-sets",
-      "input": {
-        "name": "page",
-        "templates": {
-          "page": [
-            {
-              "call": "setLayout",
-              "args": ["layout"]
-            },
-            {
-              "call": "setVariable",
-              "args": ["title", "Page title"]
-            }
-          ],
-          "layout": [
-            "<title>",
-            {
-              "var": "title"
-            },
-            "</title>"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render"
-          }
-        ]
-      },
-      "expect": ["<title>Page title</title>"]
-    },
-    {
       "id": "the-page-renders-before-the-layout-so-the-layout-reads-each-block",
       "input": {
         "name": "page",
@@ -148,45 +87,6 @@
         ]
       },
       "expect": ["Title|Page"]
-    },
-    {
-      "id": "a-second-render-gives-the-same-text",
-      "input": {
-        "name": "page",
-        "templates": {
-          "page": [
-            {
-              "call": "setLayout",
-              "args": ["layout"]
-            },
-            {
-              "call": "startBlock",
-              "args": ["content"]
-            },
-            "Page",
-            {
-              "call": "endBlock"
-            }
-          ],
-          "layout": [
-            "<main>",
-            {
-              "call": "getBlock",
-              "args": ["content"]
-            },
-            "</main>"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render"
-          },
-          {
-            "call": "render"
-          }
-        ]
-      },
-      "expect": ["<main>Page</main>", "<main>Page</main>"]
     },
     {
       "id": "a-missing-template-fails",

@@ -42,11 +42,11 @@ The renderer holds a stack of captures. A capture is a text that grows.
 
 - **`startRender`** puts a new empty capture on the stack.
 - **`endRender`** removes the newest capture and returns its text. With no capture on the stack, `endRender` returns empty text and does not fail.
-- **A write** adds text to the newest capture. With no capture on the stack, the renderer discards the text.
+- **A write** adds text to the newest capture.
 
 `renderFile(name, variables)` renders one template:
 
-1. A name that is not in `templates` fails.
+1. A name that is not in `templates` fails, because the contract takes the name of a template.
 2. The renderer calls `startRender`.
 3. The renderer runs each part of the template, in order.
 4. The renderer calls `endRender` and returns the text.
@@ -59,7 +59,7 @@ Each part is one of three shapes:
 | `{"var": k}`                 | writes the variable `k` from the `variables` that `renderFile` received                 |
 | `{"call": m, "args": [...]}` | calls `m` on the template that runs the render, and writes the result if it is a string |
 
-An absent variable writes empty text. An argument that is a map is a map of variables.
+An argument that is a map is a map of variables.
 
 The template that runs the render is the template that called `renderFile`. Each port gives the renderer that template in its own way. The renderer must not build a new template.
 

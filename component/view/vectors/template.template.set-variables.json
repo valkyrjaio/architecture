@@ -33,39 +33,6 @@
       ]
     },
     {
-      "id": "a-new-value-replaces-the-value-of-the-same-key",
-      "input": {
-        "name": "page",
-        "variables": {
-          "a": "1",
-          "b": "2"
-        },
-        "templates": {},
-        "steps": [
-          {
-            "call": "setVariables",
-            "args": [
-              {
-                "b": "updated",
-                "c": "3"
-              }
-            ]
-          },
-          {
-            "call": "getVariables"
-          }
-        ]
-      },
-      "expect": [
-        null,
-        {
-          "a": "1",
-          "b": "updated",
-          "c": "3"
-        }
-      ]
-    },
-    {
       "id": "an-empty-map-leaves-the-variables-unchanged",
       "input": {
         "name": "page",

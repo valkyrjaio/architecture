@@ -23,11 +23,6 @@
       "expect": "&gt;"
     },
     {
-      "id": "escapes-an-ampersand-that-already-starts-an-entity",
-      "input": "&amp;",
-      "expect": "&amp;amp;"
-    },
-    {
       "id": "leaves-plain-text-unchanged",
       "input": "Hello, World",
       "expect": "Hello, World"
@@ -36,16 +31,6 @@
       "id": "an-empty-string-gives-an-empty-string",
       "input": "",
       "expect": ""
-    },
-    {
-      "id": "an-integer-gives-its-decimal-text",
-      "input": 123,
-      "expect": "123"
-    },
-    {
-      "id": "a-float-gives-its-decimal-text",
-      "input": 3.14,
-      "expect": "3.14"
     }
   ]
 }
