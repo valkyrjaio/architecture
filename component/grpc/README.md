@@ -123,8 +123,10 @@ reference taken at an earlier stage reads a call with no route.
 | `send`            | pushes one outbound message, under the streaming model |
 | `cancellable`     | wraps a sequence, so iteration stops on a cancellation |
 | `withRoute`       | returns a copy of the call carrying the route          |
+| `withSink`        | returns a copy that passes each sent message to a sink |
 
-The call is immutable, and `withRoute` is the one change. The response is
+The call is immutable, and `withRoute` and `withSink` are the only changes. The
+service handler calls `withSink`, and an application never does. The response is
 immutable too, with a `with` form for each part of it.
 
 ## The four shapes, and the two models
@@ -152,7 +154,8 @@ listGreetings(container, route) {
 
 **Under the streaming model the handler runs while messages arrive.** The adapter
 calls the handler at once, `getMessages` yields each message as it arrives, and
-the handler replies through `send` rather than by returning its messages.
+the handler replies through the call's `send` rather than by returning its
+messages.
 
 ```text
 @Route(name: "Chat", clientStreaming: true, serverStreaming: true)
@@ -183,9 +186,14 @@ cancellation too. Read the cancellation after the loop to tell the two apart.
 **Middleware runs once per call, not once per message.** A stage is about the
 call, so a streaming call does not multiply the pipeline.
 
-A streaming response reaches the wire through an **outbound stream**, which the
-adapter owns. The stream sends the headers, then each message, and it closes
-with the terminal response.
+Every response reaches the wire through an **outbound stream**, which the adapter
+implements. The first `call.send` opens the stream. `SendingResponse` runs at that
+moment, over a successful response with no messages, and the stream sends the
+metadata of what the stage returned. The stream closes with the response that the
+handler returned.
+
+Warning: once a message is sent, `SendingResponse` never sees the final status. The
+headers are already on the wire when the handler returns that status.
 
 **An outbound write respects backpressure.** A send does not hand the transport
 more than it can take, and honoring that is the adapter's obligation, because
@@ -419,7 +427,7 @@ component's own types, and writing the component's response back out.
 
 ```text
 interface ServiceAdapterContract {
-    start(handler: ServiceHandlerContract)
+    start(dispatch: (ServiceCallContract, OutboundStreamContract) => void)
     stop()
 }
 ```
@@ -435,7 +443,8 @@ what makes those two stages meaningful. The first can still change the response,
 and the second runs once the response is on the wire.
 
 Warning: no provider binds the adapter contract. The entry point of the runtime
-starts the adapter, and it hands the service handler over.
+starts the adapter, and it hands `dispatch` over. The adapter calls `dispatch` one
+time for each call, with the call and its outbound stream.
 
 ## Configuration
 
@@ -474,6 +483,7 @@ class GrpcServerServiceProvider implements ServiceProviderContract {
             throwableCaughtHandler: container.getSingleton(ThrowableCaughtHandlerContract),
             sendingResponseHandler: container.getSingleton(SendingResponseHandlerContract),
             responseSentHandler: container.getSingleton(ResponseSentHandlerContract),
+            outboundStream: container.getSingleton(OutboundStreamContract),
         ))
     }
 }
@@ -484,10 +494,23 @@ handler is a singleton, so the middleware a method appends at a stage reaches th
 handler that runs it. Two instances means that middleware never runs, and
 nothing reports it.
 
-The service handler declares `run` as the entry point an adapter calls, and
-`handle` as the method that produces the response from the first five stages.
-The terminal methods carry their stage names, `sendingResponse` and
-`responseSent`, and the adapter calls each one around its own write.
+The service handler declares `run` as the entry point an adapter calls. `run`
+calls `handle`, `send` and `terminate` in order. `send` writes the response through
+`OutboundStreamContract`.
+
+**The entry binds the outbound stream.** The component binds none, because only the
+adapter knows the gRPC library. The `dispatch` that the entry gives the adapter
+binds the stream in the child container of the call, then calls `run`.
+
+```text
+dispatch(call, outboundStream) {
+    child = childContainer()
+
+    child.setSingleton(OutboundStreamContract, outboundStream)
+
+    child.getSingleton(ServiceHandlerContract).run(call)
+}
+```
 
 Warning: a port that invokes the handler reflectively **rethrows the handler's
 own throwable**. A reflective call wraps whatever the target threw, so

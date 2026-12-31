@@ -85,10 +85,12 @@ free to return a response directly (short-circuit) or delegate to `next`.
 
 - **Kernel `Handler`** (`RequestHandler`/`InputHandler`/`ServiceHandler`/…) — the entry point the
   adapter calls. Orchestrates the stages, runs the top-level try/catch that maps a throwable to a
-  response (then through `ThrowableCaught`), and performs any entry-point checks. If the wire write is
-  the adapter's job and must sit between stage 6 and stage 7, split the kernel so the adapter
-  can interleave (see gRPC's `handle`/`sending`/`terminate`).
-- **Adapter contract** — a tiny `start(handler)/stop()` (or equivalent) interface. Portable even though
+  response (then through `ThrowableCaught`), and performs any entry-point checks. Declare the steps that
+  [`LIFECYCLE.md`](LIFECYCLE.md#the-server-handler) lists.
+- **Delivery contract** — what the kernel calls between stage 6 and stage 7 to put the outcome on the
+  wire. The kernel takes it in its constructor, and each adapter binds its own
+  ([`LIFECYCLE.md`](LIFECYCLE.md#the-delivery-contract)).
+- **Adapter contract** — a tiny `start(dispatch)/stop()` (or equivalent) interface. Portable even though
   every implementation is per-worker.
 
 ### 5. Throwable hierarchy
@@ -160,8 +162,8 @@ Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's 
 - A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
   `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so
-  state never bleeds between units. If the adapter must write between stage 6 and stage 7, pass it a
-  **writer callback** so the write slots into the middle while the child container stays alive.
+  state never bleeds between units. `dispatch` (`handle` in Http and Queue) binds the adapter's
+  delivery object in the child container, then calls the kernel's `run`.
 - If (and only if) the protocol can run on a zero-dependency in-core server, add one (HTTP's
   `Exchange*`). Most protocols cannot and rely entirely on external adapter modules.
 

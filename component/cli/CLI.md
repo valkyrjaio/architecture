@@ -98,13 +98,14 @@ container lives is in
 
 ### `Server/`
 
-| Directory     | Holds                                        |
-| ------------- | -------------------------------------------- |
-| `Handler/`    | the invocation handler                       |
-| `Command/`    | the commands the component itself ships      |
-| `Middleware/` | the middleware the component itself attaches |
-| `Data/`       | the server's config contract                 |
-| `Support/`    | a calculation the handler delegates          |
+| Directory     | Holds                                                |
+| ------------- | ---------------------------------------------------- |
+| `Handler/`    | the invocation handler                               |
+| `Delivery/`   | the output writer's contract, and the default writer |
+| `Command/`    | the commands the component itself ships              |
+| `Middleware/` | the middleware the component itself attaches         |
+| `Data/`       | the server's config contract                         |
+| `Support/`    | a calculation the handler delegates                  |
 
 ### Order
 

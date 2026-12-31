@@ -116,6 +116,7 @@ The stages and their names are in
 | Directory     | Holds                                                                         |
 | ------------- | ----------------------------------------------------------------------------- |
 | `Handler/`    | the request handler, and the variant that answers with a throwable's response |
+| `Delivery/`   | the response sender's contract, and the default sender where a port has one   |
 | `Middleware/` | the middleware the component itself attaches                                  |
 | `Data/`       | the server's config contract                                                  |
 
@@ -435,12 +436,16 @@ parses a string.
 
 The **request handler** owns the pipeline. It declares `run` as the entry point a
 runtime calls, and `handle` as the method that produces the response from the
-first five stages. The terminal methods and the stage dispatch are in
-[`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
+first five stages. The other steps, and the contract that a server adapter
+implements to send the response, are in
+[`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-server-handler).
 
 The handler sets the matched route on the container before it calls the route's
 handler, so a route is reachable from the container as well as from the handler's
 own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
+
+The handler also sets the response on the container when `handle` has produced it.
+`send` sets the response again after stage 6, because stage 6 can replace it.
 
 ---
 
@@ -471,6 +476,7 @@ fresh HTTP application to read the route collection
 | the stream's backing                                                    | the language has seekable synchronous I/O or not                                                              |
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
+| whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
 | an `Attribute` routing subcomponent                                     | only a language with attributes declares that way                                                             |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |

@@ -51,14 +51,14 @@ attributes are its headers.
 
 The component is the five areas every protocol has, plus the producing side.
 
-| Area           | Holds                                                                          |
-| -------------- | ------------------------------------------------------------------------------ |
-| `Message/`     | the job, and the envelope it travels in                                        |
-| `Routing/`     | the jobs, and what turns a delivered message into one                          |
-| `Server/`      | the handler that runs a job end to end                                         |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                              |
-| `Client/`      | the producing side: putting a job on a queue                                   |
-| `Application/` | the queue application, its entry points, its component provider and its config |
+| Area           | Holds                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `Message/`     | the job, and the envelope it travels in                                                  |
+| `Routing/`     | the jobs, and what turns a delivered message into one                                    |
+| `Server/`      | the handler that runs a job end to end, and the result settler's contract in `Delivery/` |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                                        |
+| `Client/`      | the producing side: putting a job on a queue                                             |
+| `Application/` | the queue application, its entry points, its component provider and its config           |
 
 `Application` takes the shape that every protocol's application takes
 ([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
@@ -286,8 +286,11 @@ is required, and a persistent runtime gets its own entry.
 
 **Per-processor logic is never duplicated per runtime.** A runtime entry is thin
 plumbing that composes two reusable pieces: one that maps an arrival into a job,
-and one that settles an outcome back. So the count is the runtimes plus the
-processors, never the runtimes multiplied by the processors.
+and one that settles an outcome back. The second one implements
+`ResultSettlerContract`, and the job handler calls it
+([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)). So the
+count is the runtimes plus the processors, never the runtimes multiplied by the
+processors.
 
 The mapping for a sent job takes the framework's **own** normalized request type,
 never a runtime's native request, so it reuses Http's existing runtime mapping

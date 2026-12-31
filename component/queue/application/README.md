@@ -136,6 +136,9 @@ Point a process manager at the runtime entry for your processor:
 SqsApp.run(new Config())
 ```
 
+`Entry/App` binds a settler that does nothing, because no processor waits for the
+result. `PushApp` binds a settler that sends the result as the response.
+
 Point your web server at `PushApp` where the processor sends each job.
 
 `PushApp` is the one class in Queue that uses Http, so Http is an optional
@@ -158,7 +161,7 @@ steps once, and sets the default timezone
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `handle`                  | runs one job on a child, and settles its outcome                                                              |
+| `handle`                  | runs one job on a child, and binds a result settler that calls `settle`                                       |
 | `handleJob`               | resolves the job handler and runs it                                                                          |
 | `settle`                  | sends the outcome back to the processor                                                                       |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |
@@ -166,8 +169,18 @@ steps once, and sets the default timezone
 | `getChildContainer`       | constructs the child container for a job                                                                      |
 | `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
 
+The job handler calls the settler between `SettlingResult` and `ResultSettled`, so
+an entry supplies `settle` and never calls it.
+
+`InternalApp` is different, because an in-process client runs a retry itself and only
+the attempt ceiling ends that loop. Its `handleJob` changes every `RETRY` to
+`DEAD_LETTER` when the job has no attempt left, whatever caused the `RETRY`. It must
+do this between `handle` and `settle`, so it calls the steps of the handler itself
+([Service registration](../README.md#service-registration)).
+
 `PullApp` extends `WorkerApp` with the polling loop. A runtime entry for a
-processor supplies four operations, and the loop calls them:
+processor supplies four operations. The loop calls three of them, and the result
+settler calls `settle`:
 
 | Operation    | Does                                     |
 | ------------ | ---------------------------------------- |

@@ -920,6 +920,7 @@ Each handler is built, then the config's list for that stage is added to it.
 | Binding                   | Is                                                  |
 | ------------------------- | --------------------------------------------------- |
 | `InputHandlerContract`    | the handler that runs an invocation end to end      |
+| `OutputWriterContract`    | writes the output after the command returns         |
 | each built-in command     | bound under its own name                            |
 | each server middleware    | bound under its own name                            |
 | the five config contracts | your application's own config class, or the default |
@@ -931,6 +932,7 @@ class CliServerServiceProvider implements ServiceProviderContract {
         return {
             CliHelpCommandConfigContract: [self, "publishHelpCommandConfig"],
             InputHandlerContract: [self, "publishInputHandler"],
+            OutputWriterContract: [self, "publishOutputWriter"],
             ListCommand: [self, "publishListCommand"],
             CheckForHelpOptionsMiddleware: [self, "publishCheckForHelpOptionsMiddleware"],
         }
@@ -959,10 +961,17 @@ class CliServerServiceProvider implements ServiceProviderContract {
             throwableCaughtHandler: container.getSingleton(ThrowableCaughtHandlerContract),
             processExitingHandler: container.getSingleton(ProcessExitingHandlerContract),
             interactionConfig: container.getSingleton(CliInteractionConfigContract),
+            outputWriter: container.getSingleton(OutputWriterContract),
         ))
     }
 }
 ```
+
+The input handler declares `run` as the entry point. `run` calls `handle`, `write`
+and `exit` in order, then ends the process. `write` writes the output through
+`OutputWriterContract`, and it returns the output that records the write. That
+contract delivers a whole output. `WriterContract` handles one kind of message
+inside an output.
 
 **The input handler binding is the extension point.** An application that wants
 a different handler binds its own class under the same contract in a provider

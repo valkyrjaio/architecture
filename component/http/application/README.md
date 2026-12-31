@@ -177,7 +177,7 @@ steps once, and sets the default timezone
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `handle`                  | serves one request on a child                                                                                 |
+| `handle`                  | serves one request on a child, and binds the response sender where the entry passes one                       |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |
 | `getChildApplication`     | constructs the child application for a request                                                                |
 | `getChildContainer`       | constructs the child container for a request                                                                  |
@@ -197,11 +197,20 @@ class CustomApp extends WorkerApp {
 
         // The runtime's own loop.
         while (runtime.hasRequest()) {
-            self.handle(app, data, self.getRequest())
+            self.handle(
+                app,
+                data,
+                self.getRequest(),
+                new RuntimeResponseSender(runtime.getResponse()),
+            )
         }
     }
 }
 ```
+
+A runtime that writes through the language's own response output passes no sender,
+because the component's default sender writes there
+([Pointing a runtime at the component](../README.md#pointing-a-runtime-at-the-component)).
 
 `bootstrap` resolves the services that belong in the parent before it returns,
 so each request reads them rather than building them again. Override
