@@ -2,18 +2,26 @@
 
 ## Overview
 
-Valkyrja is being ported to the following languages in priority order based on developer audience size, architectural
-fit, and the framework's cross-language consistency goals:
+This table owns the list of the ports and their status. Another document points here, and it does
+not copy the table. The order is the priority, which comes from developer audience size, architectural fit, and the
+framework's cross-language consistency goals.
 
-1. **PHP** — original, production, most complete port
-2. **Java** — in progress, enterprise market
-3. **Go** — proof of concept started, cloud-native sweet spot
-4. **Python** — large developer audience, clear differentiation from FastAPI
-5. **TypeScript / Node.js** — backend framework, explicit registration model
+| #   | Port                     | Status      | Why                                                          |
+| --- | ------------------------ | ----------- | ------------------------------------------------------------ |
+| 1   | **PHP**                  | Production  | The original, and the most complete port                     |
+| 2   | **Java**                 | In progress | Enterprise market                                            |
+| 3   | **Go**                   | In progress | Cloud-native sweet spot                                      |
+| 4   | **Python**               | Skeleton    | Large developer audience, clear differentiation from FastAPI |
+| 5   | **TypeScript / Node.js** | In progress | Backend framework, explicit registration model               |
+| 6   | **Kotlin**               | Planned     | Maps 1:1 from the Java port                                  |
+
+- **Production** — an application can depend on the port.
+- **In progress** — the port has framework components, and it does not have all of them.
+- **Skeleton** — the repositories and their checks exist, and the port has no framework component.
+- **Planned** — the port has no repository.
 
 Future ports (lower priority, some nearly free from earlier work):
 
-- **Kotlin** — maps 1:1 from Java port
 - **Scala** — JVM overlap with Java/Kotlin
 - **Rust** — performance-critical niche, when the time is right
 - **Ruby** — existing community, lower growth trajectory
@@ -52,8 +60,6 @@ Every port shares the same architectural identity:
 
 ## PHP
 
-**Status:** Production, and the most complete port.
-
 **Key characteristics:**
 
 - `::class` provides compile-time verified FQN string constants
@@ -75,8 +81,6 @@ Every port shares the same architectural identity:
 ---
 
 ## Java
-
-**Status:** In progress.
 
 **Key characteristics:**
 
@@ -107,8 +111,6 @@ Every port shares the same architectural identity:
 
 ## Go
 
-**Status:** Proof of concept started.
-
 **Key characteristics:**
 
 - No class hierarchy — errors implement the `error` interface
@@ -136,8 +138,6 @@ Every port shares the same architectural identity:
 ---
 
 ## Python
-
-**Status:** Planned.
 
 **Key characteristics:**
 
@@ -180,8 +180,6 @@ Every port shares the same architectural identity:
 ---
 
 ## TypeScript / Node.js
-
-**Status:** In progress.
 
 **Key characteristics:**
 

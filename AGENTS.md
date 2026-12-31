@@ -35,27 +35,22 @@ This is **Layer 1** of a three-layer guide:
 
 ## 1. What Valkyrja is
 
-Valkyrja is a single framework ported to five languages in priority order.
+Valkyrja is a single framework that is ported to several languages.
 
 **The documents in this repository are the reference.** `component/` defines each
 component and `convention/` defines each rule that holds across all of them.
 Every port is built from those definitions, which is what keeps the ports from
-drifting apart: there is one description of the framework, and five
-implementations of it.
+drifting apart: there is one description of the framework, and one
+implementation of it per port.
 
 So **no port is the reference.** A port may be the most complete, and that still
 does not make it the authority. When a port and a document disagree, the port is
 the defect: fix the port. When the document is the one that is wrong, change the
 document first, then every port together in one batch (see §7).
 
-| #   | Language       | Status                                | Package root / namespace |
-| --- | -------------- | ------------------------------------- | ------------------------ |
-| 1   | **PHP**        | Production — most complete port       | `Valkyrja\`              |
-| 2   | **Java**       | In progress                           | `io.valkyrja`            |
-| 3   | **Go**         | Proof of concept                      | `valkyrja`               |
-| 4   | **Python**     | Planned                               | `valkyrja`               |
-| 5   | **TypeScript** | In progress                           | `@valkyrjaio/valkyrja`   |
-| 6   | **Kotlin**     | Planned (JVM — nearly free from Java) | `io.valkyrja`            |
+[`PORTS.md`](convention/PORTS.md) lists the ports, with the priority and the status
+of each one. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
+names and the source namespaces.
 
 Each language has parallel repos: the **framework** (runtime, zero build/AST
 dependencies), **sindri** (the dev-only build tool that generates the cache), an
