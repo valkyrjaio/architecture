@@ -71,8 +71,7 @@ A case with no `seed` starts with no files.
 ```
 
 - `path` is the path of the file.
-- `contents` is the content of the fixture. With no `contents`, the file is
-  empty.
+- `contents` is the content of the fixture.
 - `metadata` is the in-memory metadata of the file. Its `visibility` is the case
   name. With no `metadata`, the test passes no metadata argument.
 
