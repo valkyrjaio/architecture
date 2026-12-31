@@ -281,6 +281,13 @@ segment of the operation is then a neutral name, and `VECTORS.md` says which cla
 port it stands for. A kind can hold an adapter for a package, because the vector tests
 the rule of the kind, and not the package.
 
+One operation can give different results on different outside systems, such as a query
+on two databases. The component then has one file for each system, and the name of the
+system is the first segment after the component:
+`orm.mysql.repository.repository.create`. `VECTORS.md` lists the systems. Such a file
+takes no `adapter` key when every port runs the system in its own test process, with or
+without an adapter that it ships.
+
 ### This repository describes every input
 
 Warning: an input that no file here describes drifts like any other copy. Two

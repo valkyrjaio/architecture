@@ -1,11 +1,12 @@
 {
-  "operation": "orm.repository.repository.find-by",
+  "operation": "orm.mysql.repository.repository.all",
+  "adapter": "mysql",
   "returns": {
-    "result": "map|null: the record, by its stored properties (see VECTORS.md, \"A repository\")"
+    "result": "list<map>: each record, by its stored properties (see VECTORS.md, \"A repository\")"
   },
   "cases": [
     {
-      "id": "reads-the-record-that-matches",
+      "id": "reads-every-record",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -39,88 +40,81 @@
             }
           ]
         },
-        "args": [
-          {
-            "class": "Where",
-            "value": {
-              "name": "status",
-              "value": "draft"
-            }
-          }
-        ]
+        "args": []
       },
       "expect": {
-        "result": {
-          "id": 1,
-          "title": "Intro",
-          "status": "draft",
-          "body": null
-        }
-      }
-    },
-    {
-      "id": "reads-the-record-that-matches-every-condition",
-      "input": {
-        "entity": {
-          "fixture": "entity/post.json"
-        },
-        "registry": {
-          "post": {
-            "table": "posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "rows": {
-          "posts": [
-            {
-              "id": 1,
-              "title": "Intro",
-              "status": "draft",
-              "body": null
-            },
-            {
-              "id": 2,
-              "title": "Second",
-              "status": "published",
-              "body": "Text"
-            },
-            {
-              "id": 3,
-              "title": "Intro",
-              "status": "published",
-              "body": null
-            }
-          ]
-        },
-        "args": [
+        "result": [
           {
-            "class": "Where",
-            "value": {
-              "name": "status",
-              "value": "published"
-            }
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
           },
           {
-            "class": "AndWhere",
-            "value": {
-              "name": "title",
-              "value": "Intro"
-            }
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
           }
         ]
-      },
-      "expect": {
-        "result": {
-          "id": 3,
-          "title": "Intro",
-          "status": "published",
-          "body": null
-        }
       }
     },
     {
-      "id": "no-record-that-matches-gives-none",
+      "id": "reads-a-record-that-a-soft-deletion-marked",
+      "input": {
+        "entity": {
+          "fixture": "entity/soft-delete-post.json"
+        },
+        "registry": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": "2026-01-01 00:00:00"
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "args": []
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "deleted_at": "2026-01-01 00:00:00"
+          },
+          {
+            "id": 2,
+            "title": "Second",
+            "deleted_at": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-table-with-no-row-gives-no-record",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -132,6 +126,22 @@
             "repository": "repository"
           }
         },
+        "rows": {
+          "posts": []
+        },
+        "args": []
+      },
+      "expect": {
+        "result": []
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {},
         "rows": {
           "posts": [
             {
@@ -154,19 +164,9 @@
             }
           ]
         },
-        "args": [
-          {
-            "class": "Where",
-            "value": {
-              "name": "status",
-              "value": "archived"
-            }
-          }
-        ]
+        "args": []
       },
-      "expect": {
-        "result": null
-      }
+      "fails": true
     }
   ]
 }

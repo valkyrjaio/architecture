@@ -1,0 +1,23 @@
+{
+  "operation": "orm.mysql.query-builder.factory.sql-query-builder-factory.select",
+  "adapter": "mysql",
+  "returns": "list<map>: the rows that the statement returns (see VECTORS.md, \"A builder\")",
+  "cases": [
+    {
+      "id": "the-builder-reads-every-row-of-the-table",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": []
+      },
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "operation": "orm.pgsql.query-builder.factory.sql-query-builder-factory.update",
+  "adapter": "pgsql",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
+  },
+  "cases": [
+    {
+      "id": "the-builder-writes-to-every-row-of-the-table",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "new title"
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "stories": [
+            {
+              "id": 1,
+              "title": "new title",
+              "body": "plain",
+              "status": "published",
+              "writer_id": 1,
+              "score": 50
+            },
+            {
+              "id": 2,
+              "title": "new title",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 30
+            },
+            {
+              "id": 3,
+              "title": "new title",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "new title",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            },
+            {
+              "id": 5,
+              "title": "new title",
+              "body": "plain",
+              "status": "published",
+              "writer_id": null,
+              "score": 90
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

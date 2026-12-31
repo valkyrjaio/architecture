@@ -1,5 +1,6 @@
 {
-  "operation": "orm.query-builder.sql-delete-query-builder.to-string",
+  "operation": "orm.mysql.query-builder.sql-delete-query-builder.to-string",
+  "adapter": "mysql",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
   },

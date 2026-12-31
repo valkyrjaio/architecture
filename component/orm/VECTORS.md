@@ -11,34 +11,50 @@ This file defines the test machinery that the Orm vectors use and that
 | ------------------------- | -------------------- | ---------------------- |
 | `data.orm-mysql-config.*` | `"adapter": "mysql"` | no                     |
 | `data.orm-pgsql-config.*` | `"adapter": "pgsql"` | no                     |
+| `mysql.*`                 | `"adapter": "mysql"` | no                     |
+| `pgsql.*`                 | `"adapter": "pgsql"` | no                     |
+| `sqlite.*`                | none                 | yes                    |
 | every other file          | none                 | yes                    |
 
 A repository vector, a query builder vector and the transaction vector run on a
-database. See [The database](#the-database). No vector connects to a database
-server, and no vector states the text of a statement.
+database. See [The database](#the-database). No vector states the text of a statement.
 
 ---
 
 ## The database
 
-The test makes an empty SQLite database in memory for each case. The database needs
-SQLite 3.39 or later, for the right join. SQLite runs in the test process, so a port
-adds its driver as a test dependency only. A port that ships no SQLite manager
-writes a small one in its test tree. `lastInsertId` of the manager gives the
-identifier as text.
+**Each database has its own files.** The first segment of the operation after the
+component names the database, and the rest names the operation. So
+`orm.mysql.repository.repository.create` tests the `create` of the repository on MySQL.
+The files of one database hold what that database does, so a case that only some of
+them run is in their files alone.
+
+| Files      | The test runs them on                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| `mysql.*`  | a MySQL server, 8.0.16 or later, with its default settings, through the MySQL manager       |
+| `pgsql.*`  | a PostgreSQL server, 12 or later, with its default settings, through the PostgreSQL manager |
+| `sqlite.*` | SQLite 3.39 or later in memory, in the test process                                         |
+
+Every port runs the SQLite files, because they need no server. A port adds the SQLite
+driver as a test dependency only. A port that ships no SQLite manager writes a small one
+in its test tree, and `lastInsertId` of that manager gives the identifier as text.
+
+The test starts each case with an empty database.
 
 `rows` maps a table to its rows before the call, or it names a file in
 `fixtures/rows/` that holds the same map. The test creates each table that `rows`
 names, and it adds the rows. `fixtures/tables.json` gives the columns of every
 table, in order:
 
-| Column type | Is                                                                      |
-| ----------- | ----------------------------------------------------------------------- |
-| `id`        | an integer primary key that the store generates (`INTEGER PRIMARY KEY`) |
-| `int`       | an integer, or null (`INTEGER`)                                         |
-| `string`    | a text, or null (`TEXT`)                                                |
+| Column type | Is                                              | MySQL                            | PostgreSQL           | SQLite                |
+| ----------- | ----------------------------------------------- | -------------------------------- | -------------------- | --------------------- |
+| `id`        | an integer primary key that the store generates | `INT AUTO_INCREMENT PRIMARY KEY` | `SERIAL PRIMARY KEY` | `INTEGER PRIMARY KEY` |
+| `int`       | an integer, or null                             | `INT`                            | `INTEGER`            | `INTEGER`             |
+| `string`    | a text, or null                                 | `VARCHAR(255)`                   | `VARCHAR(255)`       | `TEXT`                |
 
-No table has another constraint.
+No table has another constraint. PostgreSQL does not count the identifiers of the rows
+that the test adds. The test there sets the sequence of each `id` column, so that the
+next identifier is one more than the highest one in the table, or 1 for an empty table.
 
 A result compares in these ways:
 
@@ -49,9 +65,7 @@ A result compares in these ways:
 - **`rows` in `expect` lists the rows of a table after the call.** The test reads
   each table that `expect` names, with its own statement. It compares every column.
 
-The vectors hold only what every database does. They leave out a full outer join,
-the case of a letter in `LIKE`, the place of null in an order, and the stored form
-of a boolean, a date or a decimal.
+No vector covers the stored form of a boolean, a date or a decimal.
 
 ---
 
@@ -230,7 +244,7 @@ read comes last.
 
 ## A transaction
 
-`manager.manager.ensure-transaction` runs on the manager over
+`manager.manager.ensure-transaction` of each database runs on the manager over
 [the database](#the-database). The test runs `steps` in order on one manager. A step
 with `call` calls that operation, and the test ignores what it returns. A step with
 `add` adds the rows to each listed table, with a statement of the test on the same

@@ -1,5 +1,6 @@
 {
-  "operation": "orm.repository.repository.delete",
+  "operation": "orm.pgsql.repository.repository.delete",
+  "adapter": "pgsql",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")",
     "record": "map: the listed properties of the record after the call"

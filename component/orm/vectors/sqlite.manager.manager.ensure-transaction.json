@@ -1,5 +1,5 @@
 {
-  "operation": "orm.manager.manager.ensure-transaction",
+  "operation": "orm.sqlite.manager.manager.ensure-transaction",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the steps (see VECTORS.md, \"A transaction\")"
   },

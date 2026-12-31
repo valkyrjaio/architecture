@@ -1,5 +1,5 @@
 {
-  "operation": "orm.query-builder.sql-select-query-builder.to-string",
+  "operation": "orm.sqlite.query-builder.sql-select-query-builder.to-string",
   "returns": "list<map>: the rows that the statement returns (see VECTORS.md, \"A builder\")",
   "cases": [
     {
@@ -1880,6 +1880,64 @@
       ]
     },
     {
+      "id": "a-full-outer-join-keeps-every-row-of-both-tables",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["stories.title", "reviews.grade"]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "FullOuterJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": "learn queues",
+          "grade": null
+        },
+        {
+          "title": "join with orm",
+          "grade": null
+        },
+        {
+          "title": "learn events",
+          "grade": null
+        },
+        {
+          "title": null,
+          "grade": 1
+        }
+      ]
+    },
+    {
       "id": "a-join-takes-its-type-as-a-value",
       "input": {
         "rows": {
@@ -2804,6 +2862,172 @@
         {
           "id": 1,
           "title": "old news"
+        }
+      ]
+    },
+    {
+      "id": "equals-does-not-match-a-letter-of-the-other-case",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "title",
+                  "value": "LEARN ORM"
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "LEARN ORM"
+          }
+        ]
+      },
+      "expect": []
+    },
+    {
+      "id": "like-matches-a-letter-of-the-other-case",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "title",
+                  "value": "%ORM%"
+                },
+                "comparison": "LIKE"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%ORM%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": "an-ascending-order-puts-null-first",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "writer_id",
+                "order": "ASC"
+              },
+              {
+                "field": "id",
+                "order": "ASC"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 5
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": "a-descending-order-puts-null-last",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "writer_id",
+                "order": "DESC"
+              },
+              {
+                "field": "id",
+                "order": "ASC"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 4
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 5
         }
       ]
     }
