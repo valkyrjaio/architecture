@@ -579,8 +579,8 @@ of the same record changed. `asStorableChangedArray` is the form it writes.
 
 The base entity that a port ships keeps track of those properties. An entity that
 implements the contract alone must return them too. One way is to record each stored
-property when an assignment gives it a different value, and to return every property
-recorded since the read.
+property when an assignment gives it a different value. The entity then returns every
+property recorded since the read.
 
 ```text
 post = posts.find(1)

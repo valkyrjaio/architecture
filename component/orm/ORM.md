@@ -263,7 +263,7 @@ default.
 Update through the changed-only form, so a write touches the columns this caller
 changed. That is the difference between two processes editing one record safely
 and one silently undoing the other. A later `update` also writes what an earlier write
-changed, so read the record again first when another process can change it.
+changed. Read the record again first when another process can change it.
 
 ### Wrap a multi-record change in a transaction
 
