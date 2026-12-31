@@ -292,6 +292,107 @@
         ]
       },
       "fails": true
+    },
+    {
+      "id": "an-attempt-with-no-password-and-no-code-throws",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "AuthMissingPasswordOrCodeException"
+    },
+    {
+      "id": "an-attempt-with-no-password-and-no-code-throws-before-it-reads-the-store",
+      "input": {
+        "users": [],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "AuthMissingPasswordOrCodeException"
+    },
+    {
+      "id": "a-code-for-a-user-type-with-no-code-support-fails",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "code": "7K3M9QXA"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-code-for-a-user-type-with-no-code-support-fails-when-the-password-matches",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret",
+                "code": "7K3M9QXA"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
     }
   ]
 }

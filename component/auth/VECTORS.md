@@ -50,7 +50,7 @@ so no vector holds a field name.
 ## An attempt
 
 An attempt input is a map of `retrieval` and, where the attempt takes one,
-`password`:
+`password` and `code`. An absent key leaves the argument at its default:
 
 ```json
 { "retrieval": { "by": "username", "username": "alice" }, "password": "secret" }
