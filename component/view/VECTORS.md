@@ -2,15 +2,9 @@
 
 This document defines the test machinery that the View vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
 
-## Adapter scoping
+## Scope
 
-A vector file with the top-level key `adapter` tests one optional adapter. The file applies only to a port that lists that adapter for `view` in `parity.json`. The names are `php` and `twig`.
-
-A file with no `adapter` key applies to every port that declares `view`. The null renderer has no key, because every port ships the null adapter.
-
-```json
-{ "operation": "view.renderer.twig-renderer.render", "adapter": "twig" }
-```
+Every file applies to every port that declares `view`. No file names an adapter, because a template engine belongs to one language or to a few. Each port tests the features of its own engines, such as a file extension or a named directory, in its own test suite.
 
 ## Template steps
 
@@ -84,21 +78,28 @@ The response factory vectors use the same renderer. The test builds the factory 
 { "call": "write", "args": ["Test content"] }
 ```
 
-## Adapter fixtures
+## A template that each port writes
 
-An adapter case names a template by its name, with no extension. The test builds the renderer over a directory in `fixtures/`:
+A `renderer.renderer.render` case runs on a renderer that the port ships, and not on the fixture renderer. The case describes each template, and each port writes that template in the syntax of its own engine. The HTML is the contract. How the engine makes the HTML is the port's own choice.
 
-| Adapter | Directory | The test builds the renderer with                                                     |
-| ------- | --------- | ------------------------------------------------------------------------------------- |
-| `php`   | `php/`    | the extension `input.fileExtension`, or `.phtml` when it is absent, and `input.paths` |
-| `twig`  | `twig/`   | a Twig environment with a file loader on the directory, and the default Twig options  |
+The cases test the renderer contract, so the test runs every case on each renderer that the port ships. The null renderer is the exception, because it renders empty text. A renderer over a template package runs the cases too. No case names the package, and the result is the same.
 
-A Twig case names the file with its extension, because Twig reads the name as given.
-
-`input.paths` maps a name that starts with `@` to a directory in `fixtures/`. The test turns each directory into its full path.
+`input.templates` maps the name of a template to its parts. The parts have the shapes that "The fixture renderer" defines. A `var` part writes the variable with no escaping. One more shape writes a variable escaped, in the way the engine offers:
 
 ```json
-{ "name": "@custom/widget", "paths": { "@custom": "php/custom" } }
+{ "escape": "value" }
 ```
 
-The test copies no fixture, because no renderer changes a template file.
+A `call` part states what the template does, and not the call it makes. An engine with a layout syntax of its own uses that syntax in place of `setLayout`, `startBlock` and `getBlock`.
+
+The port keeps the templates in its own test tree, in one directory for each case that has templates. The directory has the name of the case id, and each file has the name of the template, with the extension of the engine. The test builds the renderer over the directory of the case:
+
+```text
+the-page-renders-inside-the-layout-it-names/
+├── layout.<extension>
+└── page.<extension>
+```
+
+A case with an empty `templates` map has no files, so the test makes an empty temporary directory for it.
+
+The projection of the result is the text with every line break removed. Engines differ in which line breaks of a template file they keep, and HTML gives those line breaks no meaning here.

@@ -26,6 +26,23 @@ vectors for the component.
 
 ---
 
+## A vector states a result
+
+A vector holds an input that no language owns, and the result that every port
+must produce. The vector never states how a port gets the result, because each
+language gets it in its own way.
+
+| A vector holds                           | A vector never holds                    |
+| ---------------------------------------- | --------------------------------------- |
+| the HTML that a page renders             | the source of a template                |
+| the rows that a query returns            | the text of the SQL statement           |
+| the state that a write leaves in a store | the internal calls that make that state |
+
+An order of calls belongs in a vector only when a document requires that order,
+such as the order of the middleware.
+
+---
+
 ## Where a vector lives
 
 Each component keeps its vectors beside its contract document:
@@ -217,9 +234,9 @@ to a fixture class. A resolve gives the label of the object:
 
 ### A vector for one adapter
 
-A component document can let each port choose its integrations, such as a Twig
-view or a Pusher broadcaster. A vector for such an adapter names the adapter in a
-top-level `adapter` key, beside `operation`:
+A component document can let each port choose its integrations, such as an S3
+filesystem or a Pusher broadcaster. A vector for such an adapter names the adapter
+in a top-level `adapter` key, beside `operation`:
 
 ```json
 {
@@ -248,10 +265,15 @@ for the component. A file with no `adapter` key applies to every port that
 declares the component. An adapter that the component document requires in every
 port, such as a null adapter, takes no key.
 
-### Every input comes from this repository
+An adapter in a vector works with something that every language can reach, such as
+an outside service or the local disk. An adapter for a package that one language
+has, such as a template engine or a mail library, gets no vector.
+The port that ships the package tests the package in its own suite.
 
-Warning: an input that each port writes for itself drifts like any other copy.
-Two ports then test different inputs and report the same case id.
+### This repository describes every input
+
+Warning: an input that no file here describes drifts like any other copy. Two
+ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
   and the case names the fixture by its path in that directory. A test copies
@@ -264,6 +286,31 @@ Two ports then test different inputs and report the same case id.
   "id": "a-file-backed-file-returns-the-file-content-and-leaves-the-file-unchanged",
   "input": { "file": { "fixture": "uploaded-file/file-content.txt" } },
   "expect": { "content": "file-content\n", "sourceAfter": "file-content\n" }
+}
+```
+
+### An input that each port writes
+
+Some inputs are source text in one language, such as a template. This repository
+cannot hold one file that every port reads. The vector then describes the input as
+neutral data, and each port writes the input in its own test tree:
+
+- **The case describes the input in full.** The description is what keeps the
+  copies the same, so a port adds nothing to it. The component's `VECTORS.md`
+  defines the shape of the description.
+- **`VECTORS.md` gives the place of the port's files.** The place holds the case id,
+  so a reader finds the files from the case.
+- **`expect` holds the exact projected result**, and it is the same for every port.
+
+```json
+{
+  "id": "each-variable-stands-where-the-template-writes-it",
+  "input": {
+    "templates": { "page": ["<h1>", { "var": "title" }, "</h1>"] },
+    "name": "page",
+    "variables": { "title": "Orders" }
+  },
+  "expect": "<h1>Orders</h1>"
 }
 ```
 
@@ -337,7 +384,8 @@ The rules:
 
 Warning: a test that adds logic hides drift. The test calls the code and
 projects the result. It does not correct the result, and it does not skip a
-case.
+case. A projection that `VECTORS.md` defines is not a correction, because every
+port applies the same one.
 
 ---
 
@@ -350,7 +398,7 @@ the components and the adapters that the port implements:
 {
   "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
   "components": ["container", "event", "http"],
-  "adapters": { "view": ["php"] }
+  "adapters": { "filesystem": ["s3"] }
 }
 ```
 
@@ -365,8 +413,8 @@ A parity test in the port's own suite reads the manifest and applies these rules
 | An adapter that is not declared, under any component    | No test runs its files         |
 
 The rule "no test consumes an operation" counts the files with no `adapter` key,
-and the files of each adapter that the port declares. A port with no Twig view
-therefore declares `view` without a Twig consumer.
+and the files of each adapter that the port declares. A port with no S3 filesystem
+therefore declares `filesystem` without an S3 consumer.
 
 The failure row for an adapter applies only under a declared component. The
 manifest can also declare an adapter of a component that it does not declare. The

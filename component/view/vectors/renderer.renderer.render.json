@@ -1,0 +1,195 @@
+{
+  "operation": "view.renderer.renderer.render",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
+  "cases": [
+    {
+      "id": "plain-text-renders-unchanged",
+      "input": {
+        "templates": {
+          "page": [
+            "<p>Plain text</p>"
+          ]
+        },
+        "name": "page"
+      },
+      "expect": "<p>Plain text</p>"
+    },
+    {
+      "id": "each-variable-stands-where-the-template-writes-it",
+      "input": {
+        "templates": {
+          "page": [
+            "<h1>",
+            {
+              "var": "title"
+            },
+            "</h1><p>",
+            {
+              "var": "name"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "title": "Orders",
+          "name": "World"
+        }
+      },
+      "expect": "<h1>Orders</h1><p>World</p>"
+    },
+    {
+      "id": "an-escaped-value-cannot-add-markup",
+      "input": {
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "escape": "value"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "value": "<b>Bold</b>"
+        }
+      },
+      "expect": "<p>&lt;b&gt;Bold&lt;/b&gt;</p>"
+    },
+    {
+      "id": "the-page-renders-inside-the-layout-it-names",
+      "input": {
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": [
+                "layout"
+              ]
+            },
+            {
+              "call": "startBlock",
+              "args": [
+                "content"
+              ]
+            },
+            "Hello, ",
+            {
+              "var": "name"
+            },
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<main>",
+            {
+              "call": "getBlock",
+              "args": [
+                "content"
+              ]
+            },
+            "</main>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "name": "World"
+        }
+      },
+      "expect": "<main>Hello, World</main>"
+    },
+    {
+      "id": "the-layout-places-each-block-in-its-own-region",
+      "input": {
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": [
+                "layout"
+              ]
+            },
+            {
+              "call": "startBlock",
+              "args": [
+                "content"
+              ]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            },
+            {
+              "call": "startBlock",
+              "args": [
+                "title"
+              ]
+            },
+            "Title",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<h1>",
+            {
+              "call": "getBlock",
+              "args": [
+                "title"
+              ]
+            },
+            "</h1><main>",
+            {
+              "call": "getBlock",
+              "args": [
+                "content"
+              ]
+            },
+            "</main>"
+          ]
+        },
+        "name": "page"
+      },
+      "expect": "<h1>Title</h1><main>Page</main>"
+    },
+    {
+      "id": "a-partial-renders-where-the-page-asks-for-it",
+      "input": {
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "call": "getPartial",
+              "args": [
+                "partial",
+                {
+                  "name": "John"
+                }
+              ]
+            },
+            "</p>"
+          ],
+          "partial": [
+            "<b>",
+            {
+              "var": "name"
+            },
+            "</b>"
+          ]
+        },
+        "name": "page"
+      },
+      "expect": "<p><b>John</b></p>"
+    },
+    {
+      "id": "a-missing-template-fails",
+      "input": {
+        "templates": {},
+        "name": "missing"
+      },
+      "fails": true
+    }
+  ]
+}
