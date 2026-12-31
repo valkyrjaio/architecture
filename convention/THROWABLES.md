@@ -148,6 +148,43 @@ Language root (e.g. \InvalidArgumentException)
 
 ---
 
+## Messages
+
+**The same failure gives the same message in every port.** The rule binds the throwables that Valkyrja ships. The
+component document must list each message beside the failure that gives it, and a test vector checks the message
+([`TEST_VECTORS.md`](TEST_VECTORS.md)). A port copies the text exactly.
+
+- **A value in a message is a placeholder in the document**, such as `The route {name} was not found.` The document
+  names each value. Every port writes the value in the same place and in the same form.
+- **A message holds no name that only one language has.** A type is named with the word that the document uses, such as
+  `string`, and not with the word that the language prints. A class is named with the name that the document gives it,
+  without a namespace. A message names no throwable, because Go gives a throwable another suffix.
+- **A binding key is the one value whose form differs.** Each language spells the key its own way
+  ([`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md)), and the message holds the key as the caller passed it, also where
+  the key is a class name. The text around the key is the same in every port.
+- **A message holds no secret value**, such as a password, a token or a signing key. A message reaches a log. Name the field, and
+  never write its content.
+- **Text from outside Valkyrja is not part of a message.** A library, a database and an operating system each write their
+  own text, and that text differs between languages, versions and hosts. The message states in Valkyrja's words what
+  failed. The throwable keeps the original failure as its cause, so a reader still finds the original text there. In Go,
+  `Error()` returns the message alone, and `Unwrap()` returns the cause.
+
+```php
+// Wrong. The text of the driver becomes the message.
+throw new ComponentConnectException($driverException->getMessage());
+
+// Right. The message is the same in every port, and the cause holds the text of the driver.
+throw new ComponentConnectException('The connection failed.', previous: $driverException);
+```
+
+The trace code does not depend on the message ([`THROWABLE.md`](../component/throwable/THROWABLE.md)). A change to a
+message therefore changes no trace code.
+
+An application can still use its own text. It throws its own throwables, and it passes its own message where a contract
+takes one, as a validation rule does ([Validation](../component/validation/README.md)).
+
+---
+
 ## Catch Boundaries
 
 The hierarchy provides meaningful catch boundaries at every level:

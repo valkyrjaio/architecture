@@ -162,10 +162,9 @@ condition written inline at a call site is.
 
 ## Permitted variation
 
-| Variation                 | Reason                                                       |
-| ------------------------- | ------------------------------------------------------------ |
-| which rules ship          | a language's own formats and types differ                    |
-| how a message is rendered | a port renders its own text, and an application overrides it |
+| Variation        | Reason                                    |
+| ---------------- | ----------------------------------------- |
+| which rules ship | a language's own formats and types differ |
 
 The two contracts, their operations and the collect-then-report behavior do not
 vary.

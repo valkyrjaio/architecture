@@ -40,9 +40,9 @@ A test of an operation does this at a minimum:
 3. It projects the whole result to the shape that `returns` states, and it corrects nothing. It marks a list that compares in any order.
 4. It gives the projection to the harness, which decides the outcome.
 
-The harness then checks the value of the result, the name of the throwable, and the result of every step. A mistake in the test fails the test, whether the manifest declares the component or not.
+The harness then checks the value of the result, the name and the message of the throwable, and the result of every step. A mistake in the test fails the test, whether the manifest declares the component or not.
 
-**No test holds a copy of a common part.** A test does not read a vector file, compare values, match the name of a throwable, loop over steps, check the type of an input or decide a skip. The harness does each one.
+**No test holds a copy of a common part.** A test does not read a vector file, compare values, match the name or the message of a throwable, loop over steps, check the type of an input or decide a skip. The harness does each one.
 
 The rest belongs to the language: the files of the tests, their names and structure, the data providers, and the test doubles.
 
@@ -123,7 +123,7 @@ The closure of each test builds the values that the operation takes. The harness
 
 `getRevision` gives nothing when `git rev-parse --show-toplevel` fails, or when it names another directory than the path. The two paths are equal when they name one directory after each symbolic link. Any other git command that fails, or a git that does not start, is a failure of the check.
 
-A case holds the `id`, the component, the `input`, the one of `expect`, `throws` and `fails` that the file gives, the comparison (`exact` or `subset`), and whether the manifest declares the component. A case with no `input` has a null input.
+A case holds the `id`, the component, the `input`, the one of `expect`, `throws` and `fails` that the file gives, the `message` beside `throws`, the comparison (`exact` or `subset`), and whether the manifest declares the component. A case with no `input` has a null input.
 
 **A fixture reference becomes the path of a fresh copy.** A reference is a map whose only key is `fixture`. A reference names a file, and the loader checks each reference when it loads the case. Each reference gets a copy of its own, in a temporary directory of its own, with the name of the source file. The harness removes the copies when the tests end.
 
@@ -153,9 +153,10 @@ The reasons for a vector file:
 - `it holds no cases`
 - `case <index> has no id`. The index starts at 0. A case that is not a map has no id.
 - ``the id `<id>` appears twice``
-- ``the case `<id>` holds the unknown key `<key>` ``. The known keys are `id`, `input`, `expect`, `throws` and `fails`.
+- ``the case `<id>` holds the unknown key `<key>` ``. The known keys are `id`, `input`, `expect`, `throws`, `message` and `fails`.
 - ``the case `<id>` must hold one of `expect`, `throws` and `fails` ``. Two of them are an error too. A null `expect` counts as an `expect`.
 - `` `throws` of the case `<id>` must be a string ``
+- `` `message` of the case `<id>` must be a string beside `throws` ``. A `message` without `throws` is an error too.
 - `` `fails` of the case `<id>` must be `true` ``
 
 The reasons for a manifest:
@@ -195,20 +196,24 @@ A test reads each value of an input through `VectorInput`. A value of another ty
 
 `check` takes a case and a closure. The closure takes the input, calls the code of the port, and returns the projected result. `check` applies the first row that agrees:
 
-| The closure                                           | The case | Outcome                                          | Message                                                           |
-| ----------------------------------------------------- | -------- | ------------------------------------------------ | ----------------------------------------------------------------- |
-| throws a `VectorDefect`, or an error that is a defect | any      | `defect`                                         | `The test itself failed, not the operation: <reason>`             |
-| throws a `VectorFailure`                              | any      | `failure`                                        | the message of the throwable                                      |
-| throws                                                | `throws` | `pass` when the name agrees, else `failure`      | ``Expected `<name>`, and the operation threw `<name>`: <reason>`` |
-| throws                                                | `fails`  | `pass`                                           |                                                                   |
-| throws                                                | `expect` | `failure`                                        | ``The operation threw `<name>`: <reason>``                        |
-| returns                                               | `throws` | `failure`                                        | ``Expected `<name>`, and the operation returned <value>``         |
-| returns                                               | `fails`  | `failure`                                        | `Expected the operation to fail, and it returned <value>`         |
-| returns                                               | `expect` | `pass` when the values are equal, else `failure` | `Expected: <value>. Actual: <value>`                              |
+| The closure                                              | The case | Outcome                                          | Message                                                                     |
+| -------------------------------------------------------- | -------- | ------------------------------------------------ | --------------------------------------------------------------------------- |
+| throws a `VectorDefect`, or an error that is a defect    | any      | `defect`                                         | `The test itself failed, not the operation: <reason>`                       |
+| throws a `VectorFailure`                                 | any      | `failure`                                        | the message of the throwable                                                |
+| throws, and the name does not agree                      | `throws` | `failure`                                        | ``Expected `<name>`, and the operation threw `<name>`: <reason>``           |
+| throws, and the message is not the `message` of the case | `throws` | `failure`                                        | `Expected the message <value>, and the operation threw the message <value>` |
+| throws                                                   | `throws` | `pass`                                           |                                                                             |
+| throws                                                   | `fails`  | `pass`                                           |                                                                             |
+| throws                                                   | `expect` | `failure`                                        | ``The operation threw `<name>`: <reason>``                                  |
+| returns                                                  | `throws` | `failure`                                        | ``Expected `<name>`, and the operation returned <value>``                   |
+| returns                                                  | `fails`  | `failure`                                        | `Expected the operation to fail, and it returned <value>`                   |
+| returns                                                  | `expect` | `pass` when the values are equal, else `failure` | `Expected: <value>. Actual: <value>`                                        |
 
 A `failure` of a component that the manifest does not declare becomes a `gap`. Its message is ``Gap: parity.json does not declare the component `<component>`. `` and then the message of the failure.
 
 A message shows a value as JSON with no spaces, with the keys of each map in the order of their code points, and in full. It escapes only `"`, `\` and the control characters. A value that is not neutral data shows as the name of its class between `<` and `>`.
+
+**The message agrees when both texts are equal.** The runner compares the message of the throwable whose name agreed, without that name and without its cause. In Go, that is the text that `Error()` of that error returns. A case with no `message` checks only the name.
 
 A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
 
@@ -324,7 +329,7 @@ A case with `"requires": "exceptions"` runs only in a language that throws. A ca
 
 A case with `"trees": "one"` passes in the test tree as the source tree too. A case with `"trees": "none"` passes in two trees that hold no code of the test. Each package tests itself that a frame of the harness belongs to neither tree.
 
-**A scripted consumer** has one key:
+**A scripted consumer** has one key, and `throws` can have `message` beside it:
 
 | Key                  | The consumer                                                                                             |
 | -------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -334,7 +339,7 @@ A case with `"trees": "one"` passes in the test tree as the source tree too. A c
 | `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                            |
 | `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                  |
 | `returnsObject`      | returns an object of a class that has the value as its only field, `value`                               |
-| `throws`             | throws the sample throwable of that shared name                                                          |
+| `throws`             | throws the sample throwable of that shared name, with the text of `message` where the consumer has one   |
 | `throwsDouble`       | throws a class that the test tree declares                                                               |
 | `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                              |
 | `assertionFails`     | fails an assertion of the test framework                                                                 |
