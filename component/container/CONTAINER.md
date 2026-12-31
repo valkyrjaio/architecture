@@ -276,10 +276,13 @@ has not run for that id. The child resolves that target itself in two cases:
 - The parent has a publisher for the target and has not run it, and the child
   also has a publisher for the target.
 
-A child built from the registrations of the parent holds the singleton bindings
-and the publishers of the parent, but not the factories. A child that reads the
-maps of the parent directly always meets the second half of each case. A child
-with neither meets the second half only through its own registrations.
+The kind of child decides when the child has such a binding or publisher:
+
+- A child that receives a copy of the data of the parent has the singleton
+  bindings and the publishers in that copy, but not the factories.
+- A child that receives no copy has only its own registrations.
+- A native variant, which shares the maps of the parent, always has the binding
+  or the publisher that the parent has.
 
 The two cases keep one unit of work from building the target two times, one time
 in the parent and one time in the child. Every other target resolves in the
