@@ -74,7 +74,7 @@ The input of an `entry` vector describes one call of `start` or `app`:
 | `callbacks`       | a list of callback names                                                                 |
 | `processTimezone` | the default timezone of the process before the call. The test sets it                    |
 
-`start` sets the base path and the default timezone of the process. The test restores both after the call.
+`start` sets the base path and the default timezone of the process. After a call of `start` or `app`, the test restores both.
 
 The callback `record` counts its call. The callback `publish-container-data` registers container data of its own on the container of the application.
 
