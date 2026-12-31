@@ -47,9 +47,16 @@ the properties you change.
 
 ```text
 class Config extends GrpcConfig {
-    maxInboundMessages = 200
 
-    routeMatchedMiddleware = [AppAuthMiddleware]
+    construct() {
+        super(
+            // ...the rest of the config
+            maxInboundMessages: 200,
+            routeMatchedMiddleware: [
+                AppAuthMiddleware,
+            ],
+        )
+    }
 }
 ```
 
