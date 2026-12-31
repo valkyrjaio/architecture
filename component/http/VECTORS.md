@@ -6,7 +6,7 @@ This document defines the inputs that the Http vectors use in addition to [`TEST
 
 ## A raw request
 
-`http.message.request.factory.request-factory.from-raw-request` gives a request as a client sends it. The operation has no method of that name in a port. Each port builds the input that its own server gives, such as a request object or a map of server variables. The test then calls the factory method that the port has for that server, and it reads the server request that comes back.
+The operation `http.message.request.factory.request-factory.from-raw-request` gives a request as a client sends it. The operation stands for the factory method that reads the request of the port's own server, because each port names that method after its server. The test builds the input of that method from the raw request, and it reads the server request that comes back.
 
 | Key        | Is                                                              |
 | ---------- | --------------------------------------------------------------- |
@@ -26,7 +26,17 @@ This document defines the inputs that the Http vectors use in addition to [`TEST
 }
 ```
 
-A port whose factory reads server variables sets the variables that its server sets for that request. The test sets no variable that the server does not set.
+A port whose factory reads server variables sets these, and no other:
+
+| Variable                           | From                                                    |
+| ---------------------------------- | ------------------------------------------------------- |
+| `REQUEST_METHOD`                   | `method`                                                |
+| `REQUEST_URI`                      | `target`                                                |
+| `QUERY_STRING`                     | the part of `target` after the first `?`                |
+| `SERVER_PROTOCOL`                  | `protocol`                                              |
+| `HTTPS`                            | `on` when `secure` is `true`. It is absent otherwise    |
+| `CONTENT_TYPE` or `CONTENT_LENGTH` | the header of that name                                 |
+| `HTTP_` and the name of the header | each other header, in upper case, with `_` for each `-` |
 
 ---
 

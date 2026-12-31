@@ -108,6 +108,24 @@
       }
     },
     {
+      "id": "the-method-connect-is-read",
+      "input": {
+        "method": "CONNECT",
+        "target": "example.com:443",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com:443"
+          ]
+        ]
+      },
+      "expect": {
+        "method": "CONNECT"
+      }
+    },
+    {
       "id": "the-method-options-is-read",
       "input": {
         "method": "OPTIONS",
@@ -322,6 +340,26 @@
       "expect": {
         "requestTarget": "/",
         "path": "/"
+      }
+    },
+    {
+      "id": "a-target-that-is-a-full-uri-gives-its-host-and-its-path",
+      "input": {
+        "method": "GET",
+        "target": "http://example.com/absolute",
+        "protocol": "HTTP/1.1",
+        "secure": false,
+        "headers": [
+          [
+            "Host",
+            "example.com"
+          ]
+        ]
+      },
+      "expect": {
+        "scheme": "http",
+        "host": "example.com",
+        "path": "/absolute"
       }
     },
     {

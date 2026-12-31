@@ -131,6 +131,8 @@ The rules:
 - **The operation id is `<component>.<segment path>.<class>.<method>`**, in
   kebab case, with the `Contract` suffix removed. A constant or an enum case
   uses the method `value`.
+  A method that each port names after its own runtime takes one neutral name, and the
+  component's `VECTORS.md` says which method the name stands for.
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.
