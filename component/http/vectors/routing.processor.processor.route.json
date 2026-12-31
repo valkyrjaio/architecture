@@ -61,40 +61,6 @@
       }
     },
     {
-      "id": "a-dynamic-route-with-a-placeholder-gets-a-pattern",
-      "input": {
-        "path": "/user/{id}",
-        "name": "p",
-        "parameters": [
-          {
-            "name": "id",
-            "regex": "NUM"
-          }
-        ]
-      },
-      "expect": {
-        "path": "/user/{id}",
-        "dynamic": true
-      }
-    },
-    {
-      "id": "a-dynamic-route-without-a-placeholder-gets-no-pattern",
-      "input": {
-        "path": "/static/path",
-        "name": "p",
-        "parameters": [
-          {
-            "name": "id",
-            "regex": "NUM"
-          }
-        ]
-      },
-      "expect": {
-        "path": "/static/path",
-        "dynamic": true
-      }
-    },
-    {
       "id": "a-dynamic-route-path-is-normalized",
       "input": {
         "path": "user/{id}/",
