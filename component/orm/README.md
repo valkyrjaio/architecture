@@ -260,8 +260,9 @@ manager's `lastInsertId`, and it writes the value onto the record. An identifier
 that the application set stays as it is, and `create` does not call
 `lastInsertId`.
 
-An identifier that is unset, null, an empty string, or a zero as a number or as
-text counts as none, and so does an identifier that the entity does not store.
+An identifier counts as none when it is unset, null, an empty string, or a zero as
+a number or as text. An identifier that the entity does not store also counts as
+none.
 
 ### `delete` marks, `forceDelete` removes
 
@@ -559,10 +560,10 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-That holds for the first `update` after a read. A later `update` of the same record
-also writes the properties that the earlier one changed. An `update` after a
-`create` can write every property that the `create` wrote. Read the record again
-when another process can change it.
+That holds for the first `update` after a read. Every later `update` of the same
+record also writes the properties that the earlier ones changed. An `update` after a
+`create` can write every property that the `create` wrote, or it can have nothing to
+write. Read the record again when another process can change it.
 
 To put an earlier value back, set the property and call `update` again:
 
