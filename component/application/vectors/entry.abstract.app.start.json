@@ -34,70 +34,6 @@
       }
     },
     {
-      "id": "an-http-config-is-registered-under-the-http-config-contract",
-      "input": {
-        "config": "http-config"
-      },
-      "expect": {
-        "configContract": true,
-        "configClass": true,
-        "containerContract": true,
-        "applicationContract": true,
-        "httpConfigContract": true,
-        "cliConfigContract": false,
-        "grpcConfigContract": false,
-        "queueConfigContract": false
-      }
-    },
-    {
-      "id": "a-cli-config-is-registered-under-the-cli-config-contract",
-      "input": {
-        "config": "cli-config"
-      },
-      "expect": {
-        "configContract": true,
-        "configClass": true,
-        "containerContract": true,
-        "applicationContract": true,
-        "httpConfigContract": false,
-        "cliConfigContract": true,
-        "grpcConfigContract": false,
-        "queueConfigContract": false
-      }
-    },
-    {
-      "id": "a-grpc-config-is-registered-under-the-grpc-config-contract",
-      "input": {
-        "config": "grpc-config"
-      },
-      "expect": {
-        "configContract": true,
-        "configClass": true,
-        "containerContract": true,
-        "applicationContract": true,
-        "httpConfigContract": false,
-        "cliConfigContract": false,
-        "grpcConfigContract": true,
-        "queueConfigContract": false
-      }
-    },
-    {
-      "id": "a-queue-config-is-registered-under-the-queue-config-contract",
-      "input": {
-        "config": "queue-config"
-      },
-      "expect": {
-        "configContract": true,
-        "configClass": true,
-        "containerContract": true,
-        "applicationContract": true,
-        "httpConfigContract": false,
-        "cliConfigContract": false,
-        "grpcConfigContract": false,
-        "queueConfigContract": true
-      }
-    },
-    {
       "id": "the-base-path-is-set-from-dir",
       "input": {
         "config": "config",
@@ -112,6 +48,7 @@
     {
       "id": "the-default-timezone-is-set-from-timezone",
       "input": {
+        "processTimezone": "Asia/Tokyo",
         "config": "config",
         "args": {
           "timezone": "America/Denver"
@@ -120,6 +57,26 @@
       "expect": {
         "defaultTimezone": "America/Denver"
       }
+    },
+    {
+      "id": "the-default-config-sets-utc",
+      "input": {
+        "processTimezone": "America/Denver",
+        "config": "config"
+      },
+      "expect": {
+        "defaultTimezone": "UTC"
+      }
+    },
+    {
+      "id": "an-invalid-timezone-id-throws",
+      "input": {
+        "config": "config",
+        "args": {
+          "timezone": "Not/AZone"
+        }
+      },
+      "throws": "ApplicationInvalidTimezoneIdException"
     },
     {
       "id": "debug-mode-runs-the-default-exception-handler-step",

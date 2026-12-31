@@ -1,0 +1,21 @@
+{
+  "operation": "application.entry.abstract.app.app",
+  "returns": {
+    "defaultTimezone": "string (the process default timezone id after the call)"
+  },
+  "cases": [
+    {
+      "id": "the-default-timezone-of-the-process-does-not-change",
+      "input": {
+        "processTimezone": "America/Denver",
+        "config": "config",
+        "args": {
+          "timezone": "Asia/Tokyo"
+        }
+      },
+      "expect": {
+        "defaultTimezone": "America/Denver"
+      }
+    }
+  ]
+}

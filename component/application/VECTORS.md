@@ -1,0 +1,105 @@
+# Application test vectors
+
+This document defines the inputs that the Application vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md). The `application.*` vectors of the Http, Cli, Grpc and Queue components use the same inputs.
+
+---
+
+## The class that a vector tests
+
+The `<Framework>` classes of [`APPLICATION.md`](APPLICATION.md#structure) have a neutral name in an operation id. The id writes `valkyrja` for `<Framework>` and `config` for `<Framework>Config`.
+
+**An `abstract` segment names an abstract class.** The test extends that class with a test double that adds nothing. A port that composes tests the shared value itself. A port that writes the forwarding out in each child runs the `kernel.abstract.child-application` cases on each child that it has.
+
+**The double of `entry.abstract.app` constructs its application.** A boot needs an application, and each protocol's entry constructs its own. The double therefore constructs the double of `kernel.abstract.valkyrja`, with the container and the config that the boot gives it. The double binds nothing for a protocol. It can also record that a step ran.
+
+---
+
+## A config
+
+The input of a config vector or a `kernel` vector is a map from a config setting to its value. A setting that the input leaves out keeps the default of the config. A `kernel` vector builds its application with `<Framework>Config`.
+
+| Key                          | Holds                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `tree`                       | the fixture that defines the provider ids. It is not a setting                                                                 |
+| `steps`                      | the calls on the built application, as [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) defines them. It is not a setting |
+| `providers`                  | a list of provider ids                                                                                                         |
+| `callbacks`                  | the number of callbacks. Each one records its call and the value it receives                                                   |
+| a key that ends `Middleware` | a list of middleware ids. `first-middleware` is a middleware test double                                                       |
+| any other key                | the setting of that name, as it is                                                                                             |
+
+```json
+{
+  "tree": { "fixture": "provider-tree/providers.json" },
+  "providers": ["root"],
+  "timezone": "America/Denver"
+}
+```
+
+The id of a framework provider is its class name in kebab case, without the `ComponentProvider` suffix. The id of a framework middleware is its class name in kebab case, without the `Middleware` suffix.
+
+The input of a `child-application` vector holds `parent`, which is the config input of the parent application. An empty input gives the parent the default config.
+
+---
+
+## The provider tree
+
+The fixture `provider-tree/providers.json` holds one entry for each component provider id. The test builds one class for each id, because the walk compares providers by class. Each list in an entry is what one operation returns:
+
+| Key          | The operation           | Its contract                             |
+| ------------ | ----------------------- | ---------------------------------------- |
+| `components` | `getComponentProviders` | the shared `ComponentProviderContract`   |
+| `container`  | `getContainerProviders` | the shared `ComponentProviderContract`   |
+| `event`      | `getEventProviders`     | the shared `ComponentProviderContract`   |
+| `http`       | `getHttpProviders`      | the `ComponentProviderContract` of Http  |
+| `cli`        | `getCliProviders`       | the `ComponentProviderContract` of Cli   |
+| `grpc`       | `getGrpcProviders`      | the `ComponentProviderContract` of Grpc  |
+| `queue`      | `getQueueProviders`     | the `ComponentProviderContract` of Queue |
+
+An id in any list but `components` names a provider that does nothing. The test builds a provider for each id, and maps each collected provider back to its id.
+
+**A provider implements the contract of a protocol only when its entry has the key of that protocol.** An empty list is a provider that implements the contract and returns nothing. `shared-contract-component` has no protocol key, so it implements the shared contract alone and declares no protocol getter.
+
+Warning: this component, Http, Cli, Grpc and Queue each hold a copy of the fixture, because a case names a fixture in its own component. The five copies are the same file. Change all five together.
+
+---
+
+## A boot
+
+The input of an `entry` vector describes one call of `start` or `app`:
+
+| Key               | Holds                                                                                                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `config`          | the config class: `config`, `http-config`, `cli-config`, `grpc-config` or `queue-config`              |
+| `args`            | the settings of that config, as [A config](#a-config) defines them                                    |
+| `callbacks`       | a list of callback names                                                                              |
+| `processTimezone` | the default timezone of the process before the call. The test sets it, and restores the old one after |
+
+The callback `record` counts its call. The callback `publish-container-data` registers container data of its own on the container of the application.
+
+The input of `entry.abstract.app.bootstrap-throwable-handler` is [a config](#a-config).
+
+A field such as `httpConfigContract` is `true` when that contract resolves to the given object. It is `false` when the contract has no binding, and in a port that does not have the contract.
+
+```json
+{
+  "processTimezone": "America/Denver",
+  "config": "config",
+  "args": { "timezone": "Asia/Tokyo" }
+}
+```
+
+---
+
+## A directory
+
+The input of a `directory` vector is one call of a path operation:
+
+| Key        | Holds                                                                                    |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `basePath` | the base path. The test sets it before the call, and restores the old one after          |
+| `segments` | a map from the name of a directory segment to its value. The test sets and restores each |
+| `path`     | the argument of the operation. `null` calls the operation with no path                   |
+
+```json
+{ "basePath": "/base/path", "segments": { "srcPath": "lib" }, "path": null }
+```

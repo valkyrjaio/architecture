@@ -1,0 +1,43 @@
+{
+  "operation": "http.application.entry.app.start",
+  "compare": "subset",
+  "returns": {
+    "configContract": "bool (ConfigContract resolves to the given config)",
+    "configClass": "bool (the config's own class resolves to the given config)",
+    "containerContract": "bool (ContainerContract resolves to the application's container)",
+    "applicationContract": "bool (ApplicationContract resolves to the returned application)",
+    "httpConfigContract": "bool (HttpConfigContract resolves to the given config)",
+    "cliConfigContract": "bool (CliConfigContract resolves to the given config)",
+    "grpcConfigContract": "bool (GrpcConfigContract resolves to the given config)",
+    "queueConfigContract": "bool (QueueConfigContract resolves to the given config)",
+    "httpApplicationContract": "bool (Http's ApplicationContract resolves to the returned application)"
+  },
+  "cases": [
+    {
+      "id": "an-http-config-is-registered-under-the-http-config-contract",
+      "input": {
+        "config": "http-config"
+      },
+      "expect": {
+        "configContract": true,
+        "configClass": true,
+        "containerContract": true,
+        "applicationContract": true,
+        "httpConfigContract": true,
+        "cliConfigContract": false,
+        "grpcConfigContract": false,
+        "queueConfigContract": false
+      }
+    },
+    {
+      "id": "the-application-resolves-to-one-object-under-the-shared-contract-and-the-protocol-contract",
+      "input": {
+        "config": "http-config"
+      },
+      "expect": {
+        "applicationContract": true,
+        "httpApplicationContract": true
+      }
+    }
+  ]
+}
