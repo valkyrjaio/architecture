@@ -51,6 +51,9 @@ is no longer supported, because version 26 has shipped.
 Each port names the runtime versions that it supports. The runtime is the only
 column that differs between the ports.
 
+A runtime in the version 26 row is not a support promise for a port other than PHP.
+It is the runtime that the preview needs.
+
 | Version | PHP               | Java    | Node (TypeScript) | Go    | Python |
 | :------ | :---------------- | :------ | :---------------- | :---- | :----- |
 | 25 (*)  | 8.4 – 8.6         | —       | —                 | —     | —      |
