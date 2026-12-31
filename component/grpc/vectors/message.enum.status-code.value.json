@@ -1,0 +1,91 @@
+{
+  "operation": "grpc.message.enum.status-code.value",
+  "returns": "int (the code carried in the grpc-status trailer)",
+  "cases": [
+    {
+      "id": "ok",
+      "input": "OK",
+      "expect": 0
+    },
+    {
+      "id": "cancelled",
+      "input": "CANCELLED",
+      "expect": 1
+    },
+    {
+      "id": "unknown",
+      "input": "UNKNOWN",
+      "expect": 2
+    },
+    {
+      "id": "invalid-argument",
+      "input": "INVALID_ARGUMENT",
+      "expect": 3
+    },
+    {
+      "id": "deadline-exceeded",
+      "input": "DEADLINE_EXCEEDED",
+      "expect": 4
+    },
+    {
+      "id": "not-found",
+      "input": "NOT_FOUND",
+      "expect": 5
+    },
+    {
+      "id": "already-exists",
+      "input": "ALREADY_EXISTS",
+      "expect": 6
+    },
+    {
+      "id": "permission-denied",
+      "input": "PERMISSION_DENIED",
+      "expect": 7
+    },
+    {
+      "id": "resource-exhausted",
+      "input": "RESOURCE_EXHAUSTED",
+      "expect": 8
+    },
+    {
+      "id": "failed-precondition",
+      "input": "FAILED_PRECONDITION",
+      "expect": 9
+    },
+    {
+      "id": "aborted",
+      "input": "ABORTED",
+      "expect": 10
+    },
+    {
+      "id": "out-of-range",
+      "input": "OUT_OF_RANGE",
+      "expect": 11
+    },
+    {
+      "id": "unimplemented",
+      "input": "UNIMPLEMENTED",
+      "expect": 12
+    },
+    {
+      "id": "internal",
+      "input": "INTERNAL",
+      "expect": 13
+    },
+    {
+      "id": "unavailable",
+      "input": "UNAVAILABLE",
+      "expect": 14
+    },
+    {
+      "id": "data-loss",
+      "input": "DATA_LOSS",
+      "expect": 15
+    },
+    {
+      "id": "unauthenticated",
+      "input": "UNAUTHENTICATED",
+      "expect": 16
+    }
+  ]
+}

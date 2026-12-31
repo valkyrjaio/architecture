@@ -1,0 +1,58 @@
+{
+  "operation": "grpc.message.status.status.with-code",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "with-code-changes-the-code",
+      "input": {
+        "status": {
+          "code": "OK"
+        },
+        "code": "NOT_FOUND"
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "with-code-keeps-the-details",
+      "input": {
+        "status": {
+          "code": "INTERNAL",
+          "message": "boom",
+          "details": "detail-bytes"
+        },
+        "code": "UNKNOWN"
+      },
+      "expect": {
+        "code": "UNKNOWN",
+        "details": "detail-bytes",
+        "hasDetails": true
+      }
+    },
+    {
+      "id": "with-code-to-cancelled-is-a-cancellation",
+      "input": {
+        "status": {
+          "code": "OK"
+        },
+        "code": "CANCELLED"
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "isOk": false,
+        "isCancellation": true
+      }
+    }
+  ]
+}

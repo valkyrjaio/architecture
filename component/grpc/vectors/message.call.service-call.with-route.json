@@ -1,0 +1,34 @@
+{
+  "operation": "grpc.message.call.service-call.with-route",
+  "returns": {
+    "hasRoute": "bool",
+    "routeMethod": "string|null",
+    "method": "string"
+  },
+  "cases": [
+    {
+      "id": "with-route-carries-the-route",
+      "input": {
+        "call": "/example.Greeter/SayHello",
+        "route": "/example.Greeter/SayHello"
+      },
+      "expect": {
+        "hasRoute": true,
+        "routeMethod": "/example.Greeter/SayHello",
+        "method": "/example.Greeter/SayHello"
+      }
+    },
+    {
+      "id": "with-route-keeps-the-method-of-the-call",
+      "input": {
+        "call": "/example.Greeter/SayHello",
+        "route": "/example.Greeter/SayGoodbye"
+      },
+      "expect": {
+        "hasRoute": true,
+        "routeMethod": "/example.Greeter/SayGoodbye",
+        "method": "/example.Greeter/SayHello"
+      }
+    }
+  ]
+}

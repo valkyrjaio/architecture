@@ -1,0 +1,27 @@
+{
+  "operation": "grpc.routing.data.route.with-client-streaming",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "with-client-streaming-true-sets-the-flag",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "value": true
+      },
+      "expect": true
+    },
+    {
+      "id": "with-client-streaming-false-clears-the-flag",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "clientStreaming": true
+        },
+        "value": false
+      },
+      "expect": false
+    }
+  ]
+}

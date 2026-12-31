@@ -1,0 +1,39 @@
+{
+  "operation": "grpc.message.status.status.resource-exhausted",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "resource-exhausted-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "RESOURCE_EXHAUSTED",
+        "message": "Resource exhausted",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "resource-exhausted-with-a-message-uses-the-message",
+      "input": {
+        "message": "Custom."
+      },
+      "expect": {
+        "code": "RESOURCE_EXHAUSTED",
+        "message": "Custom.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

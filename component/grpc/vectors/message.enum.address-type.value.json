@@ -1,0 +1,26 @@
+{
+  "operation": "grpc.message.enum.address-type.value",
+  "returns": "string (the canonical case name; the case exists)",
+  "cases": [
+    {
+      "id": "ipv4",
+      "input": "IPV4",
+      "expect": "IPV4"
+    },
+    {
+      "id": "ipv6",
+      "input": "IPV6",
+      "expect": "IPV6"
+    },
+    {
+      "id": "unix",
+      "input": "UNIX",
+      "expect": "UNIX"
+    },
+    {
+      "id": "unknown",
+      "input": "UNKNOWN",
+      "expect": "UNKNOWN"
+    }
+  ]
+}

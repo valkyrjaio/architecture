@@ -1,0 +1,27 @@
+{
+  "operation": "grpc.routing.data.route.with-request-type",
+  "returns": "string|null (the type label)",
+  "cases": [
+    {
+      "id": "with-request-type-sets-the-type",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "type": "HelloRequest"
+      },
+      "expect": "HelloRequest"
+    },
+    {
+      "id": "with-request-type-null-clears-the-type",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "requestType": "HelloRequest"
+        },
+        "type": null
+      },
+      "expect": null
+    }
+  ]
+}

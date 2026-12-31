@@ -1,0 +1,87 @@
+{
+  "operation": "grpc.message.cancellation.cancellation-token.on-cancelled",
+  "returns": {
+    "isCancelled": "bool",
+    "reason": "string|null (canonical case name)",
+    "listenerRuns": "list<string> (the label of each listener, in the order the listeners ran)"
+  },
+  "cases": [
+    {
+      "id": "a-listener-does-not-run-before-a-cancellation",
+      "input": {
+        "steps": [
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": false,
+        "reason": null,
+        "listenerRuns": []
+      }
+    },
+    {
+      "id": "a-listener-registered-after-the-cancellation-runs-at-once",
+      "input": {
+        "steps": [
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          },
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "CLIENT_CANCELLED",
+        "listenerRuns": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "a-listener-registered-twice-runs-twice",
+      "input": {
+        "steps": [
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "CLIENT_CANCELLED",
+        "listenerRuns": [
+          "a",
+          "a"
+        ]
+      }
+    }
+  ]
+}

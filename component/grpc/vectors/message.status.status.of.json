@@ -1,0 +1,42 @@
+{
+  "operation": "grpc.message.status.status.of",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "of-without-a-message-uses-the-default-message",
+      "input": {
+        "code": "ABORTED"
+      },
+      "expect": {
+        "code": "ABORTED",
+        "message": "Aborted",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "of-with-a-message-uses-the-message",
+      "input": {
+        "code": "ABORTED",
+        "message": "Try again."
+      },
+      "expect": {
+        "code": "ABORTED",
+        "message": "Try again.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "operation": "grpc.message.response.service-response.with-messages",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "with-messages-replaces-the-messages",
+      "input": {
+        "response": {
+          "status": {
+            "code": "OK"
+          },
+          "messages": [
+            "m"
+          ],
+          "initialMetadata": [
+            [
+              "h",
+              [
+                "1"
+              ]
+            ]
+          ],
+          "trailingMetadata": [
+            [
+              "t",
+              [
+                "2"
+              ]
+            ]
+          ]
+        },
+        "messages": [
+          "a",
+          "b"
+        ]
+      },
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "messages": [
+          "a",
+          "b"
+        ],
+        "initialMetadata": [
+          [
+            "h",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "trailingMetadata": [
+          [
+            "t",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "with-no-messages-clears-the-messages",
+      "input": {
+        "response": {
+          "status": {
+            "code": "OK"
+          },
+          "messages": [
+            "m"
+          ],
+          "initialMetadata": [
+            [
+              "h",
+              [
+                "1"
+              ]
+            ]
+          ],
+          "trailingMetadata": [
+            [
+              "t",
+              [
+                "2"
+              ]
+            ]
+          ]
+        },
+        "messages": []
+      },
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "messages": [],
+        "initialMetadata": [
+          [
+            "h",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "trailingMetadata": [
+          [
+            "t",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "isCancellation": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "operation": "grpc.message.status.status.not-found",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "not-found-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "Not found",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "not-found-with-a-message-uses-the-message",
+      "input": {
+        "message": "Custom."
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "Custom.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

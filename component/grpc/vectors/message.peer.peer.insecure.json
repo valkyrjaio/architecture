@@ -1,0 +1,19 @@
+{
+  "operation": "grpc.message.peer.peer.insecure",
+  "returns": {
+    "address": "string",
+    "addressType": "string (canonical case name)",
+    "authType": "string (getAuthContext().getType())"
+  },
+  "cases": [
+    {
+      "id": "an-insecure-peer-has-an-unknown-address-type-and-insecure-auth",
+      "input": "10.0.0.1:5000",
+      "expect": {
+        "address": "10.0.0.1:5000",
+        "addressType": "UNKNOWN",
+        "authType": "insecure"
+      }
+    }
+  ]
+}

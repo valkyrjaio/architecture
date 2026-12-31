@@ -1,0 +1,41 @@
+{
+  "operation": "grpc.message.response.service-response.ok",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "ok-without-a-message-carries-no-messages",
+      "input": {},
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "ok-with-a-message-carries-that-message",
+      "input": {
+        "message": "hello"
+      },
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "messages": [
+          "hello"
+        ],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": false
+      }
+    }
+  ]
+}

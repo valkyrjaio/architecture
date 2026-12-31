@@ -1,0 +1,91 @@
+{
+  "operation": "grpc.message.enum.status-code.is-cancellation",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ok-is-not-a-cancellation",
+      "input": "OK",
+      "expect": false
+    },
+    {
+      "id": "cancelled-is-a-cancellation",
+      "input": "CANCELLED",
+      "expect": true
+    },
+    {
+      "id": "unknown-is-not-a-cancellation",
+      "input": "UNKNOWN",
+      "expect": false
+    },
+    {
+      "id": "invalid-argument-is-not-a-cancellation",
+      "input": "INVALID_ARGUMENT",
+      "expect": false
+    },
+    {
+      "id": "deadline-exceeded-is-a-cancellation",
+      "input": "DEADLINE_EXCEEDED",
+      "expect": true
+    },
+    {
+      "id": "not-found-is-not-a-cancellation",
+      "input": "NOT_FOUND",
+      "expect": false
+    },
+    {
+      "id": "already-exists-is-not-a-cancellation",
+      "input": "ALREADY_EXISTS",
+      "expect": false
+    },
+    {
+      "id": "permission-denied-is-not-a-cancellation",
+      "input": "PERMISSION_DENIED",
+      "expect": false
+    },
+    {
+      "id": "resource-exhausted-is-not-a-cancellation",
+      "input": "RESOURCE_EXHAUSTED",
+      "expect": false
+    },
+    {
+      "id": "failed-precondition-is-not-a-cancellation",
+      "input": "FAILED_PRECONDITION",
+      "expect": false
+    },
+    {
+      "id": "aborted-is-not-a-cancellation",
+      "input": "ABORTED",
+      "expect": false
+    },
+    {
+      "id": "out-of-range-is-not-a-cancellation",
+      "input": "OUT_OF_RANGE",
+      "expect": false
+    },
+    {
+      "id": "unimplemented-is-not-a-cancellation",
+      "input": "UNIMPLEMENTED",
+      "expect": false
+    },
+    {
+      "id": "internal-is-not-a-cancellation",
+      "input": "INTERNAL",
+      "expect": false
+    },
+    {
+      "id": "unavailable-is-not-a-cancellation",
+      "input": "UNAVAILABLE",
+      "expect": false
+    },
+    {
+      "id": "data-loss-is-not-a-cancellation",
+      "input": "DATA_LOSS",
+      "expect": false
+    },
+    {
+      "id": "unauthenticated-is-not-a-cancellation",
+      "input": "UNAUTHENTICATED",
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "operation": "grpc.message.call.service-call.send",
+  "returns": {
+    "isStreaming": "bool",
+    "sent": "list<string> (the messages the sink received, in order)"
+  },
+  "cases": [
+    {
+      "id": "a-streaming-call-pushes-each-message-to-the-sink",
+      "input": {
+        "streaming": true,
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "send",
+            "args": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isStreaming": true,
+        "sent": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "a-route-copy-sends-through-the-same-sink",
+      "input": {
+        "streaming": true,
+        "via": "route-copy",
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isStreaming": true,
+        "sent": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "a-buffered-call-is-not-streaming",
+      "input": {
+        "streaming": false,
+        "steps": []
+      },
+      "expect": {
+        "isStreaming": false,
+        "sent": []
+      }
+    },
+    {
+      "id": "send-on-a-buffered-call-fails",
+      "input": {
+        "streaming": false,
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "throws": "GrpcNonStreamingSendException"
+    },
+    {
+      "id": "a-send-that-starts-during-a-send-fails",
+      "input": {
+        "streaming": true,
+        "reenter": "same-call",
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "reenter"
+            ]
+          }
+        ]
+      },
+      "throws": "GrpcConcurrentSendException"
+    },
+    {
+      "id": "a-send-from-a-route-copy-that-starts-during-a-send-fails",
+      "input": {
+        "streaming": true,
+        "reenter": "route-copy",
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "reenter"
+            ]
+          }
+        ]
+      },
+      "throws": "GrpcConcurrentSendException"
+    },
+    {
+      "id": "the-send-guard-is-released-after-a-failed-send",
+      "input": {
+        "streaming": true,
+        "reenter": "same-call",
+        "steps": [
+          {
+            "call": "send",
+            "args": [
+              "reenter"
+            ],
+            "catches": true
+          },
+          {
+            "call": "send",
+            "args": [
+              "b"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isStreaming": true,
+        "sent": [
+          "reenter",
+          "b"
+        ]
+      }
+    }
+  ]
+}

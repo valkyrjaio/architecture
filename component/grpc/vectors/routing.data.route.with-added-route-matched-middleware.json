@@ -1,0 +1,57 @@
+{
+  "operation": "grpc.routing.data.route.with-added-route-matched-middleware",
+  "returns": "list<string> (middleware labels)",
+  "cases": [
+    {
+      "id": "the-middleware-is-appended",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "second"
+        ]
+      },
+      "expect": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "id": "a-repeated-middleware-is-appended-again-and-never-deduplicated",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "first"
+        ]
+      },
+      "expect": [
+        "first",
+        "first"
+      ]
+    },
+    {
+      "id": "adding-nothing-changes-nothing",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": []
+      },
+      "expect": [
+        "first"
+      ]
+    }
+  ]
+}

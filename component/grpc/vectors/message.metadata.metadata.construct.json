@@ -1,0 +1,284 @@
+{
+  "operation": "grpc.message.metadata.metadata.construct",
+  "returns": "list<[string, list<string>]> (each key and its values, in iteration order)",
+  "cases": [
+    {
+      "id": "no-values-gives-empty-metadata",
+      "input": {
+        "values": []
+      },
+      "expect": []
+    },
+    {
+      "id": "keys-are-lowercased",
+      "input": {
+        "values": [
+          [
+            "X-Trace-Id",
+            [
+              "abc"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "x-trace-id",
+          [
+            "abc"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "keys-keep-insertion-order",
+      "input": {
+        "values": [
+          [
+            "b",
+            [
+              "1"
+            ]
+          ],
+          [
+            "a",
+            [
+              "2"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "b",
+          [
+            "1"
+          ]
+        ],
+        [
+          "a",
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-key-keeps-every-value-in-order",
+      "input": {
+        "values": [
+          [
+            "accept",
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "accept",
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-numeric-key-is-a-valid-key",
+      "input": {
+        "values": [
+          [
+            "123",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "123",
+          [
+            "v"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-key-may-hold-dots-dashes-and-underscores",
+      "input": {
+        "values": [
+          [
+            "a.b-c_d",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "a.b-c_d",
+          [
+            "v"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "an-empty-ascii-value-is-accepted",
+      "input": {
+        "values": [
+          [
+            "x-empty",
+            [
+              ""
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "x-empty",
+          [
+            ""
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-printable-ascii-value-is-accepted",
+      "input": {
+        "values": [
+          [
+            "x-text",
+            [
+              " !~"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "x-text",
+          [
+            " !~"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-binary-key-accepts-any-bytes",
+      "input": {
+        "values": [
+          [
+            "x-data-bin",
+            [
+              "\u0000\u0001\n"
+            ]
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "x-data-bin",
+          [
+            "\u0000\u0001\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "a-key-with-an-empty-value-list-is-kept",
+      "input": {
+        "values": [
+          [
+            "x-none",
+            []
+          ]
+        ]
+      },
+      "expect": [
+        [
+          "x-none",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "an-empty-key-is-rejected",
+      "input": {
+        "values": [
+          [
+            "",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-key-with-a-space-is-rejected",
+      "input": {
+        "values": [
+          [
+            "x trace",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-key-with-a-colon-is-rejected",
+      "input": {
+        "values": [
+          [
+            "x:trace",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-key-with-a-trailing-newline-is-rejected",
+      "input": {
+        "values": [
+          [
+            "x-trace\n",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-key-with-a-non-ascii-letter-is-rejected",
+      "input": {
+        "values": [
+          [
+            "x-tréce",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

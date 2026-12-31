@@ -1,0 +1,66 @@
+{
+  "operation": "grpc.routing.collection.route-collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "has-a-collected-method",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.Greeter/SayHello"
+      },
+      "expect": true
+    },
+    {
+      "id": "has-not-an-unknown-method",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.Greeter/SayGoodbye"
+      },
+      "expect": false
+    },
+    {
+      "id": "has-not-the-method-with-a-trailing-slash",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.Greeter/SayHello/"
+      },
+      "expect": false
+    },
+    {
+      "id": "has-not-the-method-in-another-case",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.greeter/sayhello"
+      },
+      "expect": false
+    },
+    {
+      "id": "has-not-the-service-alone",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.Greeter"
+      },
+      "expect": false
+    }
+  ]
+}

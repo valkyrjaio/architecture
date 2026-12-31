@@ -1,0 +1,23 @@
+{
+  "operation": "grpc.message.peer.auth-context.insecure",
+  "returns": {
+    "type": "string",
+    "properties": "map<string, list<string>>",
+    "peerCertificates": "list<string>",
+    "peerSubject": "string|null",
+    "transportSecurityType": "string|null"
+  },
+  "cases": [
+    {
+      "id": "an-insecure-auth-context-carries-nothing",
+      "input": {},
+      "expect": {
+        "type": "insecure",
+        "properties": {},
+        "peerCertificates": [],
+        "peerSubject": null,
+        "transportSecurityType": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "operation": "grpc.message.deadline.deadline.from-absolute",
+  "returns": {
+    "hasDeadline": "bool",
+    "isExpired": "bool",
+    "remaining": "number (seconds)",
+    "absoluteTime": "number (seconds since the Unix epoch)"
+  },
+  "cases": [
+    {
+      "id": "a-future-instant-has-time-left",
+      "input": {
+        "now": 1000,
+        "absoluteTime": 1060
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": false,
+        "remaining": 60,
+        "absoluteTime": 1060
+      }
+    },
+    {
+      "id": "a-fractional-instant-keeps-the-fraction",
+      "input": {
+        "now": 1000,
+        "absoluteTime": 1000.5
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": false,
+        "remaining": 0.5,
+        "absoluteTime": 1000.5
+      }
+    },
+    {
+      "id": "the-deadline-expires-exactly-at-the-instant",
+      "input": {
+        "now": 1000,
+        "absoluteTime": 1000
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": true,
+        "remaining": 0,
+        "absoluteTime": 1000
+      }
+    },
+    {
+      "id": "a-past-instant-is-expired-and-the-remaining-time-clamps-to-zero",
+      "input": {
+        "now": 1000,
+        "absoluteTime": 900
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": true,
+        "remaining": 0,
+        "absoluteTime": 900
+      }
+    }
+  ]
+}

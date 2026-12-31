@@ -1,0 +1,160 @@
+{
+  "operation": "grpc.middleware.handler.route-matched-handler.route-matched",
+  "returns": {
+    "ran": "list<string> (the middleware labels, in the order they ran)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order) of the result, when the result is a response",
+    "code": "string|null (the status code of the result when the result is a response; null when the result is the call or the route)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "no-middleware-passes-the-input-through",
+      "input": {
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "ran": [],
+        "code": null
+      }
+    },
+    {
+      "id": "constructor-middleware-runs-in-order",
+      "input": {
+        "middleware": [
+          "first",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "ran": [
+          "first",
+          "second"
+        ],
+        "code": null
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-constructor-middleware",
+      "input": {
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          [
+            "second"
+          ]
+        ]
+      },
+      "expect": {
+        "ran": [
+          "first",
+          "second"
+        ],
+        "code": null
+      }
+    },
+    {
+      "id": "each-add-appends-in-order",
+      "input": {
+        "middleware": [],
+        "added": [
+          [
+            "second"
+          ],
+          [
+            "first"
+          ]
+        ]
+      },
+      "expect": {
+        "ran": [
+          "second",
+          "first"
+        ],
+        "code": null
+      }
+    },
+    {
+      "id": "a-middleware-added-twice-runs-twice",
+      "input": {
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          [
+            "first"
+          ]
+        ]
+      },
+      "expect": {
+        "ran": [
+          "first",
+          "first"
+        ],
+        "code": null
+      }
+    },
+    {
+      "id": "a-short-circuit-stops-the-chain",
+      "input": {
+        "middleware": [
+          "stop",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "ran": [
+          "stop"
+        ],
+        "code": "PERMISSION_DENIED"
+      }
+    },
+    {
+      "id": "a-cancelled-call-runs-no-middleware-and-answers-cancelled",
+      "input": {
+        "middleware": [
+          "first"
+        ],
+        "added": [],
+        "cancelled": "CLIENT_CANCELLED"
+      },
+      "expect": {
+        "ran": [],
+        "code": "CANCELLED"
+      }
+    },
+    {
+      "id": "a-call-cancelled-for-its-deadline-answers-deadline-exceeded",
+      "input": {
+        "middleware": [
+          "first"
+        ],
+        "added": [],
+        "cancelled": "DEADLINE_EXCEEDED"
+      },
+      "expect": {
+        "ran": [],
+        "code": "DEADLINE_EXCEEDED"
+      }
+    },
+    {
+      "id": "a-middleware-that-cancels-the-call-ends-in-a-cancelled-response",
+      "input": {
+        "middleware": [
+          "cancel",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "ran": [
+          "cancel"
+        ],
+        "code": "CANCELLED"
+      }
+    }
+  ]
+}

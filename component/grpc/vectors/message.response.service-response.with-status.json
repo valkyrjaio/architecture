@@ -1,0 +1,125 @@
+{
+  "operation": "grpc.message.response.service-response.with-status",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "with-status-replaces-the-status-and-keeps-the-rest",
+      "input": {
+        "response": {
+          "status": {
+            "code": "OK"
+          },
+          "messages": [
+            "m"
+          ],
+          "initialMetadata": [
+            [
+              "h",
+              [
+                "1"
+              ]
+            ]
+          ],
+          "trailingMetadata": [
+            [
+              "t",
+              [
+                "2"
+              ]
+            ]
+          ]
+        },
+        "status": {
+          "code": "ABORTED"
+        }
+      },
+      "expect": {
+        "code": "ABORTED",
+        "message": "Aborted",
+        "messages": [
+          "m"
+        ],
+        "initialMetadata": [
+          [
+            "h",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "trailingMetadata": [
+          [
+            "t",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "with-a-cancelled-status-the-response-is-a-cancellation",
+      "input": {
+        "response": {
+          "status": {
+            "code": "OK"
+          },
+          "messages": [
+            "m"
+          ],
+          "initialMetadata": [
+            [
+              "h",
+              [
+                "1"
+              ]
+            ]
+          ],
+          "trailingMetadata": [
+            [
+              "t",
+              [
+                "2"
+              ]
+            ]
+          ]
+        },
+        "status": {
+          "code": "CANCELLED"
+        }
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "messages": [
+          "m"
+        ],
+        "initialMetadata": [
+          [
+            "h",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "trailingMetadata": [
+          [
+            "t",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "isCancellation": true
+      }
+    }
+  ]
+}

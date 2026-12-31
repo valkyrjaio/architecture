@@ -1,0 +1,52 @@
+{
+  "operation": "grpc.message.stream.inbound-message-stream.get-iterator",
+  "returns": {
+    "drained": "list<string> (the messages the iteration yields)",
+    "consumed": "int (how many times the consume callback ran)"
+  },
+  "cases": [
+    {
+      "id": "a-completed-stream-drains-every-offered-message-in-order",
+      "input": {
+        "steps": [
+          {
+            "call": "offer",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "offer",
+            "args": [
+              "b"
+            ]
+          },
+          {
+            "call": "complete"
+          }
+        ]
+      },
+      "expect": {
+        "drained": [
+          "a",
+          "b"
+        ],
+        "consumed": 2
+      }
+    },
+    {
+      "id": "a-completed-empty-stream-yields-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "complete"
+          }
+        ]
+      },
+      "expect": {
+        "drained": [],
+        "consumed": 0
+      }
+    }
+  ]
+}

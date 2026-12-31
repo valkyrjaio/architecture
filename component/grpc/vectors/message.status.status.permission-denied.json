@@ -1,0 +1,39 @@
+{
+  "operation": "grpc.message.status.status.permission-denied",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "permission-denied-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "PERMISSION_DENIED",
+        "message": "Permission denied",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "permission-denied-with-a-message-uses-the-message",
+      "input": {
+        "message": "Custom."
+      },
+      "expect": {
+        "code": "PERMISSION_DENIED",
+        "message": "Custom.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

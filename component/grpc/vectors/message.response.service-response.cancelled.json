@@ -1,0 +1,55 @@
+{
+  "operation": "grpc.message.response.service-response.cancelled",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "a-client-cancellation-answers-cancelled",
+      "input": {
+        "reason": "CLIENT_CANCELLED"
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": true
+      }
+    },
+    {
+      "id": "an-elapsed-deadline-answers-deadline-exceeded",
+      "input": {
+        "reason": "DEADLINE_EXCEEDED"
+      },
+      "expect": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "Deadline exceeded",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": true
+      }
+    },
+    {
+      "id": "no-reason-answers-cancelled",
+      "input": {
+        "reason": null
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": true
+      }
+    }
+  ]
+}

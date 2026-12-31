@@ -1,0 +1,39 @@
+{
+  "operation": "grpc.message.status.status.already-exists",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "already-exists-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "ALREADY_EXISTS",
+        "message": "Already exists",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "already-exists-with-a-message-uses-the-message",
+      "input": {
+        "message": "Custom."
+      },
+      "expect": {
+        "code": "ALREADY_EXISTS",
+        "message": "Custom.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

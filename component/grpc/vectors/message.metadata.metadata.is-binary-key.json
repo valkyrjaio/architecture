@@ -1,0 +1,38 @@
+{
+  "operation": "grpc.message.metadata.metadata.is-binary-key",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-bin-suffix-marks-a-binary-key",
+      "input": {
+        "values": [],
+        "key": "x-data-bin"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-suffix-is-case-insensitive",
+      "input": {
+        "values": [],
+        "key": "X-Data-BIN"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-key-without-the-suffix-is-not-binary",
+      "input": {
+        "values": [],
+        "key": "x-data"
+      },
+      "expect": false
+    },
+    {
+      "id": "bin-inside-the-key-is-not-the-suffix",
+      "input": {
+        "values": [],
+        "key": "x-bin-data"
+      },
+      "expect": false
+    }
+  ]
+}

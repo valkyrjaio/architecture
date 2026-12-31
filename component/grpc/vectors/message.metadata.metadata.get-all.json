@@ -1,0 +1,50 @@
+{
+  "operation": "grpc.message.metadata.metadata.get-all",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "get-all-returns-every-value-in-order",
+      "input": {
+        "values": [
+          [
+            "accept",
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "key": "accept"
+      },
+      "expect": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "get-all-is-case-insensitive",
+      "input": {
+        "values": [
+          [
+            "accept",
+            [
+              "a"
+            ]
+          ]
+        ],
+        "key": "Accept"
+      },
+      "expect": [
+        "a"
+      ]
+    },
+    {
+      "id": "get-all-of-a-missing-key-is-empty",
+      "input": {
+        "values": [],
+        "key": "accept"
+      },
+      "expect": []
+    }
+  ]
+}

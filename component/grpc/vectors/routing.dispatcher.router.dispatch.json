@@ -1,0 +1,387 @@
+{
+  "operation": "grpc.routing.dispatcher.router.dispatch",
+  "returns": {
+    "code": "string (the status code of the response)",
+    "message": "string (the status message of the response)",
+    "trace": "list<string> ('<stage>:<label>' for each middleware that ran, and 'handler' when the handler ran)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-matched-method-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "an-unknown-method-answers-unimplemented",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "call": {
+          "method": "/example.Greeter/SayGoodbye"
+        }
+      },
+      "expect": {
+        "code": "UNIMPLEMENTED",
+        "trace": []
+      }
+    },
+    {
+      "id": "an-unknown-method-runs-the-route-not-matched-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "routeNotMatched": [
+            "first"
+          ],
+          "routeMatched": [
+            "second"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayGoodbye"
+        }
+      },
+      "expect": {
+        "code": "UNIMPLEMENTED",
+        "trace": [
+          "routeNotMatched:first"
+        ]
+      }
+    },
+    {
+      "id": "the-route-not-matched-stage-can-replace-the-answer",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "routeNotMatched": [
+            "stop"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayGoodbye"
+        }
+      },
+      "expect": {
+        "code": "PERMISSION_DENIED",
+        "trace": [
+          "routeNotMatched:stop"
+        ]
+      }
+    },
+    {
+      "id": "a-matched-method-runs-the-route-matched-and-route-dispatched-stages",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "first"
+          ],
+          "routeDispatched": [
+            "second"
+          ],
+          "routeNotMatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "routeMatched:first",
+          "handler",
+          "routeDispatched:second"
+        ]
+      }
+    },
+    {
+      "id": "route-middleware-runs-after-the-config-middleware-at-each-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok",
+            "routeMatchedMiddleware": [
+              "second"
+            ],
+            "routeDispatchedMiddleware": [
+              "second"
+            ]
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "first"
+          ],
+          "routeDispatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "routeMatched:first",
+          "routeMatched:second",
+          "handler",
+          "routeDispatched:first",
+          "routeDispatched:second"
+        ]
+      }
+    },
+    {
+      "id": "a-route-middleware-that-repeats-a-config-middleware-runs-twice",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok",
+            "routeMatchedMiddleware": [
+              "first"
+            ]
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "routeMatched:first",
+          "routeMatched:first",
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "a-route-matched-short-circuit-skips-the-handler-and-the-route-dispatched-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "stop",
+            "first"
+          ],
+          "routeDispatched": [
+            "second"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "PERMISSION_DENIED",
+        "trace": [
+          "routeMatched:stop"
+        ]
+      }
+    },
+    {
+      "id": "a-cancelled-call-answers-cancelled-without-the-handler",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello",
+          "cancelled": "CLIENT_CANCELLED"
+        }
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "trace": []
+      }
+    },
+    {
+      "id": "a-call-cancelled-for-its-deadline-answers-deadline-exceeded",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "call": {
+          "method": "/example.Greeter/SayHello",
+          "cancelled": "DEADLINE_EXCEEDED"
+        }
+      },
+      "expect": {
+        "code": "DEADLINE_EXCEEDED",
+        "trace": []
+      }
+    },
+    {
+      "id": "a-handler-that-cancels-the-call-skips-the-route-dispatched-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "cancels"
+          }
+        ],
+        "middleware": {
+          "routeDispatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "trace": [
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "a-handler-that-answers-cancelled-skips-the-route-dispatched-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "answers-cancelled"
+          }
+        ],
+        "middleware": {
+          "routeDispatched": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "trace": [
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "a-handler-status-reaches-the-caller",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "answers-not-found"
+          }
+        ],
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "trace": [
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "the-handler-receives-the-route-the-route-matched-stage-returns",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "answers-route-request-type"
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "replace-route"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "message": "Replaced",
+        "trace": [
+          "routeMatched:replace-route",
+          "handler"
+        ]
+      }
+    },
+    {
+      "id": "a-throwing-handler-reaches-the-caller-of-the-router",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "throws"
+          }
+        ],
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

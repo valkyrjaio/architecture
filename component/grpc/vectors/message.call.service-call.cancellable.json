@@ -1,0 +1,73 @@
+{
+  "operation": "grpc.message.call.service-call.cancellable",
+  "returns": "list<string> (the items the wrapped sequence yields)",
+  "cases": [
+    {
+      "id": "an-uncancelled-call-yields-every-item",
+      "input": {
+        "source": [
+          "a",
+          "b",
+          "c"
+        ],
+        "cancel": null
+      },
+      "expect": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "an-empty-source-yields-nothing",
+      "input": {
+        "source": [],
+        "cancel": null
+      },
+      "expect": []
+    },
+    {
+      "id": "an-already-cancelled-call-yields-nothing",
+      "input": {
+        "source": [
+          "a",
+          "b"
+        ],
+        "cancel": "before"
+      },
+      "expect": []
+    },
+    {
+      "id": "a-cancellation-during-iteration-stops-at-the-next-item",
+      "input": {
+        "source": [
+          "a",
+          "b",
+          "c"
+        ],
+        "cancel": {
+          "afterItem": 1
+        }
+      },
+      "expect": [
+        "a"
+      ]
+    },
+    {
+      "id": "a-cancellation-after-the-last-item-yields-every-item",
+      "input": {
+        "source": [
+          "a",
+          "b"
+        ],
+        "cancel": {
+          "afterItem": 2
+        }
+      },
+      "expect": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

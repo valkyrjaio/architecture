@@ -1,0 +1,25 @@
+{
+  "operation": "grpc.message.status.status.ok",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "ok-builds-an-ok-status",
+      "input": {},
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "details": null,
+        "hasDetails": false,
+        "isOk": true,
+        "isCancellation": false
+      }
+    }
+  ]
+}

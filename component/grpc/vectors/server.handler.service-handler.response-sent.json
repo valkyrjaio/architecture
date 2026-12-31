@@ -1,0 +1,53 @@
+{
+  "operation": "grpc.server.handler.service-handler.response-sent",
+  "returns": {
+    "trace": "list<string> ('<stage>:<label>' for each middleware that ran, and 'handler' when the handler ran)"
+  },
+  "cases": [
+    {
+      "id": "the-response-sent-stage-runs-in-order",
+      "input": {
+        "middleware": {
+          "responseSent": [
+            "first",
+            "second"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "response": {
+          "code": "OK"
+        }
+      },
+      "expect": {
+        "trace": [
+          "responseSent:first",
+          "responseSent:second"
+        ]
+      }
+    },
+    {
+      "id": "the-response-sent-stage-runs-for-a-cancelled-call",
+      "input": {
+        "middleware": {
+          "responseSent": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello",
+          "cancelled": "CLIENT_CANCELLED"
+        },
+        "response": {
+          "code": "CANCELLED"
+        }
+      },
+      "expect": {
+        "trace": [
+          "responseSent:first"
+        ]
+      }
+    }
+  ]
+}

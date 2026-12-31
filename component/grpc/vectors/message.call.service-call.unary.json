@@ -1,0 +1,34 @@
+{
+  "operation": "grpc.message.call.service-call.unary",
+  "returns": {
+    "method": "string",
+    "messages": "list<string>",
+    "isStreaming": "bool",
+    "hasRoute": "bool",
+    "metadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "hasDeadline": "bool",
+    "isCancelled": "bool",
+    "peerAddress": "string"
+  },
+  "cases": [
+    {
+      "id": "a-unary-call-carries-one-message-and-every-sentinel",
+      "input": {
+        "method": "/example.Greeter/SayHello",
+        "message": "hello"
+      },
+      "expect": {
+        "method": "/example.Greeter/SayHello",
+        "messages": [
+          "hello"
+        ],
+        "isStreaming": false,
+        "hasRoute": false,
+        "metadata": [],
+        "hasDeadline": false,
+        "isCancelled": false,
+        "peerAddress": "unknown"
+      }
+    }
+  ]
+}

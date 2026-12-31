@@ -1,0 +1,119 @@
+{
+  "operation": "grpc.message.metadata.metadata.with",
+  "returns": "list<[string, list<string>]> (each key and its values, in iteration order)",
+  "cases": [
+    {
+      "id": "with-adds-a-new-key",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "b",
+        "value": "2"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1"
+          ]
+        ],
+        [
+          "b",
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-replaces-every-value-of-a-key",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1",
+              "2"
+            ]
+          ]
+        ],
+        "key": "a",
+        "value": "3"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "3"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-lowercases-the-key",
+      "input": {
+        "values": [],
+        "key": "X-Trace",
+        "value": "v"
+      },
+      "expect": [
+        [
+          "x-trace",
+          [
+            "v"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-keeps-the-position-of-a-replaced-key",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ],
+          [
+            "b",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "key": "A",
+        "value": "3"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "3"
+          ]
+        ],
+        [
+          "b",
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-an-invalid-key-is-rejected",
+      "input": {
+        "values": [],
+        "key": "bad key",
+        "value": "v"
+      },
+      "fails": true
+    }
+  ]
+}

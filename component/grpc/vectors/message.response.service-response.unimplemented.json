@@ -1,0 +1,39 @@
+{
+  "operation": "grpc.message.response.service-response.unimplemented",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "unimplemented-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "UNIMPLEMENTED",
+        "message": "Unimplemented",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "unimplemented-with-a-message-uses-the-message",
+      "input": {
+        "message": "Not here."
+      },
+      "expect": {
+        "code": "UNIMPLEMENTED",
+        "message": "Not here.",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": false
+      }
+    }
+  ]
+}

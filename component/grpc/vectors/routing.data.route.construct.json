@@ -1,0 +1,177 @@
+{
+  "operation": "grpc.routing.data.route.construct",
+  "returns": {
+    "method": "string",
+    "service": "string",
+    "methodName": "string",
+    "requestType": "string|null (a type label; a port maps each label to a fixture class)",
+    "responseType": "string|null (a type label)",
+    "clientStreaming": "bool",
+    "serverStreaming": "bool",
+    "routeMatchedMiddleware": "list<string> (middleware labels)",
+    "routeDispatchedMiddleware": "list<string> (middleware labels)",
+    "throwableCaughtMiddleware": "list<string> (middleware labels)",
+    "sendingResponseMiddleware": "list<string> (middleware labels)",
+    "responseSentMiddleware": "list<string> (middleware labels)"
+  },
+  "cases": [
+    {
+      "id": "the-method-splits-into-the-service-and-the-method-name",
+      "input": {
+        "method": "/example.Greeter/SayHello"
+      },
+      "expect": {
+        "method": "/example.Greeter/SayHello",
+        "service": "example.Greeter",
+        "methodName": "SayHello",
+        "requestType": null,
+        "responseType": null,
+        "clientStreaming": false,
+        "serverStreaming": false,
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "sendingResponseMiddleware": [],
+        "responseSentMiddleware": []
+      }
+    },
+    {
+      "id": "a-nested-package-stays-in-the-service",
+      "input": {
+        "method": "/com.example.v1.Greeter/SayHello"
+      },
+      "expect": {
+        "method": "/com.example.v1.Greeter/SayHello",
+        "service": "com.example.v1.Greeter",
+        "methodName": "SayHello",
+        "requestType": null,
+        "responseType": null,
+        "clientStreaming": false,
+        "serverStreaming": false,
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "sendingResponseMiddleware": [],
+        "responseSentMiddleware": []
+      }
+    },
+    {
+      "id": "a-service-without-a-package-is-accepted",
+      "input": {
+        "method": "/Health_v1/Check_2"
+      },
+      "expect": {
+        "method": "/Health_v1/Check_2",
+        "service": "Health_v1",
+        "methodName": "Check_2",
+        "requestType": null,
+        "responseType": null,
+        "clientStreaming": false,
+        "serverStreaming": false,
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "sendingResponseMiddleware": [],
+        "responseSentMiddleware": []
+      }
+    },
+    {
+      "id": "a-method-without-a-leading-slash-is-rejected",
+      "input": {
+        "method": "pkg.Service/Method"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-method-with-one-slash-is-rejected",
+      "input": {
+        "method": "/pkg.ServiceMethod"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "an-empty-method-name-is-rejected",
+      "input": {
+        "method": "/pkg.Service/"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "an-empty-service-is-rejected",
+      "input": {
+        "method": "//Method"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-lone-slash-is-rejected",
+      "input": {
+        "method": "/"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "an-empty-string-is-rejected",
+      "input": {
+        "method": ""
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-third-segment-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Method/Extra"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-trailing-newline-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Method\n"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-newline-inside-the-method-name-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Me\nthod"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-newline-inside-the-service-is-rejected",
+      "input": {
+        "method": "/pkg.Ser\nvice/Method"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-null-byte-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Method\u0000"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-query-character-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Do?Thing"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-fragment-character-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Do#Thing"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "a-space-is-rejected",
+      "input": {
+        "method": "/pkg.Service/Do Thing"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    }
+  ]
+}

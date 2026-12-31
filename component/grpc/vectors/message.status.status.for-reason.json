@@ -1,0 +1,49 @@
+{
+  "operation": "grpc.message.status.status.for-reason",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "a-client-cancellation-maps-to-cancelled",
+      "input": "CLIENT_CANCELLED",
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": true
+      }
+    },
+    {
+      "id": "an-elapsed-deadline-maps-to-deadline-exceeded",
+      "input": "DEADLINE_EXCEEDED",
+      "expect": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "Deadline exceeded",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": true
+      }
+    },
+    {
+      "id": "no-reason-maps-to-cancelled",
+      "input": null,
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": true
+      }
+    }
+  ]
+}

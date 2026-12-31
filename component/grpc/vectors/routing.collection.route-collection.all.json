@@ -1,0 +1,55 @@
+{
+  "operation": "grpc.routing.collection.route-collection.all",
+  "returns": "list<string> (the method of each route, in insertion order)",
+  "cases": [
+    {
+      "id": "a-new-collection-is-empty",
+      "input": {
+        "routes": []
+      },
+      "expect": []
+    },
+    {
+      "id": "all-keeps-insertion-order",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayGoodbye"
+          },
+          {
+            "method": "/example.Greeter/SayHello"
+          },
+          {
+            "method": "/other.Service/Ping"
+          }
+        ]
+      },
+      "expect": [
+        "/example.Greeter/SayGoodbye",
+        "/example.Greeter/SayHello",
+        "/other.Service/Ping"
+      ]
+    },
+    {
+      "id": "a-route-added-again-for-the-same-method-keeps-its-first-position",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          },
+          {
+            "method": "/example.Greeter/SayGoodbye"
+          },
+          {
+            "method": "/example.Greeter/SayHello",
+            "requestType": "Second"
+          }
+        ]
+      },
+      "expect": [
+        "/example.Greeter/SayHello",
+        "/example.Greeter/SayGoodbye"
+      ]
+    }
+  ]
+}

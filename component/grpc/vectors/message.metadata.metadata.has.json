@@ -1,0 +1,44 @@
+{
+  "operation": "grpc.message.metadata.metadata.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "has-a-present-key",
+      "input": {
+        "values": [
+          [
+            "x-trace",
+            [
+              "abc"
+            ]
+          ]
+        ],
+        "key": "x-trace"
+      },
+      "expect": true
+    },
+    {
+      "id": "has-is-case-insensitive",
+      "input": {
+        "values": [
+          [
+            "x-trace",
+            [
+              "abc"
+            ]
+          ]
+        ],
+        "key": "X-Trace"
+      },
+      "expect": true
+    },
+    {
+      "id": "has-not-a-missing-key",
+      "input": {
+        "values": [],
+        "key": "x-trace"
+      },
+      "expect": false
+    }
+  ]
+}

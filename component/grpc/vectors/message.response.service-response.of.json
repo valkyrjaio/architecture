@@ -1,0 +1,30 @@
+{
+  "operation": "grpc.message.response.service-response.of",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "of-carries-the-status",
+      "input": {
+        "status": {
+          "code": "NOT_FOUND",
+          "message": "No such user."
+        }
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "No such user.",
+        "messages": [],
+        "initialMetadata": [],
+        "trailingMetadata": [],
+        "isCancellation": false
+      }
+    }
+  ]
+}

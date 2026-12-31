@@ -1,0 +1,71 @@
+{
+  "operation": "grpc.routing.collection.route-collection.get",
+  "returns": {
+    "method": "string",
+    "requestType": "string|null (the type label, to tell two routes apart)"
+  },
+  "cases": [
+    {
+      "id": "get-returns-the-route-for-the-method",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          },
+          {
+            "method": "/example.Greeter/SayGoodbye"
+          }
+        ],
+        "method": "/example.Greeter/SayGoodbye"
+      },
+      "expect": {
+        "method": "/example.Greeter/SayGoodbye",
+        "requestType": null
+      }
+    },
+    {
+      "id": "a-later-route-for-the-same-method-replaces-the-earlier-one",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "requestType": "First"
+          },
+          {
+            "method": "/example.Greeter/SayHello",
+            "requestType": "Second"
+          }
+        ],
+        "method": "/example.Greeter/SayHello"
+      },
+      "expect": {
+        "method": "/example.Greeter/SayHello",
+        "requestType": "Second"
+      }
+    },
+    {
+      "id": "get-of-an-unknown-method-fails",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/other.Service/Ping"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    },
+    {
+      "id": "the-match-is-case-sensitive",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello"
+          }
+        ],
+        "method": "/example.greeter/sayhello"
+      },
+      "throws": "GrpcRoutingInvalidMethodException"
+    }
+  ]
+}

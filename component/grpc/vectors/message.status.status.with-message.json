@@ -1,0 +1,49 @@
+{
+  "operation": "grpc.message.status.status.with-message",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "with-message-replaces-the-message",
+      "input": {
+        "status": {
+          "code": "NOT_FOUND"
+        },
+        "message": "Gone."
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "Gone.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "with-message-keeps-the-code-and-the-details",
+      "input": {
+        "status": {
+          "code": "INTERNAL",
+          "message": "boom",
+          "details": "detail-bytes"
+        },
+        "message": "Changed."
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Changed.",
+        "details": "detail-bytes",
+        "hasDetails": true,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

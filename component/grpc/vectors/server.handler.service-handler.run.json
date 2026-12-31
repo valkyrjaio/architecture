@@ -1,0 +1,165 @@
+{
+  "operation": "grpc.server.handler.service-handler.run",
+  "returns": {
+    "code": "string (the status code of the response)",
+    "message": "string (the status message of the response)",
+    "trace": "list<string> ('<stage>:<label>' for each middleware that ran, and 'handler' when the handler ran)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "run-handles-the-call-then-runs-the-sending-response-stage",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "callReceived": [
+            "first"
+          ],
+          "routeMatched": [
+            "first"
+          ],
+          "routeNotMatched": [
+            "first"
+          ],
+          "routeDispatched": [
+            "first"
+          ],
+          "throwableCaught": [
+            "first"
+          ],
+          "sendingResponse": [
+            "first"
+          ],
+          "responseSent": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "callReceived:first",
+          "routeMatched:first",
+          "handler",
+          "routeDispatched:first",
+          "sendingResponse:first"
+        ]
+      }
+    },
+    {
+      "id": "the-sending-response-stage-can-replace-the-response",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "sendingResponse": [
+            "stop"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "PERMISSION_DENIED",
+        "trace": [
+          "handler",
+          "sendingResponse:stop"
+        ]
+      }
+    },
+    {
+      "id": "a-route-sending-response-middleware-runs-after-the-config-middleware",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok",
+            "sendingResponseMiddleware": [
+              "second"
+            ]
+          }
+        ],
+        "middleware": {
+          "sendingResponse": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "OK",
+        "trace": [
+          "handler",
+          "sendingResponse:first",
+          "sendingResponse:second"
+        ]
+      }
+    },
+    {
+      "id": "the-sending-response-stage-runs-for-an-unknown-method",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "ok"
+          }
+        ],
+        "middleware": {
+          "sendingResponse": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayGoodbye"
+        }
+      },
+      "expect": {
+        "code": "UNIMPLEMENTED",
+        "trace": [
+          "sendingResponse:first"
+        ]
+      }
+    },
+    {
+      "id": "the-sending-response-stage-runs-after-a-throwable",
+      "input": {
+        "routes": [
+          {
+            "method": "/example.Greeter/SayHello",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "sendingResponse": [
+            "first"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        }
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "trace": [
+          "handler",
+          "sendingResponse:first"
+        ]
+      }
+    }
+  ]
+}

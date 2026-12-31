@@ -1,0 +1,23 @@
+{
+  "operation": "grpc.message.deadline.deadline.none",
+  "returns": {
+    "hasDeadline": "bool",
+    "isExpired": "bool",
+    "remaining": "number (seconds)",
+    "absoluteTime": "number (seconds since the Unix epoch)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "none-has-no-deadline-and-never-expires",
+      "input": {
+        "now": 1000
+      },
+      "expect": {
+        "hasDeadline": false,
+        "isExpired": false,
+        "remaining": 3153600000
+      }
+    }
+  ]
+}

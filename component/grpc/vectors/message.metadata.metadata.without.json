@@ -1,0 +1,71 @@
+{
+  "operation": "grpc.message.metadata.metadata.without",
+  "returns": "list<[string, list<string>]> (each key and its values, in iteration order)",
+  "cases": [
+    {
+      "id": "without-removes-the-key",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ],
+          [
+            "b",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "key": "a"
+      },
+      "expect": [
+        [
+          "b",
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "without-is-case-insensitive",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "A"
+      },
+      "expect": []
+    },
+    {
+      "id": "without-a-missing-key-changes-nothing",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "b"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1"
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "operation": "grpc.message.metadata.metadata.get",
+  "returns": "string|null (the first value)",
+  "cases": [
+    {
+      "id": "get-returns-the-first-value",
+      "input": {
+        "values": [
+          [
+            "accept",
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "key": "accept"
+      },
+      "expect": "a"
+    },
+    {
+      "id": "get-is-case-insensitive",
+      "input": {
+        "values": [
+          [
+            "x-trace",
+            [
+              "abc"
+            ]
+          ]
+        ],
+        "key": "X-TRACE"
+      },
+      "expect": "abc"
+    },
+    {
+      "id": "get-of-a-missing-key-is-null",
+      "input": {
+        "values": [],
+        "key": "x-trace"
+      },
+      "expect": null
+    },
+    {
+      "id": "get-of-a-key-with-no-values-is-null",
+      "input": {
+        "values": [
+          [
+            "x-none",
+            []
+          ]
+        ],
+        "key": "x-none"
+      },
+      "expect": null
+    }
+  ]
+}

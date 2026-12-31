@@ -1,0 +1,42 @@
+{
+  "operation": "grpc.message.cancellation.cancellation-token.throw-if-cancelled",
+  "returns": {
+    "isCancelled": "bool",
+    "reason": "string|null (canonical case name)",
+    "listenerRuns": "list<string> (the label of each listener, in the order the listeners ran)"
+  },
+  "cases": [
+    {
+      "id": "throw-if-cancelled-does-nothing-before-a-cancellation",
+      "input": {
+        "steps": [
+          {
+            "call": "throwIfCancelled"
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": false,
+        "reason": null,
+        "listenerRuns": []
+      }
+    },
+    {
+      "id": "throw-if-cancelled-throws-after-a-cancellation",
+      "input": {
+        "steps": [
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          },
+          {
+            "call": "throwIfCancelled"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

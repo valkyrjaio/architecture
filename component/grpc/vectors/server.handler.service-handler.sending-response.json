@@ -1,0 +1,51 @@
+{
+  "operation": "grpc.server.handler.service-handler.sending-response",
+  "returns": {
+    "code": "string (the status code of the response)",
+    "message": "string (the status message of the response)",
+    "trace": "list<string> ('<stage>:<label>' for each middleware that ran, and 'handler' when the handler ran)"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "the-sending-response-stage-runs-on-the-given-response",
+      "input": {
+        "middleware": {
+          "sendingResponse": [
+            "first",
+            "second"
+          ]
+        },
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "response": {
+          "code": "NOT_FOUND"
+        }
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "trace": [
+          "sendingResponse:first",
+          "sendingResponse:second"
+        ]
+      }
+    },
+    {
+      "id": "with-no-middleware-the-response-passes-through",
+      "input": {
+        "middleware": {},
+        "call": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "response": {
+          "code": "ABORTED"
+        }
+      },
+      "expect": {
+        "code": "ABORTED",
+        "trace": []
+      }
+    }
+  ]
+}

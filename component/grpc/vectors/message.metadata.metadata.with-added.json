@@ -1,0 +1,103 @@
+{
+  "operation": "grpc.message.metadata.metadata.with-added",
+  "returns": "list<[string, list<string>]> (each key and its values, in iteration order)",
+  "cases": [
+    {
+      "id": "with-added-appends-to-a-key",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "a",
+        "value": "2"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-added-on-a-missing-key-adds-the-key",
+      "input": {
+        "values": [],
+        "key": "a",
+        "value": "1"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-added-is-case-insensitive",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "A",
+        "value": "2"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-added-keeps-a-repeated-value",
+      "input": {
+        "values": [
+          [
+            "a",
+            [
+              "1"
+            ]
+          ]
+        ],
+        "key": "a",
+        "value": "1"
+      },
+      "expect": [
+        [
+          "a",
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "with-added-an-invalid-key-is-rejected",
+      "input": {
+        "values": [],
+        "key": "bad key",
+        "value": "v"
+      },
+      "fails": true
+    }
+  ]
+}

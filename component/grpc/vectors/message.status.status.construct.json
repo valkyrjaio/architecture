@@ -1,0 +1,100 @@
+{
+  "operation": "grpc.message.status.status.construct",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "the-message-defaults-from-the-code",
+      "input": {
+        "code": "NOT_FOUND"
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "Not found",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "an-explicit-message-wins",
+      "input": {
+        "code": "NOT_FOUND",
+        "message": "No such user."
+      },
+      "expect": {
+        "code": "NOT_FOUND",
+        "message": "No such user.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "details-are-kept",
+      "input": {
+        "code": "INTERNAL",
+        "message": "boom",
+        "details": "detail-bytes"
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "boom",
+        "details": "detail-bytes",
+        "hasDetails": true,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "an-ok-status-is-ok",
+      "input": {
+        "code": "OK"
+      },
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "details": null,
+        "hasDetails": false,
+        "isOk": true,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "a-cancelled-status-is-a-cancellation",
+      "input": {
+        "code": "CANCELLED"
+      },
+      "expect": {
+        "code": "CANCELLED",
+        "message": "The operation was cancelled",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": true
+      }
+    },
+    {
+      "id": "a-deadline-exceeded-status-is-a-cancellation",
+      "input": {
+        "code": "DEADLINE_EXCEEDED"
+      },
+      "expect": {
+        "code": "DEADLINE_EXCEEDED",
+        "message": "Deadline exceeded",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": true
+      }
+    }
+  ]
+}

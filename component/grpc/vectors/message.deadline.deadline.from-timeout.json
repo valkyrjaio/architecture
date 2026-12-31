@@ -1,0 +1,50 @@
+{
+  "operation": "grpc.message.deadline.deadline.from-timeout",
+  "returns": {
+    "hasDeadline": "bool",
+    "isExpired": "bool",
+    "remaining": "number (seconds)",
+    "absoluteTime": "number (seconds since the Unix epoch)"
+  },
+  "cases": [
+    {
+      "id": "a-timeout-sets-the-instant-from-now",
+      "input": {
+        "now": 1000,
+        "timeout": 30
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": false,
+        "remaining": 30,
+        "absoluteTime": 1030
+      }
+    },
+    {
+      "id": "a-zero-timeout-is-expired",
+      "input": {
+        "now": 1000,
+        "timeout": 0
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": true,
+        "remaining": 0,
+        "absoluteTime": 1000
+      }
+    },
+    {
+      "id": "a-negative-timeout-is-expired-and-the-remaining-time-clamps-to-zero",
+      "input": {
+        "now": 1000,
+        "timeout": -5
+      },
+      "expect": {
+        "hasDeadline": true,
+        "isExpired": true,
+        "remaining": 0,
+        "absoluteTime": 995
+      }
+    }
+  ]
+}

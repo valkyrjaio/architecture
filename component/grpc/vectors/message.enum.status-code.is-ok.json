@@ -1,0 +1,91 @@
+{
+  "operation": "grpc.message.enum.status-code.is-ok",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ok-is-ok",
+      "input": "OK",
+      "expect": true
+    },
+    {
+      "id": "cancelled-is-not-ok",
+      "input": "CANCELLED",
+      "expect": false
+    },
+    {
+      "id": "unknown-is-not-ok",
+      "input": "UNKNOWN",
+      "expect": false
+    },
+    {
+      "id": "invalid-argument-is-not-ok",
+      "input": "INVALID_ARGUMENT",
+      "expect": false
+    },
+    {
+      "id": "deadline-exceeded-is-not-ok",
+      "input": "DEADLINE_EXCEEDED",
+      "expect": false
+    },
+    {
+      "id": "not-found-is-not-ok",
+      "input": "NOT_FOUND",
+      "expect": false
+    },
+    {
+      "id": "already-exists-is-not-ok",
+      "input": "ALREADY_EXISTS",
+      "expect": false
+    },
+    {
+      "id": "permission-denied-is-not-ok",
+      "input": "PERMISSION_DENIED",
+      "expect": false
+    },
+    {
+      "id": "resource-exhausted-is-not-ok",
+      "input": "RESOURCE_EXHAUSTED",
+      "expect": false
+    },
+    {
+      "id": "failed-precondition-is-not-ok",
+      "input": "FAILED_PRECONDITION",
+      "expect": false
+    },
+    {
+      "id": "aborted-is-not-ok",
+      "input": "ABORTED",
+      "expect": false
+    },
+    {
+      "id": "out-of-range-is-not-ok",
+      "input": "OUT_OF_RANGE",
+      "expect": false
+    },
+    {
+      "id": "unimplemented-is-not-ok",
+      "input": "UNIMPLEMENTED",
+      "expect": false
+    },
+    {
+      "id": "internal-is-not-ok",
+      "input": "INTERNAL",
+      "expect": false
+    },
+    {
+      "id": "unavailable-is-not-ok",
+      "input": "UNAVAILABLE",
+      "expect": false
+    },
+    {
+      "id": "data-loss-is-not-ok",
+      "input": "DATA_LOSS",
+      "expect": false
+    },
+    {
+      "id": "unauthenticated-is-not-ok",
+      "input": "UNAUTHENTICATED",
+      "expect": false
+    }
+  ]
+}

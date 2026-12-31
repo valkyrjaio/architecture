@@ -1,0 +1,49 @@
+{
+  "operation": "grpc.message.status.status.with-details",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "with-details-sets-the-details",
+      "input": {
+        "status": {
+          "code": "INTERNAL"
+        },
+        "details": "detail-bytes"
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Internal error",
+        "details": "detail-bytes",
+        "hasDetails": true,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "with-details-null-clears-the-details",
+      "input": {
+        "status": {
+          "code": "INTERNAL",
+          "message": "boom",
+          "details": "detail-bytes"
+        },
+        "details": null
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "boom",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

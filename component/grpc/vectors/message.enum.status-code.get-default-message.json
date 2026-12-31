@@ -1,0 +1,91 @@
+{
+  "operation": "grpc.message.enum.status-code.get-default-message",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "ok-has-its-default-message",
+      "input": "OK",
+      "expect": "OK"
+    },
+    {
+      "id": "cancelled-has-its-default-message",
+      "input": "CANCELLED",
+      "expect": "The operation was cancelled"
+    },
+    {
+      "id": "unknown-has-its-default-message",
+      "input": "UNKNOWN",
+      "expect": "Unknown error"
+    },
+    {
+      "id": "invalid-argument-has-its-default-message",
+      "input": "INVALID_ARGUMENT",
+      "expect": "Invalid argument"
+    },
+    {
+      "id": "deadline-exceeded-has-its-default-message",
+      "input": "DEADLINE_EXCEEDED",
+      "expect": "Deadline exceeded"
+    },
+    {
+      "id": "not-found-has-its-default-message",
+      "input": "NOT_FOUND",
+      "expect": "Not found"
+    },
+    {
+      "id": "already-exists-has-its-default-message",
+      "input": "ALREADY_EXISTS",
+      "expect": "Already exists"
+    },
+    {
+      "id": "permission-denied-has-its-default-message",
+      "input": "PERMISSION_DENIED",
+      "expect": "Permission denied"
+    },
+    {
+      "id": "resource-exhausted-has-its-default-message",
+      "input": "RESOURCE_EXHAUSTED",
+      "expect": "Resource exhausted"
+    },
+    {
+      "id": "failed-precondition-has-its-default-message",
+      "input": "FAILED_PRECONDITION",
+      "expect": "Failed precondition"
+    },
+    {
+      "id": "aborted-has-its-default-message",
+      "input": "ABORTED",
+      "expect": "Aborted"
+    },
+    {
+      "id": "out-of-range-has-its-default-message",
+      "input": "OUT_OF_RANGE",
+      "expect": "Out of range"
+    },
+    {
+      "id": "unimplemented-has-its-default-message",
+      "input": "UNIMPLEMENTED",
+      "expect": "Unimplemented"
+    },
+    {
+      "id": "internal-has-its-default-message",
+      "input": "INTERNAL",
+      "expect": "Internal error"
+    },
+    {
+      "id": "unavailable-has-its-default-message",
+      "input": "UNAVAILABLE",
+      "expect": "Unavailable"
+    },
+    {
+      "id": "data-loss-has-its-default-message",
+      "input": "DATA_LOSS",
+      "expect": "Data loss"
+    },
+    {
+      "id": "unauthenticated-has-its-default-message",
+      "input": "UNAUTHENTICATED",
+      "expect": "Unauthenticated"
+    }
+  ]
+}

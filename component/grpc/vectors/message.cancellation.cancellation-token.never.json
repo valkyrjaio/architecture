@@ -1,0 +1,21 @@
+{
+  "operation": "grpc.message.cancellation.cancellation-token.never",
+  "returns": {
+    "isCancelled": "bool",
+    "reason": "string|null (canonical case name)",
+    "listenerRuns": "list<string> (the label of each listener, in the order the listeners ran)"
+  },
+  "cases": [
+    {
+      "id": "the-never-token-is-not-cancelled",
+      "input": {
+        "steps": []
+      },
+      "expect": {
+        "isCancelled": false,
+        "reason": null,
+        "listenerRuns": []
+      }
+    }
+  ]
+}

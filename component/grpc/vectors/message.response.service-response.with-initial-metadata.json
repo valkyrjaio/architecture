@@ -1,0 +1,74 @@
+{
+  "operation": "grpc.message.response.service-response.with-initial-metadata",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "messages": "list<string>",
+    "initialMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "trailingMetadata": "list<[string, list<string>]> (each key and its values, in iteration order)",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "with-initial-metadata-replaces-the-headers",
+      "input": {
+        "response": {
+          "status": {
+            "code": "OK"
+          },
+          "messages": [
+            "m"
+          ],
+          "initialMetadata": [
+            [
+              "h",
+              [
+                "1"
+              ]
+            ]
+          ],
+          "trailingMetadata": [
+            [
+              "t",
+              [
+                "2"
+              ]
+            ]
+          ]
+        },
+        "metadata": [
+          [
+            "x-new",
+            [
+              "v"
+            ]
+          ]
+        ]
+      },
+      "expect": {
+        "code": "OK",
+        "message": "OK",
+        "messages": [
+          "m"
+        ],
+        "initialMetadata": [
+          [
+            "x-new",
+            [
+              "v"
+            ]
+          ]
+        ],
+        "trailingMetadata": [
+          [
+            "t",
+            [
+              "2"
+            ]
+          ]
+        ],
+        "isCancellation": false
+      }
+    }
+  ]
+}

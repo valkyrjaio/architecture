@@ -1,0 +1,68 @@
+{
+  "operation": "grpc.message.status.status.internal",
+  "returns": {
+    "code": "string (canonical case name)",
+    "message": "string",
+    "details": "string|null (a port with a byte type compares the UTF-8 bytes)",
+    "hasDetails": "bool",
+    "isOk": "bool",
+    "isCancellation": "bool"
+  },
+  "cases": [
+    {
+      "id": "internal-without-a-message-uses-the-default-message",
+      "input": {},
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Internal error",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "internal-with-a-message-uses-the-message",
+      "input": {
+        "message": "Custom."
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Custom.",
+        "details": null,
+        "hasDetails": false,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "internal-with-details-keeps-the-details",
+      "input": {
+        "message": "Custom.",
+        "details": "detail-bytes"
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Custom.",
+        "details": "detail-bytes",
+        "hasDetails": true,
+        "isOk": false,
+        "isCancellation": false
+      }
+    },
+    {
+      "id": "internal-with-details-and-no-message-uses-the-default-message",
+      "input": {
+        "details": "detail-bytes"
+      },
+      "expect": {
+        "code": "INTERNAL",
+        "message": "Internal error",
+        "details": "detail-bytes",
+        "hasDetails": true,
+        "isOk": false,
+        "isCancellation": false
+      }
+    }
+  ]
+}

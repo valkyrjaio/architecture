@@ -1,0 +1,52 @@
+{
+  "operation": "grpc.routing.data.route.with-sending-response-middleware",
+  "returns": "list<string> (middleware labels)",
+  "cases": [
+    {
+      "id": "the-list-replaces-the-middleware",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "sendingResponseMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "second"
+        ]
+      },
+      "expect": [
+        "second"
+      ]
+    },
+    {
+      "id": "an-empty-list-clears-the-middleware",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello",
+          "sendingResponseMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-repeated-middleware-is-kept",
+      "input": {
+        "route": {
+          "method": "/example.Greeter/SayHello"
+        },
+        "middleware": [
+          "first",
+          "first"
+        ]
+      },
+      "expect": [
+        "first",
+        "first"
+      ]
+    }
+  ]
+}

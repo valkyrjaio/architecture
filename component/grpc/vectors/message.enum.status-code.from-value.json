@@ -1,0 +1,101 @@
+{
+  "operation": "grpc.message.enum.status-code.from-value",
+  "returns": "string (the canonical case name)",
+  "cases": [
+    {
+      "id": "wire-value-0-resolves-to-ok",
+      "input": 0,
+      "expect": "OK"
+    },
+    {
+      "id": "wire-value-1-resolves-to-cancelled",
+      "input": 1,
+      "expect": "CANCELLED"
+    },
+    {
+      "id": "wire-value-2-resolves-to-unknown",
+      "input": 2,
+      "expect": "UNKNOWN"
+    },
+    {
+      "id": "wire-value-3-resolves-to-invalid-argument",
+      "input": 3,
+      "expect": "INVALID_ARGUMENT"
+    },
+    {
+      "id": "wire-value-4-resolves-to-deadline-exceeded",
+      "input": 4,
+      "expect": "DEADLINE_EXCEEDED"
+    },
+    {
+      "id": "wire-value-5-resolves-to-not-found",
+      "input": 5,
+      "expect": "NOT_FOUND"
+    },
+    {
+      "id": "wire-value-6-resolves-to-already-exists",
+      "input": 6,
+      "expect": "ALREADY_EXISTS"
+    },
+    {
+      "id": "wire-value-7-resolves-to-permission-denied",
+      "input": 7,
+      "expect": "PERMISSION_DENIED"
+    },
+    {
+      "id": "wire-value-8-resolves-to-resource-exhausted",
+      "input": 8,
+      "expect": "RESOURCE_EXHAUSTED"
+    },
+    {
+      "id": "wire-value-9-resolves-to-failed-precondition",
+      "input": 9,
+      "expect": "FAILED_PRECONDITION"
+    },
+    {
+      "id": "wire-value-10-resolves-to-aborted",
+      "input": 10,
+      "expect": "ABORTED"
+    },
+    {
+      "id": "wire-value-11-resolves-to-out-of-range",
+      "input": 11,
+      "expect": "OUT_OF_RANGE"
+    },
+    {
+      "id": "wire-value-12-resolves-to-unimplemented",
+      "input": 12,
+      "expect": "UNIMPLEMENTED"
+    },
+    {
+      "id": "wire-value-13-resolves-to-internal",
+      "input": 13,
+      "expect": "INTERNAL"
+    },
+    {
+      "id": "wire-value-14-resolves-to-unavailable",
+      "input": 14,
+      "expect": "UNAVAILABLE"
+    },
+    {
+      "id": "wire-value-15-resolves-to-data-loss",
+      "input": 15,
+      "expect": "DATA_LOSS"
+    },
+    {
+      "id": "wire-value-16-resolves-to-unauthenticated",
+      "input": 16,
+      "expect": "UNAUTHENTICATED"
+    },
+    {
+      "id": "wire-value-17-above-the-standard-set-is-rejected",
+      "input": 17,
+      "fails": true
+    },
+    {
+      "id": "a-negative-wire-value-is-rejected",
+      "input": -1,
+      "fails": true
+    }
+  ]
+}

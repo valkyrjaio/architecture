@@ -1,0 +1,135 @@
+{
+  "operation": "grpc.message.cancellation.cancellation-token.cancel",
+  "returns": {
+    "isCancelled": "bool",
+    "reason": "string|null (canonical case name)",
+    "listenerRuns": "list<string> (the label of each listener, in the order the listeners ran)"
+  },
+  "cases": [
+    {
+      "id": "cancel-sets-the-state-and-the-reason",
+      "input": {
+        "steps": [
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "CLIENT_CANCELLED",
+        "listenerRuns": []
+      }
+    },
+    {
+      "id": "cancel-for-an-elapsed-deadline-reports-that-reason",
+      "input": {
+        "steps": [
+          {
+            "call": "cancel",
+            "args": [
+              "DEADLINE_EXCEEDED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "DEADLINE_EXCEEDED",
+        "listenerRuns": []
+      }
+    },
+    {
+      "id": "the-first-cause-wins",
+      "input": {
+        "steps": [
+          {
+            "call": "cancel",
+            "args": [
+              "DEADLINE_EXCEEDED"
+            ]
+          },
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "DEADLINE_EXCEEDED",
+        "listenerRuns": []
+      }
+    },
+    {
+      "id": "cancel-runs-each-listener-in-registration-order",
+      "input": {
+        "steps": [
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "onCancelled",
+            "args": [
+              "b"
+            ]
+          },
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "CLIENT_CANCELLED",
+        "listenerRuns": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "a-second-cancel-runs-no-listener-again",
+      "input": {
+        "steps": [
+          {
+            "call": "onCancelled",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          },
+          {
+            "call": "cancel",
+            "args": [
+              "CLIENT_CANCELLED"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isCancelled": true,
+        "reason": "CLIENT_CANCELLED",
+        "listenerRuns": [
+          "a"
+        ]
+      }
+    }
+  ]
+}
