@@ -710,9 +710,9 @@ contract.
 
 ### Reading another protocol
 
-A command that reads another protocol, such as `http:list`, comes from a Cli
-subcomponent that your application adds on purpose. Nothing registers it by
-default. [Cli Http](http/README.md) covers the HTTP commands.
+A command that reads another protocol, such as `http:list`, comes from a bridge that
+your application adds on purpose. Nothing registers it by default.
+[Bifrost Cli Http](../bifrost/cli/http/README.md) covers the HTTP commands.
 
 ## Middleware
 
@@ -884,8 +884,7 @@ renameable.
 
 Each of the four areas below carries a provider of its own. The `Application`
 subcomponent has no service provider, because the Cli entry binds the
-application and its config. The `Http` subcomponent lists its own bindings in
-[its README](http/README.md#service-registration).
+application and its config.
 
 ### Interaction
 

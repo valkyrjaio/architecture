@@ -26,8 +26,8 @@ installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
 Three places construct or boot an application: this component, the protocol
-`Application` subcomponents, and a Cli subcomponent that reads another protocol.
-That Cli subcomponent boots the other protocol's application through its entry
+`Application` subcomponents, and a bridge that reads another protocol for Cli.
+That bridge boots the other protocol's application through its entry
 point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
 component reads an application only through a contract that the container
 resolves: the shared `ApplicationContract`, or its own protocol's contract.
@@ -478,15 +478,15 @@ in worker mode.
 
 ## Cli reads another protocol
 
-A command that reads another protocol's routes, such as the HTTP route list,
-belongs to Cli. **Cli reads that protocol by booting a fresh application for
+A command that reads another protocol's routes, such as the HTTP route list, belongs
+to a bridge. **The command reads that protocol by booting a fresh application for
 it**, with its own container. The command calls `app` on the protocol's
 `Entry/App`. Cli never registers another protocol's components in its own
 application.
 
-Cli holds one subcomponent for each protocol it reads, and an application adds
-that subcomponent on purpose. The subcomponents, their config contracts and
-their commands are in [`CLI.md`](../cli/CLI.md#commands-that-read-another-protocol).
+There is one bridge for each protocol that a command reads, and an application adds
+the bridge on purpose. The bridges, their config contracts and their commands are in
+[`BIFROST.md`](../bifrost/BIFROST.md).
 
 ---
 

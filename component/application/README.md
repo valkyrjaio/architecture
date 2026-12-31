@@ -204,8 +204,8 @@ the components that protocol's application needs. So an application names its
 protocol's component provider rather than listing components itself.
 
 A Cli command that reads another protocol boots that protocol's own
-application. Cli holds a subcomponent for each protocol it reads, and an
-application adds it on purpose ([Cli Http](../cli/http/README.md)).
+application. A bridge holds the command, and an application adds the bridge on
+purpose ([Bifrost Cli Http](../bifrost/cli/http/README.md)).
 
 ### The framework walks the tree
 

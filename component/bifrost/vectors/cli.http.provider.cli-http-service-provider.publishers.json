@@ -1,0 +1,11 @@
+{
+  "operation": "bifrost.cli.http.provider.cli-http-service-provider.publishers",
+  "returns": "list<string> (binding short names, compared as a set)",
+  "cases": [
+    {
+      "id": "publishers-bind-every-service-of-the-bridge",
+      "input": {},
+      "expect": ["CliHttpConfigContract", "ListCommand"]
+    }
+  ]
+}

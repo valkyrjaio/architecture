@@ -492,6 +492,12 @@ HttpRoutingHttpRouteProvider        HTTP routing subcomponent routes
 HttpRoutingListenerProvider         HTTP routing subcomponent listeners
 ```
 
+A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) takes the names of both of its components:
+
+```
+CliHttpComponentProvider            the bridge from Cli to Http
+```
+
 ### Application-Defined Providers
 
 Application providers follow the same rule. A developer extending the HTTP service provider prefixes with their

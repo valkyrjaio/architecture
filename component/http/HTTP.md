@@ -463,9 +463,9 @@ request. A port that has no struct subcomponent has a gap.
 ## Http does not depend on Cli
 
 Http imports nothing from Cli. The command that lists the HTTP routes,
-`http:list`, belongs to Cli's opt-in `Http` subcomponent. That command boots a
+`http:list`, belongs to the bridge `Bifrost/Cli/Http`. That command boots a
 fresh HTTP application to read the route collection
-([`CLI.md`](../cli/CLI.md#commands-that-read-another-protocol)).
+([`BIFROST.md`](../bifrost/BIFROST.md#clihttp)).
 
 ---
 

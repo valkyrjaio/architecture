@@ -4,11 +4,11 @@
 
 ## Statistics
 
-- **Total Files:** 1,231
+- **Total Files:** 1,232
 - **Total PHP Files:** 1,196
-- **Total Markdown Files:** 35
-- **Total Directories:** 645
-- **Modules:** 24
+- **Total Markdown Files:** 36
+- **Total Directories:** 647
+- **Modules:** 25
 
 Each tree below shows every directory and every file in the module. The file
 total counts every file below the base path, whatever the extension. The PHP
@@ -222,7 +222,37 @@ _75 files, 23 directories_
 └── README.md
 ```
 
-### 5. Broadcast Module (`Broadcast/`)
+### 5. Bifrost Module (`Bifrost/`)
+
+_12 files, 12 directories_
+
+```
+├── Cli/
+│   └── Http/
+│       ├── Command/
+│       │   ├── Constant/
+│       │   │   └── CommandName.php
+│       │   └── ListCommand.php
+│       ├── Data/
+│       │   └── Contract/
+│       │       └── CliHttpConfigContract.php
+│       ├── Provider/
+│       │   ├── CliHttpCliRouteProvider.php
+│       │   ├── CliHttpComponentProvider.php
+│       │   └── CliHttpServiceProvider.php
+│       ├── Throwable/
+│       │   ├── Contract/
+│       │   │   └── CliHttpThrowable.php
+│       │   └── Exception/
+│       │       ├── Abstract/
+│       │       │   ├── CliHttpInvalidArgumentException.php
+│       │       │   └── CliHttpRuntimeException.php
+│       │       └── CliHttpMissingConfigException.php
+│       └── README.md
+└── README.md
+```
+
+### 6. Broadcast Module (`Broadcast/`)
 
 _19 files, 10 directories_
 
@@ -257,7 +287,7 @@ _19 files, 10 directories_
 └── README.md
 ```
 
-### 6. Cache Module (`Cache/`)
+### 7. Cache Module (`Cache/`)
 
 _20 files, 12 directories_
 
@@ -295,9 +325,9 @@ _20 files, 12 directories_
 └── README.md
 ```
 
-### 7. CLI Module (`Cli/`)
+### 8. CLI Module (`Cli/`)
 
-_191 files, 102 directories_
+_180 files, 92 directories_
 
 ```
 ├── Application/
@@ -315,27 +345,6 @@ _191 files, 102 directories_
 │   │   ├── Contract/
 │   │   │   └── ComponentProviderContract.php
 │   │   └── CliApplicationComponentProvider.php
-│   └── README.md
-├── Http/
-│   ├── Command/
-│   │   ├── Constant/
-│   │   │   └── CommandName.php
-│   │   └── ListCommand.php
-│   ├── Data/
-│   │   └── Contract/
-│   │       └── CliHttpConfigContract.php
-│   ├── Provider/
-│   │   ├── CliHttpCliRouteProvider.php
-│   │   ├── CliHttpComponentProvider.php
-│   │   └── CliHttpServiceProvider.php
-│   ├── Throwable/
-│   │   ├── Contract/
-│   │   │   └── CliHttpThrowable.php
-│   │   └── Exception/
-│   │       ├── Abstract/
-│   │       │   ├── CliHttpInvalidArgumentException.php
-│   │       │   └── CliHttpRuntimeException.php
-│   │       └── CliHttpMissingConfigException.php
 │   └── README.md
 ├── Interaction/
 │   ├── Argument/
@@ -594,7 +603,7 @@ _191 files, 102 directories_
 └── README.md
 ```
 
-### 8. Container Module (`Container/`)
+### 9. Container Module (`Container/`)
 
 _16 files, 11 directories_
 
@@ -627,7 +636,7 @@ _16 files, 11 directories_
 └── README.md
 ```
 
-### 9. Crypt Module (`Crypt/`)
+### 10. Crypt Module (`Crypt/`)
 
 _16 files, 10 directories_
 
@@ -659,7 +668,7 @@ _16 files, 10 directories_
 └── README.md
 ```
 
-### 10. Event Module (`Event/`)
+### 11. Event Module (`Event/`)
 
 _21 files, 17 directories_
 
@@ -703,7 +712,7 @@ _21 files, 17 directories_
 └── README.md
 ```
 
-### 11. Filesystem Module (`Filesystem/`)
+### 12. Filesystem Module (`Filesystem/`)
 
 _25 files, 11 directories_
 
@@ -745,7 +754,7 @@ _25 files, 11 directories_
 └── README.md
 ```
 
-### 12. HTTP Module (`Http/`)
+### 13. HTTP Module (`Http/`)
 
 _309 files, 170 directories_
 
@@ -1230,7 +1239,7 @@ _309 files, 170 directories_
 └── README.md
 ```
 
-### 13. JWT Module (`Jwt/`)
+### 14. JWT Module (`Jwt/`)
 
 _18 files, 11 directories_
 
@@ -1265,7 +1274,7 @@ _18 files, 11 directories_
 └── README.md
 ```
 
-### 14. Log Module (`Log/`)
+### 15. Log Module (`Log/`)
 
 _14 files, 12 directories_
 
@@ -1297,7 +1306,7 @@ _14 files, 12 directories_
 └── README.md
 ```
 
-### 15. Mail Module (`Mail/`)
+### 16. Mail Module (`Mail/`)
 
 _23 files, 10 directories_
 
@@ -1336,7 +1345,7 @@ _23 files, 10 directories_
 └── README.md
 ```
 
-### 16. ORM Module (`Orm/`)
+### 17. ORM Module (`Orm/`)
 
 _101 files, 35 directories_
 
@@ -1478,7 +1487,7 @@ _101 files, 35 directories_
 └── README.md
 ```
 
-### 17. Reflection Module (`Reflection/`)
+### 18. Reflection Module (`Reflection/`)
 
 _9 files, 8 directories_
 
@@ -1501,7 +1510,7 @@ _9 files, 8 directories_
 └── README.md
 ```
 
-### 18. Session Module (`Session/`)
+### 19. Session Module (`Session/`)
 
 _35 files, 18 directories_
 
@@ -1560,7 +1569,7 @@ _35 files, 18 directories_
 └── README.md
 ```
 
-### 19. SMS Module (`Sms/`)
+### 20. SMS Module (`Sms/`)
 
 _16 files, 10 directories_
 
@@ -1592,7 +1601,7 @@ _16 files, 10 directories_
 └── README.md
 ```
 
-### 20. Support Module (`Support/`)
+### 21. Support Module (`Support/`)
 
 _3 files, 2 directories_
 
@@ -1603,7 +1612,7 @@ _3 files, 2 directories_
 └── README.md
 ```
 
-### 21. Throwable Module (`Throwable/`)
+### 22. Throwable Module (`Throwable/`)
 
 _7 files, 7 directories_
 
@@ -1623,7 +1632,7 @@ _7 files, 7 directories_
 └── README.md
 ```
 
-### 22. Type Module (`Type/`)
+### 23. Type Module (`Type/`)
 
 _170 files, 84 directories_
 
@@ -1883,7 +1892,7 @@ _170 files, 84 directories_
 └── README.md
 ```
 
-### 23. Validation Module (`Validation/`)
+### 24. Validation Module (`Validation/`)
 
 _33 files, 16 directories_
 
@@ -1938,7 +1947,7 @@ _33 files, 16 directories_
 └── README.md
 ```
 
-### 24. View Module (`View/`)
+### 25. View Module (`View/`)
 
 _68 files, 28 directories_
 
@@ -2045,7 +2054,7 @@ _68 files, 28 directories_
 ## Documentation Files at the Base Path
 
 These five files sit directly under `src/Valkyrja`. They belong to no module,
-and the 24 module counts above do not count them.
+and the 25 module counts above do not count them.
 
 ```
 ├── APPLICATION_STRUCTURE.md

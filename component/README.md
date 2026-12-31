@@ -93,6 +93,9 @@ spells the segment. PHP puts the Http `Message` README in
 `src/main/java/io/valkyrja/http/message/README.md`. The port copies it under the
 same rules as the component's README.
 
+A bridge ([`BIFROST.md`](bifrost/BIFROST.md)) gets one master README too, in
+`component/bifrost/<host>/<added>/README.md`. It covers the whole bridge.
+
 The two levels hold different things:
 
 | README           | Holds                                                                                                       |

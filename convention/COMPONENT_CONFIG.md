@@ -33,8 +33,8 @@ not reach an application config, which
 lives in the `Application\Data\` segment of its protocol, and the protocol's boot
 binds it.
 
-`Valkyrja\Cli\Http\Data\Contract\CliHttpConfigContract` is not an application
-config. It configures Cli's `Http` subcomponent, so these rules govern it. Its
+`Valkyrja\Bifrost\Cli\Http\Data\Contract\CliHttpConfigContract` is not an application
+config. It configures the bridge from Cli to Http, so these rules govern it. Its
 one setting has no usable default, so it has no default implementation, and
 `CliHttpServiceProvider` throws when the application config does not implement
 it.

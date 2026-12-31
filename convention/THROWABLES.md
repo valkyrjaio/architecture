@@ -81,6 +81,7 @@ the framework holds that name once.
   `UploadedFileRuntimeException`
 - `Http\Routing` — `Routing` is shared with Cli and Queue → `HttpRoutingRuntimeException`
 - `Cli\Routing` — shared, different parent → `CliRoutingRuntimeException`
+- `Bifrost\Cli\Http` — a bridge takes the names of both of its components → `CliHttpRuntimeException`
 
 Go uses `*Error` suffix throughout: `HttpMessageRuntimeError`, `HttpRequestRuntimeError`,
 `HttpStreamRuntimeError` etc.
