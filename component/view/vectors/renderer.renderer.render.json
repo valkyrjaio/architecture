@@ -190,6 +190,46 @@
         "name": "missing"
       },
       "fails": true
+    },
+    {
+      "id": "a-source-file-escapes-nothing",
+      "input": {
+        "engine": "source-file",
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "output": "value"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "value": "<b>Bold</b>"
+        }
+      },
+      "expect": "<p><b>Bold</b></p>"
+    },
+    {
+      "id": "the-engine-of-this-project-escapes-by-default",
+      "input": {
+        "engine": "orka",
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "output": "value"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "value": "<b>Bold</b>"
+        }
+      },
+      "expect": "<p>&lt;b&gt;Bold&lt;/b&gt;</p>"
     }
   ]
 }

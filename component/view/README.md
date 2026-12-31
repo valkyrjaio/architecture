@@ -122,6 +122,8 @@ template.setLayout("layout/app")
 html = template.render()
 ```
 
+The variables are optional, and they default to an empty map.
+
 `render` is the short form. `createTemplate` is what you call where the page
 declares a layout, fills a block, or sets a variable after construction.
 

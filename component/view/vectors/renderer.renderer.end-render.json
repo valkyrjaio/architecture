@@ -1,0 +1,40 @@
+{
+  "operation": "view.renderer.renderer.end-render",
+  "returns": "list: one result for each step. See VECTORS.md, \"The write step\".",
+  "cases": [
+    {
+      "id": "returns-the-text-written-since-start-render",
+      "input": {
+        "engine": "writes-output",
+        "steps": [
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "write",
+            "args": ["Test content"]
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, null, "Test content"]
+    },
+    {
+      "id": "an-engine-that-returns-text-captures-empty-text",
+      "input": {
+        "engine": "returns-text",
+        "steps": [
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, ""]
+    }
+  ]
+}
