@@ -355,7 +355,8 @@ and each `withAdded` operation appends to it.
 The select builder adds the parts a read needs: `withColumns`, `withGroupBy`,
 `withOrderBy`, `withLimit` and `withOffset`, each with its `withAdded` form where
 the part is a list. A select with no columns reads every column. The insert
-builder and the update builder add `withSet`, which takes the values. The delete builder adds nothing.
+builder and the update builder add `withSet`, which takes the values. The delete
+builder adds nothing.
 
 ```text
 select = orm.createQueryBuilder()

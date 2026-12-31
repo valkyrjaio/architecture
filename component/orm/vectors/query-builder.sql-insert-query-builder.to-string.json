@@ -53,6 +53,60 @@
       }
     },
     {
+      "id": "an-alias-adds-the-same-row",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "id",
+                "value": 2
+              },
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": 2
+          },
+          {
+            "name": "title",
+            "value": "new title"
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "archive": [
+            {
+              "id": 1,
+              "title": "old news"
+            },
+            {
+              "id": 2,
+              "title": "new title"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "with-set-replaces-the-values",
       "input": {
         "rows": {

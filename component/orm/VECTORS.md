@@ -169,7 +169,9 @@ and `bind`:
 
 `bind` lists the values that the statement needs, each as a value input. An absent
 `bind` binds nothing. A value that holds a list binds one value for each item, under
-the name and the index, such as `id0` and `id1`.
+the name and the index, such as `id0` and `id1`. A value can name its column with the
+table or the alias, such as `s.id`. The port chooses the name of that parameter, and
+the test binds the value object itself.
 
 A select gives the rows that the statement returns, each as a map of column to
 value. The key is the name of the column without its table, so `stories.title` gives
@@ -198,7 +200,8 @@ The test gives the repository a manager over [the database](#the-database), the
 entity class, and a registry that holds the `registry` input. A read passes `args`
 to the call. A write passes the record that `read` and `set` build. `read` can be
 older than the row in `rows`, because another process changed the row after the
-read.
+read. In place of `read`, `create` holds the properties of a new record. The test
+writes that record with the `create` operation first, then uses the same object.
 
 | Field    | Is                                                                                |
 | -------- | --------------------------------------------------------------------------------- |

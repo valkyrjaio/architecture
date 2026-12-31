@@ -182,6 +182,46 @@
       ]
     },
     {
+      "id": "an-alias-changes-no-row",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "s"
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
       "id": "with-from-replaces-the-table",
       "input": {
         "rows": {
@@ -2039,6 +2079,197 @@
           "title": "draft ideas",
           "name": "Ada",
           "grade": 4
+        }
+      ]
+    },
+    {
+      "id": "a-qualified-name-filters-on-a-column-that-both-tables-have",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "s"
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "s.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "s.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "s.id",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "s.id",
+            "value": 1
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "id": "each-qualified-name-keeps-its-own-value",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "s"
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "s.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "s.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "s.id",
+                  "value": 1
+                }
+              },
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "reviews.id",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "s.id",
+            "value": 1
+          },
+          {
+            "name": "reviews.id",
+            "value": 2
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "id": "an-order-takes-a-qualified-field",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "reviews.grade",
+                "order": "ASC"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": "learn orm",
+          "grade": 5
         }
       ]
     },

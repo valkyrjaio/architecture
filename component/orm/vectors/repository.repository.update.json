@@ -131,6 +131,50 @@
       }
     },
     {
+      "id": "writes-to-the-row-of-a-record-that-create-wrote",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "intro",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "intro",
+              "title": "A better title"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "leaves-out-the-unstored-property",
       "input": {
         "entity": {
