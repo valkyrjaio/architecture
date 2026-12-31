@@ -245,10 +245,10 @@ read comes last.
 ## A transaction
 
 `manager.manager.ensure-transaction` of each database runs on the manager over
-[the database](#the-database). The test runs `steps` in order on one manager. A step
-with `call` calls that operation, and the test ignores what it returns. A step with
-`add` adds the rows to each listed table, with a statement of the test on the same
-connection. `rows` in `expect` then gives the tables after the last step.
+[the database](#the-database). The test runs `steps` in order on one manager. The
+test ignores what a step returns. The call `add` is not an operation of the manager. It
+takes a map of table to rows, and the test adds those rows with a statement of its own on
+the same connection. `rows` in `expect` then gives the tables after the last step.
 
 A port that writes its SQLite manager in its test tree takes `ensureTransaction` from
 the code that the port ships. The vector then checks that code, and not the test.
