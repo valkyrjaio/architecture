@@ -97,7 +97,7 @@ test registers each entry before the call.
 | a condition | `class`, `value`, and an optional `comparison` and `type`                                  |
 | a group     | `class`, and the conditions in `where`                                                     |
 | a join      | `class`, `table`, `column`, `joinColumn`, `comparison`, `operator`, and an optional `type` |
-| an order    | `field` and `order`                                                                         |
+| an order    | `field` and `order`                                                                        |
 
 `class` names the class of the part, such as `AndWhere`, `OrWhereGroup` or
 `LeftJoin`. A file whose operation names the class leaves the key out. An absent
