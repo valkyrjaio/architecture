@@ -12,8 +12,10 @@ and sets each entry of `fields` as a public field of the same name.
 { "object": { "type": "OrderFixture", "fields": { "id": 4821, "total": 1999 } } }
 ```
 
-Warning: the mapping keys the data by the short type name of the object, so the name of the fixture
-class is part of the expected value. Each port names its fixture classes exactly as the vectors name
+Warning: the mapping keys the data by the name of the object's type, so the name of the fixture class
+is part of the expected value. [`README.md`](README.md) gives the rule: the short type name in
+lowercase, with an `s` appended for many objects. So one `OrderFixture` sits under `orderfixture`,
+and many sit under `orderfixtures`. Each port names its fixture classes exactly as the vectors name
 them:
 
 | `type`               | The fixture                                               |
