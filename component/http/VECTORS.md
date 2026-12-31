@@ -92,3 +92,9 @@ An absent `mode` leaves the stream at the default mode of the port. That mode re
 ```json
 { "mode": "READ", "steps": [{ "call": "isReadable" }] }
 ```
+
+---
+
+## The application
+
+The `http.application.*` vectors use the inputs, the fixture and the test doubles that the Application component defines ([`VECTORS.md`](../application/VECTORS.md)).

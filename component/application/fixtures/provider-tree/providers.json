@@ -152,6 +152,11 @@
       "http": [],
       "queue": [],
       "grpc": []
+    },
+    "shared-contract-component": {
+      "components": [],
+      "container": ["shared-contract-service"],
+      "event": ["shared-contract-listener"]
     }
   }
 }
