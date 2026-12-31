@@ -116,6 +116,7 @@ The stages and their names are in
 | Directory     | Holds                                                                         |
 | ------------- | ----------------------------------------------------------------------------- |
 | `Handler/`    | the request handler, and the variant that answers with a throwable's response |
+| `Delivery/`   | the response sender's contract, and the default sender where a port has one   |
 | `Middleware/` | the middleware the component itself attaches                                  |
 | `Data/`       | the server's config contract                                                  |
 

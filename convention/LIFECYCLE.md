@@ -241,8 +241,9 @@ handler. One **delivery contract** for each protocol joins the two.
 | Cli      | `OutputWriterContract`   | `write(input, output)`                | writes the output's messages                         |
 
 Grpc has three methods because a streaming call sends messages before its outcome
-exists. The `Server` segment of each other component holds its contract, in
-`Delivery/Contract/`.
+exists. `OutboundStreamContract` stays in `Message/Stream/Contract/`, with the other
+stream contracts. Each other component holds its contract in
+`Server/Delivery/Contract/`.
 
 **The handler takes the delivery object in its constructor.** No server handler
 method takes one, and no method takes a runtime's own type.

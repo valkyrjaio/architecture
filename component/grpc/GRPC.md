@@ -80,7 +80,8 @@ could not tell a slow call from an abandoned one.
 
 `Handler/` holds the call handler. `Adapter/` holds one class per server a port
 can run on, because this protocol's server is the transport rather than the
-language's own.
+language's own. `Server/` holds no `Delivery/`, because the delivery contract is
+`OutboundStreamContract`, and `Message/Stream/` holds that contract.
 
 ### Order
 

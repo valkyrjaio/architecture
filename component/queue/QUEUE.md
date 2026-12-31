@@ -51,14 +51,14 @@ attributes are its headers.
 
 The component is the five areas every protocol has, plus the producing side.
 
-| Area           | Holds                                                                          |
-| -------------- | ------------------------------------------------------------------------------ |
-| `Message/`     | the job, and the envelope it travels in                                        |
-| `Routing/`     | the jobs, and what turns a delivered message into one                          |
-| `Server/`      | the handler that runs a job end to end                                         |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                              |
-| `Client/`      | the producing side: putting a job on a queue                                   |
-| `Application/` | the queue application, its entry points, its component provider and its config |
+| Area           | Holds                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `Message/`     | the job, and the envelope it travels in                                                  |
+| `Routing/`     | the jobs, and what turns a delivered message into one                                    |
+| `Server/`      | the handler that runs a job end to end, and the result settler's contract in `Delivery/` |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                                        |
+| `Client/`      | the producing side: putting a job on a queue                                             |
+| `Application/` | the queue application, its entry points, its component provider and its config           |
 
 `Application` takes the shape that every protocol's application takes
 ([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
