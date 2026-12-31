@@ -28,7 +28,7 @@ that it held before the call.
 
 ```json
 {
-  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped." },
+  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped.", "data": {} },
   "args": ["user.17"]
 }
 ```
@@ -44,7 +44,7 @@ depth of the record context contains the probe. The comparison is case-sensitive
 
 ```json
 {
-  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped." },
+  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped.", "data": {} },
   "probes": ["orders.4821", "order.shipped"]
 }
 ```
@@ -81,13 +81,13 @@ The encrypting adapter takes a crypt as well. The input names the crypt in `cryp
 | `crypt`   | The crypt                                                                                |
 | --------- | ---------------------------------------------------------------------------------------- |
 | `working` | the port's own crypt from [`CRYPT.md`](../crypt/CRYPT.md), with a key the test generates |
-| `failing` | a crypt that throws on each encrypt call                                                 |
+| `failing` | a crypt that throws on every encrypt operation: a value, an array and an object          |
 
 ```json
 {
   "client": "recording",
   "crypt": "working",
-  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped." }
+  "message": { "channel": "orders.4821", "event": "order.shipped", "message": "Shipped.", "data": {} }
 }
 ```
 
