@@ -76,6 +76,8 @@ A file in `fixtures/entity/` describes an application entity:
   `softDelete`.
 - `properties` lists the properties in order. A property with no `default` has
   no value until the test sets one.
+- `type` is `int`, `string` or `any`, and `|null` means that the property can hold
+  null. `any` holds a value of every type. A port spells each type its own way.
 
 Each port writes one fixture class for each file. The label of an entity is the
 file name without `.json`, such as `dated-post`.
