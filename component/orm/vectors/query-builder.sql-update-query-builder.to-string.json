@@ -450,6 +450,203 @@
       }
     },
     {
+      "id": "with-added-set-appends-a-value",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          },
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "score",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "new title"
+          },
+          {
+            "name": "score",
+            "value": 10
+          },
+          {
+            "name": "id",
+            "value": 2
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "stories": [
+            {
+              "id": 1,
+              "title": "learn orm",
+              "body": "plain",
+              "status": "published",
+              "writer_id": 1,
+              "score": 50
+            },
+            {
+              "id": 2,
+              "title": "new title",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 10
+            },
+            {
+              "id": 3,
+              "title": "draft ideas",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "join with orm",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            },
+            {
+              "id": 5,
+              "title": "learn events",
+              "body": "plain",
+              "status": "published",
+              "writer_id": null,
+              "score": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "with-added-set-with-no-values-before-it-sets-the-values",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "new title"
+              },
+              {
+                "name": "score",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 2
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "new title"
+          },
+          {
+            "name": "score",
+            "value": 10
+          },
+          {
+            "name": "id",
+            "value": 2
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "stories": [
+            {
+              "id": 1,
+              "title": "learn orm",
+              "body": "plain",
+              "status": "published",
+              "writer_id": 1,
+              "score": 50
+            },
+            {
+              "id": 2,
+              "title": "new title",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 10
+            },
+            {
+              "id": 3,
+              "title": "draft ideas",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "join with orm",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            },
+            {
+              "id": 5,
+              "title": "learn events",
+              "body": "plain",
+              "status": "published",
+              "writer_id": null,
+              "score": 90
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "with-added-where-appends-a-condition",
       "input": {
         "rows": {

@@ -162,6 +162,107 @@
       }
     },
     {
+      "id": "with-added-set-appends-a-value",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "id",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": 2
+          },
+          {
+            "name": "title",
+            "value": "new title"
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "archive": [
+            {
+              "id": 1,
+              "title": "old news"
+            },
+            {
+              "id": 2,
+              "title": "new title"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "with-added-set-with-no-values-before-it-sets-the-values",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": [
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "id",
+                "value": 2
+              },
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": 2
+          },
+          {
+            "name": "title",
+            "value": "new title"
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "archive": [
+            {
+              "id": 1,
+              "title": "old news"
+            },
+            {
+              "id": 2,
+              "title": "new title"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "with-from-replaces-the-table",
       "input": {
         "rows": {
