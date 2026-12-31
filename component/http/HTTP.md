@@ -445,8 +445,9 @@ handler, so a route is reachable from the container as well as from the handler'
 own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
 The handler also sets the response on the container when `handle` has produced it.
-`send` sets the response again after stage 6, because stage 6 can replace it. So the
-`ResponseSent` middleware reads the delivered response from the container.
+`send` sets the response again after stage 6, because stage 6 can replace it. After a
+failed delivery the container therefore holds the response from stage 6, and
+`terminate` receives the response from `handle`.
 
 ---
 
