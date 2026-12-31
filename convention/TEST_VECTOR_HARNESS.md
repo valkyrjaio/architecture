@@ -183,7 +183,7 @@ A test reads each value of an input through `VectorInput`. A value of another ty
 | `name`     | a string that is a key of the map of the test | `a string`              |
 | `optional` | null, or what another read accepts            | the text of that read   |
 
-`name` takes a map from each canonical name to a value of the port, and it gives the value. `optional` takes the other read, and it gives null for null. A key that a map of the input does not hold reads as null.
+`name` takes a map from each canonical name to a value of the port, and it gives the value. `optional` takes the other read, and it gives null for null. The test passes null for a key that a map of the input does not hold.
 
 `integer` accepts `7.0`, because the value is whole. A name that the map does not hold is a `VectorDefect` with the message ``The test maps nothing to the name `<name>` ``.
 
@@ -214,11 +214,13 @@ A throwable name agrees when it is one of the shared names that the names settin
 
 The closure runs the code of the test and the code of the port, so the runner must tell the two apart. An error is a defect when one of these rules holds:
 
-- It is a `VectorDefect`, or a `VectorDefect` is one of its causes. The code under test can wrap what a test double throws. A `VectorFailure` among the causes counts as a `VectorFailure` in the same way.
+- It is a `VectorDefect`.
 - It is an assertion error of the test framework, because the code under test never asserts.
 - It is a **native error**, and the test raised it. A native error is an error whose class the language or its standard library declares.
 
-To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. With no such frame, the error is a defect, because a failure is visible and a gap is not.
+**The rules hold for each cause of the error too**, because the code under test can wrap what a test double throws. A `VectorFailure` among the causes counts as a `VectorFailure` in the same way.
+
+To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. A frame of the harness itself belongs to neither. With no such frame, the error is a defect, because a failure is visible and a gap is not.
 
 An error whose class the source tree, the test tree or a package declares is a result of the operation. **A test double that must fail throws a class of its own**, or the class of the package that it stands for. It never throws a native error.
 
@@ -318,23 +320,24 @@ A case with `"requires": "exceptions"` runs only in a language that throws. A ca
 
 **A scripted consumer** has one key:
 
-| Key                  | The consumer                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `returns`            | returns the value                                                                                      |
-| `returnsInput`       | returns the input that it receives                                                                     |
-| `returnsDecimal`     | returns the value as the floating point type of the language                                           |
-| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                          |
-| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                |
-| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                             |
-| `throws`             | throws the sample throwable of that shared name                                                        |
-| `throwsDouble`       | throws a class that the test tree declares                                                             |
-| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                            |
-| `assertionFails`     | fails an assertion of the test framework                                                               |
-| `defect`             | throws a `VectorDefect` with that text                                                                 |
-| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                         |
-| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason |
-| `standardError`      | returns an error that the standard library declares                                                    |
-| `unsupported`        | reports that the port lacks the operation, for that reason                                             |
+| Key                  | The consumer                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------- |
+| `returns`            | returns the value                                                                                        |
+| `returnsInput`       | returns the input that it receives                                                                       |
+| `returnsDecimal`     | returns the value as the floating point type of the language                                             |
+| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                            |
+| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                  |
+| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                               |
+| `throws`             | throws the sample throwable of that shared name                                                          |
+| `throwsDouble`       | throws a class that the test tree declares                                                               |
+| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                              |
+| `assertionFails`     | fails an assertion of the test framework                                                                 |
+| `defect`             | throws a `VectorDefect` with that text                                                                   |
+| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                           |
+| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree or of the `source` tree |
+| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason   |
+| `standardError`      | returns an error that the standard library declares                                                      |
+| `unsupported`        | reports that the port lacks the operation, for that reason                                               |
 
 **The scripted object** keeps one total for each name in `on`, and it starts at 0. Its calls are:
 
@@ -387,6 +390,6 @@ Everything above is the same in every language. A language chooses only these po
 
 **Go reports a failure as a returned error.** A returned error is what "throws" means above. It is never a native error, so it is a defect only when it is a `VectorDefect` or wraps one. The Go package has a default for the names setting. The default applies the suffix rule to each error in the chain that the error wraps, and it leaves out an error of the standard library.
 
-A panic is the native error of Go. A panic that the test tree raised is a defect. A panic that the source tree raised is a failure with the message `The operation panicked: <reason>`. It satisfies neither `throws` nor `fails`, because an operation that must fail returns an error.
+A panic is the native error of Go. A panic that the test tree raised is a defect. A panic that the source tree raised is a failure with the message `The operation panicked: <reason>`. It satisfies neither `throws` nor `fails`, and `catches` does not catch it, because an operation that must fail returns an error.
 
-**Java has errors that a program does not catch.** A `java.lang.Error` that the source tree raises, such as a stack overflow, is a failure with the message `The operation raised a fatal error: <reason>`. It satisfies neither `throws` nor `fails`. The Java package tests this rule itself.
+**Java has errors that a program does not catch.** A `java.lang.Error` that the source tree raises, such as a stack overflow, is a failure with the message `The operation raised a fatal error: <reason>`. It satisfies neither `throws` nor `fails`, and `catches` does not catch it. The Java package tests this rule itself.
