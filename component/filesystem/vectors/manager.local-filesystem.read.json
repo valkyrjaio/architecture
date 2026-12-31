@@ -1,0 +1,89 @@
+{
+  "operation": "filesystem.manager.local-filesystem.read",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "reads-the-whole-file",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": ["hello\n"]
+    },
+    {
+      "id": "reads-a-nested-file",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "read",
+            "args": ["dir/sub/b.txt"]
+          }
+        ]
+      },
+      "expect": ["other\n"]
+    },
+    {
+      "id": "reads-what-a-write-stored",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    },
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "read",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

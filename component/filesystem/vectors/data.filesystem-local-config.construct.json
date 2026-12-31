@@ -1,0 +1,18 @@
+{
+  "operation": "filesystem.data.filesystem-local-config.construct",
+  "adapter": "local",
+  "returns": {
+    "localPath": "string"
+  },
+  "cases": [
+    {
+      "id": "keeps-the-stated-path",
+      "input": {
+        "localPath": "/storage/app"
+      },
+      "expect": {
+        "localPath": "/storage/app"
+      }
+    }
+  ]
+}

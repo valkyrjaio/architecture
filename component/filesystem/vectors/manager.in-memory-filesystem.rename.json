@@ -1,0 +1,70 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.rename",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "moves-the-file-and-leaves-nothing-behind",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["hello.txt", "moved.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "expect": [true, false, "hello\n"]
+    },
+    {
+      "id": "a-missing-source-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["missing.txt", "moved.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    },
+    {
+      "id": "moves-the-file-into-a-directory-that-does-not-exist",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["hello.txt", "archive/moved.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["archive/moved.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n"]
+    }
+  ]
+}

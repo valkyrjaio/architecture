@@ -1,0 +1,44 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.update",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "replaces-the-file-at-a-path-that-holds-one",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": ["hello.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    },
+    {
+      "id": "a-missing-path-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "update",
+            "args": ["missing.txt", "new\n"]
+          },
+          {
+            "call": "exists",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    }
+  ]
+}

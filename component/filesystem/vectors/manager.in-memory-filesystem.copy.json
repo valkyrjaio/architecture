@@ -1,0 +1,126 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.copy",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "duplicates-the-file-and-keeps-the-original",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["copy.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n", "hello\n"]
+    },
+    {
+      "id": "a-change-to-the-copy-leaves-the-original-content",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "update",
+            "args": ["copy.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "hello\n"]
+    },
+    {
+      "id": "a-visibility-change-on-the-copy-leaves-the-original",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["copy.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC"]
+    },
+    {
+      "id": "a-missing-source-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["missing.txt", "copy.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["copy.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    },
+    {
+      "id": "duplicates-the-file-into-a-directory-that-does-not-exist",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "archive/copy.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["archive/copy.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "operation": "filesystem.data.filesystem-s3-config.construct",
+  "adapter": "s3",
+  "compare": "subset",
+  "returns": {
+    "s3Key": "string",
+    "s3Secret": "string",
+    "s3Region": "string",
+    "s3Version": "string",
+    "s3Bucket": "string",
+    "s3Prefix": "string",
+    "s3Options": "map"
+  },
+  "cases": [
+    {
+      "id": "no-arguments-use-no-prefix-and-no-options",
+      "input": {},
+      "expect": {
+        "s3Prefix": "",
+        "s3Options": {}
+      }
+    },
+    {
+      "id": "keeps-each-stated-value",
+      "input": {
+        "s3Key": "key",
+        "s3Secret": "secret",
+        "s3Region": "eu-west-1",
+        "s3Version": "2006-03-01",
+        "s3Bucket": "orders",
+        "s3Prefix": "invoices",
+        "s3Options": {
+          "ACL": "private"
+        }
+      },
+      "expect": {
+        "s3Key": "key",
+        "s3Secret": "secret",
+        "s3Region": "eu-west-1",
+        "s3Version": "2006-03-01",
+        "s3Bucket": "orders",
+        "s3Prefix": "invoices",
+        "s3Options": {
+          "ACL": "private"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "operation": "filesystem.manager.null-filesystem.list-contents",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "lists-nothing-at-the-root",
+      "input": {
+        "steps": [
+          {
+            "call": "listContents"
+          }
+        ]
+      },
+      "expect": [[]]
+    },
+    {
+      "id": "lists-nothing-recursively",
+      "input": {
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["dir", true]
+          }
+        ]
+      },
+      "expect": [[]]
+    }
+  ]
+}

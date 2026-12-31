@@ -119,10 +119,10 @@ test binds both to the in-memory adapter.
 ```text
 contents = filesystem.read("invoices/4821.pdf")
 
-// Create it. The call fails where something is there already.
+// Create it. The call returns false where something is there already.
 filesystem.write("invoices/4822.pdf", contents)
 
-// Replace it. The call fails where nothing is there.
+// Replace it. The call returns false where nothing is there.
 filesystem.update("invoices/4822.pdf", contents)
 
 // Either one.
@@ -139,8 +139,10 @@ where you mean "replace this". Keep `put` for the call that does not care.
 // Wrong. The second invoice overwrites the first, and nothing reports it.
 filesystem.put("invoices/" + order.number + ".pdf", contents)
 
-// Right. A path that holds a file already fails the call.
-filesystem.write("invoices/" + order.number + ".pdf", contents)
+// Right. The call returns false for a path that holds a file already.
+if (! filesystem.write("invoices/" + order.number + ".pdf", contents)) {
+    return response.badRequest()
+}
 ```
 
 ### Stream anything whose size you did not choose
@@ -205,6 +207,14 @@ if (filesystem.size("uploads/4821.pdf") > maximumUploadSize) {
 type = filesystem.mimetype("uploads/4821.pdf")
 ```
 
+Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
+raise for a path that holds no file. This rule does not cover the null adapter.
+Call `exists` first where the file can be missing.
+
+`update`, `updateStream`, `rename`, `copy` and each visibility change return
+false for a path that holds no file, so read the result of the call. This rule
+does not cover the null adapter.
+
 ### Ask one question where one answer is enough
 
 An adapter over a network answers one question with one cheap request, and the
@@ -223,7 +233,7 @@ entries = filesystem.listContents("invoices")
 // The directory, and everything under it.
 entries = filesystem.listContents("invoices", true)
 
-// Everything the adapter holds.
+// What the root holds.
 entries = filesystem.listContents()
 ```
 

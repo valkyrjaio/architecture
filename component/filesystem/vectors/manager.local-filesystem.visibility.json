@@ -1,0 +1,69 @@
+{
+  "operation": "filesystem.manager.local-filesystem.visibility",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "visibility",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "reports-private-after-the-file-is-made-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE"]
+    },
+    {
+      "id": "reports-public-after-the-file-is-made-public",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "PUBLIC"]
+    }
+  ]
+}

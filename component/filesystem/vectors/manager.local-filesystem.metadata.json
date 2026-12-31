@@ -1,0 +1,25 @@
+{
+  "operation": "filesystem.manager.local-filesystem.metadata",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "metadata",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}
