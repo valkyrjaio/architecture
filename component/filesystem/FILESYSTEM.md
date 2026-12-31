@@ -114,10 +114,11 @@ visibility.
 and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 **`createDir` makes a directory that exists while it holds no file, in every store.**
-It makes each missing directory of the path in the same way. The in-memory adapter keeps
-each such directory beside its files. A store like S3 writes one empty object for each
-directory of the path, and the path of that object is the directory and a separator. The
-object only marks the directory. It is no file, and its visibility is not a visibility of the directory.
+It does the same for each directory of the path, also for one that exists already. The
+in-memory adapter keeps each such directory beside its files. A store like S3 writes one
+empty object for each, whose path is the directory and a separator. That object only
+marks the directory. It is no file, and its visibility is not a visibility of the
+directory.
 
 **What a new path holds decides whether a `rename` or a `copy` goes:**
 
