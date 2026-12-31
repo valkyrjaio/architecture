@@ -141,7 +141,7 @@ filesystem.put("invoices/" + order.number + ".pdf", contents)
 
 // Right. The call returns false for a path that holds a file already.
 if (! filesystem.write("invoices/" + order.number + ".pdf", contents)) {
-    // Another invoice holds this path.
+    return response.badRequest()
 }
 ```
 
@@ -212,7 +212,8 @@ raise for a path that holds no file. This rule does not cover the null adapter.
 Call `exists` first where the file can be missing.
 
 `update`, `updateStream`, `rename`, `copy` and each visibility change return
-false for a path that holds no file, so read the result of the call.
+false for a path that holds no file, so read the result of the call. This rule
+does not cover the null adapter.
 
 ### Ask one question where one answer is enough
 

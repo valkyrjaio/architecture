@@ -57,7 +57,7 @@ accepts either. A caller that means "create this" says `write`, so the overwrite
 nobody intended reports that it did not go.
 
 Warning: an adapter that implements all three as one unconditional write gives a
-caller no way to express the difference, and the failure it is meant to catch
+caller no way to express the difference, and the overwrite it is meant to catch
 passes silently.
 
 **Every write has a stream form.** A whole-file write holds the file in memory,
