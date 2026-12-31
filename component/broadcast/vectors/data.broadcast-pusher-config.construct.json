@@ -1,0 +1,43 @@
+{
+  "operation": "broadcast.data.broadcast-pusher-config.construct",
+  "adapter": "pusher",
+  "compare": "subset",
+  "returns": {
+    "pusherKey": "string",
+    "pusherSecret": "string",
+    "pusherId": "string",
+    "pusherCluster": "string",
+    "pusherUseTls": "bool"
+  },
+  "cases": [
+    {
+      "id": "the-pusher-config-defaults-to-cluster-us1-over-tls",
+      "input": {
+        "pusherKey": "test-key",
+        "pusherSecret": "test-secret",
+        "pusherId": "test-id"
+      },
+      "expect": {
+        "pusherCluster": "us1",
+        "pusherUseTls": true
+      }
+    },
+    {
+      "id": "the-pusher-config-keeps-every-given-setting",
+      "input": {
+        "pusherKey": "test-key",
+        "pusherSecret": "test-secret",
+        "pusherId": "test-id",
+        "pusherCluster": "eu",
+        "pusherUseTls": false
+      },
+      "expect": {
+        "pusherKey": "test-key",
+        "pusherSecret": "test-secret",
+        "pusherId": "test-id",
+        "pusherCluster": "eu",
+        "pusherUseTls": false
+      }
+    }
+  ]
+}

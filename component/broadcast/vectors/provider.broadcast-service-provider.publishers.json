@@ -1,0 +1,41 @@
+{
+  "operation": "broadcast.provider.broadcast-service-provider.publishers",
+  "returns": "bool (the publishers hold the binding key the input names)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-component-config",
+      "input": {
+        "key": "BroadcastConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-config",
+      "input": {
+        "key": "BroadcastLogConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-broadcaster-contract",
+      "input": {
+        "key": "BroadcasterContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-adapter",
+      "input": {
+        "key": "LogBroadcaster"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-null-adapter",
+      "input": {
+        "key": "NullBroadcaster"
+      },
+      "expect": true
+    }
+  ]
+}

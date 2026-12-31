@@ -1,0 +1,69 @@
+{
+  "operation": "broadcast.broadcaster.crypt-pusher-broadcaster.send",
+  "adapter": "crypt-pusher",
+  "compare": "subset",
+  "returns": {
+    "triggers": "int (trigger calls the client double received; see VECTORS.md, \"The client double\")",
+    "channel": "string (the channel of the trigger call)",
+    "event": "string (the event of the trigger call)",
+    "payloadHoldsMessageText": "bool (the payload of the trigger call contains the message text)",
+    "payloadHoldsDataText": "bool (the payload of the trigger call contains a data value, as text)"
+  },
+  "cases": [
+    {
+      "id": "send-encrypts-the-message-and-keeps-the-channel-and-the-event",
+      "input": {
+        "client": "recording",
+        "crypt": "working",
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {}
+        }
+      },
+      "expect": {
+        "triggers": 1,
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "payloadHoldsMessageText": false
+      }
+    },
+    {
+      "id": "send-encrypts-the-data",
+      "input": {
+        "client": "recording",
+        "crypt": "working",
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {
+            "orderId": "ord-4821"
+          }
+        }
+      },
+      "expect": {
+        "triggers": 1,
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "payloadHoldsMessageText": false,
+        "payloadHoldsDataText": false
+      }
+    },
+    {
+      "id": "an-encryption-failure-fails-the-send",
+      "input": {
+        "client": "recording",
+        "crypt": "failing",
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {}
+        }
+      },
+      "fails": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "operation": "broadcast.data.broadcast-config.construct",
+  "returns": {
+    "defaultBroadcaster": "string (the short name of the adapter class)"
+  },
+  "cases": [
+    {
+      "id": "the-config-keeps-a-given-default-broadcaster",
+      "input": {
+        "defaultBroadcaster": "NullBroadcaster"
+      },
+      "expect": {
+        "defaultBroadcaster": "NullBroadcaster"
+      }
+    },
+    {
+      "id": "the-config-keeps-the-log-adapter-as-the-default-broadcaster",
+      "input": {
+        "defaultBroadcaster": "LogBroadcaster"
+      },
+      "expect": {
+        "defaultBroadcaster": "LogBroadcaster"
+      }
+    }
+  ]
+}

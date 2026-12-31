@@ -1,0 +1,51 @@
+{
+  "operation": "broadcast.broadcaster.log-broadcaster.send",
+  "returns": "map<string, bool> (for each probe in input.probes: true when a record holds the probe; see VECTORS.md, \"Log probes\")",
+  "cases": [
+    {
+      "id": "the-log-adapter-records-every-part-of-the-message",
+      "input": {
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {
+            "orderId": "ord-4821",
+            "carrier": "post-carrier"
+          }
+        },
+        "probes": [
+          "orders.4821",
+          "order.shipped",
+          "ord-4821",
+          "post-carrier",
+          "Your order has shipped."
+        ]
+      },
+      "expect": {
+        "orders.4821": true,
+        "order.shipped": true,
+        "ord-4821": true,
+        "post-carrier": true,
+        "Your order has shipped.": true
+      }
+    },
+    {
+      "id": "the-log-adapter-records-a-message-with-empty-data",
+      "input": {
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {}
+        },
+        "probes": ["orders.4821", "order.shipped", "Your order has shipped."]
+      },
+      "expect": {
+        "orders.4821": true,
+        "order.shipped": true,
+        "Your order has shipped.": true
+      }
+    }
+  ]
+}

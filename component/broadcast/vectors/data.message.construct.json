@@ -1,0 +1,57 @@
+{
+  "operation": "broadcast.data.message.construct",
+  "returns": {
+    "channel": "string",
+    "event": "string",
+    "data": "map<string, mixed>",
+    "message": "string"
+  },
+  "cases": [
+    {
+      "id": "a-message-keeps-each-part-as-given",
+      "input": {
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "message": "Your order has shipped.",
+        "data": {
+          "orderId": 4821,
+          "carrier": "post"
+        }
+      },
+      "expect": {
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "message": "Your order has shipped.",
+        "data": {
+          "orderId": 4821,
+          "carrier": "post"
+        }
+      }
+    },
+    {
+      "id": "a-message-keeps-nested-data-as-structured-data",
+      "input": {
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "message": "Your order has shipped.",
+        "data": {
+          "order": {
+            "id": 4821,
+            "lines": [1, 2]
+          }
+        }
+      },
+      "expect": {
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "message": "Your order has shipped.",
+        "data": {
+          "order": {
+            "id": 4821,
+            "lines": [1, 2]
+          }
+        }
+      }
+    }
+  ]
+}
