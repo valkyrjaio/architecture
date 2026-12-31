@@ -38,6 +38,12 @@ with the code. It blocks on a false statement. An edit to the description does
 not start a new review, so a correction after the push costs a second round.
 
 ```bash
+# Wrong — the push starts the review while the old description still stands.
+git push
+gh pr edit 123 --body-file description.md
+```
+
+```bash
 # Right — the review reads the new code and the new description together.
 gh pr edit 123 --body-file description.md
 git push
