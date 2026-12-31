@@ -1,0 +1,25 @@
+{
+  "operation": "api.model.json.construct",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int"
+  },
+  "cases": [
+    {
+      "id": "a-new-envelope-is-an-empty-success-with-status-code-200",
+      "input": {},
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    }
+  ]
+}

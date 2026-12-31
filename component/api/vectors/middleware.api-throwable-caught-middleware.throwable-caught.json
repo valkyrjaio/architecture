@@ -1,0 +1,125 @@
+{
+  "operation": "api.middleware.api-throwable-caught-middleware.throwable-caught",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "headers": "map<string, list<string>>",
+    "envelopeKeys": "list<string> (the top-level keys of the body, sorted)",
+    "envelopeStatus": "string (the status in the body)",
+    "envelopeStatusCode": "int (the statusCode in the body)",
+    "envelopeMessage": "string or null (the message in the body)",
+    "envelopeErrors": "list<string> (the errors in the body)",
+    "envelopeWarnings": "list<string> (the warnings in the body)",
+    "dataKeys": "list<string> (the keys of the data in the body)",
+    "traceCodeIsTheThrowableTraceCode": "bool (see VECTORS.md, \"The trace code\")",
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")",
+    "handlerCalled": "bool (the middleware called the next handler)"
+  },
+  "cases": [
+    {
+      "id": "a-caught-throwable-becomes-an-error-envelope-with-a-trace-code",
+      "input": {
+        "response": {
+          "status": 500,
+          "headers": []
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 500,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "envelopeKeys": [
+          "data",
+          "errors",
+          "message",
+          "status",
+          "statusCode",
+          "warnings"
+        ],
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 500,
+        "envelopeMessage": null,
+        "envelopeErrors": [],
+        "envelopeWarnings": [],
+        "dataKeys": ["traceCode"],
+        "traceCodeIsTheThrowableTraceCode": true,
+        "leaksText": false,
+        "leaksTrace": false,
+        "handlerCalled": false
+      }
+    },
+    {
+      "id": "the-envelope-keeps-the-status-code-the-response-carries",
+      "input": {
+        "response": {
+          "status": 404,
+          "headers": []
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 404,
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 404
+      }
+    },
+    {
+      "id": "the-response-keeps-its-headers",
+      "input": {
+        "response": {
+          "status": 500,
+          "headers": [
+            {
+              "name": "X-Request-Id",
+              "values": ["abc123"]
+            }
+          ]
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 500,
+        "headers": {
+          "x-request-id": ["abc123"],
+          "content-type": ["application/json"]
+        }
+      }
+    },
+    {
+      "id": "the-response-content-type-becomes-json",
+      "input": {
+        "response": {
+          "status": 500,
+          "headers": [
+            {
+              "name": "Content-Type",
+              "values": ["text/html"]
+            }
+          ]
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 500,
+        "headers": {
+          "content-type": ["application/json"]
+        }
+      }
+    }
+  ]
+}

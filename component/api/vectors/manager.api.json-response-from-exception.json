@@ -1,0 +1,56 @@
+{
+  "operation": "api.manager.api.json-response-from-exception",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "headers": "map<string, list<string>>",
+    "body": "map<string, mixed> (see VECTORS.md, \"Responses\")",
+    "envelopeStatus": "string (the status in the body)",
+    "envelopeStatusCode": "int (the statusCode in the body)",
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
+  },
+  "cases": [
+    {
+      "id": "the-response-status-is-the-status-code-of-the-envelope",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "status": 500,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 500,
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    },
+    {
+      "id": "an-http-response-throwable-gives-its-status-to-the-response",
+      "input": {
+        "throwable": {
+          "type": "http-response",
+          "statusCode": 404,
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "status": 404,
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 404,
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    }
+  ]
+}

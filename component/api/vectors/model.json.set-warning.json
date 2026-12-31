@@ -1,0 +1,38 @@
+{
+  "operation": "api.model.json.set-warning",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int",
+    "returnsTheEnvelope": "bool (the last step returned the envelope that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-warning-adds-one-warning-after-the-others",
+      "input": {
+        "steps": [
+          {
+            "call": "setWarning",
+            "args": ["First."]
+          },
+          {
+            "call": "setWarning",
+            "args": ["Second."]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": [],
+        "warnings": ["First.", "Second."],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    }
+  ]
+}

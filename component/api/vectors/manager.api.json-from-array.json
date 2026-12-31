@@ -1,0 +1,93 @@
+{
+  "operation": "api.manager.api.json-from-array",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int"
+  },
+  "cases": [
+    {
+      "id": "the-array-is-the-data-as-given",
+      "input": {
+        "array": {
+          "key": "value",
+          "number": 42
+        }
+      },
+      "expect": {
+        "data": {
+          "key": "value",
+          "number": 42
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "a-nested-array-is-the-data-as-given",
+      "input": {
+        "array": {
+          "level1": {
+            "level2": {
+              "value": "nested"
+            }
+          }
+        }
+      },
+      "expect": {
+        "data": {
+          "level1": {
+            "level2": {
+              "value": "nested"
+            }
+          }
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "a-page-built-by-the-caller-keeps-its-total",
+      "input": {
+        "array": {
+          "orders": [
+            {
+              "id": 4821
+            },
+            {
+              "id": 4822
+            }
+          ],
+          "total": 200
+        }
+      },
+      "expect": {
+        "data": {
+          "orders": [
+            {
+              "id": 4821
+            },
+            {
+              "id": 4822
+            }
+          ],
+          "total": 200
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    }
+  ]
+}

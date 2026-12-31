@@ -1,0 +1,65 @@
+{
+  "operation": "api.manager.api.json-from-exception",
+  "compare": "subset",
+  "returns": {
+    "status": "string",
+    "statusCode": "int",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
+  },
+  "cases": [
+    {
+      "id": "a-throwable-maps-to-an-error-with-status-code-500",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "status": "error",
+        "statusCode": 500,
+        "errors": [],
+        "warnings": [],
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    },
+    {
+      "id": "an-http-response-throwable-keeps-its-status-code",
+      "input": {
+        "throwable": {
+          "type": "http-response",
+          "statusCode": 404,
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "status": "error",
+        "statusCode": 404,
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    },
+    {
+      "id": "debug-mode-keeps-the-text-and-the-trace-out-of-the-envelope",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": true
+      },
+      "expect": {
+        "status": "error",
+        "statusCode": 500,
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    }
+  ]
+}
