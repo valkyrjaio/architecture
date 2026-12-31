@@ -126,6 +126,17 @@ A case that must fail names the throwable instead of a result:
 }
 ```
 
+A case can also give the message of the throwable:
+
+```json
+{
+  "id": "a-name-that-does-not-exist-is-rejected",
+  "input": "users",
+  "throws": "ComponentInvalidNameException",
+  "message": "The name users was not found."
+}
+```
+
 The rules:
 
 - **The operation id is `<component>.<segment path>.<class>.<method>`**, in
@@ -165,6 +176,13 @@ The rules:
   name that breaks the naming rules there stays in
   the vector, and the name goes to the audit of the component's contracts. The
   rename then changes the vector and every port together.
+- **`message` beside `throws` gives the exact message of the throwable.** The
+  message comes from the component document, as [`THROWABLES.md`](THROWABLES.md#messages)
+  requires. The vector holds the final text, with each value in its place. The test
+  compares the message alone, without the type name and without the cause. A case
+  with no `message` key checks only the throwable. A `fails` case takes no message,
+  because no document names its throwable. A step with `catches` gives the name
+  alone, so a message gets a case of its own.
 - **`returns` states the projection** from the result to neutral data. It is a
   type when `expect` is one value, such as `"bool"` or `"list<string>"`, and
   `"null"` when the operation returns nothing. It is a map of field to type when
@@ -417,7 +435,7 @@ The rules:
 - **A test names the operation id as a literal string.** The parity check finds
   the consumers of an operation by that string.
 - **A case that names `throws` passes only when the operation throws** that
-  throwable.
+  throwable, with the exact `message` where the case gives one.
 
 Warning: a test that adds logic hides drift. The test calls the code and
 projects the result. It does not correct the result, and it does not skip a
