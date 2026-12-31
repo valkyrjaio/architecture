@@ -3,7 +3,7 @@
   "returns": "list<string> (binding short names, compared as a set)",
   "cases": [
     {
-      "id": "publishers-bind-every-service-of-the-subcomponent",
+      "id": "publishers-bind-every-service-of-the-bridge",
       "input": {},
       "expect": ["CliHttpConfigContract", "ListCommand"]
     }
