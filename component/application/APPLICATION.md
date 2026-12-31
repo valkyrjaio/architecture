@@ -26,8 +26,8 @@ installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
 Three places construct or boot an application: this component, the protocol
-`Application` subcomponents, and a Cli subcomponent that reads another protocol.
-That Cli subcomponent boots the other protocol's application through its entry
+`Application` subcomponents, and a bridge that reads another protocol for Cli.
+That bridge boots the other protocol's application through its entry
 point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
 component reads an application only through a contract that the container
 resolves: the shared `ApplicationContract`, or its own protocol's contract.

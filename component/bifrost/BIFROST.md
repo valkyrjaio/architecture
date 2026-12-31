@@ -22,9 +22,12 @@ command that lists the HTTP routes needs Cli and Http, so a bridge holds the com
 bridge.** Neither one imports a class of the bridge, and neither one registers the
 bridge by default. So an application that uses Cli alone needs nothing from Http.
 
-Code that uses a second component is not always a bridge. Two kinds stay in their
+Code that uses a second component is not always a bridge. [The bridges](#the-bridges)
+names every bridge, and no other code moves. These kinds always stay in their
 component:
 
+- **Code that the component's own purpose needs.** The component depends on the second
+  component, such as Auth on Session.
 - **An entry that a protocol needs to work.** `Queue/Application/Entry/PushApp`
   receives its jobs over Http, and it stays in Queue. It is a default entry of the
   protocol, and it works with several processors.
