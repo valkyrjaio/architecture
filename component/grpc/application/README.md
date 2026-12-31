@@ -133,7 +133,8 @@ contract, so both resolve to the same object.
 | `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares |
 | `Entry/<Runtime>/<Runtime>App` | gRPC on that runtime's server                   |
 
-`Entry/App` boots and handles one call, which suits a test or an embedding:
+`Entry/App` boots and handles one call, which suits a test or an embedding. It
+binds an outbound stream that records the response, and it returns that response:
 
 ```text
 // App is Grpc/Application/Entry/App.
@@ -156,8 +157,7 @@ steps once, and sets the default timezone
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `dispatch`                | serves one buffered call on a child, and hands the response to a writer                                       |
-| `dispatchStreaming`       | serves one streaming call on a child                                                                          |
+| `dispatch`                | serves one call on a child, buffered or streaming, through the call's outbound stream                         |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |
 | `getChildApplication`     | constructs the child application for a call                                                                   |
 | `getChildContainer`       | constructs the child container for a call                                                                     |
@@ -175,7 +175,7 @@ class CustomApp extends WorkerApp {
 
         // The runtime's own loop.
         while (runtime.hasCall()) {
-            self.dispatch(app, data, runtime.getCall(), runtime.writer())
+            self.dispatch(app, data, runtime.getCall(), runtime.getOutboundStream())
         }
     }
 }
