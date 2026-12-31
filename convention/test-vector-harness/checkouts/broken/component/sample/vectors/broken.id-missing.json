@@ -1,0 +1,15 @@
+{
+  "operation": "sample.broken.id-missing",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "expect": 1
+    },
+    {
+      "input": null,
+      "expect": 1
+    }
+  ]
+}

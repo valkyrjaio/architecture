@@ -1,0 +1,12 @@
+{
+  "operation": "sample.broken.unknown-key",
+  "returns": "int",
+  "compair": "subset",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "expect": 1
+    }
+  ]
+}

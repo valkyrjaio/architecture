@@ -1,0 +1,12 @@
+{
+  "operation": "sample.broken.unknown-compare",
+  "returns": "int",
+  "compare": "exact",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "expect": 1
+    }
+  ]
+}

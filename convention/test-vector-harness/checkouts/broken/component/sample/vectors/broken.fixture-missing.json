@@ -1,0 +1,13 @@
+{
+  "operation": "sample.broken.fixture-missing",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": {
+        "fixture": "absent.json"
+      },
+      "fails": true
+    }
+  ]
+}

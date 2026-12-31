@@ -1,0 +1,927 @@
+{
+  "operation": "test-vector-harness.run-case",
+  "returns": {
+    "status": "the status of the outcome",
+    "messageContains": "list<string>: each text that the message contains"
+  },
+  "cases": [
+    {
+      "id": "an-equal-result-passes",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "returns": "a"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-consumer-receives-the-input",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "a": [1, null]
+          },
+          "expect": {
+            "a": [1, null]
+          }
+        },
+        "consumer": {
+          "returnsInput": true
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-wrong-result-fails-with-both-values",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "left"
+        },
+        "consumer": {
+          "returns": "right"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Expected: \"left\"", "Actual: \"right\""]
+      }
+    },
+    {
+      "id": "a-wrong-result-of-an-undeclared-component-is-a-gap-with-both-values",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": "left"
+        },
+        "consumer": {
+          "returns": "right"
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`",
+          "Expected: \"left\"",
+          "Actual: \"right\""
+        ]
+      }
+    },
+    {
+      "id": "an-equal-result-of-an-undeclared-component-passes",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "returns": "a"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-null-result-equals-null",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": null
+        },
+        "consumer": {
+          "returns": null
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-null-result-is-not-false",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": false
+        },
+        "consumer": {
+          "returns": null
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-null-result-is-not-an-empty-string",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": ""
+        },
+        "consumer": {
+          "returns": null
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-number-is-not-its-text",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": 1
+        },
+        "consumer": {
+          "returns": "1"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-number-is-not-a-boolean",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": 1
+        },
+        "consumer": {
+          "returns": true
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "zero-is-not-false",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": 0
+        },
+        "consumer": {
+          "returns": false
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-integer-equals-the-decimal-of-the-same-value",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": 1
+        },
+        "consumer": {
+          "returnsDecimal": 1
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "two-decimals-compare-by-value",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": 0.08
+        },
+        "consumer": {
+          "returns": 0.09
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-key-order-of-a-map-does-not-count",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": 1,
+            "b": {
+              "c": 2,
+              "d": 3
+            }
+          }
+        },
+        "consumer": {
+          "returns": {
+            "b": {
+              "d": 3,
+              "c": 2
+            },
+            "a": 1
+          }
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-order-of-a-list-counts",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": [1, 2]
+        },
+        "consumer": {
+          "returns": [2, 1]
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-extra-key-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": 1
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-key-with-null-is-not-a-missing-key",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": 1,
+            "b": null
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": 1
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-empty-map-equals-an-empty-list",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": {}
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": []
+          }
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-empty-list-is-not-null",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": []
+        },
+        "consumer": {
+          "returns": null
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-ignores-a-key-that-the-case-does-not-list",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": {
+              "b": 1
+            }
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": {
+              "b": 1,
+              "c": 2
+            },
+            "d": 3
+          }
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-fails-on-a-wrong-value",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": {
+              "b": 1
+            }
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": {
+              "b": 2
+            }
+          }
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-fails-on-a-missing-key",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": null
+          }
+        },
+        "consumer": {
+          "returns": {}
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-compares-a-list-in-full",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": [1]
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": [1, 2]
+          }
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-compares-a-map-inside-a-list-in-full",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": [
+            {
+              "a": 1
+            }
+          ]
+        },
+        "consumer": {
+          "returns": [
+            {
+              "a": 1,
+              "b": 2
+            }
+          ]
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-subset-compares-an-empty-map-in-full",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": {}
+          }
+        },
+        "consumer": {
+          "returns": {
+            "a": {
+              "b": 1
+            }
+          }
+        },
+        "compare": "subset"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-throwable-where-a-result-is-expected-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["The operation threw"]
+      }
+    },
+    {
+      "id": "a-throwable-where-a-result-is-expected-is-a-gap-when-undeclared",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`",
+          "The operation threw"
+        ]
+      }
+    },
+    {
+      "id": "the-named-throwable-passes",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "another-throwable-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "throws": "ContainerCyclicAliasException"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["and the operation threw"]
+      }
+    },
+    {
+      "id": "another-throwable-of-an-undeclared-component-is-a-gap",
+      "input": {
+        "declared": false,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "throws": "ContainerCyclicAliasException"
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`",
+          "and the operation threw"
+        ]
+      }
+    },
+    {
+      "id": "a-result-where-a-throwable-is-expected-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "returns": "a"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["and the operation returned \"a\""]
+      }
+    },
+    {
+      "id": "any-throwable-passes-a-case-that-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "throws": "ContainerCyclicAliasException"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-result-where-a-failure-is-expected-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "returns": "a"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "Expected the operation to fail, and it returned \"a\""
+        ]
+      }
+    },
+    {
+      "id": "a-null-result-is-not-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "returns": null
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "Expected the operation to fail, and it returned null"
+        ]
+      }
+    },
+    {
+      "id": "false-is-not-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "returns": false
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["and it returned false"]
+      }
+    },
+    {
+      "id": "a-marked-defect-fails-a-case-with-a-result",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "defect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The test itself failed, not the operation",
+          "no such name"
+        ]
+      }
+    },
+    {
+      "id": "a-marked-defect-never-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "defect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-marked-defect-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "defect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-marked-defect-of-an-undeclared-component-is-not-a-gap",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "defect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-test-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "nativeErrorIn": "test"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-test-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "test"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-test-is-not-a-gap",
+      "input": {
+        "declared": false,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "test"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-framework-is-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "nativeErrorIn": "framework"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["The operation"]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-framework-is-a-gap-when-undeclared",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "nativeErrorIn": "framework"
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`"
+        ]
+      }
+    },
+    {
+      "id": "a-native-error-of-the-framework-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "framework"
+        },
+        "requires": "exceptions"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-throwable-that-a-test-double-declares-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "throwsDouble": true
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-assertion-inside-the-consumer-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "assertionFails": true
+        },
+        "requires": "exceptions"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "an-operation-that-the-port-lacks-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "unsupported": "no greeter"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "This port does not implement the operation: no greeter"
+        ]
+      }
+    },
+    {
+      "id": "an-operation-that-the-port-lacks-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "unsupported": "no greeter"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["This port does not implement the operation"]
+      }
+    },
+    {
+      "id": "an-operation-that-the-port-lacks-never-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "ContainerInvalidReferenceException"
+        },
+        "consumer": {
+          "unsupported": "no greeter"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["This port does not implement the operation"]
+      }
+    },
+    {
+      "id": "an-operation-that-the-port-lacks-is-a-gap-when-undeclared",
+      "input": {
+        "declared": false,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "unsupported": "no greeter"
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`",
+          "This port does not implement the operation"
+        ]
+      }
+    }
+  ]
+}

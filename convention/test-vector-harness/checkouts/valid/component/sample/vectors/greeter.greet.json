@@ -1,0 +1,26 @@
+{
+  "operation": "sample.greeter.greet",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-name-gives-a-greeting",
+      "input": "Ada",
+      "expect": "Hello, Ada"
+    },
+    {
+      "id": "a-null-result-is-an-outcome",
+      "input": "",
+      "expect": null
+    },
+    {
+      "id": "an-unknown-name-throws",
+      "input": "nobody",
+      "throws": "ContainerInvalidReferenceException"
+    },
+    {
+      "id": "a-refused-name-fails",
+      "input": "refused",
+      "fails": true
+    }
+  ]
+}

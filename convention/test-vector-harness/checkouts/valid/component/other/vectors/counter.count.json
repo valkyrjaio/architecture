@@ -1,0 +1,11 @@
+{
+  "operation": "other.counter.count",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-new-counter-is-zero",
+      "input": null,
+      "expect": 0
+    }
+  ]
+}

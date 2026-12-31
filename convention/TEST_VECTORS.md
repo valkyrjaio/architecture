@@ -149,6 +149,11 @@ The rules:
 - **A case id never changes.** A port can refer to the id in a commit message.
 - **`expect` holds neutral data only**: a string, a number, a boolean, null, a
   list, or a map. No value names a type of one language.
+- **Every port can hold the value.** An integer lies between -(2^53 - 1) and
+  2^53 - 1. A map never has exactly the keys `0`, `1`, `2` and on, in that order,
+  because PHP reads such a map as a list.
+- **A list that compares as a set stands in the order of its code points in
+  `expect`.** The projection sorts the result the same way.
 - **`throws` names the throwable that the ports share.** A port matches the
   name after the transformation that [`PORTS.md`](PORTS.md) permits. A shared
   name that breaks the naming rules in [`THROWABLES.md`](THROWABLES.md) stays in
@@ -205,7 +210,7 @@ A step can carry two more keys:
   failure. The key applies to a step in a nested list of steps too.
 
 Two calls are not operations of the contract. The test of each port implements
-them:
+`createChild`, and the harness implements `same`:
 
 - **`createChild` with `[name, {"snapshot": bool}]` creates a child of the
   object that `"on"` names.** The child reads through its parent in both cases.
@@ -215,7 +220,11 @@ them:
   object.** Steps count from 0.
 
 ```json
-{ "on": "parent", "call": "createChild", "args": ["child", { "snapshot": true }] }
+{
+  "on": "parent",
+  "call": "createChild",
+  "args": ["child", { "snapshot": true }]
+}
 ```
 
 The container vectors describe a factory or an object as neutral data. An id is
@@ -359,7 +368,7 @@ audit of the component's contracts.
 
 ## Consuming a vector
 
-A port does not run vectors in a separate harness. The port's own unit test
+A port does not run vectors in a separate suite. The port's own unit test
 loads the cases of one operation as its data provider, and the test calls the
 port's code with each input:
 
@@ -393,8 +402,10 @@ coverage. A drift fails the same check as any other broken test.
 
 The rules:
 
-- **Each port has one loader.** The loader reads the pinned revision of this
-  repository and returns the cases of one operation.
+- **Each port builds the harness that
+  [`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md) defines.** The harness loads
+  the cases, compares each result, and reports each failure and gap in the same way
+  in every port.
 - **A test names the operation id as a literal string.** The parity check finds
   the consumers of an operation by that string.
 - **A case that names `throws` passes only when the operation throws** that

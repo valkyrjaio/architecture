@@ -1,0 +1,592 @@
+{
+  "operation": "test-vector-harness.load-cases",
+  "returns": {
+    "status": "the status of the outcome",
+    "cases": "the loaded cases, only for a load that passes",
+    "messageContains": "list<string>, only for a load that does not pass"
+  },
+  "cases": [
+    {
+      "id": "the-cases-keep-their-order-and-their-outcome",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-name-gives-a-greeting",
+            "component": "sample",
+            "input": "Ada",
+            "expect": "Hello, Ada",
+            "compare": "exact",
+            "declared": true
+          },
+          {
+            "id": "a-null-result-is-an-outcome",
+            "component": "sample",
+            "input": "",
+            "expect": null,
+            "compare": "exact",
+            "declared": true
+          },
+          {
+            "id": "an-unknown-name-throws",
+            "component": "sample",
+            "input": "nobody",
+            "throws": "ContainerInvalidReferenceException",
+            "compare": "exact",
+            "declared": true
+          },
+          {
+            "id": "a-refused-name-fails",
+            "component": "sample",
+            "input": "refused",
+            "fails": true,
+            "compare": "exact",
+            "declared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-case-of-an-undeclared-component-is-marked",
+      "input": {
+        "checkout": "valid",
+        "manifest": "undeclared",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-name-gives-a-greeting",
+            "component": "sample",
+            "input": "Ada",
+            "expect": "Hello, Ada",
+            "compare": "exact",
+            "declared": false
+          },
+          {
+            "id": "a-null-result-is-an-outcome",
+            "component": "sample",
+            "input": "",
+            "expect": null,
+            "compare": "exact",
+            "declared": false
+          },
+          {
+            "id": "an-unknown-name-throws",
+            "component": "sample",
+            "input": "nobody",
+            "throws": "ContainerInvalidReferenceException",
+            "compare": "exact",
+            "declared": false
+          },
+          {
+            "id": "a-refused-name-fails",
+            "component": "sample",
+            "input": "refused",
+            "fails": true,
+            "compare": "exact",
+            "declared": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-case-with-no-input-has-null-and-the-comparison-of-its-file",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "sample.greeter.describe"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-case-with-no-input",
+            "component": "sample",
+            "input": null,
+            "expect": {
+              "name": "Ada"
+            },
+            "compare": "subset",
+            "declared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-fixture-reference-becomes-the-path-of-a-copy-of-its-own",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "sample.greeter.read"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "each-reference-is-a-copy-of-its-own",
+            "component": "sample",
+            "input": {
+              "files": [
+                {
+                  "copyOf": "letters/greeting.json"
+                },
+                {
+                  "copyOf": "letters/greeting.json"
+                }
+              ],
+              "named": {
+                "fixture": "letters/greeting.json",
+                "mode": "read"
+              }
+            },
+            "expect": "Hello",
+            "compare": "exact",
+            "declared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-declared-adapter-loads",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "sample.disk.write"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-write-gives-nothing",
+            "component": "sample",
+            "input": "Ada",
+            "expect": null,
+            "compare": "exact",
+            "declared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-declared-adapter-of-an-undeclared-component-loads",
+      "input": {
+        "checkout": "valid",
+        "manifest": "undeclared",
+        "operation": "sample.disk.write"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-write-gives-nothing",
+            "component": "sample",
+            "input": "Ada",
+            "expect": null,
+            "compare": "exact",
+            "declared": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "every-manifest-key-is-accepted",
+      "input": {
+        "checkout": "valid",
+        "manifest": "every-key",
+        "operation": "sample.disk.write"
+      },
+      "expect": {
+        "status": "pass",
+        "cases": [
+          {
+            "id": "a-write-gives-nothing",
+            "component": "sample",
+            "input": "Ada",
+            "expect": null,
+            "compare": "exact",
+            "declared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "an-undeclared-adapter-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "undeclared-adapter",
+        "operation": "sample.disk.write"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The operation `sample.disk.write` needs the adapter `disk`, and parity.json does not declare it for `sample`"
+        ]
+      }
+    },
+    {
+      "id": "an-unknown-operation-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "sample.greeter.leave"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "No vectors exist for the operation `sample.greeter.leave`"
+        ]
+      }
+    },
+    {
+      "id": "an-operation-with-no-component-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "declared",
+        "operation": "greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["No vectors exist for the operation `greet`"]
+      }
+    },
+    {
+      "id": "broken-no-cases-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.no-cases"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.no-cases` is not valid: it holds no cases"
+        ]
+      }
+    },
+    {
+      "id": "broken-cases-missing-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.cases-missing"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.cases-missing` is not valid: it holds no cases"
+        ]
+      }
+    },
+    {
+      "id": "broken-other-operation-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.other-operation"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.other-operation` is not valid: it names the operation `sample.broken.renamed`"
+        ]
+      }
+    },
+    {
+      "id": "broken-unknown-key-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.unknown-key"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.unknown-key` is not valid: it holds the unknown key `compair`"
+        ]
+      }
+    },
+    {
+      "id": "broken-unknown-compare-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.unknown-compare"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.unknown-compare` is not valid: `compare` must be `subset`"
+        ]
+      }
+    },
+    {
+      "id": "broken-adapter-not-a-string-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.adapter-not-a-string"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.adapter-not-a-string` is not valid: `adapter` must be a string"
+        ]
+      }
+    },
+    {
+      "id": "broken-id-missing-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.id-missing"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.id-missing` is not valid: case 1 has no id"
+        ]
+      }
+    },
+    {
+      "id": "broken-id-twice-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.id-twice"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.id-twice` is not valid: the id `a-case` appears twice"
+        ]
+      }
+    },
+    {
+      "id": "broken-unknown-case-key-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.unknown-case-key"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.unknown-case-key` is not valid: the case `a-case` holds the unknown key `throw`"
+        ]
+      }
+    },
+    {
+      "id": "broken-no-outcome-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.no-outcome"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.no-outcome` is not valid: the case `a-case` must hold one of `expect`, `throws` and `fails`"
+        ]
+      }
+    },
+    {
+      "id": "broken-two-outcomes-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.two-outcomes"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.two-outcomes` is not valid: the case `a-case` must hold one of `expect`, `throws` and `fails`"
+        ]
+      }
+    },
+    {
+      "id": "broken-throws-not-a-string-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.throws-not-a-string"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.throws-not-a-string` is not valid: `throws` of the case `a-case` must be a string"
+        ]
+      }
+    },
+    {
+      "id": "broken-fails-not-true-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.fails-not-true"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.fails-not-true` is not valid: `fails` of the case `a-case` must be `true`"
+        ]
+      }
+    },
+    {
+      "id": "broken-not-json-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.not-json"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["Cannot read", "broken.not-json.json"]
+      }
+    },
+    {
+      "id": "a-missing-fixture-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.fixture-missing"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The fixture `absent.json` of the component `sample` does not exist"
+        ]
+      }
+    },
+    {
+      "id": "manifest-unknown-key-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "unknown-key",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: it holds the unknown key `adaptors`"
+        ]
+      }
+    },
+    {
+      "id": "manifest-no-pin-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "no-pin",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `vectors` must be a full commit SHA"
+        ]
+      }
+    },
+    {
+      "id": "manifest-short-pin-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "short-pin",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `vectors` must be a full commit SHA"
+        ]
+      }
+    },
+    {
+      "id": "manifest-no-components-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "no-components",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `components` must be a list of names"
+        ]
+      }
+    },
+    {
+      "id": "manifest-components-not-a-list-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "components-not-a-list",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `components` must be a list of names"
+        ]
+      }
+    },
+    {
+      "id": "manifest-adapters-not-a-map-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "adapters-not-a-map",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `adapters` must map each component to a list of names"
+        ]
+      }
+    },
+    {
+      "id": "manifest-adapters-not-lists-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "adapters-not-lists",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `adapters` must map each component to a list of names"
+        ]
+      }
+    },
+    {
+      "id": "manifest-unbuilt-providers-not-a-list-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "unbuilt-providers-not-a-list",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `unbuiltProviders` must be a list of names"
+        ]
+      }
+    },
+    {
+      "id": "manifest-not-json-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "not-json",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["Cannot read", "not-json.json"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "operation": "test-vector-harness.from-environment",
+  "returns": {
+    "status": "the status of the outcome",
+    "messageContains": "list<string>: each text that the message contains"
+  },
+  "cases": [
+    {
+      "id": "a-checkout-passes",
+      "input": {
+        "path": "checkouts/valid"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-unset-variable-is-a-defect",
+      "input": {
+        "path": null
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-variable-is-a-defect",
+      "input": {
+        "path": ""
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+        ]
+      }
+    },
+    {
+      "id": "a-missing-directory-is-a-defect",
+      "input": {
+        "path": "checkouts/absent"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+        ]
+      }
+    },
+    {
+      "id": "a-directory-with-no-components-is-a-defect",
+      "input": {
+        "path": "manifests"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+        ]
+      }
+    }
+  ]
+}

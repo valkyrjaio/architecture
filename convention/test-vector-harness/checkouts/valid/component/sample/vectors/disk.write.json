@@ -1,0 +1,12 @@
+{
+  "operation": "sample.disk.write",
+  "adapter": "disk",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-write-gives-nothing",
+      "input": "Ada",
+      "expect": null
+    }
+  ]
+}

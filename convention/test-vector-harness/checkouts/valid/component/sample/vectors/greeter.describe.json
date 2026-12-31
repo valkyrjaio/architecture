@@ -1,0 +1,15 @@
+{
+  "operation": "sample.greeter.describe",
+  "returns": {
+    "name": "string"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-case-with-no-input",
+      "expect": {
+        "name": "Ada"
+      }
+    }
+  ]
+}

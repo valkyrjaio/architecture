@@ -1,0 +1,679 @@
+{
+  "operation": "test-vector-harness.run-steps",
+  "returns": {
+    "status": "the status of the outcome",
+    "messageContains": "list<string>: each text that the message contains"
+  },
+  "cases": [
+    {
+      "id": "each-step-gives-one-result",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [2]
+              },
+              {
+                "call": "add",
+                "args": [3]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, null, 5]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "no-steps-give-no-results",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": []
+          },
+          "expect": []
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-wrong-step-result-fails",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [2]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 3]
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Expected: [null,3]", "Actual: [null,2]"]
+      }
+    },
+    {
+      "id": "a-step-names-its-object",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [2]
+              },
+              {
+                "on": "child",
+                "call": "add",
+                "args": [7]
+              },
+              {
+                "call": "total"
+              },
+              {
+                "on": "child",
+                "call": "total"
+              },
+              {
+                "on": "parent",
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, null, 2, 7, 2]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-last-step-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [1]
+              },
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"]
+              }
+            ]
+          },
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-last-step-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [1]
+              },
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"]
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-earlier-throw-never-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Step 0 `throw` threw before the last step"]
+      }
+    },
+    {
+      "id": "an-earlier-throw-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Step 0 `throw` threw before the last step"]
+      }
+    },
+    {
+      "id": "an-earlier-throw-is-a-gap-when-undeclared",
+      "input": {
+        "declared": false,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [1]
+              },
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`",
+          "Step 1 `throw` threw before the last step"
+        ]
+      }
+    },
+    {
+      "id": "a-caught-throwable-gives-its-shared-name",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"],
+                "catches": true
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": ["ContainerInvalidReferenceException", 0]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-caught-step-that-does-not-throw-gives-null",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "total",
+                "catches": true
+              }
+            ]
+          },
+          "expect": [null]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "the-state-stays-after-a-caught-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "add",
+                "args": [4]
+              },
+              {
+                "call": "throw",
+                "args": ["ContainerInvalidReferenceException"],
+                "catches": true
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, "ContainerInvalidReferenceException", 4]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-caught-step-does-not-catch-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nativeError",
+                "catches": true
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 0]
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-caught-step-does-not-catch-an-operation-that-the-port-lacks",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "unsupported",
+                "catches": true
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 0]
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["This port does not implement the operation"]
+      }
+    },
+    {
+      "id": "an-operation-that-the-port-lacks-keeps-its-message-in-an-earlier-step",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "unsupported"
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["This port does not implement the operation"]
+      }
+    },
+    {
+      "id": "a-defect-in-an-earlier-step-is-a-defect",
+      "input": {
+        "declared": false,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nativeError"
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-call-that-the-consumer-does-not-map-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "subtract",
+                "args": [1]
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The test itself failed, not the operation",
+          "subtract"
+        ]
+      }
+    },
+    {
+      "id": "same-is-true-for-one-object",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "object",
+                "args": ["a"]
+              },
+              {
+                "call": "object",
+                "args": ["a"]
+              },
+              {
+                "call": "same",
+                "args": [0, 1]
+              }
+            ]
+          },
+          "expect": ["a", "a", true]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "same-is-false-for-two-objects-with-one-label",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "newObject",
+                "args": ["a"]
+              },
+              {
+                "call": "newObject",
+                "args": ["a"]
+              },
+              {
+                "call": "same",
+                "args": [0, 1]
+              }
+            ]
+          },
+          "expect": ["a", "a", false]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "same-names-only-an-earlier-step",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "object",
+                "args": ["a"]
+              },
+              {
+                "call": "same",
+                "args": [0, 1]
+              }
+            ]
+          },
+          "expect": ["a", false]
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "an-unknown-step-key-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "total",
+                "arg": [1]
+              }
+            ]
+          },
+          "expect": [0]
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation", "arg"]
+      }
+    },
+    {
+      "id": "nested-steps-run-in-order",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "add",
+                      "args": [2]
+                    },
+                    {
+                      "call": "add",
+                      "args": [3]
+                    }
+                  ]
+                ]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 5]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-throw-in-a-nested-step-is-the-throw-of-the-outer-step",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "throw",
+                      "args": ["ContainerInvalidReferenceException"]
+                    },
+                    {
+                      "call": "add",
+                      "args": [1]
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          "throws": "ContainerInvalidReferenceException"
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-throw-in-a-nested-step-stops-the-nested-steps",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "throw",
+                      "args": ["ContainerInvalidReferenceException"]
+                    },
+                    {
+                      "call": "add",
+                      "args": [1]
+                    }
+                  ]
+                ],
+                "catches": true
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": ["ContainerInvalidReferenceException", 0]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-nested-step-can-catch",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "throw",
+                      "args": ["ContainerInvalidReferenceException"],
+                      "catches": true
+                    },
+                    {
+                      "call": "add",
+                      "args": [1]
+                    }
+                  ]
+                ]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 1]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    }
+  ]
+}

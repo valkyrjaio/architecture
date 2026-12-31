@@ -1,0 +1,12 @@
+{
+  "operation": "sample.broken.adapter-not-a-string",
+  "returns": "int",
+  "adapter": ["disk"],
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "expect": 1
+    }
+  ]
+}

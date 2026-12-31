@@ -193,6 +193,7 @@ those two READMEs in its own shape.
 | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                 |
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                  |
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes           |
+| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the test code that runs the vectors         |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches             |
 | [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and transforms |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |

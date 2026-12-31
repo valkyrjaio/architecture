@@ -1,0 +1,24 @@
+{
+  "operation": "sample.greeter.read",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "each-reference-is-a-copy-of-its-own",
+      "input": {
+        "files": [
+          {
+            "fixture": "letters/greeting.json"
+          },
+          {
+            "fixture": "letters/greeting.json"
+          }
+        ],
+        "named": {
+          "fixture": "letters/greeting.json",
+          "mode": "read"
+        }
+      },
+      "expect": "Hello"
+    }
+  ]
+}

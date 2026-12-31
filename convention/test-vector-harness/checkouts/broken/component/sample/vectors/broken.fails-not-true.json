@@ -1,0 +1,11 @@
+{
+  "operation": "sample.broken.fails-not-true",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": null,
+      "fails": false
+    }
+  ]
+}
