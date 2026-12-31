@@ -220,11 +220,7 @@ Two calls are not operations of the contract. The test of each port implements
   object.** Steps count from 0.
 
 ```json
-{
-  "on": "parent",
-  "call": "createChild",
-  "args": ["child", { "snapshot": true }]
-}
+{ "on": "parent", "call": "createChild", "args": ["child", { "snapshot": true }] }
 ```
 
 The container vectors describe a factory or an object as neutral data. An id is
