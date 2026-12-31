@@ -441,7 +441,7 @@ fixtures.
 **Phase 1 — architecture docs**
 
 - [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
-- [ ] Update top-level `README.md`, `AGENTS.md`, `PORTS.md` tables
+- [ ] Update the table in `PORTS.md`, and the names in `PACKAGE_NAMING.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement
 
 **Phase 2 — template repo**

@@ -20,6 +20,9 @@ framework's cross-language consistency goals.
 - **Skeleton** — the repositories and their checks exist, and the port has no framework component.
 - **Planned** — the port has no repository.
 
+The first five ports shaped the architecture, and the rest of this document compares those five.
+Kotlin builds on the Java port.
+
 Future ports (lower priority, some nearly free from earlier work):
 
 - **Scala** — JVM overlap with Java/Kotlin
