@@ -100,4 +100,6 @@ the-page-renders-inside-the-layout-it-names/
 └── page.<extension>
 ```
 
+A case with an empty `templates` map has no files, so the test makes an empty temporary directory for it.
+
 The projection of the result is the text with every line break removed. Engines differ in which line breaks of a template file they keep, and HTML gives those line breaks no meaning here.

@@ -298,8 +298,8 @@ neutral data, and each port writes the input in its own test tree:
 - **The case describes the input in full.** The description is what keeps the
   copies the same, so a port adds nothing to it. The component's `VECTORS.md`
   defines the shape of the description.
-- **The port's file has the name that `VECTORS.md` gives it.** The name comes from
-  the case id, so a reader finds the file from the case.
+- **`VECTORS.md` gives the place of the port's files.** The place holds the case id,
+  so a reader finds the files from the case.
 - **`expect` holds the exact projected result**, and it is the same for every port.
 
 ```json
