@@ -59,7 +59,7 @@ its own throwable handler, base path, start time and timezone
 ([Booting](../../../application/README.md#booting)).
 
 ```text
-myapp http:list                // every HTTP route, with its methods and its name
+myapp http:list                // every HTTP route: its path, its name, and the regex of a dynamic route
 ```
 
 ## Configuration
