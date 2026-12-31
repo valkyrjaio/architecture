@@ -1,0 +1,21 @@
+{
+  "operation": "sms.data.sms-vonage-config.construct",
+  "adapter": "vonage",
+  "returns": {
+    "vonageKey": "string",
+    "vonageSecret": "string"
+  },
+  "cases": [
+    {
+      "id": "the-config-holds-the-given-key-and-secret",
+      "input": {
+        "vonageKey": "key-0123",
+        "vonageSecret": "secret-4567"
+      },
+      "expect": {
+        "vonageKey": "key-0123",
+        "vonageSecret": "secret-4567"
+      }
+    }
+  ]
+}

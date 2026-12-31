@@ -1,0 +1,26 @@
+{
+  "operation": "sms.data.sms-config.construct",
+  "returns": {
+    "defaultMessenger": "string (the label of the class the property names; see VECTORS.md, Class names in a config)"
+  },
+  "cases": [
+    {
+      "id": "the-default-messenger-names-the-log-adapter",
+      "input": {
+        "defaultMessenger": "LogMessenger"
+      },
+      "expect": {
+        "defaultMessenger": "LogMessenger"
+      }
+    },
+    {
+      "id": "the-default-messenger-names-the-null-adapter",
+      "input": {
+        "defaultMessenger": "NullMessenger"
+      },
+      "expect": {
+        "defaultMessenger": "NullMessenger"
+      }
+    }
+  ]
+}

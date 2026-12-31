@@ -1,0 +1,30 @@
+{
+  "operation": "sms.messenger.null-messenger.send",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "send-discards-a-message",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "send-discards-a-message-in-the-wide-encoding",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Grüße aus Köln 👋",
+          "isUnicode": true
+        }
+      },
+      "expect": null
+    }
+  ]
+}

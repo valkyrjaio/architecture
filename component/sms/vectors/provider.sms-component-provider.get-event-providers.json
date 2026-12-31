@@ -1,0 +1,11 @@
+{
+  "operation": "sms.provider.sms-component-provider.get-event-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "event-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}

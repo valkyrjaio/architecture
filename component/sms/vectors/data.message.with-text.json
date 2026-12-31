@@ -1,0 +1,50 @@
+{
+  "operation": "sms.data.message.with-text",
+  "returns": {
+    "to": "string",
+    "from": "string",
+    "text": "string",
+    "isUnicode": "bool",
+    "originalUnchanged": "bool (see VECTORS.md, With forms)"
+  },
+  "cases": [
+    {
+      "id": "with-text-replaces-the-text-and-keeps-every-other-part",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "args": ["Your order is ready for collection."]
+      },
+      "expect": {
+        "to": "+15555550123",
+        "from": "+15555550100",
+        "text": "Your order is ready for collection.",
+        "isUnicode": false,
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-text-does-not-change-the-encoding",
+      "input": {
+        "message": {
+          "to": "+15555550123",
+          "from": "+15555550100",
+          "text": "Your order has shipped.",
+          "isUnicode": false
+        },
+        "args": ["Grüße 👋"]
+      },
+      "expect": {
+        "to": "+15555550123",
+        "from": "+15555550100",
+        "text": "Grüße 👋",
+        "isUnicode": false,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

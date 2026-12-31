@@ -1,0 +1,41 @@
+{
+  "operation": "sms.provider.sms-service-provider.publishers",
+  "returns": "bool (the publishers hold the binding key the input names; see VECTORS.md, The publishers)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-component-config",
+      "input": {
+        "key": "SmsConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-config",
+      "input": {
+        "key": "SmsLogConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-messenger-contract",
+      "input": {
+        "key": "MessengerContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-adapter",
+      "input": {
+        "key": "LogMessenger"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-null-adapter",
+      "input": {
+        "key": "NullMessenger"
+      },
+      "expect": true
+    }
+  ]
+}
