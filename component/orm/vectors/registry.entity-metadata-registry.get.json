@@ -3,9 +3,6 @@
   "returns": {
     "table": "string",
     "idField": "string",
-    "repository": "string",
-    "relationships": "list<string>",
-    "unstored": "list<string>",
     "dated": "map|null: format, dateCreatedField, dateModifiedField",
     "softDelete": "map|null: format, dateDeletedField"
   },

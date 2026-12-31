@@ -4,7 +4,6 @@
     "newHas": "map<string, bool>: has() on the new registry for each listed entity",
     "originalHas": "map<string, bool>: has() on the original registry for each listed entity"
   },
-  "compare": "subset",
   "cases": [
     {
       "id": "adds-the-entity-to-a-new-registry",

@@ -1,11 +1,9 @@
 {
   "operation": "orm.repository.repository.all-by",
   "returns": {
-    "result": "null|list: the record or records a read returns, as maps of the stored properties",
+    "result": "null|list: what the read returns (see VECTORS.md, \"The recording manager\")",
     "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted",
-    "changed": "list<string>: the properties the call changed, in fixture order",
-    "id": "int|string: the identifier of the record after the call"
+    "bound": "list<string>: the names of the bound values, sorted"
   },
   "compare": "subset",
   "cases": [

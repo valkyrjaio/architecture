@@ -1,7 +1,6 @@
 {
   "operation": "orm.repository.repository.create",
   "returns": {
-    "result": "null|list: the record or records a read returns, as maps of the stored properties",
     "statements": "list<string>: each statement the repository prepared, in order",
     "bound": "list<string>: the names of the bound values, sorted",
     "changed": "list<string>: the properties the call changed, in fixture order",
