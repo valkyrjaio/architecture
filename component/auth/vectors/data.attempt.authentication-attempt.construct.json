@@ -1,0 +1,25 @@
+{
+  "operation": "auth.data.attempt.authentication-attempt.construct",
+  "returns": {
+    "retrieval": "map<string, string|int>: getRetrieval().getRetrievalFields(User), keyed by logical field",
+    "password": "string"
+  },
+  "cases": [
+    {
+      "id": "holds-the-retrieval-and-the-password",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        },
+        "password": "secret"
+      },
+      "expect": {
+        "retrieval": {
+          "username": "alice"
+        },
+        "password": "secret"
+      }
+    }
+  ]
+}

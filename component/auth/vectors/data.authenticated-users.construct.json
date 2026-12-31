@@ -1,0 +1,85 @@
+{
+  "operation": "auth.data.authenticated-users.construct",
+  "compare": "subset",
+  "returns": {
+    "hasCurrent": "bool",
+    "current": "string|int|null: getCurrent(), null when hasCurrent() is false",
+    "isImpersonating": "bool",
+    "impersonated": "string|int|null: getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: all(), a set in any order"
+  },
+  "cases": [
+    {
+      "id": "no-arguments-give-an-empty-set",
+      "input": {},
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": []
+      }
+    },
+    {
+      "id": "the-given-ids-are-in-the-set",
+      "input": {
+        "users": ["user-1", "user-2", 3]
+      },
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1", "user-2", 3]
+      }
+    },
+    {
+      "id": "a-current-id-is-current",
+      "input": {
+        "currentId": "user-1"
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": false,
+        "impersonated": null
+      }
+    },
+    {
+      "id": "a-current-and-an-impersonated-id",
+      "input": {
+        "currentId": "user-1",
+        "impersonatedId": "user-2",
+        "users": ["user-1", "user-2"]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": true,
+        "impersonated": "user-2",
+        "all": ["user-1", "user-2"]
+      }
+    },
+    {
+      "id": "an-int-current-id-stays-an-int",
+      "input": {
+        "currentId": 3,
+        "users": [3]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": 3,
+        "all": [3]
+      }
+    },
+    {
+      "id": "a-repeated-id-is-in-the-set-once",
+      "input": {
+        "users": ["user-1", "user-1"]
+      },
+      "expect": {
+        "all": ["user-1"]
+      }
+    }
+  ]
+}

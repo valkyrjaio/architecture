@@ -1,0 +1,17 @@
+{
+  "operation": "auth.store.null-store.create",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-create-fails-and-does-not-report-success",
+      "input": {
+        "user": {
+          "id": "u1",
+          "username": "alice",
+          "passwordHashOf": "secret"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

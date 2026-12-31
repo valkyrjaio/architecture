@@ -1,0 +1,161 @@
+{
+  "operation": "auth.store.in-memory-store.has-retrievable",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-stored-username-is-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "an-unknown-username-is-not-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "bad-username"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-store-has-nothing-retrievable",
+      "input": {
+        "users": [],
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "a-stored-id-is-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "id",
+          "id": "u1"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "a-matching-id-and-username-is-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "id-and-username",
+          "id": "u1",
+          "username": "alice"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "a-matching-id-with-a-wrong-username-is-not-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "id-and-username",
+          "id": "u1",
+          "username": "wrong-username"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "a-stored-reset-token-is-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret",
+            "resetToken": "token-1"
+          }
+        ],
+        "retrieval": {
+          "by": "reset-token",
+          "resetToken": "token-1"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "a-reset-token-on-a-user-with-none-is-not-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "reset-token",
+          "resetToken": "token-1"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "a-user-that-is-not-the-first-in-the-store-is-retrievable",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          },
+          {
+            "id": "u2",
+            "username": "bob",
+            "passwordHashOf": "hunter2"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "bob"
+        }
+      },
+      "expect": true
+    }
+  ]
+}

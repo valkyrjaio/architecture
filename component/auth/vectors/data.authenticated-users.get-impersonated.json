@@ -1,0 +1,23 @@
+{
+  "operation": "auth.data.authenticated-users.get-impersonated",
+  "returns": "string|int",
+  "cases": [
+    {
+      "id": "returns-the-impersonated-id",
+      "input": {
+        "currentId": "user-1",
+        "impersonatedId": "user-2",
+        "users": ["user-1", "user-2"]
+      },
+      "expect": "user-2"
+    },
+    {
+      "id": "no-impersonated-id-fails",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"]
+      },
+      "fails": true
+    }
+  ]
+}

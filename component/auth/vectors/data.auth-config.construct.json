@@ -1,0 +1,43 @@
+{
+  "operation": "auth.data.auth-config.construct",
+  "returns": {
+    "defaultAuthenticator": "string: the class id of the authenticator",
+    "defaultStore": "string: the class id of the store",
+    "defaultUserEntity": "string: the class id of the user entity"
+  },
+  "cases": [
+    {
+      "id": "the-defaults",
+      "input": {},
+      "expect": {
+        "defaultAuthenticator": "session-authenticator",
+        "defaultStore": "orm-store",
+        "defaultUserEntity": "user"
+      }
+    },
+    {
+      "id": "a-given-store-replaces-only-the-store",
+      "input": {
+        "defaultStore": "null-store"
+      },
+      "expect": {
+        "defaultAuthenticator": "session-authenticator",
+        "defaultStore": "null-store",
+        "defaultUserEntity": "user"
+      }
+    },
+    {
+      "id": "every-value-can-be-given",
+      "input": {
+        "defaultAuthenticator": "session-authenticator",
+        "defaultStore": "in-memory-store",
+        "defaultUserEntity": "lockable-user"
+      },
+      "expect": {
+        "defaultAuthenticator": "session-authenticator",
+        "defaultStore": "in-memory-store",
+        "defaultUserEntity": "lockable-user"
+      }
+    }
+  ]
+}

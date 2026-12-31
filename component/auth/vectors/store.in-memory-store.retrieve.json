@@ -1,0 +1,124 @@
+{
+  "operation": "auth.store.in-memory-store.retrieve",
+  "returns": {
+    "id": "string|int: getIdValue()",
+    "username": "string: getUsernameValue()"
+  },
+  "cases": [
+    {
+      "id": "retrieves-the-user-by-username",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "expect": {
+        "id": "u1",
+        "username": "alice"
+      }
+    },
+    {
+      "id": "retrieves-the-user-by-id-and-username",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "id-and-username",
+          "id": "u1",
+          "username": "alice"
+        }
+      },
+      "expect": {
+        "id": "u1",
+        "username": "alice"
+      }
+    },
+    {
+      "id": "retrieves-the-user-by-reset-token",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret",
+            "resetToken": "token-1"
+          }
+        ],
+        "retrieval": {
+          "by": "reset-token",
+          "resetToken": "token-1"
+        }
+      },
+      "expect": {
+        "id": "u1",
+        "username": "alice"
+      }
+    },
+    {
+      "id": "retrieves-a-user-that-is-not-the-first-in-the-store",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          },
+          {
+            "id": "u2",
+            "username": "bob",
+            "passwordHashOf": "hunter2"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "bob"
+        }
+      },
+      "expect": {
+        "id": "u2",
+        "username": "bob"
+      }
+    },
+    {
+      "id": "an-unknown-user-throws",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "retrieval": {
+          "by": "username",
+          "username": "bad-username"
+        }
+      },
+      "throws": "AuthInvalidRetrievableUserException"
+    },
+    {
+      "id": "an-empty-store-throws",
+      "input": {
+        "users": [],
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "throws": "AuthInvalidRetrievableUserException"
+    }
+  ]
+}

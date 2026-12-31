@@ -1,0 +1,71 @@
+{
+  "operation": "auth.data.authenticated-users.set-current",
+  "returns": {
+    "hasCurrent": "bool",
+    "current": "string|int|null: getCurrent(), null when hasCurrent() is false",
+    "isImpersonating": "bool",
+    "impersonated": "string|int|null: getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: all(), a set in any order"
+  },
+  "cases": [
+    {
+      "id": "sets-the-current-id-and-adds-it-to-the-set",
+      "input": {
+        "steps": [
+          {
+            "call": "setCurrent",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1"]
+      }
+    },
+    {
+      "id": "a-second-current-id-keeps-the-first-in-the-set",
+      "input": {
+        "steps": [
+          {
+            "call": "setCurrent",
+            "args": ["user-1"]
+          },
+          {
+            "call": "setCurrent",
+            "args": ["user-2"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-2",
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1", "user-2"]
+      }
+    },
+    {
+      "id": "an-id-already-in-the-set-is-not-added-again",
+      "input": {
+        "users": ["user-1", "user-2"],
+        "steps": [
+          {
+            "call": "setCurrent",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1", "user-2"]
+      }
+    }
+  ]
+}

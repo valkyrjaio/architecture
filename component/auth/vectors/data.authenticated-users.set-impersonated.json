@@ -1,0 +1,56 @@
+{
+  "operation": "auth.data.authenticated-users.set-impersonated",
+  "returns": {
+    "hasCurrent": "bool",
+    "current": "string|int|null: getCurrent(), null when hasCurrent() is false",
+    "isImpersonating": "bool",
+    "impersonated": "string|int|null: getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: all(), a set in any order"
+  },
+  "cases": [
+    {
+      "id": "sets-the-impersonated-id-and-adds-it-to-the-set",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"],
+        "steps": [
+          {
+            "call": "setImpersonated",
+            "args": ["user-2"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": true,
+        "impersonated": "user-2",
+        "all": ["user-1", "user-2"]
+      }
+    },
+    {
+      "id": "a-second-impersonated-id-replaces-the-first",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"],
+        "steps": [
+          {
+            "call": "setImpersonated",
+            "args": ["user-2"]
+          },
+          {
+            "call": "setImpersonated",
+            "args": ["user-3"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": true,
+        "impersonated": "user-3",
+        "all": ["user-1", "user-2", "user-3"]
+      }
+    }
+  ]
+}

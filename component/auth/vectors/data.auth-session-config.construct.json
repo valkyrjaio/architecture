@@ -1,0 +1,18 @@
+{
+  "operation": "auth.data.auth-session-config.construct",
+  "compare": "subset",
+  "returns": {
+    "sessionItemId": "string"
+  },
+  "cases": [
+    {
+      "id": "a-given-session-item-id",
+      "input": {
+        "sessionItemId": "orders.auth.users"
+      },
+      "expect": {
+        "sessionItemId": "orders.auth.users"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "operation": "auth.store.null-store.has-retrievable",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "nothing-is-retrievable",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "expect": false
+    }
+  ]
+}
