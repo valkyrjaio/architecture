@@ -1,0 +1,131 @@
+{
+  "operation": "view.template.template.set-layout",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "render-writes-the-page-inside-the-layout",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<main>",
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            },
+            "</main>"
+          ]
+        },
+        "steps": [
+          {
+            "call": "setLayout",
+            "args": ["layout"]
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": [null, "<main>Page</main>"]
+    },
+    {
+      "id": "the-page-sets-its-own-layout-while-it-renders",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": ["layout"]
+            },
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<main>",
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            },
+            "</main>"
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["<main>Page</main>"]
+    },
+    {
+      "id": "the-last-layout-set-is-the-layout",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "first": ["First"],
+          "second": ["Second"]
+        },
+        "steps": [
+          {
+            "call": "setLayout",
+            "args": ["first"]
+          },
+          {
+            "call": "setLayout",
+            "args": ["second"]
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": [null, null, "Second"]
+    },
+    {
+      "id": "a-missing-layout-fails",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Page"]
+        },
+        "steps": [
+          {
+            "call": "setLayout",
+            "args": ["missing"]
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

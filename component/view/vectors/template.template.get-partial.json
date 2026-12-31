@@ -1,0 +1,90 @@
+{
+  "operation": "view.template.template.get-partial",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "writes-the-partial-where-the-page-asks-for-it",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "call": "getPartial",
+              "args": ["partial"]
+            },
+            "</p>"
+          ],
+          "partial": ["Part"]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["<p>Part</p>"]
+    },
+    {
+      "id": "the-partial-reads-its-own-variables",
+      "input": {
+        "name": "page",
+        "templates": {
+          "partial": [
+            "Hi, ",
+            {
+              "var": "name"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "getPartial",
+            "args": [
+              "partial",
+              {
+                "name": "John"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": ["Hi, John"]
+    },
+    {
+      "id": "the-partial-renders-without-the-layout",
+      "input": {
+        "name": "page",
+        "templates": {
+          "partial": ["Part"],
+          "layout": ["<main>Layout</main>"]
+        },
+        "steps": [
+          {
+            "call": "setLayout",
+            "args": ["layout"]
+          },
+          {
+            "call": "getPartial",
+            "args": ["partial"]
+          }
+        ]
+      },
+      "expect": [null, "Part"]
+    },
+    {
+      "id": "a-missing-partial-fails",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "getPartial",
+            "args": ["missing"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

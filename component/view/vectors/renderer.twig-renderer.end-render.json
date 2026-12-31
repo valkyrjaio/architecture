@@ -1,0 +1,21 @@
+{
+  "operation": "view.renderer.twig-renderer.end-render",
+  "adapter": "twig",
+  "returns": "list: the result of each step; start-render gives null",
+  "cases": [
+    {
+      "id": "an-engine-that-returns-text-captures-empty-text",
+      "input": {
+        "steps": [
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, ""]
+    }
+  ]
+}

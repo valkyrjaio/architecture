@@ -1,0 +1,46 @@
+{
+  "operation": "view.template.template.get-block",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "returns-the-text-the-page-filled",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": ["layout"]
+            },
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<main>",
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            },
+            "</main>"
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          },
+          {
+            "call": "getBlock",
+            "args": ["content"]
+          }
+        ]
+      },
+      "expect": ["<main>Page</main>", "Page"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "operation": "view.template.template.set-name",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "the-new-name-replaces-the-name",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "setName",
+            "args": ["other"]
+          },
+          {
+            "call": "getName"
+          }
+        ]
+      },
+      "expect": [null, "other"]
+    },
+    {
+      "id": "render-reads-the-template-the-new-name-names",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Page"],
+          "other": ["Other"]
+        },
+        "steps": [
+          {
+            "call": "setName",
+            "args": ["other"]
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": [null, "Other"]
+    }
+  ]
+}

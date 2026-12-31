@@ -1,0 +1,20 @@
+{
+  "operation": "view.renderer.null-renderer.end-render",
+  "returns": "list: the result of each step; start-render gives null",
+  "cases": [
+    {
+      "id": "end-render-gives-empty-text",
+      "input": {
+        "steps": [
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, ""]
+    }
+  ]
+}

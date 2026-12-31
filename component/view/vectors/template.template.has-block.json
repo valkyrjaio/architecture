@@ -1,0 +1,67 @@
+{
+  "operation": "view.template.template.has-block",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "a-block-the-page-filled-is-true",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          },
+          {
+            "call": "hasBlock",
+            "args": ["content"]
+          }
+        ]
+      },
+      "expect": ["", true]
+    },
+    {
+      "id": "a-block-the-page-did-not-fill-is-false",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Page"]
+        },
+        "steps": [
+          {
+            "call": "render"
+          },
+          {
+            "call": "hasBlock",
+            "args": ["content"]
+          }
+        ]
+      },
+      "expect": ["Page", false]
+    },
+    {
+      "id": "a-template-that-has-not-rendered-has-no-block",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "hasBlock",
+            "args": ["content"]
+          }
+        ]
+      },
+      "expect": [false]
+    }
+  ]
+}

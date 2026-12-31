@@ -1,0 +1,36 @@
+{
+  "operation": "view.template.template.escape",
+  "returns": "string: the value, escaped for HTML",
+  "cases": [
+    {
+      "id": "escapes-a-script-element",
+      "input": "<script>alert(1)</script>",
+      "expect": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "id": "escapes-the-ampersand",
+      "input": "&",
+      "expect": "&amp;"
+    },
+    {
+      "id": "escapes-the-less-than-sign",
+      "input": "<",
+      "expect": "&lt;"
+    },
+    {
+      "id": "escapes-the-greater-than-sign",
+      "input": ">",
+      "expect": "&gt;"
+    },
+    {
+      "id": "leaves-plain-text-unchanged",
+      "input": "Hello, World",
+      "expect": "Hello, World"
+    },
+    {
+      "id": "an-empty-string-gives-an-empty-string",
+      "input": "",
+      "expect": ""
+    }
+  ]
+}

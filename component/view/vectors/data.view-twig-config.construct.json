@@ -1,0 +1,27 @@
+{
+  "operation": "view.data.view-twig-config.construct",
+  "adapter": "twig",
+  "compare": "subset",
+  "returns": {
+    "twigPaths": "map<string, string>",
+    "twigExtensions": "list<string>",
+    "twigCompiledPath": "string"
+  },
+  "cases": [
+    {
+      "id": "keeps-each-path-and-the-compiled-path",
+      "input": {
+        "twigPaths": {
+          "admin": "/admin"
+        },
+        "twigCompiledPath": "/cache"
+      },
+      "expect": {
+        "twigPaths": {
+          "admin": "/admin"
+        },
+        "twigCompiledPath": "/cache"
+      }
+    }
+  ]
+}

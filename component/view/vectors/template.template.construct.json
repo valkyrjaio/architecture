@@ -1,0 +1,36 @@
+{
+  "operation": "view.template.template.construct",
+  "returns": {
+    "name": "string",
+    "variables": "map<string, string>"
+  },
+  "cases": [
+    {
+      "id": "keeps-the-name-and-the-variables",
+      "input": {
+        "name": "page",
+        "variables": {
+          "key": "value",
+          "foo": "bar"
+        }
+      },
+      "expect": {
+        "name": "page",
+        "variables": {
+          "key": "value",
+          "foo": "bar"
+        }
+      }
+    },
+    {
+      "id": "the-variables-default-to-an-empty-map",
+      "input": {
+        "name": "page"
+      },
+      "expect": {
+        "name": "page",
+        "variables": {}
+      }
+    }
+  ]
+}

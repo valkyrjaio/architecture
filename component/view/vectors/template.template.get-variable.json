@@ -1,0 +1,37 @@
+{
+  "operation": "view.template.template.get-variable",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "returns-the-value-of-the-key",
+      "input": {
+        "name": "page",
+        "variables": {
+          "key": "value"
+        },
+        "templates": {},
+        "steps": [
+          {
+            "call": "getVariable",
+            "args": ["key"]
+          }
+        ]
+      },
+      "expect": ["value"]
+    },
+    {
+      "id": "a-key-the-template-does-not-hold-gives-null",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "getVariable",
+            "args": ["missing"]
+          }
+        ]
+      },
+      "expect": [null]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "operation": "view.template.template.render",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "renders-the-named-template",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Hello"]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["Hello"]
+    },
+    {
+      "id": "the-template-reads-its-variables",
+      "input": {
+        "name": "page",
+        "variables": {
+          "name": "World"
+        },
+        "templates": {
+          "page": [
+            "Hello, ",
+            {
+              "var": "name"
+            },
+            "!"
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["Hello, World!"]
+    },
+    {
+      "id": "the-page-renders-before-the-layout-so-the-layout-reads-each-block",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": ["layout"]
+            },
+            {
+              "call": "startBlock",
+              "args": ["title"]
+            },
+            "Title",
+            {
+              "call": "endBlock"
+            },
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            {
+              "call": "getBlock",
+              "args": ["title"]
+            },
+            "|",
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["Title|Page"]
+    },
+    {
+      "id": "a-missing-template-fails",
+      "input": {
+        "name": "missing",
+        "templates": {},
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

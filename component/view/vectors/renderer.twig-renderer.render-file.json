@@ -1,0 +1,31 @@
+{
+  "operation": "view.renderer.twig-renderer.render-file",
+  "adapter": "twig",
+  "returns": "string. See VECTORS.md, Adapter fixtures.",
+  "cases": [
+    {
+      "id": "twig-escapes-the-value-by-default",
+      "input": {
+        "name": "escaped.twig",
+        "variables": {
+          "value": "<b>Bold</b>"
+        }
+      },
+      "expect": "&lt;b&gt;Bold&lt;/b&gt;\n"
+    },
+    {
+      "id": "text-with-no-tag-renders-unchanged",
+      "input": {
+        "name": "plain.twig"
+      },
+      "expect": "Plain text\n"
+    },
+    {
+      "id": "a-missing-template-fails",
+      "input": {
+        "name": "missing.twig"
+      },
+      "fails": true
+    }
+  ]
+}

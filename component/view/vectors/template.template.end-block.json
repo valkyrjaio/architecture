@@ -1,0 +1,47 @@
+{
+  "operation": "view.template.template.end-block",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "the-block-holds-the-text-written-since-start-block",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "b",
+            {
+              "call": "endBlock"
+            },
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["b"]
+    },
+    {
+      "id": "end-block-with-no-open-block-fails",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "endBlock"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

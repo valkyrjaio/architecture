@@ -1,0 +1,47 @@
+{
+  "operation": "view.template.template.without-layout",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "render-writes-the-page-alone-after-the-layout-is-cleared",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Page"],
+          "layout": ["<main>Layout</main>"]
+        },
+        "steps": [
+          {
+            "call": "setLayout",
+            "args": ["layout"]
+          },
+          {
+            "call": "withoutLayout"
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": [null, null, "Page"]
+    },
+    {
+      "id": "a-template-with-no-layout-renders-the-page-alone",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": ["Page"]
+        },
+        "steps": [
+          {
+            "call": "withoutLayout"
+          },
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": [null, "Page"]
+    }
+  ]
+}

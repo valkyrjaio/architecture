@@ -1,0 +1,49 @@
+{
+  "operation": "view.template.template.set-variable",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "sets-one-variable",
+      "input": {
+        "name": "page",
+        "templates": {},
+        "steps": [
+          {
+            "call": "setVariable",
+            "args": ["key", "value"]
+          },
+          {
+            "call": "getVariable",
+            "args": ["key"]
+          }
+        ]
+      },
+      "expect": [null, "value"]
+    },
+    {
+      "id": "replaces-the-value-of-an-existing-key",
+      "input": {
+        "name": "page",
+        "variables": {
+          "key": "old"
+        },
+        "templates": {},
+        "steps": [
+          {
+            "call": "setVariable",
+            "args": ["key", "new"]
+          },
+          {
+            "call": "getVariables"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "key": "new"
+        }
+      ]
+    }
+  ]
+}
