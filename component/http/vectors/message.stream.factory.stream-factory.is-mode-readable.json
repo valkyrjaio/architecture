@@ -1,0 +1,56 @@
+{
+  "operation": "http.message.stream.factory.stream-factory.is-mode-readable",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "mode-r-is-readable",
+      "input": "r",
+      "expect": true
+    },
+    {
+      "id": "mode-w-plus-is-readable",
+      "input": "w+",
+      "expect": true
+    },
+    {
+      "id": "mode-w-is-not-readable",
+      "input": "w",
+      "expect": false
+    },
+    {
+      "id": "mode-rb-with-a-translation-flag-is-readable",
+      "input": "rb",
+      "expect": true
+    },
+    {
+      "id": "mode-wb-with-a-translation-flag-is-not-readable",
+      "input": "wb",
+      "expect": false
+    },
+    {
+      "id": "mode-a-plus-is-readable",
+      "input": "a+",
+      "expect": true
+    },
+    {
+      "id": "mode-x-is-not-readable",
+      "input": "x",
+      "expect": false
+    },
+    {
+      "id": "mode-c-is-not-readable",
+      "input": "c",
+      "expect": false
+    },
+    {
+      "id": "close-on-exec-flag-alone-is-not-readable",
+      "input": "e",
+      "expect": false
+    },
+    {
+      "id": "empty-mode-is-not-readable",
+      "input": "",
+      "expect": false
+    }
+  ]
+}
