@@ -1,0 +1,18 @@
+{
+  "operation": "cache.manager.null-cache.get-prefix",
+  "returns": "string. input.prefix is the prefix in the adapter config; an absent prefix leaves the config default",
+  "cases": [
+    {
+      "id": "the-prefix-is-empty-by-default",
+      "input": {},
+      "expect": ""
+    },
+    {
+      "id": "the-prefix-is-the-configured-prefix",
+      "input": {
+        "prefix": "orders."
+      },
+      "expect": "orders."
+    }
+  ]
+}

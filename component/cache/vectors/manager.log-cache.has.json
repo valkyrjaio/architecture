@@ -1,0 +1,31 @@
+{
+  "operation": "cache.manager.log-cache.has",
+  "returns": "list, one result per step. The log adapter writes to a logger that keeps nothing",
+  "cases": [
+    {
+      "id": "the-log-cache-reports-a-put-key-as-absent",
+      "input": {
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "k",
+              "v",
+              60
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}

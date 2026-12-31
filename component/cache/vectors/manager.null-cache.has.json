@@ -1,0 +1,74 @@
+{
+  "operation": "cache.manager.null-cache.has",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "the-null-cache-reports-a-missing-key-as-absent",
+      "input": {
+        "adapter": "null",
+        "steps": [
+          {
+            "call": "has",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "the-null-cache-reports-a-put-key-as-absent",
+      "input": {
+        "adapter": "null",
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "k",
+              "v",
+              60
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "the-null-cache-reports-a-forever-key-as-absent",
+      "input": {
+        "adapter": "null",
+        "steps": [
+          {
+            "call": "forever",
+            "args": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}

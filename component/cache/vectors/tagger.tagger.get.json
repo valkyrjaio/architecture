@@ -1,0 +1,104 @@
+{
+  "operation": "cache.tagger.tagger.get",
+  "returns": "list, one result per step. input.adapter builds the store, which steps name parent: null is the null adapter; memory is a test fixture that implements CacheContract over a map, with no expiry and no prefix. In the fixture, get of a missing key returns the empty string, has reports whether the map holds the key, many returns get of each key, forget returns whether the key was there, increment parses the stored decimal string (absent is 0), adds the amount, stores the decimal string and returns the number, and decrement subtracts. input.taggers maps a name to the tags of one tagger from parent.getTagger(tags); a step names its object with on. tag, untag, tagMany and untagMany return the tagger, which projects to null.",
+  "cases": [
+    {
+      "id": "get-returns-a-tagged-value",
+      "input": {
+        "adapter": "memory",
+        "taggers": {
+          "a": [
+            "orders"
+          ]
+        },
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "k",
+              "v",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ],
+            "on": "a"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        "v"
+      ]
+    },
+    {
+      "id": "get-of-a-stored-key-without-the-tag-returns-the-miss-value",
+      "input": {
+        "adapter": "memory",
+        "taggers": {
+          "a": [
+            "orders"
+          ]
+        },
+        "steps": [
+          {
+            "call": "forever",
+            "args": [
+              "k",
+              "v"
+            ],
+            "on": "parent"
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ],
+            "on": "a"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        ""
+      ]
+    },
+    {
+      "id": "the-tagger-over-the-null-cache-returns-the-miss-value",
+      "input": {
+        "adapter": "null",
+        "taggers": {
+          "a": [
+            "orders"
+          ]
+        },
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "k",
+              "v",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ],
+            "on": "a"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        ""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "operation": "cache.tagger.tagger.flush",
+  "returns": "list, one result per step. input.adapter builds the store, which steps name parent: null is the null adapter; memory is a test fixture that implements CacheContract over a map, with no expiry and no prefix. In the fixture, get of a missing key returns the empty string, has reports whether the map holds the key, many returns get of each key, forget returns whether the key was there, increment parses the stored decimal string (absent is 0), adds the amount, stores the decimal string and returns the number, and decrement subtracts. input.taggers maps a name to the tags of one tagger from parent.getTagger(tags); a step names its object with on. tag, untag, tagMany and untagMany return the tagger, which projects to null.",
+  "cases": [
+    {
+      "id": "flush-removes-the-tagged-keys",
+      "input": {
+        "adapter": "memory",
+        "taggers": {
+          "a": [
+            "orders"
+          ]
+        },
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "x",
+              "1",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "put",
+            "args": [
+              "y",
+              "2",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "flush",
+            "on": "a"
+          },
+          {
+            "call": "has",
+            "args": [
+              "x"
+            ],
+            "on": "parent"
+          },
+          {
+            "call": "has",
+            "args": [
+              "y"
+            ],
+            "on": "parent"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "flush-leaves-a-key-without-the-tag",
+      "input": {
+        "adapter": "memory",
+        "taggers": {
+          "a": [
+            "orders"
+          ]
+        },
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "x",
+              "1",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "forever",
+            "args": [
+              "z",
+              "3"
+            ],
+            "on": "parent"
+          },
+          {
+            "call": "flush",
+            "on": "a"
+          },
+          {
+            "call": "get",
+            "args": [
+              "z"
+            ],
+            "on": "parent"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        true,
+        "3"
+      ]
+    },
+    {
+      "id": "flush-leaves-the-keys-of-another-tag",
+      "input": {
+        "adapter": "memory",
+        "taggers": {
+          "a": [
+            "orders"
+          ],
+          "b": [
+            "customer"
+          ]
+        },
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "x",
+              "1",
+              60
+            ],
+            "on": "a"
+          },
+          {
+            "call": "put",
+            "args": [
+              "y",
+              "2",
+              60
+            ],
+            "on": "b"
+          },
+          {
+            "call": "flush",
+            "on": "a"
+          },
+          {
+            "call": "has",
+            "args": [
+              "y"
+            ],
+            "on": "b"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        true,
+        true
+      ]
+    }
+  ]
+}

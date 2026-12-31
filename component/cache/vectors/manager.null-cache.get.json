@@ -1,0 +1,57 @@
+{
+  "operation": "cache.manager.null-cache.get",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "the-null-cache-returns-the-miss-value-after-put",
+      "input": {
+        "adapter": "null",
+        "steps": [
+          {
+            "call": "put",
+            "args": [
+              "k",
+              "v",
+              60
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        ""
+      ]
+    },
+    {
+      "id": "the-null-cache-returns-the-miss-value-after-forever",
+      "input": {
+        "adapter": "null",
+        "steps": [
+          {
+            "call": "forever",
+            "args": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        ""
+      ]
+    }
+  ]
+}
