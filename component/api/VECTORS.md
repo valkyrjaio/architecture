@@ -111,7 +111,7 @@ The result reads the returned response and its body, which the test parses as
 [Responses](#responses) says:
 
 - `envelopeKeys` is the list of the top-level keys of the body, in the order that the text of the
-  body writes them.
+  body writes them. The test reads the order from that text where the parsed map keeps none.
 - `envelopeStatus`, `envelopeStatusCode`, `envelopeMessage`, `envelopeErrors` and
   `envelopeWarnings` are those parts of the body.
 - `dataKeys` is the list of the keys of the body data.
