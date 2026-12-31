@@ -123,8 +123,9 @@ directory.
 
 **A directory that no `createDir` made stays after its last file goes, except in a store
 such as S3.** The command keeps it, and so do the local and the in-memory adapters. In a
-store such as S3 the directory is only the start of its files' paths, so it goes with the last file. To keep it there,
-each `delete` and each `rename` would need extra requests.
+store such as S3 the directory is only the start of its files' paths, so it goes with
+the last file. To keep it there, each `delete` and each `rename` would need extra
+requests.
 
 **What a new path holds decides whether a `rename` or a `copy` goes:**
 

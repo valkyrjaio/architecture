@@ -213,9 +213,9 @@ filesystem.rename("uploads/4821.pdf", "archive/2025")
 filesystem.rename("uploads/4821.pdf", "archive/2025/4821.pdf")
 ```
 
-A `rename` keeps the time of a file, except on S3, where the file gets the time of the
-move. A `copy` gives the new file the time of the copy. A directory cannot move to a
-path under itself.
+A `rename` keeps the time of a file, except in a store that moves a file as a copy, such
+as S3. There the file gets the time of the move. A `copy` gives the new file the time of
+the copy. A directory cannot move to a path under itself.
 
 A `createDir` of a directory that exists returns true, and it changes no file and no
 visibility.
