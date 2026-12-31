@@ -93,9 +93,10 @@ The encrypting adapter takes a crypt as well. The input names the crypt in `cryp
 
 ## Class names in a config
 
-A config value that names an adapter or a binding is the short name that the README uses, such as
-`NullBroadcaster` or `LoggerContract`. The test maps the short name to the port's own class or
-binding key, in the input and in the result.
+A config value that names an adapter is the short name that [`README.md`](README.md) uses, such as
+`NullBroadcaster`. A value that names the default logger is `LoggerContract`, the short name that
+[`LOG.md`](../log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
+the input and in the result.
 
 ## The publishers
 
