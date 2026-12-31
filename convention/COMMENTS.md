@@ -304,12 +304,12 @@ component's documentation takes it.
  * Stores each value in redis, and reads through to the parent store on a
  * miss.
  */
-final class RedisCache implements CacheContract
+class RedisCache implements CacheContract
 ```
 
 ```php
 // Right — the declaration is bare. The methods explain the class.
-final class RedisCache implements CacheContract
+class RedisCache implements CacheContract
 ```
 
 One exception: a **test fixture** carries a one-line comment block on the

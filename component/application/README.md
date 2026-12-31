@@ -270,9 +270,13 @@ class OrdersApp extends App {
 OrdersApp.run(new Config())
 ```
 
-Every step is a static operation, so a runtime that cannot subclass the entry
-calls the steps in order itself. A port whose language dispatches a static call
-on the declaring class rather than the subclass takes that second route.
+A step is a static operation where the language dispatches a static call on the
+class the caller named. In every other port a step is an operation on an instance,
+so the application constructs `OrdersApp` and calls `run` on it
+([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#static-methods)).
+
+Every step is public, so a runtime that cannot subclass the entry calls the steps
+in order itself.
 
 ## Booting
 

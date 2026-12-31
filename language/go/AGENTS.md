@@ -87,6 +87,8 @@ Go nuances:
   choice in [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md)).
 - **No abstract classes, enums, or traits.** Enums are `const` blocks; shared
   behavior is struct embedding; there are no `abstract`/`enum`/`trait` segments.
+- **Overridable steps** use a steps contract, which
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go) defines.
 - **Contracts by structure, not suffix-in-namespace** — interfaces live in
   `contract` packages and keep the `*Contract` name.
 - **No architecture linter beyond `go-cleanarch`** (bundled in golangci-lint) —

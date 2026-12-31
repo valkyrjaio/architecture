@@ -238,6 +238,9 @@ position int64
 }
 ```
 
+Warning: a method of the embedded struct never calls a method that the outer struct declares. A base struct that has
+overridable steps uses a steps contract ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#go)).
+
 **Multiple interface satisfaction** — a Go type satisfies as many interfaces as it has methods for, automatically:
 
 ```go
