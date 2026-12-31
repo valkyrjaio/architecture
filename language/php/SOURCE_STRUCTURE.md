@@ -1908,7 +1908,6 @@ _33 files, 16 directories_
 │   │   ├── GreaterThan.php
 │   │   └── LessThan.php
 │   ├── Is/
-│   │   ├── Email.php
 │   │   ├── Equal.php
 │   │   ├── IsBool.php
 │   │   ├── IsEmpty.php
@@ -1925,6 +1924,7 @@ _33 files, 16 directories_
 │   └── String/
 │       ├── Alpha.php
 │       ├── Contains.php
+│       ├── Email.php
 │       ├── EndsWith.php
 │       ├── Lowercase.php
 │       ├── Max.php

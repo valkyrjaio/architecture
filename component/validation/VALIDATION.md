@@ -92,6 +92,48 @@ single-field check, or an API that reports one reason.
 
 ---
 
+## The messages
+
+**Every port ships the same message for the same rule.** `Constant/` holds one
+message for each rule that ships, and a port copies the text exactly
+([`THROWABLES.md`](../../convention/THROWABLES.md#messages)).
+
+| Constant             | Rule              | Message                                       |
+| -------------------- | ----------------- | --------------------------------------------- |
+| `REQUIRED`           | `Required`        | This field is required.                       |
+| `INT_GREATER_THAN`   | `GreaterThan`     | This field value is too low.                  |
+| `INT_LESS_THAN`      | `LessThan`        | This field value is too high.                 |
+| `IS_EMAIL`           | `Email`           | This field must be a valid email.             |
+| `IS_EQUAL`           | `Equal`           | This field must be the same.                  |
+| `IS_BOOL`            | `IsBool`          | This field must be a boolean.                 |
+| `IS_EMPTY`           | `IsEmpty`         | This field must be empty.                     |
+| `IS_NUMERIC`         | `IsNumeric`       | This field must be numeric.                   |
+| `IS_STRING`          | `IsString`        | This field must be a string.                  |
+| `IS_NOT_EMPTY`       | `NotEmpty`        | This field must not be empty.                 |
+| `IS_NOT_EQUAL`       | `NotEqual`        | This field must not be the same.              |
+| `ENTITY_EXISTS`      | `EntityExists`    | This field must match an existing entity.     |
+| `ENTITY_NOT_EXISTS`  | `EntityNotExists` | This field must not match an existing entity. |
+| `STRING_ALPHA`       | `Alpha`           | This field must contain only letters.         |
+| `STRING_CONTAINS`    | `Contains`        | This field must contain another string.       |
+| `STRING_ENDS_WITH`   | `EndsWith`        | This field must end with another string.      |
+| `STRING_LOWERCASE`   | `Lowercase`       | This field must be lowercase.                 |
+| `STRING_MAX`         | `Max`             | This field is too long.                       |
+| `STRING_MIN`         | `Min`             | This field is too short.                      |
+| `STRING_REGEX`       | `Regex`           | This field must match the regex.              |
+| `STRING_STARTS_WITH` | `StartsWith`      | This field must start with another string.    |
+| `STRING_UPPERCASE`   | `Uppercase`       | This field must be uppercase.                 |
+
+A rule that fails throws `ValidationRuleFailureException`, and the message of the
+throwable is the text of the rule.
+
+The validator writes the subject, a colon and a space before the message, such as
+`fullName: This field is required.`
+
+**An application overrides a message by passing its own text to the rule.** The
+validator then reports that text in the same form.
+
+---
+
 ## Structure
 
 | Subcomponent | Holds                                                 |
@@ -173,12 +215,11 @@ vary.
 
 ## A rule is named for its check, and grouped by what it judges
 
-**A rule's name says what it checks**, so a rule that asks whether a value is an
-address is `IsEmail` rather than `Email`. The name reads as the question at the
-call site.
+**A rule's name says what it checks**, so the rule that asks whether a value is an
+email address is `Email`. The name reads as the check at the call site.
 
 **A rule's group says what kind of value it judges.** A rule about text sits with
 the text rules, whatever its name begins with. `Rule/Is/` holds only the rules
 that apply to a value of any kind.
 
-So `IsEmail` sits in the text group, because the value it judges is text.
+So `Email` sits in the text group, because the value it judges is text.
