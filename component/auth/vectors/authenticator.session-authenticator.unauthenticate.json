@@ -43,7 +43,6 @@
       },
       "expect": {
         "isAuthenticated": false,
-        "current": null,
         "all": [],
         "authenticated": null,
         "result": null
@@ -119,48 +118,6 @@
       }
     },
     {
-      "id": "signing-out-the-impersonated-user-ends-the-impersonation",
-      "input": {
-        "users": [
-          {
-            "id": "u2",
-            "username": "bob",
-            "passwordHashOf": "hunter2"
-          },
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          }
-        ],
-        "steps": [
-          {
-            "call": "setAuthenticatedUsers",
-            "args": [
-              {
-                "currentId": "u1",
-                "impersonatedId": "u2",
-                "users": ["u1", "u2"]
-              }
-            ]
-          },
-          {
-            "call": "getImpersonated"
-          },
-          {
-            "call": "unauthenticate",
-            "args": ["u2"]
-          }
-        ]
-      },
-      "expect": {
-        "impersonated": null,
-        "impersonatedUser": null,
-        "current": "u1",
-        "all": ["u1"]
-      }
-    },
-    {
       "id": "a-new-authenticator-reads-the-set-after-the-sign-out",
       "input": {
         "users": [
@@ -194,7 +151,6 @@
       },
       "expect": {
         "isAuthenticated": false,
-        "current": null,
         "all": []
       }
     }

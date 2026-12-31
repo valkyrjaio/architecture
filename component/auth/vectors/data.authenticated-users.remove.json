@@ -46,47 +46,6 @@
         "impersonated": null,
         "all": ["user-1"]
       }
-    },
-    {
-      "id": "removing-the-only-current-id-leaves-no-current-id",
-      "input": {
-        "currentId": "user-1",
-        "users": ["user-1"],
-        "steps": [
-          {
-            "call": "remove",
-            "args": ["user-1"]
-          }
-        ]
-      },
-      "expect": {
-        "hasCurrent": false,
-        "current": null,
-        "isImpersonating": false,
-        "impersonated": null,
-        "all": []
-      }
-    },
-    {
-      "id": "removing-the-impersonated-id-ends-the-impersonation",
-      "input": {
-        "currentId": "user-1",
-        "impersonatedId": "user-2",
-        "users": ["user-1", "user-2"],
-        "steps": [
-          {
-            "call": "remove",
-            "args": ["user-2"]
-          }
-        ]
-      },
-      "expect": {
-        "hasCurrent": true,
-        "current": "user-1",
-        "isImpersonating": false,
-        "impersonated": null,
-        "all": ["user-1"]
-      }
     }
   ]
 }

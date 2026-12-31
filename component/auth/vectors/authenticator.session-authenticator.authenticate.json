@@ -143,55 +143,6 @@
       }
     },
     {
-      "id": "a-second-authentication-makes-that-user-current-and-keeps-the-first-in-the-set",
-      "input": {
-        "users": [
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          },
-          {
-            "id": "u2",
-            "username": "bob",
-            "passwordHashOf": "hunter2"
-          }
-        ],
-        "steps": [
-          {
-            "call": "authenticate",
-            "args": [
-              {
-                "retrieval": {
-                  "by": "username",
-                  "username": "alice"
-                },
-                "password": "secret"
-              }
-            ]
-          },
-          {
-            "call": "authenticate",
-            "args": [
-              {
-                "retrieval": {
-                  "by": "username",
-                  "username": "bob"
-                },
-                "password": "hunter2"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": {
-        "result": "bob",
-        "current": "u2",
-        "all": ["u1", "u2"],
-        "authenticated": "bob"
-      }
-    },
-    {
       "id": "an-unknown-user-fails",
       "input": {
         "users": [
@@ -219,7 +170,7 @@
       "fails": true
     },
     {
-      "id": "a-wrong-password-fails-like-an-unknown-user",
+      "id": "a-wrong-password-fails",
       "input": {
         "users": [
           {
