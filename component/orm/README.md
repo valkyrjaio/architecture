@@ -255,6 +255,9 @@ posts.create(post)
 id = post.id
 ```
 
+An unset value, null, `0`, `"0"` and `""` all mean that the entity has no identifier. An
+application cannot use one of them as the identifier of a new record.
+
 When the entity has no identifier, `create` reads the new one through the
 manager's `lastInsertId`, and it writes the value onto the record in the type of
 the property. An identifier that the application set stays as it is, and
@@ -356,8 +359,8 @@ and each `withAdded` operation appends to it.
 The select builder adds the parts a read needs: `withColumns`, `withGroupBy`,
 `withOrderBy`, `withLimit` and `withOffset`, each with its `withAdded` form where
 the part is a list. A select with no columns reads every column. The insert
-builder and the update builder add `withSet`, which takes the values. The delete
-builder adds nothing.
+builder and the update builder add `withSet`, which replaces the values, and
+`withAddedSet`, which appends to them. The delete builder adds nothing.
 
 ```text
 select = orm.createQueryBuilder()
