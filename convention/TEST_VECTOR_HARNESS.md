@@ -25,7 +25,9 @@ The test vectors are the first check of the package. The package can hold anothe
 
 ## What a port tests
 
-A port runs every case of every vector file that has no `adapter` key, and of every file whose adapter its manifest declares. It runs the cases of a component that the manifest does not declare too, and it leaves out no single case.
+A port runs every case of every vector file of its components that has no `adapter` key, and of every file whose adapter its manifest declares. It runs the cases of its components that the manifest does not declare too, and it leaves out no single case.
+
+**A repository answers for the components that it implements in full or in part.** The framework answers for every component except the ones that another repository implements, such as `sindri`. Any other repository passes in the components that it answers for, and it needs no consumer for the rest.
 
 The manifest records what the port does not meet yet. A component that the manifest does not declare is a **gap**. The report shows each failing case of a gap and each operation that no test consumes, and the build does not fail.
 
@@ -74,8 +76,11 @@ The runner and the parity checks return an outcome and never touch the test fram
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | the manifest    | the path of `parity.json`                                                                                                               |
 | the source tree | the directory, package or module that holds the code under test                                                                         |
-| the test tree   | the directory, package or module that holds the tests                                                                                   |
+| the test tree   | the directories, packages, modules or file name patterns that hold the tests                                                            |
+| the components  | optional: the components that the repository answers for. With no such setting, it answers for every known component                    |
 | the names       | optional: gives the shared names of a throwable, the outermost first. With no such setting, the name is the class name of the throwable |
+
+A Go test stands beside the source, so its test tree is each file whose name ends in `_test.go`, and each `fixtures` package.
 
 The closure of each test builds the values that the operation takes. The harness never builds one.
 
@@ -95,7 +100,7 @@ The closure of each test builds the values that the operation takes. The harness
 
 ## The loader
 
-`Checkout` takes the path of a Forseti checkout and the environment that git gets. `fromEnvironment` reads the path from the variable `VALKYRJA_VECTORS_PATH`, and it takes the environment of the process. `Manifest` takes the path of `parity.json`. `VectorLoader` takes both.
+`Checkout` takes the path of a Forseti checkout and the environment that git gets. `fromEnvironment` takes an environment, which is the one of the process by default. It reads the path from the variable `VALKYRJA_VECTORS_PATH`. `Manifest` takes the path of `parity.json`. `VectorLoader` takes both.
 
 | Part           | Operation               | Gives                                                                                 |
 | -------------- | ----------------------- | ------------------------------------------------------------------------------------- |
@@ -167,17 +172,20 @@ Each list is in the order of the checks. The loader checks one case in full befo
 
 A test reads each value of an input through `VectorInput`. A value of another type is a `VectorDefect` with the message `The test reads <type>, and the vector holds <value>`.
 
-| Operation | Accepts                                       | `<type>` in the message |
-| --------- | --------------------------------------------- | ----------------------- |
-| `map`     | a map, and an empty list as an empty map      | `a map`                 |
-| `list`    | a list, and an empty map as an empty list     | `a list`                |
-| `string`  | a string                                      | `a string`              |
-| `integer` | a number that is whole                        | `an integer`            |
-| `number`  | any number                                    | `a number`              |
-| `boolean` | a boolean                                     | `a boolean`             |
-| `name`    | a string that is a key of the map of the test | `a string`              |
+| Operation  | Accepts                                       | `<type>` in the message |
+| ---------- | --------------------------------------------- | ----------------------- |
+| `map`      | a map, and an empty list as an empty map      | `a map`                 |
+| `list`     | a list, and an empty map as an empty list     | `a list`                |
+| `string`   | a string                                      | `a string`              |
+| `integer`  | a number that is whole                        | `an integer`            |
+| `number`   | any number                                    | `a number`              |
+| `boolean`  | a boolean                                     | `a boolean`             |
+| `name`     | a string that is a key of the map of the test | `a string`              |
+| `optional` | null, or what another read accepts            | the text of that read   |
 
-`name` takes a map from each canonical name to a value of the port, and it gives the value. A name that the map does not hold is a `VectorDefect` with the message ``The test maps nothing to the name `<name>` ``.
+`name` takes a map from each canonical name to a value of the port, and it gives the value. `optional` takes the other read, and it gives null for null. A key that a map of the input does not hold reads as null.
+
+`integer` accepts `7.0`, because the value is whole. A name that the map does not hold is a `VectorDefect` with the message ``The test maps nothing to the name `<name>` ``.
 
 ---
 
@@ -200,13 +208,13 @@ A `failure` of a component that the manifest does not declare becomes a `gap`. I
 
 A message shows a value as JSON with no spaces, with the keys of each map in order, and in full. It escapes only `"`, `\` and the control characters. A value that is not neutral data shows as the name of its class between `<` and `>`.
 
-A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name.
+A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
 
 ### Which error is a defect
 
 The closure runs the code of the test and the code of the port, so the runner must tell the two apart. An error is a defect when one of these rules holds:
 
-- It is a `VectorDefect`.
+- It is a `VectorDefect`, or a `VectorDefect` is one of its causes. The code under test can wrap what a test double throws. A `VectorFailure` among the causes counts as a `VectorFailure` in the same way.
 - It is an assertion error of the test framework, because the code under test never asserts.
 - It is a **native error**, and the test raised it. A native error is an error whose class the language or its standard library declares.
 
@@ -214,7 +222,7 @@ To find who raised a native error, read its stack from the point of the raise ou
 
 An error whose class the source tree, the test tree or a package declares is a result of the operation. **A test double that must fail throws a class of its own**, or the class of the package that it stands for. It never throws a native error.
 
-**A projection accepts a wrong result.** An error that the projection raises is a defect, so a projection that cannot read a wrong result turns a failure of the port into a defect of the test.
+**A projection accepts a wrong result.** A native error that the projection raises is a defect, so a projection that cannot read a wrong result turns a failure of the port into a defect of the test.
 
 ### An operation that the port lacks
 
@@ -224,14 +232,14 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 - Two maps are equal when they hold the same keys with equal values, in any order. A key is text, so a key that a language holds as an integer compares as its text.
 - Two lists are equal when they hold equal elements in the same order.
-- A list that the test marks with `anyOrder` is equal to a list with the same elements in any order. Each element counts, so two equal elements are two elements. The test marks a list only where `returns` or the `VECTORS.md` of the component says that the order does not count.
+- A list that the test marks with `anyOrder` of `VectorRunner` is equal to a list with the same elements in any order. Each element counts, so two equal elements are two elements. `anyOrder` gives a value that is not a list back unchanged, so a wrong result stays a failure. The test marks a list only where `returns` or the `VECTORS.md` of the component says that the order does not count.
 - Two numbers are equal when they have the same value, so `1` equals `1.0`.
 - An empty map and an empty list are equal, because some languages have one type for both.
 - The empty value of the language is null. A language with two empty values, such as `null` and `undefined`, reads both as null, as a result, a list element and a map value.
 - No other two types are equal: null, `false`, `0`, `""` and an empty list are all different.
 - A value that is not neutral data, such as an object of a class, equals nothing.
 
-**`subset` drops each key of the result that `expect` does not list, then compares.** It goes into a map inside a map. A list and an empty map compare in full.
+**`subset` drops each key of the result that `expect` does not list, then compares.** It goes into a map inside a map. A list and an empty map compare in full. The message of a failure shows the result without the dropped keys.
 
 ### Steps
 
@@ -261,23 +269,23 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 ## The parity checks
 
-| Check             | Outcome when it does not pass     | Message                                                                                                          |
-| ----------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `pinnedRevision`  | `failure` for another revision    | `The Forseti checkout is at <revision>, and parity.json pins <revision>`                                         |
-|                   | `failure` for a local change      | `The Forseti checkout has local changes: <paths>`                                                                |
-|                   | `skip`, or `failure` in CI        | `The Forseti checkout is not a git checkout of its own, so its revision is unknown`                              |
-|                   | `failure` when git fails          | `Git cannot read the revision of the Forseti checkout`, or `Git cannot read the changes of the Forseti checkout` |
-| `knownComponents` | `failure`                         | `No vectors exist for the components: <names>`                                                                   |
-| `knownAdapters`   | `failure`                         | `No vectors exist for the adapters: <component>.<name>, …`                                                       |
-| `consumers`       | `failure`                         | `No test consumes: <operations>`                                                                                 |
-|                   | `gap` for an undeclared component | ``Gap: parity.json does not declare the component `<component>`. `` and then `No test consumes: <operations>`    |
+| Check             | Outcome when it does not pass     | Message                                                                                                                                                         |
+| ----------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pinnedRevision`  | `failure` for another revision    | `The Forseti checkout is at <revision>, and parity.json pins <revision>`                                                                                        |
+|                   | `failure` for a local change      | `The Forseti checkout has local changes: <paths>`                                                                                                               |
+|                   | `skip`, or `failure` in CI        | `The Forseti checkout is not a git checkout of its own, so its revision is unknown`                                                                             |
+|                   | `failure` when git fails          | `Git cannot read the revision of the Forseti checkout`, or `Git cannot read the changes of the Forseti checkout`. A git that does not start gives the first one |
+| `knownComponents` | `failure`                         | `No vectors exist for the components: <names>`                                                                                                                  |
+| `knownAdapters`   | `failure`                         | `No vectors exist for the adapters: <component>.<name>, …`                                                                                                      |
+| `consumers`       | `failure`                         | `No test consumes: <operations>`                                                                                                                                |
+|                   | `gap` for an undeclared component | ``Gap: parity.json does not declare the component `<component>`. `` and then `No test consumes: <operations>`                                                   |
 
 - A defect of the loader is the outcome `defect` of the check.
 - The checks run in CI when the variable `CI` is not empty. CI clones the pinned revision, so a skip there would hide a pin that nothing checked.
-- `consumers` runs once for each known component. It takes the operations that the tests consume. An undeclared component is a gap even when every operation has a consumer.
+- `consumers` runs once for each component that the repository answers for. It takes the operations that the tests consume. An undeclared component is a gap even when every operation has a consumer.
 - A name in a list is in order.
 
-`VectorParity` finds the consumed operations too. It reads each test file of the test tree, and it collects the literal string that each file passes to the loader or the reporter. A formatter can put that string on a line of its own, and the string still counts.
+`VectorParity` finds the consumed operations too. It reads each test file of the test tree, and it collects the literal string that each file passes to the loader or the reporter. A formatter can put that string on a line of its own, and the string still counts. Each package tests this rule itself, because the source of a test belongs to one language.
 
 ---
 
@@ -294,36 +302,39 @@ test-vector-harness/
 
 The test of the harness reads these files with the JSON library of the language, and never with the harness. The files live outside `component/`, so no port reads them as a component. Each case expects a `status`, and `messageContains` lists each text that the message holds.
 
-| File               | The test                                                                                        |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| `run-case`         | builds a case of the component `sample` from the input, and gives `check` the scripted consumer |
-| `run-steps`        | does the same, with a consumer that runs the steps on the scripted object                       |
-| `read-input`       | reads the value with the named operation. `result` in `expect` is the value that the read gives |
-| `load-cases`       | loads the operation from the named checkout with the named manifest                             |
-| `from-environment` | gives the loader the path. The path is relative to `test-vector-harness/`                       |
-| `parity`           | runs the named check                                                                            |
-| `pinned-revision`  | builds the described repository in a temporary directory, and runs `pinnedRevision`             |
+| File               | The test                                                                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run-case`         | builds a case of the component `sample` from the input, and gives `check` the scripted consumer                                              |
+| `run-steps`        | does the same, with a consumer that runs the steps on the scripted object                                                                    |
+| `read-input`       | reads the value with the named operation. `result` in `expect` is the value that the read gives                                              |
+| `load-cases`       | loads the operation from the named checkout with the named manifest, and makes the copies of the fixtures                                    |
+| `from-environment` | gives `fromEnvironment` an environment that holds the path, which is relative to `test-vector-harness/`. A null path leaves the variable out |
+| `parity`           | runs the named check                                                                                                                         |
+| `pinned-revision`  | builds the described repository in a temporary directory, and runs `pinnedRevision`                                                          |
 
-The test declares a small source tree of its own and passes it in as the source tree. That tree declares the throwables `SampleFirstException` and `SampleSecondException`, and one function that raises a native error. Both throwables extend `SampleParentException`, where the language has classes that extend a throwable.
+The test declares a small source tree of its own and passes it in as the source tree. That tree declares the throwables `SampleFirstException` and `SampleSecondException`, and one function that raises a native error. Both throwables extend `SampleParentException`, where the language has classes that extend a throwable. The native error is one that a program can catch, so Java raises a `RuntimeException` of the standard library.
 
 A case with `"requires": "exceptions"` runs only in a language that throws. A case with `"requires": "returned-errors"` runs only in a language that reports a failure as a returned value.
 
 **A scripted consumer** has one key:
 
-| Key                  | The consumer                                                                  |
-| -------------------- | ----------------------------------------------------------------------------- |
-| `returns`            | returns the value                                                             |
-| `returnsInput`       | returns the input that it receives                                            |
-| `returnsDecimal`     | returns the value as the floating point type of the language                  |
-| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys |
-| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                       |
-| `returnsObject`      | returns an object of a class that has the value as its only field, `value`    |
-| `throws`             | throws the sample throwable of that shared name                               |
-| `throwsDouble`       | throws a class that the test tree declares                                    |
-| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree   |
-| `assertionFails`     | fails an assertion of the test framework                                      |
-| `defect`             | throws a `VectorDefect` with that text                                        |
-| `unsupported`        | reports that the port lacks the operation, for that reason                    |
+| Key                  | The consumer                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| `returns`            | returns the value                                                                                      |
+| `returnsInput`       | returns the input that it receives                                                                     |
+| `returnsDecimal`     | returns the value as the floating point type of the language                                           |
+| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                          |
+| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                |
+| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                             |
+| `throws`             | throws the sample throwable of that shared name                                                        |
+| `throwsDouble`       | throws a class that the test tree declares                                                             |
+| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                            |
+| `assertionFails`     | fails an assertion of the test framework                                                               |
+| `defect`             | throws a `VectorDefect` with that text                                                                 |
+| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                         |
+| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason |
+| `standardError`      | returns an error that the standard library declares                                                    |
+| `unsupported`        | reports that the port lacks the operation, for that reason                                             |
 
 **The scripted object** keeps one total for each name in `on`, and it starts at 0. Its calls are:
 
@@ -374,8 +385,8 @@ Everything above is the same in every language. A language chooses only these po
 - **A helper that builds `call` from an object**, where the language can call a method by its name. A method that the object does not have is an operation that the port lacks.
 - **The first letter of a message**, where the language starts an error message in lower case. The test of the harness then ignores the case of the first letter of each text in `messageContains`.
 
-**Go reports a failure as a returned error.** A returned error is what "throws" means above. It is a defect only when it is a `VectorDefect` or wraps one, and the same holds for a `VectorFailure`. The names setting gives the shared name of each error in the chain that the error wraps, and it leaves out an error of the standard library.
+**Go reports a failure as a returned error.** A returned error is what "throws" means above. It is never a native error, so it is a defect only when it is a `VectorDefect` or wraps one. The Go package has a default for the names setting. The default applies the suffix rule to each error in the chain that the error wraps, and it leaves out an error of the standard library.
 
 A panic is the native error of Go. A panic that the test tree raised is a defect. A panic that the source tree raised is a failure with the message `The operation panicked: <reason>`. It satisfies neither `throws` nor `fails`, because an operation that must fail returns an error.
 
-**Java has errors that a program does not catch.** A `java.lang.Error` that the source tree raises, such as a stack overflow, is a failure that satisfies neither `throws` nor `fails`.
+**Java has errors that a program does not catch.** A `java.lang.Error` that the source tree raises, such as a stack overflow, is a failure with the message `The operation raised a fatal error: <reason>`. It satisfies neither `throws` nor `fails`. The Java package tests this rule itself.

@@ -323,6 +323,48 @@
       }
     },
     {
+      "id": "a-marked-value-that-is-not-a-list-is-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": [1]
+          }
+        },
+        "consumer": {
+          "returnsAnyOrder": {
+            "a": null
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Actual: {\"a\":null}"]
+      }
+    },
+    {
+      "id": "a-marked-value-that-is-not-a-list-is-a-gap-when-undeclared",
+      "input": {
+        "declared": false,
+        "case": {
+          "expect": {
+            "a": [1]
+          }
+        },
+        "consumer": {
+          "returnsAnyOrder": {
+            "a": null
+          }
+        }
+      },
+      "expect": {
+        "status": "gap",
+        "messageContains": [
+          "Gap: parity.json does not declare the component `sample`"
+        ]
+      }
+    },
+    {
       "id": "a-marked-list-counts-each-element",
       "input": {
         "declared": true,
@@ -866,6 +908,93 @@
       "expect": {
         "status": "defect",
         "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-defect-that-the-source-wraps-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "wrapsDefect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The test itself failed, not the operation",
+          "no such name"
+        ]
+      }
+    },
+    {
+      "id": "a-defect-that-the-source-wraps-never-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "SampleFirstException"
+        },
+        "consumer": {
+          "wrapsDefect": "no such name"
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-wrapped-report-that-the-port-lacks-the-operation-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "wrapsUnsupported": "no greeter"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "This port does not implement the operation: no greeter"
+        ]
+      }
+    },
+    {
+      "id": "an-error-with-no-shared-name-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "standardError": true
+        },
+        "requires": "returned-errors"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-error-with-no-shared-name-agrees-with-no-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "SampleFirstException"
+        },
+        "consumer": {
+          "standardError": true
+        },
+        "requires": "returned-errors"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["and the operation threw"]
       }
     },
     {

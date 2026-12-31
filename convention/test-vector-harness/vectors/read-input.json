@@ -125,6 +125,53 @@
       }
     },
     {
+      "id": "a-whole-decimal-reads-as-an-integer",
+      "input": {
+        "read": "integer",
+        "value": 7.0
+      },
+      "expect": {
+        "status": "pass",
+        "result": 7
+      }
+    },
+    {
+      "id": "null-is-an-optional-string",
+      "input": {
+        "read": "optional",
+        "value": null,
+        "of": "string"
+      },
+      "expect": {
+        "status": "pass",
+        "result": null
+      }
+    },
+    {
+      "id": "a-text-is-an-optional-string",
+      "input": {
+        "read": "optional",
+        "value": "a",
+        "of": "string"
+      },
+      "expect": {
+        "status": "pass",
+        "result": "a"
+      }
+    },
+    {
+      "id": "a-number-is-not-an-optional-string",
+      "input": {
+        "read": "optional",
+        "value": 1,
+        "of": "string"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test reads a string, and the vector holds 1"]
+      }
+    },
+    {
       "id": "a-decimal-is-not-an-integer",
       "input": {
         "read": "integer",

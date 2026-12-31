@@ -77,28 +77,33 @@ it, and the name was already gone.
 
 ### The names in use
 
-| Repository                 | Package                                |
-| -------------------------- | -------------------------------------- |
-| `valkyrja-php`             | `valkyrja/valkyrja`                    |
-| `valkyrja-java`            | `io.valkyrja:valkyrja`                 |
-| `valkyrja-ts`              | `@valkyrjaio/valkyrja`                 |
-| `valkyrja-go`              | `github.com/valkyrjaio/valkyrja-go/vN` |
-| `sindri-php`               | `valkyrja/sindri`                      |
-| `sindri-java`              | `io.valkyrja:sindri`                   |
-| `sindri-ts`                | `@valkyrjaio/sindri`                   |
-| `sindri-go`                | `github.com/valkyrjaio/sindri-go/vN`   |
-| `sindri-python`            | `valkyrja-sindri`                      |
-| `valkyrja-starter-app-php` | `valkyrja/application`                 |
-| `valkyrja-starter-app-ts`  | `@valkyrjaio/application`              |
-| `ci-phparkitect-php`       | `valkyrja/ci-phparkitect`              |
-| `ci-phpcodesniffer-php`    | `valkyrja/ci-phpcodesniffer`           |
-| `ci-phpcsfixer-php`        | `valkyrja/ci-phpcsfixer`               |
-| `ci-phpstan-php`           | `valkyrja/ci-phpstan`                  |
-| `ci-phpunit-php`           | `valkyrja/ci-phpunit`                  |
-| `ci-psalm-php`             | `valkyrja/ci-psalm`                    |
-| `ci-rector-php`            | `valkyrja/ci-rector`                   |
-| `ci-spotless-java`         | `io.valkyrja:ci-spotless`              |
-| `ci-ruff-python`           | `valkyrja-ci-ruff`                     |
+| Repository                 | Package                                  |
+| -------------------------- | ---------------------------------------- |
+| `valkyrja-php`             | `valkyrja/valkyrja`                      |
+| `valkyrja-java`            | `io.valkyrja:valkyrja`                   |
+| `valkyrja-ts`              | `@valkyrjaio/valkyrja`                   |
+| `valkyrja-go`              | `github.com/valkyrjaio/valkyrja-go/vN`   |
+| `sindri-php`               | `valkyrja/sindri`                        |
+| `sindri-java`              | `io.valkyrja:sindri`                     |
+| `sindri-ts`                | `@valkyrjaio/sindri`                     |
+| `sindri-go`                | `github.com/valkyrjaio/sindri-go/vN`     |
+| `sindri-python`            | `valkyrja-sindri`                        |
+| `valkyrja-starter-app-php` | `valkyrja/application`                   |
+| `valkyrja-starter-app-ts`  | `@valkyrjaio/application`                |
+| `ci-forseti-php`           | `valkyrja/ci-forseti`                    |
+| `ci-forseti-java`          | `io.valkyrja:ci-forseti`                 |
+| `ci-forseti-ts`            | `@valkyrjaio/ci-forseti`                 |
+| `ci-forseti-go`            | `github.com/valkyrjaio/ci-forseti-go/vN` |
+| `ci-forseti-python`        | `valkyrja-ci-forseti`                    |
+| `ci-phparkitect-php`       | `valkyrja/ci-phparkitect`                |
+| `ci-phpcodesniffer-php`    | `valkyrja/ci-phpcodesniffer`             |
+| `ci-phpcsfixer-php`        | `valkyrja/ci-phpcsfixer`                 |
+| `ci-phpstan-php`           | `valkyrja/ci-phpstan`                    |
+| `ci-phpunit-php`           | `valkyrja/ci-phpunit`                    |
+| `ci-psalm-php`             | `valkyrja/ci-psalm`                      |
+| `ci-rector-php`            | `valkyrja/ci-rector`                     |
+| `ci-spotless-java`         | `io.valkyrja:ci-spotless`                |
+| `ci-ruff-python`           | `valkyrja-ci-ruff`                       |
 
 A starter application publishes as `application`, not `valkyrja-starter-app`.
 The repository name records that the application is a starting point, and the
@@ -161,6 +166,10 @@ The source namespace drops the `ci-` prefix, because a Java package segment
 names the tool rather than the repository category. `io.valkyrja.spotless`
 therefore publishes as `io.valkyrja:ci-spotless`: the namespace and the package
 name are related but not identical.
+
+The test vector harness holds code that a test imports, so it has a root in every
+language: `Valkyrja\Forseti\` in PHP, `io.valkyrja.forseti` in Java, `forseti` in Go,
+`valkyrja_forseti` in Python, and `@valkyrjaio/ci-forseti` in TypeScript.
 
 Warning: `sindri-java` publishes as `io.valkyrja:sindri` and its source root is
 `io.sindri`. The group id names the organization that publishes the package, and

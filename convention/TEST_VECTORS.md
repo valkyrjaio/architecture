@@ -376,15 +376,15 @@ port's code with each input:
 ```php
 public static function provideFromValueVectors(): array
 {
-    return VectorLoaderFixture::provide('http.message.header.header.from-value');
+    return self::provideVectors('http.message.header.header.from-value');
 }
 
 #[DataProvider('provideFromValueVectors')]
-public function testFromValueVectors(array $case): void
+public function testFromValueVectors(VectorCase $case): void
 {
     // assertVector compares the projection with expect, or checks throws and fails.
     self::assertVector($case, static function (mixed $input): array {
-        $header = Header::fromValue((string) $input);
+        $header = Header::fromValue(VectorInput::string($input));
 
         return [
             'name'           => $header->getName(),
