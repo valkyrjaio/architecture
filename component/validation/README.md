@@ -73,7 +73,9 @@ failure. That is how it reaches the message and keeps going.
 ### The shipped messages
 
 `ErrorMessage` holds one message per shipped rule, so an application that wants
-no wording of its own passes a constant.
+no wording of its own passes a constant. The text is the same in every language,
+and [`VALIDATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/validation/VALIDATION.md)
+lists it.
 
 ```text
 new Required(fullName, ErrorMessage.REQUIRED)
@@ -107,7 +109,6 @@ the number `25`. Convert the subject before you hand it to the rule.
 | `IsString`  | the subject is text              | nothing                   |
 | `IsNumeric` | the subject is a number          | nothing                   |
 | `IsBool`    | the subject is a boolean         | nothing                   |
-| `Email`     | the subject is an email address  | nothing                   |
 
 Among the rules that check a type, `IsNumeric` is the one that accepts both
 forms. It passes the text `"25"` as well as the number `25`, so it reports
@@ -126,6 +127,7 @@ whether a value will convert.
 | `Lowercase`  | the subject is lowercase               | nothing                   |
 | `Uppercase`  | the subject is uppercase               | nothing                   |
 | `Regex`      | the subject matches the pattern        | the pattern               |
+| `Email`      | the subject is an email address        | nothing                   |
 
 ### The rules for a number
 
