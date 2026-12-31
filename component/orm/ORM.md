@@ -65,15 +65,26 @@ step down trades one for the other, and most code never leaves the first.
 An entity is the application's own record. It implements a contract rather than
 extending a base, so the application owns the class.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                         |
+| ------------------------ | --------------------------------------------------------------- |
+| `getIdValue`             | the value that identifies this record                           |
+| `asStorableArray`        | every property, in the form the store writes                    |
+| `asStorableChangedArray` | the changed properties, and those that an earlier write changed |
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
-write; writing only what this caller changed does not.
+write. The first `update` after a read writes only what this caller changed, so every
+other column keeps its value.
+
+**A property that an earlier write changed stays in the changed-only form.** Every
+later `update` of the same record writes that property again. A value that goes back
+to what it was before the write therefore reaches the store. Such an `update` also
+overwrites a value that another process wrote to the property in between. Read the
+record again when another process can change it.
+
+**A `create` is the exception.** The port decides whether a later `update` writes the
+properties of that `create` again. An `update` after a `create` can therefore have
+nothing to write. Change a property before that `update`.
 
 The component also reads metadata about an entity:
 
@@ -125,6 +136,16 @@ A repository is the surface for one entity:
 | `update`      | writes the changes to an existing record                  |
 | `delete`      | deletes, respecting soft deletion where the entity has it |
 | `forceDelete` | removes the record whatever the entity implements         |
+
+**`create` keeps an identifier that the application set.** `create` reads the
+identifier from the store only when the entity has none.
+
+For a `create`, an identifier counts as none in each of these cases:
+
+- It is unset or null.
+- It is an empty string.
+- It is a zero, as a number or as text.
+- The entity does not store it.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a
@@ -243,7 +264,8 @@ default.
 
 Update through the changed-only form, so a write touches the columns this caller
 changed. That is the difference between two processes editing one record safely
-and one silently undoing the other.
+and one silently undoing the other. A later `update` also writes what an earlier write
+changed. Read the record again first when another process can change it.
 
 ### Wrap a multi-record change in a transaction
 
