@@ -539,8 +539,8 @@ and [`VECTORS.md`](../component/application/VECTORS.md) defines how a port tests
   out. The application adds that component together with the adapter.
 - **A component that only a default middleware needs is in the protocol's application row.** The application's config
   names the middleware, so the subcomponent that ships the middleware does not list it.
-- **An optional component is only in the list of another optional component.** A port that has it registers it in its own
-  way.
+- **In the table, an optional component is only in the row of another optional component.** A port that has the component
+  can also list it elsewhere, and its test ignores that name.
 
 A change to a list starts in the table. Every port then changes with it.
 

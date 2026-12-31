@@ -133,6 +133,10 @@ The rules:
   uses the method `value`.
   Where each port names a method after its own runtime, the `<method>` segment is one
   neutral name, and the component's `VECTORS.md` states which method it stands for.
+  A check that covers every component provider of the
+  framework calls no single method. It belongs to the Application component, and
+  its last segment names the check, such as
+  `application.provider.component-provider.provider-lists`.
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.

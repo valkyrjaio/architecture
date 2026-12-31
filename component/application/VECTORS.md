@@ -160,6 +160,6 @@ The test finds the component providers in the source of the port. A list of clas
 
 ## A provider that no component lists
 
-The operation `application.provider.service-provider.unlisted` names each service provider that an application registers itself. `input.provider` is its neutral name, and the result is the list of the components that list it. That list is always empty.
+The operation `application.provider.component-provider.unlisted-providers` names each provider that an application registers itself. `input.provider` is its neutral name, and `input.type` is the key of the list that would hold it, from the table above. The result is the list of the components that list it. That list is always empty.
 
-A row with `"optional": true` applies only to a port that ships the provider. The test also fails when the framework has a service provider that no component lists and that has no row here.
+A row with `"optional": true` applies only to a port that ships the provider. The test also fails when the framework has a container, event or route provider that no component lists and that has no row here.
