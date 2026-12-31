@@ -235,7 +235,7 @@ excused:
   configured exactly as expected (`assertSame` lock on `getRules()`), plus branch
   tests for any custom expressions/rules. See
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md) §3.
-- **Entry workers** (the per-runtime `Application\Entry\<Runtime>` HTTP workers —
+- **Entry workers** (the per-runtime `Http\Application\Entry\<Runtime>` HTTP workers —
   FrankenPHP, OpenSwoole, RoadRunner) reach **100% line + branch** coverage: each
   `run()` wraps its irreducible runtime call (`frankenphp_handle_request`,
   `$server->start()`, `Worker::create()`/`waitRequest()`) in a small overridable

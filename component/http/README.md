@@ -18,16 +18,17 @@ that pipeline's shape with Cli, Grpc and Queue. Every stage carries a name, and
 application code attaches middleware to a stage by that name
 ([`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/convention/LIFECYCLE.md)).
 
-The component is six areas:
+The component is seven areas:
 
-| Area         | Holds                                                           |
-| ------------ | --------------------------------------------------------------- |
-| `Message`    | the value types a request and a response are made of            |
-| `Routing`    | the routes, and everything that turns a request into one        |
-| `Server`     | the handler that runs a unit of work end to end                 |
-| `Middleware` | one contract per pipeline stage, and the handlers               |
-| `Struct`     | the declared shape of a request's input and a response's output |
-| `Client`     | the outbound side, for a request this application sends         |
+| Area          | Holds                                                                          |
+| ------------- | ------------------------------------------------------------------------------ |
+| `Message`     | the value types a request and a response are made of                           |
+| `Routing`     | the routes, and everything that turns a request into one                       |
+| `Server`      | the handler that runs a unit of work end to end                                |
+| `Middleware`  | one contract per pipeline stage, and the handlers                              |
+| `Struct`      | the declared shape of a request's input and a response's output                |
+| `Client`      | the outbound side, for a request this application sends                        |
+| `Application` | the Http application, its config, its component provider, and its entry points |
 
 Every message value type is **immutable**. A reader returns the value, and a
 `with` form returns a copy that carries the change. So nothing changes a request
@@ -57,7 +58,8 @@ requestHandler.run(request)
 | `handle` | produces the response from the first five stages, and sends nothing |
 
 An entry point for the runtime you deploy on resolves the handler and calls
-`run`.
+`run`. The `Application` subcomponent holds the entry points
+([Http Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
 Warning: `handle` stops after stage 5. A caller that takes `handle` owes stage 6
 and stage 7. That caller calls `sendingResponse` first, then **writes the
@@ -170,23 +172,11 @@ A `Route` and a `DynamicRoute` take the same arguments the marker takes:
 
 ### Listing the providers
 
-The application's component provider returns the route providers from
-`getHttpProviders`, and the application's config lists the component provider.
-
-```text
-class AppComponentProvider implements ComponentProviderContract {
-
-    getHttpProviders(app) {
-        return [new UserRouteProvider()]
-    }
-
-    getContainerProviders(app) {
-        return [new UserServiceProvider()]
-    }
-
-    // ...one method per kind of provider, each returning a list
-}
-```
+The application's component provider implements Http's
+`ComponentProviderContract` and returns the route providers from
+`getHttpProviders`. The application's config lists the component provider.
+[The component provider](application/README.md#the-component-provider) shows
+the contract and an example.
 
 `getContainerProviders` returns the service providers that bind the controllers
 and the middleware. Every class a handler or a stage resolves needs a binding.
@@ -1117,16 +1107,10 @@ that depends on `ClientContract` runs with no network.
 The component reads the application's HTTP config for the pipeline, plus one
 config contract per concern that configures separately.
 
-**The pipeline config is the application's own.** An HTTP application implements
-`HttpConfigContract` on its config class, and the application's boot binds that
-class. The framework ships a config class that implements the contract, and the
-defaults below are that class's own. Extend that class to take those defaults. A
-class that implements the contract from nothing supplies all seven properties
-itself.
-
-Warning: nothing falls back. The boot binds the contract only where the
-application's own config implements it. An application that implements nothing
-has no pipeline config, and the stage handlers then fail to build.
+**The pipeline config is the application's own.** `HttpConfigContract` lives
+in the `Application` subcomponent, and
+[Writing the HTTP config](application/README.md#writing-the-http-config)
+documents it.
 
 Each **per-concern** contract does have a default. Where your config class
 implements one, the component's provider binds your class. Where it does not, the
@@ -1147,24 +1131,6 @@ static publishConfig(container) {
     container.setSingleton(HttpServerConfigContract, new HttpServerConfig())
 }
 ```
-
-### The pipeline config
-
-`HttpConfigContract` declares one list per stage. Each list names the middleware
-classes scheduled globally at that stage.
-
-| Property                    | Holds                            | Default                                                         |
-| --------------------------- | -------------------------------- | --------------------------------------------------------------- |
-| `requestReceivedMiddleware` | the `RequestReceived` middleware | an empty set                                                    |
-| `routeMatchedMiddleware`    | the `RouteMatched` middleware    | an empty set                                                    |
-| `routeNotMatchedMiddleware` | the `RouteNotMatched` middleware | `ViewRouteNotMatchedMiddleware`                                 |
-| `routeDispatchedMiddleware` | the `RouteDispatched` middleware | an empty set                                                    |
-| `throwableCaughtMiddleware` | the `ThrowableCaught` middleware | `LogThrowableCaughtMiddleware`, `ViewThrowableCaughtMiddleware` |
-| `sendingResponseMiddleware` | the `SendingResponse` middleware | an empty set                                                    |
-| `responseSentMiddleware`    | the `ResponseSent` middleware    | an empty set                                                    |
-
-Warning: a list you pass **replaces** the default. Re-list a built-in you keep,
-or the list you pass takes that built-in away.
 
 ### The server config
 

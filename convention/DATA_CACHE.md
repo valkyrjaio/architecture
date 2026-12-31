@@ -36,6 +36,11 @@ class; a port with Queue generates a Queue routing data class.
 The prefix is `App` because the class aggregates the **application's** whole
 tree, framework providers included. It is not one component's data.
 
+A protocol's routing data class holds the routes of the providers that implement
+that protocol's component provider contract, and no others. It is generated from
+the config of the application that runs that protocol
+([`SINDRI.md`](SINDRI.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
+
 Where the classes are written, and the namespace they take, come from the
 application's config ([`APPLICATION.md`](../component/application/APPLICATION.md)).
 

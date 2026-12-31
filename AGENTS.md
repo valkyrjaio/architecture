@@ -290,47 +290,49 @@ takes the bare name (`Container`, `Router`); shared behavior goes in an
 
 ### Application entry points
 
-Entry points are named for the runtime that drives them. The framework and the
-starter apps group them on **different axes**, so the same runtime lands in a
-different place in each — but both put the runtime in the **class name**, and that
-is the invariant, not the directory shape.
+Entry points are grouped by **protocol**, and the runtime goes in the **class
+name**. The framework and the starter apps follow the same rule, so a runtime
+entry has the same name in both. The default entry keeps the bare name `App`,
+and a runtime entry is `<Runtime>App`.
 
-**Framework — group by adapter, protocol in the class name.** One adapter serves
-several protocols, so the adapter is the segment and the protocol is the suffix:
+**Framework — the protocol's `Application` subcomponent holds the entries.** A
+runtime that needs its own server gets a directory, and the class inside it
+carries the runtime's name:
 
 ```
-Application/Entry/
-├── Http                        ← default, in-core; one per protocol (Cli, Grpc, …)
-├── Cli
-├── Abstract/                   ← App, and a WorkerX base per protocol
-│   ├── App
-│   └── WorkerHttp
-├── OpenSwoole/OpenSwooleHttp   ← and OpenSwooleGrpc, OpenSwoolePushWorkerQueue as they land
-├── RoadRunner/RoadRunnerHttp
-└── FrankenPhp/FrankenPhpHttp
+Http/Application/Entry/
+├── App                         ← default, in-core
+├── Abstract/
+│   └── WorkerApp               ← what a persistent runtime shares
+├── OpenSwoole/OpenSwooleApp
+├── RoadRunner/RoadRunnerApp
+└── FrankenPhp/FrankenPhpApp
 ```
 
-Java spells the same tree `entry/netty/{NettyHttp, NettyGrpc}` and
-`entry/jetty/{JettyHttp, JettyGrpc}`, over an `abstract_/{App, WorkerHttp,
-WorkerGrpc}`.
+Grpc and Queue each have the same `Application/Entry/` tree, and a protocol
+added later takes it too. Cli has only `Entry/App`, because a Cli process runs
+one command and exits. Java spells the tree
+`http.application.entry.netty.NettyApp` and
+`http.application.entry.jetty.JettyApp`, over an
+`http.application.entry.abstract_.WorkerApp`.
 
-**Starter app and `template` — group by protocol, runtime in the class name.** The
-app's axis is the protocol module, which owns `Config`, the controllers, the routing
-data, and the providers; only the server driving them differs. So the protocol is the
-segment and the runtime is the prefix, and the default entry keeps the bare name `App`:
+**Starter app and `template` — the protocol module holds the entries.** The
+app's axis is the protocol module, which owns `Config`, the controllers, the
+routing data, and the providers. Only the server driving them differs, so the
+runtime entry sits beside `App`, with no directory of its own:
 
 |         | PHP                      | Java                |
 | ------- | ------------------------ | ------------------- |
 | default | `App\Http\App`           | `app.http.App`      |
 | variant | `App\Http\OpenSwooleApp` | `app.http.JettyApp` |
 
-**Never nest a starter-app entry under the runtime** (`App\Http\OpenSwoole\App`). It
-yields several classes named `App` inside one protocol — a dozen once gRPC and Queue
-land — and the variant axis is not always an adapter, so it cannot be a segment.
-Queue is the case that proves it: its defaults are told apart by **who initiates a
-delivery** rather than by an adapter, so a polling default and a sent-job default
-both need a name inside `App\Queue\`, beside a per-runtime variant for the one
-that needs a server.
+**Never name a runtime entry `App` inside a runtime directory**
+(`App\Http\OpenSwoole\App`). It yields several classes named `App` inside one
+protocol, and a dozen with gRPC and Queue. The variant axis is also not always
+an adapter. Queue tells its entries apart by **who initiates a delivery**. The
+entry for a sent job is `PushApp`, and each processor that a runtime polls gets
+a `<Runtime>App` over the abstract `PullApp`. Each one needs a name inside the
+Queue entries.
 
 ### Structure taxonomy (enforced)
 

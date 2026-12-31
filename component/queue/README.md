@@ -69,9 +69,11 @@ holds the jobs of one area.
 
 ### Declaring routes in a provider
 
-A route provider returns the classes to scan and any prebuilt route, and the
-application lists that provider in its config
-([`PROVIDERS.md`](https://github.com/valkyrjaio/architecture/blob/26.x/convention/PROVIDERS.md)).
+A route provider returns the classes to scan and any prebuilt route. A
+component provider that implements Queue's `ComponentProviderContract` returns
+the route provider from `getQueueProviders`, and the application lists that
+component provider in its config
+([Queue Application](application/README.md#the-component-provider)).
 The component discovers nothing on its own.
 
 ```text
@@ -271,7 +273,9 @@ than mutating what the caller holds.
 ## Running a consumer
 
 Running a consumer is the deployment's job. The framework ships the entry
-points, and it ships neither a server nor a long-running command.
+points, and it ships neither a server nor a long-running command. The
+`Application` subcomponent holds the entry points
+([Queue Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
 | Deployment     | Means                                                  |
 | -------------- | ------------------------------------------------------ |
@@ -518,30 +522,17 @@ own over `ClientContract`, and binds that contract to the second client.
 The component reads the application's Queue config for the pipeline, one config
 contract of its own for the client, and one per client.
 
-Your application has one config class. Where it implements one of these
-contracts, the provider binds your class. Where it does not, the provider binds
-the component's own default. So implementing a contract is how you override, and
-implementing nothing leaves every default in place.
+Your application has one config class. Where it implements a client contract,
+the provider binds your class. Where it does not, the provider binds the
+component's own default. So implementing a client contract is how you override,
+and implementing nothing leaves every client default in place. The Queue entry
+binds the pipeline config.
 
 ### The pipeline config
 
-| Property                    | Holds                               | Default                             |
-| --------------------------- | ----------------------------------- | ----------------------------------- |
-| `jobReceivedMiddleware`     | the middleware at `JobReceived`     | none                                |
-| `routeMatchedMiddleware`    | the middleware at `RouteMatched`    | none                                |
-| `routeNotMatchedMiddleware` | the middleware at `RouteNotMatched` | none                                |
-| `routeDispatchedMiddleware` | the middleware at `RouteDispatched` | none                                |
-| `throwableCaughtMiddleware` | the middleware at `ThrowableCaught` | the log and retry-policy middleware |
-| `settlingResultMiddleware`  | the middleware at `SettlingResult`  | none                                |
-| `resultSettledMiddleware`   | the middleware at `ResultSettled`   | none                                |
-
-Replacing `throwableCaughtMiddleware` replaces the defaults, so a config that
-sets it names the retry-policy middleware again. Without it a throwable never
-becomes a retry.
-
-Which processor a deployment runs on is the **entry's** own configuration. The
-pipeline config holds nothing about a broker, which is what keeps the component
-free of any processor.
+`QueueConfigContract` lives in the `Application` subcomponent, and
+[Writing the queue config](application/README.md#writing-the-queue-config)
+documents it.
 
 ### The client config
 

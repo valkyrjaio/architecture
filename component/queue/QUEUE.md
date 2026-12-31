@@ -31,14 +31,15 @@ platform that delivers over HTTP.
 
 ## Hierarchy
 
-| Subcomponent | Holds                                                      |
-| ------------ | ---------------------------------------------------------- |
-| `Message`    | the job, its payload, its attributes, and the outcome enum |
-| `Routing`    | route data, collection, matching, and dispatch             |
-| `Middleware` | the stage contracts and the stage handlers                 |
-| `Server`     | the job handler that runs the pipeline                     |
-| `Client`     | the outbound client, for a job this application publishes  |
-| `Throwable`  | the component's throwable contract and its exceptions      |
+| Subcomponent  | Holds                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `Message`     | the job, its payload, its attributes, and the outcome enum                                 |
+| `Routing`     | route data, collection, matching, and dispatch                                             |
+| `Middleware`  | the stage contracts and the stage handlers                                                 |
+| `Server`      | the job handler that runs the pipeline                                                     |
+| `Client`      | the outbound client, for a job this application publishes                                  |
+| `Throwable`   | the component's throwable contract and its exceptions                                      |
+| `Application` | the queue application, its entry points, its component provider and its application config |
 
 `Message` holds `Job`, `Payload`, `Attributes` and the outcome `Enum`. The
 split mirrors Http: a job is the unit of work, a payload is its body, and
@@ -48,15 +49,19 @@ attributes are its headers.
 
 ## Structure
 
-The component is the four areas every protocol has, plus the producing side.
+The component is the five areas every protocol has, plus the producing side.
 
-| Area          | Holds                                                 |
-| ------------- | ----------------------------------------------------- |
-| `Message/`    | the job, and the envelope it travels in               |
-| `Routing/`    | the jobs, and what turns a delivered message into one |
-| `Server/`     | the handler that runs a job end to end                |
-| `Middleware/` | one contract per pipeline stage, and the handlers     |
-| `Client/`     | the producing side: putting a job on a queue          |
+| Area           | Holds                                                                          |
+| -------------- | ------------------------------------------------------------------------------ |
+| `Message/`     | the job, and the envelope it travels in                                        |
+| `Routing/`     | the jobs, and what turns a delivered message into one                          |
+| `Server/`      | the handler that runs a job end to end                                         |
+| `Middleware/`  | one contract per pipeline stage, and the handlers                              |
+| `Client/`      | the producing side: putting a job on a queue                                   |
+| `Application/` | the queue application, its entry points, its component provider and its config |
+
+`Application` takes the shape that every protocol's application takes
+([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
 
 ### `Message/`
 
@@ -100,7 +105,8 @@ adapter per queue the port speaks to, and a config contract for each.
 ### Configure it and run a consumer
 
 The application's Queue config declares the middleware scheduled at each stage,
-one property per stage ([`APPLICATION.md`](../application/APPLICATION.md)).
+one property per stage. The config contract lives in the `Application`
+subcomponent ([`APPLICATION.md`](../application/APPLICATION.md#the-protocol-application)).
 
 Which processor is bridged is the **entry's** own configuration, not the
 component config's. The component config holds the pipeline and nothing about a
@@ -287,9 +293,13 @@ The mapping for a sent job takes the framework's **own** normalized request type
 never a runtime's native request, so it reuses Http's existing runtime mapping
 and never repeats that work.
 
-**The dependency runs one way.** Queue never imports Http types. The entry that
-receives a sent job is the one place the two meet, so a polling-only deployment
-loads no HTTP stack.
+**The dependency runs one way.** Http imports nothing from Queue. Queue imports
+Http types in one class only: `Application/Entry/PushApp`, the entry that
+receives a sent job.
+
+**Queue lists Http as an optional dependency, for `PushApp` only.** A
+deployment that only polls never loads `PushApp`, so it needs no Http. A
+package that ships Queue alone lists Http as its optional dependency.
 
 ---
 

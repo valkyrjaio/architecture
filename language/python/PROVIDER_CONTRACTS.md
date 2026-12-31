@@ -94,8 +94,6 @@ if TYPE_CHECKING:
     from valkyrja.application.kernel.contract import ApplicationContract
     from valkyrja.container.provider.contract import ServiceProviderContract
     from valkyrja.event.provider.contract import ListenerProviderContract
-    from valkyrja.cli.routing.provider.contract import CliRouteProviderContract
-    from valkyrja.http.routing.provider.contract import HttpRouteProviderContract
 
 
 class ComponentProviderContract(ABC):
@@ -132,14 +130,25 @@ class ComponentProviderContract(ABC):
         """
         ...
 
-    @abstractmethod
-    def get_cli_providers(self, app: 'ApplicationContract') -> list['CliRouteProviderContract']:
-        """
-        Get the component's CLI route providers.
-        Must return a simple list literal — no conditional logic.
-        """
-        ...
+```
 
+Each protocol has its own contract in its `application.provider.contract` package, under the same name. The protocol
+contract subclasses the shared `ComponentProviderContract`, which a module alias qualifies, and adds one abstract
+getter. The Cli, Grpc and Queue contracts have the same shape as the HTTP contract:
+
+```python
+# package: valkyrja.http.application.provider.contract
+from abc import abstractmethod
+from typing import TYPE_CHECKING
+
+from valkyrja.application.provider import contract as application_contract
+
+if TYPE_CHECKING:
+    from valkyrja.application.kernel.contract import ApplicationContract
+    from valkyrja.http.routing.provider.contract import HttpRouteProviderContract
+
+
+class ComponentProviderContract(application_contract.ComponentProviderContract):
     @abstractmethod
     def get_http_providers(self, app: 'ApplicationContract') -> list['HttpRouteProviderContract']:
         """
@@ -149,10 +158,16 @@ class ComponentProviderContract(ABC):
         ...
 ```
 
+A component implements only the protocol contracts for which it returns routes. A component with no routes subclasses
+`ComponentProviderContract` alone. The HTTP application collects HTTP route providers only from the component providers
+for which `isinstance(component, http_application_contract.ComponentProviderContract)` is true, where
+`http_application_contract` is the module alias of `valkyrja.http.application.provider.contract`.
+
 ### HttpComponentProvider Implementation
 
 ```python
 from valkyrja.application.provider.contract import ComponentProviderContract
+from valkyrja.http.application.provider import contract as http_application_contract
 from valkyrja.http.provider import (
     HttpContainerProvider,
     HttpMiddlewareProvider,
@@ -161,7 +176,7 @@ from valkyrja.http.provider import (
 )
 
 
-class HttpComponentProvider(ComponentProviderContract):
+class HttpComponentProvider(http_application_contract.ComponentProviderContract):
 
     def get_component_providers(self, app: ApplicationContract) -> list[ComponentProviderContract]:
         return [
@@ -179,9 +194,6 @@ class HttpComponentProvider(ComponentProviderContract):
         return [
             HttpEventProvider(),
         ]
-
-    def get_cli_providers(self, app: ApplicationContract) -> list[CliRouteProviderContract]:
-        return []
 
     def get_http_providers(self, app: ApplicationContract) -> list[HttpRouteProviderContract]:
         return [

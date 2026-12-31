@@ -86,6 +86,35 @@ reading, because the tool will not tell you.
 registered there reaches the uncached run only. See
 [`DATA_CACHE.md`](DATA_CACHE.md).
 
+### The tool reads a protocol's routes where the application does
+
+**The tool reads a protocol's route list only from a provider that implements
+that protocol's component provider contract.** That contract is the
+`ComponentProviderContract` in the protocol's `Application` subcomponent. The
+tool reads `getHttpProviders` from a provider whose class implements Http's
+`ComponentProviderContract`, and from no other. This is the same test the
+protocol's application makes at run time
+([`APPLICATION.md`](../component/application/APPLICATION.md#the-shared-component-provider-contract)),
+so the cached and uncached paths collect the same routes.
+
+The tool decides that a class implements the contract the same way its port
+decides at run time:
+
+| Port              | A class implements the contract when                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| PHP, Java, Python | the class, a parent, or an interface either one extends names the contract (nominal)       |
+| TypeScript        | the class or a parent declares the protocol's getter (structural, like the run-time guard) |
+| Go                | the type's method set holds the protocol's getter (structural, like the type assertion)    |
+
+A nominal port passes over a method of the right name on a class that does not
+name the contract. A structural port reads it, because its run time reads it
+too.
+
+**A config for one protocol yields that protocol's routing data.** A Cli config
+that implements `CliHttpConfigContract` for `http:list` does not make the tool
+write HTTP routing data for the Cli application. Run the tool on the HTTP config to cache
+the HTTP application that Cli boots.
+
 ---
 
 ## How a port reads source
