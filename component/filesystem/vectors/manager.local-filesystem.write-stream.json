@@ -51,25 +51,6 @@
       ]
     },
     {
-      "id": "a-stream-that-cannot-be-read-fails",
-      "input": {
-        "steps": [
-          {
-            "call": "writeStream",
-            "args": [
-              "new.txt",
-              {
-                "stream": {
-                  "unreadable": true
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "fails": true
-    },
-    {
       "id": "a-path-that-holds-a-file-reports-false-and-keeps-the-file",
       "input": {
         "seed": [

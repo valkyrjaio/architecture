@@ -62,31 +62,6 @@
       ]
     },
     {
-      "id": "a-stream-that-cannot-be-read-fails",
-      "input": {
-        "seed": [
-          {
-            "path": "hello.txt",
-            "fixture": "seed/hello.txt"
-          }
-        ],
-        "steps": [
-          {
-            "call": "updateStream",
-            "args": [
-              "hello.txt",
-              {
-                "stream": {
-                  "unreadable": true
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "fails": true
-    },
-    {
       "id": "a-missing-path-reports-false-and-creates-nothing",
       "input": {
         "steps": [

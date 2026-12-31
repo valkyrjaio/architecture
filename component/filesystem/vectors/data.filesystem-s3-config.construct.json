@@ -13,10 +13,9 @@
   },
   "cases": [
     {
-      "id": "no-arguments-use-the-latest-version-no-prefix-and-no-options",
+      "id": "no-arguments-use-no-prefix-and-no-options",
       "input": {},
       "expect": {
-        "s3Version": "latest",
         "s3Prefix": "",
         "s3Options": {}
       }

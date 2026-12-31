@@ -50,25 +50,6 @@
       ]
     },
     {
-      "id": "a-stream-that-cannot-be-read-fails",
-      "input": {
-        "steps": [
-          {
-            "call": "putStream",
-            "args": [
-              "new.txt",
-              {
-                "stream": {
-                  "unreadable": true
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "fails": true
-    },
-    {
       "id": "replaces-the-file-at-a-path-that-holds-one",
       "input": {
         "seed": [

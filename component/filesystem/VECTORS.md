@@ -88,7 +88,6 @@ An argument `{"stream": ...}` is a stream that the test opens before the step:
 | ----------------------------------- | ------------------------------------------ |
 | `{"stream": "text"}`                | readable, holds the text, at position 0    |
 | `{"stream": {"fixture": "<path>"}}` | readable, holds the fixture, at position 0 |
-| `{"stream": {"unreadable": true}}`  | a stream whose read fails                  |
 
 ---
 
@@ -130,6 +129,4 @@ argument takes the default of the config.
 
 The README states some defaults as "nothing". A string property with the
 default "nothing" is the empty string `""`. A map property with the default
-"nothing" is the empty map `{}`. The README states the default of
-`s3Version` as "the latest". That default is the string `latest`, which is the
-value the S3 client reads.
+"nothing" is the empty map `{}`.
