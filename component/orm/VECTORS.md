@@ -21,9 +21,10 @@ vector states the text of a statement.
 
 ## The database
 
-The test makes an empty SQLite database in memory for each case. SQLite runs in
+The test makes an empty SQLite database in memory for each case. The database needs SQLite 3.39 or later, for the right join. SQLite runs in
 the test process, so a port adds its driver as a test dependency only. A port that
-ships no SQLite manager writes a small one in its test tree.
+ships no SQLite manager writes a small one in its test tree. `lastInsertId` of the
+manager gives the identifier as text.
 
 `rows` maps a table to its rows before the call, or it names a file in
 `fixtures/rows/` that holds the same map. The test creates each table that `rows`
@@ -40,8 +41,8 @@ No table has another constraint.
 
 A result compares in these ways:
 
-- **A list of rows is a set.** The order counts only when the statement that runs
-  holds a `withOrderBy` call.
+- **A list of rows compares in any order, and each row counts.** Two equal rows are
+  two rows. The order counts only when the statement that runs has an order.
 - **`{ "isSet": true }` stands for a value that the clock gives.** The value passes
   when it is not null and not empty.
 - **`rows` in `expect` lists the rows of a table after the call.** The test reads
@@ -128,7 +129,7 @@ test registers each entry before the call.
 | Part        | Input                                                                                      |
 | ----------- | ------------------------------------------------------------------------------------------ |
 | a value     | `name` and `value`                                                                         |
-| a condition | `class`, `value`, and an optional `comparison` and `type`                                  |
+| a condition | `class`, `value`, and an optional `comparison`                                             |
 | a group     | `class`, and the conditions in `where`                                                     |
 | a join      | `class`, `table`, `column`, `joinColumn`, `comparison`, `operator`, and an optional `type` |
 | an order    | `field` and `order`                                                                        |
@@ -165,10 +166,12 @@ and `bind`:
    runs the statement.
 
 `bind` lists the values that the statement needs, each as a value input. An absent
-`bind` binds nothing.
+`bind` binds nothing. A value that holds a list binds one value for each item, under
+the name and the index, such as `id0` and `id1`.
 
 A select gives the rows that the statement returns, each as a map of column to
-value. Every other builder gives `rows`, the tables after the statement ran.
+value. The key is the name of the column without its table, so `stories.title` gives
+`title`. Every other builder gives `rows`, the tables after the statement ran.
 
 A factory vector makes the builder through the factory, then follows the same
 steps.

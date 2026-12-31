@@ -131,6 +131,61 @@
       }
     },
     {
+      "id": "leaves-out-the-unstored-property",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": [
+              "author"
+            ],
+            "unstored": [
+              "editorNote"
+            ]
+          }
+        },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
+        "read": {
+          "entity_id": 3,
+          "name": "Pick"
+        },
+        "set": {
+          "name": "Top pick",
+          "editorNote": "check the date"
+        }
+      },
+      "expect": {
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Top pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "stamps-the-modified-date-and-keeps-the-created-date",
       "input": {
         "entity": {

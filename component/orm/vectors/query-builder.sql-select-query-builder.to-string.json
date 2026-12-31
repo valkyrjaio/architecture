@@ -108,6 +108,80 @@
       ]
     },
     {
+      "id": "a-value-that-repeats-gives-a-row-each-time",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "status": "published"
+        },
+        {
+          "status": "published"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "id": "an-alias-names-the-table",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "s"
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "s.title"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm"
+        },
+        {
+          "title": "learn queues"
+        },
+        {
+          "title": "draft ideas"
+        },
+        {
+          "title": "join with orm"
+        },
+        {
+          "title": "learn events"
+        }
+      ]
+    },
+    {
       "id": "with-from-replaces-the-table",
       "input": {
         "rows": {
@@ -1630,6 +1704,64 @@
       ]
     },
     {
+      "id": "a-join-takes-its-type-as-a-value",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "Join",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON",
+                "type": "LEFT"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": "learn queues",
+          "grade": null
+        },
+        {
+          "title": "join with orm",
+          "grade": null
+        },
+        {
+          "title": "learn events",
+          "grade": null
+        }
+      ]
+    },
+    {
       "id": "a-join-uses-its-comparison",
       "input": {
         "rows": {
@@ -2056,7 +2188,7 @@
             "args": [
               {
                 "field": "title",
-                "order": "DESC"
+                "order": "ASC"
               }
             ]
           }
@@ -2070,10 +2202,10 @@
           "id": 3
         },
         {
-          "id": 1
+          "id": 4
         },
         {
-          "id": 4
+          "id": 1
         },
         {
           "id": 2
