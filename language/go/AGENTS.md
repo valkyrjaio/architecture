@@ -27,8 +27,8 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 - **One file per contract.** Each contract gets its own file, and the file
   name is the type name in snake case. A reader finds a contract by its file
   name, as in PHP, Java and TypeScript. The rule covers every exported type in
-  a `contract` package, which includes a throwable, a type alias and a function
-  type. The package doc comment goes in `doc.go`.
+  a `contract` package, a type alias and a function type included. The package
+  doc comment goes in `doc.go`.
 
   ```go
   // Wrong — one file holds several contracts.
