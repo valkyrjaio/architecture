@@ -14,8 +14,8 @@ How one port spells that rule lives in that port, next to the code.
 
 ## The promise
 
-**An application behaves the same in every language.** A developer can write one
-application in PHP and another one in Go. Both give the same experience and the
+**An application behaves the same in every language.** A developer can write the
+same application in PHP and in Go. Both versions give the same experience and the
 same results. The component documents exist to keep that promise.
 
 The promise binds the implementations that Valkyrja ships. For the same input,
@@ -26,8 +26,8 @@ lists, each with its reason.
 
 A contract in code, such as `LoggerContract`, fixes the operations and what each
 one means. It can leave a detail open, such as the format of a log line. Another
-author can then implement it with a different format. The component's document
-fixes that detail for Valkyrja's own implementations.
+author can then implement the contract with a different format. The component's
+document fixes that detail for Valkyrja's own implementations.
 
 **Ask one question of every change: can two ports give a different result?** When
 the answer is yes, the component's document needs a rule, or a permitted variation
