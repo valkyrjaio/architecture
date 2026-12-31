@@ -169,7 +169,8 @@ name are related but not identical.
 
 The test vector harness holds code that a test imports, so it has a root in every
 language: `Valkyrja\Forseti\` in PHP, `io.valkyrja.forseti` in Java, `forseti` in Go,
-`valkyrja_forseti` in Python, and `@valkyrjaio/ci-forseti` in TypeScript.
+`valkyrja_forseti` in Python, and `@valkyrjaio/ci-forseti` in TypeScript. Kotlin shares the
+Java root.
 
 Warning: `sindri-java` publishes as `io.valkyrja:sindri` and its source root is
 `io.sindri`. The group id names the organization that publishes the package, and

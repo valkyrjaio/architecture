@@ -423,6 +423,32 @@
       }
     },
     {
+      "id": "a-message-shows-the-keys-of-a-map-in-order",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "b": 1,
+            "a": 2
+          }
+        },
+        "consumer": {
+          "returns": {
+            "d": 1,
+            "c": 2,
+            "B": 3
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "Expected: {\"a\":2,\"b\":1}",
+          "Actual: {\"B\":3,\"c\":2,\"d\":1}"
+        ]
+      }
+    },
+    {
       "id": "a-message-escapes-no-letter-and-no-slash",
       "input": {
         "declared": true,

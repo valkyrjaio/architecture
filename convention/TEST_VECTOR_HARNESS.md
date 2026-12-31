@@ -66,6 +66,8 @@ The rest belongs to the language: the files of the tests, their names and struct
 
 Each class takes the suffix that the language gives it, such as `VectorDefectException` or `VectorDefectError`.
 
+The reporter has two operations for a test. `provideVectors` gives the cases of one operation, and `assertVector` checks one case with the closure of the test.
+
 The runner and the parity checks return an outcome and never touch the test framework. Only the reporter does. A test can therefore read every outcome of the harness, and the harness vectors below depend on that.
 
 ### What a repository passes in
@@ -206,7 +208,7 @@ A test reads each value of an input through `VectorInput`. A value of another ty
 
 A `failure` of a component that the manifest does not declare becomes a `gap`. Its message is ``Gap: parity.json does not declare the component `<component>`. `` and then the message of the failure.
 
-A message shows a value as JSON with no spaces, with the keys of each map in order, and in full. It escapes only `"`, `\` and the control characters. A value that is not neutral data shows as the name of its class between `<` and `>`.
+A message shows a value as JSON with no spaces, with the keys of each map in the order of their code points, and in full. It escapes only `"`, `\` and the control characters. A value that is not neutral data shows as the name of its class between `<` and `>`.
 
 A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
 
@@ -220,7 +222,9 @@ The closure runs the code of the test and the code of the port, so the runner mu
 
 **The rules hold for each cause of the error too**, because the code under test can wrap what a test double throws. A `VectorFailure` among the causes counts as a `VectorFailure` in the same way.
 
-To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. A frame of the harness itself belongs to neither. With no such frame, the error is a defect, because a failure is visible and a gap is not. A cause with no such frame is not a defect, because the error that wraps it decides. A runtime can raise an input or output error outside every tree.
+To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. A frame of the harness itself belongs to neither. With no such frame, the error is a defect, because a failure is visible and a gap is not.
+
+A cause with no such frame is not a defect, because the error that wraps it decides. So a port that wraps the native error of a refused connection in a class of its own gives a result of the operation.
 
 An error whose class the source tree, the test tree or a package declares is a result of the operation. **A test double that must fail throws a class of its own**, or the class of the package that it stands for. It never throws a native error.
 
