@@ -170,7 +170,7 @@ A component that puts a code in its output states that the code is a port's own
 
 A component declares its own root contract and its own abstract bases beneath
 these, then one concrete throwable per distinct failure. The recursive naming
-rule that keeps those names unique across the framework is in
+rule that keeps those names from colliding with what a caller sees beside them is in
 [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ### Throw a concrete throwable, catch an abstract one
