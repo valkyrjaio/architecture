@@ -169,7 +169,7 @@ Then:
 5. **Target the right branch** (see §7) — a bug fix to existing code goes to the
    lowest affected `??.x` that the port supports, and everything else goes to
    `master`. A correction to an existing document counts as a bug fix. The
-   `.github` repository is the exception.
+   `.github` repository and the `ci-*` repositories are the exceptions.
 6. **Run the full CI gate** for the language you touched before considering the
    work done — exact commands are in your language's Layer-2 guide.
 7. **One branch and one PR per change.** Create a new branch off the correct
@@ -766,8 +766,10 @@ Fix a bug on `master` when the port supports no affected `??.x` branch.
 port supports. A repository that is not a port, such as this one, uses the version
 lines that at least one port supports.
 
-The `.github` repository is the exception. Its latest `??.x` branch takes new work
-too, because every repository pins a release cut from that branch.
+The `.github` repository and the shared `ci-*` repositories are the exceptions,
+because the other repositories pin their stable releases, and a stable release is
+cut only from a `??.x` branch. The latest `??.x` branch of `.github` takes every
+change. The latest `??.x` branch of a `ci-*` repository takes every bug fix.
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
