@@ -1,0 +1,16 @@
+{
+  "operation": "view.renderer.null-renderer.render",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "renders-empty-text-for-any-name",
+      "input": {
+        "name": "page",
+        "variables": {
+          "name": "World"
+        }
+      },
+      "expect": ""
+    }
+  ]
+}

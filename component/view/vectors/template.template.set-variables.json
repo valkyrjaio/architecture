@@ -1,0 +1,94 @@
+{
+  "operation": "view.template.template.set-variables",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "adds-each-new-key",
+      "input": {
+        "name": "page",
+        "variables": {
+          "existing": "value"
+        },
+        "templates": {},
+        "steps": [
+          {
+            "call": "setVariables",
+            "args": [
+              {
+                "new": "data"
+              }
+            ]
+          },
+          {
+            "call": "getVariables"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "existing": "value",
+          "new": "data"
+        }
+      ]
+    },
+    {
+      "id": "a-new-value-replaces-the-value-of-the-same-key",
+      "input": {
+        "name": "page",
+        "variables": {
+          "a": "1",
+          "b": "2"
+        },
+        "templates": {},
+        "steps": [
+          {
+            "call": "setVariables",
+            "args": [
+              {
+                "b": "updated",
+                "c": "3"
+              }
+            ]
+          },
+          {
+            "call": "getVariables"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "a": "1",
+          "b": "updated",
+          "c": "3"
+        }
+      ]
+    },
+    {
+      "id": "an-empty-map-leaves-the-variables-unchanged",
+      "input": {
+        "name": "page",
+        "variables": {
+          "a": "1"
+        },
+        "templates": {},
+        "steps": [
+          {
+            "call": "setVariables",
+            "args": [{}]
+          },
+          {
+            "call": "getVariables"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "a": "1"
+        }
+      ]
+    }
+  ]
+}

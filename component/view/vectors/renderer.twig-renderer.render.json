@@ -1,0 +1,14 @@
+{
+  "operation": "view.renderer.twig-renderer.render",
+  "adapter": "twig",
+  "returns": "string. See VECTORS.md, Adapter fixtures.",
+  "cases": [
+    {
+      "id": "renders-the-template-the-name-names",
+      "input": {
+        "name": "plain.twig"
+      },
+      "expect": "Plain text\n"
+    }
+  ]
+}

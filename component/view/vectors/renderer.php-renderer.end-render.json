@@ -1,0 +1,36 @@
+{
+  "operation": "view.renderer.php-renderer.end-render",
+  "adapter": "php",
+  "returns": "list: one result for each step. See VECTORS.md, The write step.",
+  "cases": [
+    {
+      "id": "returns-the-text-written-since-start-render",
+      "input": {
+        "steps": [
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "write",
+            "args": ["Test content"]
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, null, "Test content"]
+    },
+    {
+      "id": "end-render-with-no-capture-open-fails",
+      "input": {
+        "steps": [
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

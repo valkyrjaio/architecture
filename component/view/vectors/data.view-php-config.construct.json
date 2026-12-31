@@ -1,0 +1,28 @@
+{
+  "operation": "view.data.view-php-config.construct",
+  "adapter": "php",
+  "returns": {
+    "phpPath": "string",
+    "phpFileExtension": "string",
+    "phpPaths": "map<string, string>"
+  },
+  "cases": [
+    {
+      "id": "keeps-each-value-given",
+      "input": {
+        "phpPath": "/templates",
+        "phpFileExtension": ".php",
+        "phpPaths": {
+          "@admin": "/admin"
+        }
+      },
+      "expect": {
+        "phpPath": "/templates",
+        "phpFileExtension": ".php",
+        "phpPaths": {
+          "@admin": "/admin"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "operation": "view.renderer.null-renderer.create-template",
+  "returns": {
+    "name": "string",
+    "variables": "map<string, string>",
+    "render": "string: the result of render on the template"
+  },
+  "cases": [
+    {
+      "id": "returns-a-template-that-renders-empty-text",
+      "input": {
+        "name": "page",
+        "variables": {
+          "name": "World"
+        }
+      },
+      "expect": {
+        "name": "page",
+        "variables": {
+          "name": "World"
+        },
+        "render": ""
+      }
+    }
+  ]
+}

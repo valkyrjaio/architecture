@@ -1,0 +1,121 @@
+{
+  "operation": "view.factory.view-response-factory.create-response-from-view",
+  "compare": "subset",
+  "returns": {
+    "statusCode": "int",
+    "body": "string",
+    "headers": "map<string, list<string>>: each header the case lists"
+  },
+  "cases": [
+    {
+      "id": "renders-the-template-into-the-body-with-status-200",
+      "input": {
+        "templates": {
+          "page": ["Page"]
+        },
+        "template": "page"
+      },
+      "expect": {
+        "statusCode": 200,
+        "body": "Page"
+      }
+    },
+    {
+      "id": "passes-the-data-to-the-template",
+      "input": {
+        "templates": {
+          "page": [
+            "Hello, ",
+            {
+              "var": "name"
+            },
+            "!"
+          ]
+        },
+        "template": "page",
+        "data": {
+          "name": "World"
+        }
+      },
+      "expect": {
+        "statusCode": 200,
+        "body": "Hello, World!"
+      }
+    },
+    {
+      "id": "sets-the-status-code-the-caller-names",
+      "input": {
+        "templates": {
+          "page": ["Not found"]
+        },
+        "template": "page",
+        "statusCode": "NOT_FOUND"
+      },
+      "expect": {
+        "statusCode": 404,
+        "body": "Not found"
+      }
+    },
+    {
+      "id": "keeps-the-headers-the-caller-gives",
+      "input": {
+        "templates": {
+          "page": ["Page"]
+        },
+        "template": "page",
+        "headers": {
+          "X-Custom-Header": ["value1", "value2"]
+        }
+      },
+      "expect": {
+        "statusCode": 200,
+        "body": "Page",
+        "headers": {
+          "X-Custom-Header": ["value1", "value2"]
+        }
+      }
+    },
+    {
+      "id": "renders-the-page-inside-the-layout-it-sets",
+      "input": {
+        "templates": {
+          "page": [
+            {
+              "call": "setLayout",
+              "args": ["layout"]
+            },
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "Page",
+            {
+              "call": "endBlock"
+            }
+          ],
+          "layout": [
+            "<main>",
+            {
+              "call": "getBlock",
+              "args": ["content"]
+            },
+            "</main>"
+          ]
+        },
+        "template": "page"
+      },
+      "expect": {
+        "statusCode": 200,
+        "body": "<main>Page</main>"
+      }
+    },
+    {
+      "id": "a-missing-template-fails",
+      "input": {
+        "templates": {},
+        "template": "missing"
+      },
+      "fails": true
+    }
+  ]
+}

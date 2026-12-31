@@ -1,0 +1,32 @@
+{
+  "operation": "view.template.template.start-block",
+  "returns": "list: one result for each step. See VECTORS.md, Template steps.",
+  "cases": [
+    {
+      "id": "the-block-text-is-not-written-where-the-block-stands",
+      "input": {
+        "name": "page",
+        "templates": {
+          "page": [
+            "a",
+            {
+              "call": "startBlock",
+              "args": ["content"]
+            },
+            "b",
+            {
+              "call": "endBlock"
+            },
+            "c"
+          ]
+        },
+        "steps": [
+          {
+            "call": "render"
+          }
+        ]
+      },
+      "expect": ["ac"]
+    }
+  ]
+}
