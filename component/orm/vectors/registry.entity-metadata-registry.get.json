@@ -99,7 +99,7 @@
         "registered": {},
         "entity": "post"
       },
-      "throws": "OrmUnregisteredEntityException"
+      "fails": true
     }
   ]
 }

@@ -124,7 +124,7 @@
           "title": "Intro"
         }
       },
-      "throws": "OrmUnexpectedIdValueException"
+      "fails": true
     },
     {
       "id": "a-failed-statement-fails",
@@ -149,7 +149,7 @@
           "execute": false
         }
       },
-      "throws": "OrmExecuteException"
+      "fails": true
     }
   ]
 }

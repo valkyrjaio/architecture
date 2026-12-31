@@ -1,5 +1,6 @@
 {
   "operation": "orm.data.orm-pgsql-config.construct",
+  "adapter": "pgsql",
   "returns": {
     "pgsqlDb": "string",
     "pgsqlHost": "string",

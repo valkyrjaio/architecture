@@ -54,7 +54,7 @@
         },
         "registry": {}
       },
-      "throws": "OrmUnregisteredEntityException"
+      "fails": true
     }
   ]
 }

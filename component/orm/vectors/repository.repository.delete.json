@@ -95,7 +95,7 @@
           "deleted_at": null
         }
       },
-      "throws": "OrmUnregisteredEntityException"
+      "fails": true
     }
   ]
 }

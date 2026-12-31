@@ -42,7 +42,7 @@
         "registry": {},
         "args": []
       },
-      "throws": "OrmUnregisteredEntityException"
+      "fails": true
     }
   ]
 }

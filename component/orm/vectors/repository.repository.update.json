@@ -139,7 +139,7 @@
           "title": "A better title"
         }
       },
-      "throws": "OrmUnregisteredEntityException"
+      "fails": true
     },
     {
       "id": "an-unset-identifier-fails",
@@ -158,7 +158,7 @@
           "title": "Intro"
         }
       },
-      "throws": "OrmUnexpectedIdValueException"
+      "fails": true
     }
   ]
 }

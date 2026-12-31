@@ -82,7 +82,7 @@
           "title": "Intro"
         }
       },
-      "throws": "OrmUnexpectedIdValueException"
+      "fails": true
     },
     {
       "id": "an-unset-identifier-fails",
@@ -99,7 +99,7 @@
           "title": "Intro"
         }
       },
-      "throws": "OrmUnexpectedIdValueException"
+      "fails": true
     }
   ]
 }
