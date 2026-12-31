@@ -12,6 +12,29 @@ This repository is not end-user documentation, and it is not a design journal. A
 document here earns its place by stating a rule that holds **across** languages.
 How one port spells that rule lives in that port, next to the code.
 
+## The promise
+
+**An application behaves the same in every language.** A developer can write the
+same application in PHP and in Go. Both versions give the same experience and the
+same results. The component documents exist to keep that promise.
+
+The promise binds the implementations that Valkyrja ships. For the same input,
+configuration and platform, an implementation gives the same result in every port.
+For example, two applications in two languages write the same log line for the
+same record. The only exceptions are the permitted variations that a document
+lists, each with its reason.
+
+A contract in code, such as `LoggerContract`, fixes the operations and what each
+one means. It can leave a detail open, such as the format of a log line. Another
+author can then implement the contract with a different format. The component's
+document fixes that detail for Valkyrja's own implementations.
+
+**Ask one question of every change: can two ports give a different result?** When
+the answer is yes, the component's document needs a rule, or a permitted variation
+with its reason. A rule gets a test vector where
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) allows one. A port still spells the
+code its own way, as [`PORTS.md`](convention/PORTS.md) permits.
+
 ## How it is organized
 
 | Directory     | Holds                                                   |

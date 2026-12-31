@@ -37,6 +37,10 @@ This is **Layer 1** of a three-layer guide:
 
 Valkyrja is a single framework that is ported to several languages.
 
+**An application behaves the same in every language.** This is the promise that
+the component documents exist to keep. [`README.md`](README.md#the-promise) states what the
+promise binds, and the question to ask of every change.
+
 **The documents in this repository are the reference.** `component/` defines each
 component and `convention/` defines each rule that holds across all of them.
 Every port is built from those definitions, which is what keeps the ports from
