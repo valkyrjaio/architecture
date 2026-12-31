@@ -270,7 +270,7 @@ an outside service or the local disk. An adapter for a package that one language
 has, such as a template engine or a mail library, gets no vector.
 The port that ships the package tests the package in its own suite.
 
-### Every input comes from this repository
+### This repository describes every input
 
 Warning: an input that no file here describes drifts like any other copy. Two
 ports then test different inputs and report the same case id.
@@ -300,7 +300,7 @@ neutral data, and each port writes the input in its own test tree:
   defines the shape of the description.
 - **The port's file has the name that `VECTORS.md` gives it.** The name comes from
   the case id, so a reader finds the file from the case.
-- **`expect` holds the exact result**, and it is the same for every port.
+- **`expect` holds the exact projected result**, and it is the same for every port.
 
 ```json
 {
