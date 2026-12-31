@@ -245,6 +245,28 @@
         ]
       },
       "expect": [true, ["other.txt"]]
+    },
+    {
+      "id": "a-directory-goes-with-its-last-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/sub/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false]
     }
   ]
 }

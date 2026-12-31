@@ -722,6 +722,50 @@
         ]
       },
       "expect": [true, "KEPT"]
+    },
+    {
+      "id": "a-directory-stays-after-its-last-file-moves-away",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir/a.txt", "b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true]
+    },
+    {
+      "id": "a-directory-stays-after-its-last-directory-moves-away",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/sub/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir/sub", "moved"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true]
     }
   ]
 }

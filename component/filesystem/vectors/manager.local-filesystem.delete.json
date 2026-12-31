@@ -104,6 +104,52 @@
         ]
       },
       "expect": [true, false, true]
+    },
+    {
+      "id": "a-directory-stays-after-its-last-file-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true]
+    },
+    {
+      "id": "each-directory-that-a-write-made-stays-after-its-last-file-goes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["dir/sub/a.txt", "new\n"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/sub/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true, true]
     }
   ]
 }

@@ -210,6 +210,28 @@
         ]
       },
       "expect": [false, ["a.txt", "dir/b.txt"]]
+    },
+    {
+      "id": "a-directory-stays-after-its-last-directory-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/sub/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true]
     }
   ]
 }

@@ -121,6 +121,11 @@ empty object for each, whose path is the directory and a separator. That object 
 marks the directory. It is no file, and its visibility is not a visibility of the
 directory.
 
+**A directory that no `createDir` made stays after its last file goes, except on S3.**
+The command keeps it, and so do the local and the in-memory adapters. On S3 the directory
+is only the start of its files' paths, so it goes with the last file. To keep it there,
+each `delete` and each `rename` would need extra requests.
+
 **What a new path holds decides whether a `rename` or a `copy` goes:**
 
 | The new path holds | A file             | A directory                              |
@@ -180,6 +185,12 @@ rule covers `listContents`, because it takes a directory.
 
 **A `listContents` of a missing directory gives an empty list.** The command fails. S3
 cannot tell a missing directory from an empty one, so no store reports the difference.
+
+**A `listContents` of a file gives an empty list.** The command lists the file, but the
+operation takes a directory.
+
+**A `listContents` gives the names that start with a dot.** The command hides them, but a
+caller cannot delete or count a file that it never sees.
 
 ### Visibility
 

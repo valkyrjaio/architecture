@@ -189,7 +189,8 @@ filesystem.delete("uploads/4821.pdf")
 filesystem.createDir("archive/2026")
 ```
 
-A directory that `createDir` makes exists in every store while it holds no file.
+A directory that `createDir` makes exists in every store while it holds no file. Any
+other directory stays after its last file goes, except on S3.
 
 A `rename` of a directory moves everything under it, in every store:
 
@@ -258,7 +259,8 @@ Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
 raise for a path that holds no file. This rule does not cover the null adapter.
 Call `exists` first where the file can be missing.
 
-A `listContents` of a missing directory returns an empty list.
+A `listContents` of a missing directory or of a file returns an empty list. The list
+holds the names that start with a dot.
 
 `update`, `updateStream` and `copy` return false for a path that holds no file.
 `rename` and each visibility change return false for a path that holds no file and
@@ -373,7 +375,7 @@ filesystem = new InMemoryFilesystem(
 ```
 
 A file also takes the time that `timestamp` reports, in seconds since the Unix epoch.
-It is the argument after the metadata.
+It is the argument after the metadata, and it is 0 when you pass none.
 
 ## Configuration
 

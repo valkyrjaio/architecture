@@ -910,6 +910,50 @@
         ]
       },
       "expect": [false, "other\n", "hello\n"]
+    },
+    {
+      "id": "a-directory-goes-when-its-last-file-moves-away",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir/a.txt", "b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false]
+    },
+    {
+      "id": "a-directory-goes-when-its-last-directory-moves-away",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/sub/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir/sub", "moved"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false]
     }
   ]
 }

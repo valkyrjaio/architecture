@@ -234,6 +234,65 @@
         ]
       },
       "expect": [[], []]
+    },
+    {
+      "id": "a-file-holds-nothing",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["a.txt", true]
+          }
+        ]
+      },
+      "expect": [[], []]
+    },
+    {
+      "id": "names-that-start-with-a-dot-are-listed",
+      "input": {
+        "seed": [
+          {
+            "path": ".env",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/.hidden/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/.keep",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents"
+          },
+          {
+            "call": "listContents",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [
+        [".env"],
+        ["dir/.keep"],
+        [".env", "dir/.hidden/a.txt", "dir/.keep"]
+      ]
     }
   ]
 }

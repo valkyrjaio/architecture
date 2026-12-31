@@ -97,6 +97,26 @@
         ]
       },
       "expect": [false, []]
+    },
+    {
+      "id": "a-file-without-a-time-reports-zero",
+      "input": {
+        "files": [
+          {
+            "path": "hello.txt",
+            "contents": {
+              "fixture": "seed/hello.txt"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "call": "timestamp",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [0]
     }
   ]
 }

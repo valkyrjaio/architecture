@@ -119,6 +119,9 @@ key:
 - `metadata` is the in-memory metadata of the file. Its `visibility` is the case
   name. With no `metadata`, the test passes no metadata argument.
 
+The test passes no time. A `timestamp` result is the whole number of seconds that the file
+reports.
+
 The steps then run on the constructed adapter.
 
 ---
