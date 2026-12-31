@@ -1,0 +1,34 @@
+{
+  "operation": "view.renderer.renderer.create-template",
+  "returns": {
+    "name": "string",
+    "variables": "map<string, string>"
+  },
+  "cases": [
+    {
+      "id": "returns-a-template-with-the-name-and-the-variables",
+      "input": {
+        "name": "page",
+        "variables": {
+          "title": "Title"
+        }
+      },
+      "expect": {
+        "name": "page",
+        "variables": {
+          "title": "Title"
+        }
+      }
+    },
+    {
+      "id": "the-variables-default-to-an-empty-map",
+      "input": {
+        "name": "page"
+      },
+      "expect": {
+        "name": "page",
+        "variables": {}
+      }
+    }
+  ]
+}

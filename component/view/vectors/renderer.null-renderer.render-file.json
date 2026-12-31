@@ -11,6 +11,13 @@
         }
       },
       "expect": ""
+    },
+    {
+      "id": "renders-empty-text-for-an-unknown-named-directory",
+      "input": {
+        "name": "@unknown/widget"
+      },
+      "expect": ""
     }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "operation": "view.renderer.renderer.render-file",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
+  "cases": [
+    {
+      "id": "writes-each-variable",
+      "input": {
+        "templates": {
+          "home": [
+            "<h1>",
+            {
+              "var": "title"
+            },
+            "</h1>"
+          ]
+        },
+        "name": "home",
+        "variables": {
+          "title": "Home Page"
+        }
+      },
+      "expect": "<h1>Home Page</h1>"
+    },
+    {
+      "id": "a-template-with-no-variable-renders-unchanged",
+      "input": {
+        "templates": {
+          "plain": ["<p>Plain text</p>"]
+        },
+        "name": "plain"
+      },
+      "expect": "<p>Plain text</p>"
+    },
+    {
+      "id": "reads-a-template-in-a-subdirectory",
+      "input": {
+        "templates": {
+          "partials/header": [
+            "<header>",
+            {
+              "var": "siteName"
+            },
+            "</header>"
+          ]
+        },
+        "name": "partials/header",
+        "variables": {
+          "siteName": "My Site"
+        }
+      },
+      "expect": "<header>My Site</header>"
+    },
+    {
+      "id": "a-missing-template-fails",
+      "input": {
+        "templates": {},
+        "name": "missing"
+      },
+      "fails": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "operation": "view.renderer.source-file-renderer.render-file",
+  "adapter": "source-file",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
+  "cases": [
+    {
+      "id": "reads-the-configured-extension",
+      "input": {
+        "fileExtension": ".page.txt",
+        "templates": {
+          "page": ["<p>Hello</p>"]
+        },
+        "name": "page"
+      },
+      "expect": "<p>Hello</p>"
+    },
+    {
+      "id": "a-name-that-starts-with-at-reads-the-named-directory",
+      "input": {
+        "templates": {
+          "widget": ["<p>Main</p>"]
+        },
+        "namedTemplates": {
+          "@custom": {
+            "widget": ["<p>Custom</p>"]
+          }
+        },
+        "name": "@custom/widget"
+      },
+      "expect": "<p>Custom</p>"
+    },
+    {
+      "id": "a-name-with-no-at-reads-the-main-directory",
+      "input": {
+        "templates": {
+          "widget": ["<p>Main</p>"]
+        },
+        "namedTemplates": {
+          "@custom": {
+            "widget": ["<p>Custom</p>"]
+          }
+        },
+        "name": "widget"
+      },
+      "expect": "<p>Main</p>"
+    },
+    {
+      "id": "a-name-with-an-unknown-named-directory-fails",
+      "input": {
+        "templates": {
+          "widget": ["<p>Main</p>"]
+        },
+        "name": "@unknown/widget"
+      },
+      "fails": true
+    }
+  ]
+}

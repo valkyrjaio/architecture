@@ -122,6 +122,11 @@ template.setLayout("layout/app")
 html = template.render()
 ```
 
+The variables are optional, and they default to an empty map.
+
+A render fails when its name matches no template file. `createTemplate` reads no file, so it
+does not fail. The null renderer never fails.
+
 `render` is the short form. `createTemplate` is what you call where the page
 declares a layout, fills a block, or sets a variable after construction.
 
@@ -348,6 +353,10 @@ implements several of these contracts at once.
 | `<engine>FileExtension` | the extension of a template file     | the engine's own    |
 | `<engine>Paths`         | the extra named template directories | nothing             |
 
+A template name that starts with `@` names one of the extra directories rather than the main
+one. `@admin/order/show` reads `order/show` from whatever `<engine>Paths` maps `@admin` to.
+A render fails when no extra directory has the name.
+
 ### Configuring this project's engine
 
 This project's engine understands a set of **replacements**. Each one matches a
@@ -364,7 +373,7 @@ call it stands for.
 
 A template name that starts with `@` names one of the extra directories rather
 than the main one. `@admin/order/show` reads `order/show` from whatever
-`orkaPaths` maps `@admin` to.
+`orkaPaths` maps `@admin` to. A render fails when no extra directory has the name.
 
 ```text
 class Config implements ConfigContract, ViewConfigContract, ViewOrkaConfigContract {

@@ -1,0 +1,26 @@
+{
+  "operation": "view.renderer.orka-renderer.render",
+  "adapter": "orka",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
+  "cases": [
+    {
+      "id": "escapes-a-value-by-default",
+      "input": {
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "output": "value"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "value": "<b>Salt & pepper</b>"
+        }
+      },
+      "expect": "<p>&lt;b&gt;Salt &amp; pepper&lt;/b&gt;</p>"
+    }
+  ]
+}

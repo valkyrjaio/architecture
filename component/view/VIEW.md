@@ -53,6 +53,9 @@ than returning text.** Where an engine returns a string, the pair wraps it; wher
 the engine writes, the pair is how the component gets a string back. It is what
 lets one contract cover both kinds of engine.
 
+**A render fails when no template file matches its name.** `createTemplate` reads no file,
+so it does not fail before the render. The null renderer never fails.
+
 ---
 
 ## The template

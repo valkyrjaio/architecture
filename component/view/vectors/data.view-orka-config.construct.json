@@ -1,0 +1,29 @@
+{
+  "operation": "view.data.view-orka-config.construct",
+  "adapter": "orka",
+  "compare": "subset",
+  "returns": {
+    "orkaPath": "string",
+    "orkaFileExtension": "string",
+    "orkaPaths": "map<string, string>"
+  },
+  "cases": [
+    {
+      "id": "keeps-each-value-given",
+      "input": {
+        "orkaPath": "/templates",
+        "orkaFileExtension": ".page",
+        "orkaPaths": {
+          "@admin": "/admin"
+        }
+      },
+      "expect": {
+        "orkaPath": "/templates",
+        "orkaFileExtension": ".page",
+        "orkaPaths": {
+          "@admin": "/admin"
+        }
+      }
+    }
+  ]
+}
