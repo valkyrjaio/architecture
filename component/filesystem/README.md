@@ -21,10 +21,11 @@ A path is a string, and a caller writes the same path for every adapter. The
 adapter decides what the path reaches: a location on a disk, a key in a bucket,
 or an entry in a map.
 
-An operation gives the result that the matching shell command gives, in every
-store: `rename` is `mv`, `copy` is `cp`, `delete` is `rm`, `deleteDir` is `rm -r`,
-`createDir` is `mkdir -p`, and `listContents` is `ls`. Where this document states
-another rule, this document wins.
+**An operation gives the result of its shell command, in every store.** `rename` is
+`mv`, `copy` is `cp`, `delete` is `rm`, and `deleteDir` is `rm -r`. `createDir` is
+`mkdir -p`, and `listContents` is `ls`. A command that fails is a call that returns
+false. Where `FILESYSTEM.md` states another rule, that rule wins. The null adapter
+follows none of them, because it holds nothing.
 
 This document assumes the framework, where the container resolves an adapter and
 a provider builds it. Used standalone, the component needs none of that:

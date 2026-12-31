@@ -53,6 +53,7 @@ knows the store:
 | `createDir`               | `mkdir -p` |
 | `listContents`            | `ls`       |
 | `listContents`, recursive | `ls -R`    |
+| a visibility change       | `chmod`    |
 
 The rule binds every adapter, and an adapter that only one port ships follows it
 too. Where the filesystem library of a language or a vendor package gives another
@@ -102,7 +103,8 @@ separate operations rather than one that guesses.
 **A `rename` also takes a directory, in every store.** A `rename` of a directory
 moves everything under it. A store that keeps a directory only as the start of its
 files' paths, such as S3, moves each of those files. It copies every file before it
-removes the first original, so a failure loses no file.
+removes the first original, so a failure loses no file. Each file keeps its
+visibility.
 
 **A directory exists in such a store when at least one path starts with its name
 and a separator.** So an operation on `dir` never takes a file in `dirt`.

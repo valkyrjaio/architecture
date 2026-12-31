@@ -242,6 +242,112 @@
         ]
       },
       "expect": [true, true, false, true]
+    },
+    {
+      "id": "a-file-keeps-its-visibility",
+      "input": {
+        "seed": [
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["top.txt"]
+          },
+          {
+            "call": "rename",
+            "args": ["top.txt", "moved.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["moved.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "PUBLIC"]
+    },
+    {
+      "id": "each-file-in-a-directory-keeps-its-visibility",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["dir/sub/b.txt"]
+          },
+          {
+            "call": "rename",
+            "args": ["dir", "moved"]
+          },
+          {
+            "call": "visibility",
+            "args": ["moved/a.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["moved/sub/b.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC", "PRIVATE"]
+    },
+    {
+      "id": "a-directory-does-not-move-into-itself",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "dir/inner"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt", "dir/sub/b.txt", "dirt/c.txt", "top.txt"]]
     }
   ]
 }

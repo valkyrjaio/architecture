@@ -60,16 +60,18 @@ A case with no `seed` starts with no files.
 ## The bucket double
 
 The test gives the S3 adapter a client whose calls reach a map in memory, and no
-service. The map holds the content and the visibility of each key. A new object is
-private.
+service. The map holds the content and the visibility of each key. An object
+is private unless the request that writes it sets a visibility. A copy is a new object,
+so it does not keep the visibility of its source.
 
 The double answers each request as S3 does:
 
-- A listing takes a prefix and a delimiter, and it gives its keys in pages.
+- A listing takes a prefix and a delimiter, and it gives its keys in byte order, in pages.
   `input.pageSize` is the number of keys in a page. An absent `pageSize` is 1000.
 - A key that ends in `/` is an object like any other. The double holds no directory
-  of its own.
-- A copy, a read or a visibility change of a missing key fails.
+  of its own, so `createDir` of `dir` stores an empty object with the key `dir/`.
+- A copy, a read or a visibility change of a missing key fails. A removal of a missing
+  key succeeds.
 
 `input.copyFails` names one key. The double then fails each request that copies that
 key:
@@ -81,10 +83,6 @@ key:
   "steps": [{ "call": "rename", "args": ["dir", "moved"] }]
 }
 ```
-
-In a case with `copyFails`, a step that throws gives `false`. No document says
-whether a call that the store fails throws or reports `false`, so the case accepts
-both.
 
 ---
 
