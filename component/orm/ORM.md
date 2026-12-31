@@ -78,10 +78,12 @@ does not.
 
 **A property that an earlier write changed stays in that form.** Every later `update`
 of the same record writes it again. A value that goes back to what it was before the
-write therefore reaches the store. An `update` after a `create` can write every
-property that the `create` wrote. Either `update` also overwrites a value that another
-process wrote to the property in between. Read the record again when another process
-can change it.
+write therefore reaches the store. Such an `update` also overwrites a value that
+another process wrote to the property in between. Read the record again when another
+process can change it.
+
+**The port decides whether an `update` writes the properties of an earlier `create`
+again.** An application therefore changes a property before that `update`.
 
 **After a `create`, a value that the application sets for the first time is a
 change.** So is the date that a soft deletion stamps.
