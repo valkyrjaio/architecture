@@ -281,8 +281,8 @@ delivers through the parent's object.
 
 **A protocol with no default binds none.** Resolving the handler then fails, which
 is better than an outcome that nobody receives. An entry that has no receiver, such
-as the Queue entry that runs one job, binds an object that does nothing. The entry
-then states that choice.
+as the Queue entry that runs one job, binds an object that does nothing. The
+README that describes the entry says so.
 
 Warning: a port that still carries a different name for one of these is behind
 this document, not an exception to it.
