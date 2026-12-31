@@ -573,8 +573,9 @@ type is a value rather than a decision in the code.
 
 ## Writing changes, not whole records
 
-`update` writes the properties that changed since the read or the last write, and it
-matches the record on the identifier field. `asStorableChangedArray` is the form it writes.
+`update` writes the properties that changed since the read or the last write,
+and it matches the record on the identifier field. `asStorableChangedArray` is
+the form it writes.
 
 ```text
 post = posts.find(1)
@@ -590,7 +591,8 @@ the difference between two processes that edit one record safely, and one proces
 that silently undoes the other.
 
 A successful write also moves the point of comparison. After it, the entity compares
-against the values that the write stored, so a value can go back:
+against the values that the write stored, and against the read for every other
+property. So a value can go back:
 
 ```text
 post.title = "The first title"

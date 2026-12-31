@@ -166,6 +166,41 @@
       }
     },
     {
+      "id": "a-soft-delete-entity-whose-registration-has-no-deleted-date-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/soft-delete-post.json"
+        },
+        "registry": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "deleted_at": null
+        }
+      },
+      "fails": true
+    },
+    {
       "id": "marks-the-row-of-a-soft-delete-record-that-create-wrote",
       "input": {
         "entity": {

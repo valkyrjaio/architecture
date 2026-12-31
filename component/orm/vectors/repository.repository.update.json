@@ -288,6 +288,119 @@
       }
     },
     {
+      "id": "a-dated-entity-whose-registration-has-no-dates-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": null
+            }
+          ]
+        },
+        "read": {
+          "id": "1",
+          "title": "Intro",
+          "created_at": "2026-01-01 00:00:00",
+          "updated_at": null
+        },
+        "set": {
+          "title": "Changed"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "keeps-a-column-that-another-process-changed-after-an-earlier-update",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 2,
+          "title": "Second",
+          "status": "draft",
+          "body": "Text"
+        },
+        "writes": [
+          {
+            "call": "update",
+            "set": {
+              "title": "Changed"
+            }
+          }
+        ],
+        "set": {
+          "title": "A better title"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "A better title",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "writes-back-a-value-that-an-earlier-update-replaced",
       "input": {
         "entity": {

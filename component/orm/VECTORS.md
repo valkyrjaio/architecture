@@ -13,18 +13,19 @@ This file defines the test machinery that the Orm vectors use and that
 | `data.orm-pgsql-config.*` | `"adapter": "pgsql"` | no                     |
 | every other file          | none                 | yes                    |
 
-A repository vector and a query builder vector run on a database. See
-[The database](#the-database). No vector connects to a database server, and no
-vector states the text of a statement.
+A repository vector, a query builder vector and the transaction vector run on a
+database. See [The database](#the-database). No vector connects to a database
+server, and no vector states the text of a statement.
 
 ---
 
 ## The database
 
-The test makes an empty SQLite database in memory for each case. The database needs SQLite 3.39 or later, for the right join. SQLite runs in
-the test process, so a port adds its driver as a test dependency only. A port that
-ships no SQLite manager writes a small one in its test tree. `lastInsertId` of the
-manager gives the identifier as text.
+The test makes an empty SQLite database in memory for each case. The database needs
+SQLite 3.39 or later, for the right join. SQLite runs in the test process, so a port
+adds its driver as a test dependency only. A port that ships no SQLite manager
+writes a small one in its test tree. `lastInsertId` of the manager gives the
+identifier as text.
 
 `rows` maps a table to its rows before the call, or it names a file in
 `fixtures/rows/` that holds the same map. The test creates each table that `rows`
@@ -231,6 +232,9 @@ read comes last.
 with `call` calls that operation, and the test ignores what it returns. A step with
 `add` adds the rows to each listed table, with a statement of the test on the same
 connection. `rows` in `expect` then gives the tables after the last step.
+
+A port that writes its SQLite manager in its test tree takes `ensureTransaction` from
+the code that the port ships. The vector then checks that code, and not the test.
 
 ---
 
