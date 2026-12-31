@@ -14,25 +14,26 @@ How one port spells that rule lives in that port, next to the code.
 
 ## The promise
 
-**An application behaves the same in every language.** A developer who writes an
-application in PHP and another one in Go gets the same experience and the same
-results, and can expect the same from both. Every rule in this repository serves
-that promise.
+**An application behaves the same in every language.** A developer can write one
+application in PHP and another one in Go. Both give the same experience and the
+same results. The component documents exist to keep that promise.
 
-The promise binds the implementations that Valkyrja ships. For the same input and
-the same configuration, an implementation gives the same result in every port. For
-example, two applications in two languages write the same log line for the same
-record.
+The promise binds the implementations that Valkyrja ships. For the same input,
+configuration and platform, an implementation gives the same result in every port.
+For example, two applications in two languages write the same log line for the
+same record. The only exceptions are the permitted variations that a document
+lists, each with its reason.
 
-A contract fixes the operations and what each one means. It can leave a detail
-open, such as the format of a log line, because another author can implement the
-contract with a format of their own. Valkyrja's own implementation leaves no such
-detail to a port.
+A contract in code, such as `LoggerContract`, fixes the operations and what each
+one means. It can leave a detail open, such as the format of a log line. Another
+author can then implement it with a different format. The component's document
+fixes that detail for Valkyrja's own implementations.
 
 **Ask one question of every change: can two ports give a different result?** When
-the answer is yes, the component's document needs a rule, and the rule needs a
-test vector ([`TEST_VECTORS.md`](convention/TEST_VECTORS.md)). A port still spells
-the code its own way, as [`PORTS.md`](convention/PORTS.md) permits.
+the answer is yes, the component's document needs a rule, or a permitted variation
+with its reason. A rule gets a test vector where
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) allows one. A port still spells the
+code its own way, as [`PORTS.md`](convention/PORTS.md) permits.
 
 ## How it is organized
 
