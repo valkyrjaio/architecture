@@ -1,5 +1,6 @@
 {
-  "operation": "orm.repository.repository.find",
+  "operation": "orm.pgsql.repository.repository.find",
+  "adapter": "pgsql",
   "returns": {
     "result": "map|null: the record, by its stored properties (see VECTORS.md, \"A repository\")"
   },

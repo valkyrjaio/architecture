@@ -1,0 +1,410 @@
+{
+  "operation": "orm.pgsql.repository.repository.all-by",
+  "adapter": "pgsql",
+  "returns": {
+    "result": "list<map>: each record, by its stored properties (see VECTORS.md, \"A repository\")"
+  },
+  "cases": [
+    {
+      "id": "reads-every-record-that-matches",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "published"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-record-that-matches-gives-no-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "archived"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": []
+      }
+    },
+    {
+      "id": "two-conditions-on-one-column-each-keep-their-value",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "id",
+              "value": 1
+            },
+            "comparison": "GREATER_THAN"
+          },
+          {
+            "class": "AndWhere",
+            "value": {
+              "name": "id",
+              "value": 3
+            },
+            "comparison": "LESS_THAN"
+          }
+        ]
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-list-matches-each-of-its-values",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "id",
+              "value": [1, 3]
+            },
+            "comparison": "IN"
+          }
+        ]
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-subquery-keeps-the-value-of-its-own-condition",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ],
+          "reviews": [
+            {
+              "id": 1,
+              "story_id": 1,
+              "grade": 5
+            },
+            {
+              "id": 2,
+              "story_id": 1,
+              "grade": 3
+            },
+            {
+              "id": 3,
+              "story_id": 3,
+              "grade": 4
+            },
+            {
+              "id": 4,
+              "story_id": null,
+              "grade": 1
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "id",
+              "value": {
+                "builder": {
+                  "kind": "select",
+                  "table": "reviews",
+                  "chain": [
+                    {
+                      "call": "withColumns",
+                      "args": ["story_id"]
+                    },
+                    {
+                      "call": "withWhere",
+                      "args": [
+                        {
+                          "class": "Where",
+                          "value": {
+                            "name": "grade",
+                            "value": 5
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "comparison": "IN"
+          }
+        ]
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-condition-reads-every-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": []
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
+          },
+          {
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
+          }
+        ]
+      }
+    }
+  ]
+}

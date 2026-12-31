@@ -574,6 +574,16 @@ One class per join type sets the type for you: `InnerJoin`, `LeftJoin`,
 `RightJoin`, `OuterJoin` and `FullOuterJoin`. Construct a `Join` itself where the
 type is a value rather than a decision in the code.
 
+The stores differ in these results, among others. Do not depend on one where the application can
+change its store:
+
+| Part                                    | MySQL               | PostgreSQL     | SQLite                  |
+| --------------------------------------- | ------------------- | -------------- | ----------------------- |
+| `FullOuterJoin`                         | the statement fails | runs           | runs, from version 3.39 |
+| `EQUALS` and a letter of the other case | matches             | does not match | does not match          |
+| `LIKE` and a letter of the other case   | matches             | does not match | matches, for `a` to `z` |
+| null in an ascending order              | comes first         | comes last     | comes first             |
+
 ## Writing changes, not whole records
 
 `update` writes the properties that changed since the read, and it matches the

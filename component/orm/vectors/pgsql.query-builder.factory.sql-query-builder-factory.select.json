@@ -1,5 +1,6 @@
 {
-  "operation": "orm.query-builder.factory.sql-query-builder-factory.select",
+  "operation": "orm.pgsql.query-builder.factory.sql-query-builder-factory.select",
+  "adapter": "pgsql",
   "returns": "list<map>: the rows that the statement returns (see VECTORS.md, \"A builder\")",
   "cases": [
     {

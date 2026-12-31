@@ -1,5 +1,5 @@
 {
-  "operation": "orm.repository.repository.force-delete",
+  "operation": "orm.sqlite.repository.repository.force-delete",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")"
   },

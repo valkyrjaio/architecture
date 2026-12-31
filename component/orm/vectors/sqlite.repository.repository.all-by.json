@@ -1,5 +1,5 @@
 {
-  "operation": "orm.repository.repository.all-by",
+  "operation": "orm.sqlite.repository.repository.all-by",
   "returns": {
     "result": "list<map>: each record, by its stored properties (see VECTORS.md, \"A repository\")"
   },

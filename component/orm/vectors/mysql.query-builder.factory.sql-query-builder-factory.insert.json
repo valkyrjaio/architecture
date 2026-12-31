@@ -1,5 +1,6 @@
 {
-  "operation": "orm.query-builder.factory.sql-query-builder-factory.insert",
+  "operation": "orm.mysql.query-builder.factory.sql-query-builder-factory.insert",
+  "adapter": "mysql",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
   },

@@ -1,0 +1,386 @@
+{
+  "operation": "orm.sqlite.repository.repository.find",
+  "returns": {
+    "result": "map|null: the record, by its stored properties (see VECTORS.md, \"A repository\")"
+  },
+  "cases": [
+    {
+      "id": "reads-the-record-by-its-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [2]
+      },
+      "expect": {
+        "result": {
+          "id": 2,
+          "title": "Second",
+          "status": "published",
+          "body": "Text"
+        }
+      }
+    },
+    {
+      "id": "reads-by-the-registered-identifier-field",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
+          }
+        },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
+        "args": [3]
+      },
+      "expect": {
+        "result": {
+          "entity_id": 3,
+          "name": "Pick"
+        }
+      }
+    },
+    {
+      "id": "no-record-with-the-identifier-gives-none",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [9]
+      },
+      "expect": {
+        "result": null
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {},
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [1]
+      },
+      "fails": true
+    },
+    {
+      "id": "reads-by-a-uuid-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": ["0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e"]
+      },
+      "expect": {
+        "result": {
+          "id": "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e",
+          "title": "A better title"
+        }
+      }
+    },
+    {
+      "id": "reads-by-a-ulid-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "01K32T4Z1Y8QJ5V7N3RXC0M6WB",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": ["01K32T4Z1Y8QJ5V7N3RXC0M6WB"]
+      },
+      "expect": {
+        "result": {
+          "id": "01K32T4Z1Y8QJ5V7N3RXC0M6WB",
+          "title": "A better title"
+        }
+      }
+    },
+    {
+      "id": "reads-by-a-vlid-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": ["04ZRBAGKFTWA831ZZK7ZR1"]
+      },
+      "expect": {
+        "result": {
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
+          "title": "A better title"
+        }
+      }
+    },
+    {
+      "id": "reads-by-a-nano-id-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "V1StGXR8_Z5jdHi6B-myT",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": ["V1StGXR8_Z5jdHi6B-myT"]
+      },
+      "expect": {
+        "result": {
+          "id": "V1StGXR8_Z5jdHi6B-myT",
+          "title": "A better title"
+        }
+      }
+    },
+    {
+      "id": "reads-by-a-text-identifier-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "intro",
+          "title": "Intro"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": ["intro"]
+      },
+      "expect": {
+        "result": {
+          "id": "intro",
+          "title": "A better title"
+        }
+      }
+    },
+    {
+      "id": "reads-by-an-integer-identifier-that-create-kept-and-update-used",
+      "input": {
+        "entity": {
+          "fixture": "entity/imported-post.json"
+        },
+        "registry": {
+          "imported-post": {
+            "table": "imported_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "imported_posts": [
+            {
+              "id": 2,
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": 7,
+          "title": "Seventh"
+        },
+        "set": {
+          "title": "A better title"
+        },
+        "args": [7]
+      },
+      "expect": {
+        "result": {
+          "id": 7,
+          "title": "A better title"
+        }
+      }
+    }
+  ]
+}

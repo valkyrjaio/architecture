@@ -1,0 +1,759 @@
+{
+  "operation": "orm.sqlite.repository.repository.create",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")",
+    "record": "map: the listed properties of the record after the call"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "keeps-a-uuid-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "id": "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e"
+        }
+      }
+    },
+    {
+      "id": "keeps-a-ulid-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "id": "01K32T4Z1Y8QJ5V7N3RXC0M6WB",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "01K32T4Z1Y8QJ5V7N3RXC0M6WB",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "01K32T4Z1Y8QJ5V7N3RXC0M6WB"
+        }
+      }
+    },
+    {
+      "id": "keeps-a-vlid-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "04ZRBAGKFTWA831ZZK7ZR1",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "04ZRBAGKFTWA831ZZK7ZR1"
+        }
+      }
+    },
+    {
+      "id": "keeps-a-nano-id-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "id": "V1StGXR8_Z5jdHi6B-myT",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "V1StGXR8_Z5jdHi6B-myT",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "V1StGXR8_Z5jdHi6B-myT"
+        }
+      }
+    },
+    {
+      "id": "keeps-an-integer-identifier-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/imported-post.json"
+        },
+        "registry": {
+          "imported-post": {
+            "table": "imported_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "imported_posts": [
+            {
+              "id": 2,
+              "title": "Other"
+            }
+          ]
+        },
+        "set": {
+          "id": 7,
+          "title": "Seventh"
+        }
+      },
+      "expect": {
+        "rows": {
+          "imported_posts": [
+            {
+              "id": 2,
+              "title": "Other"
+            },
+            {
+              "id": 7,
+              "title": "Seventh"
+            }
+          ]
+        },
+        "record": {
+          "id": 7
+        }
+      }
+    },
+    {
+      "id": "writes-the-generated-identifier-onto-a-record-with-an-unset-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/draft-post.json"
+        },
+        "registry": {
+          "draft-post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "set": {
+          "title": "Seventh"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            },
+            {
+              "id": 4,
+              "title": "Seventh",
+              "status": "draft",
+              "body": null
+            }
+          ]
+        },
+        "record": {
+          "id": 4
+        }
+      }
+    },
+    {
+      "id": "writes-the-generated-identifier-onto-a-record-with-a-null-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "set": {
+          "id": null,
+          "title": "Seventh"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            },
+            {
+              "id": 4,
+              "title": "Seventh",
+              "status": "draft",
+              "body": null
+            }
+          ]
+        },
+        "record": {
+          "id": 4
+        }
+      }
+    },
+    {
+      "id": "a-zero-is-no-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "set": {
+          "id": 0,
+          "title": "Seventh"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            },
+            {
+              "id": 4,
+              "title": "Seventh",
+              "status": "draft",
+              "body": null
+            }
+          ]
+        },
+        "record": {
+          "id": 4
+        }
+      }
+    },
+    {
+      "id": "a-text-zero-is-no-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "rows": {
+          "dated_posts": []
+        },
+        "set": {
+          "id": "0",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": {
+                "isSet": true
+              },
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        },
+        "record": {
+          "id": "1",
+          "created_at": {
+            "isSet": true
+          },
+          "updated_at": {
+            "isSet": true
+          }
+        }
+      }
+    },
+    {
+      "id": "an-empty-text-is-no-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "rows": {
+          "dated_posts": []
+        },
+        "set": {
+          "id": "",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": {
+                "isSet": true
+              },
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        },
+        "record": {
+          "id": "1",
+          "created_at": {
+            "isSet": true
+          },
+          "updated_at": {
+            "isSet": true
+          }
+        }
+      }
+    },
+    {
+      "id": "keeps-an-identifier-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": []
+        },
+        "set": {
+          "id": "intro",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "intro",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "intro"
+        }
+      }
+    },
+    {
+      "id": "leaves-out-the-unstored-and-the-relationship-properties",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
+          }
+        },
+        "rows": {
+          "featured_posts": []
+        },
+        "set": {
+          "entity_id": 3,
+          "name": "Pick",
+          "editorNote": "check the date",
+          "author": {
+            "name": "Ada"
+          }
+        }
+      },
+      "expect": {
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "writes-the-generated-identifier-and-both-dates-onto-the-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "rows": {
+          "dated_posts": []
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": {
+                "isSet": true
+              },
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        },
+        "record": {
+          "id": "1",
+          "created_at": {
+            "isSet": true
+          },
+          "updated_at": {
+            "isSet": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a-dated-entity-whose-registration-has-no-dates-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "dated_posts": []
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "an-identifier-that-another-row-has-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "set": {
+          "id": 2,
+          "title": "Seventh"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "a-dated-entity-with-no-registration-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {},
+        "rows": {
+          "dated_posts": []
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

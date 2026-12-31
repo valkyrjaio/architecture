@@ -1,0 +1,171 @@
+{
+  "operation": "orm.sqlite.repository.repository.all",
+  "returns": {
+    "result": "list<map>: each record, by its stored properties (see VECTORS.md, \"A repository\")"
+  },
+  "cases": [
+    {
+      "id": "reads-every-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": []
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
+          },
+          {
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "reads-a-record-that-a-soft-deletion-marked",
+      "input": {
+        "entity": {
+          "fixture": "entity/soft-delete-post.json"
+        },
+        "registry": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": "2026-01-01 00:00:00"
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "args": []
+      },
+      "expect": {
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "deleted_at": "2026-01-01 00:00:00"
+          },
+          {
+            "id": 2,
+            "title": "Second",
+            "deleted_at": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-table-with-no-row-gives-no-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": []
+        },
+        "args": []
+      },
+      "expect": {
+        "result": []
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {},
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": []
+      },
+      "fails": true
+    }
+  ]
+}

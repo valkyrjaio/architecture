@@ -1,0 +1,203 @@
+{
+  "operation": "orm.mysql.repository.repository.force-delete",
+  "adapter": "mysql",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")"
+  },
+  "cases": [
+    {
+      "id": "removes-a-plain-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "removes-a-soft-delete-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/soft-delete-post.json"
+        },
+        "registry": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "deleted_at": null
+        }
+      },
+      "expect": {
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "matches-on-the-registered-identifier-field",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
+          }
+        },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
+        "read": {
+          "entity_id": 3,
+          "name": "Pick"
+        }
+      },
+      "expect": {
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "an-unset-identifier-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

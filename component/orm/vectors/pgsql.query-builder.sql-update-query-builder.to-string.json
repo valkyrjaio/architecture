@@ -1,5 +1,6 @@
 {
-  "operation": "orm.query-builder.sql-update-query-builder.to-string",
+  "operation": "orm.pgsql.query-builder.sql-update-query-builder.to-string",
+  "adapter": "pgsql",
   "returns": {
     "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
   },
