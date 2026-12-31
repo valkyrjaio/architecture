@@ -23,13 +23,14 @@ gives the spelling for every other language.
 Do not mark a concrete class `final`. These kinds are closed, and
 [`STRUCTURE.md`](STRUCTURE.md) marks each one:
 
+- an enum
 - a constant holder
 - a security class
 - a test class and a test fixture
 
-A type that the language can only write as closed is closed too. A Java record
-and a Kotlin data class are the two cases. An application replaces such a type
-with its own implementation of the contract.
+A type that the language can only write as closed is closed too, such as a Java
+record or a Kotlin data class. An application replaces such a type with its own
+implementation of the contract.
 
 ## Which steps become a method
 
@@ -144,8 +145,10 @@ property again. Java then holds two fields, and the base class still reads its
 own.
 
 Warning: a step that a constructor calls must not read a property that the
-subclass declares. Outside PHP, the constructor of the base class runs before
-the subclass sets that property.
+subclass sets. In Java, Kotlin and TypeScript, the constructor of the base class
+always runs before the subclass sets that property. In PHP and Python it runs
+first too, unless the subclass sets the property before it calls the base
+constructor.
 
 ## Static methods
 
@@ -192,6 +195,9 @@ method.
 | Length                | 25    | lines of code in the body, without blank lines and comments |
 | Cyclomatic complexity | 10    | the method itself, plus one for each branch and each loop   |
 
+The linter of the port decides what counts as a branch, because each linter
+counts a different set of operators.
+
 Divide a method that is over a limit into steps. Do not join two statements on
 one line to pass the check.
 
@@ -212,11 +218,12 @@ Configure the linter of the port to fail at each limit:
 
 Five of these tools need care:
 
-- **PHP CodeSniffer** reports complexity as a warning up to
-  `absoluteComplexity`, and the gate hides warnings. Set `complexity` and
-  `absoluteComplexity` to 10.
+- **PHP CodeSniffer** allows 20 lines by default. Set `maxLinesLength` to 25. It
+  reports complexity as a warning up to `absoluteComplexity`, and the gate hides
+  warnings. Set `complexity` and `absoluteComplexity` to 10.
 - **ESLint** counts the signature and the closing brace. Set `max` to 27, and
-  set `skipBlankLines` and `skipComments`.
+  set `skipBlankLines` and `skipComments`. A signature on several lines makes the
+  check stricter. Set `complexity` to 10, because its default is 20.
 - **`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set
   `ignore-comments`.
 - **Ruff** counts statements, not lines. Set `max-statements` to 25, and
@@ -264,8 +271,9 @@ new OrdersApp().run(new Config());
 ### Kotlin
 
 A Kotlin class and its methods are closed until each one says `open`. Write
-`open` on the class and on every step. A companion object holds no overridable
-step.
+`open` on the class and on every step. A method marked `override` is the
+exception: it stays open until it says `final`. A companion object holds no
+overridable step.
 
 ```kotlin
 // Right — the class and the step are both open.
@@ -293,8 +301,8 @@ process.nextTick(() => OrdersApp.run(config));
 ### Python
 
 Python has no access modifier. One leading underscore means `protected`, by
-convention. Two leading underscores mean `private`. Python renames that method
-for each class, so an override with the same name never runs.
+convention. Two leading underscores mean `private`. Python adds the name of the
+class to that method, so an override in a class with another name never runs.
 
 A static step is a `@classmethod`, because a `@staticmethod` receives no class.
 
@@ -360,6 +368,6 @@ never runs. Test each override through the public method that uses the step.
 Warning: call `SetSelf` in the constructor only. A later call is a data race
 when goroutines share the struct.
 
-Only a service has a steps contract. A `with` method copies the struct, and the
-copy still holds the `self` of the original. An application replaces a data
-object with its own implementation of the contract.
+Only a service and an entry point have a steps contract. A `with` method copies
+the struct, and the copy still holds the `self` of the original. An application
+replaces a data object with its own implementation of the contract.

@@ -210,3 +210,7 @@ class OrdersApp extends PullApp {
     }
 }
 ```
+
+The example shows static steps. A port whose entry points hold instance steps
+drops `static`
+([Extending an entry point](../../application/README.md#extending-an-entry-point)).

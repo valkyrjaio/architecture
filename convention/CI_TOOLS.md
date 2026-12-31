@@ -42,6 +42,9 @@ every alternative below is measured against.
 
 ## Role Categories
 
+[`EXTENSIBILITY.md`](EXTENSIBILITY.md#length-and-complexity) states the limits on the length and the complexity of a method,
+and the linter setting for each one.
+
 | Role                         | Description                                                                              |
 | ---------------------------- | ---------------------------------------------------------------------------------------- |
 | **Architecture enforcement** | Validates structural rules — dependency direction, layer boundaries, package constraints |
@@ -56,14 +59,15 @@ every alternative below is measured against.
 
 ## PHP
 
-| Tool         | Role                       | Notes                                                            |
-| ------------ | -------------------------- | ---------------------------------------------------------------- |
-| PHPArkitect  | Architecture enforcement   | Enforces layer boundaries, dependency direction, naming rules    |
-| PHPStan      | Static analysis            | Type inference, null safety, dead code, level 0–9 strictness     |
-| Psalm        | Static analysis + security | Type safety, taint analysis for security vulnerabilities         |
-| PHP-CS-Fixer | Formatting                 | Enforces PSR-12 and custom rules, auto-fixes                     |
-| Rector       | Automated migration        | PHP version upgrades, deprecation removal, automated refactoring |
-| PHPUnit      | Testing                    | Standard PHP test runner                                         |
+| Tool            | Role                       | Notes                                                            |
+| --------------- | -------------------------- | ---------------------------------------------------------------- |
+| PHPArkitect     | Architecture enforcement   | Enforces layer boundaries, dependency direction, naming rules    |
+| PHPStan         | Static analysis            | Type inference, null safety, dead code, level 0–9 strictness     |
+| Psalm           | Static analysis + security | Type safety, taint analysis for security vulnerabilities         |
+| PHP-CS-Fixer    | Formatting                 | Enforces PSR-12 and custom rules, auto-fixes                     |
+| PHP CodeSniffer | Static analysis            | Code standards, and the limits on a method                       |
+| Rector          | Automated migration        | PHP version upgrades, deprecation removal, automated refactoring |
+| PHPUnit         | Testing                    | Standard PHP test runner                                         |
 
 PHP has the most complete toolchain of all five languages. PHPStan and Psalm overlap but complement — PHPStan is
 stronger on type inference, Psalm is stronger on security taint analysis.
@@ -124,6 +128,15 @@ linters:
     - misspell
     - gofmt
     - goimports
+    - funlen
+    - cyclop
+  settings:
+    funlen:
+      lines: 25
+      statements: -1
+      ignore-comments: true
+    cyclop:
+      max-complexity: 10
 ```
 
 ---
@@ -152,8 +165,14 @@ type correctness. Both are required.
 ```toml
 # pyproject.toml — recommended baseline
 [tool.ruff]
-select = ["E", "F", "I", "N", "B", "S", "UP", "RUF"]
+select = ["E", "F", "I", "N", "B", "S", "UP", "RUF", "PLR0915", "C901"]
 line-length = 120
+
+[tool.ruff.lint.pylint]
+max-statements = 25
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 [tool.mypy]
 strict = true
@@ -229,7 +248,7 @@ are needed.
 ## Per-Language Toolchain Summary
 
 ```
-PHP         — PHPArkitect + PHPStan + Psalm + PHP-CS-Fixer + Rector + PHPUnit
+PHP         — PHPArkitect + PHPStan + Psalm + PHP CodeSniffer + PHP-CS-Fixer + Rector + PHPUnit
 Java        — ArchUnit + ErrorProne/NullAway + SpotBugs/FindSecBugs + Spotless + OpenRewrite + JUnit 5
 Go          — golangci-lint (all-in-one) + go test + gofmt
 Python      — import-linter + Ruff + mypy + Bandit + pytest
