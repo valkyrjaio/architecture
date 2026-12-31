@@ -69,21 +69,14 @@ definition every later port inherits. Take these steps in order:
 
 ## The ports
 
-| #   | Language       | Status                          | Build tool                           |
-| --- | -------------- | ------------------------------- | ------------------------------------ |
-| 1   | **PHP**        | Production — most complete port | `valkyrja/sindri`                    |
-| 2   | **Java**       | In progress                     | `io.valkyrja:sindri`                 |
-| 3   | **Go**         | Proof of concept                | `github.com/valkyrjaio/sindri-go/vN` |
-| 4   | **Python**     | Planned                         | `valkyrja-sindri`                    |
-| 5   | **TypeScript** | In progress                     | `@valkyrjaio/sindri`                 |
+[`PORTS.md`](convention/PORTS.md) lists the ports, with the priority and the status
+of each one. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
+names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
 `component/` and `convention/`, which is what keeps the ports from drifting
-apart: one description of the framework, and five implementations of it. A port
+apart: one description of the framework, and one implementation of it per port. A port
 being the most complete does not make it the authority.
-
-Future languages under consideration: Kotlin (nearly free from Java), Scala,
-Rust, Ruby.
 
 ## Components
 

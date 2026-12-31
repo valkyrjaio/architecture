@@ -116,9 +116,12 @@ canon. Create the folder with:
   (tool list, isolation, run commands) → _CI gate_ → _language-specific notes_.
 - **`PORT_PARITY.md`** — the baseline the port reaches, in `convention/`.
 
-Then **update the shared docs** so the language is discoverable: add the language
-row + doc links to the top-level `README.md` and [`AGENTS.md`](../AGENTS.md) tables,
-and add its characteristics to [`PORTS.md`](PORTS.md).
+Then **update the shared docs** so the language is discoverable:
+
+- Add the language row and its characteristics to [`PORTS.md`](PORTS.md).
+- Add its package names to [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md).
+- Add its doc link to the language lists in the top-level `README.md` and
+  [`AGENTS.md`](../AGENTS.md).
 
 > **Keep the docs internally consistent.** Names drift over time and per-language
 > docs fall behind. When you add a language, reconcile stale names and broken
@@ -447,7 +450,8 @@ fixtures.
 **Phase 1 — architecture docs**
 
 - [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
-- [ ] Update top-level `README.md`, `AGENTS.md`, `PORTS.md` tables
+- [ ] Update the table in `PORTS.md`, and the names in `PACKAGE_NAMING.md`
+- [ ] Add the doc link to the language lists in `README.md` and `AGENTS.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement
 
 **Phase 2 — template repo**

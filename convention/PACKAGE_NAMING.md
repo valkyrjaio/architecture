@@ -77,26 +77,28 @@ it, and the name was already gone.
 
 ### The names in use
 
-| Repository                 | Package                      |
-| -------------------------- | ---------------------------- |
-| `valkyrja-php`             | `valkyrja/valkyrja`          |
-| `valkyrja-java`            | `io.valkyrja:valkyrja`       |
-| `valkyrja-ts`              | `@valkyrjaio/valkyrja`       |
-| `sindri-php`               | `valkyrja/sindri`            |
-| `sindri-java`              | `io.valkyrja:sindri`         |
-| `sindri-ts`                | `@valkyrjaio/sindri`         |
-| `sindri-python`            | `valkyrja-sindri`            |
-| `valkyrja-starter-app-php` | `valkyrja/application`       |
-| `valkyrja-starter-app-ts`  | `@valkyrjaio/application`    |
-| `ci-phparkitect-php`       | `valkyrja/ci-phparkitect`    |
-| `ci-phpcodesniffer-php`    | `valkyrja/ci-phpcodesniffer` |
-| `ci-phpcsfixer-php`        | `valkyrja/ci-phpcsfixer`     |
-| `ci-phpstan-php`           | `valkyrja/ci-phpstan`        |
-| `ci-phpunit-php`           | `valkyrja/ci-phpunit`        |
-| `ci-psalm-php`             | `valkyrja/ci-psalm`          |
-| `ci-rector-php`            | `valkyrja/ci-rector`         |
-| `ci-spotless-java`         | `io.valkyrja:ci-spotless`    |
-| `ci-ruff-python`           | `valkyrja-ci-ruff`           |
+| Repository                 | Package                                |
+| -------------------------- | -------------------------------------- |
+| `valkyrja-php`             | `valkyrja/valkyrja`                    |
+| `valkyrja-java`            | `io.valkyrja:valkyrja`                 |
+| `valkyrja-ts`              | `@valkyrjaio/valkyrja`                 |
+| `valkyrja-go`              | `github.com/valkyrjaio/valkyrja-go/vN` |
+| `sindri-php`               | `valkyrja/sindri`                      |
+| `sindri-java`              | `io.valkyrja:sindri`                   |
+| `sindri-ts`                | `@valkyrjaio/sindri`                   |
+| `sindri-go`                | `github.com/valkyrjaio/sindri-go/vN`   |
+| `sindri-python`            | `valkyrja-sindri`                      |
+| `valkyrja-starter-app-php` | `valkyrja/application`                 |
+| `valkyrja-starter-app-ts`  | `@valkyrjaio/application`              |
+| `ci-phparkitect-php`       | `valkyrja/ci-phparkitect`              |
+| `ci-phpcodesniffer-php`    | `valkyrja/ci-phpcodesniffer`           |
+| `ci-phpcsfixer-php`        | `valkyrja/ci-phpcsfixer`               |
+| `ci-phpstan-php`           | `valkyrja/ci-phpstan`                  |
+| `ci-phpunit-php`           | `valkyrja/ci-phpunit`                  |
+| `ci-psalm-php`             | `valkyrja/ci-psalm`                    |
+| `ci-rector-php`            | `valkyrja/ci-rector`                   |
+| `ci-spotless-java`         | `io.valkyrja:ci-spotless`              |
+| `ci-ruff-python`           | `valkyrja-ci-ruff`                     |
 
 A starter application publishes as `application`, not `valkyrja-starter-app`.
 The repository name records that the application is a starting point, and the
