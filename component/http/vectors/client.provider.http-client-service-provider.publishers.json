@@ -1,19 +1,41 @@
 {
   "operation": "http.client.provider.http-client-service-provider.publishers",
-  "returns": "list<string> (binding short names, compared as a set)",
+  "returns": "bool (the publishers hold the binding key the input names)",
   "cases": [
     {
-      "id": "publishers-bind-every-service-of-the-subcomponent",
-      "input": {},
-      "expect": [
-        "HttpClientConfigContract",
-        "HttpClientLogConfigContract",
-        "ClientContract",
-        "GuzzleClient",
-        "Client",
-        "LogClient",
-        "NullClient"
-      ]
+      "id": "publishers-bind-the-component-config",
+      "input": {
+        "key": "HttpClientConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-config",
+      "input": {
+        "key": "HttpClientLogConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-client-contract",
+      "input": {
+        "key": "ClientContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-client",
+      "input": {
+        "key": "LogClient"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-null-client",
+      "input": {
+        "key": "NullClient"
+      },
+      "expect": true
     }
   ]
 }

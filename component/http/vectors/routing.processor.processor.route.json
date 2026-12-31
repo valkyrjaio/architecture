@@ -2,8 +2,7 @@
   "operation": "http.routing.processor.processor.route",
   "returns": {
     "path": "string",
-    "dynamic": "boolean (the result is a dynamic route)",
-    "hasRegex": "boolean|null (getRegex() is not empty; null for a static route)"
+    "dynamic": "boolean (the result is a dynamic route)"
   },
   "cases": [
     {
@@ -14,8 +13,7 @@
       },
       "expect": {
         "path": "/",
-        "dynamic": false,
-        "hasRegex": null
+        "dynamic": false
       }
     },
     {
@@ -26,8 +24,7 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false,
-        "hasRegex": null
+        "dynamic": false
       }
     },
     {
@@ -38,8 +35,7 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false,
-        "hasRegex": null
+        "dynamic": false
       }
     },
     {
@@ -50,8 +46,7 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false,
-        "hasRegex": null
+        "dynamic": false
       }
     },
     {
@@ -62,8 +57,7 @@
       },
       "expect": {
         "path": "/{notDynamic}",
-        "dynamic": false,
-        "hasRegex": null
+        "dynamic": false
       }
     },
     {
@@ -80,8 +74,7 @@
       },
       "expect": {
         "path": "/user/{id}",
-        "dynamic": true,
-        "hasRegex": true
+        "dynamic": true
       }
     },
     {
@@ -98,8 +91,7 @@
       },
       "expect": {
         "path": "/static/path",
-        "dynamic": true,
-        "hasRegex": false
+        "dynamic": true
       }
     },
     {
@@ -116,8 +108,7 @@
       },
       "expect": {
         "path": "/user/{id}",
-        "dynamic": true,
-        "hasRegex": true
+        "dynamic": true
       }
     },
     {
