@@ -255,8 +255,19 @@ posts.create(post)
 id = post.id
 ```
 
-`create` reads that identifier through the manager's `lastInsertId`, and it
-writes the value onto the record.
+When the entity has no identifier, `create` reads the new one through the manager's
+`lastInsertId`, and it writes the value onto the record. An identifier that the
+application set stays as it is, and `create` does not call `lastInsertId`.
+
+```text
+tag = new Tag()
+tag.id = "release-notes"
+
+tags.create(tag)
+
+// Still "release-notes".
+id = tag.id
+```
 
 ### `delete` marks, `forceDelete` removes
 

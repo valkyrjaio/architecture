@@ -39,6 +39,99 @@
       }
     },
     {
+      "id": "keeps-an-identifier-that-the-application-set",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": []
+        },
+        "set": {
+          "id": "intro",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "intro",
+              "title": "Intro"
+            }
+          ]
+        },
+        "record": {
+          "id": "intro"
+        }
+      }
+    },
+    {
+      "id": "keeps-a-number-that-the-application-set-as-the-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": [
+              "author"
+            ],
+            "unstored": [
+              "editorNote"
+            ]
+          }
+        },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
+        "set": {
+          "entity_id": 9,
+          "name": "Pick"
+        }
+      },
+      "expect": {
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            },
+            {
+              "entity_id": 9,
+              "name": "Pick"
+            }
+          ]
+        },
+        "record": {
+          "entity_id": 9
+        }
+      }
+    },
+    {
       "id": "leaves-out-the-unstored-and-the-relationship-properties",
       "input": {
         "entity": {
