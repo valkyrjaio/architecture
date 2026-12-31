@@ -1,0 +1,15 @@
+{
+  "operation": "auth.data.retrieval.retrieval-by-id.get-retrieval-fields",
+  "returns": "map<string, string|int>: getRetrievalFields(User), with each field name replaced by its logical field (id, username, resetToken)",
+  "cases": [
+    {
+      "id": "a-string-id-gives-the-id-field",
+      "input": {
+        "id": "user-uuid-123"
+      },
+      "expect": {
+        "id": "user-uuid-123"
+      }
+    }
+  ]
+}

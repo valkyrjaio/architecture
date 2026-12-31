@@ -1,0 +1,78 @@
+{
+  "operation": "auth.data.authenticated-users.add",
+  "returns": {
+    "hasCurrent": "bool",
+    "current": "string|int|null: getCurrent(), null when hasCurrent() is false",
+    "isImpersonating": "bool",
+    "impersonated": "string|int|null: getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: all(), a set in any order"
+  },
+  "cases": [
+    {
+      "id": "adds-the-id-without-making-it-current",
+      "input": {
+        "steps": [
+          {
+            "call": "add",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1"]
+      }
+    },
+    {
+      "id": "keeps-every-added-id",
+      "input": {
+        "steps": [
+          {
+            "call": "add",
+            "args": ["user-1"]
+          },
+          {
+            "call": "add",
+            "args": ["user-2"]
+          },
+          {
+            "call": "add",
+            "args": ["user-3"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1", "user-2", "user-3"]
+      }
+    },
+    {
+      "id": "an-id-added-twice-is-in-the-set-once",
+      "input": {
+        "steps": [
+          {
+            "call": "add",
+            "args": ["user-1"]
+          },
+          {
+            "call": "add",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1"]
+      }
+    }
+  ]
+}

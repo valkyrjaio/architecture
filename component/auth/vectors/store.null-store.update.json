@@ -1,0 +1,17 @@
+{
+  "operation": "auth.store.null-store.update",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "an-update-fails-and-does-not-report-success",
+      "input": {
+        "user": {
+          "id": "u1",
+          "username": "alice",
+          "passwordHashOf": "secret"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

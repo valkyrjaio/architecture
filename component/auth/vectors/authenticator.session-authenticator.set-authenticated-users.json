@@ -1,0 +1,140 @@
+{
+  "operation": "auth.authenticator.session-authenticator.set-authenticated-users",
+  "compare": "subset",
+  "returns": {
+    "isAuthenticated": "bool",
+    "current": "string|int|null: getAuthenticatedUsers().getCurrent(), null when hasCurrent() is false",
+    "impersonated": "string|int|null: getAuthenticatedUsers().getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: getAuthenticatedUsers().all(), a set in any order",
+    "authenticated": "string|null: getAuthenticated().getUsernameValue(), null when hasCurrent() is false",
+    "impersonatedUser": "string|null: getImpersonated().getUsernameValue(), null when isImpersonating() is false",
+    "sessionHoldsTheSet": "bool: the session has the item that the session item id names",
+    "result": "the result of the last step: a user gives its username, a bool stays a bool, and any other result gives null"
+  },
+  "cases": [
+    {
+      "id": "replaces-the-set",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setAuthenticatedUsers",
+            "args": [
+              {
+                "currentId": "u1",
+                "users": ["u1"]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": true,
+        "current": "u1",
+        "impersonated": null,
+        "all": ["u1"],
+        "authenticated": "alice",
+        "result": null
+      }
+    },
+    {
+      "id": "an-empty-set-signs-everyone-out",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          },
+          {
+            "call": "setAuthenticatedUsers",
+            "args": [{}]
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": false,
+        "current": null,
+        "all": [],
+        "authenticated": null
+      }
+    },
+    {
+      "id": "keeps-the-set-in-the-session",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setAuthenticatedUsers",
+            "args": [
+              {
+                "currentId": "u1",
+                "users": ["u1"]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "sessionHoldsTheSet": true
+      }
+    },
+    {
+      "id": "a-new-authenticator-reads-the-set-that-was-set",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setAuthenticatedUsers",
+            "args": [
+              {
+                "currentId": "u1",
+                "users": ["u1"]
+              }
+            ]
+          },
+          {
+            "call": "reload"
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": true,
+        "current": "u1",
+        "all": ["u1"]
+      }
+    }
+  ]
+}

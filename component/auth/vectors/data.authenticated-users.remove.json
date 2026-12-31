@@ -1,0 +1,51 @@
+{
+  "operation": "auth.data.authenticated-users.remove",
+  "returns": {
+    "hasCurrent": "bool",
+    "current": "string|int|null: getCurrent(), null when hasCurrent() is false",
+    "isImpersonating": "bool",
+    "impersonated": "string|int|null: getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: all(), a set in any order"
+  },
+  "cases": [
+    {
+      "id": "takes-the-id-out-of-the-set",
+      "input": {
+        "users": ["user-1", "user-2"],
+        "steps": [
+          {
+            "call": "remove",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": false,
+        "current": null,
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-2"]
+      }
+    },
+    {
+      "id": "an-unknown-id-changes-nothing",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"],
+        "steps": [
+          {
+            "call": "remove",
+            "args": ["unknown-user"]
+          }
+        ]
+      },
+      "expect": {
+        "hasCurrent": true,
+        "current": "user-1",
+        "isImpersonating": false,
+        "impersonated": null,
+        "all": ["user-1"]
+      }
+    }
+  ]
+}

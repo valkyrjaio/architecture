@@ -1,0 +1,214 @@
+{
+  "operation": "auth.store.in-memory-store.update",
+  "returns": "list: the result of each step. create, update and changeRetrieved give null, hasRetrievable gives a bool, and retrieve gives the username of the user",
+  "cases": [
+    {
+      "id": "an-update-writes-the-changed-field",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": [
+              {
+                "user": {
+                  "id": "u1",
+                  "username": "alice",
+                  "passwordHashOf": "secret"
+                },
+                "changes": {
+                  "resetToken": "token-1"
+                }
+              }
+            ]
+          },
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "reset-token",
+                "resetToken": "token-1"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [null, "alice"]
+    },
+    {
+      "id": "an-update-of-a-user-that-is-not-the-first-in-the-store-writes-the-changed-field",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          },
+          {
+            "id": "u2",
+            "username": "bob",
+            "passwordHashOf": "hunter2"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": [
+              {
+                "user": {
+                  "id": "u2",
+                  "username": "bob",
+                  "passwordHashOf": "hunter2"
+                },
+                "changes": {
+                  "resetToken": "token-2"
+                }
+              }
+            ]
+          },
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "reset-token",
+                "resetToken": "token-2"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [null, "bob"]
+    },
+    {
+      "id": "an-update-of-a-user-that-is-not-stored-fails",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": [
+              {
+                "user": {
+                  "id": "u9",
+                  "username": "bad-username",
+                  "passwordHashOf": "secret"
+                },
+                "changes": {
+                  "resetToken": "token-9"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "an-update-keeps-a-field-that-another-update-changed",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": [
+              {
+                "user": {
+                  "id": "u1",
+                  "username": "alice",
+                  "passwordHashOf": "secret"
+                },
+                "changes": {
+                  "resetToken": "token-1"
+                }
+              }
+            ]
+          },
+          {
+            "call": "update",
+            "args": [
+              {
+                "user": {
+                  "id": "u1",
+                  "username": "alice",
+                  "passwordHashOf": "secret"
+                },
+                "changes": {
+                  "username": "alicia"
+                }
+              }
+            ]
+          },
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "reset-token",
+                "resetToken": "token-1"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [null, null, "alicia"]
+    },
+    {
+      "id": "a-change-to-a-retrieved-user-does-not-reach-the-store-without-an-update",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "username",
+                "username": "alice"
+              }
+            ]
+          },
+          {
+            "call": "changeRetrieved",
+            "args": [
+              {
+                "resetToken": "token-1"
+              }
+            ]
+          },
+          {
+            "call": "hasRetrievable",
+            "args": [
+              {
+                "by": "reset-token",
+                "resetToken": "token-1"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": ["alice", null, false]
+    }
+  ]
+}

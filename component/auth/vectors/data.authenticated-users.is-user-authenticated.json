@@ -1,0 +1,66 @@
+{
+  "operation": "auth.data.authenticated-users.is-user-authenticated",
+  "returns": "bool, or a list with one result for each step. See VECTORS.md, The authenticated set",
+  "cases": [
+    {
+      "id": "the-current-id-is-authenticated",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"],
+        "id": "user-1"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-impersonated-id-is-authenticated",
+      "input": {
+        "currentId": "user-1",
+        "impersonatedId": "user-2",
+        "users": ["user-1", "user-2"],
+        "id": "user-2"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-id-in-the-set-is-authenticated",
+      "input": {
+        "users": ["user-1", "user-2"],
+        "id": "user-2"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-unknown-id-is-not-authenticated",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"],
+        "id": "unknown-user"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-set-authenticates-nobody",
+      "input": {
+        "id": "user-1"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-removed-id-is-not-authenticated",
+      "input": {
+        "users": ["user-1", "user-2"],
+        "steps": [
+          {
+            "call": "remove",
+            "args": ["user-1"]
+          },
+          {
+            "call": "isUserAuthenticated",
+            "args": ["user-1"]
+          }
+        ]
+      },
+      "expect": [null, false]
+    }
+  ]
+}

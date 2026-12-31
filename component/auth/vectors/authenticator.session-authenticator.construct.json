@@ -1,0 +1,106 @@
+{
+  "operation": "auth.authenticator.session-authenticator.construct",
+  "compare": "subset",
+  "returns": {
+    "isAuthenticated": "bool",
+    "current": "string|int|null: getAuthenticatedUsers().getCurrent(), null when hasCurrent() is false",
+    "impersonated": "string|int|null: getAuthenticatedUsers().getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: getAuthenticatedUsers().all(), a set in any order",
+    "authenticated": "string|null: getAuthenticated().getUsernameValue(), null when hasCurrent() is false",
+    "impersonatedUser": "string|null: getImpersonated().getUsernameValue(), null when isImpersonating() is false",
+    "sessionHoldsTheSet": "bool: the session has the item that the session item id names",
+    "result": "the result of the last step: a user gives its username, a bool stays a bool, and any other result gives null"
+  },
+  "cases": [
+    {
+      "id": "an-empty-session-gives-an-empty-set",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": false,
+        "current": null,
+        "impersonated": null,
+        "all": []
+      }
+    },
+    {
+      "id": "a-new-authenticator-reads-the-set-that-an-earlier-authenticator-kept-in-the-session",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          },
+          {
+            "call": "reload"
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": true,
+        "current": "u1",
+        "all": ["u1"],
+        "authenticated": "alice"
+      }
+    },
+    {
+      "id": "a-new-authenticator-reads-the-set-under-the-configured-session-item-id",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "config": {
+          "sessionItemId": "orders.auth.users"
+        },
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          },
+          {
+            "call": "reload"
+          }
+        ]
+      },
+      "expect": {
+        "isAuthenticated": true,
+        "current": "u1",
+        "sessionHoldsTheSet": true
+      }
+    }
+  ]
+}

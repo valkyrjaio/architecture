@@ -1,0 +1,349 @@
+{
+  "operation": "auth.authenticator.session-authenticator.authenticate",
+  "compare": "subset",
+  "returns": {
+    "isAuthenticated": "bool",
+    "current": "string|int|null: getAuthenticatedUsers().getCurrent(), null when hasCurrent() is false",
+    "impersonated": "string|int|null: getAuthenticatedUsers().getImpersonated(), null when isImpersonating() is false",
+    "all": "list<string|int>: getAuthenticatedUsers().all(), a set in any order",
+    "authenticated": "string|null: getAuthenticated().getUsernameValue(), null when hasCurrent() is false",
+    "impersonatedUser": "string|null: getImpersonated().getUsernameValue(), null when isImpersonating() is false",
+    "sessionHoldsTheSet": "bool: the session has the item that the session item id names",
+    "result": "the result of the last step: a user gives its username, a bool stays a bool, and any other result gives null"
+  },
+  "cases": [
+    {
+      "id": "the-correct-password-authenticates-the-user",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "alice",
+        "isAuthenticated": true,
+        "current": "u1",
+        "impersonated": null,
+        "all": ["u1"],
+        "authenticated": "alice"
+      }
+    },
+    {
+      "id": "authentication-keeps-the-set-in-the-session",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "sessionHoldsTheSet": true
+      }
+    },
+    {
+      "id": "a-retrieval-by-id-authenticates-the-user",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "id",
+                  "id": "u1"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "alice",
+        "current": "u1"
+      }
+    },
+    {
+      "id": "a-user-that-is-not-the-first-in-the-store-authenticates",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          },
+          {
+            "id": "u2",
+            "username": "bob",
+            "passwordHashOf": "hunter2"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "bob"
+                },
+                "password": "hunter2"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "bob",
+        "isAuthenticated": true,
+        "current": "u2",
+        "all": ["u2"]
+      }
+    },
+    {
+      "id": "an-unknown-user-fails",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "mallory"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-wrong-password-fails",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "wrong"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "the-password-check-is-case-sensitive",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "Secret"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "an-empty-store-fails",
+      "input": {
+        "users": [],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "an-attempt-with-no-password-and-no-code-throws",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "AuthMissingPasswordOrCodeException"
+    },
+    {
+      "id": "an-attempt-with-no-password-and-no-code-throws-on-an-empty-store",
+      "input": {
+        "users": [],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "throws": "AuthMissingPasswordOrCodeException"
+    },
+    {
+      "id": "a-code-for-a-user-type-with-no-code-support-fails",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "code": "7K3M9QXA"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-code-for-a-user-type-with-no-code-support-fails-when-the-password-matches",
+      "input": {
+        "users": [
+          {
+            "id": "u1",
+            "username": "alice",
+            "passwordHashOf": "secret"
+          }
+        ],
+        "steps": [
+          {
+            "call": "authenticate",
+            "args": [
+              {
+                "retrieval": {
+                  "by": "username",
+                  "username": "alice"
+                },
+                "password": "secret",
+                "code": "7K3M9QXA"
+              }
+            ]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

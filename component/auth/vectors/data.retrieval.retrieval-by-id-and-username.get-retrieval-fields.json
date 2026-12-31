@@ -1,0 +1,17 @@
+{
+  "operation": "auth.data.retrieval.retrieval-by-id-and-username.get-retrieval-fields",
+  "returns": "map<string, string|int>: getRetrievalFields(User), with each field name replaced by its logical field (id, username, resetToken)",
+  "cases": [
+    {
+      "id": "gives-the-id-and-the-username-fields",
+      "input": {
+        "id": "user-1",
+        "username": "alice"
+      },
+      "expect": {
+        "id": "user-1",
+        "username": "alice"
+      }
+    }
+  ]
+}

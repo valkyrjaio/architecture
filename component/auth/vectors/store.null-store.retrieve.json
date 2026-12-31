@@ -1,0 +1,19 @@
+{
+  "operation": "auth.store.null-store.retrieve",
+  "returns": {
+    "id": "string|int: getIdValue()",
+    "username": "string: getUsernameValue()"
+  },
+  "cases": [
+    {
+      "id": "every-retrieval-throws",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "throws": "AuthInvalidRetrievableUserException"
+    }
+  ]
+}

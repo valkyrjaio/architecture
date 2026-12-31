@@ -1,0 +1,21 @@
+{
+  "operation": "auth.entity.user.get-username-value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "returns-the-username",
+      "input": {
+        "id": "u1",
+        "username": "alice"
+      },
+      "expect": "alice"
+    },
+    {
+      "id": "a-user-with-no-username-fails",
+      "input": {
+        "id": "u1"
+      },
+      "fails": true
+    }
+  ]
+}

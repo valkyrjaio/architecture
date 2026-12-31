@@ -1,0 +1,81 @@
+{
+  "operation": "auth.store.in-memory-store.create",
+  "returns": "list: the result of each step. create and update give null, hasRetrievable gives a bool, and retrieve gives the username of the user",
+  "cases": [
+    {
+      "id": "a-created-user-is-retrievable",
+      "input": {
+        "users": [],
+        "steps": [
+          {
+            "call": "create",
+            "args": [
+              {
+                "id": "u1",
+                "username": "alice",
+                "passwordHashOf": "secret"
+              }
+            ]
+          },
+          {
+            "call": "hasRetrievable",
+            "args": [
+              {
+                "by": "username",
+                "username": "alice"
+              }
+            ]
+          },
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "username",
+                "username": "alice"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [null, true, "alice"]
+    },
+    {
+      "id": "a-second-created-user-is-retrievable",
+      "input": {
+        "users": [],
+        "steps": [
+          {
+            "call": "create",
+            "args": [
+              {
+                "id": "u1",
+                "username": "alice",
+                "passwordHashOf": "secret"
+              }
+            ]
+          },
+          {
+            "call": "create",
+            "args": [
+              {
+                "id": "u2",
+                "username": "bob",
+                "passwordHashOf": "hunter2"
+              }
+            ]
+          },
+          {
+            "call": "retrieve",
+            "args": [
+              {
+                "by": "username",
+                "username": "bob"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [null, null, "bob"]
+    }
+  ]
+}

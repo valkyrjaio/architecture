@@ -1,0 +1,21 @@
+{
+  "operation": "auth.data.authenticated-users.get-current",
+  "returns": "string|int",
+  "cases": [
+    {
+      "id": "returns-the-current-id",
+      "input": {
+        "currentId": "user-1",
+        "users": ["user-1"]
+      },
+      "expect": "user-1"
+    },
+    {
+      "id": "no-current-id-fails",
+      "input": {
+        "users": ["user-1"]
+      },
+      "fails": true
+    }
+  ]
+}

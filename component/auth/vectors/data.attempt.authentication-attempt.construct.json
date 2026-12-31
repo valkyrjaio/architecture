@@ -1,0 +1,78 @@
+{
+  "operation": "auth.data.attempt.authentication-attempt.construct",
+  "returns": {
+    "retrieval": "map<string, string|int>: getRetrieval().getRetrievalFields(User), keyed by logical field",
+    "password": "string",
+    "code": "string"
+  },
+  "cases": [
+    {
+      "id": "holds-the-retrieval-and-the-password",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        },
+        "password": "secret"
+      },
+      "expect": {
+        "retrieval": {
+          "username": "alice"
+        },
+        "password": "secret",
+        "code": ""
+      }
+    },
+    {
+      "id": "holds-the-retrieval-and-the-code",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        },
+        "code": "7K3M9QXA"
+      },
+      "expect": {
+        "retrieval": {
+          "username": "alice"
+        },
+        "password": "",
+        "code": "7K3M9QXA"
+      }
+    },
+    {
+      "id": "holds-the-password-and-the-code",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        },
+        "password": "secret",
+        "code": "7K3M9QXA"
+      },
+      "expect": {
+        "retrieval": {
+          "username": "alice"
+        },
+        "password": "secret",
+        "code": "7K3M9QXA"
+      }
+    },
+    {
+      "id": "each-secret-defaults-to-an-empty-string",
+      "input": {
+        "retrieval": {
+          "by": "username",
+          "username": "alice"
+        }
+      },
+      "expect": {
+        "retrieval": {
+          "username": "alice"
+        },
+        "password": "",
+        "code": ""
+      }
+    }
+  ]
+}
