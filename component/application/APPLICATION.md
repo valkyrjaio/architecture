@@ -508,8 +508,9 @@ the shared contract, and the protocol reader sits on the protocol contract only.
 
 **Go has no abstract segment.** So the default entry and the protocol's
 `Entry/Abstract/App` are in one Go package, and they cannot both be `App`. Go
-spells the abstract one as the unexported struct `app`, and `App` and `WorkerApp`
-embed it.
+spells the abstract one as the unexported struct `app`, and each default entry and
+`WorkerApp` embed it. An application in another package cannot embed `app`, so it
+embeds `App` or `WorkerApp`.
 
 **TypeScript has no interface at run time.** A TypeScript type guard checks the
 protocol getter on the provider, so a provider implements a protocol contract by
