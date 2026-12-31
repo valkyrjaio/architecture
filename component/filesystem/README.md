@@ -225,7 +225,8 @@ false, and so does a `deleteDir` of a missing path, of a file or of the root.
 A path cannot run through a file. A write to `a.txt/b.txt` returns false where `a.txt`
 is a file.
 
-These rules do not cover the null adapter.
+The null adapter holds nothing, so no rule here about a path that is taken, missing or
+under a file covers it.
 
 Warning: `deleteDir` removes every file under the path it is given. Pass the
 directory you mean, and never the one above it.
