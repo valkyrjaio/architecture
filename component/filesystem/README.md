@@ -223,7 +223,7 @@ entries = filesystem.listContents("invoices")
 // The directory, and everything under it.
 entries = filesystem.listContents("invoices", true)
 
-// Everything the adapter holds.
+// What the root holds.
 entries = filesystem.listContents()
 ```
 
