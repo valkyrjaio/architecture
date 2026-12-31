@@ -29,8 +29,7 @@ A trace must differ only where a case says so. The test therefore follows two ru
 
 Warning: some languages also trace the constructor of the throwable. The trace then differs
 between two types, so the case `a-different-type-from-one-site-gives-a-different-code` passes
-there for a hash that leaves the type out. The unit tests of such a port check that the type is
-in the hash.
+there for a hash that leaves the type out.
 
 ## The projection
 
