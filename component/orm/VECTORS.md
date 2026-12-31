@@ -22,8 +22,7 @@ and the repository vectors run on a recording manager.
 
 An enum input is the case name, and the result of an enum `value` vector is the
 text of that case. A `format` is a case name of the date format vocabulary, in
-the input and in the result. No vector holds the text of a date format, because
-each language spells one differently.
+the input and in the result. No vector holds the text of a date format.
 
 ---
 
@@ -56,8 +55,7 @@ An entity case builds its entity from these keys:
 | `set`      | the properties that the application assigns after the read                             |
 | `args`     | the arguments of the call                                                              |
 
-With no `read`, the test makes a new entity. A property that `set` gives its
-read value is not a change.
+With no `read`, the test makes a new entity.
 
 ---
 
@@ -154,7 +152,7 @@ The projection holds these fields:
 
 | Field        | Is                                                                      |
 | ------------ | ----------------------------------------------------------------------- |
-| `result`     | the records that a read returns, each as a map of its stored properties |
+| `result`     | what a read returns: an empty list, or null where the read asks for one |
 | `statements` | the text of each prepared statement, in order                           |
 | `bound`      | the name of each bound value, sorted                                    |
 | `changed`    | the properties whose value differs after the call, in fixture order     |
@@ -162,11 +160,3 @@ The projection holds these fields:
 
 `create-repository` gives the label of the class of the repository that the
 manager returns.
-
----
-
-## The null statement
-
-`column` is the position of a column, and the first column is 0. The test passes
-it to `fetchColumn` or `getColumnMeta`. `value` is a value, as the query parts
-define it.

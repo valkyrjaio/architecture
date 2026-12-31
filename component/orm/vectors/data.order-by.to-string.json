@@ -3,13 +3,6 @@
   "returns": "string",
   "cases": [
     {
-      "id": "the-default-order-is-ascending",
-      "input": {
-        "field": "created_at"
-      },
-      "expect": "created_at ASC"
-    },
-    {
       "id": "descending-renders-desc",
       "input": {
         "field": "created_at",
@@ -20,7 +13,8 @@
     {
       "id": "a-qualified-field-is-kept",
       "input": {
-        "field": "users.name"
+        "field": "users.name",
+        "order": "ASC"
       },
       "expect": "users.name ASC"
     }

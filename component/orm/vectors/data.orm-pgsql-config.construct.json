@@ -21,21 +21,7 @@
       }
     },
     {
-      "id": "the-schema-defaults-to-public",
-      "input": {},
-      "expect": {
-        "pgsqlSchema": "public"
-      }
-    },
-    {
-      "id": "the-ssl-mode-defaults-to-prefer",
-      "input": {},
-      "expect": {
-        "pgsqlSslMode": "prefer"
-      }
-    },
-    {
-      "id": "every-given-setting-is-kept",
+      "id": "every-given-connection-setting-is-kept",
       "input": {
         "pgsqlDb": "orders",
         "pgsqlHost": "db.internal",

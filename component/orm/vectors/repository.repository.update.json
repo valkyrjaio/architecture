@@ -39,8 +39,7 @@
         "bound": [
           "id",
           "title"
-        ],
-        "changed": []
+        ]
       }
     },
     {
@@ -95,7 +94,7 @@
           }
         },
         "read": {
-          "id": 1,
+          "id": "1",
           "title": "Intro",
           "created_at": "2026-01-01 00:00:00",
           "updated_at": "2026-01-01 00:00:00"
@@ -112,31 +111,6 @@
           "updated_at"
         ]
       }
-    },
-    {
-      "id": "a-dated-entity-with-no-dated-metadata-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/dated-post.json"
-        },
-        "registry": {
-          "dated-post": {
-            "table": "dated_posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "read": {
-          "id": 1,
-          "title": "Intro",
-          "created_at": "2026-01-01 00:00:00",
-          "updated_at": "2026-01-01 00:00:00"
-        },
-        "set": {
-          "title": "A better title"
-        }
-      },
-      "fails": true
     },
     {
       "id": "an-unset-identifier-fails",

@@ -12,7 +12,7 @@
   "compare": "subset",
   "cases": [
     {
-      "id": "returns-the-registered-metadata",
+      "id": "returns-the-registered-soft-delete-part",
       "input": {
         "registered": {
           "soft-delete-post": {
@@ -31,8 +31,7 @@
         "softDelete": {
           "format": "DEFAULT",
           "dateDeletedField": "deleted_at"
-        },
-        "dated": null
+        }
       }
     },
     {
@@ -66,8 +65,7 @@
           "format": "DEFAULT",
           "dateCreatedField": "created_at",
           "dateModifiedField": "updated_at"
-        },
-        "softDelete": null
+        }
       }
     },
     {

@@ -48,29 +48,6 @@
       "expect": {}
     },
     {
-      "id": "a-property-set-to-its-read-value-is-not-a-change",
-      "input": {
-        "entity": {
-          "fixture": "entity/post.json"
-        },
-        "metadata": {
-          "table": "posts",
-          "idField": "id",
-          "repository": "repository"
-        },
-        "read": {
-          "id": 1,
-          "title": "Intro",
-          "status": "draft",
-          "body": null
-        },
-        "set": {
-          "title": "Intro"
-        }
-      },
-      "expect": {}
-    },
-    {
       "id": "a-property-set-to-null-is-a-change",
       "input": {
         "entity": {

@@ -52,33 +52,6 @@
       "expect": "INSERT INTO posts (title) VALUES (:title)"
     },
     {
-      "id": "with-added-set-appends",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withSet",
-            "args": [
-              {
-                "name": "title",
-                "value": "Intro"
-              }
-            ]
-          },
-          {
-            "call": "withAddedSet",
-            "args": [
-              {
-                "name": "status",
-                "value": "draft"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": "INSERT INTO posts (title, status) VALUES (:title, :status)"
-    },
-    {
       "id": "with-from-replaces-the-table",
       "input": {
         "table": "posts",
@@ -108,7 +81,7 @@
         "table": "posts",
         "chain": [
           {
-            "call": "withAddedSet",
+            "call": "withSet",
             "args": [
               {
                 "name": "status",

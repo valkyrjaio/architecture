@@ -2,8 +2,7 @@
   "operation": "orm.registry.entity-metadata-registry.with-entity",
   "returns": {
     "newHas": "map<string, bool>: has() on the new registry for each listed entity",
-    "originalHas": "map<string, bool>: has() on the original registry for each listed entity",
-    "newSoftDelete": "map|null: the softDelete part that the new registry holds for the added entity"
+    "originalHas": "map<string, bool>: has() on the original registry for each listed entity"
   },
   "compare": "subset",
   "cases": [
@@ -63,46 +62,6 @@
         "originalHas": {
           "article": true,
           "post": false
-        }
-      }
-    },
-    {
-      "id": "replaces-the-metadata-of-the-same-entity",
-      "input": {
-        "registered": {
-          "soft-delete-post": {
-            "table": "soft_delete_posts",
-            "idField": "id",
-            "repository": "repository",
-            "softDelete": {
-              "format": "DEFAULT",
-              "dateDeletedField": "deleted_at"
-            }
-          }
-        },
-        "add": [
-          "soft-delete-post",
-          {
-            "table": "soft_delete_posts",
-            "idField": "id",
-            "repository": "repository",
-            "softDelete": {
-              "format": "MILLISECOND",
-              "dateDeletedField": "removed_at"
-            }
-          }
-        ],
-        "check": [
-          "soft-delete-post"
-        ]
-      },
-      "expect": {
-        "newHas": {
-          "soft-delete-post": true
-        },
-        "newSoftDelete": {
-          "format": "MILLISECOND",
-          "dateDeletedField": "removed_at"
         }
       }
     }

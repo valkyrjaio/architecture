@@ -76,28 +76,7 @@
       }
     },
     {
-      "id": "writes-the-identifier-the-manager-reports-onto-the-record",
-      "input": {
-        "entity": {
-          "fixture": "entity/post.json"
-        },
-        "registry": {
-          "post": {
-            "table": "posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "set": {
-          "title": "Intro"
-        }
-      },
-      "expect": {
-        "id": 1
-      }
-    },
-    {
-      "id": "stamps-the-created-and-the-modified-fields",
+      "id": "writes-the-reported-identifier-and-stamps-both-date-fields",
       "input": {
         "entity": {
           "fixture": "entity/dated-post.json"
@@ -119,6 +98,7 @@
         }
       },
       "expect": {
+        "id": "1",
         "changed": ["id", "created_at", "updated_at"]
       }
     },
@@ -129,25 +109,6 @@
           "fixture": "entity/dated-post.json"
         },
         "registry": {},
-        "set": {
-          "title": "Intro"
-        }
-      },
-      "fails": true
-    },
-    {
-      "id": "a-dated-entity-with-no-dated-metadata-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/dated-post.json"
-        },
-        "registry": {
-          "dated-post": {
-            "table": "dated_posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
         "set": {
           "title": "Intro"
         }

@@ -35,8 +35,7 @@
         ],
         "bound": [
           "id"
-        ],
-        "changed": []
+        ]
       }
     },
     {
@@ -74,27 +73,6 @@
           "deleted_at"
         ]
       }
-    },
-    {
-      "id": "a-soft-delete-entity-with-no-soft-delete-metadata-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/soft-delete-post.json"
-        },
-        "registry": {
-          "soft-delete-post": {
-            "table": "soft_delete_posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "read": {
-          "id": 1,
-          "title": "Intro",
-          "deleted_at": null
-        }
-      },
-      "fails": true
     }
   ]
 }

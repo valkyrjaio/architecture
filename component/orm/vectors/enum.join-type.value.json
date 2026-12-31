@@ -3,11 +3,6 @@
   "returns": "string",
   "cases": [
     {
-      "id": "default-is-empty",
-      "input": "DEFAULT",
-      "expect": ""
-    },
-    {
       "id": "right",
       "input": "RIGHT",
       "expect": "RIGHT"

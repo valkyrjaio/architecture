@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "every-given-setting-is-kept",
+      "id": "every-given-connection-setting-is-kept",
       "input": {
         "mysqlDb": "orders",
         "mysqlHost": "db.internal",

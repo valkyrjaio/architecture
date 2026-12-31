@@ -5,7 +5,7 @@
   "properties": [
     {
       "name": "id",
-      "type": "int|null",
+      "type": "string|null",
       "default": null
     },
     {

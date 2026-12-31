@@ -640,7 +640,8 @@
                 "order": "DESC"
               },
               {
-                "field": "title"
+                "field": "title",
+                "order": "ASC"
               }
             ]
           }
@@ -666,7 +667,8 @@
             "call": "withAddedOrderBy",
             "args": [
               {
-                "field": "title"
+                "field": "title",
+                "order": "ASC"
               }
             ]
           }
@@ -692,7 +694,8 @@
             "call": "withOrderBy",
             "args": [
               {
-                "field": "title"
+                "field": "title",
+                "order": "ASC"
               }
             ]
           }
@@ -757,7 +760,8 @@
             "call": "withOrderBy",
             "args": [
               {
-                "field": "status"
+                "field": "status",
+                "order": "ASC"
               }
             ]
           },
