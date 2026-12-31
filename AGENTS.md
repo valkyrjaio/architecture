@@ -962,18 +962,19 @@ Read these in order when starting or extending a port:
 9. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
 10. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
 11. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
-12. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
-13. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
-14. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
-15. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
-16. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
-17. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
-18. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
-19. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-20. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-21. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
-22. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
-23. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
+12. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors, the same in every language
+13. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
+14. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
+15. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
+16. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
+17. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
+18. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
+19. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
+20. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
+21. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
+22. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
+23. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
+24. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
 
 Then the component the work touches:
 

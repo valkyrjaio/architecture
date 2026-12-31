@@ -20,14 +20,17 @@
             "call": "ensureTransaction"
           },
           {
-            "add": {
-              "archive": [
-                {
-                  "id": 2,
-                  "title": "new title"
-                }
-              ]
-            }
+            "call": "add",
+            "args": [
+              {
+                "archive": [
+                  {
+                    "id": 2,
+                    "title": "new title"
+                  }
+                ]
+              }
+            ]
           },
           {
             "call": "rollback"
@@ -61,14 +64,17 @@
             "call": "beginTransaction"
           },
           {
-            "add": {
-              "archive": [
-                {
-                  "id": 2,
-                  "title": "new title"
-                }
-              ]
-            }
+            "call": "add",
+            "args": [
+              {
+                "archive": [
+                  {
+                    "id": 2,
+                    "title": "new title"
+                  }
+                ]
+              }
+            ]
           },
           {
             "call": "ensureTransaction"
@@ -105,14 +111,17 @@
             "call": "ensureTransaction"
           },
           {
-            "add": {
-              "archive": [
-                {
-                  "id": 2,
-                  "title": "new title"
-                }
-              ]
-            }
+            "call": "add",
+            "args": [
+              {
+                "archive": [
+                  {
+                    "id": 2,
+                    "title": "new title"
+                  }
+                ]
+              }
+            ]
           },
           {
             "call": "ensureTransaction"

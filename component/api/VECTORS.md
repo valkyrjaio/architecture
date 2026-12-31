@@ -93,8 +93,12 @@ A response projects as `{status, headers, body}`. `status` is the int status. `h
 lowercase header name to its list of values. `body` is the response body parsed as JSON.
 
 The parser keeps the kind of each JSON value. A JSON object becomes a map and a JSON array becomes
-a list, so `{}` and `[]` stay different. The comparison does not read the member order, because RFC 8259
-gives the members of an object no order. It does not read the whitespace or the escaping of the body.
+a list. An empty object projects as the text `{}`, and an empty array projects as the text `[]`,
+because the harness compares an empty map and an empty list as equal. For a body that holds the
+string `{}` or `[]` itself, the test throws a `VectorFailure`.
+
+The comparison does not read the member order, because RFC 8259 gives the members of an object no
+order. It does not read the whitespace or the escaping of the body.
 
 ## The middleware
 
@@ -103,7 +107,8 @@ The middleware vector takes `{response, throwable}`. `response` is `{status, hea
 middleware with a request, that response, the throwable, and a handler double. The handler double
 returns the response it receives.
 
-The result reads the returned response and its parsed body:
+The result reads the returned response and its body, which the test parses as
+[Responses](#responses) says:
 
 - `envelopeKeys` is the list of the top-level keys of the body, sorted.
 - `envelopeStatus`, `envelopeStatusCode`, `envelopeMessage`, `envelopeErrors` and

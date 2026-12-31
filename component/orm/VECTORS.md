@@ -59,9 +59,13 @@ next identifier is one more than the highest one in the table, or 1 for an empty
 A result compares in these ways:
 
 - **A list of rows compares in any order, and each row counts.** Two equal rows are
-  two rows. The order counts only when the statement that runs has an order.
-- **`{ "isSet": true }` stands for a value that the clock gives.** The value passes
-  when it is not null and not empty.
+  two rows. The order counts only when the `chain` of the builder in the case has an order
+  part. The test marks every other list of rows, and each list that a table holds, with
+  `anyOrder`.
+- **`{ "isSet": true }` stands for a value that the clock gives.** The projection writes
+  it in a column that `dateCreatedField`, `dateModifiedField` or `dateDeletedField` of the
+  case names. It does so when the value is not null, is not empty, and stands nowhere in
+  the input. The harness then compares it like any other value.
 - **`rows` in `expect` lists the rows of a table after the call.** The test reads
   each table that `expect` names, with its own statement. It compares every column.
 
@@ -245,10 +249,10 @@ read comes last.
 ## A transaction
 
 `manager.manager.ensure-transaction` of each database runs on the manager over
-[the database](#the-database). The test runs `steps` in order on one manager. A step
-with `call` calls that operation, and the test ignores what it returns. A step with
-`add` adds the rows to each listed table, with a statement of the test on the same
-connection. `rows` in `expect` then gives the tables after the last step.
+[the database](#the-database). The test runs `steps` in order on one manager. The
+test ignores what a step returns. The call `add` is not an operation of the manager. It
+takes a map of table to rows, and the test adds those rows with a statement of its own on
+the same connection. `rows` in `expect` then gives the tables after the last step.
 
 A port that writes its SQLite manager in its test tree takes `ensureTransaction` from
 the code that the port ships. The vector then checks that code, and not the test.

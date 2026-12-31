@@ -116,8 +116,8 @@ A repository is not at parity on its source alone. Each port also carries:
 - the full CI gate its language has, with every check in it
 - 100% coverage, line and branch, measured per file
 - a `README.md` per component
-- a `parity.json` manifest, and a loader that its tests read the test vectors
-  through ([`TEST_VECTORS.md`](TEST_VECTORS.md))
+- a `parity.json` manifest, and the harness package that its tests run the test
+  vectors through ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
 - a `LIFECYCLE.md` describing that port's entry points and bootstrap
 - the license header on every source file
 - a `template` repository its new repos are scaffolded from

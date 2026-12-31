@@ -65,7 +65,7 @@ the value of a constant or an enum case. The file name is the operation id
 without the component segment.
 
 Every vector file and every manifest is JSON. Most languages parse JSON with no
-library, so a loader adds the fewest dependencies to a port.
+library, so a harness adds the fewest dependencies to a port.
 
 Warning: a rule that lives outside this repository is a rule that a port author
 cannot read. A consumer then guesses the rule, and two ports test different
@@ -149,9 +149,20 @@ The rules:
 - **A case id never changes.** A port can refer to the id in a commit message.
 - **`expect` holds neutral data only**: a string, a number, a boolean, null, a
   list, or a map. No value names a type of one language.
+- **Every port can hold the value.** An integer lies between -(2^53 - 1) and
+  2^53 - 1. A map never has exactly the keys `0`, `1`, `2` and on, in that order,
+  because PHP reads such a map as a list.
+- **A text that leaves the program is a string.** The harness compares `{}` with `[]`, and
+  `1` with `1.0`, as equal values. A case where that difference matters, such as the JSON
+  of a response, therefore gives the exact text, in `input` and in `expect`. When a
+  document leaves the order of the members open, only the part where the difference
+  matters is a text, and `VECTORS.md` says which part.
+- **A list compares in order, unless `returns` or `VECTORS.md` says that it compares
+  in any order or as a set.** Each element counts in both cases, so two equal elements
+  are two elements.
 - **`throws` names the throwable that the ports share.** A port matches the
-  name after the transformation that [`PORTS.md`](PORTS.md) permits. A shared
-  name that breaks the naming rules in [`THROWABLES.md`](THROWABLES.md) stays in
+  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). A shared
+  name that breaks the naming rules there stays in
   the vector, and the name goes to the audit of the component's contracts. The
   rename then changes the vector and every port together.
 - **`returns` states the projection** from the result to neutral data. It is a
@@ -159,7 +170,7 @@ The rules:
   `"null"` when the operation returns nothing. It is a map of field to type when
   `expect` is a map of named fields. The test of each port reads each field
   through the getter that the field names. `returns` is for the author of a
-  test, so a note can follow the type. No loader parses `returns`.
+  test, so a note can follow the type. No harness parses `returns`.
 
 ### Constructors, partial results, and sequences
 
@@ -204,8 +215,12 @@ A step can carry two more keys:
   `null`.** The sequence continues, so a later step checks the state after the
   failure. The key applies to a step in a nested list of steps too.
 
+A step holds `call` and no key other than `args`, `on` and `catches`. An action of the
+test itself, such as adding a row to a table, is a call too, and `VECTORS.md` defines it.
+A nested step with no `"on"` runs on the object that the outer call gives it.
+
 Two calls are not operations of the contract. The test of each port implements
-them:
+`createChild`, and the harness implements `same`:
 
 - **`createChild` with `[name, {"snapshot": bool}]` creates a child of the
   object that `"on"` names.** The child reads through its parent in both cases.
@@ -294,8 +309,10 @@ Warning: an input that no file here describes drifts like any other copy. Two
 ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
-  and the case names the fixture by its path in that directory. A test copies
-  the fixture to a temporary directory before the test changes it.
+  and the case names the fixture by its path in that directory. For
+  a map whose only key is `fixture`, the harness gives the test a copy in a temporary
+  directory, so a test can change the copy. A test never changes a fixture that it reads
+  in another way.
 - **An enumerated input is the canonical case name.** A case writes
   `"error": "INI_SIZE"`, never the integer that one port stores.
 
@@ -359,22 +376,22 @@ audit of the component's contracts.
 
 ## Consuming a vector
 
-A port does not run vectors in a separate harness. The port's own unit test
+A port does not run vectors in a separate suite. The port's own unit test
 loads the cases of one operation as its data provider, and the test calls the
 port's code with each input:
 
 ```php
 public static function provideFromValueVectors(): array
 {
-    return VectorLoaderFixture::provide('http.message.header.header.from-value');
+    return self::provideVectors('http.message.header.header.from-value');
 }
 
 #[DataProvider('provideFromValueVectors')]
-public function testFromValueVectors(array $case): void
+public function testFromValueVectors(VectorCase $case): void
 {
     // assertVector compares the projection with expect, or checks throws and fails.
     self::assertVector($case, static function (mixed $input): array {
-        $header = Header::fromValue((string) $input);
+        $header = Header::fromValue(VectorInput::string($input));
 
         return [
             'name'           => $header->getName(),
@@ -393,8 +410,10 @@ coverage. A drift fails the same check as any other broken test.
 
 The rules:
 
-- **Each port has one loader.** The loader reads the pinned revision of this
-  repository and returns the cases of one operation.
+- **Each repository uses the harness package that
+  [`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md) defines.** The harness loads
+  the cases, compares each result, and reports each failure and gap in the same way
+  in every language.
 - **A test names the operation id as a literal string.** The parity check finds
   the consumers of an operation by that string.
 - **A case that names `throws` passes only when the operation throws** that
@@ -475,7 +494,7 @@ every pull request as soon as a new vector lands. Unrelated work then stops in
 every port at once.
 
 Each port pins, in its manifest, the revision of this repository that its
-loader reads:
+harness reads:
 
 ```json
 {
