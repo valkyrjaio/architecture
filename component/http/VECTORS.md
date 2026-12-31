@@ -60,7 +60,7 @@ what a caller can do, and what opening the stream does:
 | `WRITE_CREATE`      | no   | yes   | keeps the content, and creates the resource if it is missing      |
 | `WRITE_READ_CREATE` | yes  | yes   | the same as `WRITE_CREATE`                                        |
 
-An absent `mode` leaves the stream at the default mode of the port, which reads and writes. The vectors test the read column, the write column and the writes that go to the end. They do not test what opening does, because a port can hold a stream in memory.
+An absent `mode` leaves the stream at the default mode of the port. That mode reads and writes, and it writes at the position of the stream, not at the end. The vectors test the read column, the write column and the writes that go to the end. They do not test what opening does, because a port can hold a stream in memory.
 
 ```json
 { "mode": "READ", "steps": [{ "call": "isReadable" }] }
