@@ -322,24 +322,24 @@ A case with `"trees": "one"` passes in the test tree as the source tree too. A c
 
 **A scripted consumer** has one key:
 
-| Key                  | The consumer                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `returns`            | returns the value                                                                                                       |
-| `returnsInput`       | returns the input that it receives                                                                                      |
-| `returnsDecimal`     | returns the value as the floating point type of the language                                                            |
-| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                                           |
-| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                                 |
-| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                                              |
-| `throws`             | throws the sample throwable of that shared name                                                                         |
-| `throwsDouble`       | throws a class that the test tree declares                                                                              |
-| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                                             |
-| `assertionFails`     | fails an assertion of the test framework                                                                                |
-| `defect`             | throws a `VectorDefect` with that text                                                                                  |
-| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                                          |
-| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree, of the `source` tree, or of `neither` |
-| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason                  |
-| `standardError`      | returns an error that the standard library declares                                                                     |
-| `unsupported`        | reports that the port lacks the operation, for that reason                                                              |
+| Key                  | The consumer                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------- |
+| `returns`            | returns the value                                                                                        |
+| `returnsInput`       | returns the input that it receives                                                                       |
+| `returnsDecimal`     | returns the value as the floating point type of the language                                             |
+| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                            |
+| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                  |
+| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                               |
+| `throws`             | throws the sample throwable of that shared name                                                          |
+| `throwsDouble`       | throws a class that the test tree declares                                                               |
+| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                              |
+| `assertionFails`     | fails an assertion of the test framework                                                                 |
+| `defect`             | throws a `VectorDefect` with that text                                                                   |
+| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                           |
+| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree or of the `source` tree |
+| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason   |
+| `standardError`      | returns an error that the standard library declares                                                      |
+| `unsupported`        | reports that the port lacks the operation, for that reason                                               |
 
 **The scripted object** keeps one total for each name in `on`, and it starts at 0. Its calls are:
 

@@ -1005,9 +1005,10 @@
           "fails": true
         },
         "consumer": {
-          "wrapsNativeErrorIn": "neither"
+          "wrapsNativeErrorIn": "source"
         },
-        "requires": "exceptions"
+        "requires": "exceptions",
+        "trees": "none"
       },
       "expect": {
         "status": "pass",
