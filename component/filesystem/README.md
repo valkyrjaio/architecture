@@ -24,7 +24,8 @@ or an entry in a map.
 **An operation gives the result of its shell command, in every store.** `rename` is
 `mv`, `copy` is `cp`, `delete` is `rm`, and `deleteDir` is `rm -r`. `createDir` is
 `mkdir -p`, and `listContents` is `ls`. A command that fails is a call that returns
-false. Where `FILESYSTEM.md` states another rule, that rule wins. The null adapter
+false. Where `FILESYSTEM.md` states another rule, that rule wins: for example, a
+write, a `rename` and a `copy` create each missing directory of the new path. The null adapter
 follows none of them, because it holds nothing.
 
 This document assumes the framework, where the container resolves an adapter and

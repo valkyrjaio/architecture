@@ -59,8 +59,12 @@ The rule binds every adapter, and an adapter that only one port ships follows it
 too. Where the filesystem library of a language or a vendor package gives another
 result, the adapter corrects the result. The library never decides it.
 
-Where this document states another rule, this document wins. A command that fails
-is an operation that reports that it did not go.
+Where this document states another rule, this document wins. Where the command
+fails, an operation that reports whether it went reports that it did not go.
+
+**A write, a `rename` and a `copy` create each missing directory of the new path.**
+Here the commands fail. A store such as S3 has no directory that can be missing, so
+the result must be the same without one.
 
 The rule does not cover the null adapter, because it holds nothing.
 
