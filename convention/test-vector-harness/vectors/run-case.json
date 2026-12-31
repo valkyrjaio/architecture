@@ -998,6 +998,23 @@
       }
     },
     {
+      "id": "a-cause-with-no-known-origin-leaves-the-result-to-the-error-that-wraps-it",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "wrapsNativeErrorIn": "neither"
+        },
+        "requires": "exceptions"
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "an-error-with-no-shared-name-satisfies-a-failure",
       "input": {
         "declared": true,
@@ -1073,6 +1090,40 @@
         "consumer": {
           "nativeErrorIn": "test"
         }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-in-a-frame-of-both-trees-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "test"
+        },
+        "trees": "one"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-native-error-with-no-frame-in-a-tree-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "source"
+        },
+        "trees": "none"
       },
       "expect": {
         "status": "defect",

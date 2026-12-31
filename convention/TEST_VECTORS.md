@@ -65,7 +65,7 @@ the value of a constant or an enum case. The file name is the operation id
 without the component segment.
 
 Every vector file and every manifest is JSON. Most languages parse JSON with no
-library, so a loader adds the fewest dependencies to a port.
+library, so a harness adds the fewest dependencies to a port.
 
 Warning: a rule that lives outside this repository is a rule that a port author
 cannot read. A consumer then guesses the rule, and two ports test different
@@ -165,7 +165,7 @@ The rules:
   `"null"` when the operation returns nothing. It is a map of field to type when
   `expect` is a map of named fields. The test of each port reads each field
   through the getter that the field names. `returns` is for the author of a
-  test, so a note can follow the type. No loader parses `returns`.
+  test, so a note can follow the type. No harness parses `returns`.
 
 ### Constructors, partial results, and sequences
 
@@ -487,7 +487,7 @@ every pull request as soon as a new vector lands. Unrelated work then stops in
 every port at once.
 
 Each port pins, in its manifest, the revision of this repository that its
-loader reads:
+harness reads:
 
 ```json
 {

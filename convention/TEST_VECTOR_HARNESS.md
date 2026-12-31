@@ -2,7 +2,7 @@
 
 The **harness** is a package that loads the test vectors, runs each case, and reports the result. Each language has one, and every one behaves the same way. This document defines what a port tests, what each test checks at a minimum, and what the package does.
 
-[`TEST_VECTORS.md`](TEST_VECTORS.md) defines a vector and the manifest. **Forseti** is the repository that holds the vectors for every language.
+[`TEST_VECTORS.md`](TEST_VECTORS.md) defines a vector and the manifest. **Forseti** is the name of the shared vectors: every `component/` directory with its vectors and fixtures, and the vectors of the harness. A Forseti checkout is a checkout of the repository where `TEST_VECTORS.md` says that the vectors live, and a revision of Forseti is a commit of that repository.
 
 Warning: two harnesses that differ report two results for one case. A defect that one port reports as a failure is then a silent skip in another port.
 
@@ -220,7 +220,7 @@ The closure runs the code of the test and the code of the port, so the runner mu
 
 **The rules hold for each cause of the error too**, because the code under test can wrap what a test double throws. A `VectorFailure` among the causes counts as a `VectorFailure` in the same way.
 
-To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. A frame of the harness itself belongs to neither. With no such frame, the error is a defect, because a failure is visible and a gap is not.
+To find who raised a native error, read its stack from the point of the raise outward. The first frame in the source tree or the test tree decides. A frame that is in both trees belongs to the test tree. A frame of the harness itself belongs to neither. With no such frame, the error is a defect, because a failure is visible and a gap is not. A cause with no such frame is not a defect, because the error that wraps it decides. A runtime can raise an input or output error outside every tree.
 
 An error whose class the source tree, the test tree or a package declares is a result of the operation. **A test double that must fail throws a class of its own**, or the class of the package that it stands for. It never throws a native error.
 
@@ -318,26 +318,28 @@ The test declares a small source tree of its own and passes it in as the source 
 
 A case with `"requires": "exceptions"` runs only in a language that throws. A case with `"requires": "returned-errors"` runs only in a language that reports a failure as a returned value.
 
+A case with `"trees": "one"` passes in the test tree as the source tree too. A case with `"trees": "none"` passes in two trees that hold no code of the test. Each package tests itself that a frame of the harness belongs to neither tree.
+
 **A scripted consumer** has one key:
 
-| Key                  | The consumer                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `returns`            | returns the value                                                                                        |
-| `returnsInput`       | returns the input that it receives                                                                       |
-| `returnsDecimal`     | returns the value as the floating point type of the language                                             |
-| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                            |
-| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                  |
-| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                               |
-| `throws`             | throws the sample throwable of that shared name                                                          |
-| `throwsDouble`       | throws a class that the test tree declares                                                               |
-| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                              |
-| `assertionFails`     | fails an assertion of the test framework                                                                 |
-| `defect`             | throws a `VectorDefect` with that text                                                                   |
-| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                           |
-| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree or of the `source` tree |
-| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason   |
-| `standardError`      | returns an error that the standard library declares                                                      |
-| `unsupported`        | reports that the port lacks the operation, for that reason                                               |
+| Key                  | The consumer                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `returns`            | returns the value                                                                                                       |
+| `returnsInput`       | returns the input that it receives                                                                                      |
+| `returnsDecimal`     | returns the value as the floating point type of the language                                                            |
+| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                                           |
+| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                                 |
+| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                                              |
+| `throws`             | throws the sample throwable of that shared name                                                                         |
+| `throwsDouble`       | throws a class that the test tree declares                                                                              |
+| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                                             |
+| `assertionFails`     | fails an assertion of the test framework                                                                                |
+| `defect`             | throws a `VectorDefect` with that text                                                                                  |
+| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                                          |
+| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree, of the `source` tree, or of `neither` |
+| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason                  |
+| `standardError`      | returns an error that the standard library declares                                                                     |
+| `unsupported`        | reports that the port lacks the operation, for that reason                                                              |
 
 **The scripted object** keeps one total for each name in `on`, and it starts at 0. Its calls are:
 
