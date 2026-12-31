@@ -196,7 +196,8 @@ code, empty-suite coverage failures, task-runner env/path wiring). Don't skip it
 > request into `NN.x`. Every repository pins a release cut from that branch. New
 > work in the language's own repositories targets `master`, and a bug fix there
 > targets the lowest affected `NN.x` that the port supports. Until the port
-> supports a version line, a bug fix targets `master` too.
+> supports a version line, a bug fix targets `master` too. A bug fix in a `ci-*`
+> repository always targets the lowest affected `NN.x` that a repository pins.
 
 **Tool workflows** — one `_<tool>-<lang>.yml` per CI tool. Mirror a sibling.
 Every one follows the same shape:
@@ -418,7 +419,8 @@ fixtures.
 - **Branch targeting:** a bug fix to existing code, or a correction to an
   existing document → lowest affected `NN.x` that the port supports; everything
   else, and every fix in a port with no supported `NN.x` → `master`. The
-  `.github` repository takes new work on `NN.x` (see Phase 3). Branch prefixes:
+  `.github` repository takes new work on `NN.x`, and a `ci-*` repository takes
+  bug fixes there (see Phase 3). Branch prefixes:
   `feature/`, `improvement/`, `fix/`, `docs/`.
 - **Ask before each write action** — before committing, before pushing, before
   opening a PR (creating a branch needs no prompt).

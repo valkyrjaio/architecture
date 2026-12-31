@@ -769,7 +769,8 @@ lines that at least one port supports.
 The `.github` repository and the shared `ci-*` repositories are the exceptions,
 because the other repositories pin their stable releases, and a stable release is
 cut only from a `??.x` branch. The latest `??.x` branch of `.github` takes every
-change. The latest `??.x` branch of a `ci-*` repository takes every bug fix.
+change. A bug fix in a `ci-*` repository targets the lowest affected `??.x` branch
+that a repository still pins.
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
