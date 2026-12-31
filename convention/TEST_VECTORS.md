@@ -118,9 +118,10 @@ The rules:
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.
-- **An input that the contract does not allow fails.** A case that passes such
-  an input expects a failure, even when no document names the failure. The case
-  uses `fails: true` unless a document names the throwable.
+- **A call that the contract does not allow fails.** The input can be outside
+  the contract, or the object can be in a state that has no answer. The case
+  expects a failure even when no document names the failure, and it uses
+  `fails: true` unless a document names the throwable.
 - **A case id is a sentence in kebab case** that states the behavior. A failing
   case names the behavior, and the reader does not have to open the file.
 - **A case id never changes.** A port can refer to the id in a commit message.
