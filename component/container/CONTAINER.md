@@ -279,8 +279,10 @@ has not run for that id. The child resolves that target itself in two cases:
 The kind of child decides when the child has such a binding or publisher:
 
 - A child that receives a copy of the data of the parent has the singleton
-  bindings and the publishers in that copy, but not the factories.
-- A child that receives no copy has only its own registrations.
+  bindings and the publishers in that copy, but not the factories. It also has
+  its own registrations.
+- A child of the default kind that receives no copy has only its own
+  registrations.
 - A native variant, which shares the maps of the parent, always has the binding
   or the publisher that the parent has.
 
