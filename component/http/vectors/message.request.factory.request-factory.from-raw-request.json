@@ -343,7 +343,7 @@
       }
     },
     {
-      "id": "a-target-that-is-a-full-uri-gives-its-host-and-its-path",
+      "id": "the-host-of-a-full-uri-target-wins-over-the-host-header",
       "input": {
         "method": "GET",
         "target": "http://example.com/absolute",
@@ -352,7 +352,7 @@
         "headers": [
           [
             "Host",
-            "example.com"
+            "other.example"
           ]
         ]
       },

@@ -6,7 +6,7 @@ This document defines the inputs that the Http vectors use in addition to [`TEST
 
 ## A raw request
 
-The operation `http.message.request.factory.request-factory.from-raw-request` gives a request as a client sends it. The operation stands for the factory method that reads the request of the port's own server, because each port names that method after its server. The test builds the input of that method from the raw request, and it reads the server request that comes back.
+The operation `http.message.request.factory.request-factory.from-raw-request` gives a request as a client sends it. The operation stands for the factory method that reads the request of the port's own server, because each port names that method after its server: `fromGlobals` in PHP and Java, and `fromNodeRequest` in TypeScript. It is never the method that makes a JSON request. The test builds the input of that method from the raw request, and it reads the server request that comes back.
 
 | Key        | Is                                                              |
 | ---------- | --------------------------------------------------------------- |
@@ -32,7 +32,7 @@ A port whose factory reads server variables sets these, and no other:
 | ---------------------------------- | ------------------------------------------------------- |
 | `REQUEST_METHOD`                   | `method`                                                |
 | `REQUEST_URI`                      | `target`                                                |
-| `QUERY_STRING`                     | the part of `target` after the first `?`                |
+| `QUERY_STRING`                     | the part of `target` after the first `?`, or empty text |
 | `SERVER_PROTOCOL`                  | `protocol`                                              |
 | `HTTPS`                            | `on` when `secure` is `true`. It is absent otherwise    |
 | `CONTENT_TYPE` or `CONTENT_LENGTH` | the header of that name                                 |
@@ -42,7 +42,23 @@ A port whose factory reads server variables sets these, and no other:
 
 ## A stream mode
 
-`input.mode` in a stream vector is a case name of the stream mode enum, such as `READ` or `WRITE_READ`. An absent `mode` leaves the stream at its default mode.
+`input.mode` in a stream vector is a case name of the stream mode enum. The mode sets
+what a caller can do, and what opening the stream does:
+
+| Case                | Read | Write | On open                                                           |
+| ------------------- | ---- | ----- | ----------------------------------------------------------------- |
+| `READ`              | yes  | no    | starts at the beginning                                           |
+| `READ_WRITE`        | yes  | yes   | starts at the beginning                                           |
+| `WRITE`             | no   | yes   | removes the content, and creates the resource if it is missing    |
+| `WRITE_READ`        | yes  | yes   | the same as `WRITE`                                               |
+| `WRITE_END`         | no   | yes   | creates the resource if it is missing. Each write goes to the end |
+| `WRITE_READ_END`    | yes  | yes   | the same as `WRITE_END`                                           |
+| `CREATE_WRITE`      | no   | yes   | creates the resource, and fails if it exists                      |
+| `CREATE_WRITE_READ` | yes  | yes   | the same as `CREATE_WRITE`                                        |
+| `WRITE_CREATE`      | no   | yes   | keeps the content, and creates the resource if it is missing      |
+| `WRITE_READ_CREATE` | yes  | yes   | the same as `WRITE_CREATE`                                        |
+
+An absent `mode` leaves the stream at its default mode.
 
 ```json
 { "mode": "READ", "steps": [{ "call": "isReadable" }] }
