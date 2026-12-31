@@ -1,0 +1,99 @@
+{
+  "operation": "throwable.factory.throwable-factory.get-trace-code",
+  "returns": {
+    "length": "int",
+    "lowercaseHex": "bool",
+    "sameCode": "bool — see \"The projection\" in VECTORS.md"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-code-has-32-characters",
+      "input": {
+        "throwables": [{ "type": "first", "message": "Failure", "site": "one" }]
+      },
+      "expect": { "length": 32 }
+    },
+    {
+      "id": "a-code-is-rendered-as-lowercase-hex",
+      "input": {
+        "throwables": [{ "type": "first", "message": "Failure", "site": "one" }]
+      },
+      "expect": { "lowercaseHex": true }
+    },
+    {
+      "id": "one-throwable-gives-the-same-code-each-time",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          { "same": 0 }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "two-throwables-of-one-type-from-one-site-share-a-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          { "type": "first", "message": "Failure", "site": "one" }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "a-different-message-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Order 4821 failed", "site": "one" },
+          { "type": "first", "message": "Order 9137 failed", "site": "one" }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "an-empty-message-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          { "type": "first", "message": "", "site": "one" }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "a-message-with-a-line-break-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          {
+            "type": "first",
+            "message": "Order failed\nCard expired",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "a-different-type-from-one-site-gives-a-different-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          { "type": "second", "message": "Failure", "site": "one" }
+        ]
+      },
+      "expect": { "sameCode": false }
+    },
+    {
+      "id": "one-type-from-a-different-site-gives-a-different-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          { "type": "first", "message": "Failure", "site": "two" }
+        ]
+      },
+      "expect": { "sameCode": false }
+    }
+  ]
+}
