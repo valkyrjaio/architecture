@@ -115,7 +115,8 @@ and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 **`createDir` makes a directory that exists while it holds no file, in every store.**
 The in-memory adapter keeps each such directory beside its files. A store like S3
-writes an empty object whose path is the name and a separator.
+writes an empty object whose path is the name and a separator. That object only marks
+the directory. It is no file, and its visibility is not a visibility of the directory.
 
 ### Asking about a file
 

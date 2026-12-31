@@ -24,9 +24,10 @@ or an entry in a map.
 **An operation gives the result of its shell command, in every store.** `rename` is
 `mv`, `copy` is `cp`, `delete` is `rm`, and `deleteDir` is `rm -r`. `createDir` is
 `mkdir -p`, and `listContents` is `ls`. Where the command fails, a call that
-returns whether it went returns false. Where `FILESYSTEM.md` states another rule, that rule wins: for example, a
-write, a `rename` and a `copy` create each missing directory of the new path. The null adapter
-follows none of them, because it holds nothing.
+returns whether it went returns false. Where `FILESYSTEM.md` states another rule,
+that rule wins: for example, a write, a `rename` and a `copy` create each missing
+directory of the new path. The null adapter follows none of them, because it holds
+nothing.
 
 This document assumes the framework, where the container resolves an adapter and
 a provider builds it. Used standalone, the component needs none of that:
@@ -187,6 +188,8 @@ filesystem.delete("uploads/4821.pdf")
 
 filesystem.createDir("archive/2026")
 ```
+
+A directory that `createDir` makes exists in every store while it holds no file.
 
 A `rename` of a directory moves everything under it, in every store:
 

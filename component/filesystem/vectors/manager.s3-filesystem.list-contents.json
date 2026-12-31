@@ -1,0 +1,27 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.list-contents",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-created-directory-is-no-file",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, false, []]
+    }
+  ]
+}

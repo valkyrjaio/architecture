@@ -192,6 +192,26 @@
         ]
       },
       "expect": [true, []]
+    },
+    {
+      "id": "a-created-directory-is-no-file",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, false, []]
     }
   ]
 }
