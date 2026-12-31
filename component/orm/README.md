@@ -182,11 +182,11 @@ read.
 An entity implements `EntityContract`. Where this port ships a base the entities
 share, extend that instead.
 
-| Operation                | Returns                                                            |
-| ------------------------ | ------------------------------------------------------------------ |
-| `getIdValue`             | the value that identifies this record                              |
-| `asStorableArray`        | every property, in the form the store writes                       |
-| `asStorableChangedArray` | only the properties that changed since it was read or last written |
+| Operation                | Returns                                                         |
+| ------------------------ | --------------------------------------------------------------- |
+| `getIdValue`             | the value that identifies this record                           |
+| `asStorableArray`        | every property, in the form the store writes                    |
+| `asStorableChangedArray` | the changed properties, and those that an earlier write changed |
 
 ```text
 class Post implements EntityContract {
@@ -573,9 +573,12 @@ type is a value rather than a decision in the code.
 
 ## Writing changes, not whole records
 
-`update` writes the properties that changed since the read or the last write,
-and it matches the record on the identifier field. `asStorableChangedArray` is
-the form it writes.
+`update` writes the properties that changed since the read, and it matches the
+record on the identifier field. It also writes each property that an earlier write
+of the same record changed. `asStorableChangedArray` is the form it writes.
+
+The base entity that a port ships keeps track of those properties. An entity that
+implements the contract alone decides this in its own `asStorableChangedArray`.
 
 ```text
 post = posts.find(1)
@@ -590,19 +593,23 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-The entity compares each property against the value that was last read or last
-stored. Each successful write moves that point for the properties that it
-stored, so a value can go back:
+That holds for the first `update` after a read. A later `update` of the same record
+also writes the properties that the earlier one changed. An `update` after a
+`create` can write every property that the `create` wrote. Read the record again
+when another process can change it.
+
+To put an earlier value back, set the property and call `update` again:
 
 ```text
 post.title = "The first title"
 
-// Writes the title again, because the last update stored another one.
+// Writes the title again, because an earlier update changed it.
 posts.update(post)
 ```
 
-Warning: an entity with no changed property renders a write with nothing to set,
-and no store accepts that statement. Call `update` after a property changed.
+Warning: an entity that has no property to write renders a write with nothing to
+set, and no store accepts that statement. After a read or a `create`, call
+`update` only when a property changed.
 
 ## Wrapping a multi-record change in a transaction
 

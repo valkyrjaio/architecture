@@ -65,21 +65,25 @@ step down trades one for the other, and most code never leaves the first.
 An entity is the application's own record. It implements a contract rather than
 extending a base, so the application owns the class.
 
-| Operation                | Returns                                                            |
-| ------------------------ | ------------------------------------------------------------------ |
-| `getIdValue`             | the value that identifies this record                              |
-| `asStorableArray`        | every property, in the form the store writes                       |
-| `asStorableChangedArray` | only the properties that changed since it was read or last written |
+| Operation                | Returns                                                         |
+| ------------------------ | --------------------------------------------------------------- |
+| `getIdValue`             | the value that identifies this record                           |
+| `asStorableArray`        | every property, in the form the store writes                    |
+| `asStorableChangedArray` | the changed properties, and those that an earlier write changed |
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
 write; writing only what this caller changed does not.
 
-**The entity compares each property against the value that was last read or last
-stored.** Each successful write moves that point for the properties that it stored. So a
-value that goes back to what it was before a write is a change, and the next `update`
-writes it. After a `create`, a value that the application sets for the first time is a
-change too, and so is the date that a soft deletion stamps.
+**A property that an earlier write changed stays in that form.** The next `update`
+of the same record writes it again, so a value that goes back to what it was before
+the write reaches the store. An `update` after a `create` can write every property
+that the `create` wrote. Either `update` also overwrites a value that another
+process wrote to the property in between. Read the record again when another process
+can change it.
+
+**After a `create`, a value that the application sets for the first time is a
+change.** So is the date that a soft deletion stamps.
 
 The component also reads metadata about an entity:
 
