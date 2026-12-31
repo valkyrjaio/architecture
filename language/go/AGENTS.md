@@ -24,6 +24,33 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
   **name keeps the `*Contract` suffix** (`ContainerContract`, `RouterContract`,
   `ServiceProviderContract`) but the type lives in a `contract` package rather
   than a suffixed namespace.
+- **One file per contract.** Each contract gets its own file, and the file
+  name is the type name in snake case. A reader finds a contract by its file
+  name, as in PHP, Java and TypeScript. The rule covers every exported type in
+  a `contract` package, which includes a throwable, a type alias and a function
+  type. The package doc comment goes in `doc.go`.
+
+  ```go
+  // Wrong — one file holds several contracts.
+  // http/contract/middleware_contract.go
+  type RouteMatchedMiddlewareContract interface { /* … */ }
+  type RouteNotMatchedMiddlewareContract interface { /* … */ }
+  ```
+
+  ```go
+  // Right — each contract has its own file.
+  // http/contract/route_matched_middleware_contract.go
+  type RouteMatchedMiddlewareContract interface { /* … */ }
+
+  // http/contract/route_not_matched_middleware_contract.go
+  type RouteNotMatchedMiddlewareContract interface { /* … */ }
+  ```
+
+  Keep one `contract` package for each component. Do not make a package for
+  each contract. Contracts in one component refer to each other, and Go does
+  not compile an import cycle between packages. Thus an import names the
+  component's `contract` package, and not the contract.
+
 - **Providers:** exported structs with receiver methods implementing the provider
   contracts; the cache-optional design calls those interface methods directly on
   the provider structs at bootstrap.
