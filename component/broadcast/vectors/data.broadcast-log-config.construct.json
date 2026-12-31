@@ -1,0 +1,24 @@
+{
+  "operation": "broadcast.data.broadcast-log-config.construct",
+  "returns": {
+    "broadcastLogLogger": "string (the short name of the logger binding)"
+  },
+  "cases": [
+    {
+      "id": "the-log-config-defaults-to-the-default-logger",
+      "input": {},
+      "expect": {
+        "broadcastLogLogger": "LoggerContract"
+      }
+    },
+    {
+      "id": "the-log-config-keeps-a-given-logger",
+      "input": {
+        "broadcastLogLogger": "NullLogger"
+      },
+      "expect": {
+        "broadcastLogLogger": "NullLogger"
+      }
+    }
+  ]
+}

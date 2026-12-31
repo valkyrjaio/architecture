@@ -1,0 +1,11 @@
+{
+  "operation": "broadcast.provider.broadcast-component-provider.get-container-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-broadcast-service-provider",
+      "input": {},
+      "expect": ["BroadcastServiceProvider"]
+    }
+  ]
+}

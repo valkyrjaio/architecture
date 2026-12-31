@@ -1,0 +1,20 @@
+{
+  "operation": "broadcast.broadcaster.null-broadcaster.send",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-message-is-discarded-without-a-failure",
+      "input": {
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {
+            "orderId": 4821
+          }
+        }
+      },
+      "expect": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "operation": "broadcast.data.message.with-message",
+  "returns": {
+    "channel": "string",
+    "event": "string",
+    "data": "map<string, mixed>",
+    "message": "string",
+    "originalUnchanged": "bool (see VECTORS.md, \"The with forms\")"
+  },
+  "cases": [
+    {
+      "id": "with-message-returns-a-copy-with-the-new-message",
+      "input": {
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped.",
+          "data": {
+            "orderId": 4821
+          }
+        },
+        "args": ["Your order has arrived."]
+      },
+      "expect": {
+        "channel": "orders.4821",
+        "event": "order.shipped",
+        "message": "Your order has arrived.",
+        "data": {
+          "orderId": 4821
+        },
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

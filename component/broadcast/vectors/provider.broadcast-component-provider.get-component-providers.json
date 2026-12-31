@@ -1,0 +1,11 @@
+{
+  "operation": "broadcast.provider.broadcast-component-provider.get-component-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "component-providers-are-empty",
+      "input": {},
+      "expect": []
+    }
+  ]
+}
