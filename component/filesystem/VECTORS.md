@@ -15,6 +15,7 @@ adapter for each case.
 | `in-memory-filesystem` | none                 | yes                    |
 | `null-filesystem`      | none                 | yes                    |
 | `local-filesystem`     | `"adapter": "local"` | no                     |
+| `s3-filesystem`        | `"adapter": "s3"`    | no                     |
 | the S3 config          | `"adapter": "s3"`    | no                     |
 
 A file with the `adapter` key applies only to a port that lists that adapter in
@@ -30,6 +31,7 @@ the separator, and it has no leading `/`.
 - **The local adapter** gets a new, empty temporary directory as its root. The
   test deletes the directory after the case.
 - **The in-memory adapter** starts with no files.
+- **The S3 adapter** gets a new, empty bucket double as its bucket, and no prefix.
 - **The null adapter** has no root.
 
 ---
@@ -48,7 +50,39 @@ a path and a fixture:
 - **The in-memory test** constructs the adapter with one in-memory file for each
   entry. The file holds the path and the fixture content, and no metadata.
 
+- **The S3 test** puts one object in the bucket double for each entry. The key is
+  the path.
+
 A case with no `seed` starts with no files.
+
+---
+
+## The bucket double
+
+The test gives the S3 adapter a client whose calls reach a map in memory, and no
+service. The map holds the content and the visibility of each key. An object
+is private unless the request that writes it sets a visibility. A copy is a new object,
+so it does not keep the visibility of its source.
+
+The double answers each request as S3 does:
+
+- A listing takes a prefix and a delimiter, and it gives its keys in byte order, in pages.
+  `input.pageSize` is the number of keys in a page. An absent `pageSize` is 1000.
+- A key that ends in `/` is an object like any other. The double holds no directory
+  of its own, so `createDir` of `dir` stores an empty object with the key `dir/`.
+- A copy, a read or a visibility change of a missing key fails. A removal of a missing
+  key succeeds.
+
+`input.copyFails` names one key. The double then fails each request that copies that
+key:
+
+```json
+{
+  "seed": [{ "path": "dir/a.txt", "fixture": "seed/hello.txt" }],
+  "copyFails": "dir/a.txt",
+  "steps": [{ "call": "rename", "args": ["dir", "moved"] }]
+}
+```
 
 ---
 
