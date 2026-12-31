@@ -368,10 +368,10 @@ The rule "no test consumes an operation" counts the files with no `adapter` key,
 and the files of each adapter that the port declares. A port with no Twig view
 therefore declares `view` without a Twig consumer.
 
-The failure row for an adapter applies only under a declared component. The manifest can also declare an adapter of a
-component that it does not declare. The files of that adapter run, and a failing
-case is a gap. The files of an adapter that the manifest does not declare never
-run.
+The failure row for an adapter applies only under a declared component. The
+manifest can also declare an adapter of a component that it does not declare. The
+files of that adapter run, and a failing case is a gap. The files of an adapter
+that the manifest does not declare never run.
 
 A port declares a component only when the port passes every vector for it.
 There is no partial component, and no case is skipped. An adapter is the one
