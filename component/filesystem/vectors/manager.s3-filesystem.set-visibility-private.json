@@ -1,0 +1,77 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.set-visibility-private",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "makes-a-public-file-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "PRIVATE"]
+    },
+    {
+      "id": "a-missing-path-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["missing.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    },
+    {
+      "id": "a-directory-reports-false-and-the-file-in-it-does-not-change",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "write",
+            "args": ["dir/a.txt", "new\n"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["dir/a.txt", "PUBLIC"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/a.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, false, "PUBLIC"]
+    }
+  ]
+}

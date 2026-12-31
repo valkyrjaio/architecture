@@ -1,0 +1,99 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.set-visibility",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "sets-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PRIVATE"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE"]
+    },
+    {
+      "id": "sets-public-after-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PRIVATE"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PUBLIC"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "PUBLIC"]
+    },
+    {
+      "id": "a-missing-path-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["missing.txt", "PRIVATE"]
+          },
+          {
+            "call": "exists",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    },
+    {
+      "id": "a-directory-reports-false-and-the-file-in-it-does-not-change",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "write",
+            "args": ["dir/a.txt", "new\n"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["dir/a.txt", "PRIVATE"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["dir", "PUBLIC"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/a.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, false, "PRIVATE"]
+    }
+  ]
+}

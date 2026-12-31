@@ -44,6 +44,34 @@
         ]
       },
       "expect": [false, false]
+    },
+    {
+      "id": "a-directory-changes-and-the-file-in-it-does-not",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "write",
+            "args": ["dir/a.txt", "new\n"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["dir/a.txt", "PRIVATE"]
+          },
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/a.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, true, "PRIVATE"]
     }
   ]
 }

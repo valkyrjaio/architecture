@@ -66,6 +66,183 @@
         ]
       },
       "expect": [true, "hello\n"]
+    },
+    {
+      "id": "a-directory-moves-with-everything-under-it",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "moved"]
+          },
+          {
+            "call": "read",
+            "args": ["moved/a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["moved/sub/b.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [
+        true,
+        "hello\n",
+        "other\n",
+        ["dirt/c.txt", "moved/a.txt", "moved/sub/b.txt", "top.txt"]
+      ]
+    },
+    {
+      "id": "a-nested-directory-moves-and-its-parent-stays",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir/sub", "moved"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, ["dir/a.txt", "dirt/c.txt", "moved/b.txt", "top.txt"]]
+    },
+    {
+      "id": "a-directory-whose-name-starts-with-the-same-text-stays",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "moved"]
+          },
+          {
+            "call": "read",
+            "args": ["dirt/c.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["movedt/c.txt"]
+          }
+        ]
+      },
+      "expect": [true, "other\n", false]
+    },
+    {
+      "id": "the-start-of-a-directory-name-is-not-a-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["di", "moved"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt", "dir/sub/b.txt", "dirt/c.txt", "top.txt"]]
+    },
+    {
+      "id": "a-directory-with-no-files-moves",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["empty"]
+          },
+          {
+            "call": "rename",
+            "args": ["empty", "moved"]
+          },
+          {
+            "call": "rename",
+            "args": ["empty", "other"]
+          },
+          {
+            "call": "rename",
+            "args": ["moved", "other"]
+          }
+        ]
+      },
+      "expect": [true, true, false, true]
     }
   ]
 }
