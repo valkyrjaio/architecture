@@ -444,6 +444,10 @@ The handler sets the matched route on the container before it calls the route's
 handler, so a route is reachable from the container as well as from the handler's
 own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
+The handler also sets the response on the container when `handle` has produced it.
+`send` sets the response again after stage 6, because stage 6 can replace it. So the
+`ResponseSent` middleware reads the delivered response from the container.
+
 ---
 
 ## Structs
