@@ -66,7 +66,7 @@ The rest belongs to the language: the files of the tests, their names and struct
 
 Each class takes the suffix that the language gives it, such as `VectorDefectException` or `VectorDefectError`.
 
-The reporter has two operations for a test. `provideVectors` gives the cases of one operation, and `assertVector` checks one case with the closure of the test.
+The reporter has three operations for a test. `provideVectors` gives the cases of one operation, `assertVector` checks one case with the closure of the test, and `assertOutcome` reports the outcome of a parity check.
 
 The runner and the parity checks return an outcome and never touch the test framework. Only the reporter does. A test can therefore read every outcome of the harness, and the harness vectors below depend on that.
 
@@ -108,7 +108,7 @@ The closure of each test builds the values that the operation takes. The harness
 | -------------- | ----------------------- | ------------------------------------------------------------------------------------- |
 | `Checkout`     | `fromEnvironment`       | a checkout                                                                            |
 |                | `getRevision`           | the revision, or nothing when the path is not a git checkout of its own               |
-|                | `getChanges`            | the local changes, each untracked file included                                       |
+|                | `getChanges`            | the local changes in any directory, each untracked file included                      |
 | `Manifest`     | `getPinnedRevision`     | `vectors`                                                                             |
 |                | `getDeclaredComponents` | `components`                                                                          |
 |                | `getDeclaredAdapters`   | the `adapters` of one component                                                       |
@@ -297,7 +297,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 ## The harness vectors
 
-The harness has vectors of its own, in the directory `test-vector-harness/` at the root of a Forseti checkout. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A release of the package has passed them, so a repository that uses the package does not run them again.
+This section defines the vectors of the harness itself. A Forseti revision that a harness package pins must hold them, in the directory `test-vector-harness/` at its root. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A package has no release until it passes them, so a repository that uses the package does not run them again.
 
 ```text
 test-vector-harness/
