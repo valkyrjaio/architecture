@@ -1,7 +1,0 @@
-{
-  "vectors": "0123456",
-  "components": ["sample"],
-  "adapters": {
-    "sample": ["disk"]
-  }
-}

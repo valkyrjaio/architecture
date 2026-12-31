@@ -240,7 +240,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 - Two lists are equal when they hold equal elements in the same order.
 - A list that the test marks with `anyOrder` of `VectorRunner` is equal to a list with the same elements in any order. Each element counts, so two equal elements are two elements. `anyOrder` gives a value that is not a list back unchanged, so a wrong result stays a failure. The test marks a list only where `returns` or the `VECTORS.md` of the component says that the order does not count.
 - Two numbers are equal when they have the same value, so `1` equals `1.0`.
-- An empty map and an empty list are equal, because some languages have one type for both.
+- An empty map and an empty list are equal, because some languages have one type for both. A vector that must tell them apart gives the text, as [`TEST_VECTORS.md`](TEST_VECTORS.md) says.
 - The empty value of the language is null. A language with two empty values, such as `null` and `undefined`, reads both as null, as a result, a list element and a map value.
 - No other two types are equal: null, `false`, `0`, `""` and an empty list are all different.
 - A value that is not neutral data, such as an object of a class, equals nothing.
@@ -297,7 +297,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 ## The harness vectors
 
-[`test-vector-harness/`](test-vector-harness/) holds the vectors of the harness itself. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A release of the package has passed them, so a repository that uses the package does not run them again.
+The harness has vectors of its own, in the directory `test-vector-harness/` at the root of a Forseti checkout. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A release of the package has passed them, so a repository that uses the package does not run them again.
 
 ```text
 test-vector-harness/

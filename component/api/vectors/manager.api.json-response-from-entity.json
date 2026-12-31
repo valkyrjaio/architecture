@@ -30,8 +30,8 @@
             }
           },
           "message": null,
-          "errors": [],
-          "warnings": [],
+          "errors": "[]",
+          "warnings": "[]",
           "status": "success",
           "statusCode": 200
         }

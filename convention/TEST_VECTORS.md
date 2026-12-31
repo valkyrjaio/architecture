@@ -152,6 +152,11 @@ The rules:
 - **Every port can hold the value.** An integer lies between -(2^53 - 1) and
   2^53 - 1. A map never has exactly the keys `0`, `1`, `2` and on, in that order,
   because PHP reads such a map as a list.
+- **A text that leaves the program is a string.** The harness compares `{}` with `[]`, and
+  `1` with `1.0`, as equal values. A case where that difference matters, such as the JSON
+  of a response, therefore gives the exact text, in `input` and in `expect`. When a
+  document leaves the order of the members open, only the part where the difference
+  matters is a text, and `VECTORS.md` says which part.
 - **A list compares in order, unless `returns` or `VECTORS.md` says that it compares
   in any order or as a set.** Each element counts in both cases, so two equal elements
   are two elements.

@@ -1,5 +1,0 @@
-{
-  "operation": "sample.broken.case-not-a-map",
-  "returns": "int",
-  "cases": ["a-case"]
-}

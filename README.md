@@ -58,9 +58,6 @@ directory for each subcomponent:
 | `fixtures/`  | the file inputs the vectors name                                              |
 | `<sub>/`     | the master copy of one subcomponent's README                                  |
 
-`convention/test-vector-harness/` holds the vectors that prove a test vector harness. Some of
-its files are broken on purpose.
-
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
 live in each port's own `README.md`, written from the template.
