@@ -596,9 +596,9 @@ the difference between two processes that edit one record safely, and one proces
 that silently undoes the other.
 
 That holds for the first `update` after a read. Every later `update` of the same
-record also writes the properties that the earlier ones changed. The port decides
-whether an `update` writes the properties of an earlier `create` again. Read the
-record again when another process can change it.
+record also writes the properties that the earlier ones changed. A `create` is the
+exception. The port decides whether a later `update` writes the properties of that
+`create` again. Read the record again when another process can change it.
 
 To put an earlier value back, set the property and call `update` again:
 

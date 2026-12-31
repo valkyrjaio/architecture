@@ -82,8 +82,9 @@ write therefore reaches the store. Such an `update` also overwrites a value that
 another process wrote to the property in between. Read the record again when another
 process can change it.
 
-**The port decides whether an `update` writes the properties of an earlier `create`
-again.** An application therefore changes a property before that `update`.
+**A `create` is the exception.** The port decides whether a later `update` writes the
+properties of that `create` again. Change a property before that `update`, because it
+can have nothing else to write.
 
 **After a `create`, a value that the application sets for the first time is a
 change.** So is the date that a soft deletion stamps.
