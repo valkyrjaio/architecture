@@ -54,7 +54,7 @@ moving from one to the other is a config change.
 **The three write operations differ in what they assert about the path.** `write`
 requires that nothing is there, `update` requires that something is, and `put`
 accepts either. A caller that means "create this" says `write`, so the overwrite
-nobody intended fails instead of succeeding.
+nobody intended reports that it did not go.
 
 Warning: an adapter that implements all three as one unconditional write gives a
 caller no way to express the difference, and the failure it is meant to catch
