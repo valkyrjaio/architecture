@@ -31,8 +31,10 @@ is written from memory, and it misses the breaks that nobody remembers.
    `upgrade/<version>.md`.
 2. The port change that implements the break adds an entry to the `UPGRADE.md` of
    that port.
-3. A break in `sindri` or in an entry adapter adds its entry through a pull
-   request to the framework repository, in the same batch.
+
+`sindri` and the entry adapters are the exception, because they have their own
+repositories. A break in one of them adds its entry through a pull request to the
+framework repository, in the same batch.
 
 A pull request that makes a break on `master` is not complete without its entry.
 
