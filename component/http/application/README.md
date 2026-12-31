@@ -22,6 +22,7 @@ Application component, which holds what every protocol's application shares
 | `Data/Contract/HttpConfigContract`            | the HTTP application config                               |
 | `Data/HttpConfig`                             | the default implementation of the HTTP application config |
 | `Entry/App`                                   | the default entry point                                   |
+| `Entry/Abstract/App`                          | the boot steps every HTTP entry shares                    |
 | `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                      |
 | `Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                 |
 
@@ -154,6 +155,7 @@ App.run(new Config())
 | Entry                          | Runs                                            |
 | ------------------------------ | ----------------------------------------------- |
 | `Entry/App`                    | HTTP on the language's own server               |
+| `Entry/Abstract/App`           | nothing; it is what every HTTP entry shares     |
 | `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares |
 | `Entry/<Runtime>/<Runtime>App` | HTTP on that runtime's server                   |
 

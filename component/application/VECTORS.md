@@ -10,7 +10,7 @@ The `<Framework>` classes of [`APPLICATION.md`](APPLICATION.md#structure) have a
 
 **An `abstract` segment names an abstract class.** The test extends that class with a test double that adds nothing. A port that composes tests the shared value itself. A port that writes the forwarding out in each child runs the `kernel.abstract.child-application` cases on each child that it has.
 
-**The double of `entry.abstract.app` constructs its application.** A boot needs an application, and each protocol's entry constructs its own. The double therefore constructs the double of `kernel.abstract.valkyrja`, with the container and the config that the boot gives it. The double binds nothing for a protocol. It can also record that a step ran.
+**The double of `entry.abstract.app` constructs its application.** A boot needs an application, and one class in each protocol constructs the application of that protocol. The double therefore constructs the double of `kernel.abstract.valkyrja`, with the container and the config that the boot gives it. The double binds nothing for a protocol. It can also record that a step ran.
 
 ---
 

@@ -297,8 +297,9 @@ in order itself.
 9. Runs each callback the config names.
 10. Loads the container data.
 
-Each protocol's entry supplies three steps: step 6, the protocol binding in
-step 7, and step 8. The shared boot does every other step.
+One class in each protocol supplies three steps: step 6, the protocol binding in
+step 7, and step 8. That class is `Entry/Abstract/App` in Http, Grpc and Queue, and
+`Entry/App` in Cli. The shared boot does every other step.
 
 Steps 5 through 10 are one operation of their own, `app`. It takes the config
 and returns the booted application. `start` runs steps 1 through 4 and then

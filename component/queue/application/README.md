@@ -23,6 +23,7 @@ Application component, which holds what every protocol's application shares
 | `Data/QueueConfig`                            | the default implementation of the queue application config |
 | `Entry/App`                                   | the entry that runs one job                                |
 | `Entry/PushApp`                               | the entry that receives one job a processor sends          |
+| `Entry/Abstract/App`                          | the boot steps every queue entry shares                    |
 | `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                       |
 | `Entry/Abstract/PullApp`                      | the base a polling runtime shares                          |
 | `Entry/Abstract/InternalApp`                  | the base an in-process client shares                       |
@@ -123,6 +124,7 @@ A queue entry is told apart by who starts a delivery
 | ------------------------------ | -------------------------------------------------------- |
 | `Entry/App`                    | one job, and settles nothing with a processor            |
 | `Entry/PushApp`                | one job that a processor sends, and sends the settlement |
+| `Entry/Abstract/App`           | nothing; it is what every queue entry shares             |
 | `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares          |
 | `Entry/Abstract/PullApp`       | nothing; it is what a polling runtime shares             |
 | `Entry/Abstract/InternalApp`   | nothing; it is what an in-process client shares          |

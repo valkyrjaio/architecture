@@ -154,11 +154,13 @@ not change. A component implements the module's contract only when it declares t
 
 ### Application entry
 
-Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's `App` and
-`Abstract/WorkerApp`:
+Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's `App`,
+`Abstract/App` and `Abstract/WorkerApp`:
 
-- Each entry constructs the module's own application. That is the one boot step a protocol entry
-  supplies; the rest of the boot stays in the shared `Application/Entry/Abstract/App`.
+- A **protocol base**, `Entry/Abstract/App`, which extends the shared `Application/Entry/Abstract/App`.
+  It supplies the three boot steps that belong to the protocol: it constructs the module's own
+  application, and it binds that application and the config under the module's contracts. The rest of
+  the boot stays in the shared class. The single-shot entry and the worker base both extend it.
 - A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
   `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so
@@ -210,8 +212,8 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
 - [ ] The module's `Application` subcomponent: the application contract, the component provider contract,
       the application, the child application, the component provider and the config.
-- [ ] Single-shot + worker-base application entry in `Application/Entry/`, each constructing the module's
-      own application.
+- [ ] The protocol base in `Application/Entry/Abstract/`, which constructs the module's own application,
+      and the single-shot entry and the worker base that extend it.
 - [ ] Adapter(s) in separate entry module(s).
 - [ ] Tests mirroring the source tree at 100% coverage, including end-to-end wiring.
 

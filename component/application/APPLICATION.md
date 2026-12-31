@@ -52,23 +52,23 @@ resolves: the shared `ApplicationContract`, or its own protocol's contract.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                              | Is                                                                           |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                              |
-| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                              |
-| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                               |
-| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                      |
-| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none                   |
-| `Directory/Directory`                                              | resolves a path inside the project                                           |
-| `Constant/<Framework>Info`                                         | the framework's own version and identity                                     |
-| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the application's construction |
-| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                             |
-| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components         |
-| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                           |
-| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                                    |
-| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                                    |
-| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                              |
-| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                           |
+| Class                                                              | Is                                                                       |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                          |
+| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                          |
+| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                           |
+| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                  |
+| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none               |
+| `Directory/Directory`                                              | resolves a path inside the project                                       |
+| `Constant/<Framework>Info`                                         | the framework's own version and identity                                 |
+| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the protocol's three steps |
+| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                         |
+| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components     |
+| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                       |
+| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                                |
+| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                                |
+| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                          |
+| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                       |
 
 **The application class carries the framework's own name**, not `Application`.
 The contract is `ApplicationContract`, so the class needs a name of its own, and
@@ -317,6 +317,7 @@ component provider and its application config.
 | `<P>/Application/Data/Contract/<P>ConfigContract`             | the protocol's application config, which extends `ConfigContract`                   |
 | `<P>/Application/Data/<P>Config`                              | the default implementation of the protocol's application config                     |
 | `<P>/Application/Entry/App`                                   | the protocol's default entry point                                                  |
+| `<P>/Application/Entry/Abstract/App`                          | the boot steps the protocol's entries share, for a protocol with a worker base      |
 | `<P>/Application/Entry/Abstract/WorkerApp`                    | the worker base for a persistent runtime                                            |
 | `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                                           |
 
@@ -352,12 +353,19 @@ application runs one protocol, and Cli reads another protocol by booting it
 ### Each entry builds its own protocol's application
 
 The boot in `Entry/Abstract/App` stays shared. **Three steps belong to the
-protocol.** Each protocol's `Entry/App` constructs its own protocol's
-application, binds that application under the protocol's application contract,
-and binds the config under the protocol's config contract. The shared boot does
-every other step, and it binds the application under the shared contract. Each worker base constructs the same protocol
-application. A runtime entry extends a worker base, so it inherits the
-protocol's application with no code of its own.
+protocol.** They construct the protocol's own application, bind that application
+under the protocol's application contract, and bind the config under the
+protocol's config contract. The shared boot does every other step, and it binds
+the application under the shared contract.
+
+**One class in each protocol holds the three steps.** Http, Grpc and Queue each
+have a worker base beside the default entry. Their `Entry/Abstract/App` extends
+the shared `Entry/Abstract/App` and holds the steps, and each default entry and the
+worker base extend it. A runtime entry extends a worker base, so it inherits
+the protocol's application with no code of its own.
+
+Cli has one entry and no worker base, so it has no `Entry/Abstract/App` of its own.
+Its `Entry/App` extends the shared one and holds the three steps.
 
 Queue has more than one default, because a queue entry is told apart by who
 starts a delivery:
@@ -366,6 +374,7 @@ starts a delivery:
 | ------------------------------------------------ | -------------------------------------------------- |
 | `Queue/Application/Entry/App`                    | one job                                            |
 | `Queue/Application/Entry/PushApp`                | one job that a processor sends, and its settlement |
+| `Queue/Application/Entry/Abstract/App`           | nothing; it is what every queue entry shares       |
 | `Queue/Application/Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares    |
 | `Queue/Application/Entry/Abstract/PullApp`       | nothing; it is what a polling runtime shares       |
 | `Queue/Application/Entry/Abstract/InternalApp`   | nothing; it is what an in-process client shares    |
@@ -383,7 +392,8 @@ name.** The default entry keeps the bare name `App`, and a runtime entry is
 **In the framework, the protocol's `Application` subcomponent holds the
 entries.** `Entry/App` is the default, and each runtime that needs its own
 server gets a directory with its `<Runtime>App` inside it. So the class name
-alone tells the runtime, and no two classes in one protocol share a name.
+alone tells the runtime, and no two entries that a runtime starts share a name in
+one protocol.
 
 **In an application and in the template, the protocol module holds the
 entries.** The application's axis is the protocol module, which owns the config,
@@ -392,11 +402,12 @@ them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
-several classes named `App` inside one protocol, and a reader cannot tell them
+several entries named `App` inside one protocol, and a reader cannot tell them
 apart by name.
 
-A shared abstract base holds what every entry does, and each protocol's worker
-base holds what a persistent runtime does.
+The shared abstract base holds what every entry does. A protocol's abstract base
+holds what each entry of that protocol does, and its worker base holds what a
+persistent runtime does.
 
 ---
 
@@ -491,9 +502,15 @@ one.
 | Python     | an abstract base class subclasses the shared `ApplicationContract`; the class subclasses the shared one | `isinstance`                        | a module alias                |
 
 **Go composes.** Go has one shared application struct, which every protocol
-application embeds. Each protocol's `App` entry wraps the shared struct in its
-own protocol struct before the boot binds it. The shared boot is typed by the
-shared contract, and the protocol reader sits on the protocol contract only.
+application embeds. The construction step of each protocol wraps the shared struct
+in its own protocol struct before the boot binds it. The shared boot is typed by
+the shared contract, and the protocol reader sits on the protocol contract only.
+
+**Go has no abstract segment.** So the default entry and the protocol's
+`Entry/Abstract/App` are in one Go package, and they cannot both be `App`. Go
+spells the abstract one as the unexported struct `app`, and each default entry and
+`WorkerApp` embed it. An application in another package cannot embed `app`, so it
+embeds `App` or `WorkerApp`.
 
 **TypeScript has no interface at run time.** A TypeScript type guard checks the
 protocol getter on the provider, so a provider implements a protocol contract by
@@ -511,6 +528,7 @@ The build tool makes the same test as each port's run time
 | which protocol `Application` subcomponents exist   | a port declares one for each protocol it has                                  |
 | how a protocol application shares the shared logic | a port inherits from the abstract application, or composes it as a field (Go) |
 | how a provider's protocol is checked               | a nominal port checks the contract; a structural port checks the getter       |
+| how a protocol's `Entry/Abstract/App` is spelled   | a port with no abstract segment uses an unexported type (Go)                  |
 | how a shared class of the same name is qualified   | each language has its own way to name two classes that share a name           |
 | how a path is resolved                             | each language names its own path separator and root                           |
 
