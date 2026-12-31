@@ -114,9 +114,10 @@ visibility.
 and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 **`createDir` makes a directory that exists while it holds no file, in every store.**
-The in-memory adapter keeps each such directory beside its files. A store like S3
-writes an empty object whose path is the name and a separator. That object only marks
-the directory. It is no file, and its visibility is not a visibility of the directory.
+It makes each missing directory of the path in the same way. The in-memory adapter keeps
+each such directory beside its files. A store like S3 writes one empty object for each
+directory of the path, and the path of that object is the directory and a separator. The
+object only marks the directory. It is no file, and its visibility is not a visibility of the directory.
 
 **What a new path holds decides whether a `rename` or a `copy` goes:**
 
@@ -144,8 +145,7 @@ and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3
 both, so its adapter checks the path first.
 
 **A `createDir` of a directory that exists goes.** It changes no file and no visibility.
-The directory then stays while it holds no file, as every directory that `createDir`
-makes does.
+The directory then stays while it holds no file, as a new one does.
 
 **A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
 store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there
