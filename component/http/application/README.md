@@ -177,7 +177,7 @@ steps once, and sets the default timezone
 | Operation                 | Does                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `handle`                  | serves one request on a child, and binds the response sender where the entry passes one                      |
+| `handle`                  | serves one request on a child, and binds the response sender where the entry passes one                       |
 | `bootstrapParentServices` | resolves the services the parent holds                                                                        |
 | `getChildApplication`     | constructs the child application for a request                                                                |
 | `getChildContainer`       | constructs the child container for a request                                                                  |
