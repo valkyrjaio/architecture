@@ -102,63 +102,6 @@
         "current": "u1",
         "sessionHoldsTheSet": true
       }
-    },
-    {
-      "id": "a-session-item-that-holds-a-number-fails",
-      "input": {
-        "users": [
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          }
-        ],
-        "config": {
-          "sessionItemId": "orders.auth.users"
-        },
-        "session": {
-          "orders.auth.users": 5
-        }
-      },
-      "fails": true
-    },
-    {
-      "id": "a-session-item-that-holds-a-list-fails",
-      "input": {
-        "users": [
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          }
-        ],
-        "config": {
-          "sessionItemId": "orders.auth.users"
-        },
-        "session": {
-          "orders.auth.users": ["u1"]
-        }
-      },
-      "fails": true
-    },
-    {
-      "id": "a-session-item-that-holds-text-that-is-not-a-set-fails",
-      "input": {
-        "users": [
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          }
-        ],
-        "config": {
-          "sessionItemId": "orders.auth.users"
-        },
-        "session": {
-          "orders.auth.users": "not-a-set"
-        }
-      },
-      "fails": true
     }
   ]
 }

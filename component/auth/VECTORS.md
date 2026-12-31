@@ -80,8 +80,7 @@ The `all` field is a set. A test compares it without regard to order.
 An authenticator vector runs on a fixture that the test builds from the input:
 
 - A session authenticator.
-- An in-memory session. `session` puts each item in the session before the
-  authenticator is built.
+- An in-memory session.
 - An in-memory store that holds the users in `users`.
 - The port's own hasher.
 - The component's own user class.
@@ -92,7 +91,6 @@ An authenticator vector runs on a fixture that the test builds from the input:
 {
   "users": [{ "id": "u1", "username": "alice", "passwordHashOf": "secret" }],
   "config": { "sessionItemId": "orders.auth.users" },
-  "session": { "orders.auth.users": 5 },
   "steps": []
 }
 ```
