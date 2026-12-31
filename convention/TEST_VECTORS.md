@@ -132,7 +132,7 @@ The rules:
   kebab case, with the `Contract` suffix removed. A constant or an enum case
   uses the method `value`.
   Where each port names a method after its own runtime, the `<method>` segment is one
-  neutral name, and the component's `VECTORS.md` names the method in each port.
+  neutral name, and the component's `VECTORS.md` states which method it stands for.
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.
