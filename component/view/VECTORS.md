@@ -92,7 +92,7 @@ The cases test the renderer contract, so the test runs every case on each render
 
 A `call` part states what the template does, and not the call it makes. An engine with a layout syntax of its own uses that syntax in place of `setLayout`, `startBlock` and `getBlock`.
 
-The port keeps the templates in its own test tree, in one directory for each case. The directory has the name of the case id, and each file has the name of the template, with the extension of the engine. The test builds the renderer over the directory of the case:
+The port keeps the templates in its own test tree, in one directory for each case that has templates. The directory has the name of the case id, and each file has the name of the template, with the extension of the engine. The test builds the renderer over the directory of the case:
 
 ```text
 the-page-renders-inside-the-layout-it-names/
