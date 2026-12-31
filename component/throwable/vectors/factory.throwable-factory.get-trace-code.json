@@ -1,0 +1,171 @@
+{
+  "operation": "throwable.factory.throwable-factory.get-trace-code",
+  "returns": {
+    "length": "int — the number of characters in the code of the first throwable",
+    "lowercaseHex": "bool — every code holds only the characters 0-9 and a-f",
+    "sameAsFirst": "list<bool> — for each throwable after the first, whether its code equals the code of the first throwable. The test builds input.throwables this way: type 'first' and 'second' are two concrete fixture throwables of the port. site 'one' and 'two' are two distinct named functions, not closures. A site function takes the type as its only argument; it reads the message from fixture state that the test sets before the call, so no traced frame holds the message, and it returns a new throwable of that type with that message. The test builds every entry with one call expression in one loop, which calls the site function that the entry names. {\"same\": i} is the object built for entry i, not a new throwable"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-code-has-32-characters",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "length": 32
+      }
+    },
+    {
+      "id": "a-code-is-rendered-as-lowercase-hex",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "lowercaseHex": true
+      }
+    },
+    {
+      "id": "one-throwable-gives-the-same-code-each-time",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          },
+          {
+            "same": 0
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "two-throwables-of-one-type-from-one-site-share-a-code",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          },
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "a-different-message-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Order 4821 failed",
+            "site": "one"
+          },
+          {
+            "type": "first",
+            "message": "Order 9137 failed",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "an-empty-message-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          },
+          {
+            "type": "first",
+            "message": "",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "a-different-type-from-one-site-gives-a-different-code",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          },
+          {
+            "type": "second",
+            "message": "Failure",
+            "site": "one"
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "one-type-from-a-different-site-gives-a-different-code",
+      "input": {
+        "throwables": [
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "one"
+          },
+          {
+            "type": "first",
+            "message": "Failure",
+            "site": "two"
+          }
+        ]
+      },
+      "expect": {
+        "sameAsFirst": [
+          false
+        ]
+      }
+    }
+  ]
+}
