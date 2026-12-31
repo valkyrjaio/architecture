@@ -63,8 +63,8 @@ Where this document states another rule, this document wins. Where the command
 fails, an operation that reports whether it went reports that it did not go.
 
 **A write, a `rename` and a `copy` create each missing directory of the new path.**
-Here the commands fail. A store such as S3 has no directory that can be missing, so
-the result must be the same without one.
+Here the commands fail. S3 has no directory that can be missing, so there the call
+succeeds. Every other store gives the same result.
 
 The rule does not cover the null adapter, because it holds nothing.
 
