@@ -521,13 +521,14 @@ select = orm.createQueryBuilder()
 
 | Enum           | Holds                                                         |
 | -------------- | ------------------------------------------------------------- |
-| `Comparison`   | the comparisons, in the table below                           |
+| `Comparison`   | the comparisons, such as `EQUALS`                             |
 | `WhereType`    | `DEFAULT`, `AND`, `OR`, `NOT`, `AND_NOT` and `OR_NOT`         |
 | `JoinType`     | `DEFAULT`, `INNER`, `LEFT`, `RIGHT`, `OUTER` and `FULL_OUTER` |
 | `JoinOperator` | `ON` and `WHERE`                                              |
 | `SortOrder`    | `ASC` and `DESC`                                              |
 
-Every store runs these comparisons. A column that holds null matches none of them:
+Every store runs the comparisons in this table. A column that holds null matches
+none of them, and `NOT_IN` selects no row when its list or its subquery holds a null:
 
 | Case                 | Selects a row whose column            |
 | -------------------- | ------------------------------------- |

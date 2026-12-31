@@ -674,6 +674,50 @@
       ]
     },
     {
+      "id": "a-column-that-holds-null-matches-no-comparison",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "writer_id",
+                  "value": 1
+                },
+                "comparison": "NOT_EQUAL"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "writer_id",
+            "value": 1
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
       "id": "a-not-condition-opens-the-list",
       "input": {
         "rows": {
