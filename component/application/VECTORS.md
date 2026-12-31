@@ -35,7 +35,7 @@ The input of a config vector or a `kernel` vector is a map from a config setting
 }
 ```
 
-The id of a framework provider is its class name in kebab case, without the `ComponentProvider` suffix. The id of a framework middleware is its class name in kebab case, without the `Middleware` suffix.
+The id of a framework component provider is its neutral name, as [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-neutral-name) defines it. The id of a framework middleware is its class name in kebab case, without the `Middleware` suffix.
 
 The input of a `child-application` vector holds `parent`, which is the config input of the parent application. An empty input gives the parent the default config.
 
