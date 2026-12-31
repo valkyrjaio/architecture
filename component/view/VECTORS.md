@@ -92,6 +92,8 @@ The response factory vectors use the same renderer. The test builds the factory 
 
 A `render` or a `render-file` case of a renderer runs on a renderer that the port ships, and not on the fixture renderer. The case describes each template, and each port writes that template in the syntax of its own engine. The HTML is the contract. How the engine makes the HTML is the port's own choice.
 
+In a case of any `renderer.*` file, an absent `variables` means that the test passes no variables. The case then tests the default. A language with no default argument passes an empty map.
+
 The `renderer.renderer.*` cases test the renderer contract, so the test runs every case on each renderer that the port ships. The null renderer is the exception, because it renders empty text. A renderer over a template package runs the cases too. No case names the package, and the result is the same.
 
 `input.templates` maps the name of a template to its parts. The parts have the shapes that "The fixture renderer" defines. A `var` part writes the variable with no escaping. One more shape writes a variable escaped, in the way the engine offers:
