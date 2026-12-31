@@ -120,6 +120,96 @@
         ]
       },
       "expect": [true, false, true]
+    },
+    {
+      "id": "a-directory-with-no-files-goes",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false]
+    },
+    {
+      "id": "a-missing-path-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "dirt/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dirt/a.txt"]]
+    },
+    {
+      "id": "a-file-reports-false-and-stays",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "hello\n"]
+    },
+    {
+      "id": "the-root-reports-false-and-keeps-everything",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": [""]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt", "dir/b.txt"]]
     }
   ]
 }

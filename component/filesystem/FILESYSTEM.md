@@ -118,6 +118,34 @@ The in-memory adapter keeps each such directory beside its files. A store like S
 writes an empty object whose path is the name and a separator. That object only marks
 the directory. It is no file, and its visibility is not a visibility of the directory.
 
+**What a new path holds decides whether a `rename` or a `copy` goes:**
+
+| The new path holds | A file             | A directory                              |
+| ------------------ | ------------------ | ---------------------------------------- |
+| nothing            | goes               | a `rename` goes, and a `copy` never does |
+| a file             | replaces that file | does not go                              |
+| a directory        | does not go        | does not go                              |
+| the item itself    | does not go        | does not go                              |
+
+The command puts an item inside a directory that is at the new path. An operation here
+does not, because the final path would then depend on what the store holds.
+
+**An operation that removes says so when nothing went.** A `delete` of a missing path or
+of a directory reports that it did not go, and so does a `deleteDir` of a missing path or
+of the root. A `deleteDir` of a file reports that it did not go, and the file stays. The
+command removes the file, but the name of the operation says directory. A store whose own
+removal succeeds for a missing path, such as S3, needs a check before the removal.
+
+**A file and a directory never share a path, and no path runs through a file.** A write,
+a `rename`, a `copy` or a `createDir` that breaks this rule reports that it did not go,
+and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3 allows
+both, so its adapter checks the path first. A `createDir` of a directory that exists
+goes, and it changes nothing, the visibility included.
+
+**A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
+store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there
+gives the time of the move.
+
 ### Asking about a file
 
 | Operation      | Reports                                     |
@@ -142,6 +170,9 @@ directory.
 
 Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
+
+**A `listContents` of a missing directory gives an empty list.** The command fails. S3
+cannot tell a missing directory from an empty one, so no store reports the difference.
 
 ### Visibility
 

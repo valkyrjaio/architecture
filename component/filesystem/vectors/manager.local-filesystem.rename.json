@@ -349,6 +349,252 @@
         ]
       },
       "expect": [false, ["dir/a.txt", "dir/sub/b.txt", "dirt/c.txt", "top.txt"]]
+    },
+    {
+      "id": "a-file-replaces-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n", false]
+    },
+    {
+      "id": "a-file-does-not-move-onto-a-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt", "dir/b.txt"]]
+    },
+    {
+      "id": "a-file-does-not-move-onto-a-directory-with-no-files",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false, ["a.txt"], true]
+    },
+    {
+      "id": "a-file-does-not-move-onto-itself",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "hello\n"]
+    },
+    {
+      "id": "a-file-does-not-move-to-a-path-under-a-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["b.txt", "a.txt/b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt", "b.txt"]]
+    },
+    {
+      "id": "a-directory-does-not-move-onto-a-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "other/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "other"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt", "other/b.txt"]]
+    },
+    {
+      "id": "a-directory-does-not-move-onto-a-directory-with-no-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["empty"]
+          },
+          {
+            "call": "rename",
+            "args": ["dir", "empty"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["empty"]
+          }
+        ]
+      },
+      "expect": [true, false, ["dir/a.txt"], true]
+    },
+    {
+      "id": "a-directory-does-not-move-onto-a-file",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "other\n", ["b.txt", "dir/a.txt"]]
+    },
+    {
+      "id": "a-directory-does-not-move-onto-itself",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt"]]
     }
   ]
 }

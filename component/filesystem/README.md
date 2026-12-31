@@ -203,6 +203,21 @@ moves each file. The call takes longer for a directory that holds more files. It
 copies every file before it removes the first original, so a failure loses no file.
 A failure can leave some of the copies.
 
+A `rename` or a `copy` of a file replaces a file at the new path. Every other new path
+that holds something makes the call return false, and nothing changes:
+
+```text
+// False where archive/2025 is a directory. Name the file in the new path.
+filesystem.rename("uploads/4821.pdf", "archive/2025")
+filesystem.rename("uploads/4821.pdf", "archive/2025/4821.pdf")
+```
+
+A `copy` takes a file only. A `delete` of a missing path or of a directory returns
+false, and so does a `deleteDir` of a missing path, of a file or of the root.
+
+A path cannot run through a file. A write to `a.txt/b.txt` returns false where `a.txt`
+is a file.
+
 Warning: `deleteDir` removes every file under the path it is given. Pass the
 directory you mean, and never the one above it.
 
@@ -232,6 +247,8 @@ type = filesystem.mimetype("uploads/4821.pdf")
 Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
 raise for a path that holds no file. This rule does not cover the null adapter.
 Call `exists` first where the file can be missing.
+
+A `listContents` of a missing directory returns an empty list.
 
 `update`, `updateStream` and `copy` return false for a path that holds no file.
 `rename` and each visibility change return false for a path that holds no file and

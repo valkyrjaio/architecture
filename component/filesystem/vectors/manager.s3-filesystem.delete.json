@@ -1,0 +1,71 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.delete",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-missing-path-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["missing.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt"]]
+    },
+    {
+      "id": "a-directory-reports-false-and-keeps-its-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt"]]
+    },
+    {
+      "id": "a-directory-with-no-files-reports-false-and-stays",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false, true]
+    }
+  ]
+}

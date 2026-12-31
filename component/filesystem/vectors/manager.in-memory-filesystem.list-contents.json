@@ -212,6 +212,28 @@
         ]
       },
       "expect": [true, false, []]
+    },
+    {
+      "id": "a-missing-directory-holds-nothing",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["missing"]
+          },
+          {
+            "call": "listContents",
+            "args": ["missing", true]
+          }
+        ]
+      },
+      "expect": [[], []]
     }
   ]
 }
