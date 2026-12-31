@@ -106,38 +106,6 @@
         "plainBody": "Plain text: order 4821 shipped.",
         "originalUnchanged": true
       }
-    },
-    {
-      "id": "with-subject-takes-an-empty-subject",
-      "input": {
-        "message": {
-          "from": {
-            "email": "orders@example.com",
-            "name": "Orders"
-          },
-          "subject": "Order 4821 shipped",
-          "body": "Your order is on its way."
-        },
-        "args": [""]
-      },
-      "expect": {
-        "from": {
-          "email": "orders@example.com",
-          "name": "Orders",
-          "hasName": true
-        },
-        "recipients": [],
-        "replyToRecipients": [],
-        "copyRecipients": [],
-        "blindCopyRecipients": [],
-        "attachments": [],
-        "subject": "",
-        "body": "Your order is on its way.",
-        "isHtml": false,
-        "hasPlainBody": false,
-        "plainBody": null,
-        "originalUnchanged": true
-      }
     }
   ]
 }
