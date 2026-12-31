@@ -65,15 +65,19 @@ step down trades one for the other, and most code never leaves the first.
 An entity is the application's own record. It implements a contract rather than
 extending a base, so the application owns the class.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                               |
+| ------------------------ | --------------------------------------------------------------------- |
+| `getIdValue`             | the value that identifies this record                                 |
+| `asStorableArray`        | every property, in the form the store writes                          |
+| `asStorableChangedArray` | the changed properties, and those an earlier write stored as a change |
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
 write; writing only what this caller changed does not.
+
+**A property that a write stored as a change stays in that form.** The next
+`update` of the same record writes it again. A value that goes back to what it was
+before the write therefore reaches the store.
 
 The component also reads metadata about an entity:
 
@@ -125,6 +129,9 @@ A repository is the surface for one entity:
 | `update`      | writes the changes to an existing record                  |
 | `delete`      | deletes, respecting soft deletion where the entity has it |
 | `forceDelete` | removes the record whatever the entity implements         |
+
+**`create` keeps an identifier that the application set.** It reads the identifier
+from the store only when the entity has none.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a

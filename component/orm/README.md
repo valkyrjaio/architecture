@@ -182,11 +182,11 @@ read.
 An entity implements `EntityContract`. Where this port ships a base the entities
 share, extend that instead.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                               |
+| ------------------------ | --------------------------------------------------------------------- |
+| `getIdValue`             | the value that identifies this record                                 |
+| `asStorableArray`        | every property, in the form the store writes                          |
+| `asStorableChangedArray` | the changed properties, and those an earlier write stored as a change |
 
 ```text
 class Post implements EntityContract {
@@ -255,8 +255,10 @@ posts.create(post)
 id = post.id
 ```
 
-`create` reads that identifier through the manager's `lastInsertId`, and it
-writes the value onto the record.
+When the record has no identifier, `create` reads the new one through the
+manager's `lastInsertId`, and it writes the value onto the record. An identifier
+that the application set stays as it is, and `create` does not call
+`lastInsertId`.
 
 ### `delete` marks, `forceDelete` removes
 
@@ -534,7 +536,9 @@ type is a value rather than a decision in the code.
 ## Writing changes, not whole records
 
 `update` writes the properties that changed since the read, and it matches the
-record on the identifier field. `asStorableChangedArray` is the form it writes.
+record on the identifier field. It also writes each property that an earlier write
+of the same record stored as a change. `asStorableChangedArray` is the form it
+writes.
 
 ```text
 post = posts.find(1)
@@ -549,8 +553,18 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-Warning: an entity with no changed property renders a write with nothing to set,
-and no store accepts that statement. Call `update` after a property changed.
+To put an earlier value back, set the property and call `update` again:
+
+```text
+post.title = "The first title"
+
+// Writes the title again, because the last update stored another one.
+posts.update(post)
+```
+
+Warning: an entity that has no property to write renders a write with nothing to
+set, and no store accepts that statement. After a read, call `update` only when a
+property changed.
 
 ## Wrapping a multi-record change in a transaction
 
