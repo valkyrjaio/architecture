@@ -302,6 +302,81 @@
         ]
       },
       "expect": [true, false, false]
+    },
+    {
+      "id": "a-missing-source-keeps-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["missing.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          }
+        ]
+      },
+      "expect": [false, "other\n"]
+    },
+    {
+      "id": "a-file-is-copied-to-a-path-that-another-directory-name-starts-with",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "read",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n"]
+    },
+    {
+      "id": "the-copy-has-the-time-of-the-copy-and-the-original-keeps-its-time",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt",
+            "modified": 1000000000
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [true, "NEW", "KEPT"]
     }
   ]
 }

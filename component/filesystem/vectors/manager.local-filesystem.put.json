@@ -116,6 +116,54 @@
         ]
       },
       "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "a-deeper-path-under-a-file-reports-false-and-keeps-the-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["a.txt/x/y.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "writes-to-a-path-that-another-directory-name-starts-with",
+      "input": {
+        "seed": [
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["dir", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
     }
   ]
 }

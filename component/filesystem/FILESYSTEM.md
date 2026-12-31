@@ -130,6 +130,8 @@ the directory. It is no file, and its visibility is not a visibility of the dire
 The command puts an item inside a directory that is at the new path. An operation here
 does not, because the final path would then depend on what the store holds.
 
+A directory never moves to a path under itself, and nothing moves to a path under a file.
+
 **An operation that removes says so when nothing went.** A `delete` of a missing path or
 of a directory reports that it did not go, and so does a `deleteDir` of a missing path or
 of the root. A `deleteDir` of a file reports that it did not go, and the file stays. The
@@ -139,8 +141,11 @@ removal succeeds for a missing path, such as S3, needs a check before the remova
 **A file and a directory never share a path, and no path runs through a file.** A write,
 a `rename`, a `copy` or a `createDir` that breaks this rule reports that it did not go,
 and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3 allows
-both, so its adapter checks the path first. A `createDir` of a directory that exists
-goes, and it changes nothing, the visibility included.
+both, so its adapter checks the path first.
+
+**A `createDir` of a directory that exists goes.** It changes no file and no visibility.
+The directory then stays while it holds no file, as every directory that `createDir`
+makes does.
 
 **A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
 store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there

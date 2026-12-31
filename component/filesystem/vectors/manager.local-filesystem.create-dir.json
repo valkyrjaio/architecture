@@ -92,6 +92,58 @@
         ]
       },
       "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "a-directory-that-exists-stays-after-its-last-file-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true]
+    },
+    {
+      "id": "a-deeper-path-under-a-file-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["a.txt/x/y"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
     }
   ]
 }

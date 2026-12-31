@@ -212,6 +212,13 @@ filesystem.rename("uploads/4821.pdf", "archive/2025")
 filesystem.rename("uploads/4821.pdf", "archive/2025/4821.pdf")
 ```
 
+A `rename` keeps the time of a file, except on S3, where the file gets the time of the
+move. A `copy` gives the new file the time of the copy. A directory cannot move to a
+path under itself.
+
+A `createDir` of a directory that exists returns true, and it changes no file and no
+visibility.
+
 A `copy` takes a file only. A `delete` of a missing path or of a directory returns
 false, and so does a `deleteDir` of a missing path, of a file or of the root.
 
@@ -361,6 +368,9 @@ filesystem = new InMemoryFilesystem(
     ),
 )
 ```
+
+A file also takes the time that `timestamp` reports, in seconds since the Unix epoch.
+It is the argument after the metadata.
 
 ## Configuration
 

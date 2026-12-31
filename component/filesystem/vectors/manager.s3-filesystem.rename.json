@@ -751,6 +751,165 @@
         ]
       },
       "expect": [false, ["dir/a.txt"]]
+    },
+    {
+      "id": "a-missing-source-keeps-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["missing.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          }
+        ]
+      },
+      "expect": [false, "other\n"]
+    },
+    {
+      "id": "a-directory-does-not-move-to-a-path-under-a-file",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "b.txt/dir"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "other\n", ["b.txt", "dir/a.txt"]]
+    },
+    {
+      "id": "a-file-moves-to-a-path-that-another-directory-name-starts-with",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "read",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, "hello\n", ["dir", "dirt/c.txt"]]
+    },
+    {
+      "id": "a-moved-file-has-the-time-of-the-move",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt",
+            "modified": 1000000000
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["b.txt"]
+          }
+        ]
+      },
+      "expect": [true, "NEW"]
+    },
+    {
+      "id": "each-file-in-a-moved-directory-has-the-time-of-the-move",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt",
+            "modified": 1000000000
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["dir", "moved"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["moved/a.txt"]
+          }
+        ]
+      },
+      "expect": [true, "NEW"]
+    },
+    {
+      "id": "a-failed-copy-keeps-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "copyFails": "a.txt",
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "other\n", "hello\n"]
     }
   ]
 }

@@ -53,6 +53,14 @@ a path and a fixture:
 - **The S3 test** puts one object in the bucket double for each entry. The key is
   the path.
 
+An entry can also name `modified`, the time when the file last changed, in seconds
+since the Unix epoch. The local test sets that time on the file, the in-memory test
+passes it to the in-memory file, and the double stores it with the object:
+
+```json
+{ "seed": [{ "path": "a.txt", "fixture": "seed/hello.txt", "modified": 1000000000 }] }
+```
+
 A case with no `seed` starts with no files.
 
 ---
@@ -60,7 +68,8 @@ A case with no `seed` starts with no files.
 ## The bucket double
 
 The test gives the S3 adapter a client whose calls reach a map in memory, and no
-service. The map holds the content and the visibility of each key. An object
+service. The map holds the content, the visibility and the time of each key. A write and
+a copy set the time of the request. An object
 is private unless the request that writes it sets a visibility. A copy is a new object,
 so it does not keep the visibility of its source.
 
@@ -152,6 +161,16 @@ A `timestamp` result in a case that writes the file is a bool:
 
 The 1 second of tolerance allows for a store that rounds the time of a change
 down.
+
+### A timestamp of a seeded file
+
+In a case whose seed names `modified`, a `timestamp` result is one of three names:
+
+| Name    | The timestamp                              |
+| ------- | ------------------------------------------ |
+| `KEPT`  | equals the `modified` time of the seed     |
+| `NEW`   | passes the clock test of the section above |
+| `OTHER` | is any other time                          |
 
 ---
 
