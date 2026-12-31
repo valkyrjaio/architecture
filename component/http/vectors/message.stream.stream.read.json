@@ -142,7 +142,7 @@
     {
       "id": "read-on-a-write-only-stream-is-rejected",
       "input": {
-        "mode": "w",
+        "mode": "WRITE",
         "steps": [
           {
             "call": "read",

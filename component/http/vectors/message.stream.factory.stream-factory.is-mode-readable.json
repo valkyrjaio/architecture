@@ -51,6 +51,11 @@
       "id": "empty-mode-is-not-readable",
       "input": "",
       "expect": false
+    },
+    {
+      "id": "plus-flag-alone-is-readable",
+      "input": "+",
+      "expect": true
     }
   ]
 }

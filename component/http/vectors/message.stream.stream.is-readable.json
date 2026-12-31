@@ -16,7 +16,7 @@
     {
       "id": "mode-r-is-readable",
       "input": {
-        "mode": "r",
+        "mode": "READ",
         "steps": [
           {
             "call": "isReadable"
@@ -28,7 +28,7 @@
     {
       "id": "mode-r-plus-is-readable",
       "input": {
-        "mode": "r+",
+        "mode": "READ_WRITE",
         "steps": [
           {
             "call": "isReadable"
@@ -40,7 +40,7 @@
     {
       "id": "mode-w-is-not-readable",
       "input": {
-        "mode": "w",
+        "mode": "WRITE",
         "steps": [
           {
             "call": "isReadable"
@@ -52,7 +52,7 @@
     {
       "id": "mode-w-plus-is-readable",
       "input": {
-        "mode": "w+",
+        "mode": "WRITE_READ",
         "steps": [
           {
             "call": "isReadable"
@@ -64,7 +64,7 @@
     {
       "id": "mode-a-is-not-readable",
       "input": {
-        "mode": "a",
+        "mode": "WRITE_END",
         "steps": [
           {
             "call": "isReadable"
@@ -76,7 +76,7 @@
     {
       "id": "mode-a-plus-is-readable",
       "input": {
-        "mode": "a+",
+        "mode": "WRITE_READ_END",
         "steps": [
           {
             "call": "isReadable"
@@ -88,7 +88,7 @@
     {
       "id": "mode-x-is-not-readable",
       "input": {
-        "mode": "x",
+        "mode": "CREATE_WRITE",
         "steps": [
           {
             "call": "isReadable"
@@ -100,7 +100,7 @@
     {
       "id": "mode-x-plus-is-readable",
       "input": {
-        "mode": "x+",
+        "mode": "CREATE_WRITE_READ",
         "steps": [
           {
             "call": "isReadable"
@@ -112,7 +112,7 @@
     {
       "id": "mode-c-is-not-readable",
       "input": {
-        "mode": "c",
+        "mode": "WRITE_CREATE",
         "steps": [
           {
             "call": "isReadable"
@@ -124,7 +124,7 @@
     {
       "id": "mode-c-plus-is-readable",
       "input": {
-        "mode": "c+",
+        "mode": "WRITE_READ_CREATE",
         "steps": [
           {
             "call": "isReadable"

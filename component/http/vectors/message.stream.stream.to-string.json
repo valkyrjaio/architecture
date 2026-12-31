@@ -108,7 +108,7 @@
     {
       "id": "to-string-on-a-write-only-stream-is-empty",
       "input": {
-        "mode": "w",
+        "mode": "WRITE",
         "steps": [
           {
             "call": "write",

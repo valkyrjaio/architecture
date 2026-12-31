@@ -128,7 +128,7 @@
     {
       "id": "get-contents-on-a-write-only-stream-is-rejected",
       "input": {
-        "mode": "w",
+        "mode": "WRITE",
         "steps": [
           {
             "call": "getContents"
