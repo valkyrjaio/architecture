@@ -343,7 +343,7 @@ and each `withAdded` operation appends to it.
 
 The select builder adds the parts a read needs: `withColumns`, `withGroupBy`,
 `withOrderBy`, `withLimit` and `withOffset`, each with its `withAdded` form where
-the part is a list. The insert builder and the update builder add `withSet`,
+the part is a list. A select with no columns reads every column. The insert builder and the update builder add `withSet`,
 which takes the values. The delete builder adds nothing.
 
 ```text
@@ -519,13 +519,28 @@ select = orm.createQueryBuilder()
 
 ### The shared vocabulary
 
-| Enum           | Holds                                                              |
-| -------------- | ------------------------------------------------------------------ |
-| `Comparison`   | the comparisons, such as `EQUALS`, `IN`, `LIKE` and `GREATER_THAN` |
-| `WhereType`    | `DEFAULT`, `AND`, `OR`, `NOT`, `AND_NOT` and `OR_NOT`              |
-| `JoinType`     | `DEFAULT`, `INNER`, `LEFT`, `RIGHT`, `OUTER` and `FULL_OUTER`      |
-| `JoinOperator` | `ON` and `WHERE`                                                   |
-| `SortOrder`    | `ASC` and `DESC`                                                   |
+| Enum           | Holds                                                         |
+| -------------- | ------------------------------------------------------------- |
+| `Comparison`   | the comparisons, in the table below                           |
+| `WhereType`    | `DEFAULT`, `AND`, `OR`, `NOT`, `AND_NOT` and `OR_NOT`         |
+| `JoinType`     | `DEFAULT`, `INNER`, `LEFT`, `RIGHT`, `OUTER` and `FULL_OUTER` |
+| `JoinOperator` | `ON` and `WHERE`                                              |
+| `SortOrder`    | `ASC` and `DESC`                                              |
+
+Every store runs these comparisons:
+
+| Case                 | Selects a row whose column            |
+| -------------------- | ------------------------------------- |
+| `EQUALS`             | is the value                          |
+| `NOT_EQUAL`          | is not the value                      |
+| `GREATER_THAN`       | is more than the value                |
+| `GREATER_THAN_EQUAL` | is more than the value, or is it      |
+| `LESS_THAN`          | is less than the value                |
+| `LESS_THAN_EQUAL`    | is less than the value, or is it      |
+| `LIKE`               | matches the pattern                   |
+| `NOT_LIKE`           | does not match the pattern            |
+| `IN`                 | is in the list, or in the subquery    |
+| `NOT_IN`             | is not in the list or in the subquery |
 
 One class per join type sets the type for you: `InnerJoin`, `LeftJoin`,
 `RightJoin`, `OuterJoin` and `FullOuterJoin`. Construct a `Join` itself where the
