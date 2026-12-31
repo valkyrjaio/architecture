@@ -213,7 +213,7 @@ A `failure` of a component that the manifest does not declare becomes a `gap`. I
 
 A message shows a value as JSON with no spaces, with the keys of each map in the order of their code points, and in full. It escapes only `"`, `\` and the control characters. A value that is not neutral data shows as the name of its class between `<` and `>`.
 
-**The message agrees when both texts are equal.** The runner compares the message of the throwable alone, without its name and without its cause. A case with no `message` checks only the name.
+**The message agrees when both texts are equal.** The runner compares the message of the throwable whose name agreed, without that name and without its cause. In Go, that is the text that `Error()` of that error returns. A case with no `message` checks only the name.
 
 A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
 
