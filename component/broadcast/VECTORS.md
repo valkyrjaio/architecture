@@ -74,6 +74,8 @@ The result reads the recorded calls:
   message part as text.
 - `payloadHoldsDataText` is `true` when that payload contains a data value as text.
 
+A payload that is not a string is read as its JSON text.
+
 ## The crypt double
 
 The encrypting adapter takes a crypt as well. The input names the crypt in `crypt`:
@@ -81,7 +83,7 @@ The encrypting adapter takes a crypt as well. The input names the crypt in `cryp
 | `crypt`   | The crypt                                                                                |
 | --------- | ---------------------------------------------------------------------------------------- |
 | `working` | the port's own crypt from [`CRYPT.md`](../crypt/CRYPT.md), with a key the test generates |
-| `failing` | a crypt that throws on every encrypt operation: a value, an array and an object          |
+| `failing` | a crypt that throws on every encrypt operation: a string, a list or map, and an object   |
 
 ```json
 {
@@ -95,7 +97,7 @@ The encrypting adapter takes a crypt as well. The input names the crypt in `cryp
 
 A config value that names an adapter is the short name that [`README.md`](README.md) uses, such as
 `NullBroadcaster`. A value that names the default logger is `LoggerContract`, the short name that
-[`LOG.md`](../log/LOG.md) uses. The test maps the short name to the port's own class or binding key, in
+[Log](../log/README.md) uses. The test maps the short name to the port's own class or binding key, in
 the input and in the result.
 
 ## The publishers
