@@ -154,7 +154,7 @@
     {
       "id": "write-in-append-mode-always-writes-at-the-end",
       "input": {
-        "mode": "a+",
+        "mode": "WRITE_READ_END",
         "steps": [
           {
             "call": "write",
@@ -180,7 +180,7 @@
     {
       "id": "write-on-a-write-only-stream-succeeds",
       "input": {
-        "mode": "w",
+        "mode": "WRITE",
         "steps": [
           {
             "call": "write",
@@ -196,7 +196,7 @@
     {
       "id": "write-on-a-read-only-stream-is-rejected",
       "input": {
-        "mode": "r",
+        "mode": "READ",
         "steps": [
           {
             "call": "write",
