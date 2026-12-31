@@ -63,9 +63,10 @@ An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
 ([Http Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
-`send` writes through `ResponseSenderContract`. The default writes to the
-runtime's own response output. A server that has its own response object binds its
-own sender in the child container of the request.
+`send` writes through `ResponseSenderContract`. Where the runtime has one response
+output for the process, the component binds a default that writes to it. A server
+that passes a response object with each request binds its own sender in the child
+container of the request.
 
 ```text
 class ServerResponseSender implements ResponseSenderContract {
@@ -1211,7 +1212,7 @@ offers.
 | `Message`       | the response factory                                                                                                                       |
 | `Routing`       | the router, the collection, the matcher, the collector, the processor, the url builder, the routing response factory, and the routing data |
 | `Middleware`    | one stage handler per stage, each holding the config's middleware for that stage                                                           |
-| `Server`        | the server config, the request handler, the default response sender, and each middleware the component ships                               |
+| `Server`        | the server config, the request handler, the default response sender where one exists, and each middleware the component ships              |
 | `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                         |
 
 ```text
@@ -1221,7 +1222,6 @@ class HttpServerServiceProvider implements ServiceProviderContract {
         return {
             HttpServerConfigContract: [self, "publishConfig"],
             RequestHandlerContract: [self, "publishRequestHandler"],
-            ResponseSenderContract: [self, "publishResponseSender"],
             CacheResponseMiddleware: [self, "publishCacheResponseMiddleware"],
             // ...one publisher per middleware the component ships
         }

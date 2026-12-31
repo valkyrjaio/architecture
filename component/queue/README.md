@@ -634,8 +634,8 @@ The job handler declares `run` as the entry point a consumer calls. `run` calls
 processor through `ResultSettlerContract`.
 
 **The entry binds the settler.** The component binds none, because only the entry
-knows how its processor takes a settlement. The entry binds one in the container of
-the job, then calls `run`.
+knows how its processor takes a settlement. The entry binds one in the child
+container of the job, then calls `run`.
 
 ```text
 child.setSingleton(ResultSettlerContract, new ProcessorResultSettler(processorClient))

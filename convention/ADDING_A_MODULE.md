@@ -90,7 +90,7 @@ free to return a response directly (short-circuit) or delegate to `next`.
 - **Delivery contract** — what the kernel calls between stage 6 and stage 7 to put the outcome on the
   wire. The kernel takes it in its constructor, and each adapter binds its own
   ([`LIFECYCLE.md`](LIFECYCLE.md#the-delivery-contract)).
-- **Adapter contract** — a tiny `start(handler)/stop()` (or equivalent) interface. Portable even though
+- **Adapter contract** — a tiny `start(dispatch)/stop()` (or equivalent) interface. Portable even though
   every implementation is per-worker.
 
 ### 5. Throwable hierarchy

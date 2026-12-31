@@ -195,7 +195,7 @@ carries the route once the router resolves one.
 | `Deadline`          | when the call expires                          |
 | `CancellationToken` | whether the caller gave up                     |
 | `Peer`              | who called, and how they authenticated         |
-| `OutboundStream`    | the sink a streaming response writes to        |
+| `OutboundStream`    | the sink every response writes to              |
 
 Every one is immutable, with a `with` form for a change.
 
@@ -237,20 +237,36 @@ a caller tests the meaning rather than comparing codes.
 Every stage sees one call and one response.
 
 Streaming is the deliberate exception. A handler that must reply before the caller
-finishes sending needs a sink to push to, so a streaming call carries an outbound
-stream. Without it, an interactive caller that waits for a reply before sending
+finishes sending needs a sink to push to, so a streaming call passes each message
+to the service handler as the handler sends it. Without it, an interactive caller that waits for a reply before sending
 more would deadlock.
 
 **Middleware runs once per call, not once per message.** A stage is about the call,
 so a streaming call does not multiply the pipeline.
 
-**The first message opens the stream.** The service handler runs stage 6 at that
-moment, over a successful response that holds no messages. The outbound stream then
-sends the metadata of the response that stage 6 returned. The handler's `send` step
-runs one time, after `handle` returns, and it closes the stream with the final
-status and the trailing metadata. A call that sent no message opens and closes in
-that step. So stage 6 runs one time for each call, before anything is on the wire,
-and stage 7 runs after the stream closes.
+**The service handler writes both shapes through one outbound stream.** The service
+handler takes the stream in its constructor, and only the service handler calls it.
+The service handler serves one call, so it records whether the stream is open.
+
+- **Before `handle` runs stage 1**, the service handler gives a streaming call a
+  sink of its own. The call passes each message to that sink.
+- **The first message opens the stream.** The sink runs stage 6 over a successful
+  response that holds no messages, and it sends the metadata of what stage 6
+  returned as the headers. Then the sink sends the message.
+- **The `send` step closes the stream.** On an open stream, `send` does not run
+  stage 6 again. It closes the stream with the final status and the trailing
+  metadata.
+- **The `send` step does everything where no message opened the stream.** That is
+  every buffered call, and a streaming call that sent nothing. `send` runs stage 6
+  over the final response, then sends the headers and each message, then closes the
+  stream.
+
+So stage 6 runs one time for each call, before anything is on the wire. Stage 7 runs
+after the stream closes.
+
+Warning: an open stream owes the caller a status. Where a throwable leaves `handle`
+on an open stream, the service handler closes the stream with `INTERNAL` before the
+throwable leaves `run`.
 
 **Outbound writes respect backpressure.** A send does not hand the transport more
 than it can take. Honoring that is the adapter's obligation for both call shapes,
@@ -289,17 +305,17 @@ impose one.
 ## The adapter
 
 The component declares the **adapter contract** and ships no adapter. The
-contract declares `start` to begin serving and `stop` to shut down, and an
+contract declares `start` to begin serving and `stop` to shut down. `start` takes
+the function that the adapter calls for each call, with the call and its outbound
+stream. The entry supplies that function, which builds the call's child container. An
 implementation owns both ends of a call: taking a native call apart into the
 framework's own types, and writing the framework's response back out.
 
 An adapter names a gRPC library, so it is the one piece that cannot live in the
 component. An application supplies one, or installs a package that does.
 
-The adapter writes through `ServiceResponseSenderContract`, which it binds for each
-call. The service handler calls that sender **between** stage 6 and stage 7. So stage
-6 can still change the response, and stage 7 runs after the response is on the wire
-([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)).
+The adapter implements `OutboundStreamContract`, which is this component's delivery
+contract ([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)).
 
 ---
 

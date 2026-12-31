@@ -188,15 +188,18 @@ takes: `RequestHandler`, `ServiceHandler`, `JobHandler`, `InputHandler`. Every
 server handler contract declares the same three steps, and `run`, which calls the
 three in order.
 
-| Step    | Http        | Grpc        | Queue       | Cli      | Does                                             |
-| ------- | ----------- | ----------- | ----------- | -------- | ------------------------------------------------ |
-| produce | `handle`    | `handle`    | `handle`    | `handle` | runs stages 1 to 5, and returns the outcome      |
-| deliver | `send`      | `send`      | `settle`    | `write`  | runs stage 6, and delivers what stage 6 returned |
-| finish  | `terminate` | `terminate` | `terminate` | `exit`   | runs stage 7                                     |
+| Step    | Http        | Grpc        | Queue       | Cli      | Does                                         |
+| ------- | ----------- | ----------- | ----------- | -------- | -------------------------------------------- |
+| produce | `handle`    | `handle`    | `handle`    | `handle` | runs stages 1 to 5, and returns the outcome  |
+| deliver | `send`      | `send`      | `settle`    | `write`  | runs stage 6 where one exists, then delivers |
+| finish  | `terminate` | `terminate` | `terminate` | `exit`   | runs stage 7                                 |
 
 `handle` and `run` take the unit of work. The other two steps take the unit of
 work and the outcome. The deliver step returns the outcome that it delivered, and
 the finish step takes that outcome. `run` returns nothing.
+
+**One handler serves one unit of work.** A persistent runtime builds a new handler
+for each unit, so a handler can hold the state of its unit.
 
 **A server handler names a step for the work of the step.** The stage names belong
 to the middleware and to the stage handlers. A step can run a stage, as
@@ -205,13 +208,15 @@ to the middleware and to the stage handlers. A step can run a stage, as
 **Cli delivers without a stage**, because Cli has no stage 6. `write` writes the
 messages that the command did not write.
 
-**The finish step runs after a failed delivery.** `run` calls `terminate`, and the
-throwable then leaves `run`. Cli reports the throwable, calls `exit`, and ends the
-process with the error code.
+**The finish step runs after a failed delivery.** `run` calls `terminate` with the
+outcome that `handle` returned, and the throwable then leaves `run`. Cli is
+different, because it can still report the failure. It runs `ThrowableCaught`,
+writes the report, and passes the report to `exit`.
 
-**Debug mode is the one exception to the stages that always run.** With debug mode
-on, `handle` can rethrow a throwable instead of building an outcome from it. No
-outcome exists, so no later step runs.
+**A throwable that leaves `handle` ends the run.** No outcome exists, so no later
+step runs. This is the one exception to the stages that always run. Debug mode
+causes it, because `handle` then rethrows a throwable instead of building an
+outcome from it.
 
 **An entry that must change the outcome calls the steps itself.** The entry calls
 `handle`, changes the outcome, and passes the outcome to the deliver step. A queue
@@ -226,12 +231,16 @@ nobody received.
 A server handler does not know its runtime, and a server adapter does not know the
 handler. One **delivery contract** for each protocol joins the two.
 
-| Protocol | Contract                        | Method                    | Default                                     |
-| -------- | ------------------------------- | ------------------------- | ------------------------------------------- |
-| Http     | `ResponseSenderContract`        | `send(request, response)` | writes to the runtime's own response output |
-| Grpc     | `ServiceResponseSenderContract` | `send(call, response)`    | none                                        |
-| Queue    | `ResultSettlerContract`         | `settle(job, result)`     | none                                        |
-| Cli      | `OutputWriterContract`          | `write(input, output)`    | writes the output's messages                |
+| Protocol | Contract                 | Methods                               | Default                                              |
+| -------- | ------------------------ | ------------------------------------- | ---------------------------------------------------- |
+| Http     | `ResponseSenderContract` | `send(request, response)`             | writes to the runtime's own output, where one exists |
+| Grpc     | `OutboundStreamContract` | `sendHeaders`, `sendMessage`, `close` | none                                                 |
+| Queue    | `ResultSettlerContract`  | `settle(job, result)`                 | none                                                 |
+| Cli      | `OutputWriterContract`   | `write(input, output)`                | writes the output's messages                         |
+
+Grpc has three methods because a streaming call sends messages before its outcome
+exists. The `Server` segment of each other component holds its contract, in
+`Delivery/Contract/`.
 
 **The handler takes the delivery object in its constructor.** No server handler
 method takes one, and no method takes a runtime's own type.
@@ -254,7 +263,8 @@ class RequestHandler implements RequestHandlerContract {
 
 **An adapter binds its own delivery object for each unit of work.** The adapter
 binds the object in the child container, then resolves the handler from that child
-container and calls `run`.
+container and calls `run`. An entry that handles one unit and exits has no child
+container, so it binds the object in the application's own container.
 
 ```text
 child.setSingleton(ResponseSenderContract, new ServerResponseSender(serverResponse))
@@ -267,8 +277,7 @@ runtime. A child reuses an instance that the parent built. Every unit of work th
 delivers through the parent's object.
 
 **A protocol with no default binds none.** Resolving the handler then fails, which
-is better than an outcome that nobody receives. Http has no default in a port whose
-runtime passes a response object with each request.
+is better than an outcome that nobody receives.
 
 Warning: a port that still carries a different name for one of these is behind
 this document, not an exception to it.

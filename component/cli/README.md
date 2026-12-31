@@ -969,7 +969,9 @@ class CliServerServiceProvider implements ServiceProviderContract {
 
 The input handler declares `run` as the entry point. `run` calls `handle`, `write`
 and `exit` in order, then ends the process. `write` writes the output through
-`OutputWriterContract`, and it returns the output that records the write.
+`OutputWriterContract`, and it returns the output that records the write. That
+contract delivers a whole output. `WriterContract` handles one kind of message
+inside an output.
 
 **The input handler binding is the extension point.** An application that wants
 a different handler binds its own class under the same contract in a provider

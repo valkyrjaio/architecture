@@ -288,8 +288,8 @@ is required, and a persistent runtime gets its own entry.
 plumbing that composes two reusable pieces: one that maps an arrival into a job,
 and one that settles an outcome back. The second one implements
 `ResultSettlerContract`, and the job handler calls it
-([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)). So the count is the runtimes plus the
-processors, never the runtimes multiplied by the processors.
+([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)). So the
+count is the runtimes plus the processors, never the runtimes multiplied by the processors.
 
 The mapping for a sent job takes the framework's **own** normalized request type,
 never a runtime's native request, so it reuses Http's existing runtime mapping
