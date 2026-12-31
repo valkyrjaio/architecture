@@ -22,7 +22,9 @@ any port; build from those.
 - **Java version:** 21 (Project Loom virtual threads). Every file starts with the
   license header; UTF-8 enforced; JSpecify nullness annotations (`@Nullable` /
   `@NonNull`) for static analysis.
-- **Style:** concrete classes `final`; overrides `@Override`; framework data
+- **Open classes and overridable steps** follow
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#java).
+- **Style:** overrides `@Override`; framework data
   classes are **records** (compact constructors for defensive copying); deferred
   bindings are `Function<ContainerContract, ?>` lambdas — no reflection;
   `@Provides(Contract.class)` marks provider methods (runtime retention).

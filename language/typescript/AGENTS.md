@@ -24,6 +24,8 @@ reference; build from those.
   `exactOptionalPropertyTypes`.
 - **Style:** contracts are `interface` (never `type` aliases); shared behavior in
   an `abstract class` implementing the contract; concrete classes extend it.
+  Overridable steps follow
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#typescript).
   Binding keys are `static readonly` string constants (no `::class` equivalent);
   provider lists hold **constructed providers** (`ComponentProviderContract[]`),
   which `sindri` reads as construction expressions through the compiler API.

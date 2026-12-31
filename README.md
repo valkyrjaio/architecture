@@ -156,6 +156,7 @@ those two READMEs in its own shape.
 | [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                  |
 | [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, and its output                    |
 | [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises               |
+| [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits     |
 | [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name    |
 | [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md)           | package, registry and namespace names       |
 | [`STATIC_METHODS.md`](convention/STATIC_METHODS.md)           | where a static method may live              |

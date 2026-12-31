@@ -138,7 +138,7 @@ A service class may instead expose a static `make()` factory that the publisher 
 ```php
 class SlackNotifier implements NotifierContract
 {
-    public function __construct(private string $webhookUrl) {}
+    public function __construct(protected string $webhookUrl) {}
 
     public static function make(ContainerContract $container, array $arguments = []): static
     {

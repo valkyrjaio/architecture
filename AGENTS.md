@@ -485,9 +485,10 @@ of 2016. Every repository uses that year, including a port that a later year
 created, because each port is a translation of the same work. `LICENSE.md`
 states the same year.
 
-Other cross-language style: concrete classes are `final` where the language
-supports it; override methods are marked (`#[Override]` / `@Override` /
-`noImplicitOverride`); contracts are interfaces.
+Other cross-language style: override methods are marked (`#[Override]` /
+`@Override` / `noImplicitOverride`), and contracts are interfaces. Open classes,
+overridable steps, and the limits on a method:
+[`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md).
 
 ---
 
@@ -965,6 +966,7 @@ Read these in order when starting or extending a port:
 20. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
 21. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
 22. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
+23. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
 
 Then the component the work touches:
 

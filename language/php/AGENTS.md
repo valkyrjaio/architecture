@@ -20,7 +20,8 @@ defect — the fact that PHP shipped it first does not make it right.
   in `Contract/` with the `Contract` suffix; shared behavior in `Abstract/`.
 - **PHP version:** `>=8.4.27`. Every file starts with the license header and
   `declare(strict_types=1);`.
-- **Style:** concrete classes `final`; overrides marked `#[Override]`. A service
+- **Style:** overrides marked `#[Override]`. Which classes and methods stay open:
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md). A service
   class implements its contract and carries no registration code — a service
   provider registers it. A static
   `make(ContainerContract $container, array $arguments = []): static` factory is

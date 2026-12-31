@@ -47,9 +47,16 @@ the properties you change.
 
 ```text
 class Config extends GrpcConfig {
-    maxInboundMessages = 200
 
-    routeMatchedMiddleware = [AppAuthMiddleware]
+    construct() {
+        super(
+            // ...the rest of the config
+            maxInboundMessages: 200,
+            routeMatchedMiddleware: [
+                AppAuthMiddleware,
+            ],
+        )
+    }
 }
 ```
 
@@ -180,3 +187,7 @@ class CustomApp extends WorkerApp {
     }
 }
 ```
+
+The example shows static steps. A port whose entry points hold instance steps
+drops `static`
+([Extending an entry point](../../application/README.md#extending-an-entry-point)).

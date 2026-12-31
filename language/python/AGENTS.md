@@ -48,6 +48,8 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 - **Handler markers:** `@handler` / `@parameter` are **metadata only** — they
   attach `_valkyrja_handler` / `_valkyrja_parameters` to the function; the
   framework reads them at bootstrap and skips them when cache is loaded.
+- **Open classes and overridable steps** follow
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python).
 - Every file starts with the license header.
 
 ### Exceptions

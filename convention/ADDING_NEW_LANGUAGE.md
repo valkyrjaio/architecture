@@ -541,7 +541,7 @@ apply. Append a section when you finish a port.
   `publish` job in the framework repo's `release-new-version.yml`.
 - **One tool covers five roles.** golangci-lint bundles lint, format
   (gofmt/goimports), static analysis (staticcheck/govet), security (gosec),
-  architecture (go-cleanarch), and dead-code (unused); `go test` does
+  and dead-code (unused); `go test` does
   tests+coverage. So `.github/ci/` is a single `.github/ci/lint/` module and CI is
   2 jobs (`golangci-lint`, `Test`) — hence 2 ruleset contexts, not 4–7.
 - **Tool pinned via a `tool` directive (Go 1.24+), not a vendored dir.**

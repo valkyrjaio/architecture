@@ -10,7 +10,7 @@ Kotlin idiom.
 > **`project-template-kotlin`**, which will **mirror
 > [`project-template-java`](https://github.com/valkyrjaio/project-template-java)
 > very closely** — same layout, packages, and provider contracts — swapping in
-> Kotlin idiom only where it clearly wins (`data class`, `sealed class`, `object`,
+> Kotlin idiom only where it clearly wins (`data class`, `object`,
 > Gradle Kotlin DSL). Once it exists it is the structural source of truth every
 > other Kotlin repo is scaffolded from (canonical rule: §3.9). Until then there is
 > **no** structural source of truth — do not hand-assemble repos.
@@ -32,7 +32,9 @@ Kotlin idiom.
   to lowercase packages exactly as Java.
 - **Contracts:** `interface` named `*Contract`. **Abstract** → `abstract class`;
   **enums** → `enum class`; immutable data objects → `data class` (the
-  Java-record equivalent); exception hierarchies may use `sealed class`.
+  Java-record equivalent).
+- **Open classes and overridable steps** follow
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
 - **No traits.** Share behavior via `abstract class` or interface default
   methods.
 - Every file starts with the license header.

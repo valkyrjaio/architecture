@@ -208,6 +208,10 @@ class CustomApp extends WorkerApp {
 }
 ```
 
+The example shows static steps. A port whose entry points hold instance steps
+drops `static`
+([Extending an entry point](../../application/README.md#extending-an-entry-point)).
+
 A runtime that writes through the language's own response output passes no sender,
 because the component's default sender writes there
 ([Pointing a runtime at the component](../README.md#pointing-a-runtime-at-the-component)).

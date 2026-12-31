@@ -36,6 +36,9 @@ lacks).
 | Trait                                                  | is a trait                                   | must **not** contain `Trait` (src) | `Trait\`                       | trait     |
 | Test fixture                                           | reusable double in `Fixtures\`               | `*Fixture`                         | `Fixtures\`                    | final     |
 
+A dash in the Modifier column means that the class is open
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md)).
+
 ## The relationships are bidirectional
 
 Everything in `Contract\` must be an interface _and_ named `*Contract`;
