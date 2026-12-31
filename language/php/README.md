@@ -292,12 +292,12 @@ class HttpComponentProvider implements ComponentProviderContract
 
     public function getEventProviders(ApplicationContract $app): array
     {
-        return [new HttpListenersProvider()];
+        return [new HttpListenerProvider()];
     }
 
     public function getHttpProviders(ApplicationContract $app): array
     {
-        return [new HttpRoutesProvider()];
+        return [new HttpRouteProvider()];
     }
 }
 ```

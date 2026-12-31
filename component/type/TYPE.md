@@ -60,13 +60,13 @@ repeating shape.
 
 ### The root
 
-| Class                   | Is                                                |
-| ----------------------- | ------------------------------------------------- |
-| `Contract/TypeContract` | the contract every type implements                |
-| `Abstract/Type`         | the base every type extends                       |
-| `Data/Cast`             | names a type to build a value into, and how       |
-| `Constant/CastArgument` | the names a cast's own arguments are passed under |
-| `Provider/TypeProvider` | the service provider                              |
+| Class                          | Is                                                |
+| ------------------------------ | ------------------------------------------------- |
+| `Contract/TypeContract`        | the contract every type implements                |
+| `Abstract/Type`                | the base every type extends                       |
+| `Data/Cast`                    | names a type to build a value into, and how       |
+| `Constant/CastArgument`        | the names a cast's own arguments are passed under |
+| `Provider/TypeServiceProvider` | the service provider                              |
 
 ### One directory per kind
 
