@@ -57,61 +57,6 @@
         "name": "missing"
       },
       "fails": true
-    },
-    {
-      "id": "reads-the-configured-extension",
-      "input": {
-        "engine": "reads-a-directory",
-        "fileExtension": ".page.txt",
-        "templates": {
-          "page": ["<p>Hello</p>"]
-        },
-        "name": "page"
-      },
-      "expect": "<p>Hello</p>"
-    },
-    {
-      "id": "a-name-that-starts-with-at-reads-the-named-directory",
-      "input": {
-        "engine": "reads-a-directory",
-        "templates": {
-          "widget": ["<p>Main</p>"]
-        },
-        "namedTemplates": {
-          "@custom": {
-            "widget": ["<p>Custom</p>"]
-          }
-        },
-        "name": "@custom/widget"
-      },
-      "expect": "<p>Custom</p>"
-    },
-    {
-      "id": "a-name-with-no-at-reads-the-main-directory",
-      "input": {
-        "engine": "reads-a-directory",
-        "templates": {
-          "widget": ["<p>Main</p>"]
-        },
-        "namedTemplates": {
-          "@custom": {
-            "widget": ["<p>Custom</p>"]
-          }
-        },
-        "name": "widget"
-      },
-      "expect": "<p>Main</p>"
-    },
-    {
-      "id": "a-name-with-an-unknown-named-directory-fails",
-      "input": {
-        "engine": "reads-a-directory",
-        "templates": {
-          "widget": ["<p>Main</p>"]
-        },
-        "name": "@unknown/widget"
-      },
-      "fails": true
     }
   ]
 }

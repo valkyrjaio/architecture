@@ -1,0 +1,26 @@
+{
+  "operation": "view.renderer.source-file-renderer.render",
+  "adapter": "source-file",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
+  "cases": [
+    {
+      "id": "escapes-nothing",
+      "input": {
+        "templates": {
+          "page": [
+            "<p>",
+            {
+              "output": "value"
+            },
+            "</p>"
+          ]
+        },
+        "name": "page",
+        "variables": {
+          "value": "<b>Salt & \"pepper\"</b>"
+        }
+      },
+      "expect": "<p><b>Salt & \"pepper\"</b></p>"
+    }
+  ]
+}

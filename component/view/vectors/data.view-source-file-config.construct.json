@@ -1,0 +1,28 @@
+{
+  "operation": "view.data.view-source-file-config.construct",
+  "adapter": "source-file",
+  "returns": {
+    "sourceFilePath": "string",
+    "sourceFileFileExtension": "string",
+    "sourceFilePaths": "map<string, string>"
+  },
+  "cases": [
+    {
+      "id": "keeps-each-value-given",
+      "input": {
+        "sourceFilePath": "/templates",
+        "sourceFileFileExtension": ".page",
+        "sourceFilePaths": {
+          "@admin": "/admin"
+        }
+      },
+      "expect": {
+        "sourceFilePath": "/templates",
+        "sourceFileFileExtension": ".page",
+        "sourceFilePaths": {
+          "@admin": "/admin"
+        }
+      }
+    }
+  ]
+}

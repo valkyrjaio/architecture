@@ -4,7 +4,15 @@ This document defines the test machinery that the View vectors use in addition t
 
 ## Scope
 
-Every file applies to every port that declares `view`. No file names an adapter, because a template engine belongs to one language or to a few. A case that only some kinds of engine can run names the kind in `input.engine` (see [Kinds of engine](#kinds-of-engine)). Each port tests every other feature of its own engines in its own test suite.
+A file with no `adapter` key applies to every port that declares `view`. Three kinds of engine have files of their own, and a port lists each kind that it ships under `adapters.view` in `parity.json`:
+
+| Adapter        | The renderer                                                                                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orka`         | is the engine of this project                                                                                                                                                                   |
+| `source-file`  | reads a source file of the language as the template. The port uses the name of its language, so `SourceFileRenderer` stands for `PhpRenderer` in PHP, and `sourceFilePath` stands for `phpPath` |
+| `returns-text` | drives an engine that returns text, so it captures nothing. The class has the name of that engine                                                                                               |
+
+A template package belongs to one language or to a few, so no file names a package. Each port tests every other feature of its own engines in its own test suite.
 
 ## Template steps
 
@@ -72,7 +80,7 @@ The response factory vectors use the same renderer. The test builds the factory 
 
 ## The write step
 
-`write` is not an operation of the contract. A `write` step writes its argument to the output of the language, as a template of a writing engine does. The step gives `null`.
+`write` is not an operation of the contract. A `write` step writes its argument to the output of the language, as a template of a writing engine does. The step gives `null`. The test captures what a case writes outside `startRender` and `endRender`, and it ignores that text.
 
 ```json
 { "call": "write", "args": ["Test content"] }
@@ -80,9 +88,9 @@ The response factory vectors use the same renderer. The test builds the factory 
 
 ## A template that each port writes
 
-A `renderer.renderer.render` or a `renderer.renderer.render-file` case runs on a renderer that the port ships, and not on the fixture renderer. The case describes each template, and each port writes that template in the syntax of its own engine. The HTML is the contract. How the engine makes the HTML is the port's own choice.
+A `render` or a `render-file` case of a renderer runs on a renderer that the port ships, and not on the fixture renderer. The case describes each template, and each port writes that template in the syntax of its own engine. The HTML is the contract. How the engine makes the HTML is the port's own choice.
 
-The cases test the renderer contract, so the test runs every case on each renderer that the port ships. A case with an `engine` key runs only on the kind of engine that the key names. The null renderer is the exception, because it renders empty text. A renderer over a template package runs the cases too. No case names the package, and the result is the same.
+The `renderer.renderer.*` cases test the renderer contract, so the test runs every case on each renderer that the port ships. The null renderer is the exception, because it renders empty text. A renderer over a template package runs the cases too. No case names the package, and the result is the same.
 
 `input.templates` maps the name of a template to its parts. The parts have the shapes that "The fixture renderer" defines. A `var` part writes the variable with no escaping. One more shape writes a variable escaped, in the way the engine offers:
 
@@ -90,7 +98,7 @@ The cases test the renderer contract, so the test runs every case on each render
 { "escape": "value" }
 ```
 
-A `source-file` or an `orka` case has one more shape. It writes a variable in the way that the README shows for that engine, with no call to escape it. For the engine of this project, that is `{{ value }}`:
+A file of an adapter has one more shape. It writes a variable with the plain output of the engine, and with no call to escape it. For the engine of this project, that is `{{ value }}`. For a source file, it is the same as a `var` part:
 
 ```json
 { "output": "value" }
@@ -106,27 +114,8 @@ the-page-renders-inside-the-layout-it-names/
 └── page.<extension>
 ```
 
-`input.fileExtension` is the extension that the test gives to the renderer and to the files. An absent `fileExtension` is the default of the engine. `input.namedTemplates` maps the name of an extra directory to its templates. The test writes them to a directory of their own, and it gives the renderer that directory under the name.
+`input.fileExtension` is the extension that the test gives to the renderer and to the files. The extension includes its leading dot. An absent `fileExtension` is the default of the engine. `input.namedTemplates` maps the name of an extra directory to its templates. The test writes them to a directory of their own, and it gives the renderer that directory under the name.
 
 A case with an empty `templates` map has no files, so the test makes an empty temporary directory for it.
 
 The projection of the result is the text with every line break removed. Engines differ in which line breaks of a template file they keep, and HTML gives those line breaks no meaning here.
-
-## Kinds of engine
-
-`input.engine` names the kind of engine that runs a case. A port runs the case on each renderer of that kind that it ships. A port that ships none of that kind has nothing to run for the case. One renderer can be of several kinds:
-
-| Kind                | The renderer                                                                                                                 |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `reads-a-directory` | takes a directory, a file extension and extra named directories. It reads a source file, or it is the engine of this project |
-| `source-file`       | reads a source file of the language as the template                                                                          |
-| `orka`              | is the engine of this project                                                                                                |
-| `wrapped`           | drives a template package                                                                                                    |
-| `writes-output`     | has templates that write to the output of the language                                                                       |
-| `returns-text`      | has an engine that returns text, so it captures nothing                                                                      |
-
-The null renderer is of no kind. A case with no `engine` runs on every other renderer.
-
-## The config of an engine
-
-`data.view-engine-config.construct` stands for the constructor of the config of each engine. The input names each property without the prefix of the engine. A port adds the prefix, so `fileExtension` is `orkaFileExtension` in the config of this project's engine. The engine of a config is of the kind that `input.engine` names.

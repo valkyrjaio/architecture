@@ -1,0 +1,29 @@
+{
+  "operation": "view.renderer.source-file-renderer.end-render",
+  "adapter": "source-file",
+  "returns": "list: one result for each step. See VECTORS.md, \"The write step\".",
+  "cases": [
+    {
+      "id": "returns-the-text-written-since-start-render",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["Before"]
+          },
+          {
+            "call": "startRender"
+          },
+          {
+            "call": "write",
+            "args": ["Test content"]
+          },
+          {
+            "call": "endRender"
+          }
+        ]
+      },
+      "expect": [null, null, null, "Test content"]
+    }
+  ]
+}
