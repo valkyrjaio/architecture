@@ -96,20 +96,21 @@ upgrades, dependency updates, and automated refactoring with a recipe-based syst
 
 ## Go
 
-| Tool              | Role                      | Notes                                                                                                                                              |
-| ----------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| golangci-lint     | Everything except testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive, go-cleanarch and more. One binary, one config file (`.golangci.yml`) |
-| go test           | Testing                   | Built into the language — no separate tool needed                                                                                                  |
-| gofmt / goimports | Formatting                | Built into the language — gofmt is the standard, goimports adds import management                                                                  |
+| Tool              | Role                                       | Notes                                                                                                                                |
+| ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| golangci-lint     | Everything except architecture and testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
+| go test           | Testing                                    | Built into the language — no separate tool needed                                                                                    |
+| gofmt / goimports | Formatting                                 | Built into the language — gofmt is the standard, goimports adds import management                                                    |
 
 Go's toolchain is the simplest of all five languages. golangci-lint is the de facto standard used by Kubernetes,
-Prometheus, and Terraform. It covers every role except testing in a single tool:
+Prometheus, and Terraform. It covers these roles in a single tool:
 
-- **Architecture:** `go-cleanarch` linter (dependency rules, clean architecture validation)
 - **Static analysis:** `staticcheck` (150+ checks), `go vet` (compiler-level), `errcheck` (unchecked errors)
 - **Security:** `gosec` (OWASP patterns, injection risks, hardcoded credentials)
 - **Dead code:** `unused` linter
-- **Formatting:** `gofmt` is enforced via `gofmt` linter
+- **Formatting:** the `gofmt` and `goimports` formatters
+
+**Architecture enforcement gap:** no tool in the Go gate checks the structure rules, so review enforces them.
 
 No Rector/OpenRewrite equivalent — Go doesn't accumulate the same version migration debt. The language and stdlib are
 stable and backwards-compatible.
@@ -230,7 +231,7 @@ are needed.
 
 | Role                     | PHP                | Java                     | Go                        | Python                     | TypeScript                        |
 | ------------------------ | ------------------ | ------------------------ | ------------------------- | -------------------------- | --------------------------------- |
-| Architecture enforcement | ✅ PHPArkitect     | ✅ ArchUnit              | ✅ go-cleanarch           | ⚠️ import-linter (limited) | ⚠️ eslint-plugin-import (limited) |
+| Architecture enforcement | ✅ PHPArkitect     | ✅ ArchUnit              | ⚠️ review only            | ⚠️ import-linter (limited) | ⚠️ eslint-plugin-import (limited) |
 | Static analysis          | ✅ PHPStan + Psalm | ✅ ErrorProne + SpotBugs | ✅ golangci-lint          | ✅ mypy + Ruff             | ✅ tsc + typescript-eslint        |
 | Security                 | ✅ Psalm taint     | ✅ FindSecBugs           | ✅ gosec                  | ✅ Bandit                  | ⚠️ no dedicated tool              |
 | Formatting               | ✅ PHP-CS-Fixer    | ✅ Spotless              | ✅ gofmt (built-in)       | ✅ Ruff                    | ✅ Biome                          |
@@ -240,7 +241,7 @@ are needed.
 
 **Key gaps:**
 
-- **Architecture enforcement** is weak in Python and TypeScript. No tool matches the expressiveness of PHPArkitect or
+- **Architecture enforcement** is weak in Go, Python and TypeScript. No tool matches the expressiveness of PHPArkitect or
   ArchUnit. Enforce via code review and framework conventions.
 - **Security scanning** is absent from TypeScript. Bandit, gosec, and FindSecBugs have no direct equivalent. Add Semgrep
   for deeper TypeScript security analysis if required.
@@ -256,7 +257,7 @@ are needed.
 ```
 PHP         — PHPArkitect + PHPStan + Psalm + PHP CodeSniffer + PHP-CS-Fixer + Rector + PHPUnit
 Java        — ArchUnit + ErrorProne/NullAway + SpotBugs/FindSecBugs + Spotless + OpenRewrite + JUnit 5
-Go          — golangci-lint (all-in-one) + go test + gofmt
+Go          — golangci-lint + go test + gofmt
 Python      — import-linter + Ruff + mypy + Bandit + pytest
 TypeScript  — tsc + ESLint/typescript-eslint + Biome + Knip + Vitest
 ```
