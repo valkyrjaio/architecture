@@ -141,6 +141,12 @@ those two READMEs in its own shape.
 | [`VALIDATION.md`](component/validation/VALIDATION.md) | rules, and what failed          |
 | [`API.md`](component/api/API.md)                      | one envelope for every response |
 
+**Bridges** — each connects two components, and an application adds it on purpose.
+
+| Document                                     | Covers                                    |
+| -------------------------------------------- | ----------------------------------------- |
+| [`BIFROST.md`](component/bifrost/BIFROST.md) | what a bridge is, its names, and each one |
+
 ## Conventions
 
 | Document                                                      | Covers                                      |

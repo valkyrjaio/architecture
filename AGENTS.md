@@ -978,6 +978,7 @@ Then the component the work touches:
 - [`EVENT.md`](component/event/EVENT.md) — dispatch and listeners
 - [`HTTP.md`](component/http/HTTP.md) · [`CLI.md`](component/cli/CLI.md) ·
   [`GRPC.md`](component/grpc/GRPC.md) · [`QUEUE.md`](component/queue/QUEUE.md) — the protocols
+- [`BIFROST.md`](component/bifrost/BIFROST.md) — the bridges between two components
 - Every other component has a document too, grouped as a reading order in
   [`README.md`](README.md)
 

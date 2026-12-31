@@ -112,8 +112,8 @@ class AppCliComponentProvider implements ComponentProviderContract {
 }
 ```
 
-A CLI application that reads another protocol names that protocol's Cli
-subcomponent here as well ([Cli Http](../http/README.md)).
+A CLI application that reads another protocol names the component provider of the
+bridge here as well ([Bifrost Cli Http](../../bifrost/cli/http/README.md)).
 
 ## The application
 

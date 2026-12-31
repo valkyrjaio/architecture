@@ -1,11 +1,11 @@
-# Cli Http
+# Bifrost Cli Http
 
-Implements the `Http` row of
-[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/master/component/cli/CLI.md#commands-that-read-another-protocol).
+Implements the `Cli/Http` bridge of
+[`BIFROST.md`](https://github.com/valkyrjaio/architecture/blob/master/component/bifrost/BIFROST.md#clihttp).
 
 ## Introduction
 
-The `Http` subcomponent holds the CLI commands that read an HTTP application.
+This bridge holds the CLI commands that read an HTTP application.
 An application adds it on purpose, when it has an HTTP application beside its
 CLI one. Nothing registers it by default.
 
@@ -56,7 +56,7 @@ the HTTP application's bindings never reach the CLI application.
 
 `app` changes nothing outside the container it builds. So the CLI process keeps
 its own throwable handler, base path, start time and timezone
-([Booting](../../application/README.md#booting)).
+([Booting](../../../application/README.md#booting)).
 
 ```text
 myapp http:list                // every HTTP route, with its methods and its name

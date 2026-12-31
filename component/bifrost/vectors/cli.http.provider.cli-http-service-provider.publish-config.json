@@ -1,0 +1,20 @@
+{
+  "operation": "bifrost.cli.http.provider.cli-http-service-provider.publish-config",
+  "returns": "bool (CliHttpConfigContract resolves to the application's config)",
+  "cases": [
+    {
+      "id": "a-config-that-implements-the-contract-is-bound",
+      "input": {
+        "config": "cli-http-config"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-config-that-does-not-implement-the-contract-throws",
+      "input": {
+        "config": "cli-config"
+      },
+      "throws": "CliHttpMissingConfigException"
+    }
+  ]
+}

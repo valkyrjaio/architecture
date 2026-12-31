@@ -50,6 +50,9 @@ A tier is a dependency order, not a priority. A port finishes a tier before it
 starts the next one, because a component in a later tier depends on an earlier
 one.
 
+A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) has no tier of its own. A
+port adds a bridge after it has both of the bridge's components.
+
 ---
 
 ## A port ships no stub
