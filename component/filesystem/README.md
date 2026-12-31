@@ -21,6 +21,11 @@ A path is a string, and a caller writes the same path for every adapter. The
 adapter decides what the path reaches: a location on a disk, a key in a bucket,
 or an entry in a map.
 
+An operation gives the result that the matching shell command gives, in every
+store: `rename` is `mv`, `copy` is `cp`, `delete` is `rm`, `deleteDir` is `rm -r`,
+`createDir` is `mkdir -p`, and `listContents` is `ls`. Where this document states
+another rule, this document wins.
+
 This document assumes the framework, where the container resolves an adapter and
 a provider builds it. Used standalone, the component needs none of that:
 construct an adapter and call it.
@@ -161,13 +166,13 @@ filesystem.putStream("uploads/" + upload.name, upload.stream)
 
 ## Moving, copying and removing
 
-| Method      | Does                                     | Takes                      | Returns         |
-| ----------- | ---------------------------------------- | -------------------------- | --------------- |
-| `rename`    | moves a file to another path             | the path, and the new path | whether it went |
-| `copy`      | duplicates a file to another path        | the path, and the new path | whether it went |
-| `delete`    | removes one file                         | a path                     | whether it went |
-| `createDir` | creates a directory                      | a path                     | whether it went |
-| `deleteDir` | removes a directory and everything in it | a path                     | whether it went |
+| Method      | Does                                        | Takes                      | Returns         |
+| ----------- | ------------------------------------------- | -------------------------- | --------------- |
+| `rename`    | moves a file or a directory to another path | the path, and the new path | whether it went |
+| `copy`      | duplicates a file to another path           | the path, and the new path | whether it went |
+| `delete`    | removes one file                            | a path                     | whether it went |
+| `createDir` | creates a directory                         | a path                     | whether it went |
+| `deleteDir` | removes a directory and everything in it    | a path                     | whether it went |
 
 ```text
 // Keep the original where it is.
@@ -180,6 +185,18 @@ filesystem.delete("uploads/4821.pdf")
 
 filesystem.createDir("archive/2026")
 ```
+
+A `rename` of a directory moves everything under it, in every store:
+
+```text
+// Moves archive/2025/4821.pdf to archive/old/4821.pdf, and every other file with it.
+filesystem.rename("archive/2025", "archive/old")
+```
+
+A store that keeps a directory only as the start of its files' paths, such as S3,
+moves each file. The call takes longer for a directory that holds more files. It
+copies every file before it removes the first original, so a failure loses no file.
+A failure can leave some of the copies.
 
 Warning: `deleteDir` removes every file under the path it is given. Pass the
 directory you mean, and never the one above it.
@@ -211,9 +228,10 @@ Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
 raise for a path that holds no file. This rule does not cover the null adapter.
 Call `exists` first where the file can be missing.
 
-`update`, `updateStream`, `rename`, `copy` and each visibility change return
-false for a path that holds no file, so read the result of the call. This rule
-does not cover the null adapter.
+`update`, `updateStream` and `copy` return false for a path that holds no file.
+`rename` and each visibility change return false for a path that holds no file and
+no directory. So read the result of the call. This rule does not cover the null
+adapter.
 
 ### Ask one question where one answer is enough
 
@@ -265,6 +283,12 @@ if (filesystem.visibility("invoices/4821.pdf") == Visibility.PUBLIC) {
     filesystem.setVisibilityPrivate("invoices/4821.pdf")
 }
 ```
+
+### A directory has a visibility of its own
+
+A visibility change of a directory changes the directory itself, and never the
+files under it. Set the visibility of each file that must change. A store that
+holds no visibility for a directory, such as S3, returns false.
 
 ### Set the visibility on every write
 

@@ -38,6 +38,31 @@ moving from one to the other is a config change.
 
 ## Canonical operations
 
+### An operation gives the result of its shell command
+
+**An operation gives the result that the matching shell command gives, in every
+store and in every language.** A caller then knows the result before the caller
+knows the store:
+
+| Operation                 | Command    |
+| ------------------------- | ---------- |
+| `rename`                  | `mv`       |
+| `copy`                    | `cp`       |
+| `delete`                  | `rm`       |
+| `deleteDir`               | `rm -r`    |
+| `createDir`               | `mkdir -p` |
+| `listContents`            | `ls`       |
+| `listContents`, recursive | `ls -R`    |
+
+The rule binds every adapter, and an adapter that only one port ships follows it
+too. Where the filesystem library of a language or a vendor package gives another
+result, the adapter corrects the result. The library never decides it.
+
+Where this document states another rule, this document wins. A command that fails
+is an operation that reports that it did not go.
+
+The rule does not cover the null adapter, because it holds nothing.
+
 ### Reading and writing
 
 | Operation      | Does                                      |
@@ -66,13 +91,21 @@ separate operations rather than one that guesses.
 
 ### Moving and removing
 
-| Operation   | Does                                 |
-| ----------- | ------------------------------------ |
-| `rename`    | moves a file to another path         |
-| `copy`      | duplicates it to another path        |
-| `delete`    | removes one file                     |
-| `createDir` | creates a directory                  |
-| `deleteDir` | removes a directory and its contents |
+| Operation   | Does                                        |
+| ----------- | ------------------------------------------- |
+| `rename`    | moves a file or a directory to another path |
+| `copy`      | duplicates a file to another path           |
+| `delete`    | removes one file                            |
+| `createDir` | creates a directory                         |
+| `deleteDir` | removes a directory and its contents        |
+
+**A `rename` also takes a directory, in every store.** A `rename` of a directory
+moves everything under it. A store that keeps a directory only as the start of its
+files' paths, such as S3, moves each of those files. It copies every file before it
+removes the first original, so a failure loses no file.
+
+**A directory exists in such a store when at least one path starts with its name
+and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 ### Asking about a file
 
@@ -92,8 +125,9 @@ expensive one.
 **A `read`, a `metadata` call or a single-fact operation fails for a path that
 holds no file.** An empty string and a zero are real answers for a file that
 exists, so neither one can also mean that the file is missing. An `update`, an
-`updateStream`, a `rename`, a `copy` or a visibility change of such a path
-reports that it did not go.
+`updateStream` or a `copy` of such a path reports that it did not go. A `rename` or
+a visibility change reports that it did not go for a path that holds no file and no
+directory.
 
 Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
@@ -112,6 +146,11 @@ the intent and each adapter maps it.
 
 The two named forms exist because those are the only two intents, and naming them
 removes the chance of passing the wrong value.
+
+**A visibility change of a directory changes the directory itself, and never the
+files under it.** So a directory that becomes public never makes a private file
+public. A store that holds no visibility for a directory, such as S3, reports that
+it did not go.
 
 ---
 
