@@ -55,7 +55,8 @@ a path and a fixture:
 
 An entry can also name `modified`, the time when the file last changed, in seconds
 since the Unix epoch. The local test sets that time on the file, the in-memory test
-passes it to the in-memory file, and the double stores it with the object:
+passes it to the in-memory file, with the metadata that a file has when it gets none, and
+the double stores it with the object:
 
 ```json
 { "seed": [{ "path": "a.txt", "fixture": "seed/hello.txt", "modified": 1000000000 }] }
