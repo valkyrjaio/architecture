@@ -34,7 +34,6 @@ Each component keeps its vectors beside its contract document:
 component/http/
 ├── HTTP.md
 ├── README.md
-├── VECTORS.md
 ├── fixtures/
 │   └── uploaded-file/
 │       └── file-content.txt
@@ -118,10 +117,11 @@ The rules:
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.
-- **A call that the contract does not allow fails.** The input can be outside
-  the contract, or the object can be in a state that has no answer. The case
-  expects a failure even when no document names the failure, and it uses
-  `fails: true` unless a document names the throwable.
+- **A call that the contract does not allow fails, unless a document states
+  another result.** The contract document says what a call takes and what it
+  needs. A call outside those limits fails, and so does a call on an object
+  whose state has no answer. The case uses `fails: true` unless a document names
+  the throwable.
 - **A case id is a sentence in kebab case** that states the behavior. A failing
   case names the behavior, and the reader does not have to open the file.
 - **A case id never changes.** A port can refer to the id in a commit message.
@@ -366,7 +366,9 @@ A parity test in the port's own suite reads the manifest and applies these rules
 
 The rule "no test consumes an operation" counts the files with no `adapter` key,
 and the files of each adapter that the port declares. A port with no Twig view
-therefore declares `view` without a Twig consumer.
+therefore declares `view` without a Twig consumer. The adapter rows apply only
+under a declared component. Under a component that is not declared, a failing
+case of a shipped adapter is a gap too.
 
 A port declares a component only when the port passes every vector for it.
 There is no partial component, and no case is skipped. An adapter is the one

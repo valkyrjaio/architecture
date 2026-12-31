@@ -30,7 +30,7 @@ directory for each subcomponent:
 | ------------ | ----------------------------------------------------------------------------- |
 | `<NAME>.md`  | the contract: the hierarchy, the names and the behavior every port implements |
 | `README.md`  | the master copy of that component's README, which every port carries          |
-| `VECTORS.md` | the test doubles, input shapes and steps that the component's vectors use     |
+| `VECTORS.md` | the test doubles, input shapes, fixture kinds and steps that the vectors use  |
 | `vectors/`   | the test vectors every port consumes, one file per operation                  |
 | `fixtures/`  | the file inputs the vectors name                                              |
 | `<sub>/`     | the master copy of one subcomponent's README                                  |
