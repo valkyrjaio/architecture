@@ -117,7 +117,7 @@ The operation `application.provider.component-provider.provider-lists` holds one
 
 | Key in `expect` | The operation of the component provider    |
 | --------------- | ------------------------------------------ |
-| `component`     | `getComponentProviders`                    |
+| `components`    | `getComponentProviders`                    |
 | `container`     | `getContainerProviders`                    |
 | `event`         | `getEventProviders`                        |
 | `http`          | `getHttpProviders`, of the HTTP contract   |
@@ -130,7 +130,7 @@ The operation `application.provider.component-provider.provider-lists` holds one
   "id": "http-client-lists-its-providers",
   "input": { "component": "http-client" },
   "expect": {
-    "component": ["http-message"],
+    "components": ["http-message"],
     "container": ["http-client"],
     "event": [],
     "http": [],
@@ -154,12 +154,12 @@ The test finds the component providers in the source of the port. A list of clas
 
 **A list can name a component that the port has not built.** The test removes each name in `unbuiltProviders` from the expected lists before it compares them.
 
-**A row with `"optional": true` in `input` can have no component provider.** Its component has no contract that every port shares. A port that has the component provider passes the row. The port can also list an optional component in another component provider. The test ignores the names of optional components in every `component` list, on both sides.
+**A row with `"optional": true` in `input` can have no component provider.** Its component has no contract that every port shares. A port that has the component provider passes the row. The port can also list an optional component in another component provider. The test ignores the names of optional components in every `components` list, on both sides.
 
 ---
 
 ## A provider that no component lists
 
-The operation `application.provider.component-provider.unlisted-providers` names each provider that an application registers itself. `input.provider` is its neutral name, and `input.type` is the key of the list that would hold it, from the table above. The result is the list of the components that list it. That list is always empty.
+The operation `application.provider.component-provider.unlisted-providers` names each provider that an application registers itself. `input.provider` is its neutral name, and `input.type` is the key of the list that would hold it, from [the provider table](#the-provider-table). The result is the list of the components that list it. That list is always empty.
 
 A row with `"optional": true` applies only to a port that ships the provider. The test also fails when the framework has a container, event or route provider that no component lists and that has no row here.
