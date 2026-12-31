@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.job.job.with-priority",
+  "returns": "int: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-priority",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 10
+      },
+      "expect": 10
+    },
+    {
+      "id": "a-negative-priority-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": -3
+      },
+      "expect": -3
+    }
+  ]
+}

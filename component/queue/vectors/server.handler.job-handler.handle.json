@@ -1,0 +1,586 @@
+{
+  "operation": "queue.server.handler.job-handler.handle",
+  "returns": {
+    "result": "string: the outcome case name",
+    "trace": "list<string>: each fixture that ran, in order, as `stage:label` or `handler:<route name>`"
+  },
+  "cases": [
+    {
+      "id": "an-acknowledged-job-gives-ack",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "an-unknown-job-name-gives-fail",
+      "input": {
+        "job": {
+          "name": "b"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": []
+      }
+    },
+    {
+      "id": "a-retry-below-the-ceiling-stays-a-retry",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 2,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "retry"
+          }
+        ]
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-retry-at-the-ceiling-becomes-a-dead-letter",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "retry"
+          }
+        ]
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-retry-above-the-ceiling-becomes-a-dead-letter",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 4,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "retry"
+          }
+        ]
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-fail-at-the-ceiling-stays-a-fail",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "fail"
+          }
+        ]
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "an-ack-at-the-ceiling-stays-an-ack",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-job-received-outcome-skips-the-router",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "jobReceived": [
+            "return-dead-letter",
+            "first"
+          ],
+          "routeMatched": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "jobReceived:return-dead-letter"
+        ]
+      }
+    },
+    {
+      "id": "a-job-received-retry-at-the-ceiling-becomes-a-dead-letter",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "jobReceived": [
+            "return-retry"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "jobReceived:return-retry"
+        ]
+      }
+    },
+    {
+      "id": "a-route-matched-retry-at-the-ceiling-becomes-a-dead-letter",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "routeMatched": [
+            "return-retry"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "routeMatched:return-retry"
+        ]
+      }
+    },
+    {
+      "id": "a-route-dispatched-retry-at-the-ceiling-becomes-a-dead-letter",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "routeDispatched": [
+            "pass-retry"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a",
+          "routeDispatched:pass-retry"
+        ]
+      }
+    },
+    {
+      "id": "the-first-five-stages-run-in-pipeline-order",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "jobReceived": [
+            "first"
+          ],
+          "routeMatched": [
+            "first"
+          ],
+          "routeDispatched": [
+            "first"
+          ],
+          "settlingResult": [
+            "first"
+          ],
+          "resultSettled": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "jobReceived:first",
+          "routeMatched:first",
+          "handler:a",
+          "routeDispatched:first"
+        ]
+      }
+    },
+    {
+      "id": "a-throwable-below-the-ceiling-retries",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-throwable-at-the-ceiling-dead-letters",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-non-retryable-throwable-fails",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws-non-retryable"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy"
+          ]
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-shutdown-below-the-ceiling-retries",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws-shutdown"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-throwable-skips-the-route-dispatched-stage",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "routeDispatched": [
+            "first"
+          ],
+          "throwableCaught": [
+            "retry-policy",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a",
+          "throwableCaught:first"
+        ]
+      }
+    },
+    {
+      "id": "the-throwable-caught-middleware-runs-in-order-after-the-policy",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "first",
+            "retry-policy",
+            "second"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a",
+          "throwableCaught:first",
+          "throwableCaught:second"
+        ]
+      }
+    },
+    {
+      "id": "a-throwable-caught-middleware-can-change-the-outcome",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy",
+            "pass-fail"
+          ]
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "handler:a",
+          "throwableCaught:pass-fail"
+        ]
+      }
+    },
+    {
+      "id": "a-throwable-from-a-job-received-middleware-is-caught",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "jobReceived": [
+            "throws"
+          ],
+          "throwableCaught": [
+            "retry-policy",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "jobReceived:throws",
+          "throwableCaught:first"
+        ]
+      }
+    },
+    {
+      "id": "route-throwable-caught-middleware-runs-after-the-configured-middleware",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws",
+            "throwableCaughtMiddleware": [
+              "second"
+            ]
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a",
+          "throwableCaught:first",
+          "throwableCaught:second"
+        ]
+      }
+    }
+  ]
+}

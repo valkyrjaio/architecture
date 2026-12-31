@@ -1,0 +1,68 @@
+{
+  "operation": "queue.client.manager.in-memory-client.retry",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "buffers-the-job-as-given",
+      "input": {
+        "steps": [
+          {
+            "call": "retry",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 3
+              },
+              2000
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 3
+          }
+        ]
+      ]
+    },
+    {
+      "id": "records-the-job-as-given",
+      "input": {
+        "steps": [
+          {
+            "call": "retry",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 3
+              },
+              0
+            ]
+          },
+          {
+            "call": "getPushed"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 3
+          }
+        ]
+      ]
+    }
+  ]
+}

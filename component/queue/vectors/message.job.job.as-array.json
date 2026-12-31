@@ -1,0 +1,74 @@
+{
+  "operation": "queue.message.job.job.as-array",
+  "returns": "map: asArray(), with each payload node rebuilt recursively as a list when isList() is true, else a map, and with the keys `enqueued_at_iso` and `modified_at_iso` removed when present",
+  "cases": [
+    {
+      "id": "every-field-is-present-with-its-default",
+      "input": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "enqueuedAtMs": 1768564798000
+      },
+      "expect": {
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "name": "SendWelcomeEmail",
+        "producer": "",
+        "attributes": {},
+        "attempts": 1,
+        "max_attempts": 5,
+        "priority": 0,
+        "delay_ms": 0,
+        "retry_delay_ms": 1000,
+        "retry_delay_multiply_by_attempt": false,
+        "enqueued_at_ms": 1768564798000,
+        "modified_at_ms": 1768564798000,
+        "payload": {}
+      }
+    },
+    {
+      "id": "every-field-holds-its-value",
+      "input": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "payload": {
+          "user_id": 42
+        },
+        "attempts": 2,
+        "maxAttempts": 7,
+        "priority": 10,
+        "delayMs": 500,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true,
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564803000
+      },
+      "expect": {
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "name": "SendWelcomeEmail",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "attempts": 2,
+        "max_attempts": 7,
+        "priority": 10,
+        "delay_ms": 500,
+        "retry_delay_ms": 2000,
+        "retry_delay_multiply_by_attempt": true,
+        "enqueued_at_ms": 1768564798000,
+        "modified_at_ms": 1768564803000,
+        "payload": {
+          "user_id": 42
+        }
+      }
+    }
+  ]
+}

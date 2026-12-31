@@ -1,0 +1,136 @@
+{
+  "operation": "queue.server.middleware.throwable-caught.retry-policy-throwable-caught-middleware.throwable-caught",
+  "returns": "string: the outcome case name",
+  "cases": [
+    {
+      "id": "a-plain-throwable-below-the-ceiling-retries",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "plain"
+      },
+      "expect": "RETRY"
+    },
+    {
+      "id": "a-plain-throwable-one-below-the-ceiling-retries",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 2,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "plain"
+      },
+      "expect": "RETRY"
+    },
+    {
+      "id": "a-plain-throwable-at-the-ceiling-dead-letters",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "plain"
+      },
+      "expect": "DEAD_LETTER"
+    },
+    {
+      "id": "a-plain-throwable-above-the-ceiling-dead-letters",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 4,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "plain"
+      },
+      "expect": "DEAD_LETTER"
+    },
+    {
+      "id": "a-plain-throwable-with-a-ceiling-of-one-dead-letters-at-once",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 1
+        },
+        "result": "RETRY",
+        "throwable": "plain"
+      },
+      "expect": "DEAD_LETTER"
+    },
+    {
+      "id": "a-non-retryable-throwable-fails-below-the-ceiling",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "non-retryable"
+      },
+      "expect": "FAIL"
+    },
+    {
+      "id": "a-non-retryable-throwable-fails-at-the-ceiling",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "non-retryable"
+      },
+      "expect": "FAIL"
+    },
+    {
+      "id": "a-shutdown-retries-below-the-ceiling",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "shutdown"
+      },
+      "expect": "RETRY"
+    },
+    {
+      "id": "a-shutdown-retries-at-the-ceiling",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "result": "RETRY",
+        "throwable": "shutdown"
+      },
+      "expect": "RETRY"
+    },
+    {
+      "id": "the-outcome-given-does-not-change-the-mapping",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 1,
+          "maxAttempts": 3
+        },
+        "result": "ACK",
+        "throwable": "plain"
+      },
+      "expect": "RETRY"
+    }
+  ]
+}

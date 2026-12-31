@@ -1,0 +1,222 @@
+{
+  "operation": "queue.message.job.factory.job-factory.from-json",
+  "returns": {
+    "name": "string",
+    "id": "string",
+    "producer": "string",
+    "attributes": "map<string, list<string>>: getAttributes().getAll()",
+    "attempts": "int",
+    "maxAttempts": "int",
+    "priority": "int",
+    "delayMs": "int",
+    "retryDelayMs": "int",
+    "retryDelayMultiplyByAttempt": "bool",
+    "enqueuedAtMs": "int",
+    "modifiedAtMs": "int",
+    "payload": "map|list: getPayload() rebuilt recursively: each payload node becomes a list when isList() is true, else a map",
+    "idIsNonEmpty": "bool: derived, true when getId() is not the empty string",
+    "modifiedAtMsEqualsEnqueuedAtMs": "bool: derived, true when getModifiedAtMs() equals getEnqueuedAtMs()"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "reads-every-field",
+      "input": {
+        "json": "{\"id\":\"01JABCDEF0123456789ABCDEFG\",\"name\":\"SendWelcomeEmail\",\"producer\":\"app php/26.0.0\",\"attributes\":{\"tenant\":[\"acme\"]},\"attempts\":2,\"max_attempts\":7,\"priority\":10,\"delay_ms\":500,\"retry_delay_ms\":2000,\"retry_delay_multiply_by_attempt\":true,\"enqueued_at_ms\":1768564798000,\"modified_at_ms\":1768564803000,\"payload\":{\"user_id\":42}}"
+      },
+      "expect": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "payload": {
+          "user_id": 42
+        },
+        "attempts": 2,
+        "maxAttempts": 7,
+        "priority": 10,
+        "delayMs": 500,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true,
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564803000,
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": false
+      }
+    },
+    {
+      "id": "defaults-every-absent-field",
+      "input": {
+        "json": "{\"name\":\"a\"}"
+      },
+      "expect": {
+        "producer": "",
+        "attributes": {},
+        "attempts": 1,
+        "maxAttempts": 5,
+        "priority": 0,
+        "delayMs": 0,
+        "retryDelayMs": 1000,
+        "retryDelayMultiplyByAttempt": false,
+        "payload": {},
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": true,
+        "name": "a"
+      }
+    },
+    {
+      "id": "ignores-an-unknown-field",
+      "input": {
+        "json": "{\"name\":\"a\",\"unknown\":{\"x\":1}}"
+      },
+      "expect": {
+        "name": "a"
+      }
+    },
+    {
+      "id": "no-payload-field-gives-an-empty-map",
+      "input": {
+        "json": "{\"name\":\"a\"}"
+      },
+      "expect": {
+        "payload": {}
+      }
+    },
+    {
+      "id": "an-empty-payload-object-is-an-empty-map",
+      "input": {
+        "json": "{\"name\":\"a\",\"payload\":{}}"
+      },
+      "expect": {
+        "payload": {}
+      }
+    },
+    {
+      "id": "a-nested-empty-object-stays-a-map",
+      "input": {
+        "json": "{\"name\":\"a\",\"payload\":{\"meta\":{}}}"
+      },
+      "expect": {
+        "payload": {
+          "meta": {}
+        }
+      }
+    },
+    {
+      "id": "a-nested-empty-array-stays-a-list",
+      "input": {
+        "json": "{\"name\":\"a\",\"payload\":{\"tags\":[]}}"
+      },
+      "expect": {
+        "payload": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "id": "a-nested-object-with-number-keys-stays-a-map",
+      "input": {
+        "json": "{\"name\":\"a\",\"payload\":{\"m\":{\"0\":\"x\",\"1\":\"y\"}}}"
+      },
+      "expect": {
+        "payload": {
+          "m": {
+            "0": "x",
+            "1": "y"
+          }
+        }
+      }
+    },
+    {
+      "id": "a-nested-list-of-objects-is-read",
+      "input": {
+        "json": "{\"name\":\"a\",\"payload\":{\"items\":[{\"a\":1},{}]}}"
+      },
+      "expect": {
+        "payload": {
+          "items": [
+            {
+              "a": 1
+            },
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "id": "an-empty-attributes-object-gives-no-attributes",
+      "input": {
+        "json": "{\"name\":\"a\",\"attributes\":{}}"
+      },
+      "expect": {
+        "attributes": {}
+      }
+    },
+    {
+      "id": "an-attribute-name-is-stored-in-lower-case",
+      "input": {
+        "json": "{\"name\":\"a\",\"attributes\":{\"X-Tenant\":[\"acme\"]}}"
+      },
+      "expect": {
+        "attributes": {
+          "x-tenant": [
+            "acme"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-number-is-not-an-envelope",
+      "input": {
+        "json": "5"
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-string-is-not-an-envelope",
+      "input": {
+        "json": "\"text\""
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "an-array-is-not-an-envelope",
+      "input": {
+        "json": "[{\"name\":\"a\"}]"
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "null-is-not-an-envelope",
+      "input": {
+        "json": "null"
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-missing-name-is-rejected",
+      "input": {
+        "json": "{\"id\":\"x\"}"
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-map-in-an-attribute-value-list-is-rejected",
+      "input": {
+        "json": "{\"name\":\"a\",\"attributes\":{\"a\":[{\"x\":\"1\"}]}}"
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "text-that-is-not-json-fails",
+      "input": {
+        "json": "{name:"
+      },
+      "fails": true
+    }
+  ]
+}

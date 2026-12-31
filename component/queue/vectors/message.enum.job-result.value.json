@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.enum.job-result.value",
+  "returns": "string: the backing value of the outcome",
+  "cases": [
+    {
+      "id": "ack",
+      "input": "ACK",
+      "expect": "ack"
+    },
+    {
+      "id": "retry",
+      "input": "RETRY",
+      "expect": "retry"
+    },
+    {
+      "id": "fail",
+      "input": "FAIL",
+      "expect": "fail"
+    },
+    {
+      "id": "dead-letter",
+      "input": "DEAD_LETTER",
+      "expect": "dead_letter"
+    }
+  ]
+}

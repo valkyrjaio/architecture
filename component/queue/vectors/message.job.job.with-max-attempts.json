@@ -1,0 +1,36 @@
+{
+  "operation": "queue.message.job.job.with-max-attempts",
+  "returns": "int: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-ceiling",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 9
+      },
+      "expect": 9
+    },
+    {
+      "id": "a-ceiling-of-one-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 1
+      },
+      "expect": 1
+    },
+    {
+      "id": "a-ceiling-of-zero-is-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 0
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

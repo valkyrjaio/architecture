@@ -1,0 +1,246 @@
+{
+  "operation": "queue.message.job.factory.job-factory.from-array",
+  "returns": {
+    "name": "string",
+    "id": "string",
+    "producer": "string",
+    "attributes": "map<string, list<string>>: getAttributes().getAll()",
+    "attempts": "int",
+    "maxAttempts": "int",
+    "priority": "int",
+    "delayMs": "int",
+    "retryDelayMs": "int",
+    "retryDelayMultiplyByAttempt": "bool",
+    "enqueuedAtMs": "int",
+    "modifiedAtMs": "int",
+    "payload": "map|list: getPayload() rebuilt recursively: each payload node becomes a list when isList() is true, else a map",
+    "idIsNonEmpty": "bool: derived, true when getId() is not the empty string",
+    "modifiedAtMsEqualsEnqueuedAtMs": "bool: derived, true when getModifiedAtMs() equals getEnqueuedAtMs()"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "reads-every-field",
+      "input": {
+        "data": {
+          "id": "01JABCDEF0123456789ABCDEFG",
+          "name": "SendWelcomeEmail",
+          "producer": "app php/26.0.0",
+          "attributes": {
+            "tenant": [
+              "acme"
+            ]
+          },
+          "attempts": 2,
+          "max_attempts": 7,
+          "priority": 10,
+          "delay_ms": 500,
+          "retry_delay_ms": 2000,
+          "retry_delay_multiply_by_attempt": true,
+          "enqueued_at_ms": 1768564798000,
+          "modified_at_ms": 1768564803000,
+          "payload": {
+            "user_id": 42
+          }
+        }
+      },
+      "expect": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "payload": {
+          "user_id": 42
+        },
+        "attempts": 2,
+        "maxAttempts": 7,
+        "priority": 10,
+        "delayMs": 500,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true,
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564803000,
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": false
+      }
+    },
+    {
+      "id": "defaults-every-absent-field",
+      "input": {
+        "data": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "producer": "",
+        "attributes": {},
+        "attempts": 1,
+        "maxAttempts": 5,
+        "priority": 0,
+        "delayMs": 0,
+        "retryDelayMs": 1000,
+        "retryDelayMultiplyByAttempt": false,
+        "payload": {},
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": true,
+        "name": "a"
+      }
+    },
+    {
+      "id": "ignores-an-unknown-field",
+      "input": {
+        "data": {
+          "name": "a",
+          "unknown": "x",
+          "attempts": 2
+        }
+      },
+      "expect": {
+        "name": "a",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "reads-an-explicit-false-flag",
+      "input": {
+        "data": {
+          "name": "a",
+          "retry_delay_multiply_by_attempt": false
+        }
+      },
+      "expect": {
+        "retryDelayMultiplyByAttempt": false
+      }
+    },
+    {
+      "id": "reads-zero-delays",
+      "input": {
+        "data": {
+          "name": "a",
+          "delay_ms": 0,
+          "retry_delay_ms": 0
+        }
+      },
+      "expect": {
+        "delayMs": 0,
+        "retryDelayMs": 0
+      }
+    },
+    {
+      "id": "the-modified-time-defaults-to-the-enqueued-time",
+      "input": {
+        "data": {
+          "name": "a",
+          "enqueued_at_ms": 1768564798000
+        }
+      },
+      "expect": {
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564798000
+      }
+    },
+    {
+      "id": "ignores-an-iso-twin",
+      "input": {
+        "data": {
+          "name": "a",
+          "enqueued_at_ms": 1768564798000,
+          "enqueued_at_iso": "1999-01-01T00:00:00.000Z"
+        }
+      },
+      "expect": {
+        "enqueuedAtMs": 1768564798000
+      }
+    },
+    {
+      "id": "an-attribute-name-is-stored-in-lower-case",
+      "input": {
+        "data": {
+          "name": "a",
+          "attributes": {
+            "Tenant": [
+              "acme"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-missing-name-is-rejected",
+      "input": {
+        "data": {
+          "id": "x"
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "data": {
+          "name": ""
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-number-name-is-rejected",
+      "input": {
+        "data": {
+          "name": 5
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-null-name-is-rejected",
+      "input": {
+        "data": {
+          "name": null
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-map-in-an-attribute-value-list-is-rejected",
+      "input": {
+        "data": {
+          "name": "a",
+          "attributes": {
+            "a": [
+              {
+                "x": "1"
+              }
+            ]
+          }
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "an-empty-attribute-name-is-rejected",
+      "input": {
+        "data": {
+          "name": "a",
+          "attributes": {
+            "": [
+              "x"
+            ]
+          }
+        }
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "operation": "queue.message.attributes.attributes.get-all-except",
+  "returns": "map<string, list<string>>: the result",
+  "cases": [
+    {
+      "id": "drops-the-given-names",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          "tenant"
+        ]
+      },
+      "expect": {
+        "x-trace": [
+          "t1",
+          "t2"
+        ],
+        "123": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "the-names-ignore-case",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          "X-TRACE",
+          "Tenant"
+        ]
+      },
+      "expect": {
+        "123": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "an-all-digit-name-matches",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          "123"
+        ]
+      },
+      "expect": {
+        "tenant": [
+          "acme"
+        ],
+        "x-trace": [
+          "t1",
+          "t2"
+        ]
+      }
+    },
+    {
+      "id": "no-names-keeps-everything",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": []
+      },
+      "expect": {
+        "tenant": [
+          "acme"
+        ],
+        "x-trace": [
+          "t1",
+          "t2"
+        ],
+        "123": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          ""
+        ]
+      },
+      "throws": "QueueMessageInvalidAttributeNameException"
+    }
+  ]
+}

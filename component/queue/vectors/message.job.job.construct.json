@@ -1,0 +1,199 @@
+{
+  "operation": "queue.message.job.job.construct",
+  "returns": {
+    "name": "string",
+    "id": "string",
+    "producer": "string",
+    "attributes": "map<string, list<string>>: getAttributes().getAll()",
+    "attempts": "int",
+    "maxAttempts": "int",
+    "priority": "int",
+    "delayMs": "int",
+    "retryDelayMs": "int",
+    "retryDelayMultiplyByAttempt": "bool",
+    "enqueuedAtMs": "int",
+    "modifiedAtMs": "int",
+    "payload": "map|list: getPayload() rebuilt recursively: each payload node becomes a list when isList() is true, else a map",
+    "idIsNonEmpty": "bool: derived, true when getId() is not the empty string",
+    "modifiedAtMsEqualsEnqueuedAtMs": "bool: derived, true when getModifiedAtMs() equals getEnqueuedAtMs()"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-name-alone-takes-every-default",
+      "input": {
+        "name": "SendWelcomeEmail"
+      },
+      "expect": {
+        "name": "SendWelcomeEmail",
+        "producer": "",
+        "attributes": {},
+        "attempts": 1,
+        "maxAttempts": 5,
+        "priority": 0,
+        "delayMs": 0,
+        "retryDelayMs": 1000,
+        "retryDelayMultiplyByAttempt": false,
+        "payload": {},
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": true
+      }
+    },
+    {
+      "id": "every-argument-is-kept",
+      "input": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "payload": {
+          "user_id": 42
+        },
+        "attempts": 2,
+        "maxAttempts": 7,
+        "priority": 10,
+        "delayMs": 500,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true,
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564803000
+      },
+      "expect": {
+        "name": "SendWelcomeEmail",
+        "id": "01JABCDEF0123456789ABCDEFG",
+        "producer": "app php/26.0.0",
+        "attributes": {
+          "tenant": [
+            "acme"
+          ]
+        },
+        "payload": {
+          "user_id": 42
+        },
+        "attempts": 2,
+        "maxAttempts": 7,
+        "priority": 10,
+        "delayMs": 500,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true,
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564803000,
+        "idIsNonEmpty": true,
+        "modifiedAtMsEqualsEnqueuedAtMs": false
+      }
+    },
+    {
+      "id": "the-modified-time-defaults-to-the-given-enqueued-time",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 1768564798000
+      },
+      "expect": {
+        "enqueuedAtMs": 1768564798000,
+        "modifiedAtMs": 1768564798000
+      }
+    },
+    {
+      "id": "a-zero-enqueued-time-is-accepted",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 0
+      },
+      "expect": {
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 0
+      }
+    },
+    {
+      "id": "a-negative-priority-is-accepted",
+      "input": {
+        "name": "a",
+        "priority": -5
+      },
+      "expect": {
+        "priority": -5
+      }
+    },
+    {
+      "id": "zero-delays-are-accepted",
+      "input": {
+        "name": "a",
+        "delayMs": 0,
+        "retryDelayMs": 0
+      },
+      "expect": {
+        "delayMs": 0,
+        "retryDelayMs": 0
+      }
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "name": ""
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "an-empty-id-is-rejected",
+      "input": {
+        "name": "a",
+        "id": ""
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "zero-attempts-is-rejected",
+      "input": {
+        "name": "a",
+        "attempts": 0
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "zero-max-attempts-is-rejected",
+      "input": {
+        "name": "a",
+        "maxAttempts": 0
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-negative-delay-is-rejected",
+      "input": {
+        "name": "a",
+        "delayMs": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-negative-retry-delay-is-rejected",
+      "input": {
+        "name": "a",
+        "retryDelayMs": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-negative-enqueued-time-is-rejected",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "a-negative-modified-time-is-rejected",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

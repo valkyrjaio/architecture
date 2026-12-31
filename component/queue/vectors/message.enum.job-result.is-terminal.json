@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.enum.job-result.is-terminal",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ack-is-terminal",
+      "input": "ACK",
+      "expect": true
+    },
+    {
+      "id": "retry-is-not-terminal",
+      "input": "RETRY",
+      "expect": false
+    },
+    {
+      "id": "fail-is-terminal",
+      "input": "FAIL",
+      "expect": true
+    },
+    {
+      "id": "dead-letter-is-terminal",
+      "input": "DEAD_LETTER",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "operation": "queue.routing.collection.route-collection.all",
+  "returns": "list<string>: getName of each route, in collection order",
+  "cases": [
+    {
+      "id": "an-empty-collection-gives-no-routes",
+      "input": {
+        "routes": []
+      },
+      "expect": []
+    },
+    {
+      "id": "the-routes-keep-the-order-they-were-added-in",
+      "input": {
+        "routes": [
+          {
+            "name": "b",
+            "description": "d",
+            "handler": "ack"
+          },
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          },
+          {
+            "name": "c",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": [
+        "b",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "a-name-added-again-appears-once-in-its-first-position",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          },
+          {
+            "name": "b",
+            "description": "d",
+            "handler": "ack"
+          },
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "number-names-keep-the-order-they-were-added-in",
+      "input": {
+        "routes": [
+          {
+            "name": "2",
+            "description": "d",
+            "handler": "ack"
+          },
+          {
+            "name": "1",
+            "description": "d",
+            "handler": "ack"
+          }
+        ]
+      },
+      "expect": [
+        "2",
+        "1"
+      ]
+    }
+  ]
+}

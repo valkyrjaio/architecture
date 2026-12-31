@@ -1,0 +1,234 @@
+{
+  "operation": "queue.client.manager.in-memory-client.push",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "a-pushed-job-is-buffered",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-push-resets-the-attempts-to-one",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 3
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-push-keeps-the-id",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "01JKEEP",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "01JKEEP",
+            "attempts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-pushed-job-is-recorded",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 2
+              }
+            ]
+          },
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "b",
+                "id": "id-b",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getPushed"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          },
+          {
+            "name": "b",
+            "id": "id-b",
+            "attempts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "the-buffer-keeps-the-push-order",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "b",
+                "id": "id-b",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "b",
+            "id": "id-b",
+            "attempts": 1
+          },
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "the-same-job-pushed-twice-is-buffered-twice",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          },
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

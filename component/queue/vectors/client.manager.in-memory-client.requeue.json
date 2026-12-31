@@ -1,0 +1,66 @@
+{
+  "operation": "queue.client.manager.in-memory-client.requeue",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "buffers-the-job-with-one-more-attempt-and-the-same-id",
+      "input": {
+        "steps": [
+          {
+            "call": "requeue",
+            "args": [
+              {
+                "name": "a",
+                "id": "01JSAME",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "01JSAME",
+            "attempts": 2
+          }
+        ]
+      ]
+    },
+    {
+      "id": "records-the-incremented-job",
+      "input": {
+        "steps": [
+          {
+            "call": "requeue",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 4
+              }
+            ]
+          },
+          {
+            "call": "getPushed"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 5
+          }
+        ]
+      ]
+    }
+  ]
+}

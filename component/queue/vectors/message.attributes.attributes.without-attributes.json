@@ -1,0 +1,79 @@
+{
+  "operation": "queue.message.attributes.attributes.without-attributes",
+  "returns": "map<string, list<string>>: getAll of the result",
+  "cases": [
+    {
+      "id": "removes-the-given-names",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          "tenant",
+          "123"
+        ]
+      },
+      "expect": {
+        "x-trace": [
+          "t1",
+          "t2"
+        ]
+      }
+    },
+    {
+      "id": "the-names-ignore-case",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "names": [
+          "X-TRACE"
+        ]
+      },
+      "expect": {
+        "tenant": [
+          "acme"
+        ],
+        "123": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "an-absent-name-changes-nothing",
+      "input": {
+        "attributes": {
+          "a": [
+            "1"
+          ]
+        },
+        "names": [
+          "b"
+        ]
+      },
+      "expect": {
+        "a": [
+          "1"
+        ]
+      }
+    }
+  ]
+}

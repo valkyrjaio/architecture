@@ -1,0 +1,61 @@
+{
+  "operation": "queue.routing.data.route.with-route-matched-middleware",
+  "returns": "list<string>: getRouteMatchedMiddleware of the result",
+  "cases": [
+    {
+      "id": "replaces-the-list",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "second"
+        ]
+      },
+      "expect": [
+        "second"
+      ]
+    },
+    {
+      "id": "an-empty-list-clears-the-list",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": []
+      },
+      "expect": []
+    },
+    {
+      "id": "a-middleware-given-twice-is-kept-twice",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "routeMatchedMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "second",
+          "second"
+        ]
+      },
+      "expect": [
+        "second",
+        "second"
+      ]
+    }
+  ]
+}

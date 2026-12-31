@@ -1,0 +1,30 @@
+{
+  "operation": "queue.routing.data.route.with-name",
+  "returns": "string: getName of the result",
+  "cases": [
+    {
+      "id": "sets-the-name",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "value": "b"
+      },
+      "expect": "b"
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "value": ""
+      },
+      "throws": "QueueRoutingInvalidRouteNameException"
+    }
+  ]
+}

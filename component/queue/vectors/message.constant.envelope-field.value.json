@@ -1,0 +1,81 @@
+{
+  "operation": "queue.message.constant.envelope-field.value",
+  "returns": "string: the wire name of the envelope field",
+  "cases": [
+    {
+      "id": "id",
+      "input": "ID",
+      "expect": "id"
+    },
+    {
+      "id": "name",
+      "input": "NAME",
+      "expect": "name"
+    },
+    {
+      "id": "producer",
+      "input": "PRODUCER",
+      "expect": "producer"
+    },
+    {
+      "id": "attributes",
+      "input": "ATTRIBUTES",
+      "expect": "attributes"
+    },
+    {
+      "id": "attempts",
+      "input": "ATTEMPTS",
+      "expect": "attempts"
+    },
+    {
+      "id": "max-attempts",
+      "input": "MAX_ATTEMPTS",
+      "expect": "max_attempts"
+    },
+    {
+      "id": "priority",
+      "input": "PRIORITY",
+      "expect": "priority"
+    },
+    {
+      "id": "delay-ms",
+      "input": "DELAY_MS",
+      "expect": "delay_ms"
+    },
+    {
+      "id": "retry-delay-ms",
+      "input": "RETRY_DELAY_MS",
+      "expect": "retry_delay_ms"
+    },
+    {
+      "id": "retry-delay-multiply-by-attempt",
+      "input": "RETRY_DELAY_MULTIPLY_BY_ATTEMPT",
+      "expect": "retry_delay_multiply_by_attempt"
+    },
+    {
+      "id": "enqueued-at-ms",
+      "input": "ENQUEUED_AT_MS",
+      "expect": "enqueued_at_ms"
+    },
+    {
+      "id": "enqueued-at-iso",
+      "input": "ENQUEUED_AT_ISO",
+      "expect": "enqueued_at_iso"
+    },
+    {
+      "id": "modified-at-ms",
+      "input": "MODIFIED_AT_MS",
+      "expect": "modified_at_ms"
+    },
+    {
+      "id": "modified-at-iso",
+      "input": "MODIFIED_AT_ISO",
+      "expect": "modified_at_iso"
+    },
+    {
+      "id": "payload",
+      "input": "PAYLOAD",
+      "expect": "payload"
+    }
+  ]
+}

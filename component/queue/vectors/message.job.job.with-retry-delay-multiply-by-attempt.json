@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.job.job.with-retry-delay-multiply-by-attempt",
+  "returns": "bool: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "turns-the-ramp-on",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": true
+      },
+      "expect": true
+    },
+    {
+      "id": "turns-the-ramp-off",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": false
+      },
+      "expect": false
+    }
+  ]
+}

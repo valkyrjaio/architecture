@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.job.job.with-producer",
+  "returns": "string: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-producer",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": "svc go/1.0"
+      },
+      "expect": "svc go/1.0"
+    },
+    {
+      "id": "an-empty-producer-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": ""
+      },
+      "expect": ""
+    }
+  ]
+}

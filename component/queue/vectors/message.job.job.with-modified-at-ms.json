@@ -1,0 +1,36 @@
+{
+  "operation": "queue.message.job.job.with-modified-at-ms",
+  "returns": "int: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-modified-time",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 1768564798000
+      },
+      "expect": 1768564798000
+    },
+    {
+      "id": "zero-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 0
+      },
+      "expect": 0
+    },
+    {
+      "id": "a-negative-time-is-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

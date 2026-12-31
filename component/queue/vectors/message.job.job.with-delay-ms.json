@@ -1,0 +1,36 @@
+{
+  "operation": "queue.message.job.job.with-delay-ms",
+  "returns": "int: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-delay",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 30000
+      },
+      "expect": 30000
+    },
+    {
+      "id": "a-zero-delay-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 0
+      },
+      "expect": 0
+    },
+    {
+      "id": "a-negative-delay-is-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.job.job.with-id",
+  "returns": "string: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-id",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": "01JXYZ"
+      },
+      "expect": "01JXYZ"
+    },
+    {
+      "id": "an-empty-id-is-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": ""
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

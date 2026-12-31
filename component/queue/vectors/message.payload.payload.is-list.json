@@ -1,0 +1,39 @@
+{
+  "operation": "queue.message.payload.payload.is-list",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-map-is-not-a-list",
+      "input": {
+        "payload": {
+          "a": 1
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-is-a-list",
+      "input": {
+        "payload": [
+          1,
+          2
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-list-is-a-list",
+      "input": {
+        "payload": []
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-map-is-not-a-list",
+      "input": {
+        "payload": {}
+      },
+      "expect": false
+    }
+  ]
+}

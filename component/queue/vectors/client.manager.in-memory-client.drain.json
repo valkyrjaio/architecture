@@ -1,0 +1,109 @@
+{
+  "operation": "queue.client.manager.in-memory-client.drain",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "returns-every-buffered-job-and-empties-the-buffer",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "b",
+                "id": "id-b",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "drain"
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          },
+          {
+            "name": "b",
+            "id": "id-b",
+            "attempts": 1
+          }
+        ],
+        []
+      ]
+    },
+    {
+      "id": "an-empty-buffer-gives-no-jobs",
+      "input": {
+        "steps": [
+          {
+            "call": "drain"
+          }
+        ]
+      },
+      "expect": [
+        []
+      ]
+    },
+    {
+      "id": "a-drain-keeps-the-pushed-record",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "drain"
+          },
+          {
+            "call": "getPushed"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ],
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

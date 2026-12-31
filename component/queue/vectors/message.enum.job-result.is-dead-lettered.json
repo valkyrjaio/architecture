@@ -1,0 +1,26 @@
+{
+  "operation": "queue.message.enum.job-result.is-dead-lettered",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "ack-is-not-dead-lettered",
+      "input": "ACK",
+      "expect": false
+    },
+    {
+      "id": "retry-is-not-dead-lettered",
+      "input": "RETRY",
+      "expect": false
+    },
+    {
+      "id": "fail-is-dead-lettered",
+      "input": "FAIL",
+      "expect": true
+    },
+    {
+      "id": "dead-letter-is-dead-lettered",
+      "input": "DEAD_LETTER",
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "operation": "queue.middleware.handler.job-received-handler.job-received",
+  "returns": {
+    "result": "string: the outcome case name, `job` for the job given, `route` for the route given, or null when the stage returns nothing",
+    "trace": "list<string>: the label of each middleware fixture that ran, in order"
+  },
+  "cases": [
+    {
+      "id": "no-middleware-returns-what-it-was-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "result": "job",
+        "trace": []
+      }
+    },
+    {
+      "id": "runs-the-middleware-in-the-order-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [
+          "first",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "job",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-scheduled-twice-runs-twice",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [
+          "first",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "job",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-the-constructed-middleware",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "second"
+        ]
+      },
+      "expect": {
+        "result": "job",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-added-again-runs-again",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "first"
+        ]
+      },
+      "expect": {
+        "result": "job",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-that-returns-an-outcome-ends-the-chain",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "middleware": [
+          "first",
+          "return-dead-letter",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "first",
+          "return-dead-letter"
+        ]
+      }
+    }
+  ]
+}

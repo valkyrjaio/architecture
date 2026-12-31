@@ -1,0 +1,112 @@
+{
+  "operation": "queue.message.payload.payload.get",
+  "returns": "scalar|null|map|list: a nested payload as a map or a list by its isList",
+  "cases": [
+    {
+      "id": "returns-a-scalar",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "count"
+      },
+      "expect": 3
+    },
+    {
+      "id": "returns-a-boolean",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "flag"
+      },
+      "expect": true
+    },
+    {
+      "id": "returns-a-nested-payload",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "user"
+      },
+      "expect": {
+        "id": 42,
+        "tags": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "a-key-with-null-gives-null",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "note"
+      },
+      "expect": null
+    },
+    {
+      "id": "an-absent-key-gives-null",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "missing"
+      },
+      "expect": null
+    }
+  ]
+}

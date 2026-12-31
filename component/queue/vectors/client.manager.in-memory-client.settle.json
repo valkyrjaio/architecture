@@ -1,0 +1,143 @@
+{
+  "operation": "queue.client.manager.in-memory-client.settle",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "a-retry-buffers-the-job-with-one-more-attempt",
+      "input": {
+        "steps": [
+          {
+            "call": "settle",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 2
+              },
+              "RETRY"
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 3
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a-retry-is-recorded",
+      "input": {
+        "steps": [
+          {
+            "call": "settle",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              },
+              "RETRY"
+            ]
+          },
+          {
+            "call": "getPushed"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 2
+          }
+        ]
+      ]
+    },
+    {
+      "id": "an-ack-buffers-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "settle",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              },
+              "ACK"
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        []
+      ]
+    },
+    {
+      "id": "a-fail-buffers-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "settle",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              },
+              "FAIL"
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        []
+      ]
+    },
+    {
+      "id": "a-dead-letter-buffers-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "settle",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              },
+              "DEAD_LETTER"
+            ]
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        []
+      ]
+    }
+  ]
+}

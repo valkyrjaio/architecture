@@ -1,0 +1,102 @@
+{
+  "operation": "queue.message.attributes.attributes.from-array",
+  "returns": "map<string, list<string>>: getAll of the result",
+  "cases": [
+    {
+      "id": "a-map-of-string-lists-is-read",
+      "input": {
+        "data": {
+          "tenant": [
+            "acme",
+            "beta"
+          ]
+        }
+      },
+      "expect": {
+        "tenant": [
+          "acme",
+          "beta"
+        ]
+      }
+    },
+    {
+      "id": "a-name-is-stored-in-lower-case",
+      "input": {
+        "data": {
+          "Tenant": [
+            "acme"
+          ]
+        }
+      },
+      "expect": {
+        "tenant": [
+          "acme"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-map-gives-no-attributes",
+      "input": {
+        "data": {}
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-map-in-a-value-list-is-rejected",
+      "input": {
+        "data": {
+          "a": [
+            {
+              "x": "1"
+            }
+          ]
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeValueException"
+    },
+    {
+      "id": "a-list-in-a-value-list-is-rejected",
+      "input": {
+        "data": {
+          "a": [
+            [
+              "x"
+            ]
+          ]
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeValueException"
+    },
+    {
+      "id": "a-null-in-a-value-list-is-rejected",
+      "input": {
+        "data": {
+          "a": [
+            null
+          ]
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeValueException"
+    },
+    {
+      "id": "a-null-value-is-rejected",
+      "input": {
+        "data": {
+          "a": null
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeValueException"
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "data": {
+          "": [
+            "x"
+          ]
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeNameException"
+    }
+  ]
+}

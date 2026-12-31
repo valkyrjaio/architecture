@@ -1,0 +1,69 @@
+{
+  "operation": "queue.message.attributes.attributes.get",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "returns-every-value-in-order",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "x-trace"
+      },
+      "expect": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "the-lookup-ignores-case",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "X-Trace"
+      },
+      "expect": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "an-absent-name-gives-an-empty-list",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "missing"
+      },
+      "expect": []
+    }
+  ]
+}

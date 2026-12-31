@@ -1,0 +1,46 @@
+{
+  "operation": "queue.message.job.job.with-payload",
+  "returns": "map|list: getPayload() of the result, rebuilt recursively: each payload node becomes a list when isList() is true, else a map",
+  "cases": [
+    {
+      "id": "sets-the-payload",
+      "input": {
+        "job": {
+          "name": "a",
+          "payload": {
+            "a": 1
+          }
+        },
+        "value": {
+          "b": {
+            "c": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "expect": {
+        "b": {
+          "c": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "an-empty-payload-replaces-every-value",
+      "input": {
+        "job": {
+          "name": "a",
+          "payload": {
+            "a": 1
+          }
+        },
+        "value": {}
+      },
+      "expect": {}
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "operation": "queue.routing.dispatcher.router.dispatch",
+  "returns": {
+    "result": "string: the outcome case name",
+    "trace": "list<string>: each fixture that ran, in order, as `stage:label` or `handler:<route name>`"
+  },
+  "cases": [
+    {
+      "id": "a-matched-route-runs-its-handler",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "the-handler-outcome-is-the-result",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "retry"
+          }
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "an-unknown-job-name-fails",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "job": {
+          "name": "b"
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": []
+      }
+    },
+    {
+      "id": "an-unknown-job-name-runs-the-route-not-matched-middleware",
+      "input": {
+        "routes": [],
+        "routeNotMatchedMiddleware": [
+          "first",
+          "second"
+        ],
+        "job": {
+          "name": "b"
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "routeNotMatched:first",
+          "routeNotMatched:second"
+        ]
+      }
+    },
+    {
+      "id": "a-route-not-matched-middleware-can-change-the-outcome",
+      "input": {
+        "routes": [],
+        "routeNotMatchedMiddleware": [
+          "pass-dead-letter",
+          "first"
+        ],
+        "job": {
+          "name": "b"
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "routeNotMatched:pass-dead-letter",
+          "routeNotMatched:first"
+        ]
+      }
+    },
+    {
+      "id": "an-unknown-job-name-runs-no-route-matched-middleware",
+      "input": {
+        "routes": [],
+        "routeMatchedMiddleware": [
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "job": {
+          "name": "b"
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": []
+      }
+    },
+    {
+      "id": "the-stages-run-in-pipeline-order",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "routeMatchedMiddleware": [
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "second"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "routeMatched:first",
+          "handler:a",
+          "routeDispatched:second"
+        ]
+      }
+    },
+    {
+      "id": "route-middleware-runs-after-the-configured-middleware",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack",
+            "routeMatchedMiddleware": [
+              "second"
+            ],
+            "routeDispatchedMiddleware": [
+              "second"
+            ]
+          }
+        ],
+        "routeMatchedMiddleware": [
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "routeMatched:first",
+          "routeMatched:second",
+          "handler:a",
+          "routeDispatched:first",
+          "routeDispatched:second"
+        ]
+      }
+    },
+    {
+      "id": "a-route-middleware-listed-twice-runs-twice",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack",
+            "routeMatchedMiddleware": [
+              "first",
+              "first"
+            ]
+          }
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "routeMatched:first",
+          "routeMatched:first",
+          "handler:a"
+        ]
+      }
+    },
+    {
+      "id": "a-route-matched-outcome-skips-the-handler-and-the-route-dispatched-stage",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "routeMatchedMiddleware": [
+          "return-fail",
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "routeMatched:return-fail"
+        ]
+      }
+    },
+    {
+      "id": "a-route-dispatched-middleware-can-change-the-outcome",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "routeDispatchedMiddleware": [
+          "pass-retry",
+          "first"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a",
+          "routeDispatched:pass-retry",
+          "routeDispatched:first"
+        ]
+      }
+    },
+    {
+      "id": "a-route-dispatched-outcome-ends-the-stage",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "routeDispatchedMiddleware": [
+          "return-dead-letter",
+          "first"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a",
+          "routeDispatched:return-dead-letter"
+        ]
+      }
+    },
+    {
+      "id": "the-route-dispatched-stage-sees-the-handler-outcome",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "fail"
+          }
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "handler:a",
+          "routeDispatched:first"
+        ]
+      }
+    },
+    {
+      "id": "a-throwing-handler-fails-the-dispatch",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "job": {
+          "name": "a"
+        }
+      },
+      "fails": true
+    }
+  ]
+}

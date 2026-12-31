@@ -1,0 +1,47 @@
+{
+  "operation": "queue.message.payload.payload.get-all-except",
+  "returns": "map: the remaining keys and their values",
+  "cases": [
+    {
+      "id": "drops-the-given-keys",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "keys": [
+          "user",
+          "flag",
+          "note"
+        ]
+      },
+      "expect": {
+        "count": 3,
+        "name": "x"
+      }
+    },
+    {
+      "id": "an-absent-key-drops-nothing",
+      "input": {
+        "payload": {
+          "a": 1
+        },
+        "keys": [
+          "missing"
+        ]
+      },
+      "expect": {
+        "a": 1
+      }
+    }
+  ]
+}

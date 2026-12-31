@@ -1,0 +1,84 @@
+{
+  "operation": "queue.message.attributes.attributes.construct",
+  "returns": "map<string, list<string>>: getAll of the result",
+  "cases": [
+    {
+      "id": "no-attributes-gives-an-empty-map",
+      "input": {
+        "attributes": {}
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-name-is-stored-in-lower-case",
+      "input": {
+        "attributes": {
+          "X-Tenant": [
+            "acme"
+          ]
+        }
+      },
+      "expect": {
+        "x-tenant": [
+          "acme"
+        ]
+      }
+    },
+    {
+      "id": "the-values-keep-their-order",
+      "input": {
+        "attributes": {
+          "a": [
+            "2",
+            "1",
+            "2"
+          ]
+        }
+      },
+      "expect": {
+        "a": [
+          "2",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-value-list-is-kept",
+      "input": {
+        "attributes": {
+          "a": []
+        }
+      },
+      "expect": {
+        "a": []
+      }
+    },
+    {
+      "id": "an-all-digit-name-is-a-name",
+      "input": {
+        "attributes": {
+          "123": [
+            "x"
+          ]
+        }
+      },
+      "expect": {
+        "123": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "attributes": {
+          "": [
+            "x"
+          ]
+        }
+      },
+      "throws": "QueueMessageInvalidAttributeNameException"
+    }
+  ]
+}

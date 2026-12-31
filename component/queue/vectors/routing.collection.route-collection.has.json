@@ -1,0 +1,62 @@
+{
+  "operation": "queue.routing.collection.route-collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-added-name-is-found",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-absent-name-is-not-found",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "b"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-name-is-case-sensitive",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "A"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-dotted-name-is-one-name",
+      "input": {
+        "routes": [
+          {
+            "name": "orders.charge-card",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "orders.charge-card"
+      },
+      "expect": true
+    }
+  ]
+}

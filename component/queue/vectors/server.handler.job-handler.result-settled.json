@@ -1,0 +1,63 @@
+{
+  "operation": "queue.server.handler.job-handler.result-settled",
+  "returns": {
+    "trace": "list<string>: each fixture that ran, in order, as `stage:label` or `handler:<route name>`"
+  },
+  "cases": [
+    {
+      "id": "runs-the-result-settled-middleware-in-order",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": {
+          "resultSettled": [
+            "first",
+            "second"
+          ]
+        }
+      },
+      "expect": {
+        "trace": [
+          "resultSettled:first",
+          "resultSettled:second"
+        ]
+      }
+    },
+    {
+      "id": "no-middleware-runs-nothing",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "FAIL",
+        "middleware": {}
+      },
+      "expect": {
+        "trace": []
+      }
+    },
+    {
+      "id": "a-middleware-scheduled-twice-runs-twice",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "RETRY",
+        "middleware": {
+          "resultSettled": [
+            "first",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "trace": [
+          "resultSettled:first",
+          "resultSettled:first"
+        ]
+      }
+    }
+  ]
+}

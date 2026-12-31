@@ -1,0 +1,80 @@
+{
+  "operation": "queue.routing.collection.route-collection.get",
+  "returns": "string: getDescription of the route",
+  "cases": [
+    {
+      "id": "returns-the-route-with-the-name",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "first",
+            "handler": "ack"
+          },
+          {
+            "name": "b",
+            "description": "second",
+            "handler": "ack"
+          }
+        ],
+        "name": "b"
+      },
+      "expect": "second"
+    },
+    {
+      "id": "a-route-added-again-under-the-same-name-replaces-the-first",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "first",
+            "handler": "ack"
+          },
+          {
+            "name": "a",
+            "description": "second",
+            "handler": "ack"
+          }
+        ],
+        "name": "a"
+      },
+      "expect": "second"
+    },
+    {
+      "id": "the-name-is-case-sensitive",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "A"
+      },
+      "throws": "QueueRoutingInvalidRouteNameException"
+    },
+    {
+      "id": "an-absent-name-is-rejected",
+      "input": {
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "name": "missing"
+      },
+      "throws": "QueueRoutingInvalidRouteNameException"
+    },
+    {
+      "id": "an-empty-collection-rejects-every-name",
+      "input": {
+        "routes": [],
+        "name": "a"
+      },
+      "throws": "QueueRoutingInvalidRouteNameException"
+    }
+  ]
+}

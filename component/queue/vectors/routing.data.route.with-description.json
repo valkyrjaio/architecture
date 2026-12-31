@@ -1,0 +1,18 @@
+{
+  "operation": "queue.routing.data.route.with-description",
+  "returns": "string: getDescription of the result",
+  "cases": [
+    {
+      "id": "sets-the-description",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "value": "e"
+      },
+      "expect": "e"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "operation": "queue.middleware.handler.route-matched-handler.route-matched",
+  "returns": {
+    "result": "string: the outcome case name, `job` for the job given, `route` for the route given, or null when the stage returns nothing",
+    "trace": "list<string>: the label of each middleware fixture that ran, in order"
+  },
+  "cases": [
+    {
+      "id": "no-middleware-returns-what-it-was-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "result": "route",
+        "trace": []
+      }
+    },
+    {
+      "id": "runs-the-middleware-in-the-order-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [
+          "first",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "route",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-scheduled-twice-runs-twice",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [
+          "first",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "route",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-the-constructed-middleware",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "second"
+        ]
+      },
+      "expect": {
+        "result": "route",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-added-again-runs-again",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "first"
+        ]
+      },
+      "expect": {
+        "result": "route",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-that-returns-an-outcome-ends-the-chain",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack"
+        },
+        "middleware": [
+          "first",
+          "return-dead-letter",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "first",
+          "return-dead-letter"
+        ]
+      }
+    }
+  ]
+}

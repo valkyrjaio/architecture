@@ -1,0 +1,63 @@
+{
+  "operation": "queue.routing.data.route.with-added-result-settled-middleware",
+  "returns": "list<string>: getResultSettledMiddleware of the result",
+  "cases": [
+    {
+      "id": "appends-to-the-list",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "resultSettledMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "second"
+        ]
+      },
+      "expect": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "id": "a-middleware-added-again-is-kept-twice",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "resultSettledMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": [
+          "first"
+        ]
+      },
+      "expect": [
+        "first",
+        "first"
+      ]
+    },
+    {
+      "id": "adding-nothing-keeps-the-list",
+      "input": {
+        "route": {
+          "name": "a",
+          "description": "d",
+          "handler": "ack",
+          "resultSettledMiddleware": [
+            "first"
+          ]
+        },
+        "middleware": []
+      },
+      "expect": [
+        "first"
+      ]
+    }
+  ]
+}

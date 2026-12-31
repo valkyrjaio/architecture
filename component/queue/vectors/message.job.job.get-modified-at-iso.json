@@ -1,0 +1,51 @@
+{
+  "operation": "queue.message.job.job.get-modified-at-iso",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-epoch-is-written-with-three-fractional-digits",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 0
+      },
+      "expect": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "a-whole-second-is-written-with-zero-milliseconds",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 1768564798000
+      },
+      "expect": "2026-01-16T11:59:58.000Z"
+    },
+    {
+      "id": "the-milliseconds-are-kept",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 1768564798123
+      },
+      "expect": "2026-01-16T11:59:58.123Z"
+    },
+    {
+      "id": "one-millisecond-is-padded-to-three-digits",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 1
+      },
+      "expect": "1970-01-01T00:00:00.001Z"
+    },
+    {
+      "id": "the-last-millisecond-of-a-day-is-kept",
+      "input": {
+        "name": "a",
+        "enqueuedAtMs": 0,
+        "modifiedAtMs": 86399999
+      },
+      "expect": "1970-01-01T23:59:59.999Z"
+    }
+  ]
+}

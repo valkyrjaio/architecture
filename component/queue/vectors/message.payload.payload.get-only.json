@@ -1,0 +1,78 @@
+{
+  "operation": "queue.message.payload.payload.get-only",
+  "returns": "map: the kept keys and their values",
+  "cases": [
+    {
+      "id": "keeps-only-the-given-keys",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "keys": [
+          "count",
+          "name"
+        ]
+      },
+      "expect": {
+        "count": 3,
+        "name": "x"
+      }
+    },
+    {
+      "id": "keeps-a-key-with-null",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "keys": [
+          "note"
+        ]
+      },
+      "expect": {
+        "note": null
+      }
+    },
+    {
+      "id": "an-absent-key-adds-nothing",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "keys": [
+          "missing"
+        ]
+      },
+      "expect": {}
+    }
+  ]
+}

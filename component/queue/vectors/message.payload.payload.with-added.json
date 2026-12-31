@@ -1,0 +1,68 @@
+{
+  "operation": "queue.message.payload.payload.with-added",
+  "returns": {
+    "all": "map|list: getAll, with a nested payload as a map or a list by its isList",
+    "isList": "bool"
+  },
+  "cases": [
+    {
+      "id": "merges-the-given-values",
+      "input": {
+        "payload": {
+          "a": 1
+        },
+        "params": {
+          "b": 2
+        }
+      },
+      "expect": {
+        "all": {
+          "a": 1,
+          "b": 2
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "a-given-value-replaces-the-value-of-the-same-key",
+      "input": {
+        "payload": {
+          "a": 1,
+          "b": 2
+        },
+        "params": {
+          "a": 9
+        }
+      },
+      "expect": {
+        "all": {
+          "a": 9,
+          "b": 2
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "adding-nothing-to-an-empty-list-keeps-it-a-list",
+      "input": {
+        "payload": [],
+        "params": []
+      },
+      "expect": {
+        "all": [],
+        "isList": true
+      }
+    },
+    {
+      "id": "adding-nothing-to-an-empty-map-keeps-it-a-map",
+      "input": {
+        "payload": {},
+        "params": {}
+      },
+      "expect": {
+        "all": {},
+        "isList": false
+      }
+    }
+  ]
+}

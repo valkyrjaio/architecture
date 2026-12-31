@@ -1,0 +1,44 @@
+{
+  "operation": "queue.client.manager.in-memory-client.clear-pushed",
+  "returns": "list: one result for each step; a list of jobs is each job as {name, id, attempts}",
+  "cases": [
+    {
+      "id": "empties-the-pushed-record-and-keeps-the-buffer",
+      "input": {
+        "steps": [
+          {
+            "call": "push",
+            "args": [
+              {
+                "name": "a",
+                "id": "id-a",
+                "attempts": 1
+              }
+            ]
+          },
+          {
+            "call": "clearPushed"
+          },
+          {
+            "call": "getPushed"
+          },
+          {
+            "call": "getBuffered"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        [],
+        [
+          {
+            "name": "a",
+            "id": "id-a",
+            "attempts": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

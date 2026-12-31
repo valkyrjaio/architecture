@@ -1,0 +1,96 @@
+{
+  "operation": "queue.message.payload.payload.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-key-with-a-value-is-found",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "count"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-key-with-false-is-found",
+      "input": {
+        "payload": {
+          "a": false
+        },
+        "key": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-key-with-a-nested-payload-is-found",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "user"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-key-with-null-holds-no-value",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "note"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-absent-key-is-not-found",
+      "input": {
+        "payload": {
+          "user": {
+            "id": 42,
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "flag": true,
+          "note": null,
+          "count": 3,
+          "name": "x"
+        },
+        "key": "missing"
+      },
+      "expect": false
+    }
+  ]
+}

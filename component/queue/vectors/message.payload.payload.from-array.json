@@ -1,0 +1,117 @@
+{
+  "operation": "queue.message.payload.payload.from-array",
+  "returns": {
+    "all": "map|list: getAll, with a nested payload as a map or a list by its isList",
+    "isList": "bool"
+  },
+  "cases": [
+    {
+      "id": "a-flat-map-is-read",
+      "input": {
+        "data": {
+          "a": 1,
+          "b": "x",
+          "c": true,
+          "d": null
+        }
+      },
+      "expect": {
+        "all": {
+          "a": 1,
+          "b": "x",
+          "c": true,
+          "d": null
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "a-nested-map-becomes-a-nested-payload",
+      "input": {
+        "data": {
+          "a": {
+            "b": {
+              "c": 1
+            }
+          }
+        }
+      },
+      "expect": {
+        "all": {
+          "a": {
+            "b": {
+              "c": 1
+            }
+          }
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "a-nested-list-stays-a-list",
+      "input": {
+        "data": {
+          "a": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "expect": {
+        "all": {
+          "a": [
+            1,
+            2,
+            3
+          ]
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "a-list-of-maps-is-read",
+      "input": {
+        "data": {
+          "a": [
+            {
+              "x": 1
+            },
+            {
+              "y": 2
+            }
+          ]
+        }
+      },
+      "expect": {
+        "all": {
+          "a": [
+            {
+              "x": 1
+            },
+            {
+              "y": 2
+            }
+          ]
+        },
+        "isList": false
+      }
+    },
+    {
+      "id": "a-list-at-the-top-is-a-list",
+      "input": {
+        "data": [
+          1,
+          2
+        ]
+      },
+      "expect": {
+        "all": [
+          1,
+          2
+        ],
+        "isList": true
+      }
+    }
+  ]
+}

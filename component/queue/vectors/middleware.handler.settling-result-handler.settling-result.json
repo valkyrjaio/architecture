@@ -1,0 +1,153 @@
+{
+  "operation": "queue.middleware.handler.settling-result-handler.settling-result",
+  "returns": {
+    "result": "string: the outcome case name, `job` for the job given, `route` for the route given, or null when the stage returns nothing",
+    "trace": "list<string>: the label of each middleware fixture that ran, in order"
+  },
+  "cases": [
+    {
+      "id": "no-middleware-returns-what-it-was-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [],
+        "added": []
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": []
+      }
+    },
+    {
+      "id": "runs-the-middleware-in-the-order-given",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "first",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-scheduled-twice-runs-twice",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "first",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "added-middleware-runs-after-the-constructed-middleware",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "second"
+        ]
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-added-again-runs-again",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "first"
+        ],
+        "added": [
+          "first"
+        ]
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "first",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-that-returns-an-outcome-ends-the-chain",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "first",
+          "return-dead-letter",
+          "second"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "first",
+          "return-dead-letter"
+        ]
+      }
+    },
+    {
+      "id": "a-middleware-can-pass-a-changed-outcome-on",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "result": "ACK",
+        "middleware": [
+          "pass-fail",
+          "first"
+        ],
+        "added": []
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "pass-fail",
+          "first"
+        ]
+      }
+    }
+  ]
+}

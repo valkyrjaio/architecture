@@ -1,0 +1,46 @@
+{
+  "operation": "queue.message.job.job.with-attributes",
+  "returns": "map<string, list<string>>: getAttributes().getAll() of the result",
+  "cases": [
+    {
+      "id": "sets-the-attributes",
+      "input": {
+        "job": {
+          "name": "a",
+          "attributes": {
+            "a": [
+              "1"
+            ]
+          }
+        },
+        "value": {
+          "b": [
+            "2",
+            "3"
+          ]
+        }
+      },
+      "expect": {
+        "b": [
+          "2",
+          "3"
+        ]
+      }
+    },
+    {
+      "id": "empty-attributes-replace-every-attribute",
+      "input": {
+        "job": {
+          "name": "a",
+          "attributes": {
+            "a": [
+              "1"
+            ]
+          }
+        },
+        "value": {}
+      },
+      "expect": {}
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "operation": "queue.message.job.job.get-retry-delay-for-attempt-ms",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "the-default-is-the-default-retry-delay",
+      "input": {
+        "name": "a"
+      },
+      "expect": 1000
+    },
+    {
+      "id": "without-the-ramp-every-attempt-waits-the-retry-delay",
+      "input": {
+        "name": "a",
+        "attempts": 4,
+        "retryDelayMs": 2000
+      },
+      "expect": 2000
+    },
+    {
+      "id": "with-the-ramp-the-first-attempt-waits-one-retry-delay",
+      "input": {
+        "name": "a",
+        "attempts": 1,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true
+      },
+      "expect": 2000
+    },
+    {
+      "id": "with-the-ramp-the-hold-is-the-retry-delay-times-the-attempts",
+      "input": {
+        "name": "a",
+        "attempts": 3,
+        "retryDelayMs": 2000,
+        "retryDelayMultiplyByAttempt": true
+      },
+      "expect": 6000
+    },
+    {
+      "id": "with-the-ramp-a-zero-retry-delay-stays-zero",
+      "input": {
+        "name": "a",
+        "attempts": 3,
+        "retryDelayMs": 0,
+        "retryDelayMultiplyByAttempt": true
+      },
+      "expect": 0
+    }
+  ]
+}

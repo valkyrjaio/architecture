@@ -1,0 +1,54 @@
+{
+  "operation": "queue.message.attributes.attributes.get-first",
+  "returns": "string|null",
+  "cases": [
+    {
+      "id": "returns-the-first-value",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "x-trace"
+      },
+      "expect": "t1"
+    },
+    {
+      "id": "an-absent-name-gives-null",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "missing"
+      },
+      "expect": null
+    },
+    {
+      "id": "an-empty-value-list-gives-null",
+      "input": {
+        "attributes": {
+          "a": []
+        },
+        "name": "a"
+      },
+      "expect": null
+    }
+  ]
+}

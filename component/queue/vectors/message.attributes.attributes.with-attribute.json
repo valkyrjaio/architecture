@@ -1,0 +1,100 @@
+{
+  "operation": "queue.message.attributes.attributes.with-attribute",
+  "returns": "map<string, list<string>>: getAll of the result",
+  "cases": [
+    {
+      "id": "replaces-the-values-of-a-name",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "x-trace",
+        "values": [
+          "t3"
+        ]
+      },
+      "expect": {
+        "tenant": [
+          "acme"
+        ],
+        "x-trace": [
+          "t3"
+        ],
+        "123": [
+          "n"
+        ]
+      }
+    },
+    {
+      "id": "the-name-ignores-case",
+      "input": {
+        "attributes": {
+          "a": [
+            "1"
+          ]
+        },
+        "name": "A",
+        "values": [
+          "2"
+        ]
+      },
+      "expect": {
+        "a": [
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "adds-an-absent-name",
+      "input": {
+        "attributes": {},
+        "name": "New",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "expect": {
+        "new": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "no-values-gives-an-empty-list",
+      "input": {
+        "attributes": {
+          "a": [
+            "1"
+          ]
+        },
+        "name": "a",
+        "values": []
+      },
+      "expect": {
+        "a": []
+      }
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "attributes": {},
+        "name": "",
+        "values": [
+          "1"
+        ]
+      },
+      "throws": "QueueMessageInvalidAttributeNameException"
+    }
+  ]
+}

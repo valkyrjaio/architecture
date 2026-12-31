@@ -1,0 +1,82 @@
+{
+  "operation": "queue.message.attributes.attributes.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-present-name-is-found",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "x-trace"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-lookup-ignores-case",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "TENANT"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-absent-name-is-not-found",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "missing"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-all-digit-name-is-found",
+      "input": {
+        "attributes": {
+          "Tenant": [
+            "acme"
+          ],
+          "x-trace": [
+            "t1",
+            "t2"
+          ],
+          "123": [
+            "n"
+          ]
+        },
+        "name": "123"
+      },
+      "expect": true
+    }
+  ]
+}

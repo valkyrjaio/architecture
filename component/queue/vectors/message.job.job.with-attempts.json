@@ -1,0 +1,46 @@
+{
+  "operation": "queue.message.job.job.with-attempts",
+  "returns": "int: the getter of the field on the result",
+  "cases": [
+    {
+      "id": "sets-the-attempts",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 3
+      },
+      "expect": 3
+    },
+    {
+      "id": "one-attempt-is-accepted",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 1
+      },
+      "expect": 1
+    },
+    {
+      "id": "zero-attempts-is-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": 0
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    },
+    {
+      "id": "negative-attempts-are-rejected",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "value": -1
+      },
+      "throws": "QueueMessageInvalidEnvelopeException"
+    }
+  ]
+}

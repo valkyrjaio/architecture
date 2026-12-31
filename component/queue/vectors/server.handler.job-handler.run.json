@@ -1,0 +1,267 @@
+{
+  "operation": "queue.server.handler.job-handler.run",
+  "returns": {
+    "result": "string: the outcome case name",
+    "trace": "list<string>: each fixture that ran, in order, as `stage:label` or `handler:<route name>`"
+  },
+  "cases": [
+    {
+      "id": "the-settling-result-stage-runs-after-the-handler",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "first",
+            "second"
+          ]
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a",
+          "settlingResult:first",
+          "settlingResult:second"
+        ]
+      }
+    },
+    {
+      "id": "a-settling-result-middleware-can-change-the-outcome",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "pass-fail",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "handler:a",
+          "settlingResult:pass-fail",
+          "settlingResult:first"
+        ]
+      }
+    },
+    {
+      "id": "a-settling-result-outcome-ends-the-stage",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "return-dead-letter",
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a",
+          "settlingResult:return-dead-letter"
+        ]
+      }
+    },
+    {
+      "id": "the-settling-result-stage-runs-after-a-job-received-outcome",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "jobReceived": [
+            "return-fail"
+          ],
+          "settlingResult": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "jobReceived:return-fail",
+          "settlingResult:first"
+        ]
+      }
+    },
+    {
+      "id": "the-settling-result-stage-runs-after-an-unknown-job-name",
+      "input": {
+        "job": {
+          "name": "b"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "FAIL",
+        "trace": [
+          "settlingResult:first"
+        ]
+      }
+    },
+    {
+      "id": "the-settling-result-stage-runs-after-a-throwable",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "throws"
+          }
+        ],
+        "middleware": {
+          "throwableCaught": [
+            "retry-policy"
+          ],
+          "settlingResult": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "RETRY",
+        "trace": [
+          "handler:a",
+          "settlingResult:first"
+        ]
+      }
+    },
+    {
+      "id": "the-settling-result-stage-sees-the-capped-outcome",
+      "input": {
+        "job": {
+          "name": "a",
+          "attempts": 3,
+          "maxAttempts": 3
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "retry"
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "DEAD_LETTER",
+        "trace": [
+          "handler:a",
+          "settlingResult:first"
+        ]
+      }
+    },
+    {
+      "id": "route-settling-result-middleware-runs-after-the-configured-middleware",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack",
+            "settlingResultMiddleware": [
+              "second"
+            ]
+          }
+        ],
+        "middleware": {
+          "settlingResult": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a",
+          "settlingResult:first",
+          "settlingResult:second"
+        ]
+      }
+    },
+    {
+      "id": "the-run-does-not-run-the-result-settled-stage",
+      "input": {
+        "job": {
+          "name": "a"
+        },
+        "routes": [
+          {
+            "name": "a",
+            "description": "d",
+            "handler": "ack"
+          }
+        ],
+        "middleware": {
+          "resultSettled": [
+            "first"
+          ]
+        }
+      },
+      "expect": {
+        "result": "ACK",
+        "trace": [
+          "handler:a"
+        ]
+      }
+    }
+  ]
+}

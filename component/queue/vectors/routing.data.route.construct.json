@@ -1,0 +1,86 @@
+{
+  "operation": "queue.routing.data.route.construct",
+  "returns": {
+    "name": "string",
+    "description": "string",
+    "routeMatchedMiddleware": "list<string>",
+    "routeDispatchedMiddleware": "list<string>",
+    "throwableCaughtMiddleware": "list<string>",
+    "settlingResultMiddleware": "list<string>",
+    "resultSettledMiddleware": "list<string>"
+  },
+  "cases": [
+    {
+      "id": "a-name-and-a-description-take-no-middleware",
+      "input": {
+        "name": "a",
+        "description": "d",
+        "handler": "ack"
+      },
+      "expect": {
+        "name": "a",
+        "description": "d",
+        "routeMatchedMiddleware": [],
+        "routeDispatchedMiddleware": [],
+        "throwableCaughtMiddleware": [],
+        "settlingResultMiddleware": [],
+        "resultSettledMiddleware": []
+      }
+    },
+    {
+      "id": "every-middleware-list-is-kept-in-order",
+      "input": {
+        "name": "a",
+        "description": "d",
+        "handler": "ack",
+        "routeMatchedMiddleware": [
+          "second",
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "throwableCaughtMiddleware": [
+          "first",
+          "first"
+        ],
+        "settlingResultMiddleware": [
+          "second"
+        ],
+        "resultSettledMiddleware": [
+          "first"
+        ]
+      },
+      "expect": {
+        "name": "a",
+        "description": "d",
+        "routeMatchedMiddleware": [
+          "second",
+          "first"
+        ],
+        "routeDispatchedMiddleware": [
+          "first"
+        ],
+        "throwableCaughtMiddleware": [
+          "first",
+          "first"
+        ],
+        "settlingResultMiddleware": [
+          "second"
+        ],
+        "resultSettledMiddleware": [
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "an-empty-name-is-rejected",
+      "input": {
+        "name": "",
+        "description": "d",
+        "handler": "ack"
+      },
+      "throws": "QueueRoutingInvalidRouteNameException"
+    }
+  ]
+}
