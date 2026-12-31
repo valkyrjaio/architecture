@@ -40,9 +40,9 @@ A test of an operation does this at a minimum:
 3. It projects the whole result to the shape that `returns` states, and it corrects nothing. It marks a list that compares in any order.
 4. It gives the projection to the harness, which decides the outcome.
 
-The harness then checks the value of the result, the name of the throwable, and the result of every step. A mistake in the test fails the test, whether the manifest declares the component or not.
+The harness then checks the value of the result, the name and the message of the throwable, and the result of every step. A mistake in the test fails the test, whether the manifest declares the component or not.
 
-**No test holds a copy of a common part.** A test does not read a vector file, compare values, match the name of a throwable, loop over steps, check the type of an input or decide a skip. The harness does each one.
+**No test holds a copy of a common part.** A test does not read a vector file, compare values, match the name or the message of a throwable, loop over steps, check the type of an input or decide a skip. The harness does each one.
 
 The rest belongs to the language: the files of the tests, their names and structure, the data providers, and the test doubles.
 
