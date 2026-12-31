@@ -2,8 +2,7 @@
   "operation": "orm.data.id.construct",
   "returns": {
     "name": "string",
-    "value": "int|string",
-    "string": "string"
+    "value": "int|string"
   },
   "cases": [
     {
@@ -14,20 +13,7 @@
       },
       "expect": {
         "name": "id",
-        "value": "uuid-12345",
-        "string": ":id"
-      }
-    },
-    {
-      "id": "a-custom-name-renders-its-own-parameter",
-      "input": {
-        "value": 7,
-        "name": "user_id"
-      },
-      "expect": {
-        "name": "user_id",
-        "value": 7,
-        "string": ":user_id"
+        "value": "uuid-12345"
       }
     }
   ]

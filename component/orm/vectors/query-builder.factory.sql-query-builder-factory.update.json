@@ -1,19 +1,44 @@
 {
   "operation": "orm.query-builder.factory.sql-query-builder-factory.update",
-  "returns": "string",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
+  },
   "cases": [
     {
-      "id": "an-update-of-the-table",
+      "id": "the-builder-writes-to-every-row-of-the-table",
       "input": {
-        "table": "posts",
-        "set": [
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
           {
             "name": "title",
-            "value": null
+            "value": "new title"
           }
         ]
       },
-      "expect": "UPDATE posts SET title = :title"
+      "expect": {
+        "rows": {
+          "archive": [
+            {
+              "id": 1,
+              "title": "new title"
+            }
+          ]
+        }
+      }
     }
   ]
 }

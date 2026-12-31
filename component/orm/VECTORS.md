@@ -13,15 +13,49 @@ This file defines the test machinery that the Orm vectors use and that
 | `data.orm-pgsql-config.*` | `"adapter": "pgsql"` | no                     |
 | every other file          | none                 | yes                    |
 
-No vector connects to a database. The manager vectors run on the null manager,
-and the repository vectors run on a recording manager.
+A repository vector and a query builder vector run on a database. See
+[The database](#the-database). No vector connects to a database server, and no
+vector states the text of a statement.
+
+---
+
+## The database
+
+The test makes an empty SQLite database in memory for each case. SQLite runs in
+the test process, so a port adds its driver as a test dependency only. A port that
+ships no SQLite manager writes a small one in its test tree.
+
+`rows` maps a table to its rows before the call, or it names a file in
+`fixtures/rows/` that holds the same map. The test creates each table that `rows`
+names, and it adds the rows. `fixtures/tables.json` gives the columns of every
+table, in order:
+
+| Column type | Is                                                                      |
+| ----------- | ----------------------------------------------------------------------- |
+| `id`        | an integer primary key that the store generates (`INTEGER PRIMARY KEY`) |
+| `int`       | an integer, or null (`INTEGER`)                                         |
+| `string`    | a text, or null (`TEXT`)                                                |
+
+No table has another constraint.
+
+A result compares in these ways:
+
+- **A list of rows is a set.** The order counts only when the statement that runs
+  holds a `withOrderBy` call.
+- **`{ "isSet": true }` stands for a value that the clock gives.** The value passes
+  when it is not null and not empty.
+- **`rows` in `expect` lists the rows of a table after the call.** The test reads
+  each table that `expect` names, with its own statement. It compares every column.
+
+The vectors hold only what every database does. They leave out a full outer join,
+the case of a letter in `LIKE`, the place of null in an order, and the stored form
+of a boolean, a date or a decimal.
 
 ---
 
 ## Enum inputs
 
-An enum input is the case name, and the result of an enum `value` vector is the
-text of that case. A `format` is a case name of the date format vocabulary, in
+An enum input is the case name. A `format` is a case name of the date format vocabulary, in
 the input and in the result. No vector holds the text of a date format.
 
 ---
@@ -100,8 +134,7 @@ test registers each entry before the call.
 | an order    | `field` and `order`                                                                        |
 
 `class` names the class of the part, such as `AndWhere`, `OrWhereGroup` or
-`LeftJoin`. A file whose operation names the class leaves the key out. An absent
-key leaves the argument at its default.
+`LeftJoin`. An absent key leaves the argument at its default.
 
 A subquery is a value that holds a builder. `kind` names the builder, and
 `select` is the only kind. The other keys are the keys of a builder input:
@@ -117,9 +150,10 @@ A subquery is a value that holds a builder. `kind` names the builder, and
 
 ---
 
-## Builders
+## A builder
 
-A builder input holds `table`, `chain`, and an optional `base` and `render`:
+A builder input holds `rows`, `table`, `chain`, and an optional `base`, `render`
+and `bind`:
 
 1. The test makes a builder for `table`.
 2. The test applies the calls in `base`. The result is the base builder.
@@ -127,36 +161,45 @@ A builder input holds `table`, `chain`, and an optional `base` and `render`:
    the result of the call before it.
 4. The test renders the result of `chain`. With `"render": "base"`, it renders
    the base builder instead.
+5. The test prepares the text through the manager, binds each value in `bind`, and
+   runs the statement.
 
-A query part in `args` uses the input of its kind above.
+`bind` lists the values that the statement needs, each as a value input. An absent
+`bind` binds nothing.
 
-A factory vector makes the builder through the factory. Where the input holds
-`set`, the test passes those values to `withSet`, then renders the builder.
+A select gives the rows that the statement returns, each as a map of column to
+value. Every other builder gives `rows`, the tables after the statement ran.
+
+A factory vector makes the builder through the factory, then follows the same
+steps.
+
+```json
+{
+  "rows": { "fixture": "rows/stories.json" },
+  "table": "stories",
+  "chain": [
+    { "call": "withColumns", "args": ["id"] },
+    { "call": "withWhere", "args": [{ "class": "Where", "value": { "name": "status", "value": "published" } }] }
+  ],
+  "bind": [{ "name": "status", "value": "published" }]
+}
+```
 
 ---
 
-## The recording manager
+## A repository
 
-A repository vector runs on a manager that the test writes. The manager behaves
-as the null manager, with these differences:
+The test gives the repository a manager over [the database](#the-database), the
+entity class, and a registry that holds the `registry` input. A read passes `args`
+to the call. A write passes the record that `read` and `set` build. `read` can be
+older than the row in `rows`, because another process changed the row after the
+read.
 
-- It records the text of each statement that the repository prepares.
-- It records the name of each value that the repository binds.
-- `lastInsertId` returns the string `"1"`.
+| Field    | Is                                                                                |
+| -------- | --------------------------------------------------------------------------------- |
+| `result` | what a read returns. Each record is the map that `asStorableArray` gives          |
+| `rows`   | the tables after the call                                                         |
+| `record` | the listed properties of the record after the call, as the application reads them |
 
-`createQueryBuilder` returns the component's own SQL builder factory. The test
-gives the repository this manager, the entity class, and a registry that holds
-the `registry` input.
-
-The projection holds these fields:
-
-| Field        | Is                                                                      |
-| ------------ | ----------------------------------------------------------------------- |
-| `result`     | what a read returns: an empty list, or null where the read asks for one |
-| `statements` | the text of each prepared statement, in order                           |
-| `bound`      | the name of each bound value, sorted                                    |
-| `changed`    | the properties whose value differs after the call, in fixture order     |
-| `id`         | the identifier of the record after the call                             |
-
-`create-repository` gives the label of the class of the repository that the
-manager returns.
+`create-repository` runs on the null manager. It gives the label of the class of
+the repository that the manager returns.

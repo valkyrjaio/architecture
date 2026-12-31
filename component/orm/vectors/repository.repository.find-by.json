@@ -1,14 +1,11 @@
 {
   "operation": "orm.repository.repository.find-by",
   "returns": {
-    "result": "null|list: what the read returns (see VECTORS.md, \"The recording manager\")",
-    "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted"
+    "result": "map|null: the record, by its stored properties (see VECTORS.md, \"A repository\")"
   },
-  "compare": "subset",
   "cases": [
     {
-      "id": "reads-by-the-conditions",
+      "id": "reads-the-record-that-matches",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -19,29 +16,50 @@
             "idField": "id",
             "repository": "repository"
           }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
         },
         "args": [
           {
             "class": "Where",
             "value": {
               "name": "status",
-              "value": "published"
+              "value": "draft"
             }
           }
         ]
       },
       "expect": {
-        "result": null,
-        "statements": [
-          "SELECT * FROM posts WHERE status = :status"
-        ],
-        "bound": [
-          "status"
-        ]
+        "result": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        }
       }
     },
     {
-      "id": "binds-every-condition-value",
+      "id": "reads-the-record-that-matches-every-condition",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -52,6 +70,28 @@
             "idField": "id",
             "repository": "repository"
           }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
         },
         "args": [
           {
@@ -71,13 +111,61 @@
         ]
       },
       "expect": {
-        "statements": [
-          "SELECT * FROM posts WHERE status = :status AND title = :title"
-        ],
-        "bound": [
-          "status",
-          "title"
+        "result": {
+          "id": 3,
+          "title": "Intro",
+          "status": "published",
+          "body": null
+        }
+      }
+    },
+    {
+      "id": "no-record-that-matches-gives-none",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "archived"
+            }
+          }
         ]
+      },
+      "expect": {
+        "result": null
       }
     }
   ]

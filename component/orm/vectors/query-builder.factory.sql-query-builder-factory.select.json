@@ -1,13 +1,22 @@
 {
   "operation": "orm.query-builder.factory.sql-query-builder-factory.select",
-  "returns": "string",
+  "returns": "list<map>: the rows that the statement returns (see VECTORS.md, \"A builder\")",
   "cases": [
     {
-      "id": "a-select-of-every-column-from-the-table",
+      "id": "the-builder-reads-every-row-of-the-table",
       "input": {
-        "table": "posts"
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": []
       },
-      "expect": "SELECT * FROM posts"
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
     }
   ]
 }

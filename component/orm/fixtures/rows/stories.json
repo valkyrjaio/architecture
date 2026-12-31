@@ -1,0 +1,89 @@
+{
+  "archive": [
+    {
+      "id": 1,
+      "title": "old news"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "story_id": 1,
+      "grade": 5
+    },
+    {
+      "id": 2,
+      "story_id": 1,
+      "grade": 3
+    },
+    {
+      "id": 3,
+      "story_id": 3,
+      "grade": 4
+    },
+    {
+      "id": 4,
+      "story_id": null,
+      "grade": 1
+    }
+  ],
+  "stories": [
+    {
+      "id": 1,
+      "title": "learn orm",
+      "body": "plain",
+      "status": "published",
+      "writer_id": 1,
+      "score": 50
+    },
+    {
+      "id": 2,
+      "title": "learn queues",
+      "body": "compare orm and queue",
+      "status": "published",
+      "writer_id": 2,
+      "score": 30
+    },
+    {
+      "id": 3,
+      "title": "draft ideas",
+      "body": "plain",
+      "status": "draft",
+      "writer_id": 1,
+      "score": 70
+    },
+    {
+      "id": 4,
+      "title": "join with orm",
+      "body": "about orm",
+      "status": "draft",
+      "writer_id": 3,
+      "score": 50
+    },
+    {
+      "id": 5,
+      "title": "learn events",
+      "body": "plain",
+      "status": "published",
+      "writer_id": null,
+      "score": 90
+    }
+  ],
+  "writers": [
+    {
+      "id": 1,
+      "name": "Ada",
+      "active": 1
+    },
+    {
+      "id": 2,
+      "name": "Ben",
+      "active": 0
+    },
+    {
+      "id": 3,
+      "name": "Cleo",
+      "active": 1
+    }
+  ]
+}

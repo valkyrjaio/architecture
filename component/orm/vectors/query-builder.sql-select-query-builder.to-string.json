@@ -1,35 +1,62 @@
 {
   "operation": "orm.query-builder.sql-select-query-builder.to-string",
-  "returns": "string",
+  "returns": "list<map>: the rows that the statement returns (see VECTORS.md, \"A builder\")",
   "cases": [
     {
-      "id": "every-column-by-default",
+      "id": "reads-every-column-by-default",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
         "chain": []
       },
-      "expect": "SELECT * FROM posts"
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
     },
     {
-      "id": "the-listed-columns",
+      "id": "reads-the-listed-columns-alone",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "writers",
         "chain": [
           {
             "call": "withColumns",
             "args": [
               "id",
-              "title"
+              "name"
             ]
           }
         ]
       },
-      "expect": "SELECT id, title FROM posts"
+      "expect": [
+        {
+          "id": 1,
+          "name": "Ada"
+        },
+        {
+          "id": 2,
+          "name": "Ben"
+        },
+        {
+          "id": 3,
+          "name": "Cleo"
+        }
+      ]
     },
     {
       "id": "with-columns-replaces-the-columns",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
         "chain": [
           {
             "call": "withColumns",
@@ -45,50 +72,78 @@
           }
         ]
       },
-      "expect": "SELECT title FROM posts"
+      "expect": [
+        {
+          "title": "old news"
+        }
+      ]
     },
     {
-      "id": "with-added-columns-appends",
+      "id": "with-added-columns-appends-the-columns",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
         "chain": [
           {
             "call": "withColumns",
             "args": [
-              "id",
-              "title"
+              "id"
             ]
           },
           {
             "call": "withAddedColumns",
             "args": [
-              "body"
+              "title"
             ]
           }
         ]
       },
-      "expect": "SELECT id, title, body FROM posts"
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
     },
     {
       "id": "with-from-replaces-the-table",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withFrom",
             "args": [
-              "articles"
+              "archive"
             ]
           }
         ]
       },
-      "expect": "SELECT * FROM articles"
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
     },
     {
-      "id": "one-condition",
+      "id": "the-default-comparison-is-equals",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -101,15 +156,269 @@
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE status = :status"
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 5
+        }
+      ]
     },
     {
-      "id": "with-where-replaces-the-conditions",
+      "id": "the-comparison-not-equal-selects-its-rows",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "draft"
+                },
+                "comparison": "NOT_EQUAL"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "draft"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-greater-than-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 3
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-greater-than-equal-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN_EQUAL"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-less-than-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "LESS_THAN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-less-than-equal-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "LESS_THAN_EQUAL"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-like-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -117,9 +426,41 @@
                 "class": "Where",
                 "value": {
                   "name": "title",
-                  "value": "Intro"
-                }
+                  "value": "%orm%"
+                },
+                "comparison": "LIKE"
               }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%orm%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-not-like-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
             ]
           },
           {
@@ -128,21 +469,196 @@
               {
                 "class": "Where",
                 "value": {
-                  "name": "status",
-                  "value": "published"
-                }
+                  "name": "title",
+                  "value": "%orm%"
+                },
+                "comparison": "NOT_LIKE"
               }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%orm%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "the-comparison-in-selects-its-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": [
+                    1,
+                    3
+                  ]
+                },
+                "comparison": "IN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": [
+              1,
+              3
             ]
           }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE status = :status"
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        }
+      ]
     },
     {
-      "id": "with-added-where-appends",
+      "id": "the-comparison-not-in-selects-its-rows",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": [
+                    1,
+                    3
+                  ]
+                },
+                "comparison": "NOT_IN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "a-not-condition-opens-the-list",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "NotWhere",
+                "value": {
+                  "name": "status",
+                  "value": "draft"
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "draft"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "an-and-condition-needs-both",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -152,30 +668,226 @@
                   "name": "status",
                   "value": "published"
                 }
-              }
-            ]
-          },
-          {
-            "call": "withAddedWhere",
-            "args": [
+              },
               {
                 "class": "AndWhere",
                 "value": {
-                  "name": "author_id",
-                  "value": 7
-                }
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN"
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "score",
+            "value": 50
+          }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE status = :status AND author_id = :author_id"
+      "expect": [
+        {
+          "id": 5
+        }
+      ]
     },
     {
-      "id": "a-group-opens-the-list-and-a-condition-joins-it",
+      "id": "an-or-condition-needs-one",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "OrWhere",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "an-and-not-condition-needs-the-first-without-the-second",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "AndNotWhere",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "an-or-not-condition-needs-the-first-or-not-the-second",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "OrNotWhere",
+                "value": {
+                  "name": "score",
+                  "value": 50
+                },
+                "comparison": "GREATER_THAN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "score",
+            "value": 50
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "a-group-holds-its-conditions-together",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -203,21 +915,112 @@
               {
                 "class": "AndWhere",
                 "value": {
-                  "name": "author_id",
-                  "value": 7
+                  "name": "status",
+                  "value": "published"
                 }
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
+          },
+          {
+            "name": "status",
+            "value": "published"
+          }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE (title LIKE :title OR body LIKE :body) AND author_id = :author_id"
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "a-not-group-opens-the-list",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "NotWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 3
+        },
+        {
+          "id": 5
+        }
+      ]
     },
     {
       "id": "an-and-group-joins-a-condition",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -225,7 +1028,7 @@
                 "class": "Where",
                 "value": {
                   "name": "status",
-                  "value": "published"
+                  "value": "draft"
                 }
               },
               {
@@ -251,23 +1054,50 @@
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "draft"
+          },
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
+          }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE status = :status AND (title LIKE :title OR body LIKE :body)"
+      "expect": [
+        {
+          "id": 4
+        }
+      ]
     },
     {
       "id": "an-or-group-joins-a-condition",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
               {
                 "class": "Where",
                 "value": {
-                  "name": "status",
-                  "value": "published"
+                  "name": "score",
+                  "value": 90
                 }
               },
               {
@@ -293,15 +1123,45 @@
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 90
+          },
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
+          }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE status = :status OR (title LIKE :title AND body LIKE :body)"
+      "expect": [
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
     },
     {
       "id": "an-and-not-group-joins-a-condition",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withWhere",
             "args": [
@@ -335,126 +1195,173 @@
               }
             ]
           }
-        ]
-      },
-      "expect": "SELECT * FROM posts WHERE status = :status AND NOT (title LIKE :title OR body LIKE :body)"
-    },
-    {
-      "id": "a-not-condition-opens-the-list",
-      "input": {
-        "table": "posts",
-        "chain": [
+        ],
+        "bind": [
           {
-            "call": "withWhere",
-            "args": [
-              {
-                "class": "NotWhere",
-                "value": {
-                  "name": "status",
-                  "value": "draft"
-                }
-              }
-            ]
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
           }
         ]
       },
-      "expect": "SELECT * FROM posts WHERE NOT status = :status"
+      "expect": [
+        {
+          "id": 5
+        }
+      ]
     },
     {
-      "id": "an-in-list",
+      "id": "an-or-not-group-joins-a-condition",
       "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withWhere",
-            "args": [
-              {
-                "class": "Where",
-                "value": {
-                  "name": "id",
-                  "value": [
-                    1,
-                    2,
-                    3
-                  ]
-                },
-                "comparison": "IN"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": "SELECT * FROM posts WHERE id IN (:id0, :id1, :id2)"
-    },
-    {
-      "id": "a-subquery-condition",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withWhere",
-            "args": [
-              {
-                "class": "Where",
-                "value": {
-                  "name": "author_id",
-                  "value": {
-                    "builder": {
-                      "kind": "select",
-                      "table": "authors",
-                      "chain": [
-                        {
-                          "call": "withColumns",
-                          "args": [
-                            "id"
-                          ]
-                        },
-                        {
-                          "call": "withWhere",
-                          "args": [
-                            {
-                              "class": "Where",
-                              "value": {
-                                "name": "active",
-                                "value": true
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                },
-                "comparison": "IN"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": "SELECT * FROM posts WHERE author_id IN (SELECT id FROM authors WHERE active = :active)"
-    },
-    {
-      "id": "a-join-renders-before-the-conditions",
-      "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withColumns",
             "args": [
-              "posts.*"
+              "id"
             ]
           },
           {
-            "call": "withJoin",
+            "call": "withWhere",
             "args": [
               {
-                "class": "LeftJoin",
-                "table": "comments",
-                "column": "posts.id",
-                "joinColumn": "comments.post_id",
-                "comparison": "EQUALS",
-                "operator": "ON"
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 30
+                }
+              },
+              {
+                "class": "OrNotWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
               }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 30
+          },
+          {
+            "name": "title",
+            "value": "%orm%"
+          },
+          {
+            "name": "body",
+            "value": "%orm%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "with-where-replaces-the-conditions",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "title",
+                  "value": "draft ideas"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "with-added-where-appends-a-condition",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
             ]
           },
           {
@@ -470,37 +1377,342 @@
             ]
           },
           {
-            "call": "withOrderBy",
+            "call": "withAddedWhere",
             "args": [
               {
-                "field": "created_at",
-                "order": "DESC"
+                "class": "AndWhere",
+                "value": {
+                  "name": "writer_id",
+                  "value": 1
+                }
               }
             ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
           },
           {
-            "call": "withLimit",
-            "args": [
-              10
-            ]
+            "name": "writer_id",
+            "value": 1
           }
         ]
       },
-      "expect": "SELECT posts.* FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status ORDER BY created_at DESC LIMIT 10"
+      "expect": [
+        {
+          "id": 1
+        }
+      ]
     },
     {
-      "id": "with-join-replaces-the-joins",
+      "id": "a-builder-value-reads-the-result-of-another-query",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "writer_id",
+                  "value": {
+                    "builder": {
+                      "kind": "select",
+                      "table": "writers",
+                      "chain": [
+                        {
+                          "call": "withColumns",
+                          "args": [
+                            "id"
+                          ]
+                        },
+                        {
+                          "call": "withWhere",
+                          "args": [
+                            {
+                              "class": "Where",
+                              "value": {
+                                "name": "active",
+                                "value": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "comparison": "IN"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "active",
+            "value": 1
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": "an-inner-join-keeps-the-rows-that-match",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
           {
             "call": "withJoin",
             "args": [
               {
                 "class": "InnerJoin",
-                "table": "users",
-                "column": "posts.author_id",
-                "joinColumn": "users.id",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "id": "a-left-join-keeps-every-row-of-the-table",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "LeftJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": "learn queues",
+          "grade": null
+        },
+        {
+          "title": "join with orm",
+          "grade": null
+        },
+        {
+          "title": "learn events",
+          "grade": null
+        }
+      ]
+    },
+    {
+      "id": "a-right-join-keeps-every-row-of-the-joined-table",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "RightJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": null,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "a-join-uses-its-comparison",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.id",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.grade",
+                "comparison": "GREATER_THAN",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 2,
+          "grade": 1
+        },
+        {
+          "id": 3,
+          "grade": 1
+        },
+        {
+          "id": 4,
+          "grade": 1
+        },
+        {
+          "id": 4,
+          "grade": 3
+        },
+        {
+          "id": 5,
+          "grade": 1
+        },
+        {
+          "id": 5,
+          "grade": 3
+        },
+        {
+          "id": 5,
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "id": "with-join-replaces-the-joins",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "reviews.grade"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -511,9 +1723,9 @@
             "args": [
               {
                 "class": "LeftJoin",
-                "table": "comments",
-                "column": "posts.id",
-                "joinColumn": "comments.post_id",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -521,21 +1733,57 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts LEFT JOIN comments ON posts.id = comments.post_id"
+      "expect": [
+        {
+          "title": "learn orm",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "grade": 4
+        },
+        {
+          "title": "learn queues",
+          "grade": null
+        },
+        {
+          "title": "join with orm",
+          "grade": null
+        },
+        {
+          "title": "learn events",
+          "grade": null
+        }
+      ]
     },
     {
-      "id": "with-added-join-appends",
+      "id": "with-added-join-appends-a-join",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "stories.title",
+              "writers.name",
+              "reviews.grade"
+            ]
+          },
           {
             "call": "withJoin",
             "args": [
               {
                 "class": "InnerJoin",
-                "table": "users",
-                "column": "posts.author_id",
-                "joinColumn": "users.id",
+                "table": "writers",
+                "column": "stories.writer_id",
+                "joinColumn": "writers.id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -545,10 +1793,10 @@
             "call": "withAddedJoin",
             "args": [
               {
-                "class": "LeftJoin",
-                "table": "comments",
-                "column": "posts.id",
-                "joinColumn": "comments.post_id",
+                "class": "InnerJoin",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -556,16 +1804,37 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts INNER JOIN users ON posts.author_id = users.id LEFT JOIN comments ON posts.id = comments.post_id"
+      "expect": [
+        {
+          "title": "learn orm",
+          "name": "Ada",
+          "grade": 5
+        },
+        {
+          "title": "learn orm",
+          "name": "Ada",
+          "grade": 3
+        },
+        {
+          "title": "draft ideas",
+          "name": "Ada",
+          "grade": 4
+        }
+      ]
     },
     {
-      "id": "group-by",
+      "id": "a-group-gives-one-row-for-each-value",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withColumns",
-            "args": ["status"]
+            "args": [
+              "status"
+            ]
           },
           {
             "call": "withGroupBy",
@@ -575,16 +1844,29 @@
           }
         ]
       },
-      "expect": "SELECT status FROM posts GROUP BY status"
+      "expect": [
+        {
+          "status": "published"
+        },
+        {
+          "status": "draft"
+        }
+      ]
     },
     {
-      "id": "with-added-group-by-appends",
+      "id": "with-added-group-by-appends-a-field",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withColumns",
-            "args": ["status", "author_id"]
+            "args": [
+              "status",
+              "body"
+            ]
           },
           {
             "call": "withGroupBy",
@@ -595,24 +1877,40 @@
           {
             "call": "withAddedGroupBy",
             "args": [
-              "author_id"
+              "body"
             ]
           }
         ]
       },
-      "expect": "SELECT status, author_id FROM posts GROUP BY status, author_id"
+      "expect": [
+        {
+          "status": "published",
+          "body": "plain"
+        },
+        {
+          "status": "published",
+          "body": "compare orm and queue"
+        },
+        {
+          "status": "draft",
+          "body": "plain"
+        },
+        {
+          "status": "draft",
+          "body": "about orm"
+        }
+      ]
     },
     {
-      "id": "with-group-by-replaces",
+      "id": "with-group-by-replaces-the-fields",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withColumns",
-            "args": ["author_id"]
-          },
-          {
-            "call": "withGroupBy",
             "args": [
               "status"
             ]
@@ -620,23 +1918,88 @@
           {
             "call": "withGroupBy",
             "args": [
-              "author_id"
+              "score"
+            ]
+          },
+          {
+            "call": "withGroupBy",
+            "args": [
+              "status"
             ]
           }
         ]
       },
-      "expect": "SELECT author_id FROM posts GROUP BY author_id"
+      "expect": [
+        {
+          "status": "published"
+        },
+        {
+          "status": "draft"
+        }
+      ]
     },
     {
-      "id": "order-by",
+      "id": "an-order-sorts-the-rows",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withOrderBy",
             "args": [
               {
-                "field": "created_at",
+                "field": "title",
+                "order": "ASC"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "a-second-order-sorts-the-rows-that-the-first-leaves-equal",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "score",
                 "order": "DESC"
               },
               {
@@ -647,18 +2010,43 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts ORDER BY created_at DESC, title ASC"
+      "expect": [
+        {
+          "id": 5
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
     },
     {
-      "id": "with-added-order-by-appends",
+      "id": "with-added-order-by-appends-an-order",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
           {
             "call": "withOrderBy",
             "args": [
               {
-                "field": "created_at",
+                "field": "score",
                 "order": "DESC"
               }
             ]
@@ -668,26 +2056,42 @@
             "args": [
               {
                 "field": "title",
-                "order": "ASC"
+                "order": "DESC"
               }
             ]
           }
         ]
       },
-      "expect": "SELECT * FROM posts ORDER BY created_at DESC, title ASC"
+      "expect": [
+        {
+          "id": 5
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 1
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 2
+        }
+      ]
     },
     {
-      "id": "with-order-by-replaces",
+      "id": "with-order-by-replaces-the-orders",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
-            "call": "withOrderBy",
+            "call": "withColumns",
             "args": [
-              {
-                "field": "created_at",
-                "order": "DESC"
-              }
+              "id"
             ]
           },
           {
@@ -698,35 +2102,149 @@
                 "order": "ASC"
               }
             ]
-          }
-        ]
-      },
-      "expect": "SELECT * FROM posts ORDER BY title ASC"
-    },
-    {
-      "id": "limit",
-      "input": {
-        "table": "posts",
-        "chain": [
+          },
           {
-            "call": "withLimit",
+            "call": "withOrderBy",
             "args": [
-              10
+              {
+                "field": "id",
+                "order": "DESC"
+              }
             ]
           }
         ]
       },
-      "expect": "SELECT * FROM posts LIMIT 10"
+      "expect": [
+        {
+          "id": 5
+        },
+        {
+          "id": 4
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 1
+        }
+      ]
     },
     {
-      "id": "an-offset-of-zero-is-rendered",
+      "id": "a-limit-stops-the-rows",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "id",
+                "order": "ASC"
+              }
+            ]
+          },
           {
             "call": "withLimit",
             "args": [
-              10
+              2
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": "an-offset-skips-rows",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "id",
+                "order": "ASC"
+              }
+            ]
+          },
+          {
+            "call": "withLimit",
+            "args": [
+              2
+            ]
+          },
+          {
+            "call": "withOffset",
+            "args": [
+              3
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "an-offset-of-zero-skips-no-row",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "id",
+                "order": "ASC"
+              }
+            ]
+          },
+          {
+            "call": "withLimit",
+            "args": [
+              2
             ]
           },
           {
@@ -737,23 +2255,33 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts LIMIT 10 OFFSET 0"
+      "expect": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        }
+      ]
     },
     {
-      "id": "the-parts-render-in-the-sql-order",
+      "id": "the-order-of-the-calls-changes-nothing",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withOffset",
             "args": [
-              20
+              1
             ]
           },
           {
             "call": "withLimit",
             "args": [
-              10
+              1
             ]
           },
           {
@@ -777,9 +2305,10 @@
               {
                 "class": "Where",
                 "value": {
-                  "name": "status",
-                  "value": "published"
-                }
+                  "name": "score",
+                  "value": 30
+                },
+                "comparison": "GREATER_THAN"
               }
             ]
           },
@@ -788,9 +2317,9 @@
             "args": [
               {
                 "class": "LeftJoin",
-                "table": "comments",
-                "column": "posts.id",
-                "joinColumn": "comments.post_id",
+                "table": "reviews",
+                "column": "stories.id",
+                "joinColumn": "reviews.story_id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -802,14 +2331,27 @@
               "status"
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 30
+          }
         ]
       },
-      "expect": "SELECT status FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status GROUP BY status ORDER BY status ASC LIMIT 10 OFFSET 20"
+      "expect": [
+        {
+          "status": "published"
+        }
+      ]
     },
     {
       "id": "a-with-call-leaves-the-original-builder-unchanged",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
         "chain": [
           {
             "call": "withColumns",
@@ -823,8 +2365,8 @@
               {
                 "class": "Where",
                 "value": {
-                  "name": "status",
-                  "value": "published"
+                  "name": "title",
+                  "value": "none"
                 }
               }
             ]
@@ -838,7 +2380,12 @@
         ],
         "render": "base"
       },
-      "expect": "SELECT * FROM posts"
+      "expect": [
+        {
+          "id": 1,
+          "title": "old news"
+        }
+      ]
     }
   ]
 }

@@ -1,14 +1,11 @@
 {
   "operation": "orm.repository.repository.find",
   "returns": {
-    "result": "null|list: what the read returns (see VECTORS.md, \"The recording manager\")",
-    "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted"
+    "result": "map|null: the record, by its stored properties (see VECTORS.md, \"A repository\")"
   },
-  "compare": "subset",
   "cases": [
     {
-      "id": "reads-by-the-identifier-field",
+      "id": "reads-the-record-by-its-identifier",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -20,18 +17,39 @@
             "repository": "repository"
           }
         },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
         "args": [
-          1
+          2
         ]
       },
       "expect": {
-        "result": null,
-        "statements": [
-          "SELECT * FROM posts WHERE id = :id"
-        ],
-        "bound": [
-          "id"
-        ]
+        "result": {
+          "id": 2,
+          "title": "Second",
+          "status": "published",
+          "body": "Text"
+        }
       }
     },
     {
@@ -53,18 +71,70 @@
             ]
           }
         },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
         "args": [
           3
         ]
       },
       "expect": {
-        "result": null,
-        "statements": [
-          "SELECT * FROM featured_posts WHERE entity_id = :entity_id"
-        ],
-        "bound": [
-          "entity_id"
+        "result": {
+          "entity_id": 3,
+          "name": "Pick"
+        }
+      }
+    },
+    {
+      "id": "no-record-with-the-identifier-gives-none",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "args": [
+          9
         ]
+      },
+      "expect": {
+        "result": null
       }
     },
     {
@@ -74,6 +144,28 @@
           "fixture": "entity/post.json"
         },
         "registry": {},
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
         "args": [
           1
         ]

@@ -1,14 +1,13 @@
 {
   "operation": "orm.repository.repository.update",
   "returns": {
-    "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted",
-    "changed": "list<string>: the properties the call changed, in fixture order"
+    "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")",
+    "record": "map: the listed properties of the record after the call"
   },
   "compare": "subset",
   "cases": [
     {
-      "id": "writes-the-changed-properties-alone",
+      "id": "keeps-a-column-that-another-process-changed-after-the-read",
       "input": {
         "entity": {
           "fixture": "entity/post.json"
@@ -20,24 +19,61 @@
             "repository": "repository"
           }
         },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
         "read": {
-          "id": 1,
-          "title": "Intro",
+          "id": 2,
+          "title": "Second",
           "status": "draft",
-          "body": null
+          "body": "Text"
         },
         "set": {
           "title": "A better title"
         }
       },
       "expect": {
-        "statements": [
-          "UPDATE posts SET title = :title WHERE id = :id"
-        ],
-        "bound": [
-          "id",
-          "title"
-        ]
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "A better title",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
       }
     },
     {
@@ -59,6 +95,18 @@
             ]
           }
         },
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        },
         "read": {
           "entity_id": 3,
           "name": "Pick"
@@ -68,13 +116,22 @@
         }
       },
       "expect": {
-        "statements": [
-          "UPDATE featured_posts SET name = :name WHERE entity_id = :entity_id"
-        ]
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Top pick"
+            },
+            {
+              "entity_id": 4,
+              "name": "Other"
+            }
+          ]
+        }
       }
     },
     {
-      "id": "stamps-the-modified-field-alone",
+      "id": "stamps-the-modified-date-and-keeps-the-created-date",
       "input": {
         "entity": {
           "fixture": "entity/dated-post.json"
@@ -91,23 +148,45 @@
             }
           }
         },
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": null
+            }
+          ]
+        },
         "read": {
           "id": "1",
           "title": "Intro",
           "created_at": "2026-01-01 00:00:00",
-          "updated_at": "2026-01-01 00:00:00"
+          "updated_at": null
         },
         "set": {
           "title": "A better title"
         }
       },
       "expect": {
-        "statements": [
-          "UPDATE dated_posts SET title = :title, updated_at = :updated_at WHERE id = :id"
-        ],
-        "changed": [
-          "updated_at"
-        ]
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "A better title",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        },
+        "record": {
+          "created_at": "2026-01-01 00:00:00",
+          "updated_at": {
+            "isSet": true
+          }
+        }
       }
     },
     {
@@ -122,6 +201,28 @@
             "idField": "id",
             "repository": "repository"
           }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
         },
         "set": {
           "title": "Intro"

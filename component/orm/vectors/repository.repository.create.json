@@ -1,10 +1,8 @@
 {
   "operation": "orm.repository.repository.create",
   "returns": {
-    "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted",
-    "changed": "list<string>: the properties the call changed, in fixture order",
-    "id": "int|string: the identifier of the record after the call"
+    "rows": "map<string, list<map>>: the rows of each listed table after the call (see VECTORS.md, \"A repository\")",
+    "record": "map: the listed properties of the record after the call"
   },
   "compare": "subset",
   "cases": [
@@ -21,23 +19,27 @@
             "repository": "repository"
           }
         },
+        "rows": {
+          "articles": []
+        },
         "set": {
           "id": "intro",
           "title": "Intro"
         }
       },
       "expect": {
-        "statements": [
-          "INSERT INTO articles (id, title) VALUES (:id, :title)"
-        ],
-        "bound": [
-          "id",
-          "title"
-        ]
+        "rows": {
+          "articles": [
+            {
+              "id": "intro",
+              "title": "Intro"
+            }
+          ]
+        }
       }
     },
     {
-      "id": "drops-the-unstored-and-the-relationship-properties",
+      "id": "leaves-out-the-unstored-and-the-relationship-properties",
       "input": {
         "entity": {
           "fixture": "entity/featured-post.json"
@@ -55,6 +57,9 @@
             ]
           }
         },
+        "rows": {
+          "featured_posts": []
+        },
         "set": {
           "entity_id": 3,
           "name": "Pick",
@@ -65,17 +70,18 @@
         }
       },
       "expect": {
-        "statements": [
-          "INSERT INTO featured_posts (entity_id, name) VALUES (:entity_id, :name)"
-        ],
-        "bound": [
-          "entity_id",
-          "name"
-        ]
+        "rows": {
+          "featured_posts": [
+            {
+              "entity_id": 3,
+              "name": "Pick"
+            }
+          ]
+        }
       }
     },
     {
-      "id": "writes-the-reported-identifier-and-stamps-both-date-fields",
+      "id": "writes-the-generated-identifier-and-both-dates-onto-the-record",
       "input": {
         "entity": {
           "fixture": "entity/dated-post.json"
@@ -92,13 +98,37 @@
             }
           }
         },
+        "rows": {
+          "dated_posts": []
+        },
         "set": {
           "title": "Intro"
         }
       },
       "expect": {
-        "id": "1",
-        "changed": ["id", "created_at", "updated_at"]
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": {
+                "isSet": true
+              },
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        },
+        "record": {
+          "id": "1",
+          "created_at": {
+            "isSet": true
+          },
+          "updated_at": {
+            "isSet": true
+          }
+        }
       }
     },
     {
@@ -108,6 +138,9 @@
           "fixture": "entity/dated-post.json"
         },
         "registry": {},
+        "rows": {
+          "dated_posts": []
+        },
         "set": {
           "title": "Intro"
         }

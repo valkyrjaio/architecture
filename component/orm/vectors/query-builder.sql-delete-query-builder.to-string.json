@@ -1,19 +1,37 @@
 {
   "operation": "orm.query-builder.sql-delete-query-builder.to-string",
-  "returns": "string",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
+  },
   "cases": [
     {
-      "id": "every-row-of-the-table",
+      "id": "no-condition-removes-every-row",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": []
       },
-      "expect": "DELETE FROM posts"
+      "expect": {
+        "rows": {
+          "stories": [],
+          "archive": [
+            {
+              "id": 1,
+              "title": "old news"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "the-condition-follows-the-table",
+      "id": "removes-the-rows-that-match",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withWhere",
@@ -27,14 +45,60 @@
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": 1
+          }
         ]
       },
-      "expect": "DELETE FROM posts WHERE id = :id"
+      "expect": {
+        "rows": {
+          "stories": [
+            {
+              "id": 2,
+              "title": "learn queues",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 30
+            },
+            {
+              "id": 3,
+              "title": "draft ideas",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "join with orm",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            },
+            {
+              "id": 5,
+              "title": "learn events",
+              "body": "plain",
+              "status": "published",
+              "writer_id": null,
+              "score": 90
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "with-added-where-appends",
+      "id": "with-added-where-appends-a-condition",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withWhere",
@@ -43,7 +107,7 @@
                 "class": "Where",
                 "value": {
                   "name": "status",
-                  "value": "draft"
+                  "value": "published"
                 }
               }
             ]
@@ -54,36 +118,135 @@
               {
                 "class": "AndWhere",
                 "value": {
-                  "name": "created_at",
-                  "value": "2020-01-01"
+                  "name": "score",
+                  "value": 50
                 },
                 "comparison": "GREATER_THAN"
               }
             ]
           }
+        ],
+        "bind": [
+          {
+            "name": "status",
+            "value": "published"
+          },
+          {
+            "name": "score",
+            "value": 50
+          }
         ]
       },
-      "expect": "DELETE FROM posts WHERE status = :status AND created_at > :created_at"
+      "expect": {
+        "rows": {
+          "stories": [
+            {
+              "id": 1,
+              "title": "learn orm",
+              "body": "plain",
+              "status": "published",
+              "writer_id": 1,
+              "score": 50
+            },
+            {
+              "id": 2,
+              "title": "learn queues",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 30
+            },
+            {
+              "id": 3,
+              "title": "draft ideas",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "join with orm",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            }
+          ]
+        }
+      }
     },
     {
       "id": "with-from-replaces-the-table",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withFrom",
             "args": [
-              "articles"
+              "archive"
             ]
           }
         ]
       },
-      "expect": "DELETE FROM articles"
+      "expect": {
+        "rows": {
+          "archive": [],
+          "stories": [
+            {
+              "id": 1,
+              "title": "learn orm",
+              "body": "plain",
+              "status": "published",
+              "writer_id": 1,
+              "score": 50
+            },
+            {
+              "id": 2,
+              "title": "learn queues",
+              "body": "compare orm and queue",
+              "status": "published",
+              "writer_id": 2,
+              "score": 30
+            },
+            {
+              "id": 3,
+              "title": "draft ideas",
+              "body": "plain",
+              "status": "draft",
+              "writer_id": 1,
+              "score": 70
+            },
+            {
+              "id": 4,
+              "title": "join with orm",
+              "body": "about orm",
+              "status": "draft",
+              "writer_id": 3,
+              "score": 50
+            },
+            {
+              "id": 5,
+              "title": "learn events",
+              "body": "plain",
+              "status": "published",
+              "writer_id": null,
+              "score": 90
+            }
+          ]
+        }
+      }
     },
     {
       "id": "a-with-call-leaves-the-original-builder-unchanged",
       "input": {
-        "table": "posts",
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
         "chain": [
           {
             "call": "withWhere",
@@ -96,17 +259,15 @@
                 }
               }
             ]
-          },
-          {
-            "call": "withAlias",
-            "args": [
-              "p"
-            ]
           }
         ],
         "render": "base"
       },
-      "expect": "DELETE FROM posts"
+      "expect": {
+        "rows": {
+          "stories": []
+        }
+      }
     }
   ]
 }

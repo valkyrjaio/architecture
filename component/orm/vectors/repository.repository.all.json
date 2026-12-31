@@ -1,11 +1,8 @@
 {
   "operation": "orm.repository.repository.all",
   "returns": {
-    "result": "null|list: what the read returns (see VECTORS.md, \"The recording manager\")",
-    "statements": "list<string>: each statement the repository prepared, in order",
-    "bound": "list<string>: the names of the bound values, sorted"
+    "result": "list<map>: each record, by its stored properties (see VECTORS.md, \"A repository\")"
   },
-  "compare": "subset",
   "cases": [
     {
       "id": "reads-every-record",
@@ -20,14 +17,73 @@
             "repository": "repository"
           }
         },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
         "args": []
       },
       "expect": {
-        "result": [],
-        "statements": [
-          "SELECT * FROM posts"
-        ],
-        "bound": []
+        "result": [
+          {
+            "id": 1,
+            "title": "Intro",
+            "status": "draft",
+            "body": null
+          },
+          {
+            "id": 2,
+            "title": "Second",
+            "status": "published",
+            "body": "Text"
+          },
+          {
+            "id": 3,
+            "title": "Intro",
+            "status": "published",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-table-with-no-row-gives-no-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": []
+        },
+        "args": []
+      },
+      "expect": {
+        "result": []
       }
     },
     {
@@ -37,6 +93,28 @@
           "fixture": "entity/post.json"
         },
         "registry": {},
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
         "args": []
       },
       "fails": true

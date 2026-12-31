@@ -1,19 +1,56 @@
 {
   "operation": "orm.query-builder.factory.sql-query-builder-factory.insert",
-  "returns": "string",
+  "returns": {
+    "rows": "map<string, list<map>>: the rows of each listed table after the statement runs (see VECTORS.md, \"A builder\")"
+  },
   "cases": [
     {
-      "id": "an-insert-into-the-table",
+      "id": "the-builder-adds-a-row-to-the-table",
       "input": {
-        "table": "posts",
-        "set": [
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "archive",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "id",
+                "value": 2
+              },
+              {
+                "name": "title",
+                "value": "new title"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "id",
+            "value": 2
+          },
           {
             "name": "title",
-            "value": null
+            "value": "new title"
           }
         ]
       },
-      "expect": "INSERT INTO posts (title) VALUES (:title)"
+      "expect": {
+        "rows": {
+          "archive": [
+            {
+              "id": 1,
+              "title": "old news"
+            },
+            {
+              "id": 2,
+              "title": "new title"
+            }
+          ]
+        }
+      }
     }
   ]
 }
