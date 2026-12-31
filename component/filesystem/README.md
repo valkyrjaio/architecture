@@ -205,6 +205,9 @@ if (filesystem.size("uploads/4821.pdf") > maximumUploadSize) {
 type = filesystem.mimetype("uploads/4821.pdf")
 ```
 
+Warning: each of these methods except `listContents` raises for a path that holds
+no file, and so does `read`. Call `exists` first where the file can be missing.
+
 ### Ask one question where one answer is enough
 
 An adapter over a network answers one question with one cheap request, and the
