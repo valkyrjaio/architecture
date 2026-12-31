@@ -1,0 +1,775 @@
+{
+  "operation": "application.provider.component-provider.provider-lists",
+  "returns": {
+    "component": "list<string> (neutral names, in order)",
+    "container": "list<string> (neutral names, in order)",
+    "event": "list<string> (neutral names, in order)",
+    "http": "list<string> (neutral names, in order)",
+    "cli": "list<string> (neutral names, in order)",
+    "grpc": "list<string> (neutral names, in order)",
+    "queue": "list<string> (neutral names, in order)"
+  },
+  "cases": [
+    {
+      "id": "application-lists-its-providers",
+      "input": {
+        "component": "application"
+      },
+      "expect": {
+        "component": [
+          "container",
+          "event"
+        ],
+        "container": [],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-application-lists-its-providers",
+      "input": {
+        "component": "http-application"
+      },
+      "expect": {
+        "component": [
+          "application",
+          "http-message",
+          "http-middleware",
+          "http-routing",
+          "http-server",
+          "log",
+          "view"
+        ],
+        "container": [],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-application-lists-its-providers",
+      "input": {
+        "component": "cli-application"
+      },
+      "expect": {
+        "component": [
+          "application",
+          "cli-interaction",
+          "cli-middleware",
+          "cli-routing",
+          "cli-server",
+          "log"
+        ],
+        "container": [],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "grpc-application-lists-its-providers",
+      "input": {
+        "component": "grpc-application"
+      },
+      "expect": {
+        "component": [
+          "application",
+          "grpc-middleware",
+          "grpc-routing",
+          "grpc-server",
+          "log"
+        ],
+        "container": [],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-application-lists-its-providers",
+      "input": {
+        "component": "queue-application"
+      },
+      "expect": {
+        "component": [
+          "application",
+          "queue-message",
+          "queue-client",
+          "queue-middleware",
+          "queue-routing",
+          "queue-server",
+          "log"
+        ],
+        "container": [],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "container-lists-its-providers",
+      "input": {
+        "component": "container"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "container"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "event-lists-its-providers",
+      "input": {
+        "component": "event"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "event"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-message-lists-its-providers",
+      "input": {
+        "component": "http-message"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "http-message"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-middleware-lists-its-providers",
+      "input": {
+        "component": "http-middleware"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "http-middleware"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-routing-lists-its-providers",
+      "input": {
+        "component": "http-routing"
+      },
+      "expect": {
+        "component": [
+          "type",
+          "http-message",
+          "http-middleware"
+        ],
+        "container": [
+          "http-routing"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-server-lists-its-providers",
+      "input": {
+        "component": "http-server"
+      },
+      "expect": {
+        "component": [
+          "http-middleware",
+          "http-routing"
+        ],
+        "container": [
+          "http-server"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "http-client-lists-its-providers",
+      "input": {
+        "component": "http-client"
+      },
+      "expect": {
+        "component": [
+          "http-message"
+        ],
+        "container": [
+          "http-client"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-interaction-lists-its-providers",
+      "input": {
+        "component": "cli-interaction"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "cli-interaction"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-middleware-lists-its-providers",
+      "input": {
+        "component": "cli-middleware"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "cli-middleware"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-routing-lists-its-providers",
+      "input": {
+        "component": "cli-routing"
+      },
+      "expect": {
+        "component": [
+          "type",
+          "cli-interaction",
+          "cli-middleware"
+        ],
+        "container": [
+          "cli-routing"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-server-lists-its-providers",
+      "input": {
+        "component": "cli-server"
+      },
+      "expect": {
+        "component": [
+          "cli-interaction",
+          "cli-middleware",
+          "cli-routing"
+        ],
+        "container": [
+          "cli-server"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [
+          "cli-server"
+        ],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cli-http-lists-its-providers",
+      "input": {
+        "component": "cli-http"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "cli-http"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [
+          "cli-http"
+        ],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "grpc-middleware-lists-its-providers",
+      "input": {
+        "component": "grpc-middleware"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "grpc-middleware"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "grpc-routing-lists-its-providers",
+      "input": {
+        "component": "grpc-routing"
+      },
+      "expect": {
+        "component": [
+          "grpc-middleware"
+        ],
+        "container": [
+          "grpc-routing"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "grpc-server-lists-its-providers",
+      "input": {
+        "component": "grpc-server"
+      },
+      "expect": {
+        "component": [
+          "grpc-middleware",
+          "grpc-routing"
+        ],
+        "container": [
+          "grpc-server"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-message-lists-its-providers",
+      "input": {
+        "component": "queue-message"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "queue-message"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-client-lists-its-providers",
+      "input": {
+        "component": "queue-client"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "queue-client"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-middleware-lists-its-providers",
+      "input": {
+        "component": "queue-middleware"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "queue-middleware"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-routing-lists-its-providers",
+      "input": {
+        "component": "queue-routing"
+      },
+      "expect": {
+        "component": [
+          "queue-middleware"
+        ],
+        "container": [
+          "queue-routing"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "queue-server-lists-its-providers",
+      "input": {
+        "component": "queue-server"
+      },
+      "expect": {
+        "component": [
+          "queue-middleware",
+          "queue-routing"
+        ],
+        "container": [
+          "queue-server"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "type-lists-its-providers",
+      "input": {
+        "component": "type"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "type"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "log-lists-its-providers",
+      "input": {
+        "component": "log"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "log"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "cache-lists-its-providers",
+      "input": {
+        "component": "cache"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "cache"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "session-lists-its-providers",
+      "input": {
+        "component": "session"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "session"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "filesystem-lists-its-providers",
+      "input": {
+        "component": "filesystem"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "filesystem"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "crypt-lists-its-providers",
+      "input": {
+        "component": "crypt"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "crypt"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "jwt-lists-its-providers",
+      "input": {
+        "component": "jwt"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "jwt"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "mail-lists-its-providers",
+      "input": {
+        "component": "mail"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "mail"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "sms-lists-its-providers",
+      "input": {
+        "component": "sms"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "sms"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "broadcast-lists-its-providers",
+      "input": {
+        "component": "broadcast"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "broadcast"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "view-lists-its-providers",
+      "input": {
+        "component": "view"
+      },
+      "expect": {
+        "component": [
+          "http-message"
+        ],
+        "container": [
+          "view"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "auth-lists-its-providers",
+      "input": {
+        "component": "auth"
+      },
+      "expect": {
+        "component": [
+          "session",
+          "orm"
+        ],
+        "container": [
+          "auth"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "orm-lists-its-providers",
+      "input": {
+        "component": "orm"
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "orm"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "api-lists-its-providers",
+      "input": {
+        "component": "api"
+      },
+      "expect": {
+        "component": [
+          "http-message"
+        ],
+        "container": [
+          "api"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "attribute-lists-its-providers",
+      "input": {
+        "component": "attribute",
+        "optional": true
+      },
+      "expect": {
+        "component": [
+          "reflection"
+        ],
+        "container": [
+          "attribute"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    },
+    {
+      "id": "reflection-lists-its-providers",
+      "input": {
+        "component": "reflection",
+        "optional": true
+      },
+      "expect": {
+        "component": [],
+        "container": [
+          "reflection"
+        ],
+        "event": [],
+        "http": [],
+        "cli": [],
+        "grpc": [],
+        "queue": []
+      }
+    }
+  ]
+}

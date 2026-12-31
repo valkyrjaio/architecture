@@ -338,6 +338,9 @@ Every port ships the same four: list the commands, show help for one command,
 report the version, and emit a machine-readable command list for shell
 completion.
 
+The `Server` subcomponent holds these commands, so its component provider lists the
+route provider that declares them.
+
 **A command whose whole purpose is machine-readable output prints no header.**
 Every other command prints one, and an application suppresses it globally if it
 wants to.

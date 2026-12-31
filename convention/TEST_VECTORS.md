@@ -424,8 +424,8 @@ files of that adapter run, and a failing case is a gap. The files of an adapter
 that the manifest does not declare never run.
 
 A port declares a component only when the port passes every vector for it.
-There is no partial component, and no case is skipped. An adapter is the one
-exception. A component document lets a port leave an integration out for good,
+There is no partial component, and no case is skipped. An adapter is one exception,
+and a component provider in `unbuiltProviders` is the other. A component document lets a port leave an integration out for good,
 so a port that does not ship an adapter has no code to run its files against,
 and no gap to report.
 
@@ -435,6 +435,20 @@ at a time and the reader sees what is missing.
 
 Warning: a declared component that fails a case fails the build. Declare a
 component in the same pull request that fixes its last failing case.
+
+### A component provider that a port has not built
+
+A port that is not finished names each missing component provider in
+`unbuiltProviders`, by its neutral name ([`PROVIDERS.md`](PROVIDERS.md)):
+
+```json
+{ "unbuiltProviders": ["queue-client", "view"] }
+```
+
+The key applies only to the provider table. The test fails when a component provider
+in the list exists, so the port removes the name in the pull request that adds the
+provider. [`VECTORS.md`](../component/application/VECTORS.md) of the Application
+component gives the full rule.
 
 ---
 

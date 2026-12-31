@@ -105,3 +105,61 @@ The input of a `directory` vector is one call of a path operation:
 ```json
 { "basePath": "/base/path", "segments": { "srcPath": "lib" }, "path": null }
 ```
+
+---
+
+## The provider table
+
+The operation `application.provider.component-provider.provider-lists` holds one row for each component provider of the framework. A row is a case:
+
+- `input.component` is the neutral name of the component provider. [`PROVIDERS.md`](../../convention/PROVIDERS.md) defines the name.
+- `expect` holds the neutral names in each list, in order.
+
+| Key in `expect` | The operation of the component provider    |
+| --------------- | ------------------------------------------ |
+| `component`     | `getComponentProviders`                    |
+| `container`     | `getContainerProviders`                    |
+| `event`         | `getEventProviders`                        |
+| `http`          | `getHttpProviders`, of the HTTP contract   |
+| `cli`           | `getCliProviders`, of the CLI contract     |
+| `grpc`          | `getGrpcProviders`, of the gRPC contract   |
+| `queue`         | `getQueueProviders`, of the Queue contract |
+
+```json
+{
+  "id": "http-client-lists-its-providers",
+  "input": { "component": "http-client" },
+  "expect": {
+    "component": ["http-message"],
+    "container": ["http-client"],
+    "event": [],
+    "http": [],
+    "cli": [],
+    "grpc": [],
+    "queue": []
+  }
+}
+```
+
+The port's test maps each neutral name to a class of the port. The test fails in each of these states:
+
+| State                                                                    | Reason                             |
+| ------------------------------------------------------------------------ | ---------------------------------- |
+| A list differs from its row, in a name or in the order                   | the port drifted                   |
+| A component provider of the framework has no row                         | the table must state it first      |
+| A row has no component provider, and `unbuiltProviders` does not name it | the port lost a component provider |
+| `unbuiltProviders` names a component provider that exists                | the port must now pass the row     |
+
+The test finds the component providers in the source of the port. A list of classes that a person keeps by hand does not find a new one.
+
+**A list can name a component that the port has not built.** The test removes each name in `unbuiltProviders` from the expected lists before it compares them.
+
+**A row with `"optional": true` in `input` can have no component provider.** Its component has no contract that every port shares. A port that has the component provider passes the row. The port can also list an optional component in another component provider. The test ignores the names of optional components in every `component` list, on both sides.
+
+---
+
+## A provider that no component lists
+
+The operation `application.provider.service-provider.unlisted` names each service provider that an application registers itself. `input.provider` is its neutral name, and the result is the list of the components that list it. That list is always empty.
+
+A row with `"optional": true` applies only to a port that ships the provider. The test also fails when the framework has a service provider that no component lists and that has no row here.

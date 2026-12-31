@@ -1,0 +1,14 @@
+{
+  "operation": "application.provider.service-provider.unlisted",
+  "returns": "list<string> (the components that list the provider)",
+  "cases": [
+    {
+      "id": "no-component-lists-the-provider-of-the-orka-engine",
+      "input": {
+        "provider": "view-orka",
+        "optional": true
+      },
+      "expect": []
+    }
+  ]
+}
