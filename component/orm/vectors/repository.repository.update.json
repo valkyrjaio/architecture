@@ -563,6 +563,81 @@
       }
     },
     {
+      "id": "writes-again-when-nothing-changed-after-an-earlier-update",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 2,
+          "title": "Second",
+          "status": "published",
+          "body": "Text"
+        },
+        "writes": [
+          {
+            "call": "update",
+            "set": {
+              "title": "Changed"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Changed",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "writes-back-a-value-of-a-dated-record-that-an-earlier-update-replaced",
       "input": {
         "entity": {
