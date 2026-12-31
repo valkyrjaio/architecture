@@ -27,8 +27,7 @@
         "isAuthenticated": false,
         "current": null,
         "impersonated": null,
-        "all": [],
-        "sessionHoldsTheSet": false
+        "all": []
       }
     },
     {

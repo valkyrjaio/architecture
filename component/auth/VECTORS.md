@@ -115,8 +115,10 @@ because the test reads no field after a failure.
 ## A store
 
 A store vector for the in-memory store runs on an in-memory store that holds the
-users in `users`. A store vector for the null store runs on a null store, and
-its input holds the argument of the call.
+users in `users`. A store vector for the null store runs on a null store. Its
+input holds `user`, a user input, for `create` and `update`, and `retrieval`, a
+retrieval input, for `retrieve` and `hasRetrievable`. The test passes the user
+to `update` with no change.
 
 A step `create` takes a user input. A step `hasRetrievable` and a step
 `retrieve` take a retrieval input. Each one reads the component's own user
