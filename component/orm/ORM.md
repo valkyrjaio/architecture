@@ -127,9 +127,9 @@ A repository is the surface for one entity:
 | `forceDelete` | removes the record whatever the entity implements         |
 
 **`create` keeps an identifier that the application set.** It reads the identifier
-from the store only when the entity has none. A store reports its own number even
-when it did not generate the identifier, and a record that takes that number no
-longer matches its row.
+from the store only when the entity has none. A store can report a number of its own
+for a row whose identifier it did not generate, and a record that takes that number
+no longer matches its row.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a
