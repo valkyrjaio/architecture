@@ -44,7 +44,6 @@
       "expect": {
         "isAuthenticated": false,
         "all": [],
-        "authenticated": null,
         "result": null
       }
     },

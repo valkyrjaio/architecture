@@ -271,7 +271,7 @@
       "throws": "AuthMissingPasswordOrCodeException"
     },
     {
-      "id": "an-attempt-with-no-password-and-no-code-throws-before-it-reads-the-store",
+      "id": "an-attempt-with-no-password-and-no-code-throws-on-an-empty-store",
       "input": {
         "users": [],
         "steps": [
