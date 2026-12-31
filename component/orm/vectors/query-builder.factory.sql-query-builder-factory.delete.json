@@ -1,0 +1,13 @@
+{
+  "operation": "orm.query-builder.factory.sql-query-builder-factory.delete",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-delete-from-the-table",
+      "input": {
+        "table": "posts"
+      },
+      "expect": "DELETE FROM posts"
+    }
+  ]
+}

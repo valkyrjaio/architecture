@@ -1,0 +1,16 @@
+{
+  "operation": "orm.enum.sort-order.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "asc",
+      "input": "ASC",
+      "expect": "ASC"
+    },
+    {
+      "id": "desc",
+      "input": "DESC",
+      "expect": "DESC"
+    }
+  ]
+}

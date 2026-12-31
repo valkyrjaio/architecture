@@ -1,0 +1,15 @@
+{
+  "operation": "orm.statement.null-statement.fetch-all-entities",
+  "returns": "list",
+  "cases": [
+    {
+      "id": "reads-no-entities",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        }
+      },
+      "expect": []
+    }
+  ]
+}

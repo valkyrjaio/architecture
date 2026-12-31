@@ -1,0 +1,36 @@
+{
+  "operation": "orm.enum.join-type.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "default-is-empty",
+      "input": "DEFAULT",
+      "expect": ""
+    },
+    {
+      "id": "right",
+      "input": "RIGHT",
+      "expect": "RIGHT"
+    },
+    {
+      "id": "left",
+      "input": "LEFT",
+      "expect": "LEFT"
+    },
+    {
+      "id": "inner",
+      "input": "INNER",
+      "expect": "INNER"
+    },
+    {
+      "id": "outer",
+      "input": "OUTER",
+      "expect": "OUTER"
+    },
+    {
+      "id": "full-outer",
+      "input": "FULL_OUTER",
+      "expect": "FULL OUTER"
+    }
+  ]
+}

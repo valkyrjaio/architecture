@@ -1,0 +1,17 @@
+{
+  "operation": "orm.data.join.right-join.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "renders-right-join",
+      "input": {
+        "table": "comments",
+        "column": "posts.id",
+        "joinColumn": "comments.post_id",
+        "comparison": "EQUALS",
+        "operator": "ON"
+      },
+      "expect": "RIGHT JOIN comments ON posts.id = comments.post_id"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "operation": "orm.data.entity-metadata.construct",
+  "returns": {
+    "table": "string",
+    "idField": "string",
+    "repository": "string",
+    "relationships": "list<string>",
+    "unstored": "list<string>",
+    "dated": "map|null: format, dateCreatedField, dateModifiedField",
+    "softDelete": "map|null: format, dateDeletedField"
+  },
+  "cases": [
+    {
+      "id": "every-part-is-kept",
+      "input": {
+        "table": "featured_posts",
+        "idField": "entity_id",
+        "repository": "featured-post-repository",
+        "relationships": [
+          "author"
+        ],
+        "unstored": [
+          "editorNote"
+        ]
+      },
+      "expect": {
+        "table": "featured_posts",
+        "idField": "entity_id",
+        "repository": "featured-post-repository",
+        "relationships": [
+          "author"
+        ],
+        "unstored": [
+          "editorNote"
+        ],
+        "dated": null,
+        "softDelete": null
+      }
+    },
+    {
+      "id": "the-lists-and-the-date-parts-default-to-empty",
+      "input": {
+        "table": "posts",
+        "idField": "id",
+        "repository": "repository"
+      },
+      "expect": {
+        "table": "posts",
+        "idField": "id",
+        "repository": "repository",
+        "relationships": [],
+        "unstored": [],
+        "dated": null,
+        "softDelete": null
+      }
+    },
+    {
+      "id": "the-date-parts-are-kept",
+      "input": {
+        "table": "posts",
+        "idField": "id",
+        "repository": "repository",
+        "dated": {
+          "format": "DEFAULT",
+          "dateCreatedField": "created_at",
+          "dateModifiedField": "updated_at"
+        },
+        "softDelete": {
+          "format": "DEFAULT",
+          "dateDeletedField": "deleted_at"
+        }
+      },
+      "expect": {
+        "table": "posts",
+        "idField": "id",
+        "repository": "repository",
+        "relationships": [],
+        "unstored": [],
+        "dated": {
+          "format": "DEFAULT",
+          "dateCreatedField": "created_at",
+          "dateModifiedField": "updated_at"
+        },
+        "softDelete": {
+          "format": "DEFAULT",
+          "dateDeletedField": "deleted_at"
+        }
+      }
+    }
+  ]
+}

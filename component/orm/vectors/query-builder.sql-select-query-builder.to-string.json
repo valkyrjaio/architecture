@@ -1,0 +1,858 @@
+{
+  "operation": "orm.query-builder.sql-select-query-builder.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "every-column-by-default",
+      "input": {
+        "table": "posts",
+        "chain": []
+      },
+      "expect": "SELECT * FROM posts"
+    },
+    {
+      "id": "the-listed-columns",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id",
+              "title"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT id, title FROM posts"
+    },
+    {
+      "id": "with-columns-replaces-the-columns",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "title"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT title FROM posts"
+    },
+    {
+      "id": "with-added-columns-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id",
+              "title"
+            ]
+          },
+          {
+            "call": "withAddedColumns",
+            "args": [
+              "body"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT id, title, body FROM posts"
+    },
+    {
+      "id": "with-from-replaces-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM articles"
+    },
+    {
+      "id": "the-alias-follows-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "p"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts p"
+    },
+    {
+      "id": "one-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status"
+    },
+    {
+      "id": "with-where-replaces-the-conditions",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "title",
+                  "value": "Intro"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status"
+    },
+    {
+      "id": "with-added-where-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withAddedWhere",
+            "args": [
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "author_id",
+                  "value": 7
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status AND author_id = :author_id"
+    },
+    {
+      "id": "a-group-opens-the-list-and-a-condition-joins-it",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "WhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
+              },
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "author_id",
+                  "value": 7
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE (title LIKE :title OR body LIKE :body) AND author_id = :author_id"
+    },
+    {
+      "id": "an-and-group-joins-a-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "AndWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status AND (title LIKE :title OR body LIKE :body)"
+    },
+    {
+      "id": "an-or-group-joins-a-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "OrWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "AndWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status OR (title LIKE :title AND body LIKE :body)"
+    },
+    {
+      "id": "an-and-not-group-joins-a-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              },
+              {
+                "class": "AndNotWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "title",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "body",
+                      "value": "%orm%"
+                    },
+                    "comparison": "LIKE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE status = :status AND NOT (title LIKE :title OR body LIKE :body)"
+    },
+    {
+      "id": "a-not-condition-opens-the-list",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "NotWhere",
+                "value": {
+                  "name": "status",
+                  "value": "draft"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE NOT status = :status"
+    },
+    {
+      "id": "an-in-list",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "comparison": "IN"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE id IN (:id0, :id1, :id2)"
+    },
+    {
+      "id": "a-subquery-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "author_id",
+                  "value": {
+                    "builder": {
+                      "kind": "select",
+                      "table": "authors",
+                      "chain": [
+                        {
+                          "call": "withColumns",
+                          "args": [
+                            "id"
+                          ]
+                        },
+                        {
+                          "call": "withWhere",
+                          "args": [
+                            {
+                              "class": "Where",
+                              "value": {
+                                "name": "active",
+                                "value": true
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "comparison": "IN"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts WHERE author_id IN (SELECT id FROM authors WHERE active = :active)"
+    },
+    {
+      "id": "a-join-renders-before-the-conditions",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "posts.*"
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "LeftJoin",
+                "table": "comments",
+                "column": "posts.id",
+                "joinColumn": "comments.post_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "created_at",
+                "order": "DESC"
+              }
+            ]
+          },
+          {
+            "call": "withLimit",
+            "args": [
+              10
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT posts.* FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status ORDER BY created_at DESC LIMIT 10"
+    },
+    {
+      "id": "with-join-replaces-the-joins",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "users",
+                "column": "posts.author_id",
+                "joinColumn": "users.id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "LeftJoin",
+                "table": "comments",
+                "column": "posts.id",
+                "joinColumn": "comments.post_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts LEFT JOIN comments ON posts.id = comments.post_id"
+    },
+    {
+      "id": "with-added-join-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "InnerJoin",
+                "table": "users",
+                "column": "posts.author_id",
+                "joinColumn": "users.id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withAddedJoin",
+            "args": [
+              {
+                "class": "LeftJoin",
+                "table": "comments",
+                "column": "posts.id",
+                "joinColumn": "comments.post_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts INNER JOIN users ON posts.author_id = users.id LEFT JOIN comments ON posts.id = comments.post_id"
+    },
+    {
+      "id": "group-by",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withGroupBy",
+            "args": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts GROUP BY status"
+    },
+    {
+      "id": "with-added-group-by-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withGroupBy",
+            "args": [
+              "status"
+            ]
+          },
+          {
+            "call": "withAddedGroupBy",
+            "args": [
+              "author_id"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts GROUP BY status, author_id"
+    },
+    {
+      "id": "with-group-by-replaces",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withGroupBy",
+            "args": [
+              "status"
+            ]
+          },
+          {
+            "call": "withGroupBy",
+            "args": [
+              "author_id"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts GROUP BY author_id"
+    },
+    {
+      "id": "order-by",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "created_at",
+                "order": "DESC"
+              },
+              {
+                "field": "title"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts ORDER BY created_at DESC, title ASC"
+    },
+    {
+      "id": "with-added-order-by-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "created_at",
+                "order": "DESC"
+              }
+            ]
+          },
+          {
+            "call": "withAddedOrderBy",
+            "args": [
+              {
+                "field": "title"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts ORDER BY created_at DESC, title ASC"
+    },
+    {
+      "id": "with-order-by-replaces",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "created_at",
+                "order": "DESC"
+              }
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "title"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts ORDER BY title ASC"
+    },
+    {
+      "id": "limit",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withLimit",
+            "args": [
+              10
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts LIMIT 10"
+    },
+    {
+      "id": "offset",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withOffset",
+            "args": [
+              20
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts OFFSET 20"
+    },
+    {
+      "id": "an-offset-of-zero-is-rendered",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withLimit",
+            "args": [
+              10
+            ]
+          },
+          {
+            "call": "withOffset",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT * FROM posts LIMIT 10 OFFSET 0"
+    },
+    {
+      "id": "the-parts-render-in-the-sql-order",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withOffset",
+            "args": [
+              20
+            ]
+          },
+          {
+            "call": "withLimit",
+            "args": [
+              10
+            ]
+          },
+          {
+            "call": "withOrderBy",
+            "args": [
+              {
+                "field": "title"
+              }
+            ]
+          },
+          {
+            "call": "withGroupBy",
+            "args": [
+              "status"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withJoin",
+            "args": [
+              {
+                "class": "LeftJoin",
+                "table": "comments",
+                "column": "posts.id",
+                "joinColumn": "comments.post_id",
+                "comparison": "EQUALS",
+                "operator": "ON"
+              }
+            ]
+          },
+          {
+            "call": "withColumns",
+            "args": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "expect": "SELECT status FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status GROUP BY status ORDER BY title ASC LIMIT 10 OFFSET 20"
+    },
+    {
+      "id": "a-with-call-leaves-the-original-builder-unchanged",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": [
+              "id"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "published"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withLimit",
+            "args": [
+              1
+            ]
+          }
+        ],
+        "render": "base"
+      },
+      "expect": "SELECT * FROM posts"
+    }
+  ]
+}

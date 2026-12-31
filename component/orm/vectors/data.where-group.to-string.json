@@ -1,0 +1,45 @@
+{
+  "operation": "orm.data.where-group.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "one-condition-in-parentheses",
+      "input": {
+        "where": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "published"
+            }
+          }
+        ]
+      },
+      "expect": "(status = :status)"
+    },
+    {
+      "id": "conditions-join-in-order-in-parentheses",
+      "input": {
+        "where": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "title",
+              "value": "%orm%"
+            },
+            "comparison": "LIKE"
+          },
+          {
+            "class": "OrWhere",
+            "value": {
+              "name": "body",
+              "value": "%orm%"
+            },
+            "comparison": "LIKE"
+          }
+        ]
+      },
+      "expect": "(title LIKE :title OR body LIKE :body)"
+    }
+  ]
+}

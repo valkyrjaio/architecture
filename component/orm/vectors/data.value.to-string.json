@@ -1,0 +1,75 @@
+{
+  "operation": "orm.data.value.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-scalar-value-renders-a-named-parameter",
+      "input": {
+        "name": "status",
+        "value": "published"
+      },
+      "expect": ":status"
+    },
+    {
+      "id": "a-null-value-renders-a-named-parameter",
+      "input": {
+        "name": "deleted_at",
+        "value": null
+      },
+      "expect": ":deleted_at"
+    },
+    {
+      "id": "an-integer-value-renders-a-named-parameter",
+      "input": {
+        "name": "score",
+        "value": 50
+      },
+      "expect": ":score"
+    },
+    {
+      "id": "a-list-renders-one-numbered-parameter-per-item-in-parentheses",
+      "input": {
+        "name": "id",
+        "value": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expect": "(:id0, :id1, :id2)"
+    },
+    {
+      "id": "a-builder-renders-as-a-subquery-in-parentheses",
+      "input": {
+        "name": "author_id",
+        "value": {
+          "builder": {
+            "kind": "select",
+            "table": "authors",
+            "chain": [
+              {
+                "call": "withColumns",
+                "args": [
+                  "id"
+                ]
+              },
+              {
+                "call": "withWhere",
+                "args": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "active",
+                      "value": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "expect": "(SELECT id FROM authors WHERE active = :active)"
+    }
+  ]
+}

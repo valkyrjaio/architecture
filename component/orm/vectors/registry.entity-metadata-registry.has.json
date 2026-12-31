@@ -1,0 +1,42 @@
+{
+  "operation": "orm.registry.entity-metadata-registry.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-empty-registry-holds-no-entity",
+      "input": {
+        "registered": {},
+        "entity": "post"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-registered-entity-is-held",
+      "input": {
+        "registered": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "entity": "post"
+      },
+      "expect": true
+    },
+    {
+      "id": "another-registered-entity-does-not-count",
+      "input": {
+        "registered": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "entity": "post"
+      },
+      "expect": false
+    }
+  ]
+}

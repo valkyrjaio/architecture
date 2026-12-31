@@ -1,0 +1,11 @@
+{
+  "operation": "orm.statement.null-statement.get-error-message",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "reports-an-empty-message",
+      "input": null,
+      "expect": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "operation": "orm.statement.null-statement.bind-value",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "binding-a-value-reports-success",
+      "input": {
+        "value": {
+          "name": "status",
+          "value": "published"
+        }
+      },
+      "expect": true
+    }
+  ]
+}

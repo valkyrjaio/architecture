@@ -1,0 +1,13 @@
+{
+  "operation": "orm.statement.null-statement.fetch-column",
+  "returns": "any",
+  "cases": [
+    {
+      "id": "reads-no-column-value",
+      "input": {
+        "column": 0
+      },
+      "expect": null
+    }
+  ]
+}

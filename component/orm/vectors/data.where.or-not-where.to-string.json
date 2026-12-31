@@ -1,0 +1,27 @@
+{
+  "operation": "orm.data.where.or-not-where.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "joins-with-or-not",
+      "input": {
+        "value": {
+          "name": "status",
+          "value": "published"
+        }
+      },
+      "expect": "OR NOT status = :status"
+    },
+    {
+      "id": "keeps-the-comparison",
+      "input": {
+        "value": {
+          "name": "score",
+          "value": 50
+        },
+        "comparison": "LESS_THAN"
+      },
+      "expect": "OR NOT score < :score"
+    }
+  ]
+}

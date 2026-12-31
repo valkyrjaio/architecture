@@ -1,0 +1,11 @@
+{
+  "operation": "orm.manager.null-manager.ensure-transaction",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "returns-nothing",
+      "input": null,
+      "expect": null
+    }
+  ]
+}

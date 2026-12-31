@@ -1,0 +1,36 @@
+{
+  "operation": "orm.enum.where-type.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "default-is-empty",
+      "input": "DEFAULT",
+      "expect": ""
+    },
+    {
+      "id": "and",
+      "input": "AND",
+      "expect": "AND"
+    },
+    {
+      "id": "or",
+      "input": "OR",
+      "expect": "OR"
+    },
+    {
+      "id": "not",
+      "input": "NOT",
+      "expect": "NOT"
+    },
+    {
+      "id": "and-not",
+      "input": "AND_NOT",
+      "expect": "AND NOT"
+    },
+    {
+      "id": "or-not",
+      "input": "OR_NOT",
+      "expect": "OR NOT"
+    }
+  ]
+}

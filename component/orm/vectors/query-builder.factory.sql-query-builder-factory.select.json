@@ -1,0 +1,13 @@
+{
+  "operation": "orm.query-builder.factory.sql-query-builder-factory.select",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-select-of-every-column-from-the-table",
+      "input": {
+        "table": "posts"
+      },
+      "expect": "SELECT * FROM posts"
+    }
+  ]
+}

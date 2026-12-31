@@ -1,0 +1,48 @@
+{
+  "operation": "orm.repository.repository.all",
+  "returns": {
+    "result": "null|list: the record or records a read returns, as maps of the stored properties",
+    "statements": "list<string>: each statement the repository prepared, in order",
+    "bound": "list<string>: the names of the bound values, sorted",
+    "changed": "list<string>: the properties the call changed, in fixture order",
+    "datesEqual": "bool: the created field and the modified field hold the same value",
+    "id": "int|string: the identifier of the record after the call"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "reads-every-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "args": []
+      },
+      "expect": {
+        "result": [],
+        "statements": [
+          "SELECT * FROM posts"
+        ],
+        "bound": []
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {},
+        "args": []
+      },
+      "throws": "OrmUnregisteredEntityException"
+    }
+  ]
+}

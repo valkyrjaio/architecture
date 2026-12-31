@@ -1,0 +1,142 @@
+{
+  "operation": "orm.query-builder.sql-insert-query-builder.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-columns-and-the-parameters-in-order",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              },
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "INSERT INTO posts (title, status) VALUES (:title, :status)"
+    },
+    {
+      "id": "with-set-replaces-the-values",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "body",
+                "value": "Text"
+              }
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "INSERT INTO posts (title) VALUES (:title)"
+    },
+    {
+      "id": "with-added-set-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          },
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "INSERT INTO posts (title, status) VALUES (:title, :status)"
+    },
+    {
+      "id": "with-from-replaces-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "INSERT INTO articles (title) VALUES (:title)"
+    },
+    {
+      "id": "a-with-call-leaves-the-original-builder-unchanged",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          },
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          }
+        ],
+        "render": "base",
+        "base": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "INSERT INTO posts (title) VALUES (:title)"
+    }
+  ]
+}

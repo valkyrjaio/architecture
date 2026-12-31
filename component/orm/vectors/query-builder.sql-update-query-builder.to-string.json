@@ -1,0 +1,250 @@
+{
+  "operation": "orm.query-builder.sql-update-query-builder.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-set-then-the-condition",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "A better title"
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title WHERE id = :id"
+    },
+    {
+      "id": "several-values-join-with-a-comma",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              },
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title, status = :status"
+    },
+    {
+      "id": "with-set-replaces-the-values",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "body",
+                "value": "Text"
+              }
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title"
+    },
+    {
+      "id": "with-added-set-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          },
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title, status = :status"
+    },
+    {
+      "id": "the-alias-follows-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "p"
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts p SET title = :title"
+    },
+    {
+      "id": "with-added-where-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "call": "withAddedWhere",
+            "args": [
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "status",
+                  "value": "draft"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title WHERE id = :id AND status = :status"
+    },
+    {
+      "id": "with-from-replaces-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          },
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE articles SET title = :title"
+    },
+    {
+      "id": "a-with-call-leaves-the-original-builder-unchanged",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withAddedSet",
+            "args": [
+              {
+                "name": "status",
+                "value": "draft"
+              }
+            ]
+          },
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ],
+        "render": "base",
+        "base": [
+          {
+            "call": "withSet",
+            "args": [
+              {
+                "name": "title",
+                "value": "Intro"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title"
+    }
+  ]
+}

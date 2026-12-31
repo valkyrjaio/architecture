@@ -1,0 +1,28 @@
+{
+  "operation": "orm.data.order-by.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-default-order-is-ascending",
+      "input": {
+        "field": "created_at"
+      },
+      "expect": "created_at ASC"
+    },
+    {
+      "id": "descending-renders-desc",
+      "input": {
+        "field": "created_at",
+        "order": "DESC"
+      },
+      "expect": "created_at DESC"
+    },
+    {
+      "id": "a-qualified-field-is-kept",
+      "input": {
+        "field": "users.name"
+      },
+      "expect": "users.name ASC"
+    }
+  ]
+}

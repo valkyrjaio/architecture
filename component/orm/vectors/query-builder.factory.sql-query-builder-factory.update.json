@@ -1,0 +1,19 @@
+{
+  "operation": "orm.query-builder.factory.sql-query-builder-factory.update",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "an-update-of-the-table",
+      "input": {
+        "table": "posts",
+        "set": [
+          {
+            "name": "title",
+            "value": null
+          }
+        ]
+      },
+      "expect": "UPDATE posts SET title = :title"
+    }
+  ]
+}

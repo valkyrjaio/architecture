@@ -1,0 +1,105 @@
+{
+  "operation": "orm.entity.entity.get-id-value",
+  "returns": "int|string",
+  "cases": [
+    {
+      "id": "an-integer-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": 42,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        }
+      },
+      "expect": 42
+    },
+    {
+      "id": "a-string-identifier",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "metadata": {
+          "table": "articles",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": "uuid-123",
+          "title": "Intro"
+        }
+      },
+      "expect": "uuid-123"
+    },
+    {
+      "id": "reads-the-registered-identifier-field",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "metadata": {
+          "table": "featured_posts",
+          "idField": "entity_id",
+          "repository": "featured-post-repository",
+          "relationships": [
+            "author"
+          ],
+          "unstored": [
+            "editorNote"
+          ]
+        },
+        "read": {
+          "entity_id": 99,
+          "name": "Pick",
+          "editorNote": null,
+          "author": null
+        }
+      },
+      "expect": 99
+    },
+    {
+      "id": "an-empty-string-identifier-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "metadata": {
+          "table": "articles",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": "",
+          "title": "Intro"
+        }
+      },
+      "throws": "OrmUnexpectedIdValueException"
+    },
+    {
+      "id": "an-unset-identifier-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "throws": "OrmUnexpectedIdValueException"
+    }
+  ]
+}

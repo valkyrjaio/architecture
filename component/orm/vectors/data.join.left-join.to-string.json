@@ -1,0 +1,17 @@
+{
+  "operation": "orm.data.join.left-join.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "renders-left-join",
+      "input": {
+        "table": "comments",
+        "column": "posts.id",
+        "joinColumn": "comments.post_id",
+        "comparison": "EQUALS",
+        "operator": "ON"
+      },
+      "expect": "LEFT JOIN comments ON posts.id = comments.post_id"
+    }
+  ]
+}

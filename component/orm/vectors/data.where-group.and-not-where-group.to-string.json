@@ -1,0 +1,30 @@
+{
+  "operation": "orm.data.where-group.and-not-where-group.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "joins-the-group-with-and-not",
+      "input": {
+        "where": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "title",
+              "value": "%orm%"
+            },
+            "comparison": "LIKE"
+          },
+          {
+            "class": "OrWhere",
+            "value": {
+              "name": "body",
+              "value": "%orm%"
+            },
+            "comparison": "LIKE"
+          }
+        ]
+      },
+      "expect": "AND NOT (title LIKE :title OR body LIKE :body)"
+    }
+  ]
+}

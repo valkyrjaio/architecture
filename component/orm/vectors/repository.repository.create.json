@@ -1,0 +1,159 @@
+{
+  "operation": "orm.repository.repository.create",
+  "returns": {
+    "result": "null|list: the record or records a read returns, as maps of the stored properties",
+    "statements": "list<string>: each statement the repository prepared, in order",
+    "bound": "list<string>: the names of the bound values, sorted",
+    "changed": "list<string>: the properties the call changed, in fixture order",
+    "datesEqual": "bool: the created field and the modified field hold the same value",
+    "id": "int|string: the identifier of the record after the call"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "writes-every-stored-property",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "set": {
+          "id": "intro",
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "statements": [
+          "INSERT INTO articles (id, title) VALUES (:id, :title)"
+        ],
+        "bound": [
+          "id",
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "drops-the-unstored-and-the-relationship-properties",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": [
+              "author"
+            ],
+            "unstored": [
+              "editorNote"
+            ]
+          }
+        },
+        "set": {
+          "entity_id": 3,
+          "name": "Pick",
+          "editorNote": "check the date",
+          "author": {
+            "name": "Ada"
+          }
+        }
+      },
+      "expect": {
+        "statements": [
+          "INSERT INTO featured_posts (entity_id, name) VALUES (:entity_id, :name)"
+        ],
+        "bound": [
+          "entity_id",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "writes-the-identifier-the-manager-reports-onto-the-record",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "id": 1
+      }
+    },
+    {
+      "id": "stamps-the-created-and-the-modified-fields-with-one-time",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "datesEqual": true
+      }
+    },
+    {
+      "id": "a-dated-entity-with-no-registration-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {},
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "throws": "OrmUnregisteredEntityException"
+    },
+    {
+      "id": "a-dated-entity-with-no-dated-metadata-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "throws": "OrmUnregisteredEntityException"
+    }
+  ]
+}

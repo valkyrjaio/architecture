@@ -1,0 +1,127 @@
+{
+  "operation": "orm.query-builder.sql-delete-query-builder.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "every-row-of-the-table",
+      "input": {
+        "table": "posts",
+        "chain": []
+      },
+      "expect": "DELETE FROM posts"
+    },
+    {
+      "id": "the-condition-follows-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "DELETE FROM posts WHERE id = :id"
+    },
+    {
+      "id": "with-added-where-appends",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "status",
+                  "value": "draft"
+                }
+              }
+            ]
+          },
+          {
+            "call": "withAddedWhere",
+            "args": [
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "created_at",
+                  "value": "2020-01-01"
+                },
+                "comparison": "LESS_THAN"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "DELETE FROM posts WHERE status = :status AND created_at < :created_at"
+    },
+    {
+      "id": "the-alias-follows-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withAlias",
+            "args": [
+              "p"
+            ]
+          }
+        ]
+      },
+      "expect": "DELETE FROM posts p"
+    },
+    {
+      "id": "with-from-replaces-the-table",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withFrom",
+            "args": [
+              "articles"
+            ]
+          }
+        ]
+      },
+      "expect": "DELETE FROM articles"
+    },
+    {
+      "id": "a-with-call-leaves-the-original-builder-unchanged",
+      "input": {
+        "table": "posts",
+        "chain": [
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "id",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "call": "withAlias",
+            "args": [
+              "p"
+            ]
+          }
+        ],
+        "render": "base"
+      },
+      "expect": "DELETE FROM posts"
+    }
+  ]
+}

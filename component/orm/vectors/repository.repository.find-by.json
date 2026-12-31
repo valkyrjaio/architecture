@@ -1,0 +1,87 @@
+{
+  "operation": "orm.repository.repository.find-by",
+  "returns": {
+    "result": "null|list: the record or records a read returns, as maps of the stored properties",
+    "statements": "list<string>: each statement the repository prepared, in order",
+    "bound": "list<string>: the names of the bound values, sorted",
+    "changed": "list<string>: the properties the call changed, in fixture order",
+    "datesEqual": "bool: the created field and the modified field hold the same value",
+    "id": "int|string: the identifier of the record after the call"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "reads-by-the-conditions",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "published"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": null,
+        "statements": [
+          "SELECT * FROM posts WHERE status = :status"
+        ],
+        "bound": [
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "binds-every-condition-value",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "args": [
+          {
+            "class": "Where",
+            "value": {
+              "name": "status",
+              "value": "published"
+            }
+          },
+          {
+            "class": "AndWhere",
+            "value": {
+              "name": "title",
+              "value": "Intro"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "statements": [
+          "SELECT * FROM posts WHERE status = :status AND title = :title"
+        ],
+        "bound": [
+          "status",
+          "title"
+        ]
+      }
+    }
+  ]
+}
