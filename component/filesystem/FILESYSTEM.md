@@ -89,13 +89,14 @@ The single-fact operations exist beside `metadata` because an adapter over a
 network answers one question with one cheap request and the whole set with an
 expensive one.
 
-**A `read`, a `metadata` call or a single-fact question fails for a path that
+**A `read`, a `metadata` call or a single-fact operation fails for a path that
 holds no file.** An empty string and a zero are real answers for a file that
-exists, so neither one can also mean that the file is missing. The null adapter
-is the exception, because it holds no file at all.
+exists, so neither one can also mean that the file is missing. An `update`, an
+`updateStream`, a `rename`, a `copy` or a visibility change of such a path
+reports that it did not go.
 
-An `update`, a `rename`, a `copy` or a visibility change of a path that holds no
-file reports that it did not go.
+Neither rule covers the null adapter, because it holds no file at all. Neither
+rule covers `listContents`, because it takes a directory.
 
 ### Visibility
 
