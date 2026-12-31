@@ -42,13 +42,13 @@ A port whose factory reads server variables sets these, and no other:
 
 ## A stream mode
 
-`input.mode` in a stream vector is a case name of the stream mode enum. The mode sets
+`input.mode` in a stream vector is one of the case names in this table. The mode sets
 what a caller can do, and what opening the stream does:
 
 | Case                | Read | Write | On open                                                           |
 | ------------------- | ---- | ----- | ----------------------------------------------------------------- |
-| `READ`              | yes  | no    | starts at the beginning                                           |
-| `READ_WRITE`        | yes  | yes   | starts at the beginning                                           |
+| `READ`              | yes  | no    | starts at the beginning, and fails if the resource is missing     |
+| `READ_WRITE`        | yes  | yes   | starts at the beginning, and fails if the resource is missing     |
 | `WRITE`             | no   | yes   | removes the content, and creates the resource if it is missing    |
 | `WRITE_READ`        | yes  | yes   | the same as `WRITE`                                               |
 | `WRITE_END`         | no   | yes   | creates the resource if it is missing. Each write goes to the end |
@@ -58,7 +58,7 @@ what a caller can do, and what opening the stream does:
 | `WRITE_CREATE`      | no   | yes   | keeps the content, and creates the resource if it is missing      |
 | `WRITE_READ_CREATE` | yes  | yes   | the same as `WRITE_CREATE`                                        |
 
-An absent `mode` leaves the stream at its default mode.
+An absent `mode` leaves the stream at its default mode. The vectors test the read column, the write column and the writes that go to the end. They do not test what opening does, because a port can hold a stream in memory.
 
 ```json
 { "mode": "READ", "steps": [{ "call": "isReadable" }] }
