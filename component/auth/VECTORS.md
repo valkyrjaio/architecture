@@ -94,8 +94,8 @@ An authenticator vector runs on a fixture that the test builds from the input:
 }
 ```
 
-Each step runs on the authenticator. A step `authenticate` takes an attempt input. A step `setAuthenticatedUsers`
-takes a set input.
+Each step runs on the authenticator. A step `authenticate` takes an attempt
+input. A step `setAuthenticatedUsers` takes a set input.
 
 A step `reload` is not an operation of the contract. It builds a new
 authenticator over the same session, store, hasher and config. The later steps
@@ -108,7 +108,7 @@ and the projection use the new authenticator.
 The projection reads the fields that `returns` lists, after the last step. The
 test reads every field, also under `compare: subset`. Each case stores the user
 that the current id and the impersonated id name after the last step, so every
-field can be read.
+field can be read. A case that fails is the exception.
 
 ## A store
 
@@ -137,7 +137,15 @@ A class in a config value is an id: the kebab case of the class name, such as
 `session-authenticator`, `orm-store`, `in-memory-store`, `null-store`, `user` and
 `lockable-user`. A port maps each id to its own class.
 
-## The hasher projection
+## The hasher
+
+`hash-password` takes the password. `confirm-password` takes a map of `password`
+and `hashOf`. The test hashes `hashOf` with the port's hasher, then confirms
+`password` against that hash:
+
+```json
+{ "password": "secret", "hashOf": "other" }
+```
 
 `hash-password` reads the hash through the fields in its `returns`. A test
 compares the hash with the password, confirms the password against the hash, and
