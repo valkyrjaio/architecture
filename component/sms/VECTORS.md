@@ -49,9 +49,6 @@ The vectors assert no record format and no severity.
 
 ## The publishers
 
-A component provider vector takes an empty input. The result is the list of the class short names
-of the providers that the method returns, in order.
-
 The publishers vector gives one binding key in `input.key`, as a short name. The result is `true`
 when the publishers of the service provider hold that key. The cases name only the bindings that
 every port ships.
