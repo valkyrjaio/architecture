@@ -25,6 +25,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": []
           }
         ],
@@ -39,6 +40,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": ["db:"]
           }
         ],
@@ -53,6 +55,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": [""]
           }
         ],
@@ -67,6 +70,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "defaultValue": "app:",
             "options": []
           }
@@ -81,6 +85,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "defaultValue": "app:",
             "options": []
           }
@@ -96,6 +101,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": []
           }
         ],
@@ -109,6 +115,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "defaultValue": "app:",
             "options": []
           }
@@ -124,6 +131,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "defaultValue": "app:",
             "options": []
           }
@@ -139,6 +147,7 @@
         "options": [
           {
             "name": "tag",
+            "description": "The tag option",
             "valueMode": "ARRAY",
             "options": ["a", "b"]
           }

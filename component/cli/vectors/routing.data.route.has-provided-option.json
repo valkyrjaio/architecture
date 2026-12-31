@@ -16,6 +16,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": []
           }
         ],
@@ -29,6 +30,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": ["db:"]
           }
         ],
@@ -42,6 +44,7 @@
         "options": [
           {
             "name": "namespace",
+            "description": "The namespace option",
             "options": [""]
           }
         ],
