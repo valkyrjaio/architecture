@@ -22,6 +22,7 @@ Application component, which holds what every protocol's application shares
 | `Data/Contract/GrpcConfigContract`            | the gRPC application config                               |
 | `Data/GrpcConfig`                             | the default implementation of the gRPC application config |
 | `Entry/App`                                   | the default entry point                                   |
+| `Entry/Abstract/App`                          | the boot steps every gRPC entry shares                    |
 | `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                      |
 | `Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                 |
 
@@ -137,6 +138,7 @@ contract, so both resolve to the same object.
 | Entry                          | Runs                                            |
 | ------------------------------ | ----------------------------------------------- |
 | `Entry/App`                    | one call, from boot to response                 |
+| `Entry/Abstract/App`           | nothing; it is what every gRPC entry shares     |
 | `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares |
 | `Entry/<Runtime>/<Runtime>App` | gRPC on that runtime's server                   |
 

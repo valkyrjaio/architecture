@@ -317,6 +317,7 @@ component provider and its application config.
 | `<P>/Application/Data/Contract/<P>ConfigContract`             | the protocol's application config, which extends `ConfigContract`                   |
 | `<P>/Application/Data/<P>Config`                              | the default implementation of the protocol's application config                     |
 | `<P>/Application/Entry/App`                                   | the protocol's default entry point                                                  |
+| `<P>/Application/Entry/Abstract/App`                          | the boot steps the protocol's entries share, for a protocol with a worker base      |
 | `<P>/Application/Entry/Abstract/WorkerApp`                    | the worker base for a persistent runtime                                            |
 | `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                                           |
 
@@ -352,12 +353,19 @@ application runs one protocol, and Cli reads another protocol by booting it
 ### Each entry builds its own protocol's application
 
 The boot in `Entry/Abstract/App` stays shared. **Three steps belong to the
-protocol.** Each protocol's `Entry/App` constructs its own protocol's
-application, binds that application under the protocol's application contract,
-and binds the config under the protocol's config contract. The shared boot does
-every other step, and it binds the application under the shared contract. Each worker base constructs the same protocol
-application. A runtime entry extends a worker base, so it inherits the
-protocol's application with no code of its own.
+protocol.** They construct the protocol's own application, bind that application
+under the protocol's application contract, and bind the config under the
+protocol's config contract. The shared boot does every other step, and it binds
+the application under the shared contract.
+
+**One class in each protocol holds the three steps.** Http, Grpc and Queue each
+have a worker base beside the default entry. Their `Entry/Abstract/App` extends
+the shared `Entry/Abstract/App` and holds the steps, and each default entry and the
+worker base extend it. A runtime entry extends a worker base, so it inherits
+the protocol's application with no code of its own.
+
+Cli has one entry and no worker base, so it has no `Entry/Abstract/App` of its own.
+Its `Entry/App` extends the shared one and holds the three steps.
 
 Queue has more than one default, because a queue entry is told apart by who
 starts a delivery:
@@ -366,6 +374,7 @@ starts a delivery:
 | ------------------------------------------------ | -------------------------------------------------- |
 | `Queue/Application/Entry/App`                    | one job                                            |
 | `Queue/Application/Entry/PushApp`                | one job that a processor sends, and its settlement |
+| `Queue/Application/Entry/Abstract/App`           | nothing; it is what every queue entry shares       |
 | `Queue/Application/Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares    |
 | `Queue/Application/Entry/Abstract/PullApp`       | nothing; it is what a polling runtime shares       |
 | `Queue/Application/Entry/Abstract/InternalApp`   | nothing; it is what an in-process client shares    |
@@ -383,7 +392,8 @@ name.** The default entry keeps the bare name `App`, and a runtime entry is
 **In the framework, the protocol's `Application` subcomponent holds the
 entries.** `Entry/App` is the default, and each runtime that needs its own
 server gets a directory with its `<Runtime>App` inside it. So the class name
-alone tells the runtime, and no two classes in one protocol share a name.
+alone tells the runtime, and no two entries that a runtime starts share a name in
+one protocol.
 
 **In an application and in the template, the protocol module holds the
 entries.** The application's axis is the protocol module, which owns the config,
@@ -392,11 +402,12 @@ them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
-several classes named `App` inside one protocol, and a reader cannot tell them
+several entries named `App` inside one protocol, and a reader cannot tell them
 apart by name.
 
-A shared abstract base holds what every entry does, and each protocol's worker
-base holds what a persistent runtime does.
+The shared abstract base holds what every entry does. A protocol's abstract base
+holds what each entry of that protocol does, and its worker base holds what a
+persistent runtime does.
 
 ---
 

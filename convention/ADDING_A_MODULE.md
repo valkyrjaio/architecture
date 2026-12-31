@@ -154,11 +154,13 @@ not change. A component implements the module's contract only when it declares t
 
 ### Application entry
 
-Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's `App` and
-`Abstract/WorkerApp`:
+Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's `App`,
+`Abstract/App` and `Abstract/WorkerApp`:
 
-- Each entry constructs the module's own application. That is the one boot step a protocol entry
-  supplies; the rest of the boot stays in the shared `Application/Entry/Abstract/App`.
+- A **protocol base**, `Entry/Abstract/App`, which extends the shared `Application/Entry/Abstract/App`.
+  It supplies the three boot steps that belong to the protocol: it constructs the module's own
+  application, and it binds that application and the config under the module's contracts. The rest of
+  the boot stays in the shared class. The single-shot entry and the worker base both extend it.
 - A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
   `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so

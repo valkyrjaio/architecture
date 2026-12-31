@@ -23,7 +23,8 @@ Application component, which holds what every protocol's application shares
 | `Entry/App`                                   | the entry point                                          |
 
 A CLI process runs one command and exits, so it never runs in worker mode. The
-subcomponent holds no child application, no worker base and no runtime entry.
+subcomponent holds no child application, no worker base and no runtime entry. Its
+one entry extends the shared `Entry/Abstract/App` directly.
 
 ## Writing the CLI config
 

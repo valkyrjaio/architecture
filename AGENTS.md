@@ -302,6 +302,7 @@ carries the runtime's name:
 Http/Application/Entry/
 ├── App                         ← default, in-core
 ├── Abstract/
+│   ├── App                     ← what every entry of the protocol shares
 │   └── WorkerApp               ← what a persistent runtime shares
 ├── OpenSwoole/OpenSwooleApp
 ├── RoadRunner/RoadRunnerApp
@@ -313,7 +314,8 @@ added later takes it too. Cli has only `Entry/App`, because a Cli process runs
 one command and exits. Java spells the tree
 `http.application.entry.netty.NettyApp` and
 `http.application.entry.jetty.JettyApp`, over an
-`http.application.entry.abstract_.WorkerApp`.
+`http.application.entry.abstract_.WorkerApp` that extends
+`http.application.entry.abstract_.App`.
 
 **Starter app and `template` — the protocol module holds the entries.** The
 app's axis is the protocol module, which owns `Config`, the controllers, the
@@ -326,7 +328,7 @@ runtime entry sits beside `App`, with no directory of its own:
 | variant | `App\Http\OpenSwooleApp` | `app.http.JettyApp` |
 
 **Never name a runtime entry `App` inside a runtime directory**
-(`App\Http\OpenSwoole\App`). It yields several classes named `App` inside one
+(`App\Http\OpenSwoole\App`). It yields several entries named `App` inside one
 protocol, and a dozen with gRPC and Queue. The variant axis is also not always
 an adapter. Queue tells its entries apart by **who initiates a delivery**. The
 entry for a sent job is `PushApp`, and each processor that a runtime polls gets

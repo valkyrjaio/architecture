@@ -747,7 +747,7 @@ _25 files, 11 directories_
 
 ### 12. HTTP Module (`Http/`)
 
-_308 files, 170 directories_
+_309 files, 170 directories_
 
 ```
 ├── Application/
@@ -757,6 +757,7 @@ _308 files, 170 directories_
 │   │   └── HttpConfig.php
 │   ├── Entry/
 │   │   ├── Abstract/
+│   │   │   ├── App.php
 │   │   │   └── WorkerApp.php
 │   │   ├── FrankenPhp/
 │   │   │   └── FrankenPhpApp.php
