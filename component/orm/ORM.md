@@ -73,7 +73,8 @@ extending a base, so the application owns the class.
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
-write; writing only what this caller changed does not.
+write. The first `update` after a read writes only what this caller changed, so it
+does not.
 
 **A property that an earlier write changed stays in that form.** The next `update`
 of the same record writes it again, so a value that goes back to what it was before
@@ -261,7 +262,8 @@ default.
 
 Update through the changed-only form, so a write touches the columns this caller
 changed. That is the difference between two processes editing one record safely
-and one silently undoing the other.
+and one silently undoing the other. Read the record again before a later `update`,
+because that `update` also writes what an earlier write changed.
 
 ### Wrap a multi-record change in a transaction
 
