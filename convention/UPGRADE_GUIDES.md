@@ -31,6 +31,8 @@ is written from memory, and it misses the breaks that nobody remembers.
    `upgrade/<version>.md`.
 2. The port change that implements the break adds an entry to the `UPGRADE.md` of
    that port.
+3. A break in `sindri` or in an entry adapter adds its entry through a pull
+   request to the framework repository, in the same batch.
 
 A pull request that makes a break on `master` is not complete without its entry.
 
@@ -62,20 +64,12 @@ This change affects an application that has its own implementation of
 Add `getCode()`, and return an empty string when the attempt has no one-time code.
 
 ```php
-// Before
-class LoginAttempt implements AuthenticationAttemptContract
-{
-    public function getRetrieval(): RetrievalContract { /* ... */ }
-
-    public function getPassword(): string { /* ... */ }
-}
+// Before: the class has no getCode().
 
 // After
 class LoginAttempt implements AuthenticationAttemptContract
 {
-    public function getRetrieval(): RetrievalContract { /* ... */ }
-
-    public function getPassword(): string { /* ... */ }
+    // getRetrieval() and getPassword() do not change.
 
     public function getCode(): string
     {
