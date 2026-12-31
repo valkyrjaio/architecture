@@ -22,9 +22,9 @@ command that lists the HTTP routes needs Cli and Http, so a bridge holds the com
 bridge.** Neither one imports a class of the bridge, and neither one registers the
 bridge by default. So an application that uses Cli alone needs nothing from Http.
 
-Code that uses a second component is not always a bridge. [The bridges](#the-bridges)
-names every bridge, and no other code moves. These kinds always stay in their
-component:
+Code that uses a second component is not always a bridge. The table in
+[The bridges](#the-bridges) names every bridge, and all other code stays in its
+component. Three kinds of code are not a bridge:
 
 - **Code that the component's own purpose needs.** The component depends on the second
   component, such as Auth on Session.
@@ -85,8 +85,8 @@ config implements that contract.
 | ---------- | ---------------------------------------------- |
 | `Cli/Http` | Cli the commands that read an HTTP application |
 
-A command that reads a gRPC or a queue application takes the same shape, in
-`Bifrost/Cli/Grpc` and `Bifrost/Cli/Queue`.
+When a command that reads a gRPC or a queue application is added, its bridge takes the
+same shape, in `Bifrost/Cli/Grpc` or `Bifrost/Cli/Queue`.
 
 ### Cli/Http
 
