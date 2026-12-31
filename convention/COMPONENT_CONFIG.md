@@ -183,7 +183,7 @@ One application config class implements the component contract, and it adds an
 adapter contract only when the application uses that adapter:
 
 ```php
-final class AppConfig extends Config implements CacheConfigContract, CacheRedisConfigContract
+class AppConfig extends Config implements CacheConfigContract, CacheRedisConfigContract
 {
     public function __construct(
         public string $defaultCache = RedisCache::class,
