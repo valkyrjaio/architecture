@@ -478,6 +478,16 @@ new Where(new Value("id", [1, 2, 3]), Comparison.IN)
 new Where(new Value("score", 50), Comparison.GREATER_THAN_EQUAL)
 ```
 
+A `Value` and an `OrderBy` can name a column with its table or its alias, such as
+`s.id`. Use that form where two joined tables have a column of the same name. The
+port gives the parameter a name that the driver accepts, and two different qualified
+names never share one parameter.
+
+```text
+// The id of the story, and not the id of the review.
+new Where(new Value("s.id", 1))
+```
+
 A `Value` that holds a builder renders that builder as a subquery, so a condition
 reads the result of another query.
 

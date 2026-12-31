@@ -2251,8 +2251,8 @@
             "call": "withOrderBy",
             "args": [
               {
-                "field": "reviews.grade",
-                "order": "ASC"
+                "field": "reviews.id",
+                "order": "DESC"
               }
             ]
           }
@@ -2260,12 +2260,12 @@
       },
       "expect": [
         {
-          "title": "learn orm",
-          "grade": 3
-        },
-        {
           "title": "draft ideas",
           "grade": 4
+        },
+        {
+          "title": "learn orm",
+          "grade": 3
         },
         {
           "title": "learn orm",
