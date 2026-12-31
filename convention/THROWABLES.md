@@ -181,7 +181,7 @@ The trace code does not depend on the message ([`THROWABLE.md`](../component/thr
 message therefore changes no trace code.
 
 An application can still use its own text. It throws its own throwables, and it passes its own message where a contract
-takes one, as a validation rule does ([`VALIDATION.md`](../component/validation/VALIDATION.md)).
+takes one, as a validation rule does ([Validation](../component/validation/README.md)).
 
 ---
 
