@@ -31,12 +31,13 @@
       }
     },
     {
-      "id": "the-log-adapter-records-a-message-without-data",
+      "id": "the-log-adapter-records-a-message-with-empty-data",
       "input": {
         "message": {
           "channel": "orders.4821",
           "event": "order.shipped",
-          "message": "Your order has shipped."
+          "message": "Your order has shipped.",
+          "data": {}
         },
         "probes": ["orders.4821", "order.shipped", "Your order has shipped."]
       },

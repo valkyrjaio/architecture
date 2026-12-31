@@ -5,8 +5,7 @@ in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md).
 
 ## The message input
 
-A message input is a map of the four parts. `data` is optional, and an absent `data` is an empty
-map. The test constructs the port's own message from the map.
+A message input is a map of the four parts. The test constructs the port's own message from the map.
 
 ```json
 {
@@ -17,7 +16,7 @@ map. The test constructs the port's own message from the map.
 }
 ```
 
-A message in a result projects as the same four parts. `data` is always present in a result.
+A message in a result projects as the same four parts.
 
 ## The with forms
 

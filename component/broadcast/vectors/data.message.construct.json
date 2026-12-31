@@ -8,20 +8,6 @@
   },
   "cases": [
     {
-      "id": "a-message-without-data-holds-empty-data",
-      "input": {
-        "channel": "orders.4821",
-        "event": "order.shipped",
-        "message": "Your order has shipped."
-      },
-      "expect": {
-        "channel": "orders.4821",
-        "event": "order.shipped",
-        "message": "Your order has shipped.",
-        "data": {}
-      }
-    },
-    {
       "id": "a-message-keeps-each-part-as-given",
       "input": {
         "channel": "orders.4821",

@@ -18,7 +18,8 @@
         "message": {
           "channel": "orders.4821",
           "event": "order.shipped",
-          "message": "Your order has shipped."
+          "message": "Your order has shipped.",
+          "data": {}
         }
       },
       "expect": {
@@ -58,7 +59,8 @@
         "message": {
           "channel": "orders.4821",
           "event": "order.shipped",
-          "message": "Your order has shipped."
+          "message": "Your order has shipped.",
+          "data": {}
         }
       },
       "fails": true

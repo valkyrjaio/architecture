@@ -14,7 +14,8 @@
         "message": {
           "channel": "orders.4821",
           "event": "order.shipped",
-          "message": "Your order has shipped."
+          "message": "Your order has shipped.",
+          "data": {}
         },
         "args": ["order.delivered"]
       },
