@@ -1,0 +1,42 @@
+{
+  "operation": "mail.data.attachment.with-name",
+  "returns": {
+    "path": "string",
+    "name": "string|null (see VECTORS.md, Unset values)",
+    "hasName": "bool",
+    "originalUnchanged": "bool (see VECTORS.md, With forms)"
+  },
+  "cases": [
+    {
+      "id": "with-name-gives-an-unnamed-attachment-a-name",
+      "input": {
+        "attachment": {
+          "path": "/var/invoices/4821.pdf"
+        },
+        "args": ["invoice.pdf"]
+      },
+      "expect": {
+        "path": "/var/invoices/4821.pdf",
+        "name": "invoice.pdf",
+        "hasName": true,
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-name-replaces-the-name-and-keeps-the-path",
+      "input": {
+        "attachment": {
+          "path": "/var/invoices/4821.pdf",
+          "name": "invoice.pdf"
+        },
+        "args": ["invoice-4821.pdf"]
+      },
+      "expect": {
+        "path": "/var/invoices/4821.pdf",
+        "name": "invoice-4821.pdf",
+        "hasName": true,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

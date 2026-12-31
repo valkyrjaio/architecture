@@ -1,0 +1,33 @@
+{
+  "operation": "mail.data.attachment.construct",
+  "returns": {
+    "path": "string",
+    "name": "string|null (see VECTORS.md, Unset values)",
+    "hasName": "bool"
+  },
+  "cases": [
+    {
+      "id": "a-path-with-a-name-holds-both",
+      "input": {
+        "path": "/var/invoices/4821.pdf",
+        "name": "invoice.pdf"
+      },
+      "expect": {
+        "path": "/var/invoices/4821.pdf",
+        "name": "invoice.pdf",
+        "hasName": true
+      }
+    },
+    {
+      "id": "a-path-alone-has-no-name",
+      "input": {
+        "path": "/var/invoices/4821.pdf"
+      },
+      "expect": {
+        "path": "/var/invoices/4821.pdf",
+        "name": null,
+        "hasName": false
+      }
+    }
+  ]
+}

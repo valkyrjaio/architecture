@@ -1,0 +1,189 @@
+{
+  "operation": "mail.mailer.log-mailer.send",
+  "returns": "map<string, bool> (probe to found; see VECTORS.md, Probes)",
+  "cases": [
+    {
+      "id": "send-records-the-sender-the-subject-and-the-body",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "Your order is on its way."
+        },
+        "probes": [
+          "orders@example.com",
+          "Orders",
+          "Order 4821 shipped",
+          "Your order is on its way."
+        ]
+      },
+      "expect": {
+        "orders@example.com": true,
+        "Orders": true,
+        "Order 4821 shipped": true,
+        "Your order is on its way.": true
+      }
+    },
+    {
+      "id": "send-records-a-sender-with-no-name",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "Your order is on its way."
+        },
+        "probes": ["orders@example.com"]
+      },
+      "expect": {
+        "orders@example.com": true
+      }
+    },
+    {
+      "id": "send-records-every-recipient-set",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "<p>Your order is on its way.</p>",
+          "recipients": [
+            {
+              "email": "ada@example.com",
+              "name": "Ada Lovelace"
+            }
+          ],
+          "replyToRecipients": [
+            {
+              "email": "support@example.com",
+              "name": "Support"
+            }
+          ],
+          "copyRecipients": [
+            {
+              "email": "warehouse@example.com"
+            }
+          ],
+          "blindCopyRecipients": [
+            {
+              "email": "audit@example.com"
+            }
+          ],
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            }
+          ],
+          "isHtml": true,
+          "plainBody": "Plain text: order 4821 shipped."
+        },
+        "probes": [
+          "ada@example.com",
+          "Ada Lovelace",
+          "support@example.com",
+          "Support",
+          "warehouse@example.com",
+          "audit@example.com"
+        ]
+      },
+      "expect": {
+        "ada@example.com": true,
+        "Ada Lovelace": true,
+        "support@example.com": true,
+        "Support": true,
+        "warehouse@example.com": true,
+        "audit@example.com": true
+      }
+    },
+    {
+      "id": "send-records-each-attachment",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "Your order is on its way.",
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            },
+            {
+              "path": "/var/receipts/77.pdf"
+            }
+          ]
+        },
+        "probes": [
+          "/var/invoices/4821.pdf",
+          "invoice.pdf",
+          "/var/receipts/77.pdf"
+        ]
+      },
+      "expect": {
+        "/var/invoices/4821.pdf": true,
+        "invoice.pdf": true,
+        "/var/receipts/77.pdf": true
+      }
+    },
+    {
+      "id": "send-records-both-bodies-of-a-markup-message",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "<p>Your order is on its way.</p>",
+          "recipients": [
+            {
+              "email": "ada@example.com",
+              "name": "Ada Lovelace"
+            }
+          ],
+          "replyToRecipients": [
+            {
+              "email": "support@example.com",
+              "name": "Support"
+            }
+          ],
+          "copyRecipients": [
+            {
+              "email": "warehouse@example.com"
+            }
+          ],
+          "blindCopyRecipients": [
+            {
+              "email": "audit@example.com"
+            }
+          ],
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            }
+          ],
+          "isHtml": true,
+          "plainBody": "Plain text: order 4821 shipped."
+        },
+        "probes": [
+          "<p>Your order is on its way.</p>",
+          "Plain text: order 4821 shipped."
+        ]
+      },
+      "expect": {
+        "<p>Your order is on its way.</p>": true,
+        "Plain text: order 4821 shipped.": true
+      }
+    }
+  ]
+}

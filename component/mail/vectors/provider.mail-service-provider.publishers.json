@@ -1,0 +1,41 @@
+{
+  "operation": "mail.provider.mail-service-provider.publishers",
+  "returns": "bool (the publishers hold the binding key the input names; see VECTORS.md, The publishers)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-component-config",
+      "input": {
+        "key": "MailConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-config",
+      "input": {
+        "key": "MailLogConfigContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-mailer-contract",
+      "input": {
+        "key": "MailerContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-log-adapter",
+      "input": {
+        "key": "LogMailer"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-null-adapter",
+      "input": {
+        "key": "NullMailer"
+      },
+      "expect": true
+    }
+  ]
+}

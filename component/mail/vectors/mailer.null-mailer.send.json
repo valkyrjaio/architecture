@@ -1,0 +1,64 @@
+{
+  "operation": "mail.mailer.null-mailer.send",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "send-discards-a-message-with-only-the-required-parts",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "Your order is on its way."
+        }
+      },
+      "expect": null
+    },
+    {
+      "id": "send-discards-a-message-with-every-part",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "<p>Your order is on its way.</p>",
+          "recipients": [
+            {
+              "email": "ada@example.com",
+              "name": "Ada Lovelace"
+            }
+          ],
+          "replyToRecipients": [
+            {
+              "email": "support@example.com",
+              "name": "Support"
+            }
+          ],
+          "copyRecipients": [
+            {
+              "email": "warehouse@example.com"
+            }
+          ],
+          "blindCopyRecipients": [
+            {
+              "email": "audit@example.com"
+            }
+          ],
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            }
+          ],
+          "isHtml": true,
+          "plainBody": "Plain text: order 4821 shipped."
+        }
+      },
+      "expect": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "operation": "mail.data.mail-mailgun-config.construct",
+  "adapter": "mailgun",
+  "returns": {
+    "mailgunDomain": "string",
+    "mailgunApiKey": "string"
+  },
+  "cases": [
+    {
+      "id": "the-config-holds-the-given-domain-and-key",
+      "input": {
+        "mailgunDomain": "mail.example.com",
+        "mailgunApiKey": "key-0123456789"
+      },
+      "expect": {
+        "mailgunDomain": "mail.example.com",
+        "mailgunApiKey": "key-0123456789"
+      }
+    }
+  ]
+}
