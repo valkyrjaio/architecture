@@ -674,7 +674,7 @@
       ]
     },
     {
-      "id": "a-column-that-holds-null-matches-no-comparison",
+      "id": "not-equal-leaves-out-a-column-that-holds-null",
       "input": {
         "rows": {
           "fixture": "rows/stories.json"
