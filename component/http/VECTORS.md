@@ -8,13 +8,13 @@ This document defines the inputs that the Http vectors use in addition to [`TEST
 
 Five operations read a request from server variables. The server variables are a plain map from the name of a variable to its text, such as `REQUEST_URI`. The marshal of every port takes this map, whatever the server of the port gives. The test passes the map as it is, and it needs no server.
 
-| Operation                                                                    | Input                  |
-| ---------------------------------------------------------------------------- | ---------------------- |
-| `message.header.factory.header-factory.marshal-headers`                      | the map itself         |
-| `message.uri.factory.marshal-uri-factory.marshal-request-uri`                | the map itself         |
-| `message.request.factory.request-factory.from-globals`                       | `server`               |
-| `message.uri.factory.marshal-uri-factory.marshal-host-and-port-from-headers` | `server` and `headers` |
-| `message.uri.factory.marshal-uri-factory.marshal-uri-from-server`            | `server` and `headers` |
+| Operation                                                                         | Input                  |
+| --------------------------------------------------------------------------------- | ---------------------- |
+| `http.message.header.factory.header-factory.marshal-headers`                      | the map itself         |
+| `http.message.uri.factory.marshal-uri-factory.marshal-request-uri`                | the map itself         |
+| `http.message.request.factory.request-factory.from-globals`                       | `server`               |
+| `http.message.uri.factory.marshal-uri-factory.marshal-host-and-port-from-headers` | `server` and `headers` |
+| `http.message.uri.factory.marshal-uri-factory.marshal-uri-from-server`            | `server` and `headers` |
 
 `server` holds the map. `headers` is a map from the name of a header to its value.
 
