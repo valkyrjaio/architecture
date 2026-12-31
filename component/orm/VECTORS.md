@@ -203,6 +203,10 @@ to the call. A write passes the record that `read` and `set` build. `read` can b
 older than the row in `rows`, because another process changed the row after the
 read. After a `create`, the call uses the same object.
 
+A read can hold `create` and `set` too. The test then writes the record that `create`
+gives, assigns `set` to the same object, and writes that object with `update`. The
+read comes last.
+
 | Field    | Is                                                                                |
 | -------- | --------------------------------------------------------------------------------- |
 | `result` | what a read returns. Each record is the map that `asStorableArray` gives          |
