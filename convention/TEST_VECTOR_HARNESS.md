@@ -19,7 +19,7 @@ Warning: two harnesses that differ report two results for one case. A defect tha
 | `parity.json`  | at the root of each repository that uses the package. It pins a revision of Forseti, and it declares what that repository implements |
 | The vectors    | a checkout of Forseti at that revision. The package reads the checkout and never downloads one                                       |
 
-The test vectors are the first check of the package. The package can hold another check of a port against Forseti, so the manifest, the checkout, the outcome and the reporter know nothing about a vector.
+The test vectors are the first check of the package. The package can hold another check of a port against Forseti, so the manifest, the checkout, the outcome and the `assertOutcome` operation of the reporter know nothing about a vector case.
 
 ---
 
@@ -50,19 +50,19 @@ The rest belongs to the language: the files of the tests, their names and struct
 
 ## What the harness provides
 
-| Part            | Does                                                               |
-| --------------- | ------------------------------------------------------------------ |
-| `Manifest`      | reads `parity.json`                                                |
-| `Checkout`      | gives the path, the revision and the changes of a Forseti checkout |
-| `Outcome`       | holds a status and a message                                       |
-| `Reporter`      | turns an outcome into a result of the test framework               |
-| `VectorCase`    | holds one loaded case                                              |
-| `VectorLoader`  | reads the vector files and the fixtures                            |
-| `VectorInput`   | reads a value of an input as the type that the test needs          |
-| `VectorRunner`  | runs one case or a list of steps, and gives an outcome             |
-| `VectorParity`  | checks the manifest and the consumers, and gives an outcome        |
-| `VectorDefect`  | the throwable for a defect of the test                             |
-| `VectorFailure` | the throwable for a failure that satisfies no case                 |
+| Part            | Does                                                                             |
+| --------------- | -------------------------------------------------------------------------------- |
+| `Manifest`      | reads `parity.json`                                                              |
+| `Checkout`      | gives the path, the revision and the changes of a Forseti checkout               |
+| `Outcome`       | holds a status and a message                                                     |
+| `Reporter`      | gives a test its cases, and turns an outcome into a result of the test framework |
+| `VectorCase`    | holds one loaded case                                                            |
+| `VectorLoader`  | reads the vector files and the fixtures                                          |
+| `VectorInput`   | reads a value of an input as the type that the test needs                        |
+| `VectorRunner`  | runs one case or a list of steps, and gives an outcome                           |
+| `VectorParity`  | checks the manifest and the consumers, and gives an outcome                      |
+| `VectorDefect`  | the throwable for a defect of the test                                           |
+| `VectorFailure` | the throwable for a failure that satisfies no case                               |
 
 Each class takes the suffix that the language gives it, such as `VectorDefectException` or `VectorDefectError`.
 
@@ -297,7 +297,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 ## The harness vectors
 
-This section defines the vectors of the harness itself. A Forseti revision that a harness package pins must hold them, in the directory `test-vector-harness/` at its root. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A package has no release until it passes them, so a repository that uses the package does not run them again.
+This section defines the vectors of the harness itself. A Forseti revision that a harness package pins must hold them, in the directory `test-vector-harness/` at its root. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. The vectors therefore land in Forseti before the first harness package starts. A package has no release until it passes them, so a repository that uses the package does not run them again.
 
 ```text
 test-vector-harness/
