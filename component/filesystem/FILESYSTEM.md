@@ -66,7 +66,7 @@ fails, an operation that reports whether it went reports that it did not go.
 Here the commands fail. S3 has no directory that can be missing, so there the call
 succeeds. Every other store gives the same result.
 
-The rule does not cover the null adapter, because it holds nothing.
+The rules of this section do not cover the null adapter, because it holds nothing.
 
 ### Reading and writing
 
