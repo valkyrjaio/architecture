@@ -1,0 +1,32 @@
+{
+  "operation": "session.manager.null-session.remove",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "the-null-session-remove-after-set-returns-false",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              1
+            ]
+          },
+          {
+            "call": "remove",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}

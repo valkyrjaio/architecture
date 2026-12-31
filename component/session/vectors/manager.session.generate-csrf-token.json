@@ -1,0 +1,27 @@
+{
+  "operation": "session.manager.session.generate-csrf-token",
+  "returns": {
+    "nonEmpty": "bool, the token is not empty. Input: sessionId and sessionName build the session. id is the token id. Compute the fields in the order listed, on one session",
+    "storedUnderId": "bool, get(id) equals the token",
+    "validatesOnce": "bool, isValidCsrfToken(id, token) is true",
+    "validatesTwice": "bool, a second isValidCsrfToken(id, token) is true",
+    "differsOnSecondCall": "bool, a second generateCsrfToken(id) gives another token"
+  },
+  "cases": [
+    {
+      "id": "a-generated-token-is-stored-and-validates-once",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "id": "checkout"
+      },
+      "expect": {
+        "nonEmpty": true,
+        "storedUnderId": true,
+        "validatesOnce": true,
+        "validatesTwice": false,
+        "differsOnSecondCall": true
+      }
+    }
+  ]
+}

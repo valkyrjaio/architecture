@@ -1,0 +1,109 @@
+{
+  "operation": "session.manager.session.has",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "has-is-false-for-a-key-never-set",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "has",
+            "args": [
+              "cart.id"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "has-is-true-after-set",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "cart.id",
+              7
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "cart.id"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "has-is-false-after-remove",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "cart.id",
+              7
+            ]
+          },
+          {
+            "call": "remove",
+            "args": [
+              "cart.id"
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "cart.id"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "a-dotted-key-is-one-flat-key",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "cart.id",
+              7
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "cart"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}

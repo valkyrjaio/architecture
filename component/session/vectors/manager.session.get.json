@@ -1,0 +1,108 @@
+{
+  "operation": "session.manager.session.get",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "get-without-a-default-returns-null-for-a-missing-key",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "get",
+            "args": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null
+      ]
+    },
+    {
+      "id": "get-returns-the-default-for-a-missing-key",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "get",
+            "args": [
+              "missing",
+              "fallback"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        "fallback"
+      ]
+    },
+    {
+      "id": "get-returns-the-stored-value-over-the-default",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              "stored"
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "k",
+              "fallback"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        "stored"
+      ]
+    },
+    {
+      "id": "get-returns-a-stored-map-unchanged",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              {
+                "a": 1,
+                "b": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "a": 1,
+          "b": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

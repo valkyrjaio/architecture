@@ -1,0 +1,33 @@
+{
+  "operation": "session.manager.session.destroy",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "destroy-removes-every-value",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "destroy"
+          },
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        {}
+      ]
+    }
+  ]
+}

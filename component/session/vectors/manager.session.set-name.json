@@ -1,0 +1,28 @@
+{
+  "operation": "session.manager.session.set-name",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "set-name-replaces-the-name",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "setName",
+            "args": [
+              "other"
+            ]
+          },
+          {
+            "call": "getName"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        "other"
+      ]
+    }
+  ]
+}

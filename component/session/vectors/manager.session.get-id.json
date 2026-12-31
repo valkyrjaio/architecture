@@ -1,0 +1,21 @@
+{
+  "operation": "session.manager.session.get-id",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "get-id-returns-the-configured-identifier",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "getId"
+          }
+        ]
+      },
+      "expect": [
+        "abc123"
+      ]
+    }
+  ]
+}

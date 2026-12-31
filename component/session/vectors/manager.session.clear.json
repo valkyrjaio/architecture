@@ -1,0 +1,79 @@
+{
+  "operation": "session.manager.session.clear",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "clear-removes-every-value",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "clear"
+          },
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        {}
+      ]
+    },
+    {
+      "id": "clear-keeps-the-session-active",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "clear"
+          },
+          {
+            "call": "isActive"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        true
+      ]
+    },
+    {
+      "id": "clear-keeps-the-identifier",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "clear"
+          },
+          {
+            "call": "getId"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        "abc123"
+      ]
+    }
+  ]
+}

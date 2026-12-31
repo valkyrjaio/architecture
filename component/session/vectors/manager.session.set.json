@@ -1,0 +1,65 @@
+{
+  "operation": "session.manager.session.set",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "set-replaces-the-earlier-value",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              "a"
+            ]
+          },
+          {
+            "call": "set",
+            "args": [
+              "k",
+              "b"
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        "b"
+      ]
+    },
+    {
+      "id": "set-modifies-the-session-it-is-called-on",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              1
+            ]
+          },
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        {
+          "k": 1
+        }
+      ]
+    }
+  ]
+}

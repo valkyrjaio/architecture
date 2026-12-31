@@ -1,0 +1,40 @@
+{
+  "operation": "session.manager.session.is-active",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "a-built-session-is-active",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "isActive"
+          }
+        ]
+      },
+      "expect": [
+        true
+      ]
+    },
+    {
+      "id": "start-on-an-active-session-keeps-it-active",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "start"
+          },
+          {
+            "call": "isActive"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true
+      ]
+    }
+  ]
+}

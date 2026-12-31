@@ -1,0 +1,90 @@
+{
+  "operation": "session.manager.session.remove",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "remove-of-a-stored-key-returns-true",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "k",
+              1
+            ]
+          },
+          {
+            "call": "remove",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "remove-of-a-missing-key-returns-false",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "remove",
+            "args": [
+              "k"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "remove-leaves-the-other-keys",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "set",
+            "args": [
+              "b",
+              2
+            ]
+          },
+          {
+            "call": "remove",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        true,
+        {
+          "b": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "operation": "session.manager.session.all",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "all-is-empty-on-a-new-session",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        {}
+      ]
+    },
+    {
+      "id": "all-returns-every-stored-value",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "set",
+            "args": [
+              "b",
+              "two"
+            ]
+          },
+          {
+            "call": "all"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        {
+          "a": 1,
+          "b": "two"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "operation": "session.manager.session.set-id",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "set-id-replaces-the-identifier",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "setId",
+            "args": [
+              "def456"
+            ]
+          },
+          {
+            "call": "getId"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        "def456"
+      ]
+    },
+    {
+      "id": "set-id-keeps-the-values",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              1
+            ]
+          },
+          {
+            "call": "setId",
+            "args": [
+              "def456"
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        1
+      ]
+    }
+  ]
+}

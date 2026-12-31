@@ -1,0 +1,21 @@
+{
+  "operation": "session.manager.session.get-name",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "get-name-returns-the-configured-name",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "getName"
+          }
+        ]
+      },
+      "expect": [
+        "app"
+      ]
+    }
+  ]
+}

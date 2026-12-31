@@ -1,0 +1,209 @@
+{
+  "operation": "session.manager.session.is-valid-csrf-token",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "a-matching-token-is-valid",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "a-valid-check-consumes-the-token",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "checkout"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "the-same-token-is-not-valid-twice",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "a-wrong-token-is-not-valid",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-2"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "a-wrong-token-leaves-the-stored-token",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-2"
+            ]
+          },
+          {
+            "call": "get",
+            "args": [
+              "checkout"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false,
+        "tok-1"
+      ]
+    },
+    {
+      "id": "a-token-for-a-missing-id-is-not-valid",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "a-token-for-another-id-is-not-valid",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "profile",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}

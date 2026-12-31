@@ -1,0 +1,112 @@
+{
+  "operation": "session.manager.session.validate-csrf-token",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "a-matching-token-validates-and-is-consumed",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "validateCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "has",
+            "args": [
+              "checkout"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        false
+      ]
+    },
+    {
+      "id": "a-wrong-token-throws",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "validateCsrfToken",
+            "args": [
+              "checkout",
+              "tok-2"
+            ]
+          }
+        ]
+      },
+      "throws": "SessionInvalidCsrfTokenException"
+    },
+    {
+      "id": "a-missing-token-throws",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "validateCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "throws": "SessionInvalidCsrfTokenException"
+    },
+    {
+      "id": "a-consumed-token-throws-on-the-second-check",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "validateCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "validateCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "throws": "SessionInvalidCsrfTokenException"
+    }
+  ]
+}

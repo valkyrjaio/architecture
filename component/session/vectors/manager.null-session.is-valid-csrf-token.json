@@ -1,0 +1,33 @@
+{
+  "operation": "session.manager.null-session.is-valid-csrf-token",
+  "returns": "list, one result per step",
+  "cases": [
+    {
+      "id": "the-null-session-rejects-a-token-after-set",
+      "input": {
+        "sessionId": "abc123",
+        "sessionName": "app",
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          },
+          {
+            "call": "isValidCsrfToken",
+            "args": [
+              "checkout",
+              "tok-1"
+            ]
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false
+      ]
+    }
+  ]
+}
