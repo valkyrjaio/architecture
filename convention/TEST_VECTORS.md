@@ -362,14 +362,16 @@ A parity test in the port's own suite reads the manifest and applies these rules
 | A declared component, and no test consumes an operation | Failure                        |
 | A component that is not declared, and a case fails      | A gap, reported and not failed |
 | A declared adapter, and a case of its files fails       | Failure                        |
-| An adapter that is not declared                         | No test runs its files         |
+| An adapter that is not declared, under any component    | No test runs its files         |
 
 The rule "no test consumes an operation" counts the files with no `adapter` key,
 and the files of each adapter that the port declares. A port with no Twig view
-therefore declares `view` without a Twig consumer. The adapter rows apply only
-under a declared component. The manifest can also declare an adapter of a
+therefore declares `view` without a Twig consumer.
+
+The failure row for an adapter applies only under a declared component. The manifest can also declare an adapter of a
 component that it does not declare. The files of that adapter run, and a failing
-case is a gap.
+case is a gap. The files of an adapter that the manifest does not declare never
+run.
 
 A port declares a component only when the port passes every vector for it.
 There is no partial component, and no case is skipped. An adapter is the one
