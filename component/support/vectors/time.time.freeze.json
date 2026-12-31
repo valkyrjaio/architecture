@@ -1,0 +1,92 @@
+{
+  "operation": "support.time.time.freeze",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "freeze-returns-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              1760000000
+            ]
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "a-second-freeze-replaces-the-first-instant",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              1760000000
+            ]
+          },
+          {
+            "call": "freeze",
+            "args": [
+              1760003600
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        null,
+        1760003600,
+        null
+      ]
+    },
+    {
+      "id": "freeze-places-the-clock-in-the-past",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              1760003600
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "freeze",
+            "args": [
+              1760000000
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        1760003600,
+        null,
+        1760000000,
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "operation": "support.time.time.unfreeze",
+  "returns": {
+    "readsHost": "bool — the test reads the host wall clock before and after one get() call that follows the steps, in the unit of the clock, and reports whether get() lies between the two readings"
+  },
+  "cases": [
+    {
+      "id": "an-unfrozen-clock-reads-the-host-wall-clock",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              5
+            ]
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": {
+        "readsHost": true
+      }
+    },
+    {
+      "id": "a-clock-that-was-never-frozen-reads-the-host-wall-clock",
+      "input": {
+        "steps": [
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": {
+        "readsHost": true
+      }
+    },
+    {
+      "id": "unfreeze-on-an-unfrozen-clock-changes-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "unfreeze"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": {
+        "readsHost": true
+      }
+    }
+  ]
+}

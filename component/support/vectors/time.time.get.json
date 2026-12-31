@@ -1,0 +1,86 @@
+{
+  "operation": "support.time.time.get",
+  "returns": "number — the instant in the unit of the clock",
+  "cases": [
+    {
+      "id": "a-frozen-clock-returns-the-frozen-instant",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              1760000000
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        1760000000,
+        null
+      ]
+    },
+    {
+      "id": "a-frozen-clock-returns-the-same-instant-on-every-read",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              1760000000
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        1760000000,
+        1760000000,
+        1760000000,
+        null
+      ]
+    },
+    {
+      "id": "a-clock-frozen-at-the-epoch-returns-zero",
+      "input": {
+        "steps": [
+          {
+            "call": "freeze",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "get"
+          },
+          {
+            "call": "unfreeze"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        0,
+        null
+      ]
+    }
+  ]
+}

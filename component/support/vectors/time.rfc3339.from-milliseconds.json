@@ -1,0 +1,46 @@
+{
+  "operation": "support.time.rfc3339.from-milliseconds",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-epoch-renders-with-three-fraction-digits",
+      "input": 0,
+      "expect": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "an-instant-on-a-whole-second-renders-zero-milliseconds",
+      "input": 1768569598000,
+      "expect": "2026-01-16T13:19:58.000Z"
+    },
+    {
+      "id": "a-millisecond-value-below-ten-is-padded-to-three-digits",
+      "input": 1768569598007,
+      "expect": "2026-01-16T13:19:58.007Z"
+    },
+    {
+      "id": "the-last-millisecond-of-a-second-stays-in-that-second",
+      "input": 999,
+      "expect": "1970-01-01T00:00:00.999Z"
+    },
+    {
+      "id": "one-thousand-milliseconds-is-the-next-second",
+      "input": 1000,
+      "expect": "1970-01-01T00:00:01.000Z"
+    },
+    {
+      "id": "a-leap-day-renders",
+      "input": 951782400000,
+      "expect": "2000-02-29T00:00:00.000Z"
+    },
+    {
+      "id": "the-last-instant-of-year-9999-renders",
+      "input": 253402300799999,
+      "expect": "9999-12-31T23:59:59.999Z"
+    },
+    {
+      "id": "an-instant-in-year-10000-fails-because-rfc-3339-has-a-four-digit-year",
+      "input": 253402300800000,
+      "fails": true
+    }
+  ]
+}
