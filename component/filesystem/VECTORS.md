@@ -106,7 +106,6 @@ Each step gives one result in `expect`:
 - **A `mimetype` result** is the media type only. The test removes each
   parameter (the text from the first `;`), removes the spaces around the
   result, and writes the result in lowercase.
-- **A `metadata` result** is a map, as the adapter gives it.
 
 ### A timestamp after a write
 
@@ -131,4 +130,6 @@ argument takes the default of the config.
 
 The README states some defaults as "nothing". A string property with the
 default "nothing" is the empty string `""`. A map property with the default
-"nothing" is the empty map `{}`.
+"nothing" is the empty map `{}`. The README states the default of
+`s3Version` as "the latest". That default is the string `latest`, which is the
+value the S3 client reads.
