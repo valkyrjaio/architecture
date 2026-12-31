@@ -116,6 +116,8 @@ stable and backwards-compatible.
 
 ```yaml
 # .golangci.yml — recommended baseline
+version: "2"
+
 linters:
   enable:
     - staticcheck
@@ -123,11 +125,8 @@ linters:
     - errcheck
     - gosec
     - revive
-    - go-cleanarch
     - unused
     - misspell
-    - gofmt
-    - goimports
     - funlen
     - cyclop
   settings:
@@ -137,6 +136,11 @@ linters:
       ignore-comments: true
     cyclop:
       max-complexity: 10
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
 ```
 
 ---
@@ -165,8 +169,10 @@ type correctness. Both are required.
 ```toml
 # pyproject.toml — recommended baseline
 [tool.ruff]
-select = ["E", "F", "I", "N", "B", "S", "UP", "RUF", "PLR0915", "C901"]
 line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "B", "S", "UP", "RUF", "PLR0915", "C901"]
 
 [tool.ruff.lint.pylint]
 max-statements = 25

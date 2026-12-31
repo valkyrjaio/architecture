@@ -235,14 +235,14 @@ Five of these tools need care:
 
 ## The form in each port
 
-| Port       | Overridable step               | Closed method           | Overridable static step           |
-| ---------- | ------------------------------ | ----------------------- | --------------------------------- |
-| PHP        | `protected`                    | `private`               | `static`, called with `static::`  |
-| Java       | `protected`                    | `private`               | —                                 |
-| Go         | a method of the steps contract | an unexported method    | —                                 |
-| Python     | one leading underscore         | two leading underscores | `@classmethod`, called with `cls` |
-| TypeScript | `protected`                    | `private`               | `static`, called with `this`      |
-| Kotlin     | `protected open`               | no `open`, or `private` | —                                 |
+| Port       | Overridable step               | Closed method                             | Overridable static step           |
+| ---------- | ------------------------------ | ----------------------------------------- | --------------------------------- |
+| PHP        | `protected`                    | `private`                                 | `static`, called with `static::`  |
+| Java       | `protected`                    | `private`                                 | —                                 |
+| Go         | a method of the steps contract | an unexported method                      | —                                 |
+| Python     | one leading underscore         | two leading underscores                   | `@classmethod`, called with `cls` |
+| TypeScript | `protected`                    | `private`                                 | `static`, called with `this`      |
+| Kotlin     | `protected open`               | no `open`, `final override`, or `private` | —                                 |
 
 ### Java
 
