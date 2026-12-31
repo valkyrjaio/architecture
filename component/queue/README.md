@@ -393,8 +393,8 @@ class RejectStaleJobMiddleware implements JobReceivedMiddlewareContract {
 thing it received or an outcome, and an outcome skips every remaining stage
 before `SettlingResult`.
 
-`SettlingResult` is the last place the outcome changes, because the entry
-settles it next. `ResultSettled` runs after the settlement, so it holds work the
+`SettlingResult` is the last place the outcome changes, because the job
+handler settles it next. `ResultSettled` runs after the settlement, so it holds work the
 processor never waits for.
 
 ### Scheduling middleware
@@ -618,6 +618,7 @@ class QueueServerServiceProvider implements ServiceProviderContract {
             throwableCaughtHandler: container.getSingleton(ThrowableCaughtHandlerContract),
             settlingResultHandler: container.getSingleton(SettlingResultHandlerContract),
             resultSettledHandler: container.getSingleton(ResultSettledHandlerContract),
+            resultSettler: container.getSingleton(ResultSettlerContract),
         ))
     }
 }
@@ -628,8 +629,25 @@ handler is a singleton, so the middleware a route appends at a stage reaches the
 handler that runs it. Two instances means that middleware never runs, and
 nothing reports it.
 
-The job handler declares `run` as the entry point a consumer calls, and `handle`
-as the method that produces the outcome from the first five stages. `run`
-calls `settle` itself. An entry that calls `handle` instead calls `settle` with
-the result, settles the result that `settle` returns, then passes that same
-result to `terminate`.
+The job handler declares `run` as the entry point a consumer calls. `run` calls
+`handle`, `settle` and `terminate` in order. `settle` settles the result with the
+processor through `ResultSettlerContract`.
+
+**The entry binds the settler.** The component binds none, because only the entry
+knows how its processor takes a settlement. The entry binds one in the container of
+the job, then calls `run`.
+
+```text
+child.setSingleton(ResultSettlerContract, new ProcessorResultSettler(processorClient))
+
+child.getSingleton(JobHandlerContract).run(job)
+```
+
+An entry that caps the retries changes the result between two steps, so it calls
+the steps itself. Warning: pass the result that `settle` returns to `terminate`.
+
+```text
+result = handler.settle(job, capRetries(job, handler.handle(job)))
+
+handler.terminate(job, result)
+```

@@ -52,20 +52,41 @@ requestHandler = container.getSingleton(RequestHandlerContract)
 requestHandler.run(request)
 ```
 
-| Method   | Does                                                                |
-| -------- | ------------------------------------------------------------------- |
-| `run`    | runs every stage, and sends the response                            |
-| `handle` | produces the response from the first five stages, and sends nothing |
+| Method      | Does                                                                |
+| ----------- | ------------------------------------------------------------------- |
+| `run`       | calls `handle`, `send` and `terminate` in order                     |
+| `handle`    | produces the response from the first five stages, and sends nothing |
+| `send`      | runs stage 6, and sends the response that stage 6 returned          |
+| `terminate` | runs stage 7                                                        |
 
 An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
 ([Http Application](application/README.md#pointing-a-runtime-at-an-entry-point)).
 
-Warning: `handle` stops after stage 5. A caller that takes `handle` passes the
-response to `send`, which runs stage 6 and sends the response that stage 6
-returns. Then the caller **passes the response that `send` returns** to
-`terminate`. A caller that terminates with the response it already held gives
-stage 7 a response that was never sent. Call `run` everywhere else.
+`send` writes through `ResponseSenderContract`. The default writes to the
+runtime's own response output. A server that has its own response object binds its
+own sender in the child container of the request.
+
+```text
+class ServerResponseSender implements ResponseSenderContract {
+
+    constructor(serverResponse) {}
+
+    send(request, response) {
+        this.serverResponse.setStatus(response.getStatusCode())
+        this.serverResponse.setHeaders(response.getHeaders())
+        this.serverResponse.end(response.getBody().getContents())
+    }
+}
+
+child.setSingleton(ResponseSenderContract, new ServerResponseSender(serverResponse))
+
+child.getSingleton(RequestHandlerContract).run(request)
+```
+
+Warning: a caller that calls the steps itself **passes the response that `send`
+returns** to `terminate`. Stage 6 can replace the response that `handle` returned.
+Call `run` everywhere else.
 
 ## Declaring routes
 
@@ -1190,7 +1211,7 @@ offers.
 | `Message`       | the response factory                                                                                                                       |
 | `Routing`       | the router, the collection, the matcher, the collector, the processor, the url builder, the routing response factory, and the routing data |
 | `Middleware`    | one stage handler per stage, each holding the config's middleware for that stage                                                           |
-| `Server`        | the server config, the request handler, and each middleware the component ships                                                            |
+| `Server`        | the server config, the request handler, the default response sender, and each middleware the component ships                               |
 | `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                         |
 
 ```text
@@ -1200,6 +1221,7 @@ class HttpServerServiceProvider implements ServiceProviderContract {
         return {
             HttpServerConfigContract: [self, "publishConfig"],
             RequestHandlerContract: [self, "publishRequestHandler"],
+            ResponseSenderContract: [self, "publishResponseSender"],
             CacheResponseMiddleware: [self, "publishCacheResponseMiddleware"],
             // ...one publisher per middleware the component ships
         }
@@ -1215,16 +1237,15 @@ class HttpServerServiceProvider implements ServiceProviderContract {
             throwableCaughtHandler: container.getSingleton(ThrowableCaughtHandlerContract),
             sendingResponseHandler: container.getSingleton(SendingResponseHandlerContract),
             responseSentHandler: container.getSingleton(ResponseSentHandlerContract),
+            responseSender: container.getSingleton(ResponseSenderContract),
             debug: app.getDebugMode(),
         ))
     }
 }
 ```
 
-The **request handler** owns the pipeline. It declares `run` as the entry point
-a runtime calls, and `handle` as the method that produces the response from the
-first five stages. `send` runs stage 6 and sends the response that stage 6
-returns, and `terminate` runs stage 7 after the response is sent.
+The **request handler** owns the pipeline. [Pointing a runtime at the
+component](#pointing-a-runtime-at-the-component) lists its methods.
 
 A stage handler holds the middleware scheduled at its stage, and `add` is what
 registers one. The middleware provider reads the config and adds each class as

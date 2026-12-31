@@ -435,8 +435,9 @@ parses a string.
 
 The **request handler** owns the pipeline. It declares `run` as the entry point a
 runtime calls, and `handle` as the method that produces the response from the
-first five stages. The terminal methods and the stage dispatch are in
-[`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
+first five stages. The other steps, and the contract that a server adapter
+implements to send the response, are in
+[`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-server-handler).
 
 The handler sets the matched route on the container before it calls the route's
 handler, so a route is reachable from the container as well as from the handler's

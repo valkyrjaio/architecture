@@ -184,8 +184,13 @@ cancellation too. Read the cancellation after the loop to tell the two apart.
 call, so a streaming call does not multiply the pipeline.
 
 A streaming response reaches the wire through an **outbound stream**, which the
-adapter owns. The stream sends the headers, then each message, and it closes
-with the terminal response.
+adapter owns. The first `send` opens the stream: `SendingResponse` runs over a
+successful response with no messages, and the stream sends the metadata of what
+the stage returned. Then the stream sends each message. The stream closes with the
+response that the handler returned.
+
+Warning: `SendingResponse` never sees the final status of a streaming call. The
+headers are already sent when the handler returns that status.
 
 **An outbound write respects backpressure.** A send does not hand the transport
 more than it can take, and honoring that is the adapter's obligation, because
@@ -474,6 +479,7 @@ class GrpcServerServiceProvider implements ServiceProviderContract {
             throwableCaughtHandler: container.getSingleton(ThrowableCaughtHandlerContract),
             sendingResponseHandler: container.getSingleton(SendingResponseHandlerContract),
             responseSentHandler: container.getSingleton(ResponseSentHandlerContract),
+            responseSender: container.getSingleton(ServiceResponseSenderContract),
         ))
     }
 }
@@ -484,11 +490,19 @@ handler is a singleton, so the middleware a method appends at a stage reaches th
 handler that runs it. Two instances means that middleware never runs, and
 nothing reports it.
 
-The service handler declares `run` as the entry point an adapter calls, and
-`handle` as the method that produces the response from the first five stages.
-`run` calls `send` itself. Under the buffered model, an adapter that calls
-`handle` instead calls `send` with the response, writes the response that `send`
-returns, then passes that same response to `terminate`.
+The service handler declares `run` as the entry point an adapter calls. `run`
+calls `handle`, `send` and `terminate` in order. `send` writes the response through
+`ServiceResponseSenderContract`.
+
+**The adapter binds the sender.** The component binds none, because only the
+adapter knows the gRPC library. The adapter binds one in the child container of
+each call, then calls `run`.
+
+```text
+child.setSingleton(ServiceResponseSenderContract, new LibraryResponseSender(libraryCall))
+
+child.getSingleton(ServiceHandlerContract).run(call)
+```
 
 Warning: a port that invokes the handler reflectively **rethrows the handler's
 own throwable**. A reflective call wraps whatever the target threw, so

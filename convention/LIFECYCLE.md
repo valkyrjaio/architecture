@@ -184,23 +184,91 @@ path behave identically ([`DATA_CACHE.md`](DATA_CACHE.md)).
 ## The server handler
 
 Each protocol has one class that owns the pipeline, named for the unit of work it
-takes: `RequestHandler`, `ServiceHandler`, `JobHandler`, `InputHandler`. Each
-declares `run` as the entry point a runtime calls, and `handle` as the method
-that produces the outcome from stages 1 to 5.
+takes: `RequestHandler`, `ServiceHandler`, `JobHandler`, `InputHandler`. Every
+server handler contract declares the same three steps, and `run`, which calls the
+three in order.
 
-**A server handler names its terminal methods for what the handler does.** The
-stage names belong to the middleware and to the stage handlers. A server
-handler method can run a stage, as `Router::dispatch` runs the routing stages.
-The method still takes the name of its own work. So `RequestHandler`
-and `ServiceHandler` declare `send` and `terminate`, `JobHandler` declares
-`settle` and `terminate`, and `InputHandler` declares `exit`.
+| Step    | Http        | Grpc        | Queue       | Cli      | Does                                             |
+| ------- | ----------- | ----------- | ----------- | -------- | ------------------------------------------------ |
+| produce | `handle`    | `handle`    | `handle`    | `handle` | runs stages 1 to 5, and returns the outcome      |
+| deliver | `send`      | `send`      | `settle`    | `write`  | runs stage 6, and delivers what stage 6 returned |
+| finish  | `terminate` | `terminate` | `terminate` | `exit`   | runs stage 7                                     |
 
-**Each terminal method runs one stage, and the stage is the same in every
-protocol.** `send` and `settle` run stage 6, set the outcome that stage 6
-returns in the container, and return that outcome. `terminate` and `exit` run
-stage 7. A caller that takes `handle` instead of `run` passes the outcome of
-`handle` to `send` or `settle`, then passes the outcome they return to
-`terminate`. The caller never runs stage 6 itself.
+`handle` and `run` take the unit of work. The other two steps take the unit of
+work and the outcome. The deliver step returns the outcome that it delivered, and
+the finish step takes that outcome. `run` returns nothing.
+
+**A server handler names a step for the work of the step.** The stage names belong
+to the middleware and to the stage handlers. A step can run a stage, as
+`Router::dispatch` runs the routing stages, and the step keeps its own name.
+
+**Cli delivers without a stage**, because Cli has no stage 6. `write` writes the
+messages that the command did not write.
+
+**The finish step runs after a failed delivery.** `run` calls `terminate`, and the
+throwable then leaves `run`. Cli reports the throwable, calls `exit`, and ends the
+process with the error code.
+
+**Debug mode is the one exception to the stages that always run.** With debug mode
+on, `handle` can rethrow a throwable instead of building an outcome from it. No
+outcome exists, so no later step runs.
+
+**An entry that must change the outcome calls the steps itself.** The entry calls
+`handle`, changes the outcome, and passes the outcome to the deliver step. A queue
+that caps its retries is one example. Every other entry calls `run`.
+
+Warning: pass the outcome that the deliver step returns to the finish step. Stage 6
+can replace the outcome, so the outcome that `handle` returned can be one that
+nobody received.
+
+### The delivery contract
+
+A server handler does not know its runtime, and a server adapter does not know the
+handler. One **delivery contract** for each protocol joins the two.
+
+| Protocol | Contract                        | Method                    | Default                                     |
+| -------- | ------------------------------- | ------------------------- | ------------------------------------------- |
+| Http     | `ResponseSenderContract`        | `send(request, response)` | writes to the runtime's own response output |
+| Grpc     | `ServiceResponseSenderContract` | `send(call, response)`    | none                                        |
+| Queue    | `ResultSettlerContract`         | `settle(job, result)`     | none                                        |
+| Cli      | `OutputWriterContract`          | `write(input, output)`    | writes the output's messages                |
+
+**The handler takes the delivery object in its constructor.** No server handler
+method takes one, and no method takes a runtime's own type.
+
+```text
+class RequestHandler implements RequestHandlerContract {
+
+    constructor(..., responseSender) {}
+
+    send(request, response) {
+        response = this.sendingResponseHandler.sendingResponse(request, response)
+
+        this.container.setSingleton(ResponseContract, response)
+        this.responseSender.send(request, response)
+
+        return response
+    }
+}
+```
+
+**An adapter binds its own delivery object for each unit of work.** The adapter
+binds the object in the child container, then resolves the handler from that child
+container and calls `run`.
+
+```text
+child.setSingleton(ResponseSenderContract, new ServerResponseSender(serverResponse))
+
+child.getSingleton(RequestHandlerContract).run(request)
+```
+
+Warning: never resolve a server handler from the parent container of a persistent
+runtime. A child reuses an instance that the parent built. Every unit of work then
+delivers through the parent's object.
+
+**A protocol with no default binds none.** Resolving the handler then fails, which
+is better than an outcome that nobody receives. Http has no default in a port whose
+runtime passes a response object with each request.
 
 Warning: a port that still carries a different name for one of these is behind
 this document, not an exception to it.

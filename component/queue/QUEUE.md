@@ -286,7 +286,9 @@ is required, and a persistent runtime gets its own entry.
 
 **Per-processor logic is never duplicated per runtime.** A runtime entry is thin
 plumbing that composes two reusable pieces: one that maps an arrival into a job,
-and one that settles an outcome back. So the count is the runtimes plus the
+and one that settles an outcome back. The second one implements
+`ResultSettlerContract`, and the job handler calls it
+([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)). So the count is the runtimes plus the
 processors, never the runtimes multiplied by the processors.
 
 The mapping for a sent job takes the framework's **own** normalized request type,

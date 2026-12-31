@@ -244,6 +244,14 @@ more would deadlock.
 **Middleware runs once per call, not once per message.** A stage is about the call,
 so a streaming call does not multiply the pipeline.
 
+**The first message opens the stream.** The service handler runs stage 6 at that
+moment, over a successful response that holds no messages. The outbound stream then
+sends the metadata of the response that stage 6 returned. The handler's `send` step
+runs one time, after `handle` returns, and it closes the stream with the final
+status and the trailing metadata. A call that sent no message opens and closes in
+that step. So stage 6 runs one time for each call, before anything is on the wire,
+and stage 7 runs after the stream closes.
+
 **Outbound writes respect backpressure.** A send does not hand the transport more
 than it can take. Honoring that is the adapter's obligation for both call shapes,
 because only the adapter knows the transport's writability.
@@ -288,9 +296,10 @@ framework's own types, and writing the framework's response back out.
 An adapter names a gRPC library, so it is the one piece that cannot live in the
 component. An application supplies one, or installs a package that does.
 
-The write happens **between** stage 6 and stage 7, which is what makes those two
-stages meaningful: stage 6 can still change the response, and stage 7 runs after
-it is on the wire.
+The adapter writes through `ServiceResponseSenderContract`, which it binds for each
+call. The service handler calls that sender **between** stage 6 and stage 7. So stage
+6 can still change the response, and stage 7 runs after the response is on the wire
+([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)).
 
 ---
 
