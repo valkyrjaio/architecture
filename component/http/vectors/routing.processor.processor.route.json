@@ -2,7 +2,8 @@
   "operation": "http.routing.processor.processor.route",
   "returns": {
     "path": "string",
-    "dynamic": "boolean (the result is a dynamic route)"
+    "dynamic": "boolean (the result is a dynamic route)",
+    "hasRegex": "boolean|null (getRegex() is not empty; null for a static route)"
   },
   "cases": [
     {
@@ -13,7 +14,8 @@
       },
       "expect": {
         "path": "/",
-        "dynamic": false
+        "dynamic": false,
+        "hasRegex": null
       }
     },
     {
@@ -24,7 +26,8 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false
+        "dynamic": false,
+        "hasRegex": null
       }
     },
     {
@@ -35,7 +38,8 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false
+        "dynamic": false,
+        "hasRegex": null
       }
     },
     {
@@ -46,7 +50,8 @@
       },
       "expect": {
         "path": "/some/path",
-        "dynamic": false
+        "dynamic": false,
+        "hasRegex": null
       }
     },
     {
@@ -57,7 +62,44 @@
       },
       "expect": {
         "path": "/{notDynamic}",
-        "dynamic": false
+        "dynamic": false,
+        "hasRegex": null
+      }
+    },
+    {
+      "id": "a-dynamic-route-with-a-placeholder-gets-a-pattern",
+      "input": {
+        "path": "/user/{id}",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "path": "/user/{id}",
+        "dynamic": true,
+        "hasRegex": true
+      }
+    },
+    {
+      "id": "a-dynamic-route-without-a-placeholder-gets-no-pattern",
+      "input": {
+        "path": "/static/path",
+        "name": "p",
+        "parameters": [
+          {
+            "name": "id",
+            "regex": "NUM"
+          }
+        ]
+      },
+      "expect": {
+        "path": "/static/path",
+        "dynamic": true,
+        "hasRegex": false
       }
     },
     {
@@ -74,7 +116,8 @@
       },
       "expect": {
         "path": "/user/{id}",
-        "dynamic": true
+        "dynamic": true,
+        "hasRegex": true
       }
     },
     {
