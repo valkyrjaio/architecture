@@ -167,9 +167,9 @@ Then:
    for every rule that has a code shape (see §8).
 4. **Every source file carries the license header** (see §5).
 5. **Target the right branch** (see §7) — a bug fix to existing code goes to the
-   lowest affected `??.x`, and everything else goes to `master`. A correction to
-   an existing document counts as a bug fix. A port with no supported version
-   line, and the `.github` repository, are the exceptions.
+   lowest affected `??.x` that the port supports, and everything else goes to
+   `master`. A correction to an existing document counts as a bug fix. The
+   `.github` repository is the exception.
 6. **Run the full CI gate** for the language you touched before considering the
    work done — exact commands are in your language's Layer-2 guide.
 7. **One branch and one PR per change.** Create a new branch off the correct
@@ -756,17 +756,18 @@ New work goes to `master`, and the next year's `??.x` branch is cut from it. A
 `??.x` branch takes only bug fixes to existing code. A correction to an existing
 document counts as a bug fix.
 
-Fix a bug on the lowest affected `??.x` branch, and open one pull request for it.
-The cherry-pick workflow copies the merged fix to every higher supported branch
-and to `master`. A pick that conflicts opens a pull request of its own, and a
-person resolves it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
+Fix a bug on the lowest affected `??.x` branch that the port supports, and open one
+pull request for it. The cherry-pick workflow copies the merged fix to every higher
+supported branch and to `master`. A pick that conflicts opens a pull request of its
+own, and a person resolves it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
 
-A port with no supported version line takes a bug fix on `master`. Version 26 is
-supported in PHP only, so a fix in any other port targets `master`. See
-[`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md).
+Fix a bug on `master` when the port supports no affected `??.x` branch.
+[`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each
+port supports. A repository that is not a port, such as this one, uses the version
+lines that at least one port supports.
 
-The `.github` repository is the exception. Its current-year `??.x` branch takes
-new work too, because every repository pins a release cut from that branch.
+The `.github` repository is the exception. Its latest `??.x` branch takes new work
+too, because every repository pins a release cut from that branch.
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
@@ -789,14 +790,14 @@ they frequently do.
 The `prefix` and the PR's base branch are both set by the change type, except
 that every change in the `.github` repository targets its `??.x` branch:
 
-| Change type     | Target (base) branch                                                    | Branch prefix  |
-| --------------- | ----------------------------------------------------------------------- | -------------- |
-| Bug fix         | Lowest major affected `??.x` that the port supports, otherwise `master` | `fix/`         |
-| Improvement     | `master`                                                                | `improvement/` |
-| New feature     | `master`                                                                | `feature/`     |
-| Deprecation     | `master`                                                                | `deprecation/` |
-| Breaking change | `master` (unless a bug fix — open issue first)                          | `breaking/`    |
-| Documentation   | Lowest affected `??.x` for a correction, otherwise `master`             | `docs/`        |
+| Change type     | Target (base) branch                                              | Branch prefix  |
+| --------------- | ----------------------------------------------------------------- | -------------- |
+| Bug fix         | Lowest affected `??.x` that the port supports, otherwise `master` | `fix/`         |
+| Improvement     | `master`                                                          | `improvement/` |
+| New feature     | `master`                                                          | `feature/`     |
+| Deprecation     | `master`                                                          | `deprecation/` |
+| Breaking change | `master` (unless a bug fix — open issue first)                    | `breaking/`    |
+| Documentation   | The bug fix target for a correction, otherwise `master`           | `docs/`        |
 
 ### Contracts land first
 

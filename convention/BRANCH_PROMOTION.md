@@ -9,9 +9,9 @@ the work.
 
 ## 1. The problem
 
-A fix merges to the lowest affected `??.x` branch (see
+A fix merges to the lowest affected `??.x` branch that the port supports (see
 [`AGENTS.md`](../AGENTS.md) §7). Every higher branch and `master` need the same
-fix. A person who must remember each pick forgets one sooner or later, and a
+fix. A fix that merges to `master` needs no pick. A person who must remember each pick forgets one sooner or later, and a
 higher branch then falls behind. The risk grows with each open version branch.
 
 `rebase-to-master` cannot carry the fix either. The workflow force-pushes
