@@ -22,9 +22,14 @@ command that lists the HTTP routes needs Cli and Http, so a bridge holds the com
 bridge.** Neither one imports a class of the bridge, and neither one registers the
 bridge by default. So an application that uses Cli alone needs nothing from Http.
 
-Proposed, for the user to confirm: **an adapter behind a component's own contract is not a bridge.** The adapter
-stays in the component that owns the contract, such as a session store that keeps
-its data in Cache.
+Code that uses a second component is not always a bridge. Two kinds stay in their
+component:
+
+- **An entry that a protocol needs to work.** `Queue/Application/Entry/PushApp`
+  receives its jobs over Http, and it stays in Queue. It is a default entry of the
+  protocol, and it works with several processors.
+- **An adapter behind a component's own contract**, such as a session store that keeps
+  its data in Cache. The adapter stays in the component that owns the contract.
 
 ---
 
