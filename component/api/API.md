@@ -41,18 +41,17 @@ no response: it produces the envelope, or a response carrying it, through
 Every response carries the same top-level parts, and a part that has nothing to
 say is present and empty rather than absent:
 
-| Part            | Holds                                             |
-| --------------- | ------------------------------------------------- |
-| the data        | what the endpoint returned                        |
-| the message     | one human-readable sentence about the outcome     |
-| the errors      | what went wrong, where something did              |
-| the warnings    | what the client should notice but need not act on |
-| the status      | the outcome, as a value a client branches on      |
-| the status code | the protocol's own status                         |
+| Part            | Name         | Holds                                             |
+| --------------- | ------------ | ------------------------------------------------- |
+| the data        | `data`       | what the endpoint returned                        |
+| the message     | `message`    | one human-readable sentence about the outcome     |
+| the errors      | `errors`     | what went wrong, where something did              |
+| the warnings    | `warnings`   | what the client should notice but need not act on |
+| the status      | `status`     | the outcome, as a value a client branches on      |
+| the status code | `statusCode` | the protocol's own status                         |
 
-**The envelope is JSON in every port.** The same endpoint gives the same members
-with the same names, in every language. A port writes the parts in the order of the
-table above.
+**The envelope is JSON in every port.** A port writes the parts with the names and in
+the order of the table above.
 
 **Empty is not absent**, the same rule the Queue envelope states
 ([`QUEUE.md`](../queue/QUEUE.md)). A client that can rely on every part being present
