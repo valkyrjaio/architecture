@@ -212,8 +212,8 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
 - [ ] The module's `Application` subcomponent: the application contract, the component provider contract,
       the application, the child application, the component provider and the config.
-- [ ] Single-shot + worker-base application entry in `Application/Entry/`, each constructing the module's
-      own application.
+- [ ] The protocol base in `Application/Entry/Abstract/`, which constructs the module's own application,
+      and the single-shot entry and the worker base that extend it.
 - [ ] Adapter(s) in separate entry module(s).
 - [ ] Tests mirroring the source tree at 100% coverage, including end-to-end wiring.
 

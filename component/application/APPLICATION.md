@@ -502,9 +502,14 @@ one.
 | Python     | an abstract base class subclasses the shared `ApplicationContract`; the class subclasses the shared one | `isinstance`                        | a module alias                |
 
 **Go composes.** Go has one shared application struct, which every protocol
-application embeds. Each protocol's `App` entry wraps the shared struct in its
-own protocol struct before the boot binds it. The shared boot is typed by the
-shared contract, and the protocol reader sits on the protocol contract only.
+application embeds. The construction step of each protocol wraps the shared struct
+in its own protocol struct before the boot binds it. The shared boot is typed by
+the shared contract, and the protocol reader sits on the protocol contract only.
+
+**Go has no abstract segment.** So the default entry and the protocol's
+`Entry/Abstract/App` are in one Go package, and they cannot both be `App`. Go
+spells the abstract one as the unexported struct `app`, and `App` and `WorkerApp`
+embed it.
 
 **TypeScript has no interface at run time.** A TypeScript type guard checks the
 protocol getter on the provider, so a provider implements a protocol contract by
@@ -522,6 +527,7 @@ The build tool makes the same test as each port's run time
 | which protocol `Application` subcomponents exist   | a port declares one for each protocol it has                                  |
 | how a protocol application shares the shared logic | a port inherits from the abstract application, or composes it as a field (Go) |
 | how a provider's protocol is checked               | a nominal port checks the contract; a structural port checks the getter       |
+| how a protocol's `Entry/Abstract/App` is spelled   | a port with no abstract segment uses an unexported type (Go)                  |
 | how a shared class of the same name is qualified   | each language has its own way to name two classes that share a name           |
 | how a path is resolved                             | each language names its own path separator and root                           |
 
