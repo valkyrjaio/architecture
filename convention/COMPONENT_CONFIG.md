@@ -30,8 +30,8 @@ These rules govern a component's own config and its adapter configs. They do
 not reach an application config, which
 [`ADDING_A_MODULE.md`](ADDING_A_MODULE.md) covers. `HttpConfigContract`,
 `CliConfigContract` and `QueueConfigContract` are application configs. Each one
-lives in the `Application\Data\` segment of its protocol, and the protocol's
-`App` entry binds it.
+lives in the `Application\Data\` segment of its protocol, and the protocol's boot
+binds it.
 
 `Valkyrja\Cli\Http\Data\Contract\CliHttpConfigContract` is not an application
 config. It configures Cli's `Http` subcomponent, so these rules govern it. Its
