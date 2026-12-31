@@ -16,6 +16,7 @@
         "arguments": [
           {
             "name": "namespace",
+            "description": "The namespace argument",
             "arguments": []
           }
         ],
@@ -29,6 +30,7 @@
         "arguments": [
           {
             "name": "namespace",
+            "description": "The namespace argument",
             "arguments": ["db:"]
           }
         ],
@@ -42,6 +44,7 @@
         "arguments": [
           {
             "name": "namespace",
+            "description": "The namespace argument",
             "arguments": [""]
           }
         ],

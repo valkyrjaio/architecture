@@ -8,10 +8,12 @@
         "arguments": [
           {
             "name": "a",
+            "description": "The a argument",
             "arguments": []
           },
           {
             "name": "b",
+            "description": "The b argument",
             "arguments": []
           }
         ],

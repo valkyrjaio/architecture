@@ -29,7 +29,8 @@
       "input": {
         "routes": [
           {
-            "name": "list"
+            "name": "list",
+            "description": "The list command"
           }
         ],
         "input": {
@@ -49,7 +50,8 @@
       "input": {
         "routes": [
           {
-            "name": "test-command"
+            "name": "test-command",
+            "description": "The test-command command"
           }
         ],
         "input": {
@@ -70,7 +72,8 @@
       "input": {
         "routes": [
           {
-            "name": "list"
+            "name": "list",
+            "description": "The list command"
           }
         ],
         "input": {
@@ -89,7 +92,8 @@
       "input": {
         "routes": [
           {
-            "name": "list"
+            "name": "list",
+            "description": "The list command"
           }
         ],
         "input": {
@@ -109,12 +113,15 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
-                "name": "arg1"
+                "name": "arg1",
+                "description": "The arg1 argument"
               },
               {
                 "name": "argArray",
+                "description": "The argArray argument",
                 "valueMode": "ARRAY"
               }
             ]
@@ -142,12 +149,15 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
-                "name": "first"
+                "name": "first",
+                "description": "The first argument"
               },
               {
-                "name": "second"
+                "name": "second",
+                "description": "The second argument"
               }
             ]
           }
@@ -174,13 +184,16 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
                 "name": "rest",
+                "description": "The rest argument",
                 "valueMode": "ARRAY"
               },
               {
-                "name": "after"
+                "name": "after",
+                "description": "The after argument"
               }
             ]
           }
@@ -207,9 +220,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
                 "name": "rest",
+                "description": "The rest argument",
                 "valueMode": "ARRAY"
               }
             ]
@@ -236,9 +251,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
-                "name": "first"
+                "name": "first",
+                "description": "The first argument"
               }
             ]
           }
@@ -264,9 +281,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "arguments": [
               {
                 "name": "required",
+                "description": "The required argument",
                 "mode": "REQUIRED"
               }
             ]
@@ -286,9 +305,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
-                "name": "option"
+                "name": "option",
+                "description": "The option option"
               }
             ]
           }
@@ -320,9 +341,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "force",
+                "description": "The force option",
                 "shortNames": ["f"]
               }
             ]
@@ -355,9 +378,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "tag",
+                "description": "The tag option",
                 "valueMode": "ARRAY"
               }
             ]
@@ -395,9 +420,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "tag",
+                "description": "The tag option",
                 "shortNames": ["t"],
                 "valueMode": "ARRAY"
               }
@@ -436,9 +463,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
-                "name": "unused"
+                "name": "unused",
+                "description": "The unused option"
               }
             ]
           }
@@ -469,7 +498,8 @@
       "input": {
         "routes": [
           {
-            "name": "test-command"
+            "name": "test-command",
+            "description": "The test-command command"
           }
         ],
         "input": {
@@ -497,9 +527,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "flag",
+                "description": "The flag option",
                 "valueMode": "NONE"
               }
             ]
@@ -525,9 +557,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "required",
+                "description": "The required option",
                 "mode": "REQUIRED"
               }
             ]
@@ -547,9 +581,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
-                "name": "single"
+                "name": "single",
+                "description": "The single option"
               }
             ]
           }
@@ -579,9 +615,11 @@
         "routes": [
           {
             "name": "test-command",
+            "description": "The test-command command",
             "options": [
               {
                 "name": "env",
+                "description": "The env option",
                 "validValues": ["dev", "prod"]
               }
             ]

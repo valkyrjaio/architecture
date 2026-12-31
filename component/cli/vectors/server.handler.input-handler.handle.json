@@ -10,7 +10,8 @@
       "input": {
         "routes": [
           {
-            "name": "run"
+            "name": "run",
+            "description": "The run command"
           }
         ],
         "input": {
@@ -28,7 +29,8 @@
       "input": {
         "routes": [
           {
-            "name": "run"
+            "name": "run",
+            "description": "The run command"
           }
         ],
         "input": {
@@ -47,9 +49,11 @@
         "routes": [
           {
             "name": "run",
+            "description": "The run command",
             "arguments": [
               {
                 "name": "required",
+                "description": "The required argument",
                 "mode": "REQUIRED"
               }
             ]
@@ -71,6 +75,7 @@
         "routes": [
           {
             "name": "boom",
+            "description": "The boom command",
             "handler": "throws"
           }
         ],
