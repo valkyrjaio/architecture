@@ -27,19 +27,24 @@ vulnerability. Upgrade an application that runs an end-of-life version.
 
 ## Release and support schedule
 
-Every language shares one version line, so every language shares these dates. A
-Valkyrja 26 release is a Valkyrja 26 release in PHP, in Java, and in every other
-port.
+Every language shares one version line. From version 27, every language also
+shares these dates.
+
+**Version 26 is supported in PHP only.** Every other port has version 26 releases,
+but that line is a preview, and the project promises no patch for it. Support for
+those ports starts with version 27.
 
 | Version | Release             | Bug Fixes Until | Security Fixes Until |
 | :------ | :------------------ | :-------------- | :------------------- |
 | 25 (*)  | December 11th, 2025 | March 31, 2026  | March 31, 2026       |
-| 26      | March 31, 2026      | Q2 2027         | Q1 2028              |
+| 26 (†)  | March 31, 2026      | Q2 2027         | Q1 2028              |
 | 27      | Q1 2027             | Q2 2028         | Q1 2029              |
 | 28      | Q1 2028             | Q2 2029         | Q1 2030              |
 
 (*) Version 25 was a pre-release line, and PHP is the only port that has one. It
 is no longer supported, because version 26 has shipped.
+
+(†) These dates apply to PHP only.
 
 ## Runtime requirements
 
