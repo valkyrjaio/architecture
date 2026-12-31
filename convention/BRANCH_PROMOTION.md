@@ -9,9 +9,9 @@ the work.
 
 ## 1. The problem
 
-A fix merges to the lowest affected `??.x` branch (see
+A fix merges to the lowest affected `??.x` branch that the port supports (see
 [`AGENTS.md`](../AGENTS.md) §7). Every higher branch and `master` need the same
-fix. A person who must remember each pick forgets one sooner or later, and a
+fix. A fix that merges to `master` needs no pick. A person who must remember each pick forgets one sooner or later, and a
 higher branch then falls behind. The risk grows with each open version branch.
 
 `rebase-to-master` cannot carry the fix either. The workflow force-pushes
@@ -19,6 +19,9 @@ higher branch then falls behind. The risk grows with each open version branch.
 its own. Its `allow_diverged` input overrides the refusal and rewrites the
 commits that `master` holds. A cherry-pick writes a new commit on the
 destination, so `master` holds commits of its own after the first promotion.
+
+Warning: never set `allow_diverged` while `master` holds new work. New work lands
+on `master` directly, and the input rewrites those commits.
 
 Promotion is therefore automatic. A person acts only when a change must stay on
 its branch, or when a pick conflicts.

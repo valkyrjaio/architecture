@@ -192,9 +192,12 @@ code, empty-suite coverage failures, task-runner env/path wiring). Don't skip it
 
 ## 4. Phase 3 — Reusable workflows in `.github`
 
-> **Base branch:** the active mainline of `.github` (and most repos) is **`NN.x`
-> (e.g. `26.x`)**, _not_ `master` — `master` is frozen/stale. Branch from and PR
-> into `NN.x`. Confirm with `git log origin/NN.x` vs `origin/master`.
+> **Base branch:** branch from `NN.x` (e.g. `26.x`) in `.github`, and open the pull
+> request into `NN.x`. Every repository pins a release cut from that branch. New
+> work in the language's own repositories targets `master`, and a bug fix there
+> targets the lowest affected `NN.x` that the port supports. Until the port
+> supports a version line, a bug fix targets `master` too. A bug fix in a `ci-*`
+> repository always targets the lowest affected `NN.x` that a repository pins.
 
 **Tool workflows** — one `_<tool>-<lang>.yml` per CI tool. Mirror a sibling.
 Every one follows the same shape:
@@ -413,9 +416,12 @@ fixtures.
   immediately before the colon, even when no branch commit carries the marker.
   Fill the PR template (Description, Types of changes, Changes — bold path —
   em dash — what changed).
-- **Branch targeting:** improvements/fixes → lowest affected `NN.x`; features →
-  `master` _in principle_, but note `master` may be frozen and `NN.x` is the live
-  line — check. Branch prefixes: `feature/`, `improvement/`, `fix/`, `docs/`.
+- **Branch targeting:** a bug fix to existing code, or a correction to an
+  existing document → lowest affected `NN.x` that the port supports; everything
+  else, and every fix in a port with no supported `NN.x` → `master`. The
+  `.github` repository takes new work on `NN.x`, and a `ci-*` repository takes
+  bug fixes there (see Phase 3). Branch prefixes:
+  `feature/`, `improvement/`, `fix/`, `docs/`.
 - **Ask before each write action** — before committing, before pushing, before
   opening a PR (creating a branch needs no prompt).
 - **Template workflow-ref pinning is automatic.** Pin the template's `_*-<lang>.yml`
