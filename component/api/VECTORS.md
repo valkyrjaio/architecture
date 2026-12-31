@@ -57,7 +57,7 @@ carries no status code.
 ```
 
 The test raises the throwable in the test source file. `debug` in the input is the debug mode that
-the test gives the manager. An absent `debug` is `false`.
+the test gives the manager.
 
 ## Leak checks
 

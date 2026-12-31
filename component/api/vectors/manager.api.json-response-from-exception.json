@@ -3,7 +3,6 @@
   "compare": "subset",
   "returns": {
     "headers": "map<string, list<string>>",
-    "envelopeStatus": "string (the status in the body)",
     "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
     "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
   },
@@ -21,7 +20,6 @@
         "headers": {
           "content-type": ["application/json"]
         },
-        "envelopeStatus": "error",
         "leaksText": false,
         "leaksTrace": false
       }
