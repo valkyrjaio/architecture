@@ -48,8 +48,8 @@ is no longer supported, because version 26 has shipped.
 
 ## Runtime requirements
 
-Each port names the runtime versions that it supports. The runtime is the only
-column that differs between the ports.
+Each port names the runtime versions that it supports. From version 27, the
+runtime is the only column that differs between the ports.
 
 A runtime in the version 26 row is not a support promise for a port other than PHP.
 It is the runtime that the preview needs.
