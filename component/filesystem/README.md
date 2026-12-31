@@ -206,8 +206,8 @@ type = filesystem.mimetype("uploads/4821.pdf")
 ```
 
 Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
-raise for a path that holds no file. The null adapter does not. Call `exists`
-first where the file can be missing.
+raise for a path that holds no file. This rule does not cover the null adapter.
+Call `exists` first where the file can be missing.
 
 ### Ask one question where one answer is enough
 
