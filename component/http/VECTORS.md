@@ -6,18 +6,23 @@ This document defines the inputs that the Http vectors use in addition to [`TEST
 
 ## The server variables
 
-Five operations read a request from server variables:
+Five operations read a request from server variables. The server variables are a plain map from the name of a variable to its text, such as `REQUEST_URI`. The marshal of every port takes this map, whatever the server of the port gives. The test passes the map as it is, and it needs no server.
 
-- `http.message.request.factory.request-factory.from-globals`
-- `http.message.header.factory.header-factory.marshal-headers`
-- `http.message.uri.factory.marshal-uri-factory.marshal-host-and-port-from-headers`
-- `http.message.uri.factory.marshal-uri-factory.marshal-request-uri`
-- `http.message.uri.factory.marshal-uri-factory.marshal-uri-from-server`
+| Operation                                                                    | Input                  |
+| ---------------------------------------------------------------------------- | ---------------------- |
+| `message.header.factory.header-factory.marshal-headers`                      | the map itself         |
+| `message.uri.factory.marshal-uri-factory.marshal-request-uri`                | the map itself         |
+| `message.request.factory.request-factory.from-globals`                       | `server`               |
+| `message.uri.factory.marshal-uri-factory.marshal-host-and-port-from-headers` | `server` and `headers` |
+| `message.uri.factory.marshal-uri-factory.marshal-uri-from-server`            | `server` and `headers` |
 
-`input.server` is a plain map from the name of a variable to its text, such as `REQUEST_URI`. The marshal of every port takes this map, whatever the server of the port gives. The test passes the map as it is, and it needs no server.
+`server` holds the map. `headers` is a map from the name of a header to its value.
 
 ```json
-{ "server": { "REQUEST_METHOD": "GET", "REQUEST_URI": "/users/42" } }
+{
+  "server": { "SERVER_NAME": "example.com", "REQUEST_URI": "/path" },
+  "headers": { "X-Forwarded-Proto": "https" }
+}
 ```
 
 The same map gives the same request in every port. The raw request below covers the other end: it starts from the request of the port's own server.
