@@ -113,5 +113,5 @@ every port ships.
 ## Adapter scope
 
 A file with the top-level key `adapter` applies only to a port that lists that adapter for Mail in
-its manifest. The names are `mailgun` and `php-mailer`. The null and the log adapter take no key,
-because every port ships both.
+its manifest. The name is `mailgun`. The null and the log adapter take no key, because every port
+ships both.
