@@ -1,0 +1,42 @@
+{
+  "operation": "jwt.manager.null-jwt.encode",
+  "returns": {
+    "decoded": "map, decode(encode(claims)) on one null adapter, with nested objects as maps. Input: claims is the map to encode."
+  },
+  "cases": [
+    {
+      "id": "the-null-jwt-round-trips-the-claims",
+      "input": {
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "expect": {
+        "decoded": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      }
+    },
+    {
+      "id": "the-null-jwt-round-trips-nested-claims",
+      "input": {
+        "claims": {
+          "user": {
+            "id": 1
+          }
+        }
+      },
+      "expect": {
+        "decoded": {
+          "user": {
+            "id": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "operation": "jwt.manager.jwt.encode",
+  "returns": {
+    "segmentCount": "int, the number of dot-separated segments of the token. Input: algorithm is the adapter algorithm. key is a UTF-8 string, used as both the signing and the verifying key. claims is the map to encode.",
+    "headerAlg": "string, alg in the JSON of the base64url-decoded first segment",
+    "payload": "map, the JSON of the base64url-decoded second segment. The comparison keeps a JSON object {} apart from a JSON list []",
+    "signatureVerifies": "bool, base64url without padding of HMAC-SHA-n(key bytes, first segment + '.' + second segment), n from the algorithm, equals the third segment",
+    "base64UrlWithoutPadding": "bool, the whole token matches ^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+  },
+  "cases": [
+    {
+      "id": "hs256-signs-the-claims-into-a-verifiable-token",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS256",
+        "payload": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        },
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "hs384-signs-the-claims-into-a-verifiable-token",
+      "input": {
+        "algorithm": "HS384",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS384",
+        "payload": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        },
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "hs512-signs-the-claims-into-a-verifiable-token",
+      "input": {
+        "algorithm": "HS512",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS512",
+        "payload": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        },
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "nested-claims-keep-their-structure",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {
+          "user": {
+            "id": 1,
+            "roles": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS256",
+        "payload": {
+          "user": {
+            "id": 1,
+            "roles": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "multibyte-claims-keep-their-text",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {
+          "name": "Jöhn ✓"
+        }
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS256",
+        "payload": {
+          "name": "Jöhn ✓"
+        },
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "empty-claims-encode-as-an-empty-json-object",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "claims": {}
+      },
+      "expect": {
+        "segmentCount": 3,
+        "headerAlg": "HS256",
+        "payload": {},
+        "signatureVerifies": true,
+        "base64UrlWithoutPadding": true
+      }
+    },
+    {
+      "id": "an-hs256-key-shorter-than-256-bits-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "short-key",
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "an-hs512-key-shorter-than-512-bits-fails",
+      "input": {
+        "algorithm": "HS512",
+        "key": "0123456789abcdef0123456789abcdef",
+        "claims": {
+          "sub": "user-1",
+          "admin": true,
+          "n": 42
+        }
+      },
+      "fails": true
+    }
+  ]
+}

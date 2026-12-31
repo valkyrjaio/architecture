@@ -1,0 +1,76 @@
+{
+  "operation": "jwt.enum.algorithm.value",
+  "returns": "string, the alg header value",
+  "cases": [
+    {
+      "id": "hs256-is-the-alg-value-hs256",
+      "input": "HS256",
+      "expect": "HS256"
+    },
+    {
+      "id": "hs384-is-the-alg-value-hs384",
+      "input": "HS384",
+      "expect": "HS384"
+    },
+    {
+      "id": "hs512-is-the-alg-value-hs512",
+      "input": "HS512",
+      "expect": "HS512"
+    },
+    {
+      "id": "ps256-is-the-alg-value-ps256",
+      "input": "PS256",
+      "expect": "PS256"
+    },
+    {
+      "id": "ps384-is-the-alg-value-ps384",
+      "input": "PS384",
+      "expect": "PS384"
+    },
+    {
+      "id": "ps512-is-the-alg-value-ps512",
+      "input": "PS512",
+      "expect": "PS512"
+    },
+    {
+      "id": "rs256-is-the-alg-value-rs256",
+      "input": "RS256",
+      "expect": "RS256"
+    },
+    {
+      "id": "rs384-is-the-alg-value-rs384",
+      "input": "RS384",
+      "expect": "RS384"
+    },
+    {
+      "id": "rs512-is-the-alg-value-rs512",
+      "input": "RS512",
+      "expect": "RS512"
+    },
+    {
+      "id": "es256-is-the-alg-value-es256",
+      "input": "ES256",
+      "expect": "ES256"
+    },
+    {
+      "id": "es256k-is-the-alg-value-es256k",
+      "input": "ES256K",
+      "expect": "ES256K"
+    },
+    {
+      "id": "es384-is-the-alg-value-es384",
+      "input": "ES384",
+      "expect": "ES384"
+    },
+    {
+      "id": "es512-is-the-alg-value-es512",
+      "input": "ES512",
+      "expect": "ES512"
+    },
+    {
+      "id": "eddsa-is-the-alg-value-eddsa",
+      "input": "EdDSA",
+      "expect": "EdDSA"
+    }
+  ]
+}

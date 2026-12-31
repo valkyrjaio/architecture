@@ -1,0 +1,146 @@
+{
+  "operation": "jwt.manager.jwt.decode",
+  "returns": "map, the claims, with nested objects as maps. algorithm is the adapter algorithm, key is a UTF-8 string used to verify, token is the literal token",
+  "cases": [
+    {
+      "id": "an-hs256-token-decodes-to-its-claims",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.2DrxLwypy-uX2ozsc0ZpLNGsHVfWRho3JzPb3f1AluM"
+      },
+      "expect": {
+        "sub": "user-1",
+        "admin": true,
+        "n": 42
+      }
+    },
+    {
+      "id": "an-hs384-token-decodes-to-its-claims",
+      "input": {
+        "algorithm": "HS384",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.kxjWbq9qAqDa86zbtt4neodXEnt9pdZsuY3gDaNAKeaWZz3Kx-xDMwy1-cHcUZCN"
+      },
+      "expect": {
+        "sub": "user-1",
+        "admin": true,
+        "n": 42
+      }
+    },
+    {
+      "id": "an-hs512-token-decodes-to-its-claims",
+      "input": {
+        "algorithm": "HS512",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.Qi3AIhdRhdMKqQVj7V0dhxVJ1xHFEA6NhVZ613dAisoHJdXU3tsmODU3y6SpcsuqgO2aPvnNe-jNMSFhDgaQJA"
+      },
+      "expect": {
+        "sub": "user-1",
+        "admin": true,
+        "n": 42
+      }
+    },
+    {
+      "id": "a-token-without-a-typ-header-decodes",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.yOgZP6U6bcAUWnCSrwnmCV6JHSeDJqxZH28E6aLLr3M"
+      },
+      "expect": {
+        "sub": "user-1",
+        "admin": true,
+        "n": 42
+      }
+    },
+    {
+      "id": "nested-claims-decode-to-nested-maps",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJyb2xlcyI6WyJhIl19fQ.M63J6laPGXAWBOWNIn8l2ZA5IOiZlxSnu6L6ncIoS28"
+      },
+      "expect": {
+        "user": {
+          "id": 1,
+          "roles": [
+            "a"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-token-with-a-changed-payload-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTIiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.2DrxLwypy-uX2ozsc0ZpLNGsHVfWRho3JzPb3f1AluM"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-token-with-a-changed-signature-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.ADrxLwypy-uX2ozsc0ZpLNGsHVfWRho3JzPb3f1AluM"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-token-signed-with-another-key-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.M3B0pLwn1IkP2CCGDxFL-jAbNJ0gvJkpWG3v1VGKpOI"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-token-with-the-none-algorithm-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9."
+      },
+      "fails": true
+    },
+    {
+      "id": "a-token-that-names-another-algorithm-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9.kxjWbq9qAqDa86zbtt4neodXEnt9pdZsuY3gDaNAKeaWZz3Kx-xDMwy1-cHcUZCN"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-token-with-two-segments-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJhZG1pbiI6dHJ1ZSwibiI6NDJ9"
+      },
+      "fails": true
+    },
+    {
+      "id": "text-that-is-not-a-token-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "not-a-token"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-payload-that-is-a-json-list-fails",
+      "input": {
+        "algorithm": "HS256",
+        "key": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.WzEsMl0.6kXQd--KuF-bfEVZ7Hlvqey8fzugplcwqMW68o2nGvo"
+      },
+      "fails": true
+    }
+  ]
+}
