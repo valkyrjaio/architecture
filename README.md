@@ -19,6 +19,7 @@ How one port spells that rule lives in that port, next to the code.
 | `component/`  | one lowercase directory per component                   |
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | the per-port deltas, one directory per language         |
+| `upgrade/`    | one upgrade guide per major version                     |
 
 Each component's directory holds two files. It holds two more directories when
 the component has test vectors. A protocol component also holds one directory

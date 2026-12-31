@@ -206,8 +206,7 @@ Then:
     **The documentation is part of the definition of done.** A pull request that
     changes an env constant, a config property, a container binding, or a
     contract is not complete while a `README.md` still lists the old one.
-    A breaking change for the next major version also adds its entry to the
-    upgrade guide. See [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md).
+    A breaking change on `master` also adds its entry to the upgrade guide. See [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md).
 12. **A workflow caller in GitHub Actions obeys the organization's rule on
     secrets.** The rule forbids `secrets: inherit` and states what a caller
     passes instead. The rule governs every repo, because each repo has its own
@@ -907,13 +906,14 @@ and the rules for code examples:
 
 ## 9. Where to read more
 
-The repository holds three document directories:
+The repository holds four document directories:
 
 | Directory     | Holds                                                   |
 | ------------- | ------------------------------------------------------- |
 | `component/`  | one lowercase directory per component                   |
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | the per-port deltas, one directory per language         |
+| `upgrade/`    | one upgrade guide per major version                     |
 
 A component's directory holds two files. `<NAME>.md` is the contract. `README.md`
 is the master copy of that component's README, which every port carries. A
