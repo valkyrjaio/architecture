@@ -193,8 +193,9 @@ code, empty-suite coverage failures, task-runner env/path wiring). Don't skip it
 ## 4. Phase 3 — Reusable workflows in `.github`
 
 > **Base branch:** branch from `NN.x` (e.g. `26.x`) in `.github`, and open the pull
-> request into `NN.x`. Every repository pins a release cut from that branch. A new
-> language's own repositories target `master`.
+> request into `NN.x`. Every repository pins a release cut from that branch. New
+> work in the language's own repositories targets `master`, and a bug fix there
+> targets the lowest affected `NN.x`.
 
 **Tool workflows** — one `_<tool>-<lang>.yml` per CI tool. Mirror a sibling.
 Every one follows the same shape:
