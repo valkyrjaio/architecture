@@ -43,7 +43,7 @@
               {
                 "class": "Where",
                 "value": {
-                  "name": "id",
+                  "name": "s.id",
                   "value": 1
                 }
               }
@@ -52,7 +52,7 @@
         ],
         "bind": [
           {
-            "name": "id",
+            "name": "s.id",
             "value": 1
           }
         ]

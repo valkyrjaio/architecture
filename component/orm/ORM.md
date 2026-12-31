@@ -75,11 +75,11 @@ extending a base, so the application owns the class.
 property overwrites a column another process changed between the read and the
 write; writing only what this caller changed does not.
 
-**After each successful write, the entity compares against the values that the write
-stored, and against the read for every other property.** So a value that goes back
-to what it was before that write is a change, and the next `update` writes it. After
-a `create`, a value that the application sets for the first time is a change too,
-and so is the date that a soft deletion stamps.
+**The entity compares each property against the value that was last read or last
+stored.** Each successful write moves that point for the properties that it stored. So a
+value that goes back to what it was before a write is a change, and the next `update`
+writes it. After a `create`, a value that the application sets for the first time is a
+change too, and so is the date that a soft deletion stamps.
 
 The component also reads metadata about an entity:
 

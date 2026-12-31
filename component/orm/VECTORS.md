@@ -166,6 +166,9 @@ A subquery is a value that holds a builder. `kind` names the builder, and
 
 ## A builder
 
+`to-string` stands for the method that gives the text of the statement. Each port names
+it after its own runtime.
+
 A builder input holds `rows`, `table`, `chain`, and an optional `base`, `render`
 and `bind`:
 

@@ -105,6 +105,71 @@
       }
     },
     {
+      "id": "removes-a-plain-record-whose-registration-names-a-deleted-date",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "marks-a-soft-delete-record-and-keeps-the-row",
       "input": {
         "entity": {
@@ -196,6 +261,9 @@
           "id": 1,
           "title": "Intro",
           "deleted_at": null
+        },
+        "set": {
+          "title": "Changed"
         }
       },
       "fails": true

@@ -199,7 +199,7 @@
               {
                 "class": "Where",
                 "value": {
-                  "name": "id",
+                  "name": "s.id",
                   "value": 2
                 }
               }
@@ -212,7 +212,7 @@
             "value": "none"
           },
           {
-            "name": "id",
+            "name": "s.id",
             "value": 2
           }
         ]

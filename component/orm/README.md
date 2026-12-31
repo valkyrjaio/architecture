@@ -590,9 +590,9 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-A successful write also moves the point of comparison. After it, the entity compares
-against the values that the write stored, and against the read for every other
-property. So a value can go back:
+The entity compares each property against the value that was last read or last
+stored. Each successful write moves that point for the properties that it
+stored, so a value can go back:
 
 ```text
 post.title = "The first title"

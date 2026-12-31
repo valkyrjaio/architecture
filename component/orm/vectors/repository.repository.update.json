@@ -288,6 +288,90 @@
       }
     },
     {
+      "id": "writes-back-a-value-after-a-later-update-of-another-property",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 2,
+          "title": "Second",
+          "status": "published",
+          "body": "Text"
+        },
+        "writes": [
+          {
+            "call": "update",
+            "set": {
+              "title": "Changed"
+            }
+          },
+          {
+            "call": "update",
+            "set": {
+              "status": "archived"
+            }
+          }
+        ],
+        "set": {
+          "title": "Second"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "archived",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "a-dated-entity-whose-registration-has-no-dates-fails",
       "input": {
         "entity": {

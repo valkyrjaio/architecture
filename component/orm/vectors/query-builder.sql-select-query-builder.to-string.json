@@ -266,6 +266,40 @@
       ]
     },
     {
+      "id": "the-default-comparison-reads-no-pattern",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "title",
+                  "value": "%orm%"
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "title",
+            "value": "%orm%"
+          }
+        ]
+      },
+      "expect": []
+    },
+    {
       "id": "the-comparison-not-equal-selects-its-rows",
       "input": {
         "rows": {
@@ -1219,6 +1253,85 @@
           {
             "name": "body",
             "value": "%orm%"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": "an-or-group-joins-between-two-conditions",
+      "input": {
+        "rows": {
+          "fixture": "rows/stories.json"
+        },
+        "table": "stories",
+        "chain": [
+          {
+            "call": "withColumns",
+            "args": ["id"]
+          },
+          {
+            "call": "withWhere",
+            "args": [
+              {
+                "class": "Where",
+                "value": {
+                  "name": "score",
+                  "value": 90
+                }
+              },
+              {
+                "class": "OrWhereGroup",
+                "where": [
+                  {
+                    "class": "Where",
+                    "value": {
+                      "name": "status",
+                      "value": "draft"
+                    }
+                  },
+                  {
+                    "class": "OrWhere",
+                    "value": {
+                      "name": "id",
+                      "value": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "AndWhere",
+                "value": {
+                  "name": "body",
+                  "value": "about orm"
+                }
+              }
+            ]
+          }
+        ],
+        "bind": [
+          {
+            "name": "score",
+            "value": 90
+          },
+          {
+            "name": "status",
+            "value": "draft"
+          },
+          {
+            "name": "id",
+            "value": 1
+          },
+          {
+            "name": "body",
+            "value": "about orm"
           }
         ]
       },
@@ -2568,14 +2681,14 @@
             "call": "withOrderBy",
             "args": [
               {
-                "field": "status",
-                "order": "ASC"
+                "field": "writer_id",
+                "order": "DESC"
               }
             ]
           },
           {
             "call": "withGroupBy",
-            "args": ["status"]
+            "args": ["writer_id"]
           },
           {
             "call": "withWhere",
@@ -2594,10 +2707,10 @@
             "call": "withJoin",
             "args": [
               {
-                "class": "LeftJoin",
-                "table": "reviews",
-                "column": "stories.id",
-                "joinColumn": "reviews.story_id",
+                "class": "InnerJoin",
+                "table": "writers",
+                "column": "stories.writer_id",
+                "joinColumn": "writers.id",
                 "comparison": "EQUALS",
                 "operator": "ON"
               }
@@ -2605,7 +2718,7 @@
           },
           {
             "call": "withColumns",
-            "args": ["status"]
+            "args": ["writer_id"]
           }
         ],
         "bind": [
@@ -2617,7 +2730,7 @@
       },
       "expect": [
         {
-          "status": "published"
+          "writer_id": 1
         }
       ]
     },
