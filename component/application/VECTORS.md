@@ -16,7 +16,7 @@ The `<Framework>` classes of [`APPLICATION.md`](APPLICATION.md#structure) have a
 
 ## A config
 
-The input of a config vector or a `kernel` vector is a map from a config setting to its value. A setting that the input leaves out keeps the default of the config. A `kernel` vector builds its application with `<Framework>Config`.
+The input of a config vector or a `kernel` vector is a map from a config setting to its value. A setting that the input leaves out keeps the default of the config. A `kernel` vector builds its application with the shared `<Framework>Config`, in the component of a protocol too, because a kernel reads only the shared settings.
 
 | Key                          | Holds                                                                                                                          |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -67,12 +67,14 @@ Warning: this component, Http, Cli, Grpc and Queue each hold a copy of the fixtu
 
 The input of an `entry` vector describes one call of `start` or `app`:
 
-| Key               | Holds                                                                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------------------- |
-| `config`          | the config class: `config`, `http-config`, `cli-config`, `grpc-config` or `queue-config`              |
-| `args`            | the settings of that config, as [A config](#a-config) defines them                                    |
-| `callbacks`       | a list of callback names                                                                              |
-| `processTimezone` | the default timezone of the process before the call. The test sets it, and restores the old one after |
+| Key               | Holds                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `config`          | the config class: `config`, `http-config`, `cli-config`, `grpc-config` or `queue-config` |
+| `args`            | the settings of that config, as [A config](#a-config) defines them                       |
+| `callbacks`       | a list of callback names                                                                 |
+| `processTimezone` | the default timezone of the process before the call. The test sets it                    |
+
+`start` sets the base path and the default timezone of the process. The test restores both after the call.
 
 The callback `record` counts its call. The callback `publish-container-data` registers container data of its own on the container of the application.
 
