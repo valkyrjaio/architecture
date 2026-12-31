@@ -15,6 +15,17 @@
         "name": "id",
         "value": "uuid-12345"
       }
+    },
+    {
+      "id": "an-integer-value-is-kept",
+      "input": {
+        "name": "id",
+        "value": 7
+      },
+      "expect": {
+        "name": "id",
+        "value": 7
+      }
     }
   ]
 }

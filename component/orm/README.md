@@ -538,8 +538,9 @@ select = orm.createQueryBuilder()
 | `JoinOperator` | `ON` and `WHERE`                                              |
 | `SortOrder`    | `ASC` and `DESC`                                              |
 
-Every store runs the comparisons in this table. A column that holds null matches
-none of them, and `NOT_IN` selects no row when its list or its subquery holds a null:
+The table below lists the comparisons that every store runs. A column that holds null
+matches none of them. `NOT_IN` selects no row when its list or its subquery holds a
+null.
 
 | Case                 | Selects a row whose column            |
 | -------------------- | ------------------------------------- |

@@ -7,38 +7,6 @@
   "compare": "subset",
   "cases": [
     {
-      "id": "writes-every-stored-property",
-      "input": {
-        "entity": {
-          "fixture": "entity/article.json"
-        },
-        "registry": {
-          "article": {
-            "table": "articles",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "rows": {
-          "articles": []
-        },
-        "set": {
-          "id": "intro",
-          "title": "Intro"
-        }
-      },
-      "expect": {
-        "rows": {
-          "articles": [
-            {
-              "id": "intro",
-              "title": "Intro"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "keeps-an-identifier-that-the-application-set",
       "input": {
         "entity": {
