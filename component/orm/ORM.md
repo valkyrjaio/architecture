@@ -73,18 +73,18 @@ extending a base, so the application owns the class.
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
-write. The first `update` after a read writes only what this caller changed, so it
-does not.
+write. The first `update` after a read writes only what this caller changed, so every
+other column keeps its value.
 
-**A property that an earlier write changed stays in that form.** Every later `update`
-of the same record writes it again. A value that goes back to what it was before the
-write therefore reaches the store. Such an `update` also overwrites a value that
-another process wrote to the property in between. Read the record again when another
-process can change it.
+**A property that an earlier write changed stays in the changed-only form.** Every
+later `update` of the same record writes that property again. A value that goes back
+to what it was before the write therefore reaches the store. Such an `update` also
+overwrites a value that another process wrote to the property in between. Read the
+record again when another process can change it.
 
 **A `create` is the exception.** The port decides whether a later `update` writes the
-properties of that `create` again. Change a property before that `update`, because it
-can have nothing else to write.
+properties of that `create` again. An `update` after a `create` can therefore have
+nothing to write. Change a property before that `update`.
 
 The component also reads metadata about an entity:
 
@@ -137,10 +137,10 @@ A repository is the surface for one entity:
 | `delete`      | deletes, respecting soft deletion where the entity has it |
 | `forceDelete` | removes the record whatever the entity implements         |
 
-**`create` keeps an identifier that the application set.** It reads the identifier
-from the store only when the entity has none.
+**`create` keeps an identifier that the application set.** `create` reads the
+identifier from the store only when the entity has none.
 
-An identifier counts as none in each of these cases:
+For a `create`, an identifier counts as none in each of these cases:
 
 - It is unset or null.
 - It is an empty string.

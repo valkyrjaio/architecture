@@ -260,7 +260,7 @@ manager's `lastInsertId`, and it writes the value onto the record. An identifier
 that the application set stays as it is, and `create` does not call
 `lastInsertId`.
 
-An identifier counts as none in each of these cases:
+For a `create`, an identifier counts as none in each of these cases:
 
 - It is unset or null.
 - It is an empty string.
@@ -543,13 +543,14 @@ type is a value rather than a decision in the code.
 ## Writing changes, not whole records
 
 `update` writes the properties that changed since the read, and it matches the
-record on the identifier field. It also writes each property that an earlier write
-of the same record changed. `asStorableChangedArray` is the form it writes.
+record on the identifier field. `update` also writes each property that an earlier
+write of the same record changed. `asStorableChangedArray` is the form that `update`
+writes.
 
 The base entity that a port ships keeps track of those properties. An entity that
-implements the contract alone must return them too. One way is to record each stored
+implements the contract alone must return them too. One way is to list each stored
 property when an assignment gives it a different value. The entity then returns every
-property recorded since the read.
+property that it listed since the read.
 
 ```text
 // The title of this post is "The first title".
@@ -565,12 +566,15 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-That holds for the first `update` after a read. Every later `update` of the same
-record also writes the properties that the earlier ones changed. A `create` is the
-exception. The port decides whether a later `update` writes the properties of that
-`create` again. Read the record again when another process can change it.
+The first `update` after a read writes the changed properties alone. Every later
+`update` of the same record also writes the properties that the earlier ones changed.
+Such an `update` can overwrite a value that another process wrote in between. Read the
+record again when another process can change it.
 
-To put the value from the read back, set the property and call `update` again:
+A `create` is the exception. The port decides whether a later `update` writes the
+properties of that `create` again.
+
+To restore the value from the read, set the property. Then call `update` again:
 
 ```text
 post.title = "The first title"
