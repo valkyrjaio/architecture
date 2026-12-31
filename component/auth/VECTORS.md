@@ -108,7 +108,8 @@ and the projection use the new authenticator.
 The projection reads the fields that `returns` lists, after the last step. The
 test reads every field, also under `compare: subset`. Each case stores the user
 that the current id and the impersonated id name after the last step, so every
-field can be read. A case that fails is the exception.
+field can be read. A case that fails does not need the stored users,
+because the test reads no field after a failure.
 
 ## A store
 
@@ -129,6 +130,14 @@ uses the user keys above.
   "call": "update",
   "args": [{ "user": { "id": "u1", "username": "alice" }, "changes": { "resetToken": "token-1" } }]
 }
+```
+
+A step `changeRetrieved` is not an operation of the contract. It sets each value
+of its argument on the user that the last `retrieve` step returned, and it does
+not call the store. The argument uses the user keys above.
+
+```json
+{ "call": "changeRetrieved", "args": [{ "resetToken": "token-1" }] }
 ```
 
 ## A class in a config
