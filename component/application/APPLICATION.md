@@ -346,6 +346,11 @@ contract and under the protocol's contract, so both resolve to the same object.
 | `GrpcApplicationComponentProvider`  | `ApplicationComponentProvider`, then the gRPC and Log components       |
 | `QueueApplicationComponentProvider` | `ApplicationComponentProvider`, then the Queue and Log components      |
 
+The provider table states the exact list of each one, in order
+([`PROVIDERS.md`](../../convention/PROVIDERS.md)). The HTTP client is not in the HTTP
+list, because an application that only answers requests sends none. An application
+that sends requests adds `HttpClientComponentProvider`.
+
 A port ships no component provider for a combination of protocols. An
 application runs one protocol, and Cli reads another protocol by booting it
 ([Cli reads another protocol](#cli-reads-another-protocol)).

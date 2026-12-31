@@ -108,14 +108,14 @@ class HttpComponentProvider implements ComponentProviderContract
     public function getEventProviders(ApplicationContract $app): array
     {
         return [
-            new HttpRoutingListenersProvider(),
+            new HttpRoutingListenerProvider(),
         ];
     }
 
     public function getHttpProviders(ApplicationContract $app): array
     {
         return [
-            new UserHttpRoutesProvider(),
+            new UserHttpRouteProvider(),
         ];
     }
 }
@@ -437,14 +437,16 @@ Where `Type` is one of:
 
 - `Component` — top-level aggregator (one per component)
 - `Service` — container bindings
-- `HttpRoutes` — HTTP route definitions
-- `CliRoutes` — CLI route definitions
-- `Listeners` — event listener definitions
+- `HttpRoute` — HTTP route definitions
+- `CliRoute` — CLI route definitions
+- `GrpcRoute` — gRPC route definitions
+- `QueueRoute` — Queue route definitions
+- `Listener` — event listener definitions
 
 For shared subcomponents, prepend until the name is unique across the framework:
 
 ```
-HttpRouting + HttpRoutes + Provider = HttpRoutingHttpRoutesProvider
+HttpRouting + HttpRoute + Provider = HttpRoutingHttpRouteProvider
 ```
 
 ### The Uniqueness Rule
@@ -455,8 +457,8 @@ HttpRouting + HttpRoutes + Provider = HttpRoutingHttpRoutesProvider
 ServiceProvider           — not unique (every component has one)
 HttpServiceProvider       — unique ✅
 
-RoutesProvider            — not unique (HTTP and CLI both have routes)
-HttpRoutesProvider        — unique ✅
+RouteProvider             — not unique (HTTP and CLI both have routes)
+HttpRouteProvider         — unique ✅
 
 MiddlewareProvider        — not unique (HTTP and CLI could both have middleware)
 HttpMiddlewareProvider    — unique ✅
@@ -467,27 +469,27 @@ HttpMiddlewareProvider    — unique ✅
 ```
 HttpComponentProvider               top-level HTTP aggregator
 HttpServiceProvider                 HTTP container bindings
-HttpRoutesProvider                  HTTP route definitions
-HttpListenersProvider               HTTP-related event listeners
+HttpRouteProvider                   HTTP route definitions
+HttpListenerProvider                HTTP-related event listeners
 
 ContainerComponentProvider          top-level Container aggregator
 ContainerServiceProvider            Container bindings
 
 EventComponentProvider              top-level Event aggregator
 EventServiceProvider                Event container bindings
-EventListenersProvider              Event listeners
+EventListenerProvider               Event listeners
 
 CliComponentProvider                top-level CLI aggregator
 CliServiceProvider                  CLI container bindings
-CliRoutesProvider                   CLI route definitions
+CliRouteProvider                    CLI route definitions
 ```
 
 For shared subcomponents where the subcomponent name alone is not unique, both parent and subcomponent prefix are
 required:
 
 ```
-HttpRoutingHttpRoutesProvider       HTTP routing subcomponent routes
-HttpRoutingListenersProvider        HTTP routing subcomponent listeners
+HttpRoutingHttpRouteProvider        HTTP routing subcomponent routes
+HttpRoutingListenerProvider         HTTP routing subcomponent listeners
 ```
 
 ### Application-Defined Providers
@@ -497,9 +499,9 @@ application or feature name:
 
 ```
 AppHttpServiceProvider              application-level HTTP service override
-UserHttpRoutesProvider              user feature HTTP routes
-OrderHttpRoutesProvider             order feature HTTP routes
-UserEventListenersProvider          user feature event listeners
+UserHttpRouteProvider               user feature HTTP routes
+OrderHttpRouteProvider              order feature HTTP routes
+UserEventListenerProvider           user feature event listeners
 ```
 
 Never:
@@ -507,8 +509,41 @@ Never:
 ```
 HttpServiceProvider     — conflicts with the framework class
 ServiceProvider         — ambiguous across the entire codebase
-RoutesProvider          — ambiguous (HTTP? CLI?)
+RouteProvider           — ambiguous (HTTP? CLI?)
 ```
+
+### The neutral name
+
+A document or a test vector that names a framework provider for every port uses its **neutral name**. The neutral name
+is the class name without its `Type` and `Provider` parts, in kebab case:
+
+| Class                         | Type        | Neutral name  |
+| ----------------------------- | ----------- | ------------- |
+| `HttpServerComponentProvider` | `Component` | `http-server` |
+| `HttpServerServiceProvider`   | `Service`   | `http-server` |
+| `CliHttpCliRouteProvider`     | `CliRoute`  | `cli-http`    |
+
+Two providers of one component have the same neutral name. The list that holds the name gives the type.
+
+---
+
+## The Provider Table
+
+One table states what each framework component provider lists, so that no port drifts from the others. The table is
+[`provider.component-provider.provider-lists.json`](../component/application/vectors/provider.component-provider.provider-lists.json),
+and [`VECTORS.md`](../component/application/VECTORS.md) defines how a port tests it.
+
+- **A row states every list, and an empty list is stated too.** The row states `null` for a protocol contract that the
+  component does not implement.
+- **A component lists each component that its bindings need.** A component that only a non-default adapter needs is
+  suggested, and the list leaves it out. It is required when the application uses that adapter, so the application adds
+  the component together with the adapter.
+- **A component that only a default middleware needs is in the protocol's application row.** The application's config
+  names the middleware, so the subcomponent that ships the middleware does not list it.
+- **In the table, an optional component is only in the row of another optional component.** A port that has the component
+  can also list it elsewhere, and its test ignores that name.
+
+A change to a list starts in the table. Every port then changes with it.
 
 ---
 
@@ -548,18 +583,18 @@ HttpComponentProvider.getContainerProviders()
   → [HttpServiceProvider, HttpMiddlewareProvider]
 
 HttpComponentProvider.getHttpProviders()   // HttpComponentProvider implements Http's ComponentProviderContract
-  → [UserHttpRoutesProvider, OrderHttpRoutesProvider]
+  → [UserHttpRouteProvider, OrderHttpRouteProvider]
 
 HttpComponentProvider.getEventProviders()
-  → [HttpRoutingListenersProvider]
+  → [HttpRoutingListenerProvider]
 
 HttpServiceProvider.publishers()
   → { RouterContract::class => [self::class, 'publishRouter'], ... }
 
-UserHttpRoutesProvider.getRoutes()
+UserHttpRouteProvider.getRoutes()
   → [HttpRoute::get('/users/{id}', [self::class, 'showUser']), ...]
 
-UserHttpRoutesProvider.getControllerClasses()   // where the language declares a route on the class
+UserHttpRouteProvider.getControllerClasses()   // where the language declares a route on the class
   → [UserController::class, ...]
 ```
 

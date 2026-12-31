@@ -4,10 +4,10 @@
 
 ## Statistics
 
-- **Total Files:** 1,229
-- **Total PHP Files:** 1,194
+- **Total Files:** 1,231
+- **Total PHP Files:** 1,196
 - **Total Markdown Files:** 35
-- **Total Directories:** 644
+- **Total Directories:** 645
 - **Modules:** 24
 
 Each tree below shows every directory and every file in the module. The file
@@ -523,7 +523,6 @@ _191 files, 102 directories_
 │   ├── Provider/
 │   │   ├── Contract/
 │   │   │   └── CliRouteProviderContract.php
-│   │   ├── CliRoutingCliRouteProvider.php
 │   │   ├── CliRoutingComponentProvider.php
 │   │   └── CliRoutingServiceProvider.php
 │   └── Throwable/
@@ -573,6 +572,7 @@ _191 files, 102 directories_
 │   │       ├── LogThrowableCaughtMiddleware.php
 │   │       └── OutputThrowableCaughtMiddleware.php
 │   ├── Provider/
+│   │   ├── CliServerCliRouteProvider.php
 │   │   ├── CliServerComponentProvider.php
 │   │   └── CliServerServiceProvider.php
 │   ├── Support/
@@ -1625,7 +1625,7 @@ _7 files, 7 directories_
 
 ### 22. Type Module (`Type/`)
 
-_168 files, 83 directories_
+_170 files, 84 directories_
 
 ```
 ├── Abstract/
@@ -1758,6 +1758,9 @@ _168 files, 83 directories_
 │   │       └── InvalidSerializedObjectException.php
 │   ├── ObjectT.php
 │   └── SerializedObject.php
+├── Provider/
+│   ├── TypeComponentProvider.php
+│   └── TypeServiceProvider.php
 ├── String/
 │   ├── Contract/
 │   │   └── StringContract.php

@@ -274,9 +274,10 @@ file that references providers from many components at once, so identical names
 collide and break compilation.
 
 Pattern: `ComponentName[SubComponent]TypeProvider`, where `Type` is one of
-`Component` (top-level aggregator), `Service` (container bindings), `HttpRoutes`,
-`CliRoutes`, `Listeners`. Examples: `HttpComponentProvider`, `HttpServiceProvider`,
-`HttpRoutingHttpRoutesProvider`, `CliRoutesProvider`. App-defined overrides
+`Component` (top-level aggregator), `Service` (container bindings), `HttpRoute`,
+`CliRoute`, `GrpcRoute`, `QueueRoute`, `Listener`. Examples:
+`HttpComponentProvider`, `HttpServiceProvider`, `HttpRoutingHttpRouteProvider`,
+`CliRouteProvider`. App-defined overrides
 prepend `App`/`User` (e.g. `AppHttpServiceProvider`), never bare
 `HttpServiceProvider` or `ServiceProvider`.
 
