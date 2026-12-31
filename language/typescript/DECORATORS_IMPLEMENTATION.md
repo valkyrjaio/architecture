@@ -13,9 +13,9 @@ first laid out because decorators were assumed unavailable. They are available
 now (see "Decorator strategy" below).
 
 Work spans three repos, each with its own standalone PR, released in order.
-Work on the current-year `??.x`/`master` branch as the branch-targeting table
-dictates, in **separate worktrees**, and **ask before committing / pushing /
-opening any PR**. Follow each repo's `AGENTS.md` and the architecture guides
+Work on the branch that the branch-targeting table dictates, in **separate
+worktrees**, and **ask before committing / pushing / opening any PR**.
+Follow each repo's `AGENTS.md` and the architecture guides
 (`~/Dropbox/Sites/Valkyrja/architecture/AGENTS.md` + `typescript/AGENTS.md`) for
 naming, structure, testing (100% coverage), CI, and commit/PR conventions
 (`[Root] type: Message.` commits, no co-author lines).
@@ -124,7 +124,7 @@ Key constraints, established during investigation:
 - Port the corresponding PHP tests; keep 100% coverage.
 - Release. This unblocks the app compiling against the decorators.
 
-### 2. Sindri — `typescript/sindri` (improvement/fix → `26.x`)
+### 2. Sindri — `typescript/sindri` (`master`)
 
 - Fix the attribute-path bugs: `HttpRouteAttributeReader.buildRouteExpr()`
   DynamicRoute argument order (emit a constructor-correct
@@ -140,7 +140,7 @@ Key constraints, established during investigation:
   the decorator-generated routing data must be equivalent to the imperative one.
 - Release.
 
-### 3. Starter app — `valkyrja-starter-app-ts` (improvement → `26.x`)
+### 3. Starter app — `valkyrja-starter-app-ts` (improvement → `master`)
 
 - Convert `src/App/Http/Controller/HomeController.ts` to decorator-based routes
   and `src/App/Http/Provider/HttpRouteProvider.ts` to implement

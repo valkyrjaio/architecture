@@ -40,14 +40,12 @@ The consequence to understand: a consumer on `^26.1` will pick up a breaking
    carries `!` in its PR title, so the release notes name it even though the
    version number cannot. See [`COMMIT_CONVENTION.md`](COMMIT_CONVENTION.md).
 
-### Until adoption, the year branch takes every break
+### Until adoption, a planned break needs no deprecation
 
-Valkyrja has no users yet, so the current-year branch takes a breaking change
-whenever the framework needs one. A planned break does not wait for the year
-boundary, and a new feature, a deprecation and a breaking change land on that
-branch rather than on `master`.
+Valkyrja has no users yet, so a planned break lands on `master` without a
+deprecation release before it. The break ships with the next year's branch.
 
-The rules above return when adoption grows and the framework settles.
+The deprecation rule above returns when adoption grows and the framework settles.
 
 ## How the bump is computed
 
@@ -137,9 +135,9 @@ Three further reasons the boundary stays human:
 - **RC numbers are a communication device.** `RC1`, `RC2`, `RC3` publish to the
   language registries and their sequence tells consumers something. Automation
   minting them on a schedule turns the numbers into noise.
-- **`master` is deliberately the least stable branch** — features, deprecations,
-  and breaking changes all target it. Giving the riskiest branch the most casual
-  release path inverts the risk ordering.
+- **`master` is deliberately the least stable branch** — improvements, features,
+  deprecations, and breaking changes all target it. Giving the riskiest branch
+  the most casual release path inverts the risk ordering.
 - **A yearly code path cannot be trusted.** Anything that fires once every twelve
   months has not been exercised since the last time, and it would fire during
   precisely the window someone is hand-preparing the rollover.
