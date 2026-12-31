@@ -1,0 +1,107 @@
+{
+  "operation": "crypt.manager.crypt.encrypt-array",
+  "returns": {
+    "decrypted": "map or list, decryptArray(encryptArray(value, key), key) with the same key argument. Input: configuredKey is the key in the cipher adapter config. key is the per-call key; an absent key calls the operation with no key argument. A key is 32 bytes, written as 64 lowercase hex characters; a port whose adapter takes raw bytes decodes the hex first. value is the list or map to encrypt."
+  },
+  "cases": [
+    {
+      "id": "a-flat-map-round-trips",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "value": {
+          "key": "value",
+          "id": 123
+        }
+      },
+      "expect": {
+        "decrypted": {
+          "key": "value",
+          "id": 123
+        }
+      }
+    },
+    {
+      "id": "a-nested-map-round-trips",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "value": {
+          "key": "value",
+          "nested": {
+            "a": 1,
+            "b": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "expect": {
+        "decrypted": {
+          "key": "value",
+          "nested": {
+            "a": 1,
+            "b": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "a-list-round-trips",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "value": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expect": {
+        "decrypted": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "null-boolean-and-number-values-round-trip",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "value": {
+          "n": null,
+          "t": true,
+          "f": false,
+          "i": -7,
+          "x": 1.5
+        }
+      },
+      "expect": {
+        "decrypted": {
+          "n": null,
+          "t": true,
+          "f": false,
+          "i": -7,
+          "x": 1.5
+        }
+      }
+    },
+    {
+      "id": "a-map-round-trips-with-a-per-call-key",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "value": {
+          "card": "4242"
+        },
+        "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+      },
+      "expect": {
+        "decrypted": {
+          "card": "4242"
+        }
+      }
+    }
+  ]
+}

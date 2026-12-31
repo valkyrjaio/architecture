@@ -1,0 +1,127 @@
+{
+  "operation": "crypt.manager.crypt.decrypt",
+  "returns": "string, the decrypt result with the key argument. configuredKey is the key in the cipher adapter config. key is the per-call key; an absent key calls the operation with no key argument. A key is 32 bytes, written as 64 lowercase hex characters; a port whose adapter takes raw bytes decodes the hex first. input.encrypted is literal text. Or input.encrypt names what the test encrypts first, with input.encrypt.key or else no key argument: message with encrypt, value with encryptArray, or object (a map of public properties) with encryptObject. input.tamper then changes the result: the test decodes the text with the adapter's own encoding to bytes, changes the bytes, and encodes them again. REPLACE_LAST xors the last byte with 0x01, REPLACE_FIRST xors the first byte with 0x01, DROP_LAST removes the last byte, APPEND adds the byte 0x00. ",
+  "cases": [
+    {
+      "id": "decrypt-returns-the-message-it-encrypted",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        }
+      },
+      "expect": "hello"
+    },
+    {
+      "id": "decrypt-with-the-per-call-key-returns-the-message",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello",
+          "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+        },
+        "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+      },
+      "expect": "hello"
+    },
+    {
+      "id": "a-message-encrypted-with-a-per-call-key-fails-with-the-configured-key",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello",
+          "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "a-message-encrypted-with-the-configured-key-fails-with-another-key",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-replaced-last-byte-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "tamper": "REPLACE_LAST"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-replaced-first-byte-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "tamper": "REPLACE_FIRST"
+      },
+      "fails": true
+    },
+    {
+      "id": "a-removed-last-byte-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "tamper": "DROP_LAST"
+      },
+      "fails": true
+    },
+    {
+      "id": "an-appended-byte-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "tamper": "APPEND"
+      },
+      "fails": true
+    },
+    {
+      "id": "text-that-this-component-did-not-encrypt-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypted": "invalid-encrypted-message"
+      },
+      "fails": true
+    },
+    {
+      "id": "an-empty-string-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypted": ""
+      },
+      "fails": true
+    },
+    {
+      "id": "an-empty-configured-key-throws-the-missing-key-exception",
+      "input": {
+        "configuredKey": "",
+        "encrypted": "00"
+      },
+      "throws": "CryptMissingKeyException"
+    },
+    {
+      "id": "an-empty-per-call-key-throws-the-missing-key-exception",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypted": "00",
+        "key": ""
+      },
+      "throws": "CryptMissingKeyException"
+    }
+  ]
+}

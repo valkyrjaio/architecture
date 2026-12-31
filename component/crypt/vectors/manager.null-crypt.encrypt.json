@@ -1,0 +1,13 @@
+{
+  "operation": "crypt.manager.null-crypt.encrypt",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-null-crypt-returns-the-message-it-was-given",
+      "input": {
+        "message": "card-4242"
+      },
+      "expect": "card-4242"
+    }
+  ]
+}

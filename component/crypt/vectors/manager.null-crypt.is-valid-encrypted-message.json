@@ -1,0 +1,13 @@
+{
+  "operation": "crypt.manager.null-crypt.is-valid-encrypted-message",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-null-crypt-reports-any-text-as-valid",
+      "input": {
+        "encrypted": "anything"
+      },
+      "expect": true
+    }
+  ]
+}

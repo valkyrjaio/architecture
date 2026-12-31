@@ -1,0 +1,53 @@
+{
+  "operation": "crypt.manager.crypt.decrypt-array",
+  "returns": "map or list, the decryptArray result with the key argument. configuredKey is the key in the cipher adapter config. key is the per-call key; an absent key calls the operation with no key argument. A key is 32 bytes, written as 64 lowercase hex characters; a port whose adapter takes raw bytes decodes the hex first. input.encrypted is literal text. Or input.encrypt names what the test encrypts first, with input.encrypt.key or else no key argument: message with encrypt, value with encryptArray, or object (a map of public properties) with encryptObject. input.tamper then changes the result: the test decodes the text with the adapter's own encoding to bytes, changes the bytes, and encodes them again. REPLACE_LAST xors the last byte with 0x01, REPLACE_FIRST xors the first byte with 0x01, DROP_LAST removes the last byte, APPEND adds the byte 0x00. ",
+  "cases": [
+    {
+      "id": "decrypt-array-returns-the-map-it-encrypted",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "value": {
+            "a": 1
+          }
+        }
+      },
+      "expect": {
+        "a": 1
+      }
+    },
+    {
+      "id": "a-message-that-is-not-an-encoded-list-or-map-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "a-message-that-is-an-encoded-number-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "42"
+        }
+      },
+      "fails": true
+    },
+    {
+      "id": "a-tampered-message-fails",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "value": {
+            "a": 1
+          }
+        },
+        "tamper": "REPLACE_LAST"
+      },
+      "fails": true
+    }
+  ]
+}

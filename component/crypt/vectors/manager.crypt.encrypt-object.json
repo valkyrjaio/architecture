@@ -1,0 +1,59 @@
+{
+  "operation": "crypt.manager.crypt.encrypt-object",
+  "returns": {
+    "decrypted": "map, decryptObject(encryptObject(object, key), key) with the same key argument, projected. Input: configuredKey is the key in the cipher adapter config. key is the per-call key; an absent key calls the operation with no key argument. A key is 32 bytes, written as 64 lowercase hex characters; a port whose adapter takes raw bytes decodes the hex first. An object input is a map; the test builds an object whose public properties are the map entries, and a nested map becomes a nested object. An object result projects to a map of its public properties, recursively, so a nested object becomes a nested map. "
+  },
+  "cases": [
+    {
+      "id": "an-object-round-trips",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "object": {
+          "name": "Test",
+          "id": 123
+        }
+      },
+      "expect": {
+        "decrypted": {
+          "name": "Test",
+          "id": 123
+        }
+      }
+    },
+    {
+      "id": "an-object-with-a-nested-map-round-trips",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "object": {
+          "name": "Test",
+          "address": {
+            "city": "Haifa"
+          }
+        }
+      },
+      "expect": {
+        "decrypted": {
+          "name": "Test",
+          "address": {
+            "city": "Haifa"
+          }
+        }
+      }
+    },
+    {
+      "id": "an-object-round-trips-with-a-per-call-key",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "object": {
+          "name": "Test"
+        },
+        "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+      },
+      "expect": {
+        "decrypted": {
+          "name": "Test"
+        }
+      }
+    }
+  ]
+}

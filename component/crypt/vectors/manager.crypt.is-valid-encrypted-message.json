@@ -1,0 +1,54 @@
+{
+  "operation": "crypt.manager.crypt.is-valid-encrypted-message",
+  "returns": "bool, isValidEncryptedMessage(text); it takes no key. configuredKey is the key in the cipher adapter config. key is the per-call key; an absent key calls the operation with no key argument. A key is 32 bytes, written as 64 lowercase hex characters; a port whose adapter takes raw bytes decodes the hex first. input.encrypted is literal text. Or input.encrypt names what the test encrypts first, with input.encrypt.key or else no key argument: message with encrypt, value with encryptArray, or object (a map of public properties) with encryptObject. input.tamper then changes the result: the test decodes the text with the adapter's own encoding to bytes, changes the bytes, and encodes them again. REPLACE_LAST xors the last byte with 0x01, REPLACE_FIRST xors the first byte with 0x01, DROP_LAST removes the last byte, APPEND adds the byte 0x00. ",
+  "cases": [
+    {
+      "id": "a-message-this-component-encrypted-is-valid",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        }
+      },
+      "expect": true
+    },
+    {
+      "id": "text-that-this-component-did-not-encrypt-is-not-valid",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypted": "invalid"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-string-is-not-valid",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypted": ""
+      },
+      "expect": false
+    },
+    {
+      "id": "a-message-with-a-replaced-last-byte-is-not-valid",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello"
+        },
+        "tamper": "REPLACE_LAST"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-message-encrypted-with-another-key-is-not-valid",
+      "input": {
+        "configuredKey": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "encrypt": {
+          "message": "hello",
+          "key": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100"
+        }
+      },
+      "expect": false
+    }
+  ]
+}
