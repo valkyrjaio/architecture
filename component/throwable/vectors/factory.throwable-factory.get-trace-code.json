@@ -3,7 +3,7 @@
   "returns": {
     "length": "int",
     "lowercaseHex": "bool",
-    "sameCode": "bool, defined in VECTORS.md"
+    "sameCode": "bool — see \"The projection\" in VECTORS.md"
   },
   "compare": "subset",
   "cases": [
@@ -57,6 +57,20 @@
         "throwables": [
           { "type": "first", "message": "Failure", "site": "one" },
           { "type": "first", "message": "", "site": "one" }
+        ]
+      },
+      "expect": { "sameCode": true }
+    },
+    {
+      "id": "a-message-with-a-line-break-does-not-change-the-code",
+      "input": {
+        "throwables": [
+          { "type": "first", "message": "Failure", "site": "one" },
+          {
+            "type": "first",
+            "message": "Order failed\nCard expired",
+            "site": "one"
+          }
         ]
       },
       "expect": { "sameCode": true }

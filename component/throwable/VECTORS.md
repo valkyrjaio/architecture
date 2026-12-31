@@ -15,16 +15,22 @@ This document defines the input shapes and the projection that the Throwable vec
   port.
 - **`message`** is the message of the throwable.
 - **`site`** is `one` or `two`. Each one is a named function in the fixtures of the port. The
-  function creates a throwable of the type that it receives, and returns the throwable.
+  function creates a throwable and returns it. Some languages record a trace only when a throwable
+  is raised. The function then raises the throwable, catches it, and returns it.
 - **`same`** is the index of an earlier entry. The entry is that object, and not a new throwable.
 
 A trace must differ only where a case says so. The test therefore follows two rules:
 
-- **The site function takes the type as its only argument.** It reads the message from a fixture
-  property that the test sets before the call. A language that prints the arguments of a call in
-  a trace then prints no message.
+- **The site function takes no argument.** It reads the type and the message from fixture
+  properties that the test sets before the call. A language that prints the arguments of a call in
+  a trace then prints neither of them.
 - **One call expression in one loop creates every throwable of a case.** The loop picks the site
-  function that the entry names. Two entries with one site then have the same trace.
+  function that the entry names. Two entries of one type with one site then have the same trace.
+
+Warning: some languages also trace the constructor of the throwable. The trace then differs
+between two types, so the case `a-different-type-from-one-site-gives-a-different-code` passes
+there for a hash that leaves the type out. The unit tests of such a port check that the type is
+in the hash.
 
 ## The projection
 
