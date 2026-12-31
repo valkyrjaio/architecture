@@ -166,10 +166,8 @@ Then:
    **Simplified Technical English** in documentation prose, with a code example
    for every rule that has a code shape (see §8).
 4. **Every source file carries the license header** (see §5).
-5. **Target the right branch** (see §7) — improvements/bug fixes go to the lowest
-   affected `??.x`, new features/deprecations go to `master`. Warning: an
-   exception suspends part of this rule today. See
-   [`VERSIONING.md`](convention/VERSIONING.md).
+5. **Target the right branch** (see §7) — a bug fix to existing code goes to the
+   lowest affected `??.x`, and everything else goes to `master`.
 6. **Run the full CI gate** for the language you touched before considering the
    work done — exact commands are in your language's Layer-2 guide.
 7. **One branch and one PR per change.** Create a new branch off the correct
@@ -684,7 +682,7 @@ Open the pull request as a draft. Add the label. Then mark the pull request
 ready. The `ready_for_review` event carries the label, so the review runs once:
 
 ```bash
-gh pr create --draft --base 26.x --title "…" --body-file …
+gh pr create --draft --base master --title "…" --body-file …
 gh pr edit 123 --add-label claude-review
 gh pr ready 123
 ```
@@ -752,9 +750,12 @@ uses.
 
 ### Current working branch
 
-The current working branch is always the current-year `??.x` branch (for 2026,
-`26.x`) — never `master`/`main`. If no current-year branch exists, use the
-previous year's `??.x`; if that does not exist either, fall back to `master`.
+New work goes to `master`, and the next year's `??.x` branch is cut from it. A
+`??.x` branch takes only bug fixes to existing code.
+
+Fix a bug on the lowest affected `??.x` branch, and open one pull request for it.
+The cherry-pick workflow copies the merged fix to every higher branch and to
+`master`. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
@@ -778,16 +779,12 @@ The `prefix` and the PR's base branch are both set by the change type:
 
 | Change type     | Target (base) branch                           | Branch prefix  |
 | --------------- | ---------------------------------------------- | -------------- |
-| Improvement     | Lowest major affected `??.x`                   | `improvement/` |
 | Bug fix         | Lowest major affected `??.x`                   | `fix/`         |
+| Improvement     | `master`                                       | `improvement/` |
 | New feature     | `master`                                       | `feature/`     |
 | Deprecation     | `master`                                       | `deprecation/` |
 | Breaking change | `master` (unless a bug fix — open issue first) | `breaking/`    |
 | Documentation   | Lowest major affected branch the docs apply to | `docs/`        |
-
-Warning: the current-year branch overrides this table until the framework has
-users. Every change targets that branch, including a new feature, a deprecation
-and a breaking change. See [`VERSIONING.md`](convention/VERSIONING.md).
 
 ### Contracts land first
 

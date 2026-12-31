@@ -13,9 +13,8 @@ first laid out because decorators were assumed unavailable. They are available
 now (see "Decorator strategy" below).
 
 Work spans three repos, each with its own standalone PR, released in order.
-Work on the current-year `??.x`/`master` branch as the branch-targeting table
-dictates, in **separate worktrees**, and **ask before committing / pushing /
-opening any PR**. Follow each repo's `AGENTS.md` and the architecture guides
+Work on the branch that the branch-targeting table dictates, in **separate
+worktrees**, and **ask before committing / pushing / opening any PR**. Follow each repo's `AGENTS.md` and the architecture guides
 (`~/Dropbox/Sites/Valkyrja/architecture/AGENTS.md` + `typescript/AGENTS.md`) for
 naming, structure, testing (100% coverage), CI, and commit/PR conventions
 (`[Root] type: Message.` commits, no co-author lines).

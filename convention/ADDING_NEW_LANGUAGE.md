@@ -413,9 +413,9 @@ fixtures.
   immediately before the colon, even when no branch commit carries the marker.
   Fill the PR template (Description, Types of changes, Changes — bold path —
   em dash — what changed).
-- **Branch targeting:** improvements/fixes → lowest affected `NN.x`; features →
-  `master` _in principle_, but note `master` may be frozen and `NN.x` is the live
-  line — check. Branch prefixes: `feature/`, `improvement/`, `fix/`, `docs/`.
+- **Branch targeting:** a bug fix to existing code → lowest affected `NN.x`;
+  everything else → `master`. Branch prefixes: `feature/`, `improvement/`,
+  `fix/`, `docs/`.
 - **Ask before each write action** — before committing, before pushing, before
   opening a PR (creating a branch needs no prompt).
 - **Template workflow-ref pinning is automatic.** Pin the template's `_*-<lang>.yml`

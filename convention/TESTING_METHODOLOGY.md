@@ -255,8 +255,8 @@ Run from the repo root via composer scripts (see [CI_TOOLS.md](CI_TOOLS.md) for 
 5. `composer rector-check` — no changes suggested.
 6. `composer phpunit-coverage` — green and 100% (line and branch).
 
-Other standing rules: every file ends with a trailing newline; American English in prose; improvements/bug-fixes target
-the lowest affected `??.x` branch, new features/deprecations target `master`.
+Other standing rules: every file ends with a trailing newline; American English in prose; a bug fix
+targets the lowest affected `??.x` branch, everything else targets `master`.
 
 ---
 
