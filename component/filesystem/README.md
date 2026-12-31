@@ -190,7 +190,7 @@ filesystem.createDir("archive/2026")
 ```
 
 A directory that `createDir` makes exists in every store while it holds no file. Any
-other directory stays after its last file goes, except on S3.
+other directory stays after its last file goes, except in a store such as S3.
 
 A `rename` of a directory moves everything under it, in every store:
 

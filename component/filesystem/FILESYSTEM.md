@@ -121,9 +121,9 @@ empty object for each, whose path is the directory and a separator. That object 
 marks the directory. It is no file, and its visibility is not a visibility of the
 directory.
 
-**A directory that no `createDir` made stays after its last file goes, except on S3.**
-The command keeps it, and so do the local and the in-memory adapters. On S3 the directory
-is only the start of its files' paths, so it goes with the last file. To keep it there,
+**A directory that no `createDir` made stays after its last file goes, except in a store
+such as S3.** The command keeps it, and so do the local and the in-memory adapters. In a
+store such as S3 the directory is only the start of its files' paths, so it goes with the last file. To keep it there,
 each `delete` and each `rename` would need extra requests.
 
 **What a new path holds decides whether a `rename` or a `copy` goes:**
@@ -183,8 +183,8 @@ directory.
 Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
 
-**A `listContents` of a missing directory gives an empty list.** The command fails. S3
-cannot tell a missing directory from an empty one, so no store reports the difference.
+**A `listContents` of a missing directory gives an empty list.** The command fails, but a
+list cannot say that the operation failed.
 
 **A `listContents` of a file gives an empty list.** The command lists the file, but the
 operation takes a directory.
