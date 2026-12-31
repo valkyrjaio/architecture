@@ -1,0 +1,155 @@
+{
+  "operation": "log.logger.logger.log",
+  "returns": {
+    "content": "string|null — the bytes of the file after the call, decoded as UTF-8, with every occurrence of the host line ending (\\r\\n on Windows, \\n elsewhere) replaced by \\n and no other change; null for an adapter that writes no file"
+  },
+  "cases": [
+    {
+      "id": "log-at-debug-writes-the-same-record-as-debug",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "DEBUG",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.DEBUG: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-info-writes-the-same-record-as-info",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "INFO",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-notice-writes-the-same-record-as-notice",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "NOTICE",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.NOTICE: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-warning-writes-the-same-record-as-warning",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "WARNING",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.WARNING: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-error-writes-the-same-record-as-error",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "ERROR",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.ERROR: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-critical-writes-the-same-record-as-critical",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "CRITICAL",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.CRITICAL: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-alert-writes-the-same-record-as-alert",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "ALERT",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.ALERT: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-at-emergency-writes-the-same-record-as-emergency",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "severity": "EMERGENCY",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.EMERGENCY: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "log-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "severity": "ERROR",
+        "message": "Payment declined"
+      },
+      "expect": {
+        "content": null
+      }
+    }
+  ]
+}

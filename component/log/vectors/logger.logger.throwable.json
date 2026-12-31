@@ -1,0 +1,80 @@
+{
+  "operation": "log.logger.logger.throwable",
+  "returns": {
+    "severity": "string|null — the text between the first '.' after '] ' and the next ':' on the first line of the file; null when the file is empty or the adapter writes no file",
+    "parts": "list<string> — take four strings: traceCode = the code ThrowableFactory gives for the throwable; throwableMessage = the throwable's message; message = the caller's message; trace = the port's text for the first frame of the throwable's trace only (PHP: the first line of getTraceAsString(); Java: the first StackTraceElement.toString(); TS: the first line of stack that starts with 'at ' after its leading spaces, because the first line of a TS stack is the name and the message, not a frame; Go: the first recorded frame as function:line, the form GetTraceCode signs). Find the first occurrence of each string in the file content. List the names of the strings found, ordered by that position. An adapter that writes nothing gives []",
+    "separateLines": "bool — the first occurrences of the found strings lie on different lines, counting the \\n characters before each position; true when fewer than two are found"
+  },
+  "cases": [
+    {
+      "id": "throwable-records-at-the-error-severity-with-every-part-in-order",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "throwable": {
+          "type": "first",
+          "message": "Card expired"
+        },
+        "message": "Charge failed"
+      },
+      "expect": {
+        "severity": "ERROR",
+        "parts": [
+          "traceCode",
+          "throwableMessage",
+          "message",
+          "trace"
+        ],
+        "separateLines": true
+      }
+    },
+    {
+      "id": "throwable-with-context-keeps-every-part-in-order",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "throwable": {
+          "type": "first",
+          "message": "Card expired"
+        },
+        "message": "Charge failed",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "severity": "ERROR",
+        "parts": [
+          "traceCode",
+          "throwableMessage",
+          "message",
+          "trace"
+        ],
+        "separateLines": true
+      }
+    },
+    {
+      "id": "throwable-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "throwable": {
+          "type": "first",
+          "message": "Card expired"
+        },
+        "message": "Charge failed",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "severity": null,
+        "parts": [],
+        "separateLines": true
+      }
+    }
+  ]
+}

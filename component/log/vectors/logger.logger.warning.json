@@ -1,0 +1,50 @@
+{
+  "operation": "log.logger.logger.warning",
+  "returns": {
+    "content": "string|null — the bytes of the file after the call, decoded as UTF-8, with every occurrence of the host line ending (\\r\\n on Windows, \\n elsewhere) replaced by \\n and no other change; null for an adapter that writes no file"
+  },
+  "cases": [
+    {
+      "id": "warning-writes-one-record-at-the-warning-severity",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.WARNING: Payment declined\n"
+      }
+    },
+    {
+      "id": "warning-writes-the-context-as-json-after-the-message",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.WARNING: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "warning-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": null
+      }
+    }
+  ]
+}

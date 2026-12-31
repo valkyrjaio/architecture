@@ -1,0 +1,176 @@
+{
+  "operation": "log.logger.logger.info",
+  "returns": {
+    "content": "string|null — the bytes of the file after the call, decoded as UTF-8, with every occurrence of the host line ending (\\r\\n on Windows, \\n elsewhere) replaced by \\n and no other change; null for an adapter that writes no file"
+  },
+  "cases": [
+    {
+      "id": "info-writes-one-record-at-the-info-severity",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Payment declined\n"
+      }
+    },
+    {
+      "id": "info-writes-the-context-as-json-after-the-message",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Payment declined {\"orderId\":4821}\n"
+      }
+    },
+    {
+      "id": "info-on-the-null-adapter-writes-nothing",
+      "input": {
+        "adapter": "null",
+        "message": "Payment declined",
+        "context": {
+          "orderId": 4821
+        }
+      },
+      "expect": {
+        "content": null
+      }
+    },
+    {
+      "id": "an-empty-context-adds-nothing-after-the-message",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed",
+        "context": {}
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Order placed\n"
+      }
+    },
+    {
+      "id": "the-context-writes-each-json-value-type",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed",
+        "context": {
+          "buyer": {
+            "tier": "gold"
+          },
+          "id": 7,
+          "note": null,
+          "paid": true,
+          "rate": 1.5,
+          "tags": [
+            "a",
+            "b"
+          ]
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Order placed {\"buyer\":{\"tier\":\"gold\"},\"id\":7,\"note\":null,\"paid\":true,\"rate\":1.5,\"tags\":[\"a\",\"b\"]}\n"
+      }
+    },
+    {
+      "id": "an-empty-list-in-the-context-is-written-as-an-empty-json-array",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed",
+        "context": {
+          "tags": []
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Order placed {\"tags\":[]}\n"
+      }
+    },
+    {
+      "id": "a-quote-and-a-backslash-in-the-context-are-json-escaped",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed",
+        "context": {
+          "note": "a\"b\\c"
+        }
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Order placed {\"note\":\"a\\\"b\\\\c\"}\n"
+      }
+    },
+    {
+      "id": "the-message-keeps-its-leading-and-trailing-spaces",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "  Order placed  "
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO:   Order placed  \n"
+      }
+    },
+    {
+      "id": "a-message-with-a-line-break-still-ends-with-a-line-ending",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed\nsecond line"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] orders.INFO: Order placed\nsecond line\n"
+      }
+    },
+    {
+      "id": "a-record-is-appended-after-the-records-already-in-the-file",
+      "input": {
+        "adapter": "file",
+        "file": {
+          "fixture": "file/existing-record.log"
+        },
+        "channel": "orders",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Payment declined"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:21+00:00] orders.INFO: Order placed\n[2026-10-12T03:15:22+00:00] orders.INFO: Payment declined\n"
+      }
+    },
+    {
+      "id": "the-channel-is-written-before-the-severity",
+      "input": {
+        "adapter": "file",
+        "file": null,
+        "channel": "billing",
+        "time": "2026-10-12T03:15:22+00:00",
+        "message": "Order placed"
+      },
+      "expect": {
+        "content": "[2026-10-12T03:15:22+00:00] billing.INFO: Order placed\n"
+      }
+    }
+  ]
+}
