@@ -1,0 +1,237 @@
+{
+  "operation": "filesystem.manager.local-filesystem.create-dir",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-directory-that-exists-keeps-its-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, true, ["dir/a.txt"]]
+    },
+    {
+      "id": "creates-each-missing-directory-of-the-path",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          }
+        ]
+      },
+      "expect": [true, true]
+    },
+    {
+      "id": "a-file-reports-false-and-keeps-its-content",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "hello\n"]
+    },
+    {
+      "id": "a-path-under-a-file-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["a.txt/dir"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "a-directory-that-exists-stays-after-its-last-file-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true]
+    },
+    {
+      "id": "a-deeper-path-under-a-file-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["a.txt/x/y"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "each-directory-of-the-path-stays-while-it-holds-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true]
+    },
+    {
+      "id": "a-directory-that-exists-keeps-the-visibility-of-its-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["dir/b.txt"]
+          },
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["dir/b.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC", "PRIVATE"]
+    },
+    {
+      "id": "a-directory-of-the-path-that-exists-stays-after-its-last-file-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true, true]
+    }
+  ]
+}

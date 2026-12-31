@@ -1,0 +1,155 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.delete",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "removes-one-file-and-keeps-the-others",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/sub/b.txt"]
+          }
+        ]
+      },
+      "expect": [true, false, true]
+    },
+    {
+      "id": "a-missing-path-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["missing.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt"]]
+    },
+    {
+      "id": "a-directory-reports-false-and-keeps-its-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt"]]
+    },
+    {
+      "id": "a-directory-with-no-files-reports-false-and-stays",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false, true]
+    },
+    {
+      "id": "a-directory-goes-with-its-last-file",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false]
+    },
+    {
+      "id": "each-directory-that-a-write-made-goes-with-its-last-file",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["dir/sub/a.txt", "new\n"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/sub/a.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false, false]
+    }
+  ]
+}

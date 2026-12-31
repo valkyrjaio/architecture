@@ -189,7 +189,8 @@ filesystem.delete("uploads/4821.pdf")
 filesystem.createDir("archive/2026")
 ```
 
-A directory that `createDir` makes exists in every store while it holds no file.
+A directory that `createDir` makes exists in every store while it holds no file. Any
+other directory stays after its last file goes, except in a store such as S3.
 
 A `rename` of a directory moves everything under it, in every store:
 
@@ -202,6 +203,31 @@ A store that keeps a directory only as the start of its files' paths, such as S3
 moves each file. The call takes longer for a directory that holds more files. It
 copies every file before it removes the first original, so a failure loses no file.
 A failure can leave some of the copies.
+
+A `rename` or a `copy` of a file replaces a file at the new path. Every other new path
+that holds something makes the call return false, and nothing changes:
+
+```text
+// False where archive/2025 is a directory. Name the file in the new path.
+filesystem.rename("uploads/4821.pdf", "archive/2025")
+filesystem.rename("uploads/4821.pdf", "archive/2025/4821.pdf")
+```
+
+A `rename` keeps the time of a file, except in a store that moves a file as a copy, such
+as S3. There the file gets the time of the move. A `copy` gives the new file the time of
+the copy. A directory cannot move to a path under itself.
+
+A `createDir` of a directory that exists returns true, and it changes no file and no
+visibility.
+
+A `copy` takes a file only. A `delete` of a missing path or of a directory returns
+false, and so does a `deleteDir` of a missing path, of a file or of the root.
+
+A path cannot run through a file. A write to `a.txt/b.txt` returns false where `a.txt`
+is a file.
+
+The null adapter holds nothing, so no rule here about a path that is taken, missing or
+under a file covers it.
 
 Warning: `deleteDir` removes every file under the path it is given. Pass the
 directory you mean, and never the one above it.
@@ -232,6 +258,9 @@ type = filesystem.mimetype("uploads/4821.pdf")
 Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
 raise for a path that holds no file. This rule does not cover the null adapter.
 Call `exists` first where the file can be missing.
+
+A `listContents` of a missing directory or of a file returns an empty list. The list
+holds the names that start with a dot.
 
 `update`, `updateStream` and `copy` return false for a path that holds no file.
 `rename` and each visibility change return false for a path that holds no file and
@@ -344,6 +373,9 @@ filesystem = new InMemoryFilesystem(
     ),
 )
 ```
+
+A file also takes the time that `timestamp` reports, in seconds since the Unix epoch.
+It is the argument after the metadata, and it is 0 when you pass none.
 
 ## Configuration
 

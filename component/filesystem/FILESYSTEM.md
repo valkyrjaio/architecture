@@ -66,7 +66,8 @@ fails, an operation that reports whether it went reports that it did not go.
 Here the commands fail. S3 has no directory that can be missing, so there the call
 succeeds. Every other store gives the same result.
 
-The rule does not cover the null adapter, because it holds nothing.
+No rule under "Canonical operations" about the result of an operation covers the null
+adapter, because it holds nothing.
 
 ### Reading and writing
 
@@ -114,9 +115,49 @@ visibility.
 and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 **`createDir` makes a directory that exists while it holds no file, in every store.**
-The in-memory adapter keeps each such directory beside its files. A store like S3
-writes an empty object whose path is the name and a separator. That object only marks
-the directory. It is no file, and its visibility is not a visibility of the directory.
+It does the same for each directory of the path, also for one that exists already. The
+in-memory adapter keeps each such directory beside its files. A store like S3 writes one
+empty object for each, whose path is the directory and a separator. That object only
+marks the directory. It is no file, and its visibility is not a visibility of the
+directory.
+
+**A directory that no `createDir` made stays after its last file goes, except in a store
+such as S3.** The command keeps it, and so do the local and the in-memory adapters. In a
+store such as S3 the directory is only the start of its files' paths, so it goes with
+the last file. To keep it there, each `delete` and each `rename` would need extra
+requests.
+
+**What a new path holds decides whether a `rename` or a `copy` goes:**
+
+| The new path holds | A file             | A directory                              |
+| ------------------ | ------------------ | ---------------------------------------- |
+| nothing            | goes               | a `rename` goes, and a `copy` never does |
+| a file             | replaces that file | does not go                              |
+| a directory        | does not go        | does not go                              |
+| the item itself    | does not go        | does not go                              |
+
+The command puts an item inside a directory that is at the new path. An operation here
+does not, because the final path would then depend on what the store holds.
+
+A directory never moves to a path under itself, and nothing moves to a path under a file.
+
+**An operation that removes says so when nothing went.** A `delete` of a missing path or
+of a directory reports that it did not go, and so does a `deleteDir` of a missing path or
+of the root. A `deleteDir` of a file reports that it did not go, and the file stays. The
+command removes the file, but the name of the operation says directory. A store whose own
+removal succeeds for a missing path, such as S3, needs a check before the removal.
+
+**A file and a directory never share a path, and no path runs through a file.** A write,
+a `rename`, a `copy` or a `createDir` that breaks this rule reports that it did not go,
+and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3 allows
+both, so its adapter checks the path first.
+
+**A `createDir` of a directory that exists goes.** It changes no file and no visibility.
+The directory then stays while it holds no file, as a new one does.
+
+**A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
+store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there
+gives the time of the move.
 
 ### Asking about a file
 
@@ -142,6 +183,15 @@ directory.
 
 Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
+
+**A `listContents` of a missing directory gives an empty list.** The command fails, but a
+list cannot say that the operation failed.
+
+**A `listContents` of a file gives an empty list.** The command lists the file, but the
+operation takes a directory.
+
+**A `listContents` gives the names that start with a dot.** The command hides them, but a
+caller cannot delete or count a file that it never sees.
 
 ### Visibility
 

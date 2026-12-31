@@ -1,0 +1,272 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.delete-dir",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "removes-the-directory-and-everything-in-it",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/sub/b.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, false, false, ["dirt/c.txt", "top.txt"]]
+    },
+    {
+      "id": "keeps-a-sibling-whose-name-starts-with-the-same-text",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "exists",
+            "args": ["dirt/c.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["dirt/c.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "other\n"]
+    },
+    {
+      "id": "removes-only-the-directory-it-is-given",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/sub/b.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/a.txt"]
+          }
+        ]
+      },
+      "expect": [true, false, true]
+    },
+    {
+      "id": "a-directory-with-no-files-goes",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false]
+    },
+    {
+      "id": "a-missing-path-reports-false",
+      "input": {
+        "seed": [
+          {
+            "path": "dirt/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dirt/a.txt"]]
+    },
+    {
+      "id": "a-file-reports-false-and-stays",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "hello\n"]
+    },
+    {
+      "id": "the-root-reports-false-and-keeps-everything",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": [""]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt", "dir/b.txt"]]
+    },
+    {
+      "id": "a-directory-that-lists-in-more-than-one-page-goes-whole",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/c.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "other.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "pageSize": 1,
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [true, ["other.txt"]]
+    },
+    {
+      "id": "a-directory-goes-with-its-last-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/sub/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "deleteDir",
+            "args": ["dir/sub"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false]
+    }
+  ]
+}

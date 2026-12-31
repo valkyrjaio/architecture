@@ -4,6 +4,197 @@
   "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
   "cases": [
     {
+      "id": "lists-the-files-the-directory-itself-holds-and-not-a-sibling-with-the-same-name-start",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [["dir/a.txt"]]
+    },
+    {
+      "id": "recursive-lists-every-file-under-the-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["dir", true]
+          }
+        ]
+      },
+      "expect": [["dir/a.txt", "dir/sub/b.txt"]]
+    },
+    {
+      "id": "no-directory-lists-the-files-the-root-holds",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents"
+          }
+        ]
+      },
+      "expect": [["top.txt"]]
+    },
+    {
+      "id": "an-empty-directory-name-lists-the-files-the-root-holds",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": [""]
+          }
+        ]
+      },
+      "expect": [["top.txt"]]
+    },
+    {
+      "id": "recursive-from-the-root-lists-every-file",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [["dir/a.txt", "dir/sub/b.txt", "dirt/c.txt", "top.txt"]]
+    },
+    {
+      "id": "a-written-file-is-listed",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "write",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "listContents"
+          }
+        ]
+      },
+      "expect": [true, ["hello.txt", "new.txt"]]
+    },
+    {
+      "id": "a-deleted-file-is-not-listed",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "listContents"
+          }
+        ]
+      },
+      "expect": [true, []]
+    },
+    {
       "id": "a-created-directory-is-no-file",
       "input": {
         "steps": [
@@ -22,6 +213,87 @@
         ]
       },
       "expect": [true, false, []]
+    },
+    {
+      "id": "a-missing-directory-holds-nothing",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["missing"]
+          },
+          {
+            "call": "listContents",
+            "args": ["missing", true]
+          }
+        ]
+      },
+      "expect": [[], []]
+    },
+    {
+      "id": "a-file-holds-nothing",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["a.txt", true]
+          }
+        ]
+      },
+      "expect": [[], []]
+    },
+    {
+      "id": "names-that-start-with-a-dot-are-listed",
+      "input": {
+        "seed": [
+          {
+            "path": ".env",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/.hidden/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/.keep",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "listContents"
+          },
+          {
+            "call": "listContents",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [
+        [".env"],
+        ["dir/.keep"],
+        [".env", "dir/.hidden/a.txt", "dir/.keep"]
+      ]
     }
   ]
 }

@@ -1,0 +1,435 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.copy",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "duplicates-the-file-and-keeps-the-original",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["copy.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n", "hello\n"]
+    },
+    {
+      "id": "a-change-to-the-copy-leaves-the-original-content",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "update",
+            "args": ["copy.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "hello\n"]
+    },
+    {
+      "id": "a-visibility-change-on-the-copy-leaves-the-original",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibilityPublic",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "copy",
+            "args": ["hello.txt", "copy.txt"]
+          },
+          {
+            "call": "setVisibilityPrivate",
+            "args": ["copy.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, true, "PUBLIC"]
+    },
+    {
+      "id": "a-missing-source-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["missing.txt", "copy.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["copy.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    },
+    {
+      "id": "duplicates-the-file-into-a-directory-that-does-not-exist",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["hello.txt", "archive/copy.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["archive/copy.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n"]
+    },
+    {
+      "id": "a-file-replaces-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n", true]
+    },
+    {
+      "id": "a-file-is-not-copied-onto-a-directory",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["a.txt", "dir/b.txt"]]
+    },
+    {
+      "id": "a-file-is-not-copied-onto-a-directory-with-no-files",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false, ["a.txt"], true]
+    },
+    {
+      "id": "a-file-is-not-copied-onto-itself",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "a.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [false, "hello\n"]
+    },
+    {
+      "id": "a-file-is-not-copied-to-a-path-under-a-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["b.txt", "a.txt/b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt", "b.txt"]]
+    },
+    {
+      "id": "a-directory-is-not-copied",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["dir", "other"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, ["dir/a.txt"]]
+    },
+    {
+      "id": "a-directory-with-no-files-is-not-copied",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "copy",
+            "args": ["dir", "other"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["other"]
+          }
+        ]
+      },
+      "expect": [true, false, false]
+    },
+    {
+      "id": "a-missing-source-keeps-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["missing.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          }
+        ]
+      },
+      "expect": [false, "other\n"]
+    },
+    {
+      "id": "a-file-is-copied-to-a-path-that-another-directory-name-starts-with",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir"]
+          },
+          {
+            "call": "read",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "hello\n"]
+    },
+    {
+      "id": "the-copy-has-the-time-of-the-copy-and-the-original-keeps-its-time",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt",
+            "modified": 1000000000
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["b.txt"]
+          },
+          {
+            "call": "timestamp",
+            "args": ["a.txt"]
+          }
+        ]
+      },
+      "expect": [true, "NEW", "KEPT"]
+    },
+    {
+      "id": "a-failed-copy-keeps-the-file-at-the-new-path",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "b.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "copyFails": "a.txt",
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "b.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["b.txt"]
+          }
+        ]
+      },
+      "expect": [false, "other\n"]
+    },
+    {
+      "id": "a-directory-that-a-copy-made-goes-with-its-last-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir/b.txt"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false]
+    }
+  ]
+}

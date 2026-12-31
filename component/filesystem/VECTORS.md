@@ -53,6 +53,15 @@ a path and a fixture:
 - **The S3 test** puts one object in the bucket double for each entry. The key is
   the path.
 
+An entry can also name `modified`, the time when the file last changed, in seconds
+since the Unix epoch. The local test sets that time on the file, the in-memory test
+passes it to the in-memory file, with the metadata that a file has when it gets none, and
+the double stores it with the object:
+
+```json
+{ "seed": [{ "path": "a.txt", "fixture": "seed/hello.txt", "modified": 1000000000 }] }
+```
+
 A case with no `seed` starts with no files.
 
 ---
@@ -60,7 +69,8 @@ A case with no `seed` starts with no files.
 ## The bucket double
 
 The test gives the S3 adapter a client whose calls reach a map in memory, and no
-service. The map holds the content and the visibility of each key. An object
+service. The map holds the content, the visibility and the time of each key. A write and
+a copy set the time of the request. An object
 is private unless the request that writes it sets a visibility. A copy is a new object,
 so it does not keep the visibility of its source.
 
@@ -69,7 +79,7 @@ The double answers each request as S3 does:
 - A listing takes a prefix and a delimiter, and it gives its keys in byte order, in pages.
   `input.pageSize` is the number of keys in a page. An absent `pageSize` is 1000.
 - A key that ends in `/` is an object like any other. The double holds no directory
-  of its own, so `createDir` of `dir` stores an empty object with the key `dir/`.
+  of its own, so `createDir` of `dir/sub` stores two empty objects, with the keys `dir/` and `dir/sub/`.
 - A copy, a read or a visibility change of a missing key fails. A removal of a missing
   key succeeds.
 
@@ -109,6 +119,9 @@ key:
 - `metadata` is the in-memory metadata of the file. Its `visibility` is the case
   name. With no `metadata`, the test passes no metadata argument.
 
+The test passes no time. A `timestamp` result is the whole number of seconds that the file
+reports.
+
 The steps then run on the constructed adapter.
 
 ---
@@ -141,7 +154,7 @@ Each step gives one result in `expect`:
 
 ### A timestamp after a write
 
-A `timestamp` result in a case that writes the file is a bool:
+In a case whose seed names no `modified`, a `timestamp` result after a write is a bool:
 
 1. The test reads the clock before the first step of the case.
 2. The test reads the clock after the `timestamp` step.
@@ -152,6 +165,17 @@ A `timestamp` result in a case that writes the file is a bool:
 
 The 1 second of tolerance allows for a store that rounds the time of a change
 down.
+
+### A timestamp of a seeded file
+
+In a case whose seed names `modified`, the test converts the timestamp to whole seconds
+since the Unix epoch. The result is then one of three names:
+
+| Name    | The timestamp                              |
+| ------- | ------------------------------------------ |
+| `KEPT`  | equals the `modified` time of the seed     |
+| `NEW`   | passes the clock test of the section above |
+| `OTHER` | is any other time                          |
 
 ---
 

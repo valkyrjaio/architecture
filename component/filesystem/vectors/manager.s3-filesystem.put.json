@@ -1,0 +1,169 @@
+{
+  "operation": "filesystem.manager.s3-filesystem.put",
+  "adapter": "s3",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "writes-a-file-at-a-missing-path",
+      "input": {
+        "steps": [
+          {
+            "call": "put",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    },
+    {
+      "id": "replaces-the-file-at-a-path-that-holds-one",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["hello.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    },
+    {
+      "id": "a-directory-reports-false-and-keeps-its-files",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["dir", "new\n"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, false, ["dir/a.txt"]]
+    },
+    {
+      "id": "a-directory-with-no-files-reports-false-and-stays",
+      "input": {
+        "steps": [
+          {
+            "call": "createDir",
+            "args": ["dir"]
+          },
+          {
+            "call": "put",
+            "args": ["dir", "new\n"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, false, false, true]
+    },
+    {
+      "id": "a-path-under-a-file-reports-false-and-keeps-the-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["a.txt/b.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "a-deeper-path-under-a-file-reports-false-and-keeps-the-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["a.txt/x/y.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["a.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, "hello\n", ["a.txt"]]
+    },
+    {
+      "id": "writes-to-a-path-that-another-directory-name-starts-with",
+      "input": {
+        "seed": [
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["dir", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    }
+  ]
+}
