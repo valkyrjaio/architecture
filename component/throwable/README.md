@@ -65,7 +65,7 @@ where it was raised. A caller catches a name that says what went wrong.
 ## The trace code
 
 The component derives a **trace code** from a throwable: a hash of its type and
-its trace, rendered as hex.
+its trace, rendered as lowercase hex. The message is not part of the hash.
 
 ```text
 code = ThrowableFactory.getTraceCode(throwable)
