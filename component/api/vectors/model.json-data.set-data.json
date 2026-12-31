@@ -1,0 +1,50 @@
+{
+  "operation": "api.model.json-data.set-data",
+  "returns": {
+    "item": "map<string, mixed> or null (an object projects as its field map)",
+    "itemKey": "string",
+    "items": "list<map<string, mixed>> or null",
+    "itemsKey": "string",
+    "total": "int or null",
+    "messages": "list<string> or null",
+    "data": "map<string, mixed> or null",
+    "returnsTheData": "bool (the last step returned the data that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-data-replaces-the-data",
+      "input": {
+        "steps": [
+          {
+            "call": "setData",
+            "args": [
+              {
+                "a": 1
+              }
+            ]
+          },
+          {
+            "call": "setData",
+            "args": [
+              {
+                "b": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "item": null,
+        "itemKey": "item",
+        "items": null,
+        "itemsKey": "items",
+        "total": null,
+        "messages": null,
+        "data": {
+          "b": 2
+        },
+        "returnsTheData": true
+      }
+    }
+  ]
+}

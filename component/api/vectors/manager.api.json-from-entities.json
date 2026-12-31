@@ -1,0 +1,84 @@
+{
+  "operation": "api.manager.api.json-from-entities",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int"
+  },
+  "cases": [
+    {
+      "id": "the-entities-sit-under-the-type-name-with-an-s-appended",
+      "input": {
+        "entities": [
+          {
+            "type": "EntityOrderFixture",
+            "fields": {
+              "id": 4821,
+              "total": 1999
+            }
+          },
+          {
+            "type": "EntityOrderFixture",
+            "fields": {
+              "id": 4822,
+              "total": 500
+            }
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "entityorderfixtures": [
+            {
+              "id": 4821,
+              "total": 1999
+            },
+            {
+              "id": 4822,
+              "total": 500
+            }
+          ]
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "each-entity-is-mapped-in-its-storable-form",
+      "input": {
+        "entities": [
+          {
+            "type": "EntityOrderFixture",
+            "fields": {
+              "id": 4821,
+              "total": 1999,
+              "draftNote": "check stock"
+            },
+            "unstored": ["draftNote"]
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "entityorderfixtures": [
+            {
+              "id": 4821,
+              "total": 1999
+            }
+          ]
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    }
+  ]
+}

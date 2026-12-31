@@ -1,0 +1,16 @@
+{
+  "operation": "api.constant.status.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "success-is-success",
+      "input": "SUCCESS",
+      "expect": "success"
+    },
+    {
+      "id": "error-is-error",
+      "input": "ERROR",
+      "expect": "error"
+    }
+  ]
+}

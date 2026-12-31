@@ -1,0 +1,88 @@
+{
+  "operation": "api.model.json.as-array",
+  "returns": "map<string, mixed> (statusCode projects as its int value)",
+  "cases": [
+    {
+      "id": "as-array-holds-every-part-of-a-new-envelope",
+      "input": {
+        "steps": []
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "as-array-holds-an-empty-message",
+      "input": {
+        "steps": [
+          {
+            "call": "setMessage",
+            "args": [""]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": "",
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "as-array-holds-every-part-that-was-set",
+      "input": {
+        "steps": [
+          {
+            "call": "setData",
+            "args": [
+              {
+                "order": {
+                  "id": 4821
+                }
+              }
+            ]
+          },
+          {
+            "call": "setMessage",
+            "args": ["Order placed."]
+          },
+          {
+            "call": "setError",
+            "args": ["First."]
+          },
+          {
+            "call": "setWarning",
+            "args": ["Provisional."]
+          },
+          {
+            "call": "setStatus",
+            "args": ["error"]
+          },
+          {
+            "call": "setStatusCode",
+            "args": [201]
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "order": {
+            "id": 4821
+          }
+        },
+        "message": "Order placed.",
+        "errors": ["First."],
+        "warnings": ["Provisional."],
+        "status": "error",
+        "statusCode": 201
+      }
+    }
+  ]
+}

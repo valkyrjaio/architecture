@@ -1,0 +1,34 @@
+{
+  "operation": "api.model.json.set-message",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int",
+    "returnsTheEnvelope": "bool (the last step returned the envelope that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-message-replaces-the-message",
+      "input": {
+        "steps": [
+          {
+            "call": "setMessage",
+            "args": ["Order placed."]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": "Order placed.",
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    }
+  ]
+}

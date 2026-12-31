@@ -1,0 +1,38 @@
+{
+  "operation": "api.manager.api.json-from-exception",
+  "compare": "subset",
+  "returns": {
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
+  },
+  "cases": [
+    {
+      "id": "a-throwable-maps-to-an-envelope-without-its-text-or-its-trace",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    },
+    {
+      "id": "debug-mode-keeps-the-text-and-the-trace-out-of-the-envelope",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": true
+      },
+      "expect": {
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    }
+  ]
+}

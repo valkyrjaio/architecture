@@ -1,0 +1,58 @@
+{
+  "operation": "api.model.json.set-status-code",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int",
+    "returnsTheEnvelope": "bool (the last step returned the envelope that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-status-code-replaces-the-status-code",
+      "input": {
+        "steps": [
+          {
+            "call": "setStatusCode",
+            "args": [201]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 201,
+        "returnsTheEnvelope": true
+      }
+    },
+    {
+      "id": "set-status-code-keeps-the-status",
+      "input": {
+        "steps": [
+          {
+            "call": "setStatus",
+            "args": ["error"]
+          },
+          {
+            "call": "setStatusCode",
+            "args": [200]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "error",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    }
+  ]
+}

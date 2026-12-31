@@ -1,0 +1,82 @@
+{
+  "operation": "api.manager.api.json-from-objects",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int"
+  },
+  "cases": [
+    {
+      "id": "the-objects-sit-under-the-type-name-with-an-s-appended",
+      "input": {
+        "objects": [
+          {
+            "type": "OrderFixture",
+            "fields": {
+              "id": 4821,
+              "total": 1999
+            }
+          },
+          {
+            "type": "OrderFixture",
+            "fields": {
+              "id": 4822,
+              "total": 500
+            }
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "orderfixtures": [
+            {
+              "id": 4821,
+              "total": 1999
+            },
+            {
+              "id": 4822,
+              "total": 500
+            }
+          ]
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "one-object-is-a-list-of-one",
+      "input": {
+        "objects": [
+          {
+            "type": "OrderFixture",
+            "fields": {
+              "id": 4821,
+              "total": 1999
+            }
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "orderfixtures": [
+            {
+              "id": 4821,
+              "total": 1999
+            }
+          ]
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    }
+  ]
+}

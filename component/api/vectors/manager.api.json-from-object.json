@@ -1,0 +1,61 @@
+{
+  "operation": "api.manager.api.json-from-object",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int"
+  },
+  "cases": [
+    {
+      "id": "the-object-sits-under-its-lowercased-short-type-name",
+      "input": {
+        "object": {
+          "type": "OrderFixture",
+          "fields": {
+            "id": 4821,
+            "total": 1999
+          }
+        }
+      },
+      "expect": {
+        "data": {
+          "orderfixture": {
+            "id": 4821,
+            "total": 1999
+          }
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    },
+    {
+      "id": "a-multi-word-type-name-is-lowercased-without-a-separator",
+      "input": {
+        "object": {
+          "type": "OrderLineFixture",
+          "fields": {
+            "sku": "a-1"
+          }
+        }
+      },
+      "expect": {
+        "data": {
+          "orderlinefixture": {
+            "sku": "a-1"
+          }
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200
+      }
+    }
+  ]
+}

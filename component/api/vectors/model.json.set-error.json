@@ -1,0 +1,82 @@
+{
+  "operation": "api.model.json.set-error",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int",
+    "returnsTheEnvelope": "bool (the last step returned the envelope that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-error-adds-one-error-after-the-others",
+      "input": {
+        "steps": [
+          {
+            "call": "setError",
+            "args": ["First."]
+          },
+          {
+            "call": "setError",
+            "args": ["Second."]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": ["First.", "Second."],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    },
+    {
+      "id": "set-error-keeps-a-duplicate-error",
+      "input": {
+        "steps": [
+          {
+            "call": "setError",
+            "args": ["First."]
+          },
+          {
+            "call": "setError",
+            "args": ["First."]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": ["First.", "First."],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    },
+    {
+      "id": "set-error-does-not-change-the-status",
+      "input": {
+        "steps": [
+          {
+            "call": "setError",
+            "args": ["The card issuer declined the charge."]
+          }
+        ]
+      },
+      "expect": {
+        "data": null,
+        "message": null,
+        "errors": ["The card issuer declined the charge."],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    }
+  ]
+}

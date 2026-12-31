@@ -1,0 +1,36 @@
+{
+  "operation": "api.model.json-data.set-items-key",
+  "returns": {
+    "item": "map<string, mixed> or null (an object projects as its field map)",
+    "itemKey": "string",
+    "items": "list<map<string, mixed>> or null",
+    "itemsKey": "string",
+    "total": "int or null",
+    "messages": "list<string> or null",
+    "data": "map<string, mixed> or null",
+    "returnsTheData": "bool (the last step returned the data that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-items-key-replaces-the-items-key",
+      "input": {
+        "steps": [
+          {
+            "call": "setItemsKey",
+            "args": ["orders"]
+          }
+        ]
+      },
+      "expect": {
+        "item": null,
+        "itemKey": "item",
+        "items": null,
+        "itemsKey": "orders",
+        "total": null,
+        "messages": null,
+        "data": null,
+        "returnsTheData": true
+      }
+    }
+  ]
+}

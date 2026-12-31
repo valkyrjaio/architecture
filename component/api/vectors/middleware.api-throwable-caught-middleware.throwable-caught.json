@@ -1,0 +1,70 @@
+{
+  "operation": "api.middleware.api-throwable-caught-middleware.throwable-caught",
+  "compare": "subset",
+  "returns": {
+    "status": "int",
+    "envelopeKeys": "list<string> (the top-level keys of the body, sorted)",
+    "envelopeStatus": "string (the status in the body)",
+    "envelopeStatusCode": "int (the statusCode in the body)",
+    "envelopeMessage": "string or null (the message in the body)",
+    "envelopeErrors": "list<string> (the errors in the body)",
+    "envelopeWarnings": "list<string> (the warnings in the body)",
+    "dataKeys": "list<string> (the keys of the data in the body)",
+    "traceCodeIsTheThrowableTraceCode": "bool (see VECTORS.md, \"The trace code\")",
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
+  },
+  "cases": [
+    {
+      "id": "a-caught-throwable-becomes-an-error-envelope-with-a-trace-code",
+      "input": {
+        "response": {
+          "status": 500,
+          "headers": []
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 500,
+        "envelopeKeys": [
+          "data",
+          "errors",
+          "message",
+          "status",
+          "statusCode",
+          "warnings"
+        ],
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 500,
+        "envelopeMessage": null,
+        "envelopeErrors": [],
+        "envelopeWarnings": [],
+        "dataKeys": ["traceCode"],
+        "traceCodeIsTheThrowableTraceCode": true,
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    },
+    {
+      "id": "the-envelope-keeps-the-status-code-the-response-carries",
+      "input": {
+        "response": {
+          "status": 404,
+          "headers": []
+        },
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        }
+      },
+      "expect": {
+        "status": 404,
+        "envelopeStatus": "error",
+        "envelopeStatusCode": 404
+      }
+    }
+  ]
+}

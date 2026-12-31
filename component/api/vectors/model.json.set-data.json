@@ -1,0 +1,52 @@
+{
+  "operation": "api.model.json.set-data",
+  "returns": {
+    "data": "map<string, mixed> or null (see VECTORS.md, \"Objects in a result\")",
+    "message": "string or null",
+    "errors": "list<string>",
+    "warnings": "list<string>",
+    "status": "string",
+    "statusCode": "int",
+    "returnsTheEnvelope": "bool (the last step returned the envelope that the step was called on)"
+  },
+  "cases": [
+    {
+      "id": "set-data-replaces-the-data",
+      "input": {
+        "steps": [
+          {
+            "call": "setData",
+            "args": [
+              {
+                "a": 1
+              }
+            ]
+          },
+          {
+            "call": "setData",
+            "args": [
+              {
+                "order": {
+                  "id": 4821
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "data": {
+          "order": {
+            "id": 4821
+          }
+        },
+        "message": null,
+        "errors": [],
+        "warnings": [],
+        "status": "success",
+        "statusCode": 200,
+        "returnsTheEnvelope": true
+      }
+    }
+  ]
+}

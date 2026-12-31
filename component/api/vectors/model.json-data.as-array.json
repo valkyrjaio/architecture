@@ -1,0 +1,251 @@
+{
+  "operation": "api.model.json-data.as-array",
+  "returns": "map<string, mixed> (an object projects as its field map)",
+  "cases": [
+    {
+      "id": "new-data-gives-an-empty-map",
+      "input": {
+        "steps": []
+      },
+      "expect": {}
+    },
+    {
+      "id": "the-data-alone-is-given-as-it-is",
+      "input": {
+        "steps": [
+          {
+            "call": "setData",
+            "args": [
+              {
+                "key": "value",
+                "number": 42
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "key": "value",
+        "number": 42
+      }
+    },
+    {
+      "id": "the-item-sits-under-the-item-key",
+      "input": {
+        "steps": [
+          {
+            "call": "setItem",
+            "args": [
+              {
+                "object": {
+                  "type": "OrderFixture",
+                  "fields": {
+                    "id": 4821,
+                    "total": 1999
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "call": "setItemKey",
+            "args": ["order"]
+          }
+        ]
+      },
+      "expect": {
+        "order": {
+          "id": 4821,
+          "total": 1999
+        }
+      }
+    },
+    {
+      "id": "the-item-sits-under-item-by-default",
+      "input": {
+        "steps": [
+          {
+            "call": "setItem",
+            "args": [
+              {
+                "object": {
+                  "type": "OrderFixture",
+                  "fields": {
+                    "id": 4821,
+                    "total": 1999
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "item": {
+          "id": 4821,
+          "total": 1999
+        }
+      }
+    },
+    {
+      "id": "the-items-sit-under-the-items-key",
+      "input": {
+        "steps": [
+          {
+            "call": "setItems",
+            "args": [
+              [
+                {
+                  "object": {
+                    "type": "OrderFixture",
+                    "fields": {
+                      "id": 4821,
+                      "total": 1999
+                    }
+                  }
+                },
+                {
+                  "object": {
+                    "type": "OrderFixture",
+                    "fields": {
+                      "id": 4822,
+                      "total": 500
+                    }
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "call": "setItemsKey",
+            "args": ["orders"]
+          }
+        ]
+      },
+      "expect": {
+        "orders": [
+          {
+            "id": 4821,
+            "total": 1999
+          },
+          {
+            "id": 4822,
+            "total": 500
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-items-sit-under-items-by-default",
+      "input": {
+        "steps": [
+          {
+            "call": "setItems",
+            "args": [
+              [
+                {
+                  "object": {
+                    "type": "OrderFixture",
+                    "fields": {
+                      "id": 4821,
+                      "total": 1999
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "items": [
+          {
+            "id": 4821,
+            "total": 1999
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-total-is-reported-beside-the-items",
+      "input": {
+        "steps": [
+          {
+            "call": "setItems",
+            "args": [
+              [
+                {
+                  "object": {
+                    "type": "OrderFixture",
+                    "fields": {
+                      "id": 4821,
+                      "total": 1999
+                    }
+                  }
+                },
+                {
+                  "object": {
+                    "type": "OrderFixture",
+                    "fields": {
+                      "id": 4822,
+                      "total": 500
+                    }
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "call": "setItemsKey",
+            "args": ["orders"]
+          },
+          {
+            "call": "setTotal",
+            "args": [200]
+          }
+        ]
+      },
+      "expect": {
+        "orders": [
+          {
+            "id": 4821,
+            "total": 1999
+          },
+          {
+            "id": 4822,
+            "total": 500
+          }
+        ],
+        "total": 200
+      }
+    },
+    {
+      "id": "a-total-of-zero-is-reported",
+      "input": {
+        "steps": [
+          {
+            "call": "setTotal",
+            "args": [0]
+          }
+        ]
+      },
+      "expect": {
+        "total": 0
+      }
+    },
+    {
+      "id": "the-messages-sit-under-messages",
+      "input": {
+        "steps": [
+          {
+            "call": "setMessages",
+            "args": [["First.", "Second."]]
+          }
+        ]
+      },
+      "expect": {
+        "messages": ["First.", "Second."]
+      }
+    }
+  ]
+}

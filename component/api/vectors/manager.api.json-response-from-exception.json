@@ -1,0 +1,28 @@
+{
+  "operation": "api.manager.api.json-response-from-exception",
+  "compare": "subset",
+  "returns": {
+    "headers": "map<string, list<string>>",
+    "leaksText": "bool (see VECTORS.md, \"Leak checks\")",
+    "leaksTrace": "bool (see VECTORS.md, \"Leak checks\")"
+  },
+  "cases": [
+    {
+      "id": "a-throwable-gives-a-json-response-without-its-text-or-its-trace",
+      "input": {
+        "throwable": {
+          "type": "plain",
+          "message": "secret-diagnosis-7f3a"
+        },
+        "debug": false
+      },
+      "expect": {
+        "headers": {
+          "content-type": ["application/json"]
+        },
+        "leaksText": false,
+        "leaksTrace": false
+      }
+    }
+  ]
+}
