@@ -220,10 +220,7 @@
             "class": "Where",
             "value": {
               "name": "id",
-              "value": [
-                1,
-                3
-              ]
+              "value": [1, 3]
             },
             "comparison": "IN"
           }
@@ -315,9 +312,7 @@
                   "chain": [
                     {
                       "call": "withColumns",
-                      "args": [
-                        "story_id"
-                      ]
+                      "args": ["story_id"]
                     },
                     {
                       "call": "withWhere",

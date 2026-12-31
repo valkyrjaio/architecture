@@ -16,12 +16,8 @@
         "table": "featured_posts",
         "idField": "entity_id",
         "repository": "featured-post-repository",
-        "relationships": [
-          "author"
-        ],
-        "unstored": [
-          "editorNote"
-        ],
+        "relationships": ["author"],
+        "unstored": ["editorNote"],
         "dated": {
           "format": "DEFAULT",
           "dateCreatedField": "created_at",
@@ -36,12 +32,8 @@
         "table": "featured_posts",
         "idField": "entity_id",
         "repository": "featured-post-repository",
-        "relationships": [
-          "author"
-        ],
-        "unstored": [
-          "editorNote"
-        ],
+        "relationships": ["author"],
+        "unstored": ["editorNote"],
         "dated": {
           "format": "DEFAULT",
           "dateCreatedField": "created_at",

@@ -35,9 +35,7 @@
         "chain": [
           {
             "call": "withAlias",
-            "args": [
-              "s"
-            ]
+            "args": ["s"]
           },
           {
             "call": "withWhere",
@@ -259,9 +257,7 @@
         "chain": [
           {
             "call": "withFrom",
-            "args": [
-              "archive"
-            ]
+            "args": ["archive"]
           }
         ]
       },

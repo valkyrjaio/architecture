@@ -39,9 +39,7 @@
             }
           ]
         },
-        "args": [
-          2
-        ]
+        "args": [2]
       },
       "expect": {
         "result": {
@@ -63,12 +61,8 @@
             "table": "featured_posts",
             "idField": "entity_id",
             "repository": "featured-post-repository",
-            "relationships": [
-              "author"
-            ],
-            "unstored": [
-              "editorNote"
-            ]
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
           }
         },
         "rows": {
@@ -83,9 +77,7 @@
             }
           ]
         },
-        "args": [
-          3
-        ]
+        "args": [3]
       },
       "expect": {
         "result": {
@@ -129,9 +121,7 @@
             }
           ]
         },
-        "args": [
-          9
-        ]
+        "args": [9]
       },
       "expect": {
         "result": null
@@ -166,9 +156,7 @@
             }
           ]
         },
-        "args": [
-          1
-        ]
+        "args": [1]
       },
       "fails": true
     },
@@ -200,9 +188,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          "0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e"
-        ]
+        "args": ["0198c5a2-7c3e-7b1a-9f4d-3e2a1b0c9d8e"]
       },
       "expect": {
         "result": {
@@ -239,9 +225,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          "01K32T4Z1Y8QJ5V7N3RXC0M6WB"
-        ]
+        "args": ["01K32T4Z1Y8QJ5V7N3RXC0M6WB"]
       },
       "expect": {
         "result": {
@@ -278,9 +262,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          "0D8xK2mQ7vT4bN9sRw3YzA"
-        ]
+        "args": ["0D8xK2mQ7vT4bN9sRw3YzA"]
       },
       "expect": {
         "result": {
@@ -317,9 +299,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          "V1StGXR8_Z5jdHi6B-myT"
-        ]
+        "args": ["V1StGXR8_Z5jdHi6B-myT"]
       },
       "expect": {
         "result": {
@@ -356,9 +336,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          "intro"
-        ]
+        "args": ["intro"]
       },
       "expect": {
         "result": {
@@ -409,9 +387,7 @@
         "set": {
           "title": "A better title"
         },
-        "args": [
-          7
-        ]
+        "args": [7]
       },
       "expect": {
         "result": {

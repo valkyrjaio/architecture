@@ -17,9 +17,7 @@
             "repository": "repository"
           }
         ],
-        "check": [
-          "post"
-        ]
+        "check": ["post"]
       },
       "expect": {
         "newHas": {
@@ -48,10 +46,7 @@
             "repository": "repository"
           }
         ],
-        "check": [
-          "article",
-          "post"
-        ]
+        "check": ["article", "post"]
       },
       "expect": {
         "newHas": {

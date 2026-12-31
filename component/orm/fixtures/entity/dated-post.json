@@ -1,7 +1,5 @@
 {
-  "contracts": [
-    "dated"
-  ],
+  "contracts": ["dated"],
   "properties": [
     {
       "name": "id",

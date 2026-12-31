@@ -62,9 +62,7 @@
         "chain": [
           {
             "call": "withAlias",
-            "args": [
-              "a"
-            ]
+            "args": ["a"]
           },
           {
             "call": "withSet",
@@ -173,9 +171,7 @@
         "chain": [
           {
             "call": "withFrom",
-            "args": [
-              "archive"
-            ]
+            "args": ["archive"]
           },
           {
             "call": "withSet",
@@ -297,9 +293,7 @@
           },
           {
             "call": "withFrom",
-            "args": [
-              "stories"
-            ]
+            "args": ["stories"]
           }
         ],
         "render": "base",

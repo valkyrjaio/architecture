@@ -44,9 +44,7 @@
           "status": "draft",
           "body": null
         },
-        "args": [
-          "title"
-        ]
+        "args": ["title"]
       },
       "expect": {
         "title": "Intro"

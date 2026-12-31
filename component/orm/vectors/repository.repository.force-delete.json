@@ -125,12 +125,8 @@
             "table": "featured_posts",
             "idField": "entity_id",
             "repository": "featured-post-repository",
-            "relationships": [
-              "author"
-            ],
-            "unstored": [
-              "editorNote"
-            ]
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
           }
         },
         "rows": {

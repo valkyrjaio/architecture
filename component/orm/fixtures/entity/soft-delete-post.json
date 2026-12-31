@@ -1,7 +1,5 @@
 {
-  "contracts": [
-    "softDelete"
-  ],
+  "contracts": ["softDelete"],
   "properties": [
     {
       "name": "id",
