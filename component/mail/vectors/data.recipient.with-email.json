@@ -1,0 +1,42 @@
+{
+  "operation": "mail.data.recipient.with-email",
+  "returns": {
+    "email": "string",
+    "name": "string|null (see VECTORS.md, Unset values)",
+    "hasName": "bool",
+    "originalUnchanged": "bool (see VECTORS.md, With forms)"
+  },
+  "cases": [
+    {
+      "id": "with-email-replaces-the-address-and-keeps-the-name",
+      "input": {
+        "recipient": {
+          "email": "ada@example.com",
+          "name": "Ada Lovelace"
+        },
+        "args": ["ada@example.org"]
+      },
+      "expect": {
+        "email": "ada@example.org",
+        "name": "Ada Lovelace",
+        "hasName": true,
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-email-on-an-unnamed-recipient-keeps-no-name",
+      "input": {
+        "recipient": {
+          "email": "ada@example.com"
+        },
+        "args": ["ada@example.org"]
+      },
+      "expect": {
+        "email": "ada@example.org",
+        "name": null,
+        "hasName": false,
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

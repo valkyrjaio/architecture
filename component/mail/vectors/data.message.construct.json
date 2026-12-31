@@ -1,0 +1,73 @@
+{
+  "operation": "mail.data.message.construct",
+  "returns": {
+    "from": "{email: string, name: string|null, hasName: bool}",
+    "recipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "replyToRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "copyRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "blindCopyRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "attachments": "list<{path: string, name: string|null, hasName: bool}> in the order added",
+    "subject": "string",
+    "body": "string",
+    "isHtml": "bool",
+    "hasPlainBody": "bool",
+    "plainBody": "string|null (see VECTORS.md, Unset values)"
+  },
+  "cases": [
+    {
+      "id": "a-new-message-holds-the-sender-the-subject-and-the-body-and-no-other-part",
+      "input": {
+        "from": {
+          "email": "orders@example.com",
+          "name": "Orders"
+        },
+        "subject": "Order 4821 shipped",
+        "body": "Your order is on its way."
+      },
+      "expect": {
+        "from": {
+          "email": "orders@example.com",
+          "name": "Orders",
+          "hasName": true
+        },
+        "recipients": [],
+        "replyToRecipients": [],
+        "copyRecipients": [],
+        "blindCopyRecipients": [],
+        "attachments": [],
+        "subject": "Order 4821 shipped",
+        "body": "Your order is on its way.",
+        "isHtml": false,
+        "hasPlainBody": false,
+        "plainBody": null
+      }
+    },
+    {
+      "id": "a-new-message-keeps-a-sender-with-no-name",
+      "input": {
+        "from": {
+          "email": "orders@example.com"
+        },
+        "subject": "Order 4821 shipped",
+        "body": "Your order is on its way."
+      },
+      "expect": {
+        "from": {
+          "email": "orders@example.com",
+          "name": null,
+          "hasName": false
+        },
+        "recipients": [],
+        "replyToRecipients": [],
+        "copyRecipients": [],
+        "blindCopyRecipients": [],
+        "attachments": [],
+        "subject": "Order 4821 shipped",
+        "body": "Your order is on its way.",
+        "isHtml": false,
+        "hasPlainBody": false,
+        "plainBody": null
+      }
+    }
+  ]
+}

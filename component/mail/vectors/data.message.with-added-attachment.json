@@ -1,0 +1,265 @@
+{
+  "operation": "mail.data.message.with-added-attachment",
+  "returns": {
+    "from": "{email: string, name: string|null, hasName: bool}",
+    "recipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "replyToRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "copyRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "blindCopyRecipients": "list<{email: string, name: string|null, hasName: bool}> in the order added",
+    "attachments": "list<{path: string, name: string|null, hasName: bool}> in the order added",
+    "subject": "string",
+    "body": "string",
+    "isHtml": "bool",
+    "hasPlainBody": "bool",
+    "plainBody": "string|null (see VECTORS.md, Unset values)",
+    "originalUnchanged": "bool (see VECTORS.md, With forms)"
+  },
+  "cases": [
+    {
+      "id": "with-added-attachment-adds-an-attachment-to-an-empty-set",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "Your order is on its way."
+        },
+        "args": [
+          {
+            "path": "/var/invoices/4822.pdf",
+            "name": "invoice-4822.pdf"
+          }
+        ]
+      },
+      "expect": {
+        "from": {
+          "email": "orders@example.com",
+          "name": "Orders",
+          "hasName": true
+        },
+        "recipients": [],
+        "replyToRecipients": [],
+        "copyRecipients": [],
+        "blindCopyRecipients": [],
+        "attachments": [
+          {
+            "path": "/var/invoices/4822.pdf",
+            "name": "invoice-4822.pdf",
+            "hasName": true
+          }
+        ],
+        "subject": "Order 4821 shipped",
+        "body": "Your order is on its way.",
+        "isHtml": false,
+        "hasPlainBody": false,
+        "plainBody": null,
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-added-attachment-appends-after-the-attachments-already-there",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "<p>Your order is on its way.</p>",
+          "recipients": [
+            {
+              "email": "ada@example.com",
+              "name": "Ada Lovelace"
+            }
+          ],
+          "replyToRecipients": [
+            {
+              "email": "support@example.com",
+              "name": "Support"
+            }
+          ],
+          "copyRecipients": [
+            {
+              "email": "warehouse@example.com"
+            }
+          ],
+          "blindCopyRecipients": [
+            {
+              "email": "audit@example.com"
+            }
+          ],
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            }
+          ],
+          "isHtml": true,
+          "plainBody": "Plain text: order 4821 shipped."
+        },
+        "args": [
+          {
+            "path": "/var/receipts/77.pdf"
+          }
+        ]
+      },
+      "expect": {
+        "from": {
+          "email": "orders@example.com",
+          "name": "Orders",
+          "hasName": true
+        },
+        "recipients": [
+          {
+            "email": "ada@example.com",
+            "name": "Ada Lovelace",
+            "hasName": true
+          }
+        ],
+        "replyToRecipients": [
+          {
+            "email": "support@example.com",
+            "name": "Support",
+            "hasName": true
+          }
+        ],
+        "copyRecipients": [
+          {
+            "email": "warehouse@example.com",
+            "name": null,
+            "hasName": false
+          }
+        ],
+        "blindCopyRecipients": [
+          {
+            "email": "audit@example.com",
+            "name": null,
+            "hasName": false
+          }
+        ],
+        "attachments": [
+          {
+            "path": "/var/invoices/4821.pdf",
+            "name": "invoice.pdf",
+            "hasName": true
+          },
+          {
+            "path": "/var/receipts/77.pdf",
+            "name": null,
+            "hasName": false
+          }
+        ],
+        "subject": "Order 4821 shipped",
+        "body": "<p>Your order is on its way.</p>",
+        "isHtml": true,
+        "hasPlainBody": true,
+        "plainBody": "Plain text: order 4821 shipped.",
+        "originalUnchanged": true
+      }
+    },
+    {
+      "id": "with-added-attachment-appends-an-equal-attachment-again",
+      "input": {
+        "message": {
+          "from": {
+            "email": "orders@example.com",
+            "name": "Orders"
+          },
+          "subject": "Order 4821 shipped",
+          "body": "<p>Your order is on its way.</p>",
+          "recipients": [
+            {
+              "email": "ada@example.com",
+              "name": "Ada Lovelace"
+            }
+          ],
+          "replyToRecipients": [
+            {
+              "email": "support@example.com",
+              "name": "Support"
+            }
+          ],
+          "copyRecipients": [
+            {
+              "email": "warehouse@example.com"
+            }
+          ],
+          "blindCopyRecipients": [
+            {
+              "email": "audit@example.com"
+            }
+          ],
+          "attachments": [
+            {
+              "path": "/var/invoices/4821.pdf",
+              "name": "invoice.pdf"
+            }
+          ],
+          "isHtml": true,
+          "plainBody": "Plain text: order 4821 shipped."
+        },
+        "args": [
+          {
+            "path": "/var/invoices/4821.pdf",
+            "name": "invoice.pdf"
+          }
+        ]
+      },
+      "expect": {
+        "from": {
+          "email": "orders@example.com",
+          "name": "Orders",
+          "hasName": true
+        },
+        "recipients": [
+          {
+            "email": "ada@example.com",
+            "name": "Ada Lovelace",
+            "hasName": true
+          }
+        ],
+        "replyToRecipients": [
+          {
+            "email": "support@example.com",
+            "name": "Support",
+            "hasName": true
+          }
+        ],
+        "copyRecipients": [
+          {
+            "email": "warehouse@example.com",
+            "name": null,
+            "hasName": false
+          }
+        ],
+        "blindCopyRecipients": [
+          {
+            "email": "audit@example.com",
+            "name": null,
+            "hasName": false
+          }
+        ],
+        "attachments": [
+          {
+            "path": "/var/invoices/4821.pdf",
+            "name": "invoice.pdf",
+            "hasName": true
+          },
+          {
+            "path": "/var/invoices/4821.pdf",
+            "name": "invoice.pdf",
+            "hasName": true
+          }
+        ],
+        "subject": "Order 4821 shipped",
+        "body": "<p>Your order is on its way.</p>",
+        "isHtml": true,
+        "hasPlainBody": true,
+        "plainBody": "Plain text: order 4821 shipped.",
+        "originalUnchanged": true
+      }
+    }
+  ]
+}

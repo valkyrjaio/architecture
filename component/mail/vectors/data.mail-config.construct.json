@@ -1,0 +1,26 @@
+{
+  "operation": "mail.data.mail-config.construct",
+  "returns": {
+    "defaultMailer": "string (the label of the class the property names; see VECTORS.md, Class names in a config)"
+  },
+  "cases": [
+    {
+      "id": "the-default-mailer-names-the-log-adapter",
+      "input": {
+        "defaultMailer": "LogMailer"
+      },
+      "expect": {
+        "defaultMailer": "LogMailer"
+      }
+    },
+    {
+      "id": "the-default-mailer-names-the-null-adapter",
+      "input": {
+        "defaultMailer": "NullMailer"
+      },
+      "expect": {
+        "defaultMailer": "NullMailer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "operation": "mail.provider.mail-component-provider.get-container-providers",
+  "returns": "list<string> (class short names)",
+  "cases": [
+    {
+      "id": "container-providers-hold-the-mail-service-provider",
+      "input": {},
+      "expect": ["MailServiceProvider"]
+    }
+  ]
+}

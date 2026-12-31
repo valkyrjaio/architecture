@@ -1,0 +1,24 @@
+{
+  "operation": "mail.data.mail-log-config.construct",
+  "returns": {
+    "mailLogLogger": "string (the label of the class the property names; see VECTORS.md, Class names in a config)"
+  },
+  "cases": [
+    {
+      "id": "the-log-adapter-records-through-the-default-logger-by-default",
+      "input": {},
+      "expect": {
+        "mailLogLogger": "LoggerContract"
+      }
+    },
+    {
+      "id": "the-log-adapter-records-through-the-named-logger",
+      "input": {
+        "mailLogLogger": "NullLogger"
+      },
+      "expect": {
+        "mailLogLogger": "NullLogger"
+      }
+    }
+  ]
+}
