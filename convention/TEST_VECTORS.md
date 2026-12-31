@@ -34,6 +34,7 @@ Each component keeps its vectors beside its contract document:
 component/http/
 ├── HTTP.md
 ├── README.md
+├── VECTORS.md
 ├── fixtures/
 │   └── uploaded-file/
 │       └── file-content.txt
@@ -49,6 +50,16 @@ without the component segment.
 
 Every vector file and every manifest is JSON. Most languages parse JSON with no
 library, so a loader adds the fewest dependencies to a port.
+
+Warning: a rule that lives outside this repository is a rule that a port author
+cannot read. A consumer then guesses the rule, and two ports test different
+behaviors under one case id.
+
+A vector can need a test double, an input shape, a fixture kind or a step call
+that this document does not define. The component states each one in
+`component/<name>/VECTORS.md`. A port author writes the consumer from this
+document, `VECTORS.md` and the vector files alone. A `returns` note can point to
+a section of `VECTORS.md` instead of repeating it.
 
 ---
 
@@ -107,6 +118,9 @@ The rules:
 - **An expected value comes from a document**: the component document, a
   convention, or an RFC. It never comes from what one port does. When the
   ports agree and no document covers the behavior, the agreed value stands.
+- **An input that the contract does not allow fails.** A case that passes such
+  an input expects a failure, even when no document names the failure. The case
+  uses `fails: true` unless a document names the throwable.
 - **A case id is a sentence in kebab case** that states the behavior. A failing
   case names the behavior, and the reader does not have to open the file.
 - **A case id never changes.** A port can refer to the id in a commit message.
@@ -199,6 +213,39 @@ to a fixture class. A resolve gives the label of the object:
 - **`register` takes `{"publishers": {id: steps | null}}`.** Each publisher runs
   its steps on the container that it receives. `[]` is a publisher that
   registers nothing, and `null` is a publisher that cannot be called.
+
+### A vector for one adapter
+
+A component document can let each port choose its integrations, such as a Twig
+view or a Pusher broadcaster. A vector for such an adapter names the adapter in a
+top-level `adapter` key, beside `operation`:
+
+```json
+{
+  "operation": "broadcast.broadcaster.pusher-broadcaster.send",
+  "adapter": "pusher",
+  "returns": { "triggers": "int", "channel": "string", "event": "string" },
+  "cases": [
+    {
+      "id": "a-client-failure-fails-the-send",
+      "input": {
+        "client": "failing",
+        "message": {
+          "channel": "orders.4821",
+          "event": "order.shipped",
+          "message": "Your order has shipped."
+        }
+      },
+      "fails": true
+    }
+  ]
+}
+```
+
+The name is the adapter in kebab case, as the manifest `adapters` map lists it
+for the component. A file with no `adapter` key applies to every port that
+declares the component. An adapter that the component document requires in every
+port, such as a null adapter, takes no key.
 
 ### Every input comes from this repository
 
@@ -313,12 +360,22 @@ A parity test in the port's own suite reads the manifest and applies these rules
 | A declared component, and a case fails                  | Failure                        |
 | A declared component, and no test consumes an operation | Failure                        |
 | A component that is not declared, and a case fails      | A gap, reported and not failed |
+| A declared adapter, and a case of its files fails       | Failure                        |
+| An adapter that is not declared                         | No test runs its files         |
+
+The rule "no test consumes an operation" counts the files with no `adapter` key,
+and the files of each adapter that the port declares. A port with no Twig view
+therefore declares `view` without a Twig consumer.
 
 A port declares a component only when the port passes every vector for it.
-There is no partial component, and no case is skipped. A failing case of an
-undeclared component still runs, and the test reports it as incomplete. The gap
-stays visible in the report, so a port grows one component at a time and the
-reader sees what is missing.
+There is no partial component, and no case is skipped. An adapter is the one
+exception. A component document lets a port leave an integration out for good,
+so a port that does not ship an adapter has no code to run its files against,
+and no gap to report.
+
+A failing case of an undeclared component still runs, and the test reports it as
+incomplete. The gap stays visible in the report, so a port grows one component
+at a time and the reader sees what is missing.
 
 Warning: a declared component that fails a case fails the build. Declare a
 component in the same pull request that fixes its last failing case.

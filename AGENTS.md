@@ -927,11 +927,12 @@ The repository holds four document directories:
 
 A component's directory holds two files. `<NAME>.md` is the contract. `README.md`
 is the master copy of that component's README, which every port carries. A
-component with test vectors also holds `vectors/` and `fixtures/`, which
-[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) defines. A protocol component
-also holds one directory for each subcomponent, with the master copy of that
-subcomponent's README. "How it is organized"
-in the repository [`README.md`](README.md) covers each entry.
+component with test vectors also holds `vectors/` and `fixtures/`, and a
+`VECTORS.md` when those vectors need a rule of their own.
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) defines each one. A protocol
+component also holds one directory for each subcomponent, with the master copy of
+that subcomponent's README. "How it is organized" in the repository
+[`README.md`](README.md) covers each entry.
 
 A contract carries no code example, because an example in one language becomes
 the spelling a port copies instead of the contract it must satisfy. The examples
