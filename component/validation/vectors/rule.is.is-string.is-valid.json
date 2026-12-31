@@ -1,0 +1,55 @@
+{
+  "operation": "validation.rule.is.is-string.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-text-passes",
+      "input": {
+        "subject": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-text-passes",
+      "input": {
+        "subject": ""
+      },
+      "expect": true
+    },
+    {
+      "id": "an-integer-fails",
+      "input": {
+        "subject": 123
+      },
+      "expect": false
+    },
+    {
+      "id": "a-float-fails",
+      "input": {
+        "subject": 3.14
+      },
+      "expect": false
+    },
+    {
+      "id": "a-boolean-fails",
+      "input": {
+        "subject": true
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

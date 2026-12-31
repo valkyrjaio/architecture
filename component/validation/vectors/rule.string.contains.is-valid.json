@@ -1,0 +1,86 @@
+{
+  "operation": "validation.rule.string.contains.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-text-in-the-middle-is-found",
+      "input": {
+        "subject": "hello beautiful world",
+        "text": "beautiful"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-at-the-start-is-found",
+      "input": {
+        "subject": "hello world",
+        "text": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-at-the-end-is-found",
+      "input": {
+        "subject": "hello world",
+        "text": "world"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-whole-subject-is-found",
+      "input": {
+        "subject": "hello",
+        "text": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-absent-text-is-not-found",
+      "input": {
+        "subject": "hello world",
+        "text": "foo"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-search-is-case-sensitive",
+      "input": {
+        "subject": "hello world",
+        "text": "WORLD"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-text-is-found-in-any-subject",
+      "input": {
+        "subject": "hello",
+        "text": ""
+      },
+      "expect": true
+    },
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123,
+        "text": "1"
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null,
+        "text": "test"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": [],
+        "text": "test"
+      },
+      "expect": false
+    }
+  ]
+}

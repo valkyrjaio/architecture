@@ -1,0 +1,55 @@
+{
+  "operation": "validation.rule.is.is-bool.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "true-passes",
+      "input": {
+        "subject": true
+      },
+      "expect": true
+    },
+    {
+      "id": "false-passes",
+      "input": {
+        "subject": false
+      },
+      "expect": true
+    },
+    {
+      "id": "one-fails",
+      "input": {
+        "subject": 1
+      },
+      "expect": false
+    },
+    {
+      "id": "zero-fails",
+      "input": {
+        "subject": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "the-text-true-fails",
+      "input": {
+        "subject": "true"
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "operation": "validation.rule.is.not-equal.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-same-text-fails",
+      "input": {
+        "subject": "hello",
+        "value": "hello"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-different-text-passes",
+      "input": {
+        "subject": "hello",
+        "value": "world"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-same-number-fails",
+      "input": {
+        "subject": 42,
+        "value": 42
+      },
+      "expect": false
+    },
+    {
+      "id": "a-different-number-passes",
+      "input": {
+        "subject": 1,
+        "value": 2
+      },
+      "expect": true
+    },
+    {
+      "id": "a-number-and-its-text-form-differ",
+      "input": {
+        "subject": "42",
+        "value": 42
+      },
+      "expect": true
+    },
+    {
+      "id": "null-and-null-do-not-differ",
+      "input": {
+        "subject": null,
+        "value": null
+      },
+      "expect": false
+    },
+    {
+      "id": "null-and-an-empty-text-differ",
+      "input": {
+        "subject": null,
+        "value": ""
+      },
+      "expect": true
+    }
+  ]
+}

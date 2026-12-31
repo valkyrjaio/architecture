@@ -1,0 +1,86 @@
+{
+  "operation": "validation.rule.string.starts-with.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-matching-prefix-passes",
+      "input": {
+        "subject": "hello world",
+        "text": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-one-letter-prefix-passes",
+      "input": {
+        "subject": "hello",
+        "text": "h"
+      },
+      "expect": true
+    },
+    {
+      "id": "the-whole-subject-passes",
+      "input": {
+        "subject": "hello",
+        "text": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-at-the-end-fails",
+      "input": {
+        "subject": "hello world",
+        "text": "world"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-text-in-the-middle-fails",
+      "input": {
+        "subject": "hello world",
+        "text": "lo wo"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-check-is-case-sensitive",
+      "input": {
+        "subject": "hello world",
+        "text": "HELLO"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-text-passes",
+      "input": {
+        "subject": "hello",
+        "text": ""
+      },
+      "expect": true
+    },
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123,
+        "text": "1"
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null,
+        "text": "test"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": [],
+        "text": "test"
+      },
+      "expect": false
+    }
+  ]
+}

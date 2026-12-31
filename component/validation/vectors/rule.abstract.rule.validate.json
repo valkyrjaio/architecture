@@ -1,0 +1,63 @@
+{
+  "operation": "validation.rule.abstract.rule.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-passing-rule-returns-nothing",
+      "input": {
+        "rule": "Required",
+        "subject": "hello",
+        "message": "Field is required"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-failing-rule-throws-the-rule-failure",
+      "input": {
+        "rule": "Required",
+        "subject": "",
+        "message": "Field is required"
+      },
+      "throws": "ValidationRuleFailureException"
+    },
+    {
+      "id": "a-failing-rule-with-an-argument-throws-the-rule-failure",
+      "input": {
+        "rule": "Min",
+        "subject": "ab",
+        "length": 3,
+        "message": "Minimum 3 characters required"
+      },
+      "throws": "ValidationRuleFailureException"
+    },
+    {
+      "id": "a-passing-rule-with-an-argument-returns-nothing",
+      "input": {
+        "rule": "Max",
+        "subject": "ab",
+        "length": 3,
+        "message": "Too long"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-text-rule-throws-for-a-number-subject",
+      "input": {
+        "rule": "Alpha",
+        "subject": 123,
+        "message": "Only letters allowed"
+      },
+      "throws": "ValidationRuleFailureException"
+    },
+    {
+      "id": "a-number-rule-throws-for-a-number-text-subject",
+      "input": {
+        "rule": "GreaterThan",
+        "subject": "10",
+        "bound": 5,
+        "message": "Too low"
+      },
+      "throws": "ValidationRuleFailureException"
+    }
+  ]
+}

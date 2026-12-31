@@ -1,0 +1,97 @@
+{
+  "operation": "validation.rule.is.is-numeric.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "an-integer-passes",
+      "input": {
+        "subject": 42
+      },
+      "expect": true
+    },
+    {
+      "id": "a-negative-integer-passes",
+      "input": {
+        "subject": -10
+      },
+      "expect": true
+    },
+    {
+      "id": "zero-passes",
+      "input": {
+        "subject": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "a-float-passes",
+      "input": {
+        "subject": 3.14
+      },
+      "expect": true
+    },
+    {
+      "id": "an-integer-text-passes",
+      "input": {
+        "subject": "42"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-negative-integer-text-passes",
+      "input": {
+        "subject": "-5"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-decimal-text-passes",
+      "input": {
+        "subject": "3.14"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-decimal-text-with-no-leading-digit-passes",
+      "input": {
+        "subject": ".5"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-exponent-text-passes",
+      "input": {
+        "subject": "1e10"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-of-letters-fails",
+      "input": {
+        "subject": "abc"
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-boolean-fails",
+      "input": {
+        "subject": true
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

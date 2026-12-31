@@ -1,0 +1,76 @@
+{
+  "operation": "validation.rule.string.alpha.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "lowercase-letters-pass",
+      "input": {
+        "subject": "abc"
+      },
+      "expect": true
+    },
+    {
+      "id": "uppercase-letters-pass",
+      "input": {
+        "subject": "ABC"
+      },
+      "expect": true
+    },
+    {
+      "id": "mixed-case-letters-pass",
+      "input": {
+        "subject": "AbCdEf"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-digit-fails",
+      "input": {
+        "subject": "abc123"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-space-fails",
+      "input": {
+        "subject": "hello world"
+      },
+      "expect": false
+    },
+    {
+      "id": "punctuation-fails",
+      "input": {
+        "subject": "abc!@#"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-text-fails",
+      "input": {
+        "subject": ""
+      },
+      "expect": false
+    },
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

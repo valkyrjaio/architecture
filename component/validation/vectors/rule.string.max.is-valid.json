@@ -1,0 +1,66 @@
+{
+  "operation": "validation.rule.string.max.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-text-shorter-than-the-length-passes",
+      "input": {
+        "subject": "hi",
+        "length": 10
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-of-exactly-the-length-passes",
+      "input": {
+        "subject": "hello",
+        "length": 5
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-longer-than-the-length-fails",
+      "input": {
+        "subject": "hello world",
+        "length": 5
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-text-passes",
+      "input": {
+        "subject": "",
+        "length": 5
+      },
+      "expect": true
+    },
+    {
+      "id": "a-number-fails-even-when-its-digits-are-short-enough",
+      "input": {
+        "subject": 123,
+        "length": 10
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null,
+        "length": 10
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": [
+          "a",
+          "b",
+          "c"
+        ],
+        "length": 10
+      },
+      "expect": false
+    }
+  ]
+}

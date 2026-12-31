@@ -1,0 +1,207 @@
+{
+  "operation": "validation.validator.validator.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "every-rule-passing-reports-valid",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        true
+      ]
+    },
+    {
+      "id": "one-failing-rule-reports-invalid",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "no-rules-report-valid",
+      "input": {
+        "rules": {},
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        true
+      ]
+    },
+    {
+      "id": "two-failing-subjects-report-invalid",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ],
+          "email": [
+            {
+              "rule": "IsEmail",
+              "subject": "nope",
+              "message": "An email is not valid"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "a-later-failing-subject-reports-invalid",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ],
+          "email": [
+            {
+              "rule": "IsEmail",
+              "subject": "nope",
+              "message": "An email is not valid"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "a-second-run-over-the-same-rules-gives-the-same-answer",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "a-run-after-set-rules-reports-only-the-new-rules",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "setRules",
+            "args": [
+              {
+                "fullName": [
+                  {
+                    "rule": "Required",
+                    "subject": "Ada",
+                    "message": "A full name is required"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        null,
+        true
+      ]
+    },
+    {
+      "id": "a-rule-that-throws-another-throwable-is-not-swallowed",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "ThrowingRuleFixture"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

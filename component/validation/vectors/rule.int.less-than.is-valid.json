@@ -1,0 +1,94 @@
+{
+  "operation": "validation.rule.int.less-than.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-number-below-the-bound-passes",
+      "input": {
+        "subject": 5,
+        "bound": 10
+      },
+      "expect": true
+    },
+    {
+      "id": "a-number-equal-to-the-bound-fails",
+      "input": {
+        "subject": 5,
+        "bound": 5
+      },
+      "expect": false
+    },
+    {
+      "id": "a-number-above-the-bound-fails",
+      "input": {
+        "subject": 10,
+        "bound": 5
+      },
+      "expect": false
+    },
+    {
+      "id": "a-negative-number-below-a-negative-bound-passes",
+      "input": {
+        "subject": -10,
+        "bound": -5
+      },
+      "expect": true
+    },
+    {
+      "id": "a-negative-number-above-a-negative-bound-fails",
+      "input": {
+        "subject": -5,
+        "bound": -10
+      },
+      "expect": false
+    },
+    {
+      "id": "minus-one-is-below-zero",
+      "input": {
+        "subject": -1,
+        "bound": 0
+      },
+      "expect": true
+    },
+    {
+      "id": "one-is-not-below-zero",
+      "input": {
+        "subject": 1,
+        "bound": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "a-number-text-fails",
+      "input": {
+        "subject": "5",
+        "bound": 10
+      },
+      "expect": false
+    },
+    {
+      "id": "a-boolean-fails",
+      "input": {
+        "subject": false,
+        "bound": 1
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null,
+        "bound": 10
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": [],
+        "bound": 10
+      },
+      "expect": false
+    }
+  ]
+}

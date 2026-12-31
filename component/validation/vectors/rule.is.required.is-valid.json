@@ -1,0 +1,64 @@
+{
+  "operation": "validation.rule.is.required.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-non-empty-text-passes",
+      "input": {
+        "subject": "hello"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-text-fails",
+      "input": {
+        "subject": ""
+      },
+      "expect": false
+    },
+    {
+      "id": "a-non-zero-number-passes",
+      "input": {
+        "subject": 42
+      },
+      "expect": true
+    },
+    {
+      "id": "zero-fails",
+      "input": {
+        "subject": 0
+      },
+      "expect": false
+    },
+    {
+      "id": "true-passes",
+      "input": {
+        "subject": true
+      },
+      "expect": true
+    },
+    {
+      "id": "false-fails",
+      "input": {
+        "subject": false
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-with-an-item-passes",
+      "input": {
+        "subject": [
+          "item"
+        ]
+      },
+      "expect": true
+    }
+  ]
+}

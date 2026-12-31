@@ -1,0 +1,266 @@
+{
+  "operation": "validation.validator.validator.get-error-messages",
+  "returns": "map<string, string>",
+  "cases": [
+    {
+      "id": "the-map-is-empty-before-is-valid-runs",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        {}
+      ]
+    },
+    {
+      "id": "a-passing-run-gives-an-empty-map",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        true,
+        {}
+      ]
+    },
+    {
+      "id": "an-entry-reads-as-the-subject-a-colon-a-space-and-the-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        {
+          "fullName": "fullName: A full name is required"
+        }
+      ]
+    },
+    {
+      "id": "every-failing-subject-has-an-entry",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ],
+          "email": [
+            {
+              "rule": "IsEmail",
+              "subject": "nope",
+              "message": "An email is not valid"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        {
+          "fullName": "fullName: A full name is required",
+          "email": "email: An email is not valid"
+        }
+      ]
+    },
+    {
+      "id": "a-passing-subject-has-no-entry",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ],
+          "email": [
+            {
+              "rule": "IsEmail",
+              "subject": "nope",
+              "message": "An email is not valid"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        {
+          "email": "email: An email is not valid"
+        }
+      ]
+    },
+    {
+      "id": "the-last-failing-rule-for-a-subject-replaces-the-earlier-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Max",
+              "subject": "Ada Lovelace",
+              "length": 3,
+              "message": "A full name is too long"
+            },
+            {
+              "rule": "Alpha",
+              "subject": "Ada Lovelace",
+              "message": "A full name holds letters only"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        {
+          "fullName": "fullName: A full name holds letters only"
+        }
+      ]
+    },
+    {
+      "id": "a-later-passing-rule-keeps-the-earlier-failure",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Max",
+              "subject": "Ada Lovelace",
+              "length": 3,
+              "message": "A full name is too long"
+            },
+            {
+              "rule": "Required",
+              "subject": "Ada Lovelace",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        {
+          "fullName": "fullName: A full name is too long"
+        }
+      ]
+    },
+    {
+      "id": "a-run-after-set-rules-reports-only-the-failures-of-the-new-rules",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "setRules",
+            "args": [
+              {
+                "fullName": [
+                  {
+                    "rule": "Required",
+                    "subject": "Ada",
+                    "message": "A full name is required"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        null,
+        true,
+        {}
+      ]
+    }
+  ]
+}

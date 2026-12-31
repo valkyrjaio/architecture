@@ -1,0 +1,62 @@
+{
+  "operation": "validation.rule.abstract.rule.get-subject",
+  "returns": "any — the subject as neutral data",
+  "cases": [
+    {
+      "id": "a-rule-returns-its-text-subject",
+      "input": {
+        "rule": "Required",
+        "subject": "hello"
+      },
+      "expect": "hello"
+    },
+    {
+      "id": "a-rule-returns-its-number-subject",
+      "input": {
+        "rule": "GreaterThan",
+        "subject": 42,
+        "bound": 5
+      },
+      "expect": 42
+    },
+    {
+      "id": "a-rule-returns-its-null-subject",
+      "input": {
+        "rule": "Required",
+        "subject": null
+      },
+      "expect": null
+    },
+    {
+      "id": "a-rule-returns-its-list-subject",
+      "input": {
+        "rule": "Required",
+        "subject": [
+          "a",
+          "b"
+        ]
+      },
+      "expect": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "a-rule-returns-its-subject-when-the-subject-fails-the-rule",
+      "input": {
+        "rule": "Min",
+        "subject": "hi",
+        "length": 5
+      },
+      "expect": "hi"
+    },
+    {
+      "id": "a-rule-returns-its-subject-unconverted",
+      "input": {
+        "rule": "IsNumeric",
+        "subject": "25"
+      },
+      "expect": "25"
+    }
+  ]
+}

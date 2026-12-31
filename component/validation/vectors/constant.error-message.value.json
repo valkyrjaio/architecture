@@ -1,0 +1,111 @@
+{
+  "operation": "validation.constant.error-message.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-required-message",
+      "input": "REQUIRED",
+      "expect": "This field is required."
+    },
+    {
+      "id": "the-int-greater-than-message",
+      "input": "INT_GREATER_THAN",
+      "expect": "This field value is too low."
+    },
+    {
+      "id": "the-int-less-than-message",
+      "input": "INT_LESS_THAN",
+      "expect": "This field value is too high."
+    },
+    {
+      "id": "the-is-email-message",
+      "input": "IS_EMAIL",
+      "expect": "This field must be a valid email."
+    },
+    {
+      "id": "the-is-equal-message",
+      "input": "IS_EQUAL",
+      "expect": "This field must be the same."
+    },
+    {
+      "id": "the-is-bool-message",
+      "input": "IS_BOOL",
+      "expect": "This field must be a boolean."
+    },
+    {
+      "id": "the-is-empty-message",
+      "input": "IS_EMPTY",
+      "expect": "This field must be empty."
+    },
+    {
+      "id": "the-is-numeric-message",
+      "input": "IS_NUMERIC",
+      "expect": "This field must be numeric."
+    },
+    {
+      "id": "the-is-string-message",
+      "input": "IS_STRING",
+      "expect": "This field must be a string."
+    },
+    {
+      "id": "the-is-not-empty-message",
+      "input": "IS_NOT_EMPTY",
+      "expect": "This field must not be empty."
+    },
+    {
+      "id": "the-is-not-equal-message",
+      "input": "IS_NOT_EQUAL",
+      "expect": "This field must not be the same."
+    },
+    {
+      "id": "the-entity-exists-message",
+      "input": "ENTITY_EXISTS",
+      "expect": "This field must match an existing entity."
+    },
+    {
+      "id": "the-entity-not-exists-message",
+      "input": "ENTITY_NOT_EXISTS",
+      "expect": "This field must not match an existing entity."
+    },
+    {
+      "id": "the-string-contains-message",
+      "input": "STRING_CONTAINS",
+      "expect": "This field must contain another string."
+    },
+    {
+      "id": "the-string-ends-with-message",
+      "input": "STRING_ENDS_WITH",
+      "expect": "This field must end with another string."
+    },
+    {
+      "id": "the-string-lowercase-message",
+      "input": "STRING_LOWERCASE",
+      "expect": "This field must be lowercase."
+    },
+    {
+      "id": "the-string-max-message",
+      "input": "STRING_MAX",
+      "expect": "This field is too long."
+    },
+    {
+      "id": "the-string-min-message",
+      "input": "STRING_MIN",
+      "expect": "This field is too short."
+    },
+    {
+      "id": "the-string-regex-message",
+      "input": "STRING_REGEX",
+      "expect": "This field must match the regex."
+    },
+    {
+      "id": "the-string-starts-with-message",
+      "input": "STRING_STARTS_WITH",
+      "expect": "This field must start with another string."
+    },
+    {
+      "id": "the-string-uppercase-message",
+      "input": "STRING_UPPERCASE",
+      "expect": "This field must be uppercase."
+    }
+  ]
+}

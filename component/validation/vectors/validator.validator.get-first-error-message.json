@@ -1,0 +1,119 @@
+{
+  "operation": "validation.validator.validator.get-first-error-message",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-first-message-is-empty-before-is-valid-runs",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "getFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        ""
+      ]
+    },
+    {
+      "id": "a-passing-run-gives-an-empty-first-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        true,
+        ""
+      ]
+    },
+    {
+      "id": "a-passing-first-subject-is-skipped",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ],
+          "email": [
+            {
+              "rule": "IsEmail",
+              "subject": "nope",
+              "message": "An email is not valid"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        "email: An email is not valid"
+      ]
+    },
+    {
+      "id": "the-first-message-is-the-last-failure-of-its-subject",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Max",
+              "subject": "Ada Lovelace",
+              "length": 3,
+              "message": "A full name is too long"
+            },
+            {
+              "rule": "Alpha",
+              "subject": "Ada Lovelace",
+              "message": "A full name holds letters only"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        "fullName: A full name holds letters only"
+      ]
+    }
+  ]
+}

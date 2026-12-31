@@ -1,0 +1,146 @@
+{
+  "operation": "validation.rule.string.is-email.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-plain-address-passes",
+      "input": {
+        "subject": "test@example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-dotted-local-part-passes",
+      "input": {
+        "subject": "first.last@example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-plus-tag-passes",
+      "input": {
+        "subject": "user+tag@example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-subdomain-passes",
+      "input": {
+        "subject": "user@mail.example.com"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-one-letter-top-level-label-passes",
+      "input": {
+        "subject": "x@y.z"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-ipv4-address-literal-passes",
+      "input": {
+        "subject": "user@[127.0.0.1]"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-text-with-no-at-sign-fails",
+      "input": {
+        "subject": "invalid"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-text-fails",
+      "input": {
+        "subject": ""
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-local-part-fails",
+      "input": {
+        "subject": "@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-domain-fails",
+      "input": {
+        "subject": "user@"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-unquoted-space-fails",
+      "input": {
+        "subject": "a b@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-second-at-sign-fails",
+      "input": {
+        "subject": "a@b@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "two-dots-in-a-row-in-the-local-part-fail",
+      "input": {
+        "subject": "a..b@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-leading-dot-in-the-local-part-fails",
+      "input": {
+        "subject": ".a@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-trailing-dot-in-the-local-part-fails",
+      "input": {
+        "subject": "a.@example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "two-dots-in-a-row-in-the-domain-fail",
+      "input": {
+        "subject": "user@example..com"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-domain-label-that-starts-with-a-hyphen-fails",
+      "input": {
+        "subject": "user@-example.com"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

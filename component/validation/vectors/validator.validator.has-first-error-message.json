@@ -1,0 +1,125 @@
+{
+  "operation": "validation.validator.validator.has-first-error-message",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "there-is-no-first-message-before-is-valid-runs",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "hasFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        false
+      ]
+    },
+    {
+      "id": "a-failing-run-has-a-first-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "hasFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "a-passing-run-has-no-first-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "Ada",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "hasFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "a-passing-run-after-set-rules-has-no-first-message",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "setRules",
+            "args": [
+              {
+                "fullName": [
+                  {
+                    "rule": "Required",
+                    "subject": "Ada",
+                    "message": "A full name is required"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "hasFirstErrorMessage"
+          }
+        ]
+      },
+      "expect": [
+        false,
+        null,
+        true,
+        false
+      ]
+    }
+  ]
+}

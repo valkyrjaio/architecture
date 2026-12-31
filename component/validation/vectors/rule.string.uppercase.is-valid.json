@@ -1,0 +1,76 @@
+{
+  "operation": "validation.rule.string.uppercase.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "uppercase-letters-pass",
+      "input": {
+        "subject": "HELLO"
+      },
+      "expect": true
+    },
+    {
+      "id": "uppercase-letters-and-digits-pass",
+      "input": {
+        "subject": "ABC123"
+      },
+      "expect": true
+    },
+    {
+      "id": "uppercase-words-and-a-space-pass",
+      "input": {
+        "subject": "HELLO WORLD"
+      },
+      "expect": true
+    },
+    {
+      "id": "digits-alone-pass",
+      "input": {
+        "subject": "123"
+      },
+      "expect": true
+    },
+    {
+      "id": "an-empty-text-passes",
+      "input": {
+        "subject": ""
+      },
+      "expect": true
+    },
+    {
+      "id": "one-lowercase-letter-fails",
+      "input": {
+        "subject": "Hello"
+      },
+      "expect": false
+    },
+    {
+      "id": "lowercase-letters-fail",
+      "input": {
+        "subject": "hello"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": []
+      },
+      "expect": false
+    }
+  ]
+}

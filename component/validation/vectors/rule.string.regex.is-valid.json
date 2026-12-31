@@ -1,0 +1,30 @@
+{
+  "operation": "validation.rule.string.regex.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-number-fails",
+      "input": {
+        "subject": 123,
+        "pattern": "/[0-9]+/"
+      },
+      "expect": false
+    },
+    {
+      "id": "null-fails",
+      "input": {
+        "subject": null,
+        "pattern": "/test/"
+      },
+      "expect": false
+    },
+    {
+      "id": "a-list-fails",
+      "input": {
+        "subject": [],
+        "pattern": "/test/"
+      },
+      "expect": false
+    }
+  ]
+}

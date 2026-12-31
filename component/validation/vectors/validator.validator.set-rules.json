@@ -1,0 +1,78 @@
+{
+  "operation": "validation.validator.validator.set-rules",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "set-rules-replaces-the-rules-given-at-construction",
+      "input": {
+        "rules": {
+          "fullName": [
+            {
+              "rule": "Required",
+              "subject": "",
+              "message": "A full name is required"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "call": "setRules",
+            "args": [
+              {
+                "fullName": [
+                  {
+                    "rule": "Required",
+                    "subject": "Ada",
+                    "message": "A full name is required"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "isValid"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "set-rules-gives-rules-to-a-validator-constructed-with-none",
+      "input": {
+        "rules": {},
+        "steps": [
+          {
+            "call": "setRules",
+            "args": [
+              {
+                "fullName": [
+                  {
+                    "rule": "Required",
+                    "subject": "",
+                    "message": "A full name is required"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "call": "isValid"
+          },
+          {
+            "call": "getErrorMessages"
+          }
+        ]
+      },
+      "expect": [
+        null,
+        false,
+        {
+          "fullName": "fullName: A full name is required"
+        }
+      ]
+    }
+  ]
+}
