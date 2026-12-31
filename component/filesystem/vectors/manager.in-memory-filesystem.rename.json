@@ -766,6 +766,32 @@
         ]
       },
       "expect": [true, true]
+    },
+    {
+      "id": "a-directory-that-a-rename-made-stays-after-its-last-file-goes",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir/b.txt"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, true]
     }
   ]
 }

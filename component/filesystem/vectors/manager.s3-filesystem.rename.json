@@ -954,6 +954,32 @@
         ]
       },
       "expect": [true, false]
+    },
+    {
+      "id": "a-directory-that-a-rename-made-goes-with-its-last-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "rename",
+            "args": ["a.txt", "dir/b.txt"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false]
     }
   ]
 }

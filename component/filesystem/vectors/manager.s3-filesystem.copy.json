@@ -404,6 +404,32 @@
         ]
       },
       "expect": [false, "other\n"]
+    },
+    {
+      "id": "a-directory-that-a-copy-made-goes-with-its-last-file",
+      "input": {
+        "seed": [
+          {
+            "path": "a.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "copy",
+            "args": ["a.txt", "dir/b.txt"]
+          },
+          {
+            "call": "delete",
+            "args": ["dir/b.txt"]
+          },
+          {
+            "call": "deleteDir",
+            "args": ["dir"]
+          }
+        ]
+      },
+      "expect": [true, true, false]
     }
   ]
 }
