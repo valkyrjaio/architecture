@@ -48,13 +48,13 @@ file name without `.json`, such as `dated-post`.
 
 An entity case builds its entity from these keys:
 
-| Key        | Is                                                               |
-| ---------- | ---------------------------------------------------------------- |
-| `entity`   | the fixture file of the entity                                   |
-| `metadata` | the metadata that the registry holds for it, in an entity vector |
-| `read`     | the record as the store returned it, with every stored property  |
-| `set`      | the properties that the application assigns after the read       |
-| `args`     | the arguments of the call                                        |
+| Key        | Is                                                                                     |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `entity`   | the fixture file of the entity. In a registry vector, its label                        |
+| `metadata` | the metadata that the test registers for the entity before it builds the entity        |
+| `read`     | the record as the store returned it. It holds no relationship and no unstored property |
+| `set`      | the properties that the application assigns after the read                             |
+| `args`     | the arguments of the call                                                              |
 
 With no `read`, the test makes a new entity. A property that `set` gives its
 read value is not a change.
@@ -105,7 +105,8 @@ test registers each entry before the call.
 `LeftJoin`. A file whose operation names the class leaves the key out. An absent
 key leaves the argument at its default.
 
-A subquery is a value that holds a builder:
+A subquery is a value that holds a builder. `kind` names the builder, and
+`select` is the only kind. The other keys are the keys of a builder input:
 
 ```json
 {
@@ -147,8 +148,9 @@ as the null manager, with these differences:
 - With `"manager": { "execute": false }`, each statement reports a failed
   `execute` and no error.
 
-The repository takes a query builder factory that makes the component's own SQL
-builders, and a registry that holds the `registry` input.
+`createQueryBuilder` returns the component's own SQL builder factory. The test
+gives the repository this manager, the entity class, and a registry that holds
+the `registry` input.
 
 The projection holds these fields:
 
@@ -163,3 +165,11 @@ The projection holds these fields:
 
 `create-repository` gives the label of the class of the repository that the
 manager returns.
+
+---
+
+## The null statement
+
+`column` is the position of a column, and the first column is 0. The test passes
+it to `fetchColumn` or `getColumnMeta`. `value` is a value, as the query parts
+define it.

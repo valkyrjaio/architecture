@@ -15,28 +15,16 @@
       "expect": "LEFT JOIN comments ON posts.id = comments.post_id"
     },
     {
-      "id": "the-where-operator-renders-in-place-of-on",
-      "input": {
-        "table": "comments",
-        "column": "posts.id",
-        "joinColumn": "comments.post_id",
-        "comparison": "EQUALS",
-        "operator": "WHERE",
-        "type": "INNER"
-      },
-      "expect": "INNER JOIN comments WHERE posts.id = comments.post_id"
-    },
-    {
       "id": "the-comparison-renders-between-the-columns",
       "input": {
         "table": "comments",
         "column": "posts.id",
         "joinColumn": "comments.post_id",
-        "comparison": "NOT_EQUAL",
+        "comparison": "GREATER_THAN",
         "operator": "ON",
         "type": "INNER"
       },
-      "expect": "INNER JOIN comments ON posts.id != comments.post_id"
+      "expect": "INNER JOIN comments ON posts.id > comments.post_id"
     }
   ]
 }

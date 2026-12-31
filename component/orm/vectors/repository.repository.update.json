@@ -65,9 +65,7 @@
         },
         "read": {
           "entity_id": 3,
-          "name": "Pick",
-          "editorNote": null,
-          "author": null
+          "name": "Pick"
         },
         "set": {
           "name": "Top pick"

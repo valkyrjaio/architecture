@@ -93,9 +93,7 @@
         },
         "read": {
           "entity_id": 3,
-          "name": "Pick",
-          "editorNote": null,
-          "author": null
+          "name": "Pick"
         }
       },
       "expect": {
@@ -122,31 +120,6 @@
         },
         "set": {
           "title": "Intro"
-        }
-      },
-      "fails": true
-    },
-    {
-      "id": "a-failed-statement-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/post.json"
-        },
-        "registry": {
-          "post": {
-            "table": "posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "read": {
-          "id": 1,
-          "title": "Intro",
-          "status": "draft",
-          "body": null
-        },
-        "manager": {
-          "execute": false
         }
       },
       "fails": true

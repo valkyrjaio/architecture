@@ -579,6 +579,10 @@
         "table": "posts",
         "chain": [
           {
+            "call": "withColumns",
+            "args": ["status"]
+          },
+          {
             "call": "withGroupBy",
             "args": [
               "status"
@@ -586,13 +590,17 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts GROUP BY status"
+      "expect": "SELECT status FROM posts GROUP BY status"
     },
     {
       "id": "with-added-group-by-appends",
       "input": {
         "table": "posts",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": ["status", "author_id"]
+          },
           {
             "call": "withGroupBy",
             "args": [
@@ -607,13 +615,17 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts GROUP BY status, author_id"
+      "expect": "SELECT status, author_id FROM posts GROUP BY status, author_id"
     },
     {
       "id": "with-group-by-replaces",
       "input": {
         "table": "posts",
         "chain": [
+          {
+            "call": "withColumns",
+            "args": ["author_id"]
+          },
           {
             "call": "withGroupBy",
             "args": [
@@ -628,7 +640,7 @@
           }
         ]
       },
-      "expect": "SELECT * FROM posts GROUP BY author_id"
+      "expect": "SELECT author_id FROM posts GROUP BY author_id"
     },
     {
       "id": "order-by",
@@ -719,21 +731,6 @@
       "expect": "SELECT * FROM posts LIMIT 10"
     },
     {
-      "id": "offset",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withOffset",
-            "args": [
-              20
-            ]
-          }
-        ]
-      },
-      "expect": "SELECT * FROM posts OFFSET 20"
-    },
-    {
       "id": "an-offset-of-zero-is-rendered",
       "input": {
         "table": "posts",
@@ -775,7 +772,7 @@
             "call": "withOrderBy",
             "args": [
               {
-                "field": "title"
+                "field": "status"
               }
             ]
           },
@@ -818,7 +815,7 @@
           }
         ]
       },
-      "expect": "SELECT status FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status GROUP BY status ORDER BY title ASC LIMIT 10 OFFSET 20"
+      "expect": "SELECT status FROM posts LEFT JOIN comments ON posts.id = comments.post_id WHERE status = :status GROUP BY status ORDER BY status ASC LIMIT 10 OFFSET 20"
     },
     {
       "id": "a-with-call-leaves-the-original-builder-unchanged",

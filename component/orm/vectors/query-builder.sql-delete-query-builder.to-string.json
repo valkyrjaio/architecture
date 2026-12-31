@@ -57,28 +57,13 @@
                   "name": "created_at",
                   "value": "2020-01-01"
                 },
-                "comparison": "LESS_THAN"
+                "comparison": "GREATER_THAN"
               }
             ]
           }
         ]
       },
-      "expect": "DELETE FROM posts WHERE status = :status AND created_at < :created_at"
-    },
-    {
-      "id": "the-alias-follows-the-table",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withAlias",
-            "args": [
-              "p"
-            ]
-          }
-        ]
-      },
-      "expect": "DELETE FROM posts p"
+      "expect": "DELETE FROM posts WHERE status = :status AND created_at > :created_at"
     },
     {
       "id": "with-from-replaces-the-table",

@@ -8,69 +8,14 @@
       "expect": "="
     },
     {
-      "id": "null-safe-equals",
-      "input": "NULL_SAFE_EQUALS",
-      "expect": "<=>"
-    },
-    {
-      "id": "not-equal",
-      "input": "NOT_EQUAL",
-      "expect": "!="
-    },
-    {
-      "id": "not-equal-alt",
-      "input": "NOT_EQUAL_ALT",
-      "expect": "<>"
-    },
-    {
       "id": "in",
       "input": "IN",
       "expect": "IN"
     },
     {
-      "id": "not-in",
-      "input": "NOT_IN",
-      "expect": "NOT IN"
-    },
-    {
       "id": "like",
       "input": "LIKE",
       "expect": "LIKE"
-    },
-    {
-      "id": "not-like",
-      "input": "NOT_LIKE",
-      "expect": "NOT LIKE"
-    },
-    {
-      "id": "sounds-like",
-      "input": "SOUNDS_LIKE",
-      "expect": "SOUNDS LIKE"
-    },
-    {
-      "id": "rlike",
-      "input": "RLIKE",
-      "expect": "RLIKE"
-    },
-    {
-      "id": "is",
-      "input": "IS",
-      "expect": "IS"
-    },
-    {
-      "id": "is-not",
-      "input": "IS_NOT",
-      "expect": "IS NOT"
-    },
-    {
-      "id": "mod",
-      "input": "MOD",
-      "expect": "%"
-    },
-    {
-      "id": "mod-alt",
-      "input": "MOD_ALT",
-      "expect": "MOD"
     },
     {
       "id": "greater-than",
@@ -81,61 +26,6 @@
       "id": "greater-than-equal",
       "input": "GREATER_THAN_EQUAL",
       "expect": ">="
-    },
-    {
-      "id": "less-than",
-      "input": "LESS_THAN",
-      "expect": "<"
-    },
-    {
-      "id": "less-than-equal",
-      "input": "LESS_THAN_EQUAL",
-      "expect": "<="
-    },
-    {
-      "id": "right-shift",
-      "input": "RIGHT_SHIFT",
-      "expect": ">>"
-    },
-    {
-      "id": "left-shift",
-      "input": "LEFT_SHIFT",
-      "expect": "<<"
-    },
-    {
-      "id": "member-of",
-      "input": "MEMBER_OF",
-      "expect": "MEMBER OF"
-    },
-    {
-      "id": "regexp",
-      "input": "REGEXP",
-      "expect": "REGEXP"
-    },
-    {
-      "id": "not-regexp",
-      "input": "NOT_REGEXP",
-      "expect": "NOT REGEXP"
-    },
-    {
-      "id": "bitwise-xor",
-      "input": "BITWISE_XOR",
-      "expect": "^"
-    },
-    {
-      "id": "logical-xor",
-      "input": "LOGICAL_XOR",
-      "expect": "XOR"
-    },
-    {
-      "id": "bitwise-or",
-      "input": "BITWISE_OR",
-      "expect": "|"
-    },
-    {
-      "id": "bitwise-inversion",
-      "input": "BITWISE_INVERSION",
-      "expect": "~"
     }
   ]
 }

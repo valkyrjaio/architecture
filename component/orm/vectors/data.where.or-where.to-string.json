@@ -19,9 +19,9 @@
           "name": "score",
           "value": 50
         },
-        "comparison": "LESS_THAN"
+        "comparison": "GREATER_THAN"
       },
-      "expect": "OR score < :score"
+      "expect": "OR score > :score"
     }
   ]
 }

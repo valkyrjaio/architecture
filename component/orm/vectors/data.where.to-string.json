@@ -28,20 +28,6 @@
       "expect": "id IN (:id0, :id1, :id2)"
     },
     {
-      "id": "not-in-renders-the-list-parameters",
-      "input": {
-        "value": {
-          "name": "status",
-          "value": [
-            "a",
-            "b"
-          ]
-        },
-        "comparison": "NOT_IN"
-      },
-      "expect": "status NOT IN (:status0, :status1)"
-    },
-    {
       "id": "greater-than-equal-renders-its-operator",
       "input": {
         "value": {

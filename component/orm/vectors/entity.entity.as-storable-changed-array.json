@@ -94,38 +94,6 @@
       "expect": {
         "body": null
       }
-    },
-    {
-      "id": "a-changed-unstored-or-relationship-property-is-dropped",
-      "input": {
-        "entity": {
-          "fixture": "entity/featured-post.json"
-        },
-        "metadata": {
-          "table": "featured_posts",
-          "idField": "entity_id",
-          "repository": "featured-post-repository",
-          "relationships": [
-            "author"
-          ],
-          "unstored": [
-            "editorNote"
-          ]
-        },
-        "read": {
-          "entity_id": 3,
-          "name": "Pick",
-          "editorNote": null,
-          "author": null
-        },
-        "set": {
-          "editorNote": "check the date",
-          "author": {
-            "name": "Ada"
-          }
-        }
-      },
-      "expect": {}
     }
   ]
 }

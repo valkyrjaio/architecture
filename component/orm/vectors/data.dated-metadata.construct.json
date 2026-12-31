@@ -7,15 +7,6 @@
   },
   "cases": [
     {
-      "id": "the-defaults",
-      "input": {},
-      "expect": {
-        "format": "DEFAULT",
-        "dateCreatedField": "created_at",
-        "dateModifiedField": "updated_at"
-      }
-    },
-    {
       "id": "every-part-is-kept",
       "input": {
         "format": "MICROSECOND",

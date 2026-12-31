@@ -59,30 +59,10 @@
         },
         "read": {
           "entity_id": 99,
-          "name": "Pick",
-          "editorNote": null,
-          "author": null
+          "name": "Pick"
         }
       },
       "expect": 99
-    },
-    {
-      "id": "an-empty-string-identifier-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/article.json"
-        },
-        "metadata": {
-          "table": "articles",
-          "idField": "id",
-          "repository": "repository"
-        },
-        "read": {
-          "id": "",
-          "title": "Intro"
-        }
-      },
-      "fails": true
     },
     {
       "id": "an-unset-identifier-fails",

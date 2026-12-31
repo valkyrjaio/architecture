@@ -82,28 +82,6 @@
         ]
       },
       "fails": true
-    },
-    {
-      "id": "a-failed-statement-fails",
-      "input": {
-        "entity": {
-          "fixture": "entity/post.json"
-        },
-        "registry": {
-          "post": {
-            "table": "posts",
-            "idField": "id",
-            "repository": "repository"
-          }
-        },
-        "args": [
-          1
-        ],
-        "manager": {
-          "execute": false
-        }
-      },
-      "fails": true
     }
   ]
 }

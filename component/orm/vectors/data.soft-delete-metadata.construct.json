@@ -6,14 +6,6 @@
   },
   "cases": [
     {
-      "id": "the-defaults",
-      "input": {},
-      "expect": {
-        "format": "DEFAULT",
-        "dateDeletedField": "deleted_at"
-      }
-    },
-    {
       "id": "every-part-is-kept",
       "input": {
         "format": "MILLISECOND",

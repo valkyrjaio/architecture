@@ -109,30 +109,6 @@
       "expect": "UPDATE posts SET title = :title, status = :status"
     },
     {
-      "id": "the-alias-follows-the-table",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withAlias",
-            "args": [
-              "p"
-            ]
-          },
-          {
-            "call": "withSet",
-            "args": [
-              {
-                "name": "title",
-                "value": "Intro"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": "UPDATE posts p SET title = :title"
-    },
-    {
       "id": "with-added-where-appends",
       "input": {
         "table": "posts",

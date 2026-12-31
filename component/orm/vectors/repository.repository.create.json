@@ -120,6 +120,7 @@
         }
       },
       "expect": {
+        "changed": ["id", "created_at", "updated_at"],
         "datesEqual": true
       }
     },
