@@ -260,8 +260,8 @@ manager's `lastInsertId`, and it writes the value onto the record. An identifier
 that the application set stays as it is, and `create` does not call
 `lastInsertId`.
 
-An identifier that is unset, null, an empty string or a zero counts as none, and
-so does an identifier that the entity does not store.
+An identifier that is unset, null, an empty string, or a zero as a number or as
+text counts as none, and so does an identifier that the entity does not store.
 
 ### `delete` marks, `forceDelete` removes
 
@@ -559,8 +559,9 @@ the difference between two processes that edit one record safely, and one proces
 that silently undoes the other.
 
 That holds for the first `update` after a read. A later `update` of the same record
-also writes the properties that the earlier one changed. Read the record again when
-another process can change it.
+also writes the properties that the earlier one changed. An `update` after a
+`create` can write every property that the `create` wrote. Read the record again
+when another process can change it.
 
 To put an earlier value back, set the property and call `update` again:
 
@@ -572,8 +573,8 @@ posts.update(post)
 ```
 
 Warning: an entity that has no property to write renders a write with nothing to
-set, and no store accepts that statement. After a read or a `create`, call `update` only
-when a property changed.
+set, and no store accepts that statement. After a read or a `create`, call
+`update` only when a property changed.
 
 ## Wrapping a multi-record change in a transaction
 

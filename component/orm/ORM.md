@@ -77,7 +77,8 @@ write; writing only what this caller changed does not.
 
 **A property that an earlier write changed stays in that form.** The next `update`
 of the same record writes it again, so a value that goes back to what it was before
-the write reaches the store. That `update` also overwrites a value that another
+the write reaches the store. An `update` after a `create` can write every property
+that the `create` wrote. Either `update` also overwrites a value that another
 process wrote to the property in between. Read the record again when another process
 can change it.
 
@@ -134,8 +135,8 @@ A repository is the surface for one entity:
 
 **`create` keeps an identifier that the application set.** It reads the identifier
 from the store only when the entity has none. An identifier that is unset, null, an
-empty string or a zero counts as none, and so does an identifier that the entity does
-not store.
+empty string, or a zero as a number or as text counts as none, and so does an
+identifier that the entity does not store.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a
