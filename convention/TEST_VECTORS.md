@@ -130,10 +130,10 @@ A case can also give the message of the throwable:
 
 ```json
 {
-  "id": "a-name-that-does-not-exist-is-rejected",
-  "input": "users",
+  "id": "a-name-with-a-space-is-rejected",
+  "input": "my users",
   "throws": "ComponentInvalidNameException",
-  "message": "The name users was not found."
+  "message": "The name my users is not valid."
 }
 ```
 
