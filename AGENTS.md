@@ -168,8 +168,8 @@ Then:
 4. **Every source file carries the license header** (see §5).
 5. **Target the right branch** (see §7) — a bug fix to existing code goes to the
    lowest affected `??.x`, and everything else goes to `master`. A correction to
-   an existing document counts as a bug fix. The `.github` repository is the
-   exception.
+   an existing document counts as a bug fix. A port with no supported version
+   line, and the `.github` repository, are the exceptions.
 6. **Run the full CI gate** for the language you touched before considering the
    work done — exact commands are in your language's Layer-2 guide.
 7. **One branch and one PR per change.** Create a new branch off the correct
@@ -761,6 +761,10 @@ The cherry-pick workflow copies the merged fix to every higher supported branch
 and to `master`. A pick that conflicts opens a pull request of its own, and a
 person resolves it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
 
+A port with no supported version line takes a bug fix on `master`. Version 26 is
+supported in PHP only, so a fix in any other port targets `master`. See
+[`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md).
+
 The `.github` repository is the exception. Its current-year `??.x` branch takes
 new work too, because every repository pins a release cut from that branch.
 
@@ -785,14 +789,14 @@ they frequently do.
 The `prefix` and the PR's base branch are both set by the change type, except
 that every change in the `.github` repository targets its `??.x` branch:
 
-| Change type     | Target (base) branch                                        | Branch prefix  |
-| --------------- | ----------------------------------------------------------- | -------------- |
-| Bug fix         | Lowest major affected `??.x`                                | `fix/`         |
-| Improvement     | `master`                                                    | `improvement/` |
-| New feature     | `master`                                                    | `feature/`     |
-| Deprecation     | `master`                                                    | `deprecation/` |
-| Breaking change | `master` (unless a bug fix — open issue first)              | `breaking/`    |
-| Documentation   | Lowest affected `??.x` for a correction, otherwise `master` | `docs/`        |
+| Change type     | Target (base) branch                                                    | Branch prefix  |
+| --------------- | ----------------------------------------------------------------------- | -------------- |
+| Bug fix         | Lowest major affected `??.x` that the port supports, otherwise `master` | `fix/`         |
+| Improvement     | `master`                                                                | `improvement/` |
+| New feature     | `master`                                                                | `feature/`     |
+| Deprecation     | `master`                                                                | `deprecation/` |
+| Breaking change | `master` (unless a bug fix — open issue first)                          | `breaking/`    |
+| Documentation   | Lowest affected `??.x` for a correction, otherwise `master`             | `docs/`        |
 
 ### Contracts land first
 
