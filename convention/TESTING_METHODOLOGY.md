@@ -256,7 +256,7 @@ Run from the repo root via composer scripts (see [CI_TOOLS.md](CI_TOOLS.md) for 
 6. `composer phpunit-coverage` — green and 100% (line and branch).
 
 Other standing rules: every file ends with a trailing newline; American English in prose; a bug fix
-targets the lowest affected `??.x` branch, everything else targets `master`.
+or a correction to an existing document targets the lowest affected `??.x` branch, everything else targets `master`.
 
 ---
 

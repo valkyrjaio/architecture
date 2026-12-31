@@ -20,6 +20,9 @@ its own. Its `allow_diverged` input overrides the refusal and rewrites the
 commits that `master` holds. A cherry-pick writes a new commit on the
 destination, so `master` holds commits of its own after the first promotion.
 
+Warning: never set `allow_diverged` while `master` holds new work. New work lands
+on `master` directly, and the input rewrites those commits.
+
 Promotion is therefore automatic. A person acts only when a change must stay on
 its branch, or when a pick conflicts.
 

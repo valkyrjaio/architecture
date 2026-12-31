@@ -192,9 +192,9 @@ code, empty-suite coverage failures, task-runner env/path wiring). Don't skip it
 
 ## 4. Phase 3 — Reusable workflows in `.github`
 
-> **Base branch:** the active mainline of `.github` (and most repos) is **`NN.x`
-> (e.g. `26.x`)**, _not_ `master` — `master` is frozen/stale. Branch from and PR
-> into `NN.x`. Confirm with `git log origin/NN.x` vs `origin/master`.
+> **Base branch:** branch from `NN.x` (e.g. `26.x`) in `.github`, and open the pull
+> request into `NN.x`. Every repository pins a release cut from that branch. A new
+> language's own repositories target `master`.
 
 **Tool workflows** — one `_<tool>-<lang>.yml` per CI tool. Mirror a sibling.
 Every one follows the same shape:
@@ -413,8 +413,9 @@ fixtures.
   immediately before the colon, even when no branch commit carries the marker.
   Fill the PR template (Description, Types of changes, Changes — bold path —
   em dash — what changed).
-- **Branch targeting:** a bug fix to existing code → lowest affected `NN.x`;
-  everything else → `master`. Branch prefixes: `feature/`, `improvement/`,
+- **Branch targeting:** a bug fix to existing code, or a correction to an
+  existing document → lowest affected `NN.x`; everything else → `master`. The
+  `.github` repository takes new work on `NN.x` (see Phase 3). Branch prefixes: `feature/`, `improvement/`,
   `fix/`, `docs/`.
 - **Ask before each write action** — before committing, before pushing, before
   opening a PR (creating a branch needs no prompt).
