@@ -47,7 +47,7 @@ context, contains the probe. The match is a case-sensitive substring match. The 
 probe to `true` when at least one record holds the probe, and to `false` when no record holds it.
 The vectors assert no record format and no severity.
 
-## Providers
+## The publishers
 
 A component provider vector takes an empty input. The result is the list of the class short names
 of the providers that the method returns, in order.
