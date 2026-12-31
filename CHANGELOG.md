@@ -1,6 +1,11 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.1...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.2...26.x)
+
+## [v26.2.2](https://github.com/valkyrjaio/architecture/compare/v26.2.1...v26.2.2) - 2026-12-31
+
+* [Cli] docs: Give every Cli route and parameter vector the description the README requires by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/282
+* [Container] fix: Resolve a parent-declared alias in the container that declares it by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/281
 
 ## [v26.2.1](https://github.com/valkyrjaio/architecture/compare/v26.2.0...v26.2.1) - 2026-12-20
 
