@@ -18,9 +18,9 @@ Two rules set every date in this document:
   initial release date of the major version. After that date, the project
   patches nothing.
 
-Each version line therefore has a security-only tail. Version 27 releases in Q1
-2027, so version 26 stops receiving bug fixes in Q2 2027. Version 26 keeps
-receiving security fixes until Q1 2028. The tail is nine months.
+Each version line therefore has a security-only tail. Version 28 releases in Q1
+2028, so version 27 stops receiving bug fixes in Q2 2028. Version 27 keeps
+receiving security fixes until Q1 2029. The tail is nine months.
 
 Warning: an unsupported version receives no patch for a defect and no patch for a
 vulnerability. Upgrade an application that runs an end-of-life version.
@@ -30,9 +30,9 @@ vulnerability. Upgrade an application that runs an end-of-life version.
 Every language shares one version line. From version 27, every language also
 shares these dates.
 
-**Version 26 is supported in PHP only.** Every other port has version 26 releases,
-but that line is a preview, and the project promises no patch for it. Support for
-those ports starts with version 27.
+**Version 26 is supported in PHP only.** Java, TypeScript, Go and Python have
+version 26 releases, but that line is a preview, and the project promises no
+patch for it. Support for those ports starts with version 27.
 
 | Version | Release             | Bug Fixes Until | Security Fixes Until |
 | :------ | :------------------ | :-------------- | :------------------- |
@@ -81,5 +81,5 @@ consumer reads the repository, not this document. PHP also carries it in
 `src/main/java/io/valkyrja/VERSIONING_AND_RELEASE_PROCESS.md`.
 
 Warning: a date that changes here must change in every one of those files in the
-same pull request. A stale copy tells a consumer that a version still receives
+same batch of pull requests. A stale copy tells a consumer that a version still receives
 patches when it does not.
