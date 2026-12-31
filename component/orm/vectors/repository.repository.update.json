@@ -171,6 +171,327 @@
       }
     },
     {
+      "id": "writes-a-property-with-no-value-at-the-create",
+      "input": {
+        "entity": {
+          "fixture": "entity/article.json"
+        },
+        "registry": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            }
+          ]
+        },
+        "create": {
+          "id": "intro"
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "articles": [
+            {
+              "id": "2",
+              "title": "Other"
+            },
+            {
+              "id": "intro",
+              "title": "Intro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "writes-a-property-that-was-null-at-the-create",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "create": {
+          "id": 7,
+          "title": "Seventh"
+        },
+        "set": {
+          "body": "Text"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            },
+            {
+              "id": 7,
+              "title": "Seventh",
+              "status": "draft",
+              "body": "Text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "writes-back-a-value-that-an-earlier-update-replaced",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        },
+        "read": {
+          "id": 2,
+          "title": "Second",
+          "status": "published",
+          "body": "Text"
+        },
+        "writes": [
+          {
+            "call": "update",
+            "set": {
+              "title": "Changed"
+            }
+          }
+        ],
+        "set": {
+          "title": "Second"
+        }
+      },
+      "expect": {
+        "rows": {
+          "posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "status": "draft",
+              "body": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "status": "published",
+              "body": "Text"
+            },
+            {
+              "id": 3,
+              "title": "Intro",
+              "status": "published",
+              "body": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "writes-back-a-value-of-a-dated-record-that-an-earlier-update-replaced",
+      "input": {
+        "entity": {
+          "fixture": "entity/dated-post.json"
+        },
+        "registry": {
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": null
+            }
+          ]
+        },
+        "read": {
+          "id": "1",
+          "title": "Intro",
+          "created_at": "2026-01-01 00:00:00",
+          "updated_at": null
+        },
+        "writes": [
+          {
+            "call": "update",
+            "set": {
+              "title": "Changed"
+            }
+          }
+        ],
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {
+        "rows": {
+          "dated_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "created_at": "2026-01-01 00:00:00",
+              "updated_at": {
+                "isSet": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clears-the-deleted-date-that-an-earlier-delete-stamped",
+      "input": {
+        "entity": {
+          "fixture": "entity/soft-delete-post.json"
+        },
+        "registry": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "deleted_at": null
+        },
+        "writes": [
+          {
+            "call": "delete"
+          }
+        ],
+        "set": {
+          "deleted_at": null
+        }
+      },
+      "expect": {
+        "rows": {
+          "soft_delete_posts": [
+            {
+              "id": 1,
+              "title": "Intro",
+              "deleted_at": null
+            },
+            {
+              "id": 2,
+              "title": "Second",
+              "deleted_at": null
+            }
+          ]
+        },
+        "record": {
+          "deleted_at": null
+        }
+      }
+    },
+    {
       "id": "leaves-out-the-unstored-property",
       "input": {
         "entity": {

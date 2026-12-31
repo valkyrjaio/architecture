@@ -90,10 +90,19 @@ An entity case builds its entity from these keys:
 | `metadata` | the metadata that the test registers for the entity before it builds the entity                               |
 | `read`     | the record as the store returned it. It holds no relationship and no unstored property                        |
 | `create`   | the properties of a new record that the test writes with the `create` operation. It takes the place of `read` |
-| `set`      | the properties that the application assigns after the read or the create                                      |
+| `writes`   | the writes that the test runs on the object before it assigns `set`                                           |
+| `set`      | the properties that the application assigns after the read, the create or the writes                          |
 | `args`     | the arguments of the call                                                                                     |
 
 With no `read` and no `create`, the test makes a new entity.
+
+Each entry in `writes` names an operation of the repository in `call`, and it can hold
+a `set` of its own. The test assigns that `set`, and it then passes the same object to
+the operation:
+
+```json
+{ "writes": [{ "call": "update", "set": { "title": "Changed" } }], "set": { "title": "Second" } }
+```
 
 ---
 

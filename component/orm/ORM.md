@@ -65,15 +65,20 @@ step down trades one for the other, and most code never leaves the first.
 An entity is the application's own record. It implements a contract rather than
 extending a base, so the application owns the class.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `getIdValue`             | the value that identifies this record                              |
+| `asStorableArray`        | every property, in the form the store writes                       |
+| `asStorableChangedArray` | only the properties that changed since it was read or last written |
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
 write; writing only what this caller changed does not.
+
+**After each successful write, the entity compares against the values that the write
+stored.** So a value that goes back to what it was before that write is a change, and
+the next `update` writes it. After a `create`, a value that the application sets for the
+first time is a change too, and so is the date that a soft deletion stamps.
 
 The component also reads metadata about an entity:
 

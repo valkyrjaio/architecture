@@ -182,11 +182,11 @@ read.
 An entity implements `EntityContract`. Where this port ships a base the entities
 share, extend that instead.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `getIdValue`             | the value that identifies this record                              |
+| `asStorableArray`        | every property, in the form the store writes                       |
+| `asStorableChangedArray` | only the properties that changed since it was read or last written |
 
 ```text
 class Post implements EntityContract {
@@ -573,8 +573,8 @@ type is a value rather than a decision in the code.
 
 ## Writing changes, not whole records
 
-`update` writes the properties that changed since the read, and it matches the
-record on the identifier field. `asStorableChangedArray` is the form it writes.
+`update` writes the properties that changed since the read or the last write, and it
+matches the record on the identifier field. `asStorableChangedArray` is the form it writes.
 
 ```text
 post = posts.find(1)
@@ -588,6 +588,16 @@ Writing every property overwrites a column that another process changed between
 the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
+
+A successful write also moves the point of comparison. After it, the entity compares
+against the values that the write stored, so a value can go back:
+
+```text
+post.title = "The first title"
+
+// Writes the title again, because the last update stored another one.
+posts.update(post)
+```
 
 Warning: an entity with no changed property renders a write with nothing to set,
 and no store accepts that statement. Call `update` after a property changed.
