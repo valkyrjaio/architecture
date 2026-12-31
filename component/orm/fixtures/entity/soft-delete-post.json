@@ -1,0 +1,19 @@
+{
+  "contracts": ["softDelete"],
+  "properties": [
+    {
+      "name": "id",
+      "type": "int|null",
+      "default": null
+    },
+    {
+      "name": "title",
+      "type": "string"
+    },
+    {
+      "name": "deleted_at",
+      "type": "string|null",
+      "default": null
+    }
+  ]
+}

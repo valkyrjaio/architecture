@@ -1,0 +1,24 @@
+{
+  "contracts": [],
+  "properties": [
+    {
+      "name": "id",
+      "type": "int|null",
+      "default": null
+    },
+    {
+      "name": "title",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "draft"
+    },
+    {
+      "name": "body",
+      "type": "string|null",
+      "default": null
+    }
+  ]
+}

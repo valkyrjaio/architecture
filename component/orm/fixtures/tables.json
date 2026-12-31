@@ -1,0 +1,53 @@
+{
+  "archive": {
+    "id": "id",
+    "title": "string"
+  },
+  "articles": {
+    "id": "string",
+    "title": "string"
+  },
+  "dated_posts": {
+    "id": "id",
+    "title": "string",
+    "created_at": "string",
+    "updated_at": "string"
+  },
+  "featured_posts": {
+    "entity_id": "id",
+    "name": "string"
+  },
+  "posts": {
+    "id": "id",
+    "title": "string",
+    "status": "string",
+    "body": "string"
+  },
+  "reviews": {
+    "id": "id",
+    "story_id": "int",
+    "grade": "int"
+  },
+  "soft_delete_posts": {
+    "id": "id",
+    "title": "string",
+    "deleted_at": "string"
+  },
+  "stories": {
+    "id": "id",
+    "title": "string",
+    "body": "string",
+    "status": "string",
+    "writer_id": "int",
+    "score": "int"
+  },
+  "writers": {
+    "id": "id",
+    "name": "string",
+    "active": "int"
+  },
+  "imported_posts": {
+    "id": "int",
+    "title": "string"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "contracts": ["dated"],
+  "properties": [
+    {
+      "name": "id",
+      "type": "string|null",
+      "default": null
+    },
+    {
+      "name": "title",
+      "type": "string"
+    },
+    {
+      "name": "created_at",
+      "type": "string|null",
+      "default": null
+    },
+    {
+      "name": "updated_at",
+      "type": "string|null",
+      "default": null
+    }
+  ]
+}

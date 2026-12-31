@@ -1,0 +1,13 @@
+{
+  "operation": "orm.statement.null-statement.get-column-meta",
+  "returns": "map",
+  "cases": [
+    {
+      "id": "describes-no-column",
+      "input": {
+        "column": 0
+      },
+      "expect": {}
+    }
+  ]
+}

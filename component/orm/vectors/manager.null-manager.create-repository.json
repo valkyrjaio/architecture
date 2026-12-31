@@ -1,0 +1,56 @@
+{
+  "operation": "orm.manager.null-manager.create-repository",
+  "returns": {
+    "repository": "string: the label of the repository class"
+  },
+  "cases": [
+    {
+      "id": "the-shipped-repository-for-an-entity-that-names-it",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {
+          "post": {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        }
+      },
+      "expect": {
+        "repository": "repository"
+      }
+    },
+    {
+      "id": "the-repository-the-registry-names",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "registry": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
+          }
+        }
+      },
+      "expect": {
+        "repository": "featured-post-repository"
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "registry": {}
+      },
+      "fails": true
+    }
+  ]
+}

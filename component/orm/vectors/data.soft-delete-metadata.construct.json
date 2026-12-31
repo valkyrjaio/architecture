@@ -1,0 +1,20 @@
+{
+  "operation": "orm.data.soft-delete-metadata.construct",
+  "returns": {
+    "format": "string: the DateFormat case name",
+    "dateDeletedField": "string"
+  },
+  "cases": [
+    {
+      "id": "every-part-is-kept",
+      "input": {
+        "format": "MILLISECOND",
+        "dateDeletedField": "date_deleted"
+      },
+      "expect": {
+        "format": "MILLISECOND",
+        "dateDeletedField": "date_deleted"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "operation": "orm.data.orm-pgsql-config.construct",
+  "adapter": "pgsql",
+  "returns": {
+    "pgsqlDb": "string",
+    "pgsqlHost": "string",
+    "pgsqlPort": "int",
+    "pgsqlUser": "string",
+    "pgsqlPassword": "string",
+    "pgsqlCharset": "string",
+    "pgsqlSchema": "string",
+    "pgsqlSslMode": "string"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "the-port-defaults-to-the-postgresql-port",
+      "input": {},
+      "expect": {
+        "pgsqlPort": 5432
+      }
+    },
+    {
+      "id": "every-given-connection-setting-is-kept",
+      "input": {
+        "pgsqlDb": "orders",
+        "pgsqlHost": "db.internal",
+        "pgsqlPort": 5433,
+        "pgsqlUser": "orders",
+        "pgsqlPassword": "secret",
+        "pgsqlCharset": "utf8",
+        "pgsqlSchema": "app",
+        "pgsqlSslMode": "require"
+      },
+      "expect": {
+        "pgsqlDb": "orders",
+        "pgsqlHost": "db.internal",
+        "pgsqlPort": 5433,
+        "pgsqlUser": "orders",
+        "pgsqlPassword": "secret",
+        "pgsqlCharset": "utf8",
+        "pgsqlSchema": "app",
+        "pgsqlSslMode": "require"
+      }
+    }
+  ]
+}

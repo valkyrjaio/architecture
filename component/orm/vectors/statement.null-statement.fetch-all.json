@@ -1,0 +1,11 @@
+{
+  "operation": "orm.statement.null-statement.fetch-all",
+  "returns": "list<map>",
+  "cases": [
+    {
+      "id": "reads-no-rows",
+      "input": null,
+      "expect": []
+    }
+  ]
+}

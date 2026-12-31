@@ -1,0 +1,23 @@
+{
+  "operation": "orm.data.dated-metadata.construct",
+  "returns": {
+    "format": "string: the DateFormat case name",
+    "dateCreatedField": "string",
+    "dateModifiedField": "string"
+  },
+  "cases": [
+    {
+      "id": "every-part-is-kept",
+      "input": {
+        "format": "MICROSECOND",
+        "dateCreatedField": "date_created",
+        "dateModifiedField": "date_modified"
+      },
+      "expect": {
+        "format": "MICROSECOND",
+        "dateCreatedField": "date_created",
+        "dateModifiedField": "date_modified"
+      }
+    }
+  ]
+}

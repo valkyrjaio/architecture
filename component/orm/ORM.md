@@ -65,15 +65,21 @@ step down trades one for the other, and most code never leaves the first.
 An entity is the application's own record. It implements a contract rather than
 extending a base, so the application owns the class.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `getIdValue`             | the value that identifies this record                              |
+| `asStorableArray`        | every property, in the form the store writes                       |
+| `asStorableChangedArray` | only the properties that changed since it was read or last written |
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
 write; writing only what this caller changed does not.
+
+**The entity compares each property against the value that was last read or last
+stored.** Each successful write moves that point for the properties that it stored. So a
+value that goes back to what it was before a write is a change, and the next `update`
+writes it. After a `create`, a value that the application sets for the first time is a
+change too, and so is the date that a soft deletion stamps.
 
 The component also reads metadata about an entity:
 
@@ -125,6 +131,14 @@ A repository is the surface for one entity:
 | `update`      | writes the changes to an existing record                  |
 | `delete`      | deletes, respecting soft deletion where the entity has it |
 | `forceDelete` | removes the record whatever the entity implements         |
+
+**`create` keeps an identifier that the application set.** It reads the identifier
+from the store only when the entity has none. Some stores report a number of their own
+for a row whose identifier they did not generate. A record that takes that number no
+longer matches its row.
+
+**`create` converts an identifier from the store to the type of the identifier
+property.** Some stores report every identifier as text.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a

@@ -182,11 +182,11 @@ read.
 An entity implements `EntityContract`. Where this port ships a base the entities
 share, extend that instead.
 
-| Operation                | Returns                                            |
-| ------------------------ | -------------------------------------------------- |
-| `getIdValue`             | the value that identifies this record              |
-| `asStorableArray`        | every property, in the form the store writes       |
-| `asStorableChangedArray` | only the properties that changed since it was read |
+| Operation                | Returns                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `getIdValue`             | the value that identifies this record                              |
+| `asStorableArray`        | every property, in the form the store writes                       |
+| `asStorableChangedArray` | only the properties that changed since it was read or last written |
 
 ```text
 class Post implements EntityContract {
@@ -255,8 +255,20 @@ posts.create(post)
 id = post.id
 ```
 
-`create` reads that identifier through the manager's `lastInsertId`, and it
-writes the value onto the record.
+When the entity has no identifier, `create` reads the new one through the
+manager's `lastInsertId`, and it writes the value onto the record in the type of
+the property. An identifier that the application set stays as it is, and
+`create` does not call `lastInsertId`.
+
+```text
+tag = new Tag()
+tag.id = "release-notes"
+
+tags.create(tag)
+
+// Still "release-notes".
+id = tag.id
+```
 
 ### `delete` marks, `forceDelete` removes
 
@@ -343,8 +355,9 @@ and each `withAdded` operation appends to it.
 
 The select builder adds the parts a read needs: `withColumns`, `withGroupBy`,
 `withOrderBy`, `withLimit` and `withOffset`, each with its `withAdded` form where
-the part is a list. The insert builder and the update builder add `withSet`,
-which takes the values. The delete builder adds nothing.
+the part is a list. A select with no columns reads every column. The insert
+builder and the update builder add `withSet`, which takes the values. The delete
+builder adds nothing.
 
 ```text
 select = orm.createQueryBuilder()
@@ -466,6 +479,16 @@ new Where(new Value("id", [1, 2, 3]), Comparison.IN)
 new Where(new Value("score", 50), Comparison.GREATER_THAN_EQUAL)
 ```
 
+A `Value` and an `OrderBy` can name a column with its table or its alias, such as
+`s.id`. Use that form where two joined tables have a column of the same name. The
+port gives the parameter a name that the driver accepts, and two different qualified
+names never share one parameter.
+
+```text
+// The id of the story, and not the id of the review.
+new Where(new Value("s.id", 1))
+```
+
 A `Value` that holds a builder renders that builder as a subquery, so a condition
 reads the result of another query.
 
@@ -519,13 +542,30 @@ select = orm.createQueryBuilder()
 
 ### The shared vocabulary
 
-| Enum           | Holds                                                              |
-| -------------- | ------------------------------------------------------------------ |
-| `Comparison`   | the comparisons, such as `EQUALS`, `IN`, `LIKE` and `GREATER_THAN` |
-| `WhereType`    | `DEFAULT`, `AND`, `OR`, `NOT`, `AND_NOT` and `OR_NOT`              |
-| `JoinType`     | `DEFAULT`, `INNER`, `LEFT`, `RIGHT`, `OUTER` and `FULL_OUTER`      |
-| `JoinOperator` | `ON` and `WHERE`                                                   |
-| `SortOrder`    | `ASC` and `DESC`                                                   |
+| Enum           | Holds                                                         |
+| -------------- | ------------------------------------------------------------- |
+| `Comparison`   | the comparisons, such as `EQUALS`                             |
+| `WhereType`    | `DEFAULT`, `AND`, `OR`, `NOT`, `AND_NOT` and `OR_NOT`         |
+| `JoinType`     | `DEFAULT`, `INNER`, `LEFT`, `RIGHT`, `OUTER` and `FULL_OUTER` |
+| `JoinOperator` | `ON` and `WHERE`                                              |
+| `SortOrder`    | `ASC` and `DESC`                                              |
+
+The table below lists the comparisons that every store runs. A column that holds null
+matches none of them. `NOT_IN` selects no row when its list or its subquery holds a
+null.
+
+| Case                 | Selects a row whose column            |
+| -------------------- | ------------------------------------- |
+| `EQUALS`             | is the value                          |
+| `NOT_EQUAL`          | is not the value                      |
+| `GREATER_THAN`       | is more than the value                |
+| `GREATER_THAN_EQUAL` | is more than the value, or is it      |
+| `LESS_THAN`          | is less than the value                |
+| `LESS_THAN_EQUAL`    | is less than the value, or is it      |
+| `LIKE`               | matches the pattern                   |
+| `NOT_LIKE`           | does not match the pattern            |
+| `IN`                 | is in the list, or in the subquery    |
+| `NOT_IN`             | is not in the list or in the subquery |
 
 One class per join type sets the type for you: `InnerJoin`, `LeftJoin`,
 `RightJoin`, `OuterJoin` and `FullOuterJoin`. Construct a `Join` itself where the
@@ -533,8 +573,9 @@ type is a value rather than a decision in the code.
 
 ## Writing changes, not whole records
 
-`update` writes the properties that changed since the read, and it matches the
-record on the identifier field. `asStorableChangedArray` is the form it writes.
+`update` writes the properties that changed since the read or the last write,
+and it matches the record on the identifier field. `asStorableChangedArray` is
+the form it writes.
 
 ```text
 post = posts.find(1)
@@ -548,6 +589,17 @@ Writing every property overwrites a column that another process changed between
 the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
+
+The entity compares each property against the value that was last read or last
+stored. Each successful write moves that point for the properties that it
+stored, so a value can go back:
+
+```text
+post.title = "The first title"
+
+// Writes the title again, because the last update stored another one.
+posts.update(post)
+```
 
 Warning: an entity with no changed property renders a write with nothing to set,
 and no store accepts that statement. Call `update` after a property changed.

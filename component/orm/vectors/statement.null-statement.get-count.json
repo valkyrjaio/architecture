@@ -1,0 +1,11 @@
+{
+  "operation": "orm.statement.null-statement.get-count",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "counts-zero",
+      "input": null,
+      "expect": 0
+    }
+  ]
+}

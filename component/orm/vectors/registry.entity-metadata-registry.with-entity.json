@@ -1,0 +1,63 @@
+{
+  "operation": "orm.registry.entity-metadata-registry.with-entity",
+  "returns": {
+    "newHas": "map<string, bool>: has() on the new registry for each listed entity",
+    "originalHas": "map<string, bool>: has() on the original registry for each listed entity"
+  },
+  "cases": [
+    {
+      "id": "adds-the-entity-to-a-new-registry",
+      "input": {
+        "registered": {},
+        "add": [
+          "post",
+          {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        ],
+        "check": ["post"]
+      },
+      "expect": {
+        "newHas": {
+          "post": true
+        },
+        "originalHas": {
+          "post": false
+        }
+      }
+    },
+    {
+      "id": "keeps-the-entities-already-held",
+      "input": {
+        "registered": {
+          "article": {
+            "table": "articles",
+            "idField": "id",
+            "repository": "repository"
+          }
+        },
+        "add": [
+          "post",
+          {
+            "table": "posts",
+            "idField": "id",
+            "repository": "repository"
+          }
+        ],
+        "check": ["article", "post"]
+      },
+      "expect": {
+        "newHas": {
+          "article": true,
+          "post": true
+        },
+        "originalHas": {
+          "article": true,
+          "post": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "operation": "orm.manager.null-manager.rollback",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "reports-success",
+      "input": null,
+      "expect": true
+    }
+  ]
+}

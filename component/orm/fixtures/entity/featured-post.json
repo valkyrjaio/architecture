@@ -1,0 +1,24 @@
+{
+  "contracts": [],
+  "properties": [
+    {
+      "name": "entity_id",
+      "type": "int|null",
+      "default": null
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "editorNote",
+      "type": "string|null",
+      "default": null
+    },
+    {
+      "name": "author",
+      "type": "any",
+      "default": null
+    }
+  ]
+}

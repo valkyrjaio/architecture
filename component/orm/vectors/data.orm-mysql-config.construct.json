@@ -1,0 +1,47 @@
+{
+  "operation": "orm.data.orm-mysql-config.construct",
+  "adapter": "mysql",
+  "returns": {
+    "mysqlDb": "string",
+    "mysqlHost": "string",
+    "mysqlPort": "int",
+    "mysqlUser": "string",
+    "mysqlPassword": "string",
+    "mysqlCharset": "string",
+    "mysqlStrict": "bool|null",
+    "mysqlEngine": "string|null"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "the-port-defaults-to-the-mysql-port",
+      "input": {},
+      "expect": {
+        "mysqlPort": 3306
+      }
+    },
+    {
+      "id": "every-given-connection-setting-is-kept",
+      "input": {
+        "mysqlDb": "orders",
+        "mysqlHost": "db.internal",
+        "mysqlPort": 3307,
+        "mysqlUser": "orders",
+        "mysqlPassword": "secret",
+        "mysqlCharset": "utf8",
+        "mysqlStrict": true,
+        "mysqlEngine": "InnoDB"
+      },
+      "expect": {
+        "mysqlDb": "orders",
+        "mysqlHost": "db.internal",
+        "mysqlPort": 3307,
+        "mysqlUser": "orders",
+        "mysqlPassword": "secret",
+        "mysqlCharset": "utf8",
+        "mysqlStrict": true,
+        "mysqlEngine": "InnoDB"
+      }
+    }
+  ]
+}

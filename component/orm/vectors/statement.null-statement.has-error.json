@@ -1,0 +1,11 @@
+{
+  "operation": "orm.statement.null-statement.has-error",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "reports-no-error",
+      "input": null,
+      "expect": false
+    }
+  ]
+}

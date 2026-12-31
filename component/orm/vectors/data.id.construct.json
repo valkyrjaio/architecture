@@ -1,0 +1,31 @@
+{
+  "operation": "orm.data.id.construct",
+  "returns": {
+    "name": "string",
+    "value": "int|string"
+  },
+  "cases": [
+    {
+      "id": "a-string-value-is-kept",
+      "input": {
+        "name": "id",
+        "value": "uuid-12345"
+      },
+      "expect": {
+        "name": "id",
+        "value": "uuid-12345"
+      }
+    },
+    {
+      "id": "an-integer-value-is-kept",
+      "input": {
+        "name": "id",
+        "value": 7
+      },
+      "expect": {
+        "name": "id",
+        "value": 7
+      }
+    }
+  ]
+}

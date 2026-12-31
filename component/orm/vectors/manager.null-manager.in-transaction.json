@@ -1,0 +1,20 @@
+{
+  "operation": "orm.manager.null-manager.in-transaction",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "reports-an-open-transaction-after-begin",
+      "input": {
+        "steps": [
+          {
+            "call": "beginTransaction"
+          },
+          {
+            "call": "inTransaction"
+          }
+        ]
+      },
+      "expect": [true, true]
+    }
+  ]
+}

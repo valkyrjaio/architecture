@@ -1,0 +1,96 @@
+{
+  "operation": "orm.registry.entity-metadata-registry.get",
+  "returns": {
+    "table": "string",
+    "idField": "string",
+    "dated": "map|null: format, dateCreatedField, dateModifiedField",
+    "softDelete": "map|null: format, dateDeletedField"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "returns-the-registered-soft-delete-part",
+      "input": {
+        "registered": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          }
+        },
+        "entity": "soft-delete-post"
+      },
+      "expect": {
+        "softDelete": {
+          "format": "DEFAULT",
+          "dateDeletedField": "deleted_at"
+        }
+      }
+    },
+    {
+      "id": "returns-the-metadata-of-the-asked-entity",
+      "input": {
+        "registered": {
+          "soft-delete-post": {
+            "table": "soft_delete_posts",
+            "idField": "id",
+            "repository": "repository",
+            "softDelete": {
+              "format": "DEFAULT",
+              "dateDeletedField": "deleted_at"
+            }
+          },
+          "dated-post": {
+            "table": "dated_posts",
+            "idField": "id",
+            "repository": "repository",
+            "dated": {
+              "format": "DEFAULT",
+              "dateCreatedField": "created_at",
+              "dateModifiedField": "updated_at"
+            }
+          }
+        },
+        "entity": "dated-post"
+      },
+      "expect": {
+        "dated": {
+          "format": "DEFAULT",
+          "dateCreatedField": "created_at",
+          "dateModifiedField": "updated_at"
+        }
+      }
+    },
+    {
+      "id": "returns-the-table-and-the-identifier-field",
+      "input": {
+        "registered": {
+          "featured-post": {
+            "table": "featured_posts",
+            "idField": "entity_id",
+            "repository": "featured-post-repository",
+            "relationships": ["author"],
+            "unstored": ["editorNote"]
+          }
+        },
+        "entity": "featured-post"
+      },
+      "expect": {
+        "table": "featured_posts",
+        "idField": "entity_id"
+      }
+    },
+    {
+      "id": "an-unregistered-entity-fails",
+      "input": {
+        "registered": {},
+        "entity": "post"
+      },
+      "fails": true
+    }
+  ]
+}

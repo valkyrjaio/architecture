@@ -1,0 +1,125 @@
+{
+  "operation": "orm.entity.entity.as-storable-changed-array",
+  "returns": "map<string, scalar|null>",
+  "cases": [
+    {
+      "id": "a-changed-property-alone",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        },
+        "set": {
+          "title": "A better title"
+        }
+      },
+      "expect": {
+        "title": "A better title"
+      }
+    },
+    {
+      "id": "no-change-gives-an-empty-map",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        }
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-property-set-to-null-is-a-change",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": "Text"
+        },
+        "set": {
+          "body": null
+        }
+      },
+      "expect": {
+        "body": null
+      }
+    },
+    {
+      "id": "a-property-set-to-its-read-value-is-not-a-change",
+      "input": {
+        "entity": {
+          "fixture": "entity/post.json"
+        },
+        "metadata": {
+          "table": "posts",
+          "idField": "id",
+          "repository": "repository"
+        },
+        "read": {
+          "id": 1,
+          "title": "Intro",
+          "status": "draft",
+          "body": null
+        },
+        "set": {
+          "title": "Intro"
+        }
+      },
+      "expect": {}
+    },
+    {
+      "id": "a-changed-unstored-or-relationship-property-is-dropped",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "metadata": {
+          "table": "featured_posts",
+          "idField": "entity_id",
+          "repository": "featured-post-repository",
+          "relationships": ["author"],
+          "unstored": ["editorNote"]
+        },
+        "read": {
+          "entity_id": 3,
+          "name": "Pick"
+        },
+        "set": {
+          "editorNote": "check the date",
+          "author": {
+            "name": "Ada"
+          }
+        }
+      },
+      "expect": {}
+    }
+  ]
+}
