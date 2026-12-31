@@ -6,11 +6,13 @@ This document defines the test machinery that the View vectors use in addition t
 
 A file with no `adapter` key applies to every port that declares `view`. Three kinds of engine have files of their own, and a port lists each kind that it ships under `adapters.view` in `parity.json`:
 
-| Adapter        | The renderer                                                                                                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `orka`         | is the engine of this project                                                                                                                                                                   |
-| `source-file`  | reads a source file of the language as the template. The port uses the name of its language, so `SourceFileRenderer` stands for `PhpRenderer` in PHP, and `sourceFilePath` stands for `phpPath` |
-| `returns-text` | drives an engine that returns text, so it captures nothing. The class has the name of that engine                                                                                               |
+| Adapter        | The renderer                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| `orka`         | is the engine of this project                                                              |
+| `source-file`  | reads a source file of the language as the template, and its templates write to the output |
+| `returns-text` | drives an engine that returns text, so it captures nothing                                 |
+
+`source-file-renderer`, `returns-text-renderer` and `view-source-file-config` are neutral names. They stand for the class that the port ships, such as `PhpRenderer` and `ViewPhpConfig` in PHP. A property of the source-file config takes the prefix that the port uses, so `sourceFilePath` stands for `phpPath`. A port with no engine of a kind does not list that adapter.
 
 A template package belongs to one language or to a few, so no file names a package. Each port tests every other feature of its own engines in its own test suite.
 

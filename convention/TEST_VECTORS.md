@@ -275,6 +275,11 @@ an outside service or the local disk. An adapter for a package that one language
 has, such as a template engine or a mail library, gets no vector.
 The port that ships the package tests the package in its own suite.
 
+An adapter can also name a kind of adapter, when a document states a rule for the whole
+kind. An example is a renderer that reads a source file of the language. The class
+segment of the operation is then a neutral name, and `VECTORS.md` says which class of a
+port it stands for.
+
 ### This repository describes every input
 
 Warning: an input that no file here describes drifts like any other copy. Two
