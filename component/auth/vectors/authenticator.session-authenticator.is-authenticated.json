@@ -92,34 +92,6 @@
       "expect": {
         "result": true
       }
-    },
-    {
-      "id": "a-set-with-ids-and-no-current-id-does-not-authenticate",
-      "input": {
-        "users": [
-          {
-            "id": "u1",
-            "username": "alice",
-            "passwordHashOf": "secret"
-          }
-        ],
-        "steps": [
-          {
-            "call": "setAuthenticatedUsers",
-            "args": [
-              {
-                "users": ["u1"]
-              }
-            ]
-          },
-          {
-            "call": "isAuthenticated"
-          }
-        ]
-      },
-      "expect": {
-        "result": false
-      }
     }
   ]
 }

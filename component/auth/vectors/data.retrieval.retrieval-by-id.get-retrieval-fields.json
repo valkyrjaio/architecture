@@ -10,15 +10,6 @@
       "expect": {
         "id": "user-uuid-123"
       }
-    },
-    {
-      "id": "an-int-id-gives-the-id-field",
-      "input": {
-        "id": 42
-      },
-      "expect": {
-        "id": 42
-      }
     }
   ]
 }

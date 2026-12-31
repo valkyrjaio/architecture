@@ -58,16 +58,19 @@ An attempt input is a map of `retrieval` and, where the attempt takes one,
 
 ## The authenticated set
 
-A set input is a map of the constructor arguments:
+A set input is a map of the state that the test gives the set:
 
 ```json
 { "currentId": "user-1", "impersonatedId": "user-2", "users": ["user-1", "user-2"] }
 ```
 
-Each key is optional. An id is a string or an int.
+Each key is optional. The test starts with an empty set and adds each id in
+`users`. It then sets the current id and the impersonated id. The `users` of
+each case hold both ids. A port can use its own constructor to reach the same
+state.
 
 In `data.authenticated-users.is-user-authenticated`, `id` is the argument of
-`isUserAuthenticated`, and every other key is a constructor argument. A case
+`isUserAuthenticated`, and every other key is a key of the set input. A case
 with `steps` expects one result for each step instead of one bool.
 
 The `all` field is a set. A test compares it without regard to order.

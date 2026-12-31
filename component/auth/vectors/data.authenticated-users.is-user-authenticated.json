@@ -30,14 +30,6 @@
       "expect": true
     },
     {
-      "id": "an-int-id-in-the-set-is-authenticated",
-      "input": {
-        "users": [3],
-        "id": 3
-      },
-      "expect": true
-    },
-    {
       "id": "an-unknown-id-is-not-authenticated",
       "input": {
         "currentId": "user-1",

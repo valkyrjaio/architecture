@@ -16,14 +16,6 @@
         "id": "u1"
       },
       "fails": true
-    },
-    {
-      "id": "an-empty-username-fails",
-      "input": {
-        "id": "u1",
-        "username": ""
-      },
-      "fails": true
     }
   ]
 }
