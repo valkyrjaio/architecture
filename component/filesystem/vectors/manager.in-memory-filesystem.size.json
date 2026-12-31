@@ -1,0 +1,101 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.size",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "size",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
+    },
+    {
+      "id": "a-written-file-reports-its-length-in-bytes",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "size",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, 4]
+    },
+    {
+      "id": "an-update-changes-the-size",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "update",
+            "args": ["hello.txt", "longer text\n"]
+          },
+          {
+            "call": "size",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, 12]
+    },
+    {
+      "id": "a-multibyte-character-counts-each-byte",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["new.txt", "café"]
+          },
+          {
+            "call": "size",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, 5]
+    },
+    {
+      "id": "a-stream-write-reports-the-length-of-the-stream",
+      "input": {
+        "steps": [
+          {
+            "call": "writeStream",
+            "args": [
+              "large.txt",
+              {
+                "stream": {
+                  "fixture": "seed/large.txt"
+                }
+              }
+            ]
+          },
+          {
+            "call": "size",
+            "args": ["large.txt"]
+          }
+        ]
+      },
+      "expect": [true, 5000]
+    }
+  ]
+}

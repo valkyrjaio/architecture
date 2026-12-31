@@ -1,0 +1,24 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.mimetype",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-missing-path-fails",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "mimetype",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "fails": true
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.construct",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-file-with-stated-metadata-reports-its-content-and-metadata",
+      "input": {
+        "files": [
+          {
+            "path": "invoices/4821.txt",
+            "contents": {
+              "fixture": "seed/hello.txt"
+            },
+            "metadata": {
+              "mimetype": "text/plain",
+              "size": 18204,
+              "visibility": "PRIVATE"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["invoices/4821.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["invoices/4821.txt"]
+          },
+          {
+            "call": "mimetype",
+            "args": ["invoices/4821.txt"]
+          },
+          {
+            "call": "size",
+            "args": ["invoices/4821.txt"]
+          },
+          {
+            "call": "visibility",
+            "args": ["invoices/4821.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [
+        true,
+        "hello\n",
+        "text/plain",
+        18204,
+        "PRIVATE",
+        ["invoices/4821.txt"]
+      ]
+    },
+    {
+      "id": "a-file-without-metadata-reports-its-content",
+      "input": {
+        "files": [
+          {
+            "path": "hello.txt",
+            "contents": {
+              "fixture": "seed/hello.txt"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "listContents"
+          }
+        ]
+      },
+      "expect": [true, "hello\n", ["hello.txt"]]
+    },
+    {
+      "id": "no-files-holds-nothing",
+      "input": {
+        "files": [],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "listContents",
+            "args": ["", true]
+          }
+        ]
+      },
+      "expect": [false, []]
+    }
+  ]
+}

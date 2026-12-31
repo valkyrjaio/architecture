@@ -1,0 +1,110 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.exists",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "a-path-that-holds-a-file-is-reported",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "a-nested-file-is-reported",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["dir/sub/b.txt"]
+          }
+        ]
+      },
+      "expect": [true]
+    },
+    {
+      "id": "a-missing-path-is-not-reported",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "exists",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "expect": [false]
+    },
+    {
+      "id": "a-written-file-is-reported",
+      "input": {
+        "steps": [
+          {
+            "call": "write",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "exists",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, true]
+    },
+    {
+      "id": "a-deleted-file-is-not-reported",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["hello.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, false]
+    }
+  ]
+}

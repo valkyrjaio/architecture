@@ -1,0 +1,70 @@
+{
+  "operation": "filesystem.manager.in-memory-filesystem.set-visibility",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "sets-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PRIVATE"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "PRIVATE"]
+    },
+    {
+      "id": "sets-public-after-private",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PRIVATE"]
+          },
+          {
+            "call": "setVisibility",
+            "args": ["hello.txt", "PUBLIC"]
+          },
+          {
+            "call": "visibility",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, true, "PUBLIC"]
+    },
+    {
+      "id": "a-missing-path-reports-false-and-creates-nothing",
+      "input": {
+        "steps": [
+          {
+            "call": "setVisibility",
+            "args": ["missing.txt", "PRIVATE"]
+          },
+          {
+            "call": "exists",
+            "args": ["missing.txt"]
+          }
+        ]
+      },
+      "expect": [false, false]
+    }
+  ]
+}

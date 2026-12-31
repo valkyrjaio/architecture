@@ -1,0 +1,45 @@
+{
+  "operation": "filesystem.manager.local-filesystem.put",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "writes-a-file-at-a-missing-path",
+      "input": {
+        "steps": [
+          {
+            "call": "put",
+            "args": ["new.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["new.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    },
+    {
+      "id": "replaces-the-file-at-a-path-that-holds-one",
+      "input": {
+        "seed": [
+          {
+            "path": "hello.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "put",
+            "args": ["hello.txt", "new\n"]
+          },
+          {
+            "call": "read",
+            "args": ["hello.txt"]
+          }
+        ]
+      },
+      "expect": [true, "new\n"]
+    }
+  ]
+}

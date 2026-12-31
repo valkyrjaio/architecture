@@ -1,0 +1,45 @@
+{
+  "operation": "filesystem.manager.local-filesystem.delete",
+  "adapter": "local",
+  "returns": "list: one result for each step, projected as VECTORS.md, Projections, states.",
+  "cases": [
+    {
+      "id": "removes-one-file-and-keeps-the-others",
+      "input": {
+        "seed": [
+          {
+            "path": "dir/a.txt",
+            "fixture": "seed/hello.txt"
+          },
+          {
+            "path": "dir/sub/b.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "dirt/c.txt",
+            "fixture": "seed/other.txt"
+          },
+          {
+            "path": "top.txt",
+            "fixture": "seed/hello.txt"
+          }
+        ],
+        "steps": [
+          {
+            "call": "delete",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/a.txt"]
+          },
+          {
+            "call": "exists",
+            "args": ["dir/sub/b.txt"]
+          }
+        ]
+      },
+      "expect": [true, false, true]
+    }
+  ]
+}
