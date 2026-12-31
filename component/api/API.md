@@ -41,14 +41,17 @@ no response: it produces the envelope, or a response carrying it, through
 Every response carries the same top-level parts, and a part that has nothing to
 say is present and empty rather than absent:
 
-| Part            | Holds                                             |
-| --------------- | ------------------------------------------------- |
-| the data        | what the endpoint returned                        |
-| the message     | one human-readable sentence about the outcome     |
-| the errors      | what went wrong, where something did              |
-| the warnings    | what the client should notice but need not act on |
-| the status      | the outcome, as a value a client branches on      |
-| the status code | the protocol's own status                         |
+| Part            | Name         | Holds                                             |
+| --------------- | ------------ | ------------------------------------------------- |
+| the data        | `data`       | what the endpoint returned                        |
+| the message     | `message`    | one human-readable sentence about the outcome     |
+| the errors      | `errors`     | what went wrong, where something did              |
+| the warnings    | `warnings`   | what the client should notice but need not act on |
+| the status      | `status`     | the outcome, as a value a client branches on      |
+| the status code | `statusCode` | the protocol's own status                         |
+
+**The envelope is JSON in every port.** A port writes the parts with the names and in
+the order of the table above.
 
 **Empty is not absent**, the same rule the Queue envelope states
 ([`QUEUE.md`](../queue/QUEUE.md)). A client that can rely on every part being present
@@ -63,6 +66,10 @@ empty message, an empty error set and an empty warning set.
 happened to the request; the envelope's status says what happened to the
 operation. They differ often enough that collapsing them loses information — a
 request that succeeded carrying an operation that did not.
+
+**The language spells the data.** The fields stay in the order that the application
+wrote them, where the map of the language keeps an order. The JSON writer of the
+language spells each value, and no port writes an encoder of its own.
 
 The data part has its own shape for a collection: the items, the key they sit
 under, and the total. **The total is separate from the item count**, because a
@@ -129,10 +136,10 @@ raised before the handler ran.
 
 ### Order
 
-| In                         | The order is                                     |
-| -------------------------- | ------------------------------------------------ |
-| the envelope's parts       | the data, then the status, then the status code  |
-| the component's operations | the mappings from a value, then from a throwable |
+| In                         | The order is                                            |
+| -------------------------- | ------------------------------------------------------- |
+| the envelope's parts       | the order of the table in [The envelope](#the-envelope) |
+| the component's operations | the mappings from a value, then from a throwable        |
 
 ---
 
@@ -170,10 +177,10 @@ Putting the reason only in the message means the client parses prose.
 
 ## Permitted variation
 
-| Variation                 | Reason                                                            |
-| ------------------------- | ----------------------------------------------------------------- |
-| the serialization format  | a port may emit a format other than JSON behind the same envelope |
-| which status values exist | an application extends the set for its own outcomes               |
+| Variation                                                                     | Reason                                              |
+| ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| which status values exist                                                     | an application extends the set for its own outcomes |
+| how JSON spells a value, and the order of the fields in a map that keeps none | the language and its JSON writer decide it          |
 
-The envelope's parts, the empty-not-absent rule, the status split and the
-mappings do not vary.
+The JSON format, the envelope's parts, the empty-not-absent rule, the status
+split and the mappings do not vary.
