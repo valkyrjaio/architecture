@@ -27,6 +27,28 @@ wrong", not "Change the key from `valkyrja.container.ContainerContract` to
 `valkyrja.container.manager.ContainerContract`". The first form stays true
 through every revision of the pull request.
 
+## Correct the description before the push
+
+A push to an open pull request can make its description false. Read the
+description against the full diff that the push creates. Correct the
+description before the push, never after the push.
+
+The automated review of a labeled pull request reads the description together
+with the code. It blocks on a false statement. An edit to the description does
+not start a new review, so a correction after the push costs a second round.
+
+```bash
+# Wrong — the push starts the review while the old description still stands.
+git push
+gh pr edit 123 --body-file description.md
+```
+
+```bash
+# Right — the review reads the new code and the new description together.
+gh pr edit 123 --body-file description.md
+git push
+```
+
 ## Test every sentence
 
 Keep a sentence only when it states what changed or why the change is right,
