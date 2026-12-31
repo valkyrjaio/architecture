@@ -145,6 +145,12 @@ from the store only when the entity has none. Some stores report a number of the
 for a row whose identifier they did not generate. A record that takes that number no
 longer matches its row.
 
+**An unset value, null, `0`, `"0"` and `""` are no identifier, in every language.** A
+`create` then leaves the identifier field out of the write, so every store generates
+one. MySQL generates one for a null and for a zero, and PostgreSQL stores a zero and
+rejects a null, so a value that reaches the store gives a different result in each. A
+record can never use one of these values as its identifier.
+
 **`create` converts an identifier from the store to the type of the identifier
 property.** Some stores report every identifier as text.
 

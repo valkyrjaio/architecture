@@ -255,6 +255,9 @@ posts.create(post)
 id = post.id
 ```
 
+An unset value, null, `0`, `"0"` and `""` all mean that the entity has no identifier. An
+application cannot use one of them as the identifier of a new record.
+
 When the entity has no identifier, `create` reads the new one through the
 manager's `lastInsertId`, and it writes the value onto the record in the type of
 the property. An identifier that the application set stays as it is, and
