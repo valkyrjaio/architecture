@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.string-factory.is-email",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-simple-address-is-an-email",
+      "input": "user@example.com",
+      "expect": true
+    },
+    {
+      "id": "text-without-an-at-sign-is-not-an-email",
+      "input": "user.example.com",
+      "expect": false
+    },
+    {
+      "id": "an-empty-string-is-not-an-email",
+      "input": "",
+      "expect": false
+    }
+  ]
+}

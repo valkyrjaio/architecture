@@ -1,0 +1,16 @@
+{
+  "operation": "type.uuid.factory.uuid-v8-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-v8-passes",
+      "input": "2489E9AD-2EE2-8E00-8EC9-32D5F69181C0",
+      "expect": null
+    },
+    {
+      "id": "the-rfc-9562-v1-example-is-rejected",
+      "input": "C232AB00-9414-11EC-B3C8-9F6BDECED846",
+      "throws": "InvalidUuidV8Exception"
+    }
+  ]
+}

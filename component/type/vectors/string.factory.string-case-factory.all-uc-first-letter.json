@@ -1,0 +1,19 @@
+{
+  "operation": "type.string.factory.string-case-factory.all-uc-first-letter",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "each-string-is-converted-in-order",
+      "input": [
+        "fox",
+        "some words",
+        ""
+      ],
+      "expect": [
+        "Fox",
+        "Some words",
+        ""
+      ]
+    }
+  ]
+}

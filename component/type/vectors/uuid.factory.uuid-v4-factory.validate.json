@@ -1,0 +1,16 @@
+{
+  "operation": "type.uuid.factory.uuid-v4-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-v4-passes",
+      "input": "919108f7-52d1-4320-9bac-f847db4148a8",
+      "expect": null
+    },
+    {
+      "id": "the-rfc-9562-v1-example-is-rejected",
+      "input": "C232AB00-9414-11EC-B3C8-9F6BDECED846",
+      "throws": "InvalidUuidV4Exception"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "operation": "type.collection.collection.exists",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-present-value-exists",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "value": "x"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-missing-value-does-not-exist",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "value": "y"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-comparison-is-strict",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "value": "1"
+      },
+      "expect": false
+    }
+  ]
+}

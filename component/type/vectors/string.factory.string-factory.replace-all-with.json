@@ -1,0 +1,18 @@
+{
+  "operation": "type.string.factory.string-factory.replace-all-with",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "every-search-takes-the-one-replacement",
+      "input": {
+        "subject": "a-b_c",
+        "replace": [
+          "-",
+          "_"
+        ],
+        "replacement": " "
+      },
+      "expect": "a b c"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "operation": "type.ulid.ulid.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-valid-ulid-is-kept",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "expect": {
+        "value": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "flatValue": "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+      }
+    },
+    {
+      "id": "an-invalid-string-is-rejected",
+      "input": "not-a-ulid",
+      "throws": "InvalidUlidException"
+    },
+    {
+      "id": "a-non-string-is-rejected",
+      "input": 42,
+      "throws": "UlidInvalidFromValueException"
+    }
+  ]
+}

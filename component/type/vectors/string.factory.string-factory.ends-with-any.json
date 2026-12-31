@@ -1,0 +1,28 @@
+{
+  "operation": "type.string.factory.string-factory.ends-with-any",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "one-matching-suffix-matches",
+      "input": {
+        "subject": "foobar",
+        "needles": [
+          "x",
+          "bar"
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "no-matching-suffix-does-not-match",
+      "input": {
+        "subject": "foobar",
+        "needles": [
+          "x",
+          "foo"
+        ]
+      },
+      "expect": false
+    }
+  ]
+}

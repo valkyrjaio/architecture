@@ -1,0 +1,19 @@
+{
+  "operation": "type.string.factory.string-case-factory.all-to-title-case",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "each-string-is-converted-in-order",
+      "input": [
+        "some words",
+        "UPPERCASE",
+        "lowercase"
+      ],
+      "expect": [
+        "Some Words",
+        "UPPERCASE",
+        "Lowercase"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "operation": "type.uuid.uuid.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-valid-uuid-is-kept",
+      "input": "919108f7-52d1-4320-9bac-f847db4148a8",
+      "expect": {
+        "value": "919108f7-52d1-4320-9bac-f847db4148a8",
+        "flatValue": "919108f7-52d1-4320-9bac-f847db4148a8"
+      }
+    },
+    {
+      "id": "the-nil-uuid-is-kept",
+      "input": "00000000-0000-0000-0000-000000000000",
+      "expect": {
+        "value": "00000000-0000-0000-0000-000000000000",
+        "flatValue": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    {
+      "id": "an-invalid-string-is-rejected",
+      "input": "not-a-uuid",
+      "throws": "InvalidUuidException"
+    },
+    {
+      "id": "a-non-string-is-rejected",
+      "input": 42,
+      "throws": "UuidInvalidFromValueException"
+    },
+    {
+      "id": "null-is-rejected",
+      "input": null,
+      "throws": "UuidInvalidFromValueException"
+    }
+  ]
+}

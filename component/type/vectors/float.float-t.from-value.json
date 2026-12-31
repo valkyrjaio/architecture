@@ -1,0 +1,38 @@
+{
+  "operation": "type.float.float-t.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-float-is-kept",
+      "input": 1.5,
+      "expect": {
+        "value": 1.5,
+        "flatValue": 1.5
+      }
+    },
+    {
+      "id": "a-negative-float-is-kept",
+      "input": -2.25,
+      "expect": {
+        "value": -2.25,
+        "flatValue": -2.25
+      }
+    },
+    {
+      "id": "a-numeric-string-becomes-the-float",
+      "input": "1.5",
+      "expect": {
+        "value": 1.5,
+        "flatValue": 1.5
+      }
+    },
+    {
+      "id": "null-is-rejected",
+      "input": null,
+      "throws": "FloatInvalidFromValueException"
+    }
+  ]
+}

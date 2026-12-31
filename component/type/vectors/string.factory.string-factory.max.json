@@ -1,0 +1,36 @@
+{
+  "operation": "type.string.factory.string-factory.max",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-length-equal-to-the-maximum-passes",
+      "input": {
+        "subject": "abc",
+        "max": 3
+      },
+      "expect": true
+    },
+    {
+      "id": "a-length-above-the-maximum-fails",
+      "input": {
+        "subject": "abcd",
+        "max": 3
+      },
+      "expect": false
+    },
+    {
+      "id": "the-default-maximum-is-256",
+      "input": {
+        "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-length-above-the-default-maximum-fails",
+      "input": {
+        "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expect": false
+    }
+  ]
+}

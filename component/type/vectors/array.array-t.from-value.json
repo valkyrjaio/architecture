@@ -1,0 +1,70 @@
+{
+  "operation": "type.array.array-t.from-value",
+  "returns": {
+    "value": "the asValue result, as neutral data",
+    "flatValue": "string: the asFlatValue result, compact JSON"
+  },
+  "cases": [
+    {
+      "id": "a-list-is-kept",
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "expect": {
+        "value": [
+          1,
+          2,
+          3
+        ],
+        "flatValue": "[1,2,3]"
+      }
+    },
+    {
+      "id": "a-map-is-kept",
+      "input": {
+        "a": 1,
+        "b": "x"
+      },
+      "expect": {
+        "value": {
+          "a": 1,
+          "b": "x"
+        },
+        "flatValue": "{\"a\":1,\"b\":\"x\"}"
+      }
+    },
+    {
+      "id": "a-json-object-string-is-decoded",
+      "input": "{\"a\":1}",
+      "expect": {
+        "value": {
+          "a": 1
+        },
+        "flatValue": "{\"a\":1}"
+      }
+    },
+    {
+      "id": "a-json-list-string-is-decoded",
+      "input": "[1,2]",
+      "expect": {
+        "value": [
+          1,
+          2
+        ],
+        "flatValue": "[1,2]"
+      }
+    },
+    {
+      "id": "a-json-string-that-holds-a-scalar-is-rejected",
+      "input": "\"text\"",
+      "throws": "ArrayInvalidEncodedArrayException"
+    },
+    {
+      "id": "a-string-that-is-not-json-fails",
+      "input": "not json",
+      "fails": true
+    }
+  ]
+}

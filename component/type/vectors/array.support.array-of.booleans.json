@@ -1,0 +1,22 @@
+{
+  "operation": "type.array.support.array-of.booleans",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "booleans-pass",
+      "input": [
+        true,
+        false
+      ],
+      "expect": null
+    },
+    {
+      "id": "an-integer-fails",
+      "input": [
+        true,
+        1
+      ],
+      "fails": true
+    }
+  ]
+}

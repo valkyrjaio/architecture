@@ -1,0 +1,17 @@
+{
+  "operation": "type.null.null-t.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "null-is-kept",
+      "input": null,
+      "expect": {
+        "value": null,
+        "flatValue": null
+      }
+    }
+  ]
+}

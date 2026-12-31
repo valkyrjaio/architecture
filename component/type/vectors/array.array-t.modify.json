@@ -1,0 +1,27 @@
+{
+  "operation": "type.array.array-t.modify",
+  "returns": {
+    "value": "the asValue result, as neutral data",
+    "flatValue": "string: the asFlatValue result, compact JSON"
+  },
+  "cases": [
+    {
+      "id": "the-closure-result-is-the-new-value",
+      "input": {
+        "value": [
+          1,
+          2
+        ],
+        "closure": "append-three"
+      },
+      "expect": {
+        "value": [
+          1,
+          2,
+          3
+        ],
+        "flatValue": "[1,2,3]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "operation": "type.ulid.factory.ulid-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-ulid-passes",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "expect": null
+    },
+    {
+      "id": "an-invalid-ulid-is-rejected",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FA",
+      "throws": "InvalidUlidException"
+    }
+  ]
+}

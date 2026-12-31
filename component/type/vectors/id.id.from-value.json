@@ -1,0 +1,42 @@
+{
+  "operation": "type.id.id.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-string-is-kept",
+      "input": "abc",
+      "expect": {
+        "value": "abc",
+        "flatValue": "abc"
+      }
+    },
+    {
+      "id": "an-integer-is-kept",
+      "input": 42,
+      "expect": {
+        "value": 42,
+        "flatValue": 42
+      }
+    },
+    {
+      "id": "null-is-rejected",
+      "input": null,
+      "throws": "IdInvalidFromValueException"
+    },
+    {
+      "id": "a-boolean-is-rejected",
+      "input": true,
+      "throws": "IdInvalidFromValueException"
+    },
+    {
+      "id": "a-list-is-rejected",
+      "input": [
+        1
+      ],
+      "throws": "IdInvalidFromValueException"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "operation": "type.vlid.factory.vlid-factory.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-v1-is-valid",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ0000",
+      "expect": true
+    },
+    {
+      "id": "a-v2-is-valid",
+      "input": "001JY6Z5AHKQS2DTFRCSPQ00000000",
+      "expect": true
+    },
+    {
+      "id": "a-v3-is-valid",
+      "input": "001JY6Z5AHKQS3DTFRCSPQ",
+      "expect": true
+    },
+    {
+      "id": "a-v4-is-valid",
+      "input": "001JY6Z5AHKQS4DTFR",
+      "expect": true
+    },
+    {
+      "id": "a-lower-case-vlid-is-valid",
+      "input": "001jy6z5ahkqs3dtfrcspq",
+      "expect": true
+    },
+    {
+      "id": "version-5-is-invalid",
+      "input": "001JY6Z5AHKQS5DTFRCSPQ",
+      "expect": false
+    },
+    {
+      "id": "version-0-is-invalid",
+      "input": "001JY6Z5AHKQS0DTFRCSPQ",
+      "expect": false
+    },
+    {
+      "id": "a-first-character-above-7-is-invalid",
+      "input": "801JY6Z5AHKQS3DTFRCSPQ",
+      "expect": false
+    },
+    {
+      "id": "the-letter-u-is-invalid",
+      "input": "001JY6Z5AHKQS3DTFRCSPU",
+      "expect": false
+    },
+    {
+      "id": "a-trailing-newline-is-invalid",
+      "input": "001JY6Z5AHKQS3DTFRCSPQ\n",
+      "expect": false
+    },
+    {
+      "id": "an-empty-string-is-invalid",
+      "input": "",
+      "expect": false
+    }
+  ]
+}

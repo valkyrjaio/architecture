@@ -1,0 +1,49 @@
+{
+  "operation": "type.string.string-t.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-string-is-kept",
+      "input": "abc",
+      "expect": {
+        "value": "abc",
+        "flatValue": "abc"
+      }
+    },
+    {
+      "id": "an-empty-string-is-kept",
+      "input": "",
+      "expect": {
+        "value": "",
+        "flatValue": ""
+      }
+    },
+    {
+      "id": "an-integer-becomes-its-decimal-text",
+      "input": 42,
+      "expect": {
+        "value": "42",
+        "flatValue": "42"
+      }
+    },
+    {
+      "id": "a-negative-integer-becomes-its-decimal-text",
+      "input": -7,
+      "expect": {
+        "value": "-7",
+        "flatValue": "-7"
+      }
+    },
+    {
+      "id": "a-float-becomes-its-decimal-text",
+      "input": 1.5,
+      "expect": {
+        "value": "1.5",
+        "flatValue": "1.5"
+      }
+    }
+  ]
+}

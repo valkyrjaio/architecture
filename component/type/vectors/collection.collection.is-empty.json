@@ -1,0 +1,23 @@
+{
+  "operation": "type.collection.collection.is-empty",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-collection-with-entries-is-not-empty",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        }
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-collection-is-empty",
+      "input": {
+        "collection": {}
+      },
+      "expect": true
+    }
+  ]
+}

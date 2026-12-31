@@ -1,0 +1,24 @@
+{
+  "operation": "type.string.factory.string-factory.replace",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "every-occurrence-is-replaced",
+      "input": {
+        "subject": "a-b-c",
+        "replace": "-",
+        "replacement": "+"
+      },
+      "expect": "a+b+c"
+    },
+    {
+      "id": "a-missing-search-changes-nothing",
+      "input": {
+        "subject": "abc",
+        "replace": "x",
+        "replacement": "y"
+      },
+      "expect": "abc"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "operation": "type.uuid.uuid-v4.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-valid-v4-is-kept",
+      "input": "919108f7-52d1-4320-9bac-f847db4148a8",
+      "expect": {
+        "value": "919108f7-52d1-4320-9bac-f847db4148a8",
+        "flatValue": "919108f7-52d1-4320-9bac-f847db4148a8"
+      }
+    },
+    {
+      "id": "the-rfc-9562-v1-example-is-rejected",
+      "input": "C232AB00-9414-11EC-B3C8-9F6BDECED846",
+      "throws": "InvalidUuidV4Exception"
+    },
+    {
+      "id": "a-non-string-is-rejected",
+      "input": 42,
+      "throws": "UuidInvalidFromValueException"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "operation": "type.data.cast.construct",
+  "returns": {
+    "type": "string: the type id",
+    "convert": "bool",
+    "isArray": "bool"
+  },
+  "cases": [
+    {
+      "id": "a-type-alone-converts-and-is-not-an-array",
+      "input": {
+        "type": "type-fixture"
+      },
+      "expect": {
+        "type": "type-fixture",
+        "convert": true,
+        "isArray": false
+      }
+    },
+    {
+      "id": "convert-false-is-kept",
+      "input": {
+        "type": "type-fixture",
+        "convert": false
+      },
+      "expect": {
+        "type": "type-fixture",
+        "convert": false,
+        "isArray": false
+      }
+    },
+    {
+      "id": "is-array-true-is-kept",
+      "input": {
+        "type": "type-fixture",
+        "convert": true,
+        "isArray": true
+      },
+      "expect": {
+        "type": "type-fixture",
+        "convert": true,
+        "isArray": true
+      }
+    },
+    {
+      "id": "convert-false-and-is-array-true-are-kept",
+      "input": {
+        "type": "type-fixture",
+        "convert": false,
+        "isArray": true
+      },
+      "expect": {
+        "type": "type-fixture",
+        "convert": false,
+        "isArray": true
+      }
+    }
+  ]
+}

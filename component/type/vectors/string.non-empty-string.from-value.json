@@ -1,0 +1,30 @@
+{
+  "operation": "type.string.non-empty-string.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-string-is-kept",
+      "input": "abc",
+      "expect": {
+        "value": "abc",
+        "flatValue": "abc"
+      }
+    },
+    {
+      "id": "an-integer-becomes-its-decimal-text",
+      "input": 42,
+      "expect": {
+        "value": "42",
+        "flatValue": "42"
+      }
+    },
+    {
+      "id": "an-empty-string-is-rejected",
+      "input": "",
+      "throws": "StringInvalidEmptyStringException"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "operation": "type.string.factory.string-case-factory.to-capitalized",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "each-word-is-capitalized",
+      "input": {
+        "subject": "some words"
+      },
+      "expect": "Some Words"
+    },
+    {
+      "id": "one-word-is-capitalized",
+      "input": {
+        "subject": "lowercase"
+      },
+      "expect": "Lowercase"
+    },
+    {
+      "id": "a-delimiter-splits-the-words",
+      "input": {
+        "subject": "lowercase-fire",
+        "delimiter": "-"
+      },
+      "expect": "Lowercase-Fire"
+    },
+    {
+      "id": "an-empty-delimiter-splits-on-white-space",
+      "input": {
+        "subject": "some words",
+        "delimiter": ""
+      },
+      "expect": "Some Words"
+    }
+  ]
+}

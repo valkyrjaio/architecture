@@ -1,0 +1,27 @@
+{
+  "operation": "type.string.factory.string-factory.random",
+  "returns": {
+    "length": "int: the length of the result",
+    "hex": "bool: every character is a lower-case hex digit"
+  },
+  "cases": [
+    {
+      "id": "the-default-gives-40-hex-characters",
+      "input": {},
+      "expect": {
+        "length": 40,
+        "hex": true
+      }
+    },
+    {
+      "id": "a-length-gives-twice-that-many-hex-characters",
+      "input": {
+        "length": 8
+      },
+      "expect": {
+        "length": 16,
+        "hex": true
+      }
+    }
+  ]
+}

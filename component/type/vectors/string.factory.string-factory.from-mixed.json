@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.string-factory.from-mixed",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-string-is-kept",
+      "input": "abc",
+      "expect": "abc"
+    },
+    {
+      "id": "an-integer-becomes-its-decimal-text",
+      "input": 42,
+      "expect": "42"
+    },
+    {
+      "id": "a-float-becomes-its-decimal-text",
+      "input": 1.5,
+      "expect": "1.5"
+    }
+  ]
+}

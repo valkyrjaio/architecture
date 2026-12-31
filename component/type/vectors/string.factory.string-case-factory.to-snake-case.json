@@ -1,0 +1,31 @@
+{
+  "operation": "type.string.factory.string-case-factory.to-snake-case",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "some-words-gives-some-words",
+      "input": "some words",
+      "expect": "some_words"
+    },
+    {
+      "id": "studlycased-gives-studly-cased",
+      "input": "StudlyCased",
+      "expect": "studly_cased"
+    },
+    {
+      "id": "slug-cased-gives-slug-cased",
+      "input": "slug-cased",
+      "expect": "slug_cased"
+    },
+    {
+      "id": "camelcased-gives-camel-cased",
+      "input": "camelCased",
+      "expect": "camel_cased"
+    },
+    {
+      "id": "lowercase-gives-lowercase",
+      "input": "lowercase",
+      "expect": "lowercase"
+    }
+  ]
+}

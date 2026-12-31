@@ -1,0 +1,26 @@
+{
+  "operation": "type.collection.collection.all",
+  "returns": "map",
+  "cases": [
+    {
+      "id": "all-gives-the-collection",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        }
+      },
+      "expect": {
+        "a": 1,
+        "b": "x"
+      }
+    },
+    {
+      "id": "an-empty-collection-gives-an-empty-map",
+      "input": {
+        "collection": {}
+      },
+      "expect": {}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "operation": "type.json.json.from-value",
+  "returns": {
+    "value": "the asValue result, as neutral data",
+    "flatValue": "string: the asFlatValue result, compact JSON"
+  },
+  "cases": [
+    {
+      "id": "a-map-is-kept",
+      "input": {
+        "a": 1
+      },
+      "expect": {
+        "value": {
+          "a": 1
+        },
+        "flatValue": "{\"a\":1}"
+      }
+    },
+    {
+      "id": "a-json-object-string-is-decoded",
+      "input": "{\"a\":{\"b\":true}}",
+      "expect": {
+        "value": {
+          "a": {
+            "b": true
+          }
+        },
+        "flatValue": "{\"a\":{\"b\":true}}"
+      }
+    },
+    {
+      "id": "a-json-string-that-holds-a-scalar-is-rejected",
+      "input": "1",
+      "throws": "ArrayInvalidEncodedArrayException"
+    },
+    {
+      "id": "a-string-that-is-not-json-fails",
+      "input": "{",
+      "fails": true
+    }
+  ]
+}

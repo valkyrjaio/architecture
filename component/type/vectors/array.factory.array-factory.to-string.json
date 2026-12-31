@@ -1,0 +1,25 @@
+{
+  "operation": "type.array.factory.array-factory.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-map-becomes-compact-json",
+      "input": {
+        "a": 1,
+        "b": [
+          true,
+          null
+        ]
+      },
+      "expect": "{\"a\":1,\"b\":[true,null]}"
+    },
+    {
+      "id": "a-list-becomes-compact-json",
+      "input": [
+        1,
+        "x"
+      ],
+      "expect": "[1,\"x\"]"
+    }
+  ]
+}

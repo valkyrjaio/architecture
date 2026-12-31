@@ -1,0 +1,30 @@
+{
+  "operation": "type.uuid.factory.uuid-v5-factory.generate",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-rfc-9562-dns-example",
+      "input": {
+        "namespace": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "name": "www.example.com"
+      },
+      "expect": "2ed6657d-e927-568b-95e1-2665a8aea6a2"
+    },
+    {
+      "id": "an-upper-case-namespace-gives-the-same-uuid",
+      "input": {
+        "namespace": "6BA7B810-9DAD-11D1-80B4-00C04FD430C8",
+        "name": "www.example.com"
+      },
+      "expect": "2ed6657d-e927-568b-95e1-2665a8aea6a2"
+    },
+    {
+      "id": "an-invalid-namespace-is-rejected",
+      "input": {
+        "namespace": "not-a-uuid",
+        "name": "www.example.com"
+      },
+      "throws": "InvalidUuidException"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "operation": "type.collection.collection.set",
+  "returns": {
+    "all": "map: the collection after the last step"
+  },
+  "cases": [
+    {
+      "id": "set-adds-a-new-key",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "c",
+              true
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "all": {
+          "a": 1,
+          "b": "x",
+          "c": true
+        }
+      }
+    },
+    {
+      "id": "set-replaces-an-existing-key",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "steps": [
+          {
+            "call": "set",
+            "args": [
+              "a",
+              2
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "all": {
+          "a": 2,
+          "b": "x"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "operation": "type.string.factory.string-factory.substr",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-start-and-a-length-give-the-part",
+      "input": {
+        "subject": "abcdef",
+        "start": 1,
+        "length": 3
+      },
+      "expect": "bcd"
+    },
+    {
+      "id": "no-length-gives-the-rest",
+      "input": {
+        "subject": "abcdef",
+        "start": 2
+      },
+      "expect": "cdef"
+    }
+  ]
+}

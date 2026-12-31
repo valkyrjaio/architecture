@@ -1,0 +1,31 @@
+{
+  "operation": "type.int.int-t.modify",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "the-closure-result-is-the-new-value",
+      "input": {
+        "value": 41,
+        "closure": "add-one"
+      },
+      "expect": {
+        "value": 42,
+        "flatValue": 42
+      }
+    },
+    {
+      "id": "the-identity-closure-keeps-the-value",
+      "input": {
+        "value": 7,
+        "closure": "identity"
+      },
+      "expect": {
+        "value": 7,
+        "flatValue": 7
+      }
+    }
+  ]
+}

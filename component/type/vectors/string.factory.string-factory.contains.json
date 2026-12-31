@@ -1,0 +1,22 @@
+{
+  "operation": "type.string.factory.string-factory.contains",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-substring-matches",
+      "input": {
+        "subject": "foobar",
+        "needle": "oba"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-missing-substring-does-not-match",
+      "input": {
+        "subject": "foobar",
+        "needle": "baz"
+      },
+      "expect": false
+    }
+  ]
+}

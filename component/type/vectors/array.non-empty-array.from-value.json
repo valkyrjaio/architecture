@@ -1,0 +1,31 @@
+{
+  "operation": "type.array.non-empty-array.from-value",
+  "returns": {
+    "value": "the asValue result, as neutral data",
+    "flatValue": "string: the asFlatValue result, compact JSON"
+  },
+  "cases": [
+    {
+      "id": "a-list-is-kept",
+      "input": [
+        1
+      ],
+      "expect": {
+        "value": [
+          1
+        ],
+        "flatValue": "[1]"
+      }
+    },
+    {
+      "id": "an-empty-list-is-rejected",
+      "input": [],
+      "throws": "ArrayInvalidNonEmptyException"
+    },
+    {
+      "id": "an-empty-json-list-string-is-rejected",
+      "input": "[]",
+      "throws": "ArrayInvalidNonEmptyException"
+    }
+  ]
+}

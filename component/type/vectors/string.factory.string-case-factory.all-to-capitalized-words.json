@@ -1,0 +1,23 @@
+{
+  "operation": "type.string.factory.string-case-factory.all-to-capitalized-words",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "each-string-is-converted-in-order",
+      "input": [
+        "some words",
+        "StudlyCased",
+        "camelCase",
+        "slug-cased",
+        "snake_cased"
+      ],
+      "expect": [
+        "Some Words",
+        "StudlyCased",
+        "CamelCase",
+        "Slug Cased",
+        "Snake Cased"
+      ]
+    }
+  ]
+}

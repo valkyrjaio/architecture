@@ -1,0 +1,38 @@
+{
+  "operation": "type.string.factory.string-factory.starts-with",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-prefix-matches",
+      "input": {
+        "subject": "foobar",
+        "needle": "foo"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-non-prefix-does-not-match",
+      "input": {
+        "subject": "foobar",
+        "needle": "bar"
+      },
+      "expect": false
+    },
+    {
+      "id": "the-match-is-case-sensitive",
+      "input": {
+        "subject": "foobar",
+        "needle": "Foo"
+      },
+      "expect": false
+    },
+    {
+      "id": "an-empty-needle-matches",
+      "input": {
+        "subject": "foobar",
+        "needle": ""
+      },
+      "expect": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "operation": "type.string.factory.string-factory.contains-any",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "one-matching-substring-matches",
+      "input": {
+        "subject": "foobar",
+        "needles": [
+          "x",
+          "oba"
+        ]
+      },
+      "expect": true
+    },
+    {
+      "id": "no-matching-substring-does-not-match",
+      "input": {
+        "subject": "foobar",
+        "needles": [
+          "x",
+          "baz"
+        ]
+      },
+      "expect": false
+    }
+  ]
+}

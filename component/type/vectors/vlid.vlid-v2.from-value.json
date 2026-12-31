@@ -1,0 +1,27 @@
+{
+  "operation": "type.vlid.vlid-v2.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-valid-v2-is-kept",
+      "input": "001JY6Z5AHKQS2DTFRCSPQ00000000",
+      "expect": {
+        "value": "001JY6Z5AHKQS2DTFRCSPQ00000000",
+        "flatValue": "001JY6Z5AHKQS2DTFRCSPQ00000000"
+      }
+    },
+    {
+      "id": "a-v1-is-rejected",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ0000",
+      "throws": "InvalidVlidV2Exception"
+    },
+    {
+      "id": "a-non-string-is-rejected",
+      "input": 42,
+      "throws": "VlidInvalidFromValueException"
+    }
+  ]
+}

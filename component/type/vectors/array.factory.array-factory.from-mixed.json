@@ -1,0 +1,33 @@
+{
+  "operation": "type.array.factory.array-factory.from-mixed",
+  "returns": "map|list: the input, or the decoded JSON",
+  "cases": [
+    {
+      "id": "a-json-string-is-decoded",
+      "input": "{\"a\":1}",
+      "expect": {
+        "a": 1
+      }
+    },
+    {
+      "id": "a-map-is-kept",
+      "input": {
+        "a": 1
+      },
+      "expect": {
+        "a": 1
+      }
+    },
+    {
+      "id": "a-list-is-kept",
+      "input": [
+        1,
+        2
+      ],
+      "expect": [
+        1,
+        2
+      ]
+    }
+  ]
+}

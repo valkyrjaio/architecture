@@ -1,0 +1,54 @@
+{
+  "operation": "type.int.int-t.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "an-integer-is-kept",
+      "input": 42,
+      "expect": {
+        "value": 42,
+        "flatValue": 42
+      }
+    },
+    {
+      "id": "a-negative-integer-is-kept",
+      "input": -7,
+      "expect": {
+        "value": -7,
+        "flatValue": -7
+      }
+    },
+    {
+      "id": "zero-is-kept",
+      "input": 0,
+      "expect": {
+        "value": 0,
+        "flatValue": 0
+      }
+    },
+    {
+      "id": "a-numeric-string-becomes-the-integer",
+      "input": "42",
+      "expect": {
+        "value": 42,
+        "flatValue": 42
+      }
+    },
+    {
+      "id": "a-negative-numeric-string-becomes-the-integer",
+      "input": "-7",
+      "expect": {
+        "value": -7,
+        "flatValue": -7
+      }
+    },
+    {
+      "id": "null-is-rejected",
+      "input": null,
+      "throws": "IntInvalidFromValueException"
+    }
+  ]
+}

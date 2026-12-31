@@ -1,0 +1,16 @@
+{
+  "operation": "type.collection.collection.to-string",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "the-string-is-compact-json",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        }
+      },
+      "expect": "{\"a\":1,\"b\":\"x\"}"
+    }
+  ]
+}

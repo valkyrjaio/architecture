@@ -1,0 +1,11 @@
+{
+  "operation": "type.uid.factory.uid-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "word-characters-pass",
+      "input": "abc_123",
+      "expect": null
+    }
+  ]
+}

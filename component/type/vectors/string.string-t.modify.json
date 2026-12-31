@@ -1,0 +1,31 @@
+{
+  "operation": "type.string.string-t.modify",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "the-closure-result-is-the-new-value",
+      "input": {
+        "value": "abc",
+        "closure": "to-upper"
+      },
+      "expect": {
+        "value": "ABC",
+        "flatValue": "ABC"
+      }
+    },
+    {
+      "id": "the-closure-may-return-an-empty-string",
+      "input": {
+        "value": "abc",
+        "closure": "to-empty"
+      },
+      "expect": {
+        "value": "",
+        "flatValue": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "operation": "type.ulid.factory.ulid-factory.generate",
+  "returns": {
+    "timePrefix": "string: the leading time characters (ULID 10, VLID 13). Read first: each case runs on a fresh generator that holds no time and no random part from an earlier case. The input timeMs is an integer of Unix milliseconds. A case with no timeMs reads the wall clock",
+    "length": "int",
+    "version": "string: the VLID version character, at index 13",
+    "valid": "bool: the factory's isValid on the result",
+    "upperCase": "bool: the result has no lower-case letter",
+    "lowerCase": "bool: the result has no upper-case letter",
+    "timeWithinCall": "bool: decode the time prefix as Crockford base32 (ULID: Unix milliseconds, VLID: Unix microseconds) and floor it to whole Unix milliseconds; true when before <= t <= after, where before and after are whole Unix milliseconds read from the same wall clock just before and just after the call",
+    "timePrefixes": "list<string>: steps only; the time prefix of each step's result, in step order",
+    "ascending": "bool: steps only; true when each step's result is greater than the previous step's result under a byte-wise string comparison",
+    "randomIncrements": "bool: steps only; decode the characters after the time prefix (ULID) or after the version character (VLID) as one Crockford base32 integer; true when each step's integer is the previous step's integer plus 1"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-fixed-time-gives-the-ulid-spec-time-prefix",
+      "input": {
+        "timeMs": 1469922850259
+      },
+      "expect": {
+        "length": 26,
+        "timePrefix": "01ARZ3NDEK",
+        "valid": true,
+        "upperCase": true
+      }
+    },
+    {
+      "id": "the-epoch-gives-a-zero-time-prefix",
+      "input": {
+        "timeMs": 0
+      },
+      "expect": {
+        "length": 26,
+        "timePrefix": "0000000000",
+        "valid": true
+      }
+    },
+    {
+      "id": "the-largest-time-gives-the-largest-time-prefix",
+      "input": {
+        "timeMs": 281474976710655
+      },
+      "expect": {
+        "length": 26,
+        "timePrefix": "7ZZZZZZZZZ",
+        "valid": true
+      }
+    },
+    {
+      "id": "a-time-past-the-48-bit-range-fails",
+      "input": {
+        "timeMs": 281474976710656
+      },
+      "fails": true
+    },
+    {
+      "id": "a-time-before-the-epoch-fails",
+      "input": {
+        "timeMs": -315619200000
+      },
+      "fails": true
+    },
+    {
+      "id": "lower-case-gives-a-lower-case-ulid",
+      "input": {
+        "timeMs": 1469922850259,
+        "lowerCase": true
+      },
+      "expect": {
+        "length": 26,
+        "timePrefix": "01arz3ndek",
+        "valid": true,
+        "lowerCase": true
+      }
+    },
+    {
+      "id": "no-time-uses-the-current-time",
+      "input": {},
+      "expect": {
+        "length": 26,
+        "valid": true,
+        "upperCase": true,
+        "timeWithinCall": true
+      }
+    },
+    {
+      "id": "the-same-time-twice-increments-the-random-part",
+      "input": {
+        "steps": [
+          {
+            "call": "generate",
+            "args": [
+              {
+                "timeMs": 1469922850259
+              }
+            ]
+          },
+          {
+            "call": "generate",
+            "args": [
+              {
+                "timeMs": 1469922850259
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "timePrefixes": [
+          "01ARZ3NDEK",
+          "01ARZ3NDEK"
+        ],
+        "ascending": true,
+        "randomIncrements": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "operation": "type.string.factory.mb-string-factory.substr",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "a-start-and-a-length-count-code-points",
+      "input": {
+        "subject": "café au lait",
+        "start": 0,
+        "length": 4
+      },
+      "expect": "café"
+    },
+    {
+      "id": "no-length-gives-the-rest",
+      "input": {
+        "subject": "naïve",
+        "start": 2
+      },
+      "expect": "ïve"
+    },
+    {
+      "id": "ascii-text-gives-the-part",
+      "input": {
+        "subject": "Some Words",
+        "start": 0,
+        "length": 4
+      },
+      "expect": "Some"
+    }
+  ]
+}

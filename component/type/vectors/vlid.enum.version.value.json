@@ -1,0 +1,26 @@
+{
+  "operation": "type.vlid.enum.version.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "v1",
+      "input": "V1",
+      "expect": 1
+    },
+    {
+      "id": "v2",
+      "input": "V2",
+      "expect": 2
+    },
+    {
+      "id": "v3",
+      "input": "V3",
+      "expect": 3
+    },
+    {
+      "id": "v4",
+      "input": "V4",
+      "expect": 4
+    }
+  ]
+}

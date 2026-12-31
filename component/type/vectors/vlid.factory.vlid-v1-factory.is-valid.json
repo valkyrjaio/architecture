@@ -1,0 +1,46 @@
+{
+  "operation": "type.vlid.factory.vlid-v1-factory.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-v1-is-valid",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ0000",
+      "expect": true
+    },
+    {
+      "id": "a-lower-case-v1-is-valid",
+      "input": "001jy6z5ahkqs1dtfrcspq0000",
+      "expect": true
+    },
+    {
+      "id": "a-v2-is-invalid",
+      "input": "001JY6Z5AHKQS2DTFRCSPQ00000000",
+      "expect": false
+    },
+    {
+      "id": "a-v3-is-invalid",
+      "input": "001JY6Z5AHKQS3DTFRCSPQ",
+      "expect": false
+    },
+    {
+      "id": "a-v4-is-invalid",
+      "input": "001JY6Z5AHKQS4DTFR",
+      "expect": false
+    },
+    {
+      "id": "a-v1-one-character-short-is-invalid",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ000",
+      "expect": false
+    },
+    {
+      "id": "a-v1-one-character-long-is-invalid",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ00000",
+      "expect": false
+    },
+    {
+      "id": "a-trailing-newline-is-invalid",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ0000\n",
+      "expect": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "operation": "type.vlid.factory.vlid-v4-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-v4-passes",
+      "input": "001JY6Z5AHKQS4DTFR",
+      "expect": null
+    },
+    {
+      "id": "a-v1-is-rejected",
+      "input": "001JY6Z5AHKQS1DTFRCSPQ0000",
+      "throws": "InvalidVlidV4Exception"
+    }
+  ]
+}

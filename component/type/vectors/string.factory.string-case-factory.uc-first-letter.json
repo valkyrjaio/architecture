@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.string-case-factory.uc-first-letter",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "fox-gives-fox",
+      "input": "fox",
+      "expect": "Fox"
+    },
+    {
+      "id": "some-words-gives-some-words",
+      "input": "some words",
+      "expect": "Some words"
+    },
+    {
+      "id": "an-empty-string-gives-an-empty-string",
+      "input": "",
+      "expect": ""
+    }
+  ]
+}

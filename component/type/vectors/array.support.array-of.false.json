@@ -1,0 +1,22 @@
+{
+  "operation": "type.array.support.array-of.false",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "false-values-pass",
+      "input": [
+        false,
+        false
+      ],
+      "expect": null
+    },
+    {
+      "id": "a-true-value-is-rejected",
+      "input": [
+        false,
+        true
+      ],
+      "throws": "ArrayInvalidFalseValueException"
+    }
+  ]
+}

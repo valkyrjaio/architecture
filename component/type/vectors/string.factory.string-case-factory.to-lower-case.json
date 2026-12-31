@@ -1,0 +1,16 @@
+{
+  "operation": "type.string.factory.string-case-factory.to-lower-case",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "some-words-gives-some-words",
+      "input": "Some Words",
+      "expect": "some words"
+    },
+    {
+      "id": "uppercase-gives-uppercase",
+      "input": "UPPERCASE",
+      "expect": "uppercase"
+    }
+  ]
+}

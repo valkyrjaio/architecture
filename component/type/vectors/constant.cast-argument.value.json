@@ -1,0 +1,11 @@
+{
+  "operation": "type.constant.cast-argument.value",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "value",
+      "input": "VALUE",
+      "expect": "value"
+    }
+  ]
+}

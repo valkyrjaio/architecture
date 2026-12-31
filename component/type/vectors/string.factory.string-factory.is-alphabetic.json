@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.string-factory.is-alphabetic",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "letters-are-alphabetic",
+      "input": "abcXYZ",
+      "expect": true
+    },
+    {
+      "id": "a-digit-is-not-alphabetic",
+      "input": "abc1",
+      "expect": false
+    },
+    {
+      "id": "a-space-is-not-alphabetic",
+      "input": "ab c",
+      "expect": false
+    }
+  ]
+}

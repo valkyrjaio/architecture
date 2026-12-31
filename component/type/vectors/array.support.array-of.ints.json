@@ -1,0 +1,22 @@
+{
+  "operation": "type.array.support.array-of.ints",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "integers-pass",
+      "input": [
+        1,
+        2
+      ],
+      "expect": null
+    },
+    {
+      "id": "a-string-fails",
+      "input": [
+        1,
+        "2"
+      ],
+      "fails": true
+    }
+  ]
+}

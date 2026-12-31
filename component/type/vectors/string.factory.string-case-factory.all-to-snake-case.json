@@ -1,0 +1,23 @@
+{
+  "operation": "type.string.factory.string-case-factory.all-to-snake-case",
+  "returns": "list<string>",
+  "cases": [
+    {
+      "id": "each-string-is-converted-in-order",
+      "input": [
+        "some words",
+        "StudlyCased",
+        "slug-cased",
+        "camelCased",
+        "lowercase"
+      ],
+      "expect": [
+        "some_words",
+        "studly_cased",
+        "slug_cased",
+        "camel_cased",
+        "lowercase"
+      ]
+    }
+  ]
+}

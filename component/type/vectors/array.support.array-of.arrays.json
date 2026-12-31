@@ -1,0 +1,28 @@
+{
+  "operation": "type.array.support.array-of.arrays",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "lists-and-maps-pass",
+      "input": [
+        [
+          1
+        ],
+        {
+          "a": 1
+        }
+      ],
+      "expect": null
+    },
+    {
+      "id": "a-string-fails",
+      "input": [
+        [
+          1
+        ],
+        "x"
+      ],
+      "fails": true
+    }
+  ]
+}

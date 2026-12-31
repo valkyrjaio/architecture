@@ -1,0 +1,28 @@
+{
+  "operation": "type.collection.collection.has",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "a-present-key-is-found",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "key": "a"
+      },
+      "expect": true
+    },
+    {
+      "id": "a-missing-key-is-not-found",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "key": "z"
+      },
+      "expect": false
+    }
+  ]
+}

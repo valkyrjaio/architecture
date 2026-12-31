@@ -1,0 +1,17 @@
+{
+  "operation": "type.bool.true-t.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "true-is-kept",
+      "input": true,
+      "expect": {
+        "value": true,
+        "flatValue": true
+      }
+    }
+  ]
+}

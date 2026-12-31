@@ -1,0 +1,29 @@
+{
+  "operation": "type.array.support.array-of.null",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "null-values-pass",
+      "input": [
+        null,
+        null
+      ],
+      "expect": null
+    },
+    {
+      "id": "a-string-is-rejected",
+      "input": [
+        null,
+        "x"
+      ],
+      "throws": "ArrayInvalidNullValueException"
+    },
+    {
+      "id": "false-is-rejected",
+      "input": [
+        false
+      ],
+      "throws": "ArrayInvalidNullValueException"
+    }
+  ]
+}

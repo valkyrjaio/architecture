@@ -1,0 +1,45 @@
+{
+  "operation": "type.vlid.factory.vlid-factory.v2",
+  "returns": {
+    "timePrefix": "string: the leading time characters (ULID 10, VLID 13). Read first: each case runs on a fresh generator that holds no time and no random part from an earlier case. The input timeMs is an integer of Unix milliseconds. A case with no timeMs reads the wall clock",
+    "length": "int",
+    "version": "string: the VLID version character, at index 13",
+    "valid": "bool: the factory's isValid on the result",
+    "upperCase": "bool: the result has no lower-case letter",
+    "lowerCase": "bool: the result has no upper-case letter",
+    "timeWithinCall": "bool: decode the time prefix as Crockford base32 (ULID: Unix milliseconds, VLID: Unix microseconds) and floor it to whole Unix milliseconds; true when before <= t <= after, where before and after are whole Unix milliseconds read from the same wall clock just before and just after the call",
+    "timePrefixes": "list<string>: steps only; the time prefix of each step's result, in step order",
+    "ascending": "bool: steps only; true when each step's result is greater than the previous step's result under a byte-wise string comparison",
+    "randomIncrements": "bool: steps only; decode the characters after the time prefix (ULID) or after the version character (VLID) as one Crockford base32 integer; true when each step's integer is the previous step's integer plus 1"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-fixed-time-gives-the-time-prefix-in-microseconds",
+      "input": {
+        "timeMs": 1767225600001
+      },
+      "expect": {
+        "length": 30,
+        "timePrefix": "001J791320GZ8",
+        "version": "2",
+        "valid": true,
+        "upperCase": true
+      }
+    },
+    {
+      "id": "lower-case-gives-a-lower-case-vlid",
+      "input": {
+        "timeMs": 1767225600001,
+        "lowerCase": true
+      },
+      "expect": {
+        "length": 30,
+        "timePrefix": "001j791320gz8",
+        "version": "2",
+        "valid": true,
+        "lowerCase": true
+      }
+    }
+  ]
+}

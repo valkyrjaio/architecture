@@ -1,0 +1,71 @@
+{
+  "operation": "type.ulid.factory.ulid-factory.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "the-ulid-spec-example-is-valid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "expect": true
+    },
+    {
+      "id": "a-lower-case-ulid-is-valid",
+      "input": "01arz3ndektsv4rrffq69g5fav",
+      "expect": true
+    },
+    {
+      "id": "the-largest-ulid-is-valid",
+      "input": "7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "expect": true
+    },
+    {
+      "id": "the-smallest-ulid-is-valid",
+      "input": "00000000000000000000000000",
+      "expect": true
+    },
+    {
+      "id": "a-first-character-above-7-overflows-and-is-invalid",
+      "input": "80000000000000000000000000",
+      "expect": false
+    },
+    {
+      "id": "twenty-five-characters-are-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FA",
+      "expect": false
+    },
+    {
+      "id": "twenty-seven-characters-are-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAV0",
+      "expect": false
+    },
+    {
+      "id": "the-letter-i-is-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAI",
+      "expect": false
+    },
+    {
+      "id": "the-letter-l-is-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAL",
+      "expect": false
+    },
+    {
+      "id": "the-letter-o-is-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAO",
+      "expect": false
+    },
+    {
+      "id": "the-letter-u-is-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAU",
+      "expect": false
+    },
+    {
+      "id": "a-trailing-newline-is-invalid",
+      "input": "01ARZ3NDEKTSV4RRFFQ69G5FAV\n",
+      "expect": false
+    },
+    {
+      "id": "an-empty-string-is-invalid",
+      "input": "",
+      "expect": false
+    }
+  ]
+}

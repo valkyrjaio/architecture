@@ -1,0 +1,23 @@
+{
+  "operation": "type.collection.collection.count",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "count-gives-the-number-of-entries",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        }
+      },
+      "expect": 2
+    },
+    {
+      "id": "an-empty-collection-counts-zero",
+      "input": {
+        "collection": {}
+      },
+      "expect": 0
+    }
+  ]
+}

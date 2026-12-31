@@ -1,0 +1,22 @@
+{
+  "operation": "type.uid.uid.from-value",
+  "returns": {
+    "value": "the asValue result",
+    "flatValue": "the asFlatValue result"
+  },
+  "cases": [
+    {
+      "id": "a-valid-uid-is-kept",
+      "input": "abc_123",
+      "expect": {
+        "value": "abc_123",
+        "flatValue": "abc_123"
+      }
+    },
+    {
+      "id": "a-non-string-is-rejected",
+      "input": 42,
+      "throws": "UidInvalidFromValueException"
+    }
+  ]
+}

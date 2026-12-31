@@ -1,0 +1,43 @@
+{
+  "operation": "type.array.factory.array-factory.new-without-null",
+  "returns": "map|list: the input without null values",
+  "cases": [
+    {
+      "id": "a-null-value-is-removed",
+      "input": {
+        "a": 1,
+        "b": null
+      },
+      "expect": {
+        "a": 1
+      }
+    },
+    {
+      "id": "a-nested-null-value-is-removed",
+      "input": {
+        "a": {
+          "b": null,
+          "c": 2
+        }
+      },
+      "expect": {
+        "a": {
+          "c": 2
+        }
+      }
+    },
+    {
+      "id": "false-and-empty-values-are-kept",
+      "input": {
+        "a": false,
+        "b": "",
+        "c": 0
+      },
+      "expect": {
+        "a": false,
+        "b": "",
+        "c": 0
+      }
+    }
+  ]
+}

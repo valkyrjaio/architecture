@@ -1,0 +1,31 @@
+{
+  "operation": "type.uid.factory.uid-factory.is-valid",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "word-characters-are-valid",
+      "input": "abc_123",
+      "expect": true
+    },
+    {
+      "id": "an-empty-string-is-invalid",
+      "input": "",
+      "expect": false
+    },
+    {
+      "id": "a-hyphen-is-invalid",
+      "input": "a-b",
+      "expect": false
+    },
+    {
+      "id": "a-space-is-invalid",
+      "input": "a b",
+      "expect": false
+    },
+    {
+      "id": "a-trailing-newline-is-invalid",
+      "input": "abc\n",
+      "expect": false
+    }
+  ]
+}

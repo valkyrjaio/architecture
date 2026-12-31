@@ -1,0 +1,16 @@
+{
+  "operation": "type.string.factory.mb-string-factory.to-lower-case",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "ascii-text-becomes-lower-case",
+      "input": "UPPERCASE",
+      "expect": "uppercase"
+    },
+    {
+      "id": "non-ascii-text-becomes-lower-case",
+      "input": "ÉCOLE",
+      "expect": "école"
+    }
+  ]
+}

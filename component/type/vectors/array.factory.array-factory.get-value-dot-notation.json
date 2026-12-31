@@ -1,0 +1,101 @@
+{
+  "operation": "type.array.factory.array-factory.get-value-dot-notation",
+  "returns": "any: the value at the key, or the default",
+  "cases": [
+    {
+      "id": "a-nested-key-gives-its-value",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "one.two.three"
+      },
+      "expect": 3
+    },
+    {
+      "id": "a-partial-path-gives-the-nested-map",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "one.two"
+      },
+      "expect": {
+        "three": 3
+      }
+    },
+    {
+      "id": "a-missing-key-gives-the-default",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "one.two.four",
+        "default": "d"
+      },
+      "expect": "d"
+    },
+    {
+      "id": "a-path-through-a-scalar-gives-the-default",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "flat.more",
+        "default": "d"
+      },
+      "expect": "d"
+    },
+    {
+      "id": "a-missing-key-without-a-default-gives-null",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "nope"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-custom-separator-splits-the-key",
+      "input": {
+        "subject": {
+          "one": {
+            "two": {
+              "three": 3
+            }
+          },
+          "flat": "v"
+        },
+        "key": "one/two/three",
+        "separator": "/"
+      },
+      "expect": 3
+    }
+  ]
+}

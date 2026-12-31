@@ -1,0 +1,31 @@
+{
+  "operation": "type.string.factory.string-case-factory.to-capitalized-words",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "some-words-gives-some-words",
+      "input": "some words",
+      "expect": "Some Words"
+    },
+    {
+      "id": "studlycased-gives-studlycased",
+      "input": "StudlyCased",
+      "expect": "StudlyCased"
+    },
+    {
+      "id": "camelcase-gives-camelcase",
+      "input": "camelCase",
+      "expect": "CamelCase"
+    },
+    {
+      "id": "slug-cased-gives-slug-cased",
+      "input": "slug-cased",
+      "expect": "Slug Cased"
+    },
+    {
+      "id": "snake-cased-gives-snake-cased",
+      "input": "snake_cased",
+      "expect": "Snake Cased"
+    }
+  ]
+}

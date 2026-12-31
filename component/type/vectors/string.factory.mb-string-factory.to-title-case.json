@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.mb-string-factory.to-title-case",
+  "returns": "string",
+  "cases": [
+    {
+      "id": "each-word-is-capitalized",
+      "input": "some words",
+      "expect": "Some Words"
+    },
+    {
+      "id": "upper-case-text-becomes-title-case",
+      "input": "UPPERCASE",
+      "expect": "Uppercase"
+    },
+    {
+      "id": "a-non-ascii-first-letter-is-capitalized",
+      "input": "école ouverte",
+      "expect": "École Ouverte"
+    }
+  ]
+}

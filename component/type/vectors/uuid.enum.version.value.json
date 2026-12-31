@@ -1,0 +1,41 @@
+{
+  "operation": "type.uuid.enum.version.value",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "v1",
+      "input": "V1",
+      "expect": 1
+    },
+    {
+      "id": "v3",
+      "input": "V3",
+      "expect": 3
+    },
+    {
+      "id": "v4",
+      "input": "V4",
+      "expect": 4
+    },
+    {
+      "id": "v5",
+      "input": "V5",
+      "expect": 5
+    },
+    {
+      "id": "v6",
+      "input": "V6",
+      "expect": 6
+    },
+    {
+      "id": "v7",
+      "input": "V7",
+      "expect": 7
+    },
+    {
+      "id": "v8",
+      "input": "V8",
+      "expect": 8
+    }
+  ]
+}

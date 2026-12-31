@@ -1,0 +1,16 @@
+{
+  "operation": "type.uuid.factory.uuid-v6-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-v6-passes",
+      "input": "1EC9414C-232A-6B00-B3C8-9F6BDECED846",
+      "expect": null
+    },
+    {
+      "id": "the-rfc-9562-v1-example-is-rejected",
+      "input": "C232AB00-9414-11EC-B3C8-9F6BDECED846",
+      "throws": "InvalidUuidV6Exception"
+    }
+  ]
+}

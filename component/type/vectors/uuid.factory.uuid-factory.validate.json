@@ -1,0 +1,16 @@
+{
+  "operation": "type.uuid.factory.uuid-factory.validate",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "a-valid-uuid-passes",
+      "input": "919108f7-52d1-4320-9bac-f847db4148a8",
+      "expect": null
+    },
+    {
+      "id": "an-invalid-uuid-is-rejected",
+      "input": "not-a-uuid",
+      "throws": "InvalidUuidException"
+    }
+  ]
+}

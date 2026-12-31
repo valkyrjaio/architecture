@@ -1,0 +1,40 @@
+{
+  "operation": "type.collection.collection.get",
+  "returns": "any: the stored value, or the default",
+  "cases": [
+    {
+      "id": "a-present-key-gives-its-value",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "key": "a"
+      },
+      "expect": 1
+    },
+    {
+      "id": "a-missing-key-gives-null",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "key": "z"
+      },
+      "expect": null
+    },
+    {
+      "id": "a-missing-key-gives-the-default",
+      "input": {
+        "collection": {
+          "a": 1,
+          "b": "x"
+        },
+        "key": "z",
+        "default": "d"
+      },
+      "expect": "d"
+    }
+  ]
+}

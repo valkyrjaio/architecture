@@ -1,0 +1,21 @@
+{
+  "operation": "type.string.factory.string-factory.is-lowercase",
+  "returns": "bool",
+  "cases": [
+    {
+      "id": "lower-case-text-is-lowercase",
+      "input": "abc",
+      "expect": true
+    },
+    {
+      "id": "an-upper-case-letter-is-not-lowercase",
+      "input": "aBc",
+      "expect": false
+    },
+    {
+      "id": "text-without-letters-is-lowercase",
+      "input": "123",
+      "expect": true
+    }
+  ]
+}

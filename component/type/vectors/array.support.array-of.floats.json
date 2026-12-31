@@ -1,0 +1,22 @@
+{
+  "operation": "type.array.support.array-of.floats",
+  "returns": "null",
+  "cases": [
+    {
+      "id": "floats-pass",
+      "input": [
+        1.5,
+        2.5
+      ],
+      "expect": null
+    },
+    {
+      "id": "a-string-fails",
+      "input": [
+        1.5,
+        "x"
+      ],
+      "fails": true
+    }
+  ]
+}

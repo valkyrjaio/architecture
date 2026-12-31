@@ -1,0 +1,45 @@
+{
+  "operation": "type.uuid.factory.uuid-v6-factory.generate",
+  "returns": {
+    "version": "int: the version nibble, the 13th hex digit",
+    "variant": "string: rfc-9562 when the two high bits of octet 8 are 10, else other",
+    "valid": "bool: the version factory's isValid on the result",
+    "lowerCase": "bool: the result has no upper-case letter",
+    "timeWithinCall": "bool: decode the RFC 9562 timestamp of the version (v1 and v6: 100 ns units since 1582-10-15, v7: the first 48 bits as Unix milliseconds) and floor it to whole Unix milliseconds; true when before <= t <= after, where before and after are whole Unix milliseconds read from the same wall clock just before and just after the call",
+    "node": "string: the last 12 hex digits",
+    "multicastBit": "bool: parse the first two hex digits of the node (hex digits 21-22 of the UUID without hyphens) as one octet; true when its least significant bit is 1"
+  },
+  "compare": "subset",
+  "cases": [
+    {
+      "id": "a-generated-v6-has-the-version-the-variant-and-the-format",
+      "input": {},
+      "expect": {
+        "version": 6,
+        "variant": "rfc-9562",
+        "valid": true,
+        "lowerCase": true,
+        "timeWithinCall": true
+      }
+    },
+    {
+      "id": "a-generated-uuid-without-a-node-sets-the-multicast-bit",
+      "input": {},
+      "expect": {
+        "multicastBit": true
+      }
+    },
+    {
+      "id": "a-twelve-hex-digit-node-is-the-node-field",
+      "input": {
+        "node": "9f6bdeced846"
+      },
+      "expect": {
+        "node": "9f6bdeced846",
+        "version": 6,
+        "variant": "rfc-9562",
+        "valid": true
+      }
+    }
+  ]
+}
