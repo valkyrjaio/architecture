@@ -1,14 +1,19 @@
 # Components
 
 One directory per component, lowercase, holding two files. A component with test
-vectors also holds `vectors/` and `fixtures/`, and a protocol component also
-holds one lowercase directory per subcomponent.
+vectors also holds `vectors/` and `fixtures/`, and a `VECTORS.md` when those
+vectors need a rule that
+[`TEST_VECTORS.md`](../convention/TEST_VECTORS.md) does not state. A protocol
+component also holds one lowercase directory per subcomponent.
 
-| Entry       | Is                                                                        |
-| ----------- | ------------------------------------------------------------------------- |
-| `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port builds |
-| `README.md` | the master copy of that component's README, which every port carries      |
-| `<sub>/`    | the master copy of one subcomponent's README, in `<sub>/README.md`        |
+| Entry        | Is                                                                           |
+| ------------ | ---------------------------------------------------------------------------- |
+| `<NAME>.md`  | the contract: the hierarchy, the names and the behavior every port builds    |
+| `README.md`  | the master copy of that component's README, which every port carries         |
+| `VECTORS.md` | the test doubles, input shapes, fixture kinds and steps that the vectors use |
+| `vectors/`   | the test vectors every port consumes, one file per operation                 |
+| `fixtures/`  | the file inputs the vectors name                                             |
+| `<sub>/`     | the master copy of one subcomponent's README, in `<sub>/README.md`           |
 
 ## The contract
 

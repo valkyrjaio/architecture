@@ -22,16 +22,18 @@ How one port spells that rule lives in that port, next to the code.
 | `upgrade/`    | one upgrade guide per major version                     |
 
 Each component's directory holds two files. It holds two more directories when
-the component has test vectors. A protocol component also holds one directory
-for each subcomponent:
+the component has test vectors, and a `VECTORS.md` when those vectors need a
+rule that `TEST_VECTORS.md` does not state. A protocol component also holds one
+directory for each subcomponent:
 
-| Entry       | Is                                                                            |
-| ----------- | ----------------------------------------------------------------------------- |
-| `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port implements |
-| `README.md` | the master copy of that component's README, which every port carries          |
-| `vectors/`  | the test vectors every port consumes, one file per operation                  |
-| `fixtures/` | the file inputs the vectors name                                              |
-| `<sub>/`    | the master copy of one subcomponent's README                                  |
+| Entry        | Is                                                                            |
+| ------------ | ----------------------------------------------------------------------------- |
+| `<NAME>.md`  | the contract: the hierarchy, the names and the behavior every port implements |
+| `README.md`  | the master copy of that component's README, which every port carries          |
+| `VECTORS.md` | the test doubles, input shapes, fixture kinds and steps that the vectors use  |
+| `vectors/`   | the test vectors every port consumes, one file per operation                  |
+| `fixtures/`  | the file inputs the vectors name                                              |
+| `<sub>/`     | the master copy of one subcomponent's README                                  |
 
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
