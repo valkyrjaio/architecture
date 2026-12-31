@@ -195,7 +195,6 @@ carries the route once the router resolves one.
 | `Deadline`          | when the call expires                          |
 | `CancellationToken` | whether the caller gave up                     |
 | `Peer`              | who called, and how they authenticated         |
-| `OutboundStream`    | the sink every response writes to              |
 
 Every one is immutable, with a `with` form for a change.
 
@@ -237,8 +236,8 @@ a caller tests the meaning rather than comparing codes.
 Every stage sees one call and one response.
 
 Streaming is the deliberate exception. A handler that must reply before the caller
-finishes sending needs a sink to push to, so a streaming call passes each message
-to the service handler as the handler sends it. Without it, an interactive caller that waits for a reply before sending
+finishes sending needs a sink to push to, so a streaming call carries one. Without
+it, an interactive caller that waits for a reply before sending
 more would deadlock.
 
 **Middleware runs once per call, not once per message.** A stage is about the call,
@@ -248,14 +247,19 @@ so a streaming call does not multiply the pipeline.
 handler takes the stream in its constructor, and only the service handler calls it.
 The service handler serves one call, so it records whether the stream is open.
 
-- **Before `handle` runs stage 1**, the service handler gives a streaming call a
-  sink of its own. The call passes each message to that sink.
-- **The first message opens the stream.** The sink runs stage 6 over a successful
-  response that holds no messages, and it sends the metadata of what stage 6
-  returned as the headers. Then the sink sends the message.
+- **The adapter marks the call as streaming**, apart from the sink. Before stage 1,
+  the service handler gives a streaming call its sink through `withSink`. The call
+  passes each message to that sink, and the sink refuses a second message while the
+  first one is on its way.
+- **The first message opens the stream.** The stream counts as open when stage 6
+  starts. The sink runs stage 6 over a successful response that holds no messages,
+  and it sends the metadata of what stage 6 returned as the headers. Then the sink
+  sends the message.
+- **A throwable from stage 6 leaves the route handler's send.** The sink sends no
+  headers, and it refuses every later message.
 - **The `send` step closes the stream.** On an open stream, `send` does not run
-  stage 6 again. It closes the stream with the final status and the trailing
-  metadata.
+  stage 6 again. It sends the headers of the final response where the sink sent
+  none. Then it closes the stream with the final status and the trailing metadata.
 - **The `send` step does everything where no message opened the stream.** That is
   every buffered call, and a streaming call that sent nothing. `send` runs stage 6
   over the final response, then sends the headers and each message, then closes the
@@ -265,8 +269,8 @@ So stage 6 runs one time for each call, before anything is on the wire. Stage 7 
 after the stream closes.
 
 Warning: an open stream owes the caller a status. Where a throwable leaves `handle`
-on an open stream, the service handler closes the stream with `INTERNAL` before the
-throwable leaves `run`.
+on an open stream, `run` closes the stream with an `INTERNAL` response and passes
+that response to `terminate`. Then the throwable leaves `run`.
 
 **Outbound writes respect backpressure.** A send does not hand the transport more
 than it can take. Honoring that is the adapter's obligation for both call shapes,

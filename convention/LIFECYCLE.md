@@ -216,7 +216,8 @@ writes the report, and passes the report to `exit`.
 **A throwable that leaves `handle` ends the run.** No outcome exists, so no later
 step runs. This is the one exception to the stages that always run. Debug mode
 causes it, because `handle` then rethrows a throwable instead of building an
-outcome from it.
+outcome from it. A Grpc stream that is already open still closes and still reaches
+stage 7 ([`GRPC.md`](../component/grpc/GRPC.md#the-two-call-shapes)).
 
 **An entry that must change the outcome calls the steps itself.** The entry calls
 `handle`, changes the outcome, and passes the outcome to the deliver step. A queue

@@ -123,8 +123,10 @@ reference taken at an earlier stage reads a call with no route.
 | `send`            | pushes one outbound message, under the streaming model |
 | `cancellable`     | wraps a sequence, so iteration stops on a cancellation |
 | `withRoute`       | returns a copy of the call carrying the route          |
+| `withSink`        | returns a copy that passes each sent message to a sink |
 
-The call is immutable, and `withRoute` is the one change. The response is
+The call is immutable, and `withRoute` and `withSink` are the only changes. The
+service handler calls `withSink`, and an application never does. The response is
 immutable too, with a `with` form for each part of it.
 
 ## The four shapes, and the two models
