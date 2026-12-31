@@ -97,8 +97,8 @@ a list. An empty object projects as the text `{}`, and an empty array projects a
 because the harness compares an empty map and an empty list as equal. For a body that holds the
 string `{}` or `[]` itself, the test throws a `VectorFailure`.
 
-The comparison does not read the member order, because RFC 8259 gives the members of an object no
-order. It does not read the whitespace or the escaping of the body.
+The comparison of a body does not read the order of the members, the whitespace or the escaping.
+`envelopeKeys` checks the order of the envelope's parts, as [The middleware](#the-middleware) says.
 
 ## The middleware
 
@@ -110,7 +110,8 @@ returns the response it receives.
 The result reads the returned response and its body, which the test parses as
 [Responses](#responses) says:
 
-- `envelopeKeys` is the list of the top-level keys of the body, sorted.
+- `envelopeKeys` is the list of the top-level keys of the body, in the order that the text of the
+  body writes them.
 - `envelopeStatus`, `envelopeStatusCode`, `envelopeMessage`, `envelopeErrors` and
   `envelopeWarnings` are those parts of the body.
 - `dataKeys` is the list of the keys of the body data.

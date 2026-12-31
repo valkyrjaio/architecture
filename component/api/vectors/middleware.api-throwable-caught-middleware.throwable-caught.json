@@ -3,7 +3,7 @@
   "compare": "subset",
   "returns": {
     "status": "int",
-    "envelopeKeys": "list<string> (the top-level keys of the body, sorted)",
+    "envelopeKeys": "list<string> (the top-level keys of the body, in their written order)",
     "envelopeStatus": "string (the status in the body)",
     "envelopeStatusCode": "int (the statusCode in the body)",
     "envelopeMessage": "string or null (the message in the body)",
@@ -31,11 +31,11 @@
         "status": 500,
         "envelopeKeys": [
           "data",
-          "errors",
           "message",
+          "errors",
+          "warnings",
           "status",
-          "statusCode",
-          "warnings"
+          "statusCode"
         ],
         "envelopeStatus": "error",
         "envelopeStatusCode": 500,
