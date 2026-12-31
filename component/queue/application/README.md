@@ -172,10 +172,11 @@ steps once, and sets the default timezone
 The job handler calls the settler between `SettlingResult` and `ResultSettled`, so
 an entry supplies `settle` and never calls it.
 
-`InternalApp` is different, because an in-process client has no processor to stop a
-job that always fails. Its `handleJob` changes `RETRY` to `DEAD_LETTER` when the job
-has no attempt left. It must do this between `handle` and `settle`, so it calls the
-steps of the handler itself ([Service registration](../README.md#service-registration)).
+`InternalApp` is different, because an in-process client runs a retry itself and only
+the attempt ceiling ends that loop. Its `handleJob` changes every `RETRY` to
+`DEAD_LETTER` when the job has no attempt left, whatever caused the `RETRY`. It must
+do this between `handle` and `settle`, so it calls the steps of the handler itself
+([Service registration](../README.md#service-registration)).
 
 `PullApp` extends `WorkerApp` with the polling loop. A runtime entry for a
 processor supplies four operations. The loop calls three of them, and the result
