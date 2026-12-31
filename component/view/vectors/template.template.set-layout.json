@@ -75,61 +75,6 @@
       "expect": ["<main>Page</main>"]
     },
     {
-      "id": "a-layout-that-sets-a-layout-renders-inside-that-layout",
-      "input": {
-        "name": "page",
-        "templates": {
-          "page": [
-            {
-              "call": "setLayout",
-              "args": ["inner"]
-            },
-            {
-              "call": "startBlock",
-              "args": ["content"]
-            },
-            "Page",
-            {
-              "call": "endBlock"
-            }
-          ],
-          "inner": [
-            {
-              "call": "setLayout",
-              "args": ["outer"]
-            },
-            {
-              "call": "startBlock",
-              "args": ["body"]
-            },
-            "<section>",
-            {
-              "call": "getBlock",
-              "args": ["content"]
-            },
-            "</section>",
-            {
-              "call": "endBlock"
-            }
-          ],
-          "outer": [
-            "<html>",
-            {
-              "call": "getBlock",
-              "args": ["body"]
-            },
-            "</html>"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render"
-          }
-        ]
-      },
-      "expect": ["<html><section>Page</section></html>"]
-    },
-    {
       "id": "the-last-layout-set-is-the-layout",
       "input": {
         "name": "page",

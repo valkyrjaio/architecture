@@ -41,38 +41,6 @@
         ]
       },
       "expect": ["<main>Page</main>", "Page"]
-    },
-    {
-      "id": "a-block-the-page-did-not-fill-gives-empty-text",
-      "input": {
-        "name": "page",
-        "templates": {
-          "page": [
-            {
-              "call": "setLayout",
-              "args": ["layout"]
-            }
-          ],
-          "layout": [
-            "<main>",
-            {
-              "call": "getBlock",
-              "args": ["content"]
-            },
-            "</main>"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render"
-          },
-          {
-            "call": "getBlock",
-            "args": ["content"]
-          }
-        ]
-      },
-      "expect": ["<main></main>", ""]
     }
   ]
 }

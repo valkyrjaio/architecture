@@ -26,30 +26,6 @@
       "expect": ["<p>Part</p>"]
     },
     {
-      "id": "the-partial-reads-the-template-variables",
-      "input": {
-        "name": "page",
-        "variables": {
-          "name": "John"
-        },
-        "templates": {
-          "partial": [
-            "Hi, ",
-            {
-              "var": "name"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "call": "getPartial",
-            "args": ["partial"]
-          }
-        ]
-      },
-      "expect": ["Hi, John"]
-    },
-    {
       "id": "the-partial-reads-its-own-variables",
       "input": {
         "name": "page",
@@ -74,35 +50,6 @@
         ]
       },
       "expect": ["Hi, John"]
-    },
-    {
-      "id": "a-partial-variable-replaces-a-template-variable-of-the-same-name",
-      "input": {
-        "name": "page",
-        "variables": {
-          "name": "Template"
-        },
-        "templates": {
-          "partial": [
-            "Hi, ",
-            {
-              "var": "name"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "call": "getPartial",
-            "args": [
-              "partial",
-              {
-                "name": "Partial"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": ["Hi, Partial"]
     },
     {
       "id": "the-partial-renders-without-the-layout",

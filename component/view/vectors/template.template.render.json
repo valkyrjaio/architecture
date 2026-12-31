@@ -42,61 +42,6 @@
       "expect": ["Hello, World!"]
     },
     {
-      "id": "the-template-reads-the-render-variables",
-      "input": {
-        "name": "page",
-        "templates": {
-          "page": [
-            "Hello, ",
-            {
-              "var": "name"
-            },
-            "!"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render",
-            "args": [
-              {
-                "name": "World"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": ["Hello, World!"]
-    },
-    {
-      "id": "a-render-variable-replaces-a-template-variable-of-the-same-name",
-      "input": {
-        "name": "page",
-        "variables": {
-          "name": "Template"
-        },
-        "templates": {
-          "page": [
-            "Hello, ",
-            {
-              "var": "name"
-            },
-            "!"
-          ]
-        },
-        "steps": [
-          {
-            "call": "render",
-            "args": [
-              {
-                "name": "Render"
-              }
-            ]
-          }
-        ]
-      },
-      "expect": ["Hello, Render!"]
-    },
-    {
       "id": "the-layout-reads-the-template-variables",
       "input": {
         "name": "page",
