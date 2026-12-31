@@ -12,7 +12,7 @@ A file with no `adapter` key applies to every port that declares `view`. Three k
 | `source-file`  | reads a source file of the language as the template, and its templates write to the output |
 | `returns-text` | drives an engine that returns text, so it captures nothing                                 |
 
-`source-file-renderer`, `returns-text-renderer` and `view-source-file-config` are neutral names. They stand for the class that the port ships, such as `PhpRenderer` and `ViewPhpConfig` in PHP. A property of the source-file config takes the prefix that the port uses, so `sourceFilePath` stands for `phpPath`. A port with no engine of a kind does not list that adapter.
+`source-file-renderer`, `returns-text-renderer` and `view-source-file-config` are neutral names. They stand for each class of the kind that the port ships, so the test runs the files on every one of them. In PHP, the source-file classes are `PhpRenderer` and `ViewPhpConfig`. A property of the source-file config takes the prefix that the port uses, so `sourceFilePath` stands for `phpPath`. One class can be of two kinds: where a language has no output buffer, the engine of this project returns text too. A port with no engine of a kind does not list that adapter.
 
 A template package belongs to one language or to a few, so no file names a package. Each port tests every other feature of its own engines in its own test suite.
 
