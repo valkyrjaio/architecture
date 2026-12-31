@@ -309,8 +309,10 @@ Warning: an input that no file here describes drifts like any other copy. Two
 ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
-  and the case names the fixture by its path in that directory. The
-  harness gives the test a copy in a temporary directory, so a test can change the copy.
+  and the case names the fixture by its path in that directory. For
+  a map whose only key is `fixture`, the harness gives the test a copy in a temporary
+  directory, so a test can change the copy. A test never changes a fixture that it reads
+  in another way.
 - **An enumerated input is the canonical case name.** A case writes
   `"error": "INI_SIZE"`, never the integer that one port stores.
 

@@ -94,10 +94,11 @@ lowercase header name to its list of values. `body` is the response body parsed 
 
 The parser keeps the kind of each JSON value. A JSON object becomes a map and a JSON array becomes
 a list. An empty object projects as the text `{}`, and an empty array projects as the text `[]`,
-because the harness compares an empty map and an empty list as equal. A body that holds the string
-`{}` or `[]` itself fails the test. The comparison does not read
-the member order, because RFC 8259 gives the members of an object no order. It does not read the
-whitespace or the escaping of the body.
+because the harness compares an empty map and an empty list as equal. For a body that holds the
+string `{}` or `[]` itself, the test throws a `VectorFailure`.
+
+The comparison does not read the member order, because RFC 8259 gives the members of an object no
+order. It does not read the whitespace or the escaping of the body.
 
 ## The middleware
 
