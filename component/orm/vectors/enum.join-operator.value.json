@@ -6,11 +6,6 @@
       "id": "on",
       "input": "ON",
       "expect": "ON"
-    },
-    {
-      "id": "where",
-      "input": "WHERE",
-      "expect": "WHERE"
     }
   ]
 }

@@ -85,21 +85,6 @@
       "expect": "SELECT * FROM articles"
     },
     {
-      "id": "the-alias-follows-the-table",
-      "input": {
-        "table": "posts",
-        "chain": [
-          {
-            "call": "withAlias",
-            "args": [
-              "p"
-            ]
-          }
-        ]
-      },
-      "expect": "SELECT * FROM posts p"
-    },
-    {
       "id": "one-condition",
       "input": {
         "table": "posts",

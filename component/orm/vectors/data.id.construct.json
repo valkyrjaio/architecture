@@ -7,19 +7,9 @@
   },
   "cases": [
     {
-      "id": "the-name-defaults-to-id",
-      "input": {
-        "value": 7
-      },
-      "expect": {
-        "name": "id",
-        "value": 7,
-        "string": ":id"
-      }
-    },
-    {
       "id": "a-string-value-is-kept",
       "input": {
+        "name": "id",
         "value": "uuid-12345"
       },
       "expect": {

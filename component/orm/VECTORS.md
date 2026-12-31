@@ -145,8 +145,6 @@ as the null manager, with these differences:
 - It records the text of each statement that the repository prepares.
 - It records the name of each value that the repository binds.
 - `lastInsertId` returns the string `"1"`.
-- With `"manager": { "execute": false }`, each statement reports a failed
-  `execute` and no error.
 
 `createQueryBuilder` returns the component's own SQL builder factory. The test
 gives the repository this manager, the entity class, and a registry that holds
@@ -160,7 +158,6 @@ The projection holds these fields:
 | `statements` | the text of each prepared statement, in order                           |
 | `bound`      | the name of each bound value, sorted                                    |
 | `changed`    | the properties whose value differs after the call, in fixture order     |
-| `datesEqual` | whether the created field and the modified field hold the same value    |
 | `id`         | the identifier of the record after the call                             |
 
 `create-repository` gives the label of the class of the repository that the

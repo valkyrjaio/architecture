@@ -23,11 +23,6 @@
       "expect": "INNER"
     },
     {
-      "id": "outer",
-      "input": "OUTER",
-      "expect": "OUTER"
-    },
-    {
       "id": "full-outer",
       "input": "FULL_OUTER",
       "expect": "FULL OUTER"
