@@ -82,18 +82,17 @@ The response factory vectors use the same renderer. The test builds the factory 
 
 A `renderer.renderer.render` case runs on a renderer that the port ships, and not on the fixture renderer. The case describes each template, and each port writes that template in the syntax of its own engine. The HTML is the contract. How the engine makes the HTML is the port's own choice.
 
-The test runs every case on each renderer that the port ships, except the null renderer, which renders empty text.
+The cases test the renderer contract, so the test runs every case on each renderer that the port ships. The null renderer is the exception, because it renders empty text. A renderer over a template package runs the cases too. No case names the package, and the result is the same.
 
-`input.templates` maps the name of a template to its parts. The parts have the shapes that "The fixture renderer" defines, and one more shape:
+`input.templates` maps the name of a template to its parts. The parts have the shapes that "The fixture renderer" defines. A `var` part writes the variable with no escaping. One more shape writes a variable escaped, in the way the engine offers:
 
-| Part            | The template                                                  |
-| --------------- | ------------------------------------------------------------- |
-| `{"var": k}`    | writes the variable `k` with no change                        |
-| `{"escape": k}` | writes the variable `k` escaped, in the way the engine offers |
+```json
+{ "escape": "value" }
+```
 
 A `call` part states what the template does, and not the call it makes. An engine with a layout syntax of its own uses that syntax in place of `setLayout`, `startBlock` and `getBlock`.
 
-The port keeps the templates in its own test tree, in one directory for each case. The directory has the name of the case id, and each file has the name of the template, with the extension of the engine:
+The port keeps the templates in its own test tree, in one directory for each case. The directory has the name of the case id, and each file has the name of the template, with the extension of the engine. The test builds the renderer over the directory of the case:
 
 ```text
 the-page-renders-inside-the-layout-it-names/
@@ -101,4 +100,4 @@ the-page-renders-inside-the-layout-it-names/
 └── page.<extension>
 ```
 
-An engine can keep the line breaks of a template file in the result. No expected value holds a line break, so the test removes every line break from the result before it compares the result.
+The projection of the result is the text with every line break removed. Engines differ in which line breaks of a template file they keep, and HTML gives those line breaks no meaning here.

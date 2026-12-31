@@ -272,8 +272,8 @@ The port that ships the package tests the package in its own suite.
 
 ### Every input comes from this repository
 
-Warning: an input that each port writes for itself drifts like any other copy.
-Two ports then test different inputs and report the same case id.
+Warning: an input that no file here describes drifts like any other copy. Two
+ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
   and the case names the fixture by its path in that directory. A test copies
@@ -295,8 +295,9 @@ Some inputs are source text in one language, such as a template. This repository
 cannot hold one file that every port reads. The vector then describes the input as
 neutral data, and each port writes the input in its own test tree:
 
-- **The case describes the input in full**, so two ports write the same input. The
-  component's `VECTORS.md` defines the shape of the description.
+- **The case describes the input in full.** The description is what keeps the
+  copies the same, so a port adds nothing to it. The component's `VECTORS.md`
+  defines the shape of the description.
 - **The port's file has the name that `VECTORS.md` gives it.** The name comes from
   the case id, so a reader finds the file from the case.
 - **`expect` holds the exact result**, and it is the same for every port.
@@ -383,7 +384,8 @@ The rules:
 
 Warning: a test that adds logic hides drift. The test calls the code and
 projects the result. It does not correct the result, and it does not skip a
-case.
+case. A projection that `VECTORS.md` defines is not a correction, because every
+port applies the same one.
 
 ---
 

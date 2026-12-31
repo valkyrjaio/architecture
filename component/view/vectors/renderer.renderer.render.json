@@ -1,6 +1,6 @@
 {
   "operation": "view.renderer.renderer.render",
-  "returns": "string (see VECTORS.md, \"A template that each port writes\")",
+  "returns": "string: the HTML with every line break removed (see VECTORS.md, \"A template that each port writes\")",
   "cases": [
     {
       "id": "plain-text-renders-unchanged",
