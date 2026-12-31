@@ -16,10 +16,7 @@
         "component": "application"
       },
       "expect": {
-        "component": [
-          "container",
-          "event"
-        ],
+        "component": ["container", "event"],
         "container": [],
         "event": [],
         "http": [],
@@ -124,9 +121,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "container"
-        ],
+        "container": ["container"],
         "event": [],
         "http": [],
         "cli": [],
@@ -141,9 +136,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "event"
-        ],
+        "container": ["event"],
         "event": [],
         "http": [],
         "cli": [],
@@ -158,9 +151,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "http-message"
-        ],
+        "container": ["http-message"],
         "event": [],
         "http": [],
         "cli": [],
@@ -175,9 +166,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "http-middleware"
-        ],
+        "container": ["http-middleware"],
         "event": [],
         "http": [],
         "cli": [],
@@ -191,14 +180,8 @@
         "component": "http-routing"
       },
       "expect": {
-        "component": [
-          "type",
-          "http-message",
-          "http-middleware"
-        ],
-        "container": [
-          "http-routing"
-        ],
+        "component": ["type", "http-message", "http-middleware"],
+        "container": ["http-routing"],
         "event": [],
         "http": [],
         "cli": [],
@@ -212,13 +195,8 @@
         "component": "http-server"
       },
       "expect": {
-        "component": [
-          "http-middleware",
-          "http-routing"
-        ],
-        "container": [
-          "http-server"
-        ],
+        "component": ["http-middleware", "http-routing"],
+        "container": ["http-server"],
         "event": [],
         "http": [],
         "cli": [],
@@ -232,12 +210,8 @@
         "component": "http-client"
       },
       "expect": {
-        "component": [
-          "http-message"
-        ],
-        "container": [
-          "http-client"
-        ],
+        "component": ["http-message"],
+        "container": ["http-client"],
         "event": [],
         "http": [],
         "cli": [],
@@ -252,9 +226,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "cli-interaction"
-        ],
+        "container": ["cli-interaction"],
         "event": [],
         "http": [],
         "cli": [],
@@ -269,9 +241,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "cli-middleware"
-        ],
+        "container": ["cli-middleware"],
         "event": [],
         "http": [],
         "cli": [],
@@ -285,14 +255,8 @@
         "component": "cli-routing"
       },
       "expect": {
-        "component": [
-          "type",
-          "cli-interaction",
-          "cli-middleware"
-        ],
-        "container": [
-          "cli-routing"
-        ],
+        "component": ["type", "cli-interaction", "cli-middleware"],
+        "container": ["cli-routing"],
         "event": [],
         "http": [],
         "cli": [],
@@ -306,19 +270,11 @@
         "component": "cli-server"
       },
       "expect": {
-        "component": [
-          "cli-interaction",
-          "cli-middleware",
-          "cli-routing"
-        ],
-        "container": [
-          "cli-server"
-        ],
+        "component": ["cli-interaction", "cli-middleware", "cli-routing"],
+        "container": ["cli-server"],
         "event": [],
         "http": [],
-        "cli": [
-          "cli-server"
-        ],
+        "cli": ["cli-server"],
         "grpc": [],
         "queue": []
       }
@@ -330,14 +286,10 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "cli-http"
-        ],
+        "container": ["cli-http"],
         "event": [],
         "http": [],
-        "cli": [
-          "cli-http"
-        ],
+        "cli": ["cli-http"],
         "grpc": [],
         "queue": []
       }
@@ -349,9 +301,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "grpc-middleware"
-        ],
+        "container": ["grpc-middleware"],
         "event": [],
         "http": [],
         "cli": [],
@@ -365,12 +315,8 @@
         "component": "grpc-routing"
       },
       "expect": {
-        "component": [
-          "grpc-middleware"
-        ],
-        "container": [
-          "grpc-routing"
-        ],
+        "component": ["grpc-middleware"],
+        "container": ["grpc-routing"],
         "event": [],
         "http": [],
         "cli": [],
@@ -384,13 +330,8 @@
         "component": "grpc-server"
       },
       "expect": {
-        "component": [
-          "grpc-middleware",
-          "grpc-routing"
-        ],
-        "container": [
-          "grpc-server"
-        ],
+        "component": ["grpc-middleware", "grpc-routing"],
+        "container": ["grpc-server"],
         "event": [],
         "http": [],
         "cli": [],
@@ -405,9 +346,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "queue-message"
-        ],
+        "container": ["queue-message"],
         "event": [],
         "http": [],
         "cli": [],
@@ -422,9 +361,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "queue-client"
-        ],
+        "container": ["queue-client"],
         "event": [],
         "http": [],
         "cli": [],
@@ -439,9 +376,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "queue-middleware"
-        ],
+        "container": ["queue-middleware"],
         "event": [],
         "http": [],
         "cli": [],
@@ -455,12 +390,8 @@
         "component": "queue-routing"
       },
       "expect": {
-        "component": [
-          "queue-middleware"
-        ],
-        "container": [
-          "queue-routing"
-        ],
+        "component": ["queue-middleware"],
+        "container": ["queue-routing"],
         "event": [],
         "http": [],
         "cli": [],
@@ -474,13 +405,8 @@
         "component": "queue-server"
       },
       "expect": {
-        "component": [
-          "queue-middleware",
-          "queue-routing"
-        ],
-        "container": [
-          "queue-server"
-        ],
+        "component": ["queue-middleware", "queue-routing"],
+        "container": ["queue-server"],
         "event": [],
         "http": [],
         "cli": [],
@@ -495,9 +421,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "type"
-        ],
+        "container": ["type"],
         "event": [],
         "http": [],
         "cli": [],
@@ -512,9 +436,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "log"
-        ],
+        "container": ["log"],
         "event": [],
         "http": [],
         "cli": [],
@@ -529,9 +451,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "cache"
-        ],
+        "container": ["cache"],
         "event": [],
         "http": [],
         "cli": [],
@@ -546,9 +466,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "session"
-        ],
+        "container": ["session"],
         "event": [],
         "http": [],
         "cli": [],
@@ -563,9 +481,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "filesystem"
-        ],
+        "container": ["filesystem"],
         "event": [],
         "http": [],
         "cli": [],
@@ -580,9 +496,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "crypt"
-        ],
+        "container": ["crypt"],
         "event": [],
         "http": [],
         "cli": [],
@@ -597,9 +511,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "jwt"
-        ],
+        "container": ["jwt"],
         "event": [],
         "http": [],
         "cli": [],
@@ -614,9 +526,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "mail"
-        ],
+        "container": ["mail"],
         "event": [],
         "http": [],
         "cli": [],
@@ -631,9 +541,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "sms"
-        ],
+        "container": ["sms"],
         "event": [],
         "http": [],
         "cli": [],
@@ -648,9 +556,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "broadcast"
-        ],
+        "container": ["broadcast"],
         "event": [],
         "http": [],
         "cli": [],
@@ -664,12 +570,8 @@
         "component": "view"
       },
       "expect": {
-        "component": [
-          "http-message"
-        ],
-        "container": [
-          "view"
-        ],
+        "component": ["http-message"],
+        "container": ["view"],
         "event": [],
         "http": [],
         "cli": [],
@@ -683,13 +585,8 @@
         "component": "auth"
       },
       "expect": {
-        "component": [
-          "session",
-          "orm"
-        ],
-        "container": [
-          "auth"
-        ],
+        "component": ["session", "orm"],
+        "container": ["auth"],
         "event": [],
         "http": [],
         "cli": [],
@@ -704,9 +601,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "orm"
-        ],
+        "container": ["orm"],
         "event": [],
         "http": [],
         "cli": [],
@@ -720,12 +615,8 @@
         "component": "api"
       },
       "expect": {
-        "component": [
-          "http-message"
-        ],
-        "container": [
-          "api"
-        ],
+        "component": ["http-message"],
+        "container": ["api"],
         "event": [],
         "http": [],
         "cli": [],
@@ -740,12 +631,8 @@
         "optional": true
       },
       "expect": {
-        "component": [
-          "reflection"
-        ],
-        "container": [
-          "attribute"
-        ],
+        "component": ["reflection"],
+        "container": ["attribute"],
         "event": [],
         "http": [],
         "cli": [],
@@ -761,9 +648,7 @@
       },
       "expect": {
         "component": [],
-        "container": [
-          "reflection"
-        ],
+        "container": ["reflection"],
         "event": [],
         "http": [],
         "cli": [],
