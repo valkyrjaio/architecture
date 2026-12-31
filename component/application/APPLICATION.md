@@ -52,23 +52,23 @@ resolves: the shared `ApplicationContract`, or its own protocol's contract.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                              | Is                                                                           |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                              |
-| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                              |
-| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                               |
-| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                      |
-| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none                   |
-| `Directory/Directory`                                              | resolves a path inside the project                                           |
-| `Constant/<Framework>Info`                                         | the framework's own version and identity                                     |
-| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the protocol's three steps     |
-| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                             |
-| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components         |
-| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                           |
-| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                                    |
-| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                                    |
-| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                              |
-| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                           |
+| Class                                                              | Is                                                                       |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                          |
+| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                          |
+| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                           |
+| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                  |
+| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none               |
+| `Directory/Directory`                                              | resolves a path inside the project                                       |
+| `Constant/<Framework>Info`                                         | the framework's own version and identity                                 |
+| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the protocol's three steps |
+| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                         |
+| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components     |
+| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                       |
+| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                                |
+| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                                |
+| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                          |
+| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                       |
 
 **The application class carries the framework's own name**, not `Application`.
 The contract is `ApplicationContract`, so the class needs a name of its own, and
