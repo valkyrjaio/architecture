@@ -237,8 +237,7 @@ Every stage sees one call and one response.
 
 Streaming is the deliberate exception. A handler that must reply before the caller
 finishes sending needs a sink to push to, so a streaming call carries one. Without
-it, an interactive caller that waits for a reply before sending
-more would deadlock.
+it, an interactive caller that waits for a reply before sending more would deadlock.
 
 **Middleware runs once per call, not once per message.** A stage is about the call,
 so a streaming call does not multiply the pipeline.
@@ -269,8 +268,9 @@ So stage 6 runs one time for each call, before anything is on the wire. Stage 7 
 after the stream closes.
 
 Warning: an open stream owes the caller a status. Where a throwable leaves `handle`
-on an open stream, `run` closes the stream with an `INTERNAL` response and passes
-that response to `terminate`. Then the throwable leaves `run`.
+on an open stream, `run` closes the stream with an `INTERNAL` response, and it sends
+the headers of that response first where the sink sent none. `run` then passes that
+response to `terminate`, and the throwable leaves `run`.
 
 **Outbound writes respect backpressure.** A send does not hand the transport more
 than it can take. Honoring that is the adapter's obligation for both call shapes,
