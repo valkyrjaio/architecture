@@ -254,13 +254,42 @@ The invariant: a child reads everything the parent holds, and the parent never
 sees anything the child registers. So one unit of work cannot leak a service into
 the next.
 
-Resolution order is the child first, then the parent. A singleton the child
-resolves caches in the child, not the parent, even when the parent holds the
-binding. That is what keeps the parent clean, and it means the same unbuilt
-binding is built again for each unit of work.
+Resolution order is the child first, then the parent, except for an alias that
+only the parent declares (see below). A singleton the child resolves caches in
+the child, not the parent, even when the parent holds the binding. That is what
+keeps the parent clean, and it means the same unbuilt binding is built again for
+each unit of work.
 
-An alias resolves where the id it names resolves, not where the alias is
-registered.
+An alias resolves in the container that declares it. A child lookup of an alias
+that only the parent declares goes to the parent. The parent answers it as it
+answers any caller, so a shared service resolves one time. On this path the
+parent can run a publisher and cache a singleton in its own maps. Nothing that
+the child registers reaches the parent.
+
+The target of that alias is the first id in the alias chain that the parent can
+answer, or the last id when the parent can answer none. The parent can answer an
+id when it holds a singleton binding, an instance, a service, or a publisher it
+has not run for that id. The child resolves that target itself in two cases:
+
+- The parent has a singleton binding for the target and has not built it, and
+  the child also has a singleton binding for the target.
+- The parent has a publisher for the target and has not run it, and the child
+  also has a publisher for the target.
+
+The kind of child decides when the child has such a binding or publisher:
+
+- A child that receives a copy of the data of the parent has the singleton
+  bindings and the publishers in that copy, but not the factories. It also has
+  its own registrations.
+- A child of the default kind that receives no copy has only its own
+  registrations.
+- A native variant, which shares the maps of the parent, always has the binding
+  or the publisher that the parent has.
+
+The two cases keep one unit of work from building the target two times, one time
+in the parent and one time in the child. Every other target resolves in the
+parent. When the child shadows such a target with its own instance or binding,
+the alias and the target give different objects in the child.
 
 ---
 

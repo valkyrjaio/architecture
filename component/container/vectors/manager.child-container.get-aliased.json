@@ -924,7 +924,7 @@
       ]
     },
     {
-      "id": "a-parent-alias-resolves-to-the-child-instance-when-both-hold-an-instance",
+      "id": "a-parent-alias-answers-from-the-parent-when-both-hold-an-instance",
       "input": {
         "steps": [
           {
@@ -968,10 +968,10 @@
           }
         ]
       },
-      "expect": [null, "singleton-a", null, null, null, "scoped", false]
+      "expect": [null, "singleton-a", null, null, null, "singleton-a", true]
     },
     {
-      "id": "a-parent-alias-resolves-to-the-child-instance-when-the-child-holds-the-target",
+      "id": "a-parent-alias-answers-from-the-parent-when-the-child-holds-the-target",
       "input": {
         "steps": [
           {
@@ -1011,10 +1011,10 @@
           }
         ]
       },
-      "expect": [null, null, null, null, "scoped", "scoped"]
+      "expect": [null, null, null, null, "shared", "scoped"]
     },
     {
-      "id": "a-parent-alias-resolves-in-the-child-when-only-the-child-holds-the-target",
+      "id": "a-parent-alias-throws-when-only-the-child-holds-the-target",
       "input": {
         "steps": [
           {
@@ -1044,10 +1044,10 @@
           }
         ]
       },
-      "expect": [null, null, null, "singleton-a"]
+      "throws": "ContainerInvalidReferenceException"
     },
     {
-      "id": "a-parent-alias-resolves-in-the-child-when-only-the-child-binds-the-target",
+      "id": "a-parent-alias-throws-when-only-the-child-binds-the-target",
       "input": {
         "steps": [
           {
@@ -1077,7 +1077,7 @@
           }
         ]
       },
-      "expect": [null, null, null, "singleton-a"]
+      "throws": "ContainerInvalidReferenceException"
     },
     {
       "id": "get-aliased-delegates-when-the-snapshot-omits-the-parent-marker",
@@ -1176,7 +1176,7 @@
       "expect": [null, null, null, "provided", true]
     },
     {
-      "id": "a-parent-alias-resolves-to-the-child-binding-when-the-child-shadows-it-with-a-singleton",
+      "id": "a-parent-alias-keeps-the-parent-binding-when-the-child-shadows-it-with-a-singleton",
       "input": {
         "steps": [
           {
@@ -1221,7 +1221,7 @@
           }
         ]
       },
-      "expect": [null, null, null, null, "child-object", "child-object"]
+      "expect": [null, null, null, null, "service-a", "child-object"]
     },
     {
       "id": "a-parent-alias-reaches-the-child-binding-when-the-parent-never-built-the-singleton",
