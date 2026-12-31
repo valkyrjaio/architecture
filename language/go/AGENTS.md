@@ -46,11 +46,6 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
   type RouteNotMatchedMiddlewareContract interface { /* … */ }
   ```
 
-  Keep one `contract` package for each component. Do not make a package for
-  each contract. Contracts in one component refer to each other, and Go does
-  not compile an import cycle between packages. Thus an import names the
-  component's `contract` package, and not the contract.
-
 - **Providers:** exported structs with receiver methods implementing the provider
   contracts; the cache-optional design calls those interface methods directly on
   the provider structs at bootstrap.
