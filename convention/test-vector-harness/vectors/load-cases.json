@@ -36,7 +36,7 @@
             "id": "an-unknown-name-throws",
             "component": "sample",
             "input": "nobody",
-            "throws": "ContainerInvalidReferenceException",
+            "throws": "SampleFirstException",
             "compare": "exact",
             "declared": true
           },
@@ -81,7 +81,7 @@
             "id": "an-unknown-name-throws",
             "component": "sample",
             "input": "nobody",
-            "throws": "ContainerInvalidReferenceException",
+            "throws": "SampleFirstException",
             "compare": "exact",
             "declared": false
           },
@@ -355,6 +355,20 @@
       }
     },
     {
+      "id": "broken-case-not-a-map-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.case-not-a-map"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The vector file of the operation `sample.broken.case-not-a-map` is not valid: case 0 has no id"
+        ]
+      }
+    },
+    {
       "id": "broken-id-twice-is-a-defect",
       "input": {
         "checkout": "broken",
@@ -451,6 +465,18 @@
       }
     },
     {
+      "id": "broken-not-a-map-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.not-a-map"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["Cannot read", "broken.not-a-map.json"]
+      }
+    },
+    {
       "id": "a-missing-fixture-is-a-defect",
       "input": {
         "checkout": "broken",
@@ -461,6 +487,20 @@
         "status": "defect",
         "messageContains": [
           "The fixture `absent.json` of the component `sample` does not exist"
+        ]
+      }
+    },
+    {
+      "id": "a-fixture-reference-to-a-directory-is-a-defect",
+      "input": {
+        "checkout": "broken",
+        "manifest": "declared",
+        "operation": "sample.broken.fixture-directory"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "The fixture `letters` of the component `sample` is not a file"
         ]
       }
     },
@@ -497,6 +537,34 @@
       "input": {
         "checkout": "valid",
         "manifest": "short-pin",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `vectors` must be a full commit SHA"
+        ]
+      }
+    },
+    {
+      "id": "manifest-long-pin-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "long-pin",
+        "operation": "sample.greeter.greet"
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": [
+          "parity.json is not valid: `vectors` must be a full commit SHA"
+        ]
+      }
+    },
+    {
+      "id": "manifest-uppercase-pin-is-a-defect",
+      "input": {
+        "checkout": "valid",
+        "manifest": "uppercase-pin",
         "operation": "sample.greeter.greet"
       },
       "expect": {

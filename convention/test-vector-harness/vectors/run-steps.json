@@ -123,11 +123,11 @@
               },
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"]
+                "args": ["SampleFirstException"]
               }
             ]
           },
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -148,7 +148,7 @@
               },
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"]
+                "args": ["SampleFirstException"]
               }
             ]
           },
@@ -169,14 +169,14 @@
             "steps": [
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"]
+                "args": ["SampleFirstException"]
               },
               {
                 "call": "total"
               }
             ]
           },
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -193,7 +193,7 @@
             "steps": [
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"]
+                "args": ["SampleFirstException"]
               },
               {
                 "call": "total"
@@ -221,7 +221,7 @@
               },
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"]
+                "args": ["SampleFirstException"]
               },
               {
                 "call": "total"
@@ -248,7 +248,7 @@
             "steps": [
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"],
+                "args": ["SampleFirstException"],
                 "catches": true
               },
               {
@@ -256,7 +256,7 @@
               }
             ]
           },
-          "expect": ["ContainerInvalidReferenceException", 0]
+          "expect": ["SampleFirstException", 0]
         }
       },
       "expect": {
@@ -298,7 +298,7 @@
               },
               {
                 "call": "throw",
-                "args": ["ContainerInvalidReferenceException"],
+                "args": ["SampleFirstException"],
                 "catches": true
               },
               {
@@ -306,7 +306,7 @@
               }
             ]
           },
-          "expect": [null, "ContainerInvalidReferenceException", 4]
+          "expect": [null, "SampleFirstException", 4]
         }
       },
       "expect": {
@@ -516,6 +516,173 @@
       }
     },
     {
+      "id": "a-step-with-no-call-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "add": [1]
+              }
+            ]
+          },
+          "expect": [null]
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation"]
+      }
+    },
+    {
+      "id": "a-throw-of-the-projection-in-an-earlier-step-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "rejected",
+                "args": ["SampleFirstException"]
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Step 0 `rejected` threw before the last step"]
+      }
+    },
+    {
+      "id": "a-throw-of-the-projection-in-the-last-step-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "total"
+              },
+              {
+                "call": "rejected",
+                "args": ["SampleFirstException"]
+              }
+            ]
+          },
+          "fails": true
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-unknown-key-of-a-nested-step-is-a-defect",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "add",
+                      "arg": [1]
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          "expect": [null]
+        }
+      },
+      "expect": {
+        "status": "defect",
+        "messageContains": ["The test itself failed, not the operation", "arg"]
+      }
+    },
+    {
+      "id": "a-nested-step-runs-on-the-object-of-the-outer-step",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "on": "child",
+                "call": "nested",
+                "args": [
+                  [
+                    {
+                      "call": "add",
+                      "args": [2]
+                    },
+                    {
+                      "on": "parent",
+                      "call": "add",
+                      "args": [3]
+                    }
+                  ]
+                ]
+              },
+              {
+                "on": "child",
+                "call": "total"
+              },
+              {
+                "call": "total"
+              }
+            ]
+          },
+          "expect": [null, 2, 3]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "same-reads-a-caught-step-as-null",
+      "input": {
+        "declared": true,
+        "case": {
+          "input": {
+            "steps": [
+              {
+                "call": "throw",
+                "args": ["SampleFirstException"],
+                "catches": true
+              },
+              {
+                "call": "add",
+                "args": [1]
+              },
+              {
+                "call": "same",
+                "args": [0, 1]
+              }
+            ]
+          },
+          "expect": ["SampleFirstException", null, true]
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "an-unknown-step-key-is-a-defect",
       "input": {
         "declared": true,
@@ -584,7 +751,7 @@
                   [
                     {
                       "call": "throw",
-                      "args": ["ContainerInvalidReferenceException"]
+                      "args": ["SampleFirstException"]
                     },
                     {
                       "call": "add",
@@ -595,7 +762,7 @@
               }
             ]
           },
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -616,7 +783,7 @@
                   [
                     {
                       "call": "throw",
-                      "args": ["ContainerInvalidReferenceException"]
+                      "args": ["SampleFirstException"]
                     },
                     {
                       "call": "add",
@@ -631,7 +798,7 @@
               }
             ]
           },
-          "expect": ["ContainerInvalidReferenceException", 0]
+          "expect": ["SampleFirstException", 0]
         }
       },
       "expect": {
@@ -652,7 +819,7 @@
                   [
                     {
                       "call": "throw",
-                      "args": ["ContainerInvalidReferenceException"],
+                      "args": ["SampleFirstException"],
                       "catches": true
                     },
                     {

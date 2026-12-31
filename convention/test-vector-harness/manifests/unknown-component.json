@@ -1,6 +1,6 @@
 {
   "vectors": "0123456789abcdef0123456789abcdef01234567",
-  "components": ["sample", "absent"],
+  "components": ["sample", "bare", "absent"],
   "adapters": {
     "sample": ["disk"]
   }

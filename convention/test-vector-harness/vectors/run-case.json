@@ -251,6 +251,28 @@
       }
     },
     {
+      "id": "an-integer-key-equals-its-text",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "7": "a",
+            "9": "b"
+          }
+        },
+        "consumer": {
+          "returnsIntegerKeys": {
+            "7": "a",
+            "9": "b"
+          }
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
       "id": "the-order-of-a-list-counts",
       "input": {
         "declared": true,
@@ -264,6 +286,114 @@
       "expect": {
         "status": "failure",
         "messageContains": []
+      }
+    },
+    {
+      "id": "a-marked-list-compares-in-any-order",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": [
+              {
+                "b": 1
+              },
+              {
+                "b": 2
+              }
+            ]
+          }
+        },
+        "consumer": {
+          "returnsAnyOrder": {
+            "a": [
+              {
+                "b": 2
+              },
+              {
+                "b": 1
+              }
+            ]
+          }
+        }
+      },
+      "expect": {
+        "status": "pass",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-marked-list-counts-each-element",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": [1, 1, 2]
+          }
+        },
+        "consumer": {
+          "returnsAnyOrder": {
+            "a": [1, 2, 2]
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-marked-list-fails-on-an-extra-element",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "a": [1]
+          }
+        },
+        "consumer": {
+          "returnsAnyOrder": {
+            "a": [1, 1]
+          }
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "an-object-is-not-a-map",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": {
+            "value": 1
+          }
+        },
+        "consumer": {
+          "returnsObject": 1
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": []
+      }
+    },
+    {
+      "id": "a-message-escapes-no-letter-and-no-slash",
+      "input": {
+        "declared": true,
+        "case": {
+          "expect": "a"
+        },
+        "consumer": {
+          "returns": "é</>&\""
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["Actual: \"é</>&\\\"\""]
       }
     },
     {
@@ -493,7 +623,7 @@
           "expect": "a"
         },
         "consumer": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -509,7 +639,7 @@
           "expect": "a"
         },
         "consumer": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -525,10 +655,10 @@
       "input": {
         "declared": true,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         }
       },
       "expect": {
@@ -537,14 +667,30 @@
       }
     },
     {
+      "id": "the-name-of-a-parent-class-does-not-agree",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "SampleParentException"
+        },
+        "consumer": {
+          "throws": "SampleFirstException"
+        }
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["and the operation threw"]
+      }
+    },
+    {
       "id": "another-throwable-fails",
       "input": {
         "declared": true,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
-          "throws": "ContainerCyclicAliasException"
+          "throws": "SampleSecondException"
         }
       },
       "expect": {
@@ -557,10 +703,10 @@
       "input": {
         "declared": false,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
-          "throws": "ContainerCyclicAliasException"
+          "throws": "SampleSecondException"
         }
       },
       "expect": {
@@ -576,7 +722,7 @@
       "input": {
         "declared": true,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
           "returns": "a"
@@ -595,7 +741,7 @@
           "fails": true
         },
         "consumer": {
-          "throws": "ContainerCyclicAliasException"
+          "throws": "SampleSecondException"
         }
       },
       "expect": {
@@ -679,7 +825,7 @@
       "input": {
         "declared": true,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
           "defect": "no such name"
@@ -771,14 +917,14 @@
       }
     },
     {
-      "id": "a-native-error-of-the-framework-is-a-failure",
+      "id": "a-native-error-of-the-source-is-a-failure",
       "input": {
         "declared": true,
         "case": {
           "expect": "a"
         },
         "consumer": {
-          "nativeErrorIn": "framework"
+          "nativeErrorIn": "source"
         }
       },
       "expect": {
@@ -787,14 +933,14 @@
       }
     },
     {
-      "id": "a-native-error-of-the-framework-is-a-gap-when-undeclared",
+      "id": "a-native-error-of-the-source-is-a-gap-when-undeclared",
       "input": {
         "declared": false,
         "case": {
           "expect": "a"
         },
         "consumer": {
-          "nativeErrorIn": "framework"
+          "nativeErrorIn": "source"
         }
       },
       "expect": {
@@ -805,20 +951,54 @@
       }
     },
     {
-      "id": "a-native-error-of-the-framework-satisfies-a-failure",
+      "id": "a-native-error-of-the-source-satisfies-a-failure",
       "input": {
         "declared": true,
         "case": {
           "fails": true
         },
         "consumer": {
-          "nativeErrorIn": "framework"
+          "nativeErrorIn": "source"
         },
         "requires": "exceptions"
       },
       "expect": {
         "status": "pass",
         "messageContains": []
+      }
+    },
+    {
+      "id": "a-panic-of-the-source-never-satisfies-a-failure",
+      "input": {
+        "declared": true,
+        "case": {
+          "fails": true
+        },
+        "consumer": {
+          "nativeErrorIn": "source"
+        },
+        "requires": "returned-errors"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["The operation panicked"]
+      }
+    },
+    {
+      "id": "a-panic-of-the-source-never-satisfies-a-named-throwable",
+      "input": {
+        "declared": true,
+        "case": {
+          "throws": "SampleFirstException"
+        },
+        "consumer": {
+          "nativeErrorIn": "source"
+        },
+        "requires": "returned-errors"
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": ["The operation panicked"]
       }
     },
     {
@@ -893,7 +1073,7 @@
       "input": {
         "declared": true,
         "case": {
-          "throws": "ContainerInvalidReferenceException"
+          "throws": "SampleFirstException"
         },
         "consumer": {
           "unsupported": "no greeter"

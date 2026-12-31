@@ -962,7 +962,7 @@ Read these in order when starting or extending a port:
 9. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
 10. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
 11. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
-12. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the test code that runs the vectors, the same in every port
+12. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors, the same in every language
 13. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
 14. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
 15. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named

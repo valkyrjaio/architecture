@@ -6,7 +6,7 @@
       "id": "a-case",
       "input": null,
       "expect": 1,
-      "throw": "ContainerInvalidReferenceException"
+      "throw": "SampleFirstException"
     }
   ]
 }

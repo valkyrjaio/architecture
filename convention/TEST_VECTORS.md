@@ -152,11 +152,12 @@ The rules:
 - **Every port can hold the value.** An integer lies between -(2^53 - 1) and
   2^53 - 1. A map never has exactly the keys `0`, `1`, `2` and on, in that order,
   because PHP reads such a map as a list.
-- **A list that compares as a set stands in the order of its code points in
-  `expect`.** The projection sorts the result the same way.
+- **A list compares in order, unless `returns` or `VECTORS.md` says that it compares
+  in any order or as a set.** Each element counts in both cases, so two equal elements
+  are two elements.
 - **`throws` names the throwable that the ports share.** A port matches the
-  name after the transformation that [`PORTS.md`](PORTS.md) permits. A shared
-  name that breaks the naming rules in [`THROWABLES.md`](THROWABLES.md) stays in
+  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). A shared
+  name that breaks the naming rules there stays in
   the vector, and the name goes to the audit of the component's contracts. The
   rename then changes the vector and every port together.
 - **`returns` states the projection** from the result to neutral data. It is a
@@ -208,6 +209,10 @@ A step can carry two more keys:
 - **`"catches": true` gives the name of the throwable that the step threw, or
   `null`.** The sequence continues, so a later step checks the state after the
   failure. The key applies to a step in a nested list of steps too.
+
+A step holds `call` and no key other than `args`, `on` and `catches`. An action of the
+test itself, such as adding a row to a table, is a call too, and `VECTORS.md` defines it.
+A nested step with no `"on"` runs on the object that the outer call gives it.
 
 Two calls are not operations of the contract. The test of each port implements
 `createChild`, and the harness implements `same`:
@@ -398,10 +403,10 @@ coverage. A drift fails the same check as any other broken test.
 
 The rules:
 
-- **Each port builds the harness that
+- **Each repository uses the harness package that
   [`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md) defines.** The harness loads
   the cases, compares each result, and reports each failure and gap in the same way
-  in every port.
+  in every language.
 - **A test names the operation id as a literal string.** The parity check finds
   the consumers of an operation by that string.
 - **A case that names `throws` passes only when the operation throws** that

@@ -23,7 +23,7 @@
       "expect": {
         "status": "defect",
         "messageContains": [
-          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of a checkout of Forseti at the pinned revision"
         ]
       }
     },
@@ -35,7 +35,7 @@
       "expect": {
         "status": "defect",
         "messageContains": [
-          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of a checkout of Forseti at the pinned revision"
         ]
       }
     },
@@ -47,7 +47,7 @@
       "expect": {
         "status": "defect",
         "messageContains": [
-          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of a checkout of Forseti at the pinned revision"
         ]
       }
     },
@@ -59,7 +59,7 @@
       "expect": {
         "status": "defect",
         "messageContains": [
-          "Set VALKYRJA_VECTORS_PATH to the absolute path of an architecture checkout at the pinned revision"
+          "Set VALKYRJA_VECTORS_PATH to the absolute path of a checkout of Forseti at the pinned revision"
         ]
       }
     }

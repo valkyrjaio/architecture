@@ -58,6 +58,9 @@ directory for each subcomponent:
 | `fixtures/`  | the file inputs the vectors name                                              |
 | `<sub>/`     | the master copy of one subcomponent's README                                  |
 
+`convention/test-vector-harness/` holds the vectors that prove a test vector harness. Some of
+its files are broken on purpose.
+
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
 live in each port's own `README.md`, written from the template.
@@ -193,7 +196,7 @@ those two READMEs in its own shape.
 | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                 |
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                  |
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes           |
-| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the test code that runs the vectors         |
+| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors           |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches             |
 | [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and transforms |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |

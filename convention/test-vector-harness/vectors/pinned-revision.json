@@ -25,7 +25,7 @@
       "expect": {
         "status": "failure",
         "messageContains": [
-          "The architecture checkout is at",
+          "The Forseti checkout is at",
           "and parity.json pins"
         ]
       }
@@ -39,7 +39,7 @@
       "expect": {
         "status": "failure",
         "messageContains": [
-          "The architecture checkout has local changes",
+          "The Forseti checkout has local changes",
           "component/sample/vectors/greeter.greet.json"
         ]
       }
@@ -53,34 +53,49 @@
       "expect": {
         "status": "failure",
         "messageContains": [
-          "The architecture checkout has local changes",
+          "The Forseti checkout has local changes",
           "component/sample/vectors/greeter.leave.json"
         ]
       }
     },
     {
-      "id": "a-changed-harness-vector-fails",
+      "id": "a-checkout-with-no-commit-fails",
       "input": {
-        "state": "new-harness-vector",
+        "state": "no-commit",
         "continuousIntegration": false
       },
       "expect": {
         "status": "failure",
         "messageContains": [
-          "The architecture checkout has local changes",
-          "convention/test-vector-harness/vectors/new.json"
+          "Git cannot read the revision of the Forseti checkout"
         ]
       }
     },
     {
-      "id": "a-change-outside-the-vectors-passes",
+      "id": "a-checkout-whose-changes-git-cannot-read-fails",
+      "input": {
+        "state": "broken-index",
+        "continuousIntegration": false
+      },
+      "expect": {
+        "status": "failure",
+        "messageContains": [
+          "Git cannot read the changes of the Forseti checkout"
+        ]
+      }
+    },
+    {
+      "id": "a-change-outside-the-vectors-fails-too",
       "input": {
         "state": "changed-elsewhere",
         "continuousIntegration": false
       },
       "expect": {
-        "status": "pass",
-        "messageContains": []
+        "status": "failure",
+        "messageContains": [
+          "The Forseti checkout has local changes",
+          "NOTES.md"
+        ]
       }
     },
     {
@@ -92,7 +107,7 @@
       "expect": {
         "status": "skip",
         "messageContains": [
-          "The architecture checkout is not a git checkout of its own, so its revision is unknown"
+          "The Forseti checkout is not a git checkout of its own, so its revision is unknown"
         ]
       }
     },
@@ -105,7 +120,7 @@
       "expect": {
         "status": "failure",
         "messageContains": [
-          "The architecture checkout is not a git checkout of its own, so its revision is unknown"
+          "The Forseti checkout is not a git checkout of its own, so its revision is unknown"
         ]
       }
     },
@@ -118,7 +133,7 @@
       "expect": {
         "status": "skip",
         "messageContains": [
-          "The architecture checkout is not a git checkout of its own, so its revision is unknown"
+          "The Forseti checkout is not a git checkout of its own, so its revision is unknown"
         ]
       }
     },

@@ -481,7 +481,7 @@ fixtures.
 
 - [ ] `valkyrja-<lang>` + `sindri-<lang>` from the template
 - [ ] Ports in component order, code+tests together, 100% coverage
-- [ ] The test vector harness, proved by its own vectors before any other vector ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
+- [ ] The test vector harness package `ci-forseti-<lang>`, proved by its own vectors before any other vector ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
 - [ ] `parity.json`; every vector operation has a consumer ([`TEST_VECTORS.md`](TEST_VECTORS.md))
 - [ ] `publish` job wired into the framework repo's `release-new-version.yml` (if publishing)
 - [ ] Build tool: `Ast → Generate → Generator` pipeline; cache classes extend framework base

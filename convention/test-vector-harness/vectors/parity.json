@@ -38,7 +38,7 @@
       },
       "expect": {
         "status": "failure",
-        "messageContains": ["No vectors exist for the components: absent"]
+        "messageContains": ["No vectors exist for the components: absent, bare"]
       }
     },
     {

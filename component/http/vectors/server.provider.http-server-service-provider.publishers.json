@@ -6,16 +6,16 @@
       "id": "publishers-bind-every-service-of-the-subcomponent",
       "input": {},
       "expect": [
-        "CacheResponseMiddleware",
         "HttpServerConfigContract",
-        "LogThrowableCaughtMiddleware",
-        "NoCacheResponseMiddleware",
-        "RedirectTrailingSlashMiddleware",
         "RequestHandlerContract",
+        "LogThrowableCaughtMiddleware",
+        "ViewThrowableCaughtMiddleware",
         "RequestStructMiddleware",
         "ResponseStructMiddleware",
         "ViewRouteNotMatchedMiddleware",
-        "ViewThrowableCaughtMiddleware"
+        "CacheResponseMiddleware",
+        "NoCacheResponseMiddleware",
+        "RedirectTrailingSlashMiddleware"
       ]
     }
   ]

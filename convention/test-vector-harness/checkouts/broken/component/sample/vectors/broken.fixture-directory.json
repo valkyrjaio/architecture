@@ -1,0 +1,13 @@
+{
+  "operation": "sample.broken.fixture-directory",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "a-case",
+      "input": {
+        "fixture": "letters"
+      },
+      "fails": true
+    }
+  ]
+}

@@ -15,7 +15,7 @@
     {
       "id": "an-unknown-name-throws",
       "input": "nobody",
-      "throws": "ContainerInvalidReferenceException"
+      "throws": "SampleFirstException"
     },
     {
       "id": "a-refused-name-fails",

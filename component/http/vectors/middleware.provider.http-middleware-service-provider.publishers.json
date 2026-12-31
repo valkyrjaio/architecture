@@ -7,12 +7,12 @@
       "input": {},
       "expect": [
         "RequestReceivedHandlerContract",
-        "ResponseSentHandlerContract",
-        "RouteDispatchedHandlerContract",
+        "ThrowableCaughtHandlerContract",
         "RouteMatchedHandlerContract",
         "RouteNotMatchedHandlerContract",
+        "RouteDispatchedHandlerContract",
         "SendingResponseHandlerContract",
-        "ThrowableCaughtHandlerContract"
+        "ResponseSentHandlerContract"
       ]
     }
   ]
