@@ -168,7 +168,8 @@ Then:
 4. **Every source file carries the license header** (see §5).
 5. **Target the right branch** (see §7) — a bug fix to existing code goes to the
    lowest affected `??.x`, and everything else goes to `master`. A correction to
-   an existing document counts as a bug fix.
+   an existing document counts as a bug fix. The `.github` repository is the
+   exception.
 6. **Run the full CI gate** for the language you touched before considering the
    work done — exact commands are in your language's Layer-2 guide.
 7. **One branch and one PR per change.** Create a new branch off the correct
@@ -781,7 +782,8 @@ they frequently do.
 
 `prefix/descriptive-name`, kebab-case. When an issue tracks the work, include it:
 `prefix/ISSUE-{number}-descriptive-name` (e.g. `fix/ISSUE-123-header-normalization`).
-The `prefix` and the PR's base branch are both set by the change type:
+The `prefix` and the PR's base branch are both set by the change type, except
+that every change in the `.github` repository targets its `??.x` branch:
 
 | Change type     | Target (base) branch                                        | Branch prefix  |
 | --------------- | ----------------------------------------------------------- | -------------- |

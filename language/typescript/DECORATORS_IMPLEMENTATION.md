@@ -124,7 +124,7 @@ Key constraints, established during investigation:
 - Port the corresponding PHP tests; keep 100% coverage.
 - Release. This unblocks the app compiling against the decorators.
 
-### 2. Sindri — `typescript/sindri` (improvement → `master`)
+### 2. Sindri — `typescript/sindri` (bug fix → `26.x`, the rest → `master`)
 
 - Fix the attribute-path bugs: `HttpRouteAttributeReader.buildRouteExpr()`
   DynamicRoute argument order (emit a constructor-correct

@@ -415,8 +415,8 @@ fixtures.
   em dash — what changed).
 - **Branch targeting:** a bug fix to existing code, or a correction to an
   existing document → lowest affected `NN.x`; everything else → `master`. The
-  `.github` repository takes new work on `NN.x` (see Phase 3). Branch prefixes: `feature/`, `improvement/`,
-  `fix/`, `docs/`.
+  `.github` repository takes new work on `NN.x` (see Phase 3). Branch prefixes:
+  `feature/`, `improvement/`, `fix/`, `docs/`.
 - **Ask before each write action** — before committing, before pushing, before
   opening a PR (creating a branch needs no prompt).
 - **Template workflow-ref pinning is automatic.** Pin the template's `_*-<lang>.yml`
