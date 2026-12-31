@@ -119,9 +119,9 @@ The rules:
   ports agree and no document covers the behavior, the agreed value stands.
 - **A call that the contract does not allow fails, unless a document states
   another result.** The contract document says what a call takes and what it
-  needs. A call outside those limits fails, and so does a call on an object
-  whose state has no answer. The case uses `fails: true` unless a document names
-  the throwable.
+  needs. A call outside those limits fails, and so does a call that needs a
+  state the object does not have, such as a read of the current user when no user
+  is current. The case uses `fails: true` unless a document names the throwable.
 - **A case id is a sentence in kebab case** that states the behavior. A failing
   case names the behavior, and the reader does not have to open the file.
 - **A case id never changes.** A port can refer to the id in a commit message.
