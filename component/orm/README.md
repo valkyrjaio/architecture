@@ -260,9 +260,12 @@ manager's `lastInsertId`, and it writes the value onto the record. An identifier
 that the application set stays as it is, and `create` does not call
 `lastInsertId`.
 
-An identifier counts as none when it is unset, null, an empty string, or a zero as
-a number or as text. An identifier that the entity does not store also counts as
-none.
+An identifier counts as none in each of these cases:
+
+- It is unset or null.
+- It is an empty string.
+- It is a zero, as a number or as text.
+- The entity does not store it.
 
 ### `delete` marks, `forceDelete` removes
 
@@ -549,6 +552,7 @@ property when an assignment gives it a different value. The entity then returns 
 property recorded since the read.
 
 ```text
+// The title of this post is "The first title".
 post = posts.find(1)
 post.title = "A better title"
 
@@ -566,7 +570,7 @@ record also writes the properties that the earlier ones changed. A `create` is t
 exception. The port decides whether a later `update` writes the properties of that
 `create` again. Read the record again when another process can change it.
 
-To put an earlier value back, set the property and call `update` again:
+To put the value from the read back, set the property and call `update` again:
 
 ```text
 post.title = "The first title"

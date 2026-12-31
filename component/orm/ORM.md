@@ -138,9 +138,14 @@ A repository is the surface for one entity:
 | `forceDelete` | removes the record whatever the entity implements         |
 
 **`create` keeps an identifier that the application set.** It reads the identifier
-from the store only when the entity has none. An identifier counts as
-none when it is unset, null, an empty string, or a zero as a number or as text. An
-identifier that the entity does not store also counts as none.
+from the store only when the entity has none.
+
+An identifier counts as none in each of these cases:
+
+- It is unset or null.
+- It is an empty string.
+- It is a zero, as a number or as text.
+- The entity does not store it.
 
 **`delete` and `forceDelete` are separate because the intent differs.** An
 application that marks records deleted still occasionally needs one gone, and a
