@@ -45,5 +45,9 @@
     "id": "id",
     "name": "string",
     "active": "int"
+  },
+  "imported_posts": {
+    "id": "int",
+    "title": "string"
   }
 }

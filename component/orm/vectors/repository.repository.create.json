@@ -116,7 +116,7 @@
           ]
         },
         "set": {
-          "id": "0D8xK2mQ7vT4bN9sRw3YzA",
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
           "title": "Intro"
         }
       },
@@ -128,13 +128,13 @@
               "title": "Other"
             },
             {
-              "id": "0D8xK2mQ7vT4bN9sRw3YzA",
+              "id": "04ZRBAGKFTWA831ZZK7ZR1",
               "title": "Intro"
             }
           ]
         },
         "record": {
-          "id": "0D8xK2mQ7vT4bN9sRw3YzA"
+          "id": "04ZRBAGKFTWA831ZZK7ZR1"
         }
       }
     },
@@ -186,34 +186,20 @@
       "id": "keeps-an-integer-identifier-that-the-application-set",
       "input": {
         "entity": {
-          "fixture": "entity/post.json"
+          "fixture": "entity/imported-post.json"
         },
         "registry": {
-          "post": {
-            "table": "posts",
+          "imported-post": {
+            "table": "imported_posts",
             "idField": "id",
             "repository": "repository"
           }
         },
         "rows": {
-          "posts": [
-            {
-              "id": 1,
-              "title": "Intro",
-              "status": "draft",
-              "body": null
-            },
+          "imported_posts": [
             {
               "id": 2,
-              "title": "Second",
-              "status": "published",
-              "body": "Text"
-            },
-            {
-              "id": 3,
-              "title": "Intro",
-              "status": "published",
-              "body": null
+              "title": "Other"
             }
           ]
         },
@@ -224,30 +210,14 @@
       },
       "expect": {
         "rows": {
-          "posts": [
-            {
-              "id": 1,
-              "title": "Intro",
-              "status": "draft",
-              "body": null
-            },
+          "imported_posts": [
             {
               "id": 2,
-              "title": "Second",
-              "status": "published",
-              "body": "Text"
-            },
-            {
-              "id": 3,
-              "title": "Intro",
-              "status": "published",
-              "body": null
+              "title": "Other"
             },
             {
               "id": 7,
-              "title": "Seventh",
-              "status": "draft",
-              "body": null
+              "title": "Seventh"
             }
           ]
         },
@@ -260,10 +230,10 @@
       "id": "writes-the-generated-identifier-onto-a-record-with-an-unset-identifier",
       "input": {
         "entity": {
-          "fixture": "entity/post.json"
+          "fixture": "entity/draft-post.json"
         },
         "registry": {
-          "post": {
+          "draft-post": {
             "table": "posts",
             "idField": "id",
             "repository": "repository"

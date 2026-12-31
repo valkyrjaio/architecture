@@ -1,0 +1,14 @@
+{
+  "contracts": [],
+  "properties": [
+    {
+      "name": "id",
+      "type": "int|null",
+      "default": null
+    },
+    {
+      "name": "title",
+      "type": "string"
+    }
+  ]
+}

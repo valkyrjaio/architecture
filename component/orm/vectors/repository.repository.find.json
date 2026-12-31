@@ -256,17 +256,17 @@
           ]
         },
         "create": {
-          "id": "0D8xK2mQ7vT4bN9sRw3YzA",
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
           "title": "Intro"
         },
         "set": {
           "title": "A better title"
         },
-        "args": ["0D8xK2mQ7vT4bN9sRw3YzA"]
+        "args": ["04ZRBAGKFTWA831ZZK7ZR1"]
       },
       "expect": {
         "result": {
-          "id": "0D8xK2mQ7vT4bN9sRw3YzA",
+          "id": "04ZRBAGKFTWA831ZZK7ZR1",
           "title": "A better title"
         }
       }
@@ -349,34 +349,20 @@
       "id": "reads-by-an-integer-identifier-that-create-kept-and-update-used",
       "input": {
         "entity": {
-          "fixture": "entity/post.json"
+          "fixture": "entity/imported-post.json"
         },
         "registry": {
-          "post": {
-            "table": "posts",
+          "imported-post": {
+            "table": "imported_posts",
             "idField": "id",
             "repository": "repository"
           }
         },
         "rows": {
-          "posts": [
-            {
-              "id": 1,
-              "title": "Intro",
-              "status": "draft",
-              "body": null
-            },
+          "imported_posts": [
             {
               "id": 2,
-              "title": "Second",
-              "status": "published",
-              "body": "Text"
-            },
-            {
-              "id": 3,
-              "title": "Intro",
-              "status": "published",
-              "body": null
+              "title": "Other"
             }
           ]
         },
@@ -392,9 +378,7 @@
       "expect": {
         "result": {
           "id": 7,
-          "title": "A better title",
-          "status": "draft",
-          "body": null
+          "title": "A better title"
         }
       }
     }
