@@ -16,7 +16,7 @@
         "steps": [
           {
             "call": "setStatus",
-            "args": ["fail"]
+            "args": ["error"]
           }
         ]
       },
@@ -25,7 +25,7 @@
         "message": null,
         "errors": [],
         "warnings": [],
-        "status": "fail",
+        "status": "error",
         "statusCode": 200,
         "returnsTheEnvelope": true
       }

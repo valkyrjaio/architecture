@@ -63,7 +63,7 @@
           },
           {
             "call": "setStatus",
-            "args": ["fail"]
+            "args": ["error"]
           },
           {
             "call": "setStatusCode",
@@ -80,7 +80,7 @@
         "message": "Order placed.",
         "errors": ["First."],
         "warnings": ["Provisional."],
-        "status": "fail",
+        "status": "error",
         "statusCode": 201
       }
     }

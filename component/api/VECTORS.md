@@ -79,6 +79,10 @@ when the last step returned the object that the step was called on.
 A step that sets a status code takes the int status. The test maps it to the port's own status code
 type.
 
+A step that sets a status takes the text of the status. The test maps `success` to `Status.SUCCESS` and
+`error` to `Status.ERROR`, as the examples in [`README.md`](README.md) show them. Any other text is a
+status that the application adds. A status in a result is its text.
+
 ## Status codes
 
 A status code is an int in every input and every result.
