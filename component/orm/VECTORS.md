@@ -222,5 +222,22 @@ read comes last.
 | `rows`   | the tables after the call                                                         |
 | `record` | the listed properties of the record after the call, as the application reads them |
 
+---
+
+## A transaction
+
+`manager.manager.ensure-transaction` runs on the manager over
+[the database](#the-database). The test runs `steps` in order on one manager. A step
+with `call` calls that operation, and the test ignores what it returns. A step with
+`add` adds the rows to each listed table, with a statement of the test on the same
+connection. `rows` in `expect` then gives the tables after the last step.
+
+---
+
+## The null manager and the null statement
+
+A `null-manager` vector runs on the null manager, and a `null-statement` vector runs
+on the statement that the null manager prepares. Neither one reaches the database.
+
 `create-repository` runs on the null manager. It gives the label of the class of
 the repository that the manager returns.

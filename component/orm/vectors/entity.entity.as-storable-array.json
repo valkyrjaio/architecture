@@ -49,6 +49,61 @@
       "expect": {
         "title": "Intro"
       }
+    },
+    {
+      "id": "the-unstored-and-the-relationship-properties-are-dropped",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "metadata": {
+          "table": "featured_posts",
+          "idField": "entity_id",
+          "repository": "featured-post-repository",
+          "relationships": ["author"],
+          "unstored": ["editorNote"]
+        },
+        "read": {
+          "entity_id": 3,
+          "name": "Pick"
+        },
+        "set": {
+          "editorNote": "check the date",
+          "author": {
+            "name": "Ada"
+          }
+        }
+      },
+      "expect": {
+        "entity_id": 3,
+        "name": "Pick"
+      }
+    },
+    {
+      "id": "a-listed-unstored-property-is-still-dropped",
+      "input": {
+        "entity": {
+          "fixture": "entity/featured-post.json"
+        },
+        "metadata": {
+          "table": "featured_posts",
+          "idField": "entity_id",
+          "repository": "featured-post-repository",
+          "relationships": ["author"],
+          "unstored": ["editorNote"]
+        },
+        "read": {
+          "entity_id": 3,
+          "name": "Pick"
+        },
+        "set": {
+          "editorNote": "check the date"
+        },
+        "args": ["name", "editorNote"]
+      },
+      "expect": {
+        "name": "Pick"
+      }
     }
   ]
 }

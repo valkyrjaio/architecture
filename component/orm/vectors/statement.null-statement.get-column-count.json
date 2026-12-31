@@ -1,0 +1,11 @@
+{
+  "operation": "orm.statement.null-statement.get-column-count",
+  "returns": "int",
+  "cases": [
+    {
+      "id": "counts-zero-columns",
+      "input": null,
+      "expect": 0
+    }
+  ]
+}
