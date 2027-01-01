@@ -366,7 +366,11 @@ A port builds each of those collections from the raw query string, the raw body 
 
 **The minor version `0` of HTTP/2 and HTTP/3 is implied** (RFC 9110, section 2.5). A
 server can report `HTTP/2.0` or `HTTP/3.0`, and each one is the same version as `HTTP/2`
-or `HTTP/3`. A version that does not exist, such as `HTTP/2.1`, throws
+or `HTTP/3`.
+
+**A request takes only a version that exists.** The versions are 1.0, 1.1, 2 and 3. This
+is a rule of the framework, because a handler reads the version as one of a fixed set.
+Any other version, such as `HTTP/2.1`, throws
 `HttpMessageInvalidProtocolVersionException`, which extends the invalid argument base of
 Http Message.
 
