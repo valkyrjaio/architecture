@@ -342,8 +342,8 @@ and it leaves out each field that keeps its default.
 - **A field that is left out takes the default of the route.** The getter returns the default. For example,
   `GetRequestMethods` returns HEAD and GET when `RequestMethods` is empty.
 - **The path, the name and the handler are required.** The compiler does not report a missing field. The route collection
-  must therefore return an error when one of the three is missing. Sindri reads the literal and does not run the
-  collection, so Sindri must check the three fields itself, and must stop when one is missing.
+  must therefore return an error when one of them is missing. Sindri reads the literal and does not run the
+  collection, so Sindri must check these fields itself, and must stop when one is missing.
 - **The zero value of each optional field must mean the default.** A `bool` that is left out is `false`. A field whose default is
   true therefore states the opposite, and the getter keeps the name and the value that the contract gives.
 - **Each struct declares every field itself.** A literal cannot name a field that an embedded struct promotes. So

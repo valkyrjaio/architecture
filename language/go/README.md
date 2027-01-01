@@ -82,14 +82,14 @@ type ContainerInvalidReferenceError struct {
 ```
 
 Embedding promotes the methods of the base. Every error therefore satisfies the root, and
-the two framework bases do too. Every error that embeds a component base satisfies the
+the framework bases do too. Every error that embeds a component base satisfies the
 contract of that component. An error that embeds a framework base directly declares the
 mark itself.
 
 **Return only a concrete error.** Go has no abstract type, and another package can write
 `ContainerRuntimeError{}`. The compiler does not enforce the rule, so review does.
 
-Two other forms do not work:
+These forms do not work:
 
 - **An unexported field in each base, to prevent construction.** The field stops another
   package from setting the field. The field does not stop an empty struct literal.

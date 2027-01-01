@@ -85,7 +85,7 @@ throughout (not `*Exception`, which is foreign to Go).
 ## Structure taxonomy
 
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies
-loosely — Go's model diverges most of the five. Segments are **lowercase**
+loosely — Go's model diverges the most. Segments are **lowercase**
 packages: `contract`, `provider`, `data`, `factory`, `constant`, `security`,
 `command`.
 
@@ -221,8 +221,8 @@ make.
   ```
 
 - **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, and RE2's
-  limits.** Go's `regexp` is **RE2**, not PCRE, which constrains the shape three
-  ways:
+  limits.** Go's `regexp` is **RE2**, not PCRE, which constrains the
+  shape:
   - **Named groups are `(?P<name>…)`.** Go 1.22+ also accepts the `(?<name>…)`
     spelling Java and TypeScript emit, but `(?P<name>…)` is the portable form,
     compiles on every toolchain, and matches Python's only option (see
