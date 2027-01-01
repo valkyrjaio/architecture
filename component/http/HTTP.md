@@ -334,8 +334,8 @@ adds the value to the key in `getCacheKey`. A response that names a request head
 
 **The cache sets no limit on the number of entries.** It deletes an expired entry only
 when a request with the same key arrives, and any visitor can send a new query each time.
-An application deletes the old entries on a schedule, or it refuses the queries that no
-route reads with `isCacheableRequest`.
+An application deletes the old entries on a schedule. It can also keep only the parameters
+that it reads in `getCacheKey`, which keeps the number of entries lower.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.

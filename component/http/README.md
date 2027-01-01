@@ -964,11 +964,6 @@ depends on one goes to everybody, such as a page in the language of the first vi
 or the answer to a `GET` request with a body. Add the value to the key in
 `getCacheKey`. A response that names a request header in `Vary` stays out of the cache.
 
-Warning: the cache sets no limit on the number of entries. It deletes an expired entry
-only when a request with the same key arrives, and any visitor can send a new query
-each time. Delete the old entries on a schedule, or refuse the queries that no route
-reads in `isCacheableRequest`.
-
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
 
@@ -1034,7 +1029,8 @@ the parent.
 
 Warning: each query has an entry of its own, and only a read removes an expired
 one. A caller who changes the query on each request fills the cache directory.
-Override `getCacheKey` to keep only the parameters that the application reads.
+Delete the old entries on a schedule. Also override `getCacheKey` to keep only the
+parameters that the application reads, which keeps the number of entries lower.
 
 These conditions hold for each override:
 
