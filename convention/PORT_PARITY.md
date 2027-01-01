@@ -1,8 +1,6 @@
 # Port Parity
 
-The **baseline every port reaches**, and the order it reaches it in. This
-document replaces the per-language `TODO.md` files, which tracked each port's
-gaps separately and so let a port fall behind without anything saying so.
+The **baseline every port reaches**, and the order it reaches it in.
 
 A gap between a port and this baseline is missing work, not a variation. The
 baseline does not move to accommodate a port.
@@ -124,11 +122,13 @@ A repository is not at parity on its source alone. Each port also carries:
 
 ---
 
-## A deviation is recorded, not discovered
+## A deviation needs a language limit
 
-A port that cannot match a name or a shape records the reason in its own
-`language/<name>/AGENTS.md`, and the permitted transforms are in
-[`PORTS.md`](PORTS.md). A difference that is not recorded is a defect by default.
+The document that defines a name or a shape also owns each permitted variation
+of it. When a language cannot express the name or the shape, that document takes
+the variation, with the language limit as the reason. A port never permits its
+own deviation in `language/<name>/AGENTS.md`. The permitted transforms are in
+[`PORTS.md`](PORTS.md). Every other difference is a defect.
 
 Warning: "the language cannot do this" is a claim, and it is checked before it is
 written. Most apparent limits are a missing abstraction rather than a language

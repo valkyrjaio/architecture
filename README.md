@@ -94,8 +94,8 @@ definition every later port inherits. Take these steps in order:
 
 ## The ports
 
-[`PORTS.md`](convention/PORTS.md) lists the ports, with the priority and the status
-of each one. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
+[`PORTS.md`](convention/PORTS.md) lists the ports, in the order of their
+priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
 names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
