@@ -130,7 +130,7 @@ transitive dependencies are resolved automatically via `getComponentProviders()`
 ```php
 class AppConfig implements ConfigContract
 {
-    public static function getProviders(): array
+    public function getProviders(): array
     {
         return [
             new HttpComponentProvider(),   // Container and Event loaded automatically
@@ -171,9 +171,8 @@ Publishers() map[string]func (ContainerContract)
 ```python
 # Python
 class ServiceProviderContract(ABC):
-    @staticmethod
     @abstractmethod
-    def publishers() -> dict[str, Callable[[ContainerContract], None]]: ...
+    def publishers(self) -> dict[str, Callable[[ContainerContract], None]]: ...
 ```
 
 ```typescript

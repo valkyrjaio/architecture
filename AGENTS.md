@@ -359,7 +359,8 @@ an entity, a type, and a config are all data objects. A data object does not
 hold a static method: a **factory** takes construction, a **support class**
 takes a calculation or a rendering, and an **enum** is exempt. One static
 method stays on the data object — a named constructor that returns its own
-type. The full rules, the examples, and the replacement for static metadata:
+type. A contract declares no static method, in any port. The full rules, the
+examples, and the replacement for static metadata:
 [`STATIC_METHODS.md`](convention/STATIC_METHODS.md).
 
 ### Component config

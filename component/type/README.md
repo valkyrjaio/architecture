@@ -12,14 +12,13 @@ downstream re-checks it.
 Use it where a value has rules. A value with no rules stays what the language
 calls it.
 
-Every type implements one contract, so code that takes any type knows four
+Every type implements one contract, so code that takes any type knows three
 operations whatever the type is.
 
 ## The one contract
 
 | Operation     | Does                                              | Returns   |
 | ------------- | ------------------------------------------------- | --------- |
-| `fromValue`   | builds the type from a raw value, proving it      | the type  |
 | `asValue`     | returns the underlying value                      | the value |
 | `asFlatValue` | returns it reduced to a scalar                    | a scalar  |
 | `modify`      | returns a copy whose value a function transformed | the type  |
@@ -30,9 +29,10 @@ slug = SlugT.fromValue("my-first-post")
 text = slug.asValue()
 ```
 
-**`fromValue` is a named constructor**, so the caller names the type it wants and
-gets that type or a failure. A value that does not satisfy the type raises rather
-than producing a type that lies.
+**Each type has a named constructor, `fromValue`**, which the contract does not
+declare. The caller names the type it wants and gets that type or a failure. A
+value that does not satisfy the type raises rather than producing a type that
+lies.
 
 ```text
 try {

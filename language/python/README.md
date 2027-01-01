@@ -10,7 +10,7 @@
 
 - **Module namespace:** `valkyrja`
 - **ABC** enforces abstract contracts — `TypeError` on direct instantiation
-- **`@staticmethod @abstractmethod`** throughout — providers are stateless
+- **`@abstractmethod`** on each method of a contract — a provider is an object, and its contract declares instance methods
 - **`inspect.getfile()`** for class-to-file resolution (equivalent of PHP's `ReflectionClass::getFileName()`)
 - **`ast` module** for build tool AST parsing
 - **Decorators are runtime-executable**, which is why `@handler` must be metadata only and never self-register
@@ -117,10 +117,10 @@ def class_(cls) -> str:
 ### Type hints
 
 ```python
-get_container_providers() -> list[type]  # class objects
-get_event_providers()     -> list[type]
-get_cli_providers()       -> list[type]  # Cli's ComponentProviderContract only
-get_http_providers()      -> list[type]  # Http's ComponentProviderContract only
+get_container_providers() -> list[ServiceProviderContract]  # constructed providers
+get_event_providers()     -> list[ListenerProviderContract]
+get_cli_providers()       -> list[CliRouteProviderContract]  # Cli's ComponentProviderContract only
+get_http_providers()      -> list[HttpRouteProviderContract]  # Http's ComponentProviderContract only
 get_controller_classes()  -> list[type]  # classes with @handler decorators
 get_listener_classes()    -> list[type]
 get_routes()              -> list[RouteContract]  # concrete route objects
@@ -132,17 +132,17 @@ publishers()              -> dict[str, Callable[[ContainerContract], None]]
 
 ```python
 class ComponentProviderContract(ABC):
-    @staticmethod @ abstractmethod
-    def get_container_providers(app: ApplicationContract) -> list[type]: ...
+    @abstractmethod
+    def get_container_providers(self, app: ApplicationContract) -> list[ServiceProviderContract]: ...
 
-    @staticmethod @ abstractmethod
-    def get_event_providers(app: ApplicationContract) -> list[type]: ...
+    @abstractmethod
+    def get_event_providers(self, app: ApplicationContract) -> list[ListenerProviderContract]: ...
 
 
 # package valkyrja.http.application.provider.contract
 class ComponentProviderContract(application_contract.ComponentProviderContract):
-    @staticmethod @ abstractmethod
-    def get_http_providers(app: ApplicationContract) -> list[type]: ...
+    @abstractmethod
+    def get_http_providers(self, app: ApplicationContract) -> list[HttpRouteProviderContract]: ...
 ```
 
 The `ComponentProviderContract` in the `application.provider.contract` package
@@ -154,15 +154,14 @@ protocol contracts for which it returns routes.
 
 ```python
 class ServiceProviderContract(ABC):
-    @staticmethod @ abstractmethod
-    def publishers() -> dict[str, Callable[[ContainerContract], None]]: ...
+    @abstractmethod
+    def publishers(self) -> dict[str, Callable[[ContainerContract], None]]: ...
 ```
 
 The `publishers()` map names each publisher method, and the build tool reads that map from AST:
 
 ```python
-@staticmethod
-def publishers() -> dict:
+def publishers(self) -> dict:
     return {
         UserRepositoryClass: UserServiceProvider.publish_user_repository,
     }
@@ -177,11 +176,11 @@ def publish_user_repository(container: ContainerContract) -> None:
 
 ```python
 class HttpRouteProviderContract(ABC):
-    @staticmethod @ abstractmethod
-    def get_controller_classes() -> list[type]: ...  # classes with @handler decorators
+    @abstractmethod
+    def get_controller_classes(self) -> list[type]: ...  # classes with @handler decorators
 
-    @staticmethod @ abstractmethod
-    def get_routes() -> list[RouteContract]: ...
+    @abstractmethod
+    def get_routes(self) -> list[RouteContract]: ...
 ```
 
 All provider methods must return simple list/dict literals — no conditional logic.
@@ -323,8 +322,7 @@ lambda with no conditional logic.
 
 ```python
 class UserServiceProvider(ServiceProviderContract):
-    @staticmethod
-    def publishers() -> dict[str, Callable[[ContainerContract], None]]:
+    def publishers(self) -> dict[str, Callable[[ContainerContract], None]]:
         return {
             ContainerServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository,
         }
