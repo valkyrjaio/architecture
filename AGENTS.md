@@ -400,7 +400,8 @@ Two per-language caveats matter most. A language without pass-by-reference canno
 the in-place convention for an immutable type. **Go reports a failure with a returned
 `error`, not a throw**, so a Go signature carries an extra return value.
 
-The full table and the per-language spelling: [`METHOD_NAMING.md`](convention/METHOD_NAMING.md).
+The prefixes, and how the languages differ: [`METHOD_NAMING.md`](convention/METHOD_NAMING.md).
+"Method names" in `language/<name>/AGENTS.md` gives the detail of each language.
 
 ### Route attributes
 

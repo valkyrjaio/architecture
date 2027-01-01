@@ -104,7 +104,8 @@ PHPStan, and a test must fail when the two disagree.
   ```
 
 - **Give the `@return static` tag on a templated contract a description.** Psalm needs the tag to infer the subtype. Rector
-  deletes a tag without a description, because its `RemoveUselessReturnTagRector` rule reads it as redundant.
+  deletes a plain `@return static` without a description, because its `RemoveUselessReturnTagRector` rule reads it as
+  redundant. It keeps `@return static<T>`.
 
 ---
 
