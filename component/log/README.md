@@ -339,7 +339,8 @@ registered first, which [Adding an adapter](#adding-an-adapter) covers.
 Every port ships the last three. A port whose standard writer already writes files
 uses it as the file writer. A port adds a row for each further integration it ships.
 
-Each of these writes the same text for the same record in every language, and
+Each writer that writes text writes the same text for the same record, in every
+language.
 [`LOG.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/log/LOG.md)
 defines that text.
 
