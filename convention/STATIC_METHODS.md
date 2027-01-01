@@ -30,7 +30,7 @@ that declaration, and not the call:
 
 Not every language can enforce or dynamically dispatch a static interface method.
 **No port calls a static method on a variable class, PHP included.** This
-document covers that call, and it covers nothing else.
+document covers that call, and the static methods that a data object may declare.
 
 A call that a class makes on itself is not that call, so this document permits it. PHP
 writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
@@ -53,8 +53,7 @@ an entity, a type, and a config are all data objects.
 A data object does not hold a static method. A static method describes the type,
 not the state, so it belongs to another class. Three rules place it:
 
-- A **factory** takes construction. A named constructor such as `create` or
-  `fromArray` belongs on the `*Factory` for that type.
+- A **factory** takes construction, such as the conversion of a raw value.
 - A **support class** takes a calculation or a rendering.
 - An **enum** is exempt. Every language gives an enum static members of its own
   (PHP `from`, `cases`), and a method on an enum case reads that case.
@@ -249,7 +248,7 @@ container.getSingleton(validatorClass).validate(request);
 
 Annotations (`@Entity(table = "users")` in Java, `@entity` in Python, struct tags
 in Go) can express static metadata compactly. However, they do not generalize
-cleanly across all five languages, and they push metadata discovery into the
+cleanly across every language, and they push metadata discovery into the
 framework's reflection layer — the same magic the registry approach avoids.
 
 The registry approach is consistent across every port: the developer writes a
