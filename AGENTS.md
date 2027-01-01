@@ -904,9 +904,9 @@ Full detail:
 ## 8. Documentation style — Simplified Technical English
 
 Write documentation prose in **ASD-STE100 Simplified Technical English (STE)**,
-the controlled English of aerospace maintenance manuals. Two groups read these
-documents: contributors whose first language is not English, and coding agents.
-Both groups fail on the same input — long sentences, passive voice, ambiguous
+the controlled English of aerospace maintenance manuals. Contributors whose first
+language is not English read these documents, and so do coding agents. Each group
+fails on the same input — long sentences, passive voice, ambiguous
 pronouns, and one idea written two ways. STE removes that input.
 
 The essentials: one instruction per sentence, the active voice, one term for one
@@ -921,7 +921,7 @@ source. When you edit an existing document, rewrite the paragraph you touch, not
 the whole file.
 
 The scope, the writing rules, the selection rule, the rule on the state
-of a port, the rule on where a statement belongs, the rule for a pointer, and
+of a port, the rule on a count, the rule on where a statement belongs, the rule for a pointer, and
 the rules for code examples:
 [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md).
 

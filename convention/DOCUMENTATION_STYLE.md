@@ -198,26 +198,28 @@ These are not a status, so a document can hold them:
 
 ## Leave out the count
 
-**Do not count the things that a document lists.** Write "the other stages", and not "the
-other four stages". The sentence says the same without the number. With the number, a
+**Do not count the things that a document lists, when the sentence says the same without
+the number.** Write "the other stages", and not "the other four stages". With the number, a
 later change to the list makes the sentence false in every document that repeats it.
 
 A number stays when it is the rule itself:
 
 - a length or a limit, such as an instruction of 20 words or fewer
-- a quantity that a reader must obey, such as exactly one contract for each stage
+- a quantity that a reader must obey, such as exactly one method on each handler contract
 - a value that code compares, such as a status code or an exit code
 
 ```markdown
 <!-- Wrong — a new stage makes the sentence false. -->
 
-The router runs the matched stage first, and the other four stages follow.
+The entry stage and the exit stages have names of their own protocol. The other four
+stages have the same name in every protocol.
 ```
 
 ```markdown
 <!-- Right — the sentence stays true when the list changes. -->
 
-The router runs the matched stage first, and the other stages follow.
+The entry stage and the exit stages have names of their own protocol. The other stages
+have the same name in every protocol.
 ```
 
 ## Put each statement where it belongs
