@@ -44,11 +44,12 @@ rules, the reasons and the examples.
 
 ### Read before you start
 
-Find your work in the table, and read the documents of that row first:
+Find your work in the table, and read the documents of that row first. When the work matches
+more than one row, read the documents of each:
 
 | Before you                            | Read                                                                                               |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| look around for the first time        | [Principles], [Ports], [Port parity], [Lifecycle]                                                  |
+| read this repository the first time   | [Principles], [Ports], [Port parity], [Lifecycle]                                                  |
 | start or extend a port                | [the reading order](#the-reading-order-for-a-port)                                                 |
 | add a language                        | [Adding a language], [Package naming], [CI tools]                                                  |
 | add a repository                      | [Repository shape], [Repository naming], [Package naming], [Copyright header]                      |

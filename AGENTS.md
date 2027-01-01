@@ -37,10 +37,11 @@ This is **Layer 1** of a three-layer guide:
 This guide gives most rules in a short form. The documents have the full rules, the reasons and the examples. **Before
 any work, take these steps:**
 
-1. Open [Read before you start](README.md#read-before-you-start) in the `README.md` of this repository.
-2. Find the row for your work, and read the documents that it names. The path of each one is at the end of that file.
-   When the work matches more than one row, read the documents of each.
-3. Open the guide of the language, `language/<name>/AGENTS.md`, and do the same with its table.
+1. Open [Read before you start](README.md#read-before-you-start) in the `README.md` of the `architecture` repository, and
+   not in the `README.md` of the repository that you work in.
+2. Find the row for your work, and read the documents that it names. The path of each one is at the end of that file, and
+   it starts at the root of `architecture`.
+3. Open the guide of the language, `language/<name>/AGENTS.md` in `architecture`, and do the same with its table.
 
 When you start or extend a port, read the documents in
 [the reading order for a port](README.md#the-reading-order-for-a-port).
