@@ -172,40 +172,40 @@ those two READMEs in its own shape.
 
 ## Conventions
 
-| Document                                                      | Covers                                     |
-| ------------------------------------------------------------- | ------------------------------------------ |
-| [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages and their guarantees   |
-| [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                     |
-| [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, per language mechanism |
-| [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts   |
-| [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming     |
-| [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration        |
-| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys, per language                 |
-| [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split          |
-| [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                 |
-| [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, and its output                   |
-| [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises              |
-| [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits    |
-| [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name   |
-| [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md)           | package, registry and namespace names      |
-| [`STATIC_METHODS.md`](convention/STATIC_METHODS.md)           | where a static method may live             |
-| [`COMMENTS.md`](convention/COMMENTS.md)                       | what a comment may state                   |
-| [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                |
-| [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                 |
-| [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes          |
-| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors          |
-| [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches            |
-| [`PORTS.md`](convention/PORTS.md)                             | the ports, and what marks each language    |
-| [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                         |
-| [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md) | adding a port                              |
-| [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the gate each language runs                |
-| [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md)             | the rules for shell                        |
-| [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md)     | commit and pull request title format       |
-| [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)           | what a pull request description holds      |
-| [`VERSIONING.md`](convention/VERSIONING.md)                   | the version scheme and release automation  |
-| [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md)         | which versions are supported               |
-| [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md)           | how an upgrade guide is written            |
-| [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md)       | how a merged change reaches later branches |
+| Document                                                      | Covers                                      |
+| ------------------------------------------------------------- | ------------------------------------------- |
+| [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages and their guarantees    |
+| [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                      |
+| [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, per language mechanism  |
+| [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts    |
+| [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming      |
+| [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration         |
+| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys, per language                  |
+| [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split           |
+| [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                  |
+| [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, and its output                    |
+| [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises               |
+| [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits     |
+| [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name    |
+| [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md)           | package, registry and namespace names       |
+| [`STATIC_METHODS.md`](convention/STATIC_METHODS.md)           | where a static method may live              |
+| [`COMMENTS.md`](convention/COMMENTS.md)                       | what a comment may state                    |
+| [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                 |
+| [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                  |
+| [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes           |
+| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors           |
+| [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches             |
+| [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and priorities |
+| [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |
+| [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md) | adding a port                               |
+| [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the gate each language runs                 |
+| [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md)             | the rules for shell                         |
+| [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md)     | commit and pull request title format        |
+| [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)           | what a pull request description holds       |
+| [`VERSIONING.md`](convention/VERSIONING.md)                   | the version scheme and release automation   |
+| [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md)         | which versions are supported                |
+| [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md)           | how an upgrade guide is written             |
+| [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md)       | how a merged change reaches later branches  |
 
 ## Languages
 
