@@ -739,8 +739,9 @@ cookie, add one with the same name, domain and path, and an expiry in the past.
 Resolve such a service from the container of the request. The container that the requests
 share holds no collection, so the service cannot be built there.
 
-Warning: never send a cookie through a function of the runtime. The cookie is then not on
-the response, and an entry that sends only the response object loses the cookie.
+Warning: in such a service, never send a cookie through a function of the runtime. The
+cookie is then not on the response, and an entry that sends only the response object
+loses the cookie.
 
 Warning: add the cookie before the `ResponseSent` stage. The client has the response
 already when that stage runs.
