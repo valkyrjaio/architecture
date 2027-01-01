@@ -159,12 +159,14 @@ generating:
 **Skipped is not a failure.** A generated class whose content has not changed is
 not rewritten, so a repeated run reports skipped.
 
-Two gaps are worth stating, because a reader expects both and neither exists. The
-failure status carries **no detail** — not the provider, not the file, just the
-status. And the run sets **no exit code**: the output is created successful and
-never changed, so a run that fails every class still exits successfully. A caller
-that needs to know whether generation worked reads the output rather than the
-exit status.
+**A failure says what failed.** The tool writes the reason on a detail line under
+the line of the failed class. The detail names the provider and its file when a
+provider caused the failure.
+
+**One failed class fails the run.** The tool continues with the next class, so one
+run reports every failure. The run then returns the general error of
+[`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
+wrote or skipped every class.
 
 ---
 
