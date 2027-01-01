@@ -186,8 +186,8 @@ Warning: `send` fails for a second send that starts while the first one runs. A
 streaming handler emits from one thread.
 
 Warning: the inbound sequence ends on a half-close, and it ends on a
-cancellation too. Read the cancellation after the loop to learn
-which one ended the sequence.
+cancellation too. Read the cancellation after the loop to learn which one ended
+the sequence.
 
 **Middleware runs once per call, not once per message.** A stage is about the
 call, so a streaming call does not multiply the pipeline.
