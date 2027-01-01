@@ -13,8 +13,8 @@ Two ports are at parity for a component when all of these hold:
 
 1. The component's hierarchy matches its `component/` document.
 2. Every canonical contract exists, with every canonical operation on it.
-3. Every canonical name matches, transformed only as
-   [`PORTS.md`](PORTS.md) permits.
+3. Every canonical name matches, except as the document that defines the name
+   permits.
 4. The component's tests cover the same behavior the other ports' tests cover.
    The tests consume every test vector of the component
    ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
@@ -122,13 +122,15 @@ A repository is not at parity on its source alone. Each port also carries:
 
 ---
 
-## A deviation needs a language limit
+## The defining document permits a variation, never the port
 
-The document that defines a name or a shape also owns each permitted variation
-of it. When a language cannot express the name or the shape, that document takes
-the variation, with the language limit as the reason. A port never permits its
-own deviation in `language/<name>/AGENTS.md`. The permitted transforms are in
-[`PORTS.md`](PORTS.md). Every other difference is a defect.
+The document that defines a name or a shape lists each permitted variation of it,
+with the reason. The reason is a limit of the language, its runtime or its
+ecosystem. A difference that no document permits is a defect.
+
+A port never permits its own variation in `language/<name>/AGENTS.md`. That guide
+states how the port spells a shape where the defining document leaves the
+spelling to it.
 
 Warning: "the language cannot do this" is a claim, and it is checked before it is
 written. Most apparent limits are a missing abstraction rather than a language

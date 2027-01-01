@@ -308,11 +308,3 @@ and documented:
 
 No future port requires a new architectural discovery. The decisions are made. The patterns exist. Implementation is a
 mapping exercise, not a design exercise.
-
-### Why This Was Done Now
-
-All architectural decisions were made with all five ports in mind before any port reached mass adoption. This is
-deliberate — a multi-language reorg after adoption would require coordinated breaking changes across all five language
-implementations simultaneously, effectively making reorg impossible. The diversity of the five languages is what makes
-the architecture robust: a decision that survives the constraints of Go, Python, and TypeScript simultaneously is a
-decision that will survive any future language's constraints.
