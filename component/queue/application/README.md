@@ -181,8 +181,8 @@ do this between `handle` and `settle`, so it calls the steps of the handler itse
 ([Service registration](../README.md#service-registration)).
 
 `PullApp` extends `WorkerApp` with the polling loop. A runtime entry for a
-processor supplies four operations. The loop calls three of them, and the result
-settler calls `settle`:
+processor supplies these operations. The result settler calls `settle`, and the
+loop calls the others:
 
 | Operation    | Does                                     |
 | ------------ | ---------------------------------------- |
