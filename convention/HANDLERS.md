@@ -59,10 +59,10 @@ anything itself, and nothing reads it at run time on the hot path.
 The build tool reads the declaration statically. A port with no cache reads the
 same declaration through reflection at boot.
 
-**A marker's arguments are literals**, for that same reason. The tool reads the
-argument as it is written, so a value computed as the marker's own file loads is
-invisible to it and is dropped without a report
-([`SINDRI.md`](SINDRI.md)).
+**A marker's arguments are literals**, for that same reason. A class reference, a
+method reference, a constant and an enum case each count as a literal. The tool reads
+the argument as it is written, so it cannot read a value computed as the marker's
+own file loads, and the run stops ([`SINDRI.md`](SINDRI.md#how-it-reads)).
 
 A port whose language has no such facility declares routes only in a provider
 list, and that is a language limit rather than a gap.

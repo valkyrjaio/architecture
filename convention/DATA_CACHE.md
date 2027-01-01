@@ -100,10 +100,8 @@ overriding an earlier one's.
 The tool reads a declaration; it does not run one. So every provider list is a
 plain literal, with no variable, no call and no conditional.
 
-**A list the tool cannot read is skipped silently.** The entry is absent from the
-generated class and nothing is reported, so the application runs correctly
-without the cache and is missing a service with it. A declaration that breaks the
-rule above is therefore found by reading, not by running the tool.
+**A list the tool cannot read stops the run.** The tool names the provider, the file
+and the entry, and it writes no class.
 
 The full contract, and what the tool does with each list, are in
 [`PROVIDERS.md`](PROVIDERS.md) and [`SINDRI.md`](SINDRI.md).

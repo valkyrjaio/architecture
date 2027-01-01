@@ -570,8 +570,8 @@ All provider list methods must satisfy the build tool contract — simple litera
 ❌ A static factory call (the tool resolves a class reference or a constructor call, nothing else)
 ```
 
-If any provider method violates this contract Sindri skips the entry silently, so the binding is simply absent from the generated class. The application still
-runs without cache — the provider tree is traversed at runtime instead.
+If any provider method violates this contract, Sindri stops and names the provider, the file and the entry
+([`SINDRI.md`](SINDRI.md#how-it-reads)).
 
 ---
 
