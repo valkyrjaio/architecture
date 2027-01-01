@@ -72,15 +72,22 @@ order. It reads a provider again each time a list names it.
 no loop. This is a hard contract, not a preference: a syntax-tree reader can read
 a literal and cannot evaluate an expression.
 
-**A declaration the tool cannot read is skipped silently.** An entry whose key or
-value is not in the readable shape is passed over, and a provider whose file
-cannot be found is passed over, with nothing written about either.
+**A declaration the tool cannot read stops the run.** The tool cannot read:
 
-Warning: this is the tool's most dangerous behavior. A binding that is skipped is
-absent from the generated class, so the application runs correctly without the
-cache and is missing a service with it, and the failure surfaces far from its
-cause. Treat a declaration the rules below forbid as a defect you have to find by
-reading, because the tool will not tell you.
+- a config, a provider, a controller or a listener whose file it cannot find or parse
+- an entry whose key or value is not in the readable shape
+
+A provider cycle stops the run too. The tool writes an error that names the provider,
+its file and the entry. For a cycle, the error names each provider on the cycle. The
+run then returns the general error of [`CLI.md`](../component/cli/CLI.md#exit-codes).
+
+Warning: a tool that passes over an entry hides a defect. The binding is absent from
+the generated class, so the application runs correctly without the cache and is
+missing a service with it, and the failure surfaces far from its cause.
+
+**The tool reads every declaration before it writes the first class.** So a run that
+stops on a declaration writes nothing, and the classes of an earlier run stay as they
+are.
 
 **Imperative code inside a provider method is invisible to the tool.** A binding
 registered there reaches the uncached run only. See
@@ -160,30 +167,14 @@ generating:
 not rewritten, so a repeated run reports skipped.
 
 **A failure says what failed.** The tool writes the reason on a detail line under
-the line of the failed class. The detail names the file that caused the
-failure, and the provider when a provider caused it.
+the line of the failed class. A class fails when the tool cannot write its file. A
+declaration that the tool cannot read fails no single class, because it
+[stops the run](#how-it-reads) first.
 
 **One failed class fails the run.** The tool continues with the next class, so one
-run reports every failure. The run then returns the general error of
-[`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
+run reports every class that it cannot write. The run then returns the general error
+of [`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
 wrote or skipped every class.
-
-**A failure in the walk of the component providers stops the run.** The tool finishes
-this walk before it generates the first class. The walk has three failures:
-
-- a config file that the tool cannot find
-- a config file or a component provider file that the tool cannot parse
-- a provider cycle
-
-The tool generates no class, writes the reason as an error, and returns the general
-error. The reason names the file, or each provider on the cycle.
-
-**Any other file that the tool cannot parse fails the class that reads it.** Such a
-file holds a service provider, a listener provider, a route provider, a controller or
-a listener.
-
-A file that the tool cannot parse holds a syntax error, so the silent skip above does
-not apply to it.
 
 ---
 
