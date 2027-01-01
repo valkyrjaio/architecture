@@ -9,37 +9,28 @@ reference; build from those.
 
 ## Read before you start
 
-| Before you                            | Read                                             |
-| ------------------------------------- | ------------------------------------------------ |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
-| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
-| write or change a decorator           | [`DECORATORS.md`](DECORATORS.md)                 |
+| Before you                                   | Read                                             |
+| -------------------------------------------- | ------------------------------------------------ |
+| add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
+| write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| write or change a decorator                  | [`DECORATORS.md`](DECORATORS.md)                 |
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from the **`project-template-ts`** repo — the
-  source of truth for repo/file/class structure (canonical rule: §3.9).
-- **Package scope:** `@valkyrjaio/*` (`@valkyrjaio/valkyrja`,
-  `@valkyrjaio/sindri`, `@valkyrjaio/application`). Imports include the `.ts`
-  extension, e.g.
-  `import { Container } from '@valkyrjaio/valkyrja/Container/Manager/Container.ts'`.
-- **Source:** `src/Valkyrja/<Module>/…` (PascalCase dirs mirroring PHP). Files:
-  contracts `Contract/*Contract.ts`, abstract bases `Abstract/*.ts`, concrete
-  exceptions `Exception/*.ts`, constants `Constant/*.ts`, data `Data/*.ts`,
-  enums `Enum/*.ts`.
-- Every file starts with the license header. `tsconfig` is **strict** (target
-  ES2023, NodeNext) with `noUncheckedIndexedAccess`, `noImplicitOverride`,
-  `exactOptionalPropertyTypes`. `lib` names `ESNext.Decorators`, which the
-  decorators need. `experimentalDecorators` stays off.
-- **Style:** contracts are `interface` (never `type` aliases); shared behavior in
-  an `abstract class` implementing the contract; concrete classes extend it.
-  Overridable steps follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
-  Binding keys are `static readonly` string constants (no `::class` equivalent);
-  provider lists hold **constructed providers** (`ComponentProviderContract[]`),
-  which `sindri` reads as construction expressions through the compiler API.
+- **New repositories:** scaffold each one from `project-template-ts`, the source of truth for the
+  structure.
+- **Package scope:** `@valkyrjaio/*`. An import includes the `.ts` extension.
+- **Source:** `src/Valkyrja/<Module>/`, with PascalCase directories.
+- **Contracts:** an `interface`, and never a `type` alias. Shared behavior lives in an
+  `abstract class`.
+- **Binding keys:** a `static readonly` string constant.
+- **Provider lists:** they hold constructed providers, which `sindri` reads as expressions.
+- **Every file** starts with the license header. `tsconfig` is strict, and `experimentalDecorators`
+  stays off.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
 
@@ -58,52 +49,26 @@ guard `ThrowableContract.instanceOf(error)`. The code shapes are in
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+The in-place form is for a mutable object only, so use the `get` form for a `string`, a `number` and a
+`boolean`. A `with` method returns `this`.
 
-- **The in-place form is for a mutable object only.** A `string`, a `number` and a `boolean` cannot change. Use the `get`
-  form for them.
-- **A `with` method returns `this`**, so a subclass gets its own type back:
-
-  ```typescript
-  withPath(path: string): this;
-  ```
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
 
 ### Overridable steps
 
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+A step is `protected`, and one step calls another through `this`, in a static method too. A static
+method that a caller passes as a bare reference loses `this`, so pass a closure.
 
-`protected` and `private` exist at compile time only. A step calls another step
-through `this`, in a static method too. A static method that the caller passes
-as a bare reference loses `this`, so pass a closure instead.
-
-```ts
-// Wrong — run() loses its class, and its first step throws a TypeError.
-process.nextTick(OrdersApp.run, config);
-```
-
-```ts
-// Right — the closure keeps the class.
-process.nextTick(() => OrdersApp.run(config));
-```
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies, with
-**PascalCase directory** segments mirroring PHP: `Contract/`, `Provider/`,
-`Factory/`, `Constant/`, `Attribute/`, `Exception/`, `Throwable/`, `Abstract/`,
-`Enum/`, `Type/`, `Model/`, `Entity/`, `Security/`. `Attribute/` holds the
-decorators.
+Rules of this project for typescript-eslint enforce the taxonomy. Segments are PascalCase directories.
+`Attribute/` holds the decorators, and there is no `Trait/` segment.
 
-TypeScript nuances:
-
-- **typescript-eslint rules enforce the taxonomy.** This project writes them,
-  because no ready linter checks these rules.
-- **No traits** — no `Trait/` segment; share behavior via an `Abstract/` base.
-- **Interfaces erase at runtime** — contracts cannot be binding keys, so use the
-  string-constant keys (see Layout & naming). Name suffixes match `STRUCTURE.md`
-  (`*Contract`, etc.).
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 
@@ -167,14 +132,6 @@ The baseline of `tsconfig.json`:
   }
 }
 ```
-
-### Limits on a method
-
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
-
-**ESLint** counts the signature and the closing brace. Set `max` to 27, and
-set `skipBlankLines` and `skipComments`. A signature on several lines makes the
-check stricter. Set `complexity` to 10, because its default is 20.
 
 ### CI gate (run before done)
 

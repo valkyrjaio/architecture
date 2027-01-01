@@ -11,63 +11,26 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 
 ## Read before you start
 
-| Before you                            | Read                                             |
-| ------------------------------------- | ------------------------------------------------ |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
-| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| Before you                                   | Read                                             |
+| -------------------------------------------- | ------------------------------------------------ |
+| add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
+| write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from **`project-template-go`** — the source of
-  truth for repo/file/class structure (canonical rule: §3.9).
-- **Module path:** `github.com/valkyrjaio/valkyrja-go/vN`, where `vN` is the
-  current year major (see [`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md)).
-  Components map to lowercase packages (`container`, `http`, `cli`, `event`,
-  `application`),
-  with a `contract` sub-package for interfaces and a `data` sub-package for
-  data structs.
-- **Contracts:** Go `interface` types, structural (no `implements`). The
-  **name keeps the `*Contract` suffix** (`ContainerContract`, `RouterContract`,
-  `ServiceProviderContract`) but the type lives in a `contract` package rather
-  than a suffixed namespace.
-- **One file per contract.** Each contract gets its own file, and the file
-  name is the type name in snake case. A reader finds a contract by its file
-  name, as in PHP, Java and TypeScript. The package doc comment goes in
-  `doc.go`.
-
-  ```go
-  // Wrong — one file holds several contracts.
-  // http/contract/middleware_contract.go
-  type RouteMatchedMiddlewareContract interface { /* … */ }
-  type RouteNotMatchedMiddlewareContract interface { /* … */ }
-  ```
-
-  ```go
-  // Right — each contract has its own file.
-  // http/contract/route_matched_middleware_contract.go
-  type RouteMatchedMiddlewareContract interface { /* … */ }
-
-  // http/contract/route_not_matched_middleware_contract.go
-  type RouteNotMatchedMiddlewareContract interface { /* … */ }
-  ```
-
-- **Providers:** exported structs with receiver methods implementing the provider
-  contracts; the cache-optional design calls those interface methods directly on
-  the provider structs at bootstrap.
-- **Binding keys:** string constants (no `::class` equivalent), in `const`
-  blocks in the `constant` package. Each constant is the type name with the suffix
-  `ServiceID` (`ContainerContractServiceID`). A component package sits directly under the module path, so no Go
-  directory carries the framework name. The key replaces the module prefix with
-  `valkyrja`, writes a dot between each segment, and drops the `Contract`
-  segment because the type name ends in `Contract` already
-  (`valkyrja.http.routing.dispatcher.RouterContract`). The type name keeps its
-  PascalCase spelling. A Go import path is slash-separated, so the key is a
-  convention and not literal Go syntax. The key is language-specific:
-  TypeScript spells the same binding
-  `Valkyrja.Http.Routing.Dispatcher.RouterContract`.
-- Every file starts with the license header.
+- **New repositories:** scaffold each one from `project-template-go`, the source of truth for the
+  structure.
+- **Module path:** `github.com/valkyrjaio/valkyrja-go/vN`. A component is a lowercase package
+  directly under it.
+- **Contracts:** an `interface` named `*Contract`, in a `contract` package. Each contract has its own
+  file, named for the type in snake case.
+- **Binding keys:** a string constant `<Type>ServiceID` in the `constant` package, such as
+  `valkyrja.http.routing.dispatcher.RouterContract`. The key has no `contract` segment.
+- **Every file** starts with the license header.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Errors (not exceptions)
 
@@ -91,112 +54,30 @@ throughout (not `*Exception`, which is foreign to Go).
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. Go exports a name by its first letter, so an
-exported method starts with a capital: `IsValidPath`, `GetParsedPath`, `WithPath`.
+Keep the `Get` prefix. A method that can fail returns an `error`. The in-place form takes a pointer. A
+`With` method returns the type of its contract, and a struct that embeds another struct declares each
+`With` method itself.
 
-- **Keep the `Get` prefix.** The idiom of Go drops it, as in `x.Name()`. The prefix carries meaning here, because
-  `GetParsedPath` and `ParsePath` are different operations.
-- **A method that can fail returns an `error`**, because Go has no exceptions. `IsValidPath` returns a `bool` only:
-
-  ```go
-  // ValidatePath reports a path that is not valid.
-  ValidatePath(path string) error
-
-  // InvalidatePath reports a path that is valid.
-  InvalidatePath(path string) error
-
-  // IsValidPath checks whether the path is valid.
-  IsValidPath(path string) bool
-
-  // GetParsedPath returns a parsed copy of the path.
-  GetParsedPath(path string) (string, error)
-  ```
-
-- **The in-place form takes a pointer**, so it can change a value of any type: `ParsePath(path *string) error`.
-- **A `With` method returns the type of its contract.** Go has no type for "the type of this value", and a method of an
-  embedded struct does not know the struct that embeds it. A more specific contract cannot declare the method again with
-  its own type, because Go rejects the duplicate method. So a struct that embeds another struct declares each `With`
-  method itself, and returns its own type as the contract. A caller then asserts the more specific contract.
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
 
 ### Overridable steps
 
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+Go has no inheritance, so a base struct calls each step through its steps contract, in the field
+`self`.
 
-Go has no inheritance. An outer struct embeds a base struct, and it can declare
-a method with the same name. The base never calls that method, because its
-receiver is always the base.
+Warning: export every step, and call `SetSelf` in the constructor of the outer struct. Without either
+one the code compiles, and the override never runs.
 
-So a base struct reaches its steps through a **steps contract**:
-
-- The steps contract is an interface that lists each step. Its name is
-  `<Struct>StepsContract`, and it lives in the `contract` package.
-- The base struct holds the steps contract in a field named `self`. The
-  constructor sets `self` to the base struct.
-- The base struct calls each step through `self`.
-- `SetSelf` replaces `self`. The constructor of the outer struct calls it.
-
-```go
-// Right — the base calls each step through self, so an override runs.
-type SlackNotifierStepsContract interface {
-	GetText(message string) string
-	Send(text string) error
-}
-
-func (n *SlackNotifier) Notify(message string) error {
-	return n.self.Send(n.self.GetText(message))
-}
-```
-
-```go
-// Right — the outer struct installs itself, and it replaces one step.
-type OrdersNotifier struct{ *SlackNotifier }
-
-func NewOrdersNotifier(webhookURL string) *OrdersNotifier {
-	notifier := &OrdersNotifier{NewSlackNotifier(webhookURL)}
-	notifier.SetSelf(notifier)
-
-	return notifier
-}
-
-func (n *OrdersNotifier) GetText(message string) string {
-	return "[orders] " + n.SlackNotifier.GetText(message)
-}
-```
-
-Warning: every step is exported. An outer struct in another package can declare
-an unexported method with the same name, and Go ignores it without an error.
-
-Warning: an outer struct that does not call `SetSelf` compiles, and its override
-never runs. Test each override through the public method that uses the step.
-
-Warning: call `SetSelf` in the constructor only. A later call is a data race
-when goroutines share the struct.
-
-Only a service and an entry point have a steps contract. A `with` method copies
-the struct, and the copy still holds the `self` of the original. An application
-replaces a data object with its own implementation of the contract.
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies
-loosely — Go's model diverges the most. Segments are **lowercase**
-packages: `contract`, `provider`, `data`, `factory`, `constant`, `security`,
-`command`.
+An analyzer of this project enforces the taxonomy. Segments are lowercase packages, and the `Type\` segment is
+`type_`. Go has no `abstract`, `enum` or `trait` segment.
 
-Go nuances:
-
-- **Reserved words can't be package names.** `type`, `const`, `func`, `map`,
-  `range`, `interface`, `return` are Go keywords — never use them as a package
-  segment. The `Type\` segment is the package `type_`.
-- **No abstract classes, enums, or traits.** Enums are `const` blocks; shared
-  behavior is struct embedding; there are no `abstract`/`enum`/`trait` segments.
-- **Overridable steps** use a steps contract ([Overridable steps](#overridable-steps)).
-- **Contracts by structure, not suffix-in-namespace** — interfaces live in
-  `contract` packages and keep the `*Contract` name.
-- **An analyzer on `go/analysis` enforces the taxonomy.** This project writes it,
-  because no ready linter checks these rules.
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 
@@ -233,13 +114,6 @@ Go nuances:
 
 The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
 that it disables. So a new linter of an upgrade runs at once.
-
-### Limits on a method
-
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
-
-**`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set `ignore-comments`. Set `max-complexity` of
-`cyclop` to 10. The package `ci-golangcilint-go` must hold these settings.
 
 ### CI gate (run before done)
 

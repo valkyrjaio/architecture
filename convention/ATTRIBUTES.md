@@ -100,7 +100,7 @@ attribute.
 ## 4. The spelling varies, the argument names do not
 
 A port spells an argument list the way its language does, and each
-`language/<name>/AGENTS.md` holds that port's spelling. PHP passes named
+`language/<name>/` directory holds that port's spelling. PHP passes named
 arguments and Java declares annotation elements.
 
 The **names** are the same in every port, because they are the route's own field

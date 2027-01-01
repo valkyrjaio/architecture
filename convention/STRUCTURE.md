@@ -7,8 +7,8 @@ A class's _kind_ is encoded three ways at once — its **name suffix**, the
 **segment** (namespace/package/directory) it lives in, and its **modifier** —
 and all three must agree. **The table below is the spec**, and each port's
 architecture check enforces it in the gate. [`CI_TOOLS.md`](CI_TOOLS.md#summary-by-role)
-and the Layer-2 guide of each port name the check. PHP segment spellings are
-shown; **each Layer-2 guide gives the per-language spelling** (case +
+and `language/<name>/CONVENTIONS.md` name the check. PHP segment spellings are
+shown; **`language/<name>/CONVENTIONS.md` gives the per-language spelling** (case +
 reserved-word handling + constructs a language lacks).
 
 ## The taxonomy
@@ -140,7 +140,7 @@ visibility in Java.
 In Go, the `New…` function takes the place of the constructor, and each other function
 that returns the type follows it. An embedded interface is the first line of the
 contract that extends it. A step of a service is a method of the steps contract, and it
-takes the place of a `protected` method ([`language/go/AGENTS.md`](../language/go/AGENTS.md#overridable-steps)). A
+takes the place of a `protected` method ([`language/go/CONVENTIONS.md`](../language/go/CONVENTIONS.md#overridable-steps)). A
 step of an entry point is `public`
 ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)). Each other exported method is
 `public` too, and each unexported method is `private`.

@@ -216,10 +216,24 @@ Configure the linter of the port to fail at each limit:
 | TypeScript | ESLint, `max-lines-per-function`                                   | ESLint, `complexity`                                    |
 | Kotlin     | detekt, `LongMethod`                                               | detekt, `CyclomaticComplexMethod`                       |
 
-Two linters cannot count only the lines of code. Ruff counts statements, so the limit in
-Python is 25 statements. `funlen` counts blank lines too, so Go is stricter. The other
-linters reach the limit with a setting of their own. "Limits on a method" in
-`language/<name>/AGENTS.md` gives the setting.
+Each of these tools needs care:
+
+- **PHP CodeSniffer** allows 20 lines by default. Set `maxLinesLength` to 25. It
+  reports complexity as a warning up to `absoluteComplexity`, and the gate hides
+  warnings. Set `complexity` and `absoluteComplexity` to 10.
+- **Checkstyle** allows 150 lines by default, and it counts the line of each brace.
+  Set `max` to 27. Set `countEmpty` to `false`, which leaves out each blank line, each
+  line comment and each block comment. Its `CyclomaticComplexity` allows 10 by
+  default.
+- **ESLint** counts the signature and the closing brace. Set `max` to 27, and
+  set `skipBlankLines` and `skipComments`. A signature on several lines makes the
+  check stricter. Set `complexity` to 10, because its default is 20.
+- **`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set
+  `ignore-comments`.
+- **Ruff** counts statements, not lines. Set `max-statements` to 25, and
+  `max-complexity` to 10.
+- **detekt** allows more by default. Set `allowedLines` to 25, and
+  `allowedComplexity` to 10.
 
 ---
 
@@ -237,11 +251,11 @@ linters reach the limit with a setting of their own. "Limits on a method" in
 These languages need more than another keyword:
 
 - **Go has no inheritance.** A base struct reaches its steps through a
-  [steps contract](../language/go/AGENTS.md#overridable-steps), because the receiver of a
+  [steps contract](../language/go/CONVENTIONS.md#overridable-steps), because the receiver of a
   base method is always the base.
 - **Java and Kotlin have no overridable static method** ([Static methods](#static-methods)).
 - **Python has no access modifier.** The number of leading underscores takes its place.
 - **A Kotlin class and its methods are closed** until each one says `open`.
 - **The access modifiers of TypeScript exist at compile time only.**
 
-"Overridable steps" in `language/<name>/AGENTS.md` has the detail and the examples.
+"Overridable steps" in `language/<name>/CONVENTIONS.md` has the detail and the examples.

@@ -9,45 +9,26 @@ any port; build from those.
 
 ## Read before you start
 
-| Before you                            | Read                                             |
-| ------------------------------------- | ------------------------------------------------ |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
-| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| Before you                                   | Read                                             |
+| -------------------------------------------- | ------------------------------------------------ |
+| add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
+| write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from the **`project-template-java`** repo — the
-  source of truth for repo/file/class structure (canonical rule: §3.9).
-- **Package root:** `io.valkyrja` (the `sindri` build tool uses `io.sindri`).
-  Components map to `io.valkyrja.<component>` (`container`, `http`, `cli`,
-  `grpc`, `event`, `application`, `throwable`, …), with sub-packages by
-  concern: `.contract` (interfaces), `.manager`/`.dispatcher`/… (impls),
-  `.provider`, `.data`, `.attribute`.
-- **Source:** `src/main/java/io/valkyrja/<component>/…`. Contracts named
-  `*Contract`; the concrete implementation takes the bare name (`Router`,
-  `Container`).
-- **Java version:** the minimum that
-  [`VERSION_SUPPORT.md`](../../convention/VERSION_SUPPORT.md) gives for the version
-  line. The port uses the virtual threads of Project Loom for concurrency.
-- **Source files:** every file starts with the license header, and the encoding is
-  UTF-8.
-- **Nullness:** JSpecify `@Nullable` marks each type that can be null. An
-  unannotated type is non-null, and NullAway enforces it.
-- **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
-- **Style:** mark each override `@Override`.
-- **Records:** the registration data of a component (`ContainerData`, `EventData`,
-  `HttpRoutingData`) and the application configs are **records**. A compact
-  constructor copies each collection, so a caller cannot change the record later. A
-  route, a parameter and a listener are open classes instead. An application can
-  extend them, and Java does not let a class extend a record.
-- **Bindings:** a binding takes a
-  `BiFunction<ContainerContract, Map<String, Object>, T>` factory. The factory
-  receives the container and the arguments of the caller. A provider's `publishers()`
-  maps each `.class` token to a `Consumer<ContainerContract>` method reference, and
-  that callback runs on the first resolution. Neither form uses reflection.
+- **New repositories:** scaffold each one from `project-template-java`, the source of truth for the
+  structure.
+- **Package root:** `io.valkyrja.<component>`, in `src/main/java/`. `sindri` uses `io.sindri`.
+- **Source files:** UTF-8, with the license header.
+- **Nullness:** `@Nullable` of JSpecify marks a type that can be null. NullAway enforces it.
+- **Overrides:** `@Override`.
+- **Records:** the registration data and the configs are records, and their constructor copies each
+  collection. A route, a parameter and a listener are open classes.
+- **Bindings:** a factory takes the container and the arguments of the caller. Never use reflection.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
 
@@ -71,77 +52,27 @@ Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+The in-place form is for a mutable object only, so use the `get` form for a `String`, a number and a
+`boolean`. A `with` method returns the type of its contract.
 
-- **The in-place form is for a mutable object only.** Java passes the reference by value, and a `String`, a number and a
-  `boolean` cannot change. Use the `get` form for them:
-
-  ```java
-  // Wrong — the caller's string does not change.
-  void parsePath(String path);
-
-  // Right
-  String getParsedPath(String path);
-  ```
-
-- **A `with` method returns the type of its contract.** Java has no type for "the class of this object". A more specific
-  contract declares the method again with its own type, because Java permits an override to return a subtype.
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
 
 ### Overridable steps
 
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+A step is a `protected` instance method, and never a static one. A static method in a subclass only
+hides the method of the base, so the base never calls it.
 
-A static method in a subclass hides the static method of the base. A call inside
-the base class still runs the method of the base. So a step that an application
-replaces is never a static method. Mark each override `@Override`, because the
-compiler then rejects a static method that only hides.
-
-```java
-// Wrong — OrdersNotifier.getText() hides this method, and send() never calls it.
-protected static String getText(String message)
-```
-
-```java
-// Right — an instance method, so the call reaches the override.
-protected String getText(String message)
-```
-
-The steps of an entry point follow the same rule:
-
-```java
-// Right — run() is an instance method, so it reaches each step of OrdersApp.
-new OrdersApp().run(new Config());
-```
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is enforced by
-**ArchUnit** (the PHPArkitect analog, run in the `archunit` CI build). Segments
-are **lowercase** packages: `contract`, `provider`, `factory`, `constant`,
-`exception`, `throwable`, `type`, `model`, `entity`, `security`, `command`,
-`attribute`.
+ArchUnit enforces the taxonomy. Segments are lowercase packages. `abstract` and `enum` are keywords, so the
+segments are `abstract_` and `enum_`. Java has no `trait` segment, and a contract never declares a
+`default` method. An attribute is an annotation in the `attribute` package.
 
-Java nuances:
-
-- **Reserved words → trailing underscore.** `abstract` and `enum` are Java
-  keywords and cannot be package names — use **`abstract_`** and **`enum_`** for
-  those segments. The `STRUCTURE.md` _name_ rules still hold (an abstract
-  class's name must not contain `Abstract`; an enum's must not contain `Enum`).
-- **No traits.** Java has no trait construct, so there is no `trait` segment —
-  share behavior via abstract classes. A contract never declares a `default`
-  method ([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)).
-- **Attributes → annotations.** The attribute marker is a Java annotation
-  (`@interface`). An annotation type lives in the `attribute` package.
-- **A route attribute's handler element is the class and the method name**
-  ([`ATTRIBUTES.md`](../../convention/ATTRIBUTES.md)). An annotation element
-  takes a constant only, so it holds no callable. The element is named for the
-  route's field, and it is typed as the convenience annotation. It defaults to
-  that annotation with an empty method name and `Void.class`, because an element
-  is optional only where it carries a default.
-- Name suffixes are identical to `STRUCTURE.md` (`*Contract`, `*ServiceProvider`,
-  `*Exception`, `*Factory`, …).
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 
@@ -204,15 +135,6 @@ checking them.
 - **Checkstyle** has the limits on a method: `MethodLength` and `CyclomaticComplexity`.
 - **OpenRewrite** is the equivalent of Rector. It applies a recipe for an upgrade of the Java version or of a library.
 - **PIT** changes the class files, and not the source.
-
-### Limits on a method
-
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
-
-**Checkstyle** allows 150 lines by default, and it counts the line of each brace.
-Set `max` to 27. Set `countEmpty` to `false`, which leaves out each blank line, each
-line comment and each block comment. Its `CyclomaticComplexity` allows 10 by
-default.
 
 ### CI gate (run before done)
 
