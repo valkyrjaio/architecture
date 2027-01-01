@@ -341,9 +341,10 @@ order matters.
 value.** A JSON body is a tree, so parsed JSON keeps the nesting, and its `get`
 returns a nested collection for an object or an array.
 
-A JSON request parses its body when the `Content-Type` header names `application/json`.
-It throws `HttpRequestInvalidJsonBodyException` for a body that it cannot parse into a
-collection. It does not parse an empty body, or a body with another content type.
+A JSON request parses its body when the `Content-Type` header names `application/json`,
+in any case. It throws `HttpRequestInvalidJsonBodyException` for a body that it cannot
+parse into a collection. It does not parse an empty body, or a body with another content
+type.
 
 | Body                                              | Message                                       |
 | ------------------------------------------------- | --------------------------------------------- |
