@@ -245,7 +245,7 @@ class UserServiceProvider implements ServiceProviderContract
 
 ## HttpRouteProviderContract
 
-HTTP route provider. Two sources: annotated controller classes (scanned for `#[Handler]`) and explicit route object
+HTTP route provider. The sources: annotated controller classes (scanned for `#[Handler]`) and explicit route object
 definitions.
 
 ```php

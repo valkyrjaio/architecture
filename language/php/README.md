@@ -17,7 +17,7 @@ component's own document before you act on a rule below.
 Every exception and throwable across every component must follow the convention:
 
 - Root → the interface `ThrowableContract`, with no framework prefix. Every throwable of the framework carries it, the
-  two bases included, so one `catch (ThrowableContract $e)` catches them all
+  the bases included, so one `catch (ThrowableContract $e)` catches them all
 - Component contract → `<Component>Throwable` (e.g. `ContainerThrowable`), which extends `ThrowableContract`
 - Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`)
 - Component → `ComponentName*` (e.g. `ContainerRuntimeException`, `HttpRuntimeException`)

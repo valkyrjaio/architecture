@@ -231,7 +231,7 @@ count. Importing the function with `use function` resolves it at compile time an
 the phantom disappears. The rules of `valkyrja/ci-phpcsfixer` do this, through
 `native_function_invocation` and `global_namespace_import`.
 
-Three categories are genuinely unreachable, and each is handled rather than
+Some categories are genuinely unreachable, and each is handled rather than
 excused:
 
 - **An exhaustive `match` over an enum with no `default`.** PHP compiles in an
