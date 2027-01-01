@@ -344,7 +344,7 @@ and it leaves out each field that keeps its default.
 - **The path, the name and the handler are required.** The compiler does not report a missing field. The route collection
   must therefore return an error when one of the three is missing. Sindri reads the literal and does not run the
   collection, so Sindri must check the three fields itself, and must stop when one is missing.
-- **The zero value of each field must mean the default.** A `bool` that is left out is `false`. A field whose default is
+- **The zero value of each optional field must mean the default.** A `bool` that is left out is `false`. A field whose default is
   true therefore states the opposite, and the getter keeps the name and the value that the contract gives.
 - **Each struct declares every field itself.** A literal cannot name a field that an embedded struct promotes. So
   `data.DynamicRoute` does not embed `data.Route`, and a dynamic route has the same flat form.
