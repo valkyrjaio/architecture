@@ -1,11 +1,10 @@
 # Routing decorators — design rationale (TypeScript, and what it means for Python)
 
 Why Valkyrja's TypeScript routing decorators look the way they do, which
-alternatives were tried and rejected, and which parts of this carry over to the
-future Python port.
+alternatives were tried and rejected, and which parts of this carry over to
+Python.
 
-This is the **design record**. For the implementation task list see
-[`DECORATORS_IMPLEMENTATION.md`](DECORATORS_IMPLEMENTATION.md).
+This is the **design record**.
 
 ---
 
@@ -44,7 +43,7 @@ binding that has not finished initializing.
 | Observation                                                                                 | Result                                                                                                                     |
 | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Decorator syntax under `node --experimental-strip-types` / `--experimental-transform-types` | ❌ `SyntaxError` — Node strips types but does not lower decorators                                                         |
-| Decorator syntax under the repos' Vitest 4 (Rolldown/oxc)                                   | ❌ `SyntaxError`                                                                                                           |
+| Decorator syntax under Vitest (Rolldown/oxc)                                                | ❌ `SyntaxError`                                                                                                           |
 | Decorator syntax under `tsx` / esbuild                                                      | ✅ executes                                                                                                                |
 | Stage-3 `context.metadata` → `Class[Symbol.metadata]`                                       | ✅ round-trips (this is the NestJS mechanism)                                                                              |
 | `tsc` output for a decorated class                                                          | **Lowered to `__esDecorate(...)` calls — NOT stripped.** Production runs them too                                          |
@@ -85,9 +84,8 @@ only on access. `() => HomeController` is JavaScript's native inert class
 reference — the true analogue of PHP's `::class`.
 
 - Works for cross-class references **and** self-reference, in any module order.
-- Revives CLI `helpText`, which had to be dropped as `[TestCommand, 'help']`
-  (a class cannot name itself while defining) and works as
-  `[() => TestCommand, 'help']`.
+- Covers CLI `helpText`: a class cannot name itself while defining, so
+  `[TestCommand, 'help']` fails and `[() => TestCommand, 'help']` works.
 - Handlers stay **on the route provider**; routes stay **on the controller
   action**; controller signatures stay clean; **no extra class**.
 - Sindri unwraps the arrow body to the identifier, so generated output is
@@ -125,9 +123,7 @@ export type HttpHandlerReference<T> = [() => T, HttpHandlerKeys<T> & string];
 `T` is inferred from the thunk's return type; `HttpHandlerKeys<T>` narrows the
 second element to only those keys whose value matches the handler signature. A
 misspelled method **and** a correctly-named method with the wrong signature both
-become compile errors — neither was caught by the previous
-`[new (...args: unknown[]) => unknown, string]`, which erased statics and
-accepted any `string`.
+become compile errors.
 
 > Keep a comment at both sites recording which fix does what. A future reader who
 > assumes the thunk is load-bearing for _typing_ may "simplify" it away and
@@ -182,10 +178,7 @@ they keep the plain `::class` / `.class` form.
 
 ## 7. Related finding
 
-The decorator path was the first consumer of `Processor`-computed route regexes
-(imperative routes hand-supply their own and skip the computation). It exposed a
-latent PHP-ism: `Regex.START`/`END` were `'/^'` and `'$/'`, i.e. PHP-style
-delimiters, which JavaScript's `RegExp` constructor treats as **literal
-characters** — so a computed dynamic-route regex could never match. Corrected to
-bare anchors `'^'` / `'$'`. Ports carrying regex constants over from PHP should
-check the same thing.
+PHP writes `Regex.START`/`END` as `'/^'` and `'$/'`. JavaScript's `RegExp`
+constructor treats those delimiters as **literal characters**, so a regex that
+carries them never matches. Use the bare anchors `'^'` / `'$'`. Ports carrying
+regex constants over from PHP should check the same thing.
