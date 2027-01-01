@@ -586,14 +586,15 @@ change its store:
 
 ## Writing changes, not whole records
 
-`update` writes the properties that changed since the read, and it matches the
-record on the identifier field. It also writes each property that an earlier write
-of the same record changed. `asStorableChangedArray` is the form it writes.
+`update` writes the properties that changed since the read or the `create`, and it
+matches the record on the identifier field. It also writes each property that an
+earlier write of the same record changed. `asStorableChangedArray` is the form it
+writes.
 
 The base entity that a port ships keeps track of those properties. An entity that
 implements the contract alone must return them too. One way is to record each stored
 property when an assignment gives it a different value. The entity then returns every
-property recorded since the read.
+property recorded since the read or the `create`.
 
 ```text
 post = posts.find(1)
@@ -608,10 +609,9 @@ the read and the write. Writing the changed properties alone does not. That is
 the difference between two processes that edit one record safely, and one process
 that silently undoes the other.
 
-That holds for the first `update` after a read. Every later `update` of the same
-record also writes the properties that the earlier ones changed. A `create` is the
-exception. The port decides whether a later `update` writes the properties of that
-`create` again. Read the record again when another process can change it.
+That holds for the first `update` after a read or a `create`. Every later `update` of
+the same record also writes the properties that the earlier ones changed. Read the
+record again when another process can change it.
 
 To put an earlier value back, set the property and call `update` again:
 
