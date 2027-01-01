@@ -230,7 +230,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts                     |
 | [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming                       |
 | [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration                          |
-| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys and closures, per language                      |
+| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys and factories, per language                     |
 | [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split                            |
 | [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                                   |
 | [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, the build tool, and its output                     |

@@ -38,8 +38,8 @@ This guide gives most rules in a short form. The documents have the full rules, 
 any work, take these steps:**
 
 1. Open [Read before you start](README.md#read-before-you-start) in the `README.md` of this repository.
-2. Find the row for your work, and read the documents that it names. When the work matches more than one row, read the
-   documents of each.
+2. Find the row for your work, and read the documents that it names. The path of each one is at the end of that file.
+   When the work matches more than one row, read the documents of each.
 3. Open the guide of the language, `language/<name>/AGENTS.md`, and do the same with its table.
 
 When you start or extend a port, read the documents in
