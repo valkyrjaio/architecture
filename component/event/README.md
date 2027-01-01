@@ -165,14 +165,15 @@ language has no marker returns an empty list from it.
 
 ### Adding and removing at run time
 
-| Method                    | Does                                 |
-| ------------------------- | ------------------------------------ |
-| `addListener`             | adds one                             |
-| `removeListener`          | removes one                          |
-| `removeListenerById`      | removes one by its name              |
-| `hasListener`             | answers whether one is registered    |
-| `setListenersForEvent`    | replaces every listener for an event |
-| `removeListenersForEvent` | removes every listener for an event  |
+| Method                    | Does                                           |
+| ------------------------- | ---------------------------------------------- |
+| `addListener`             | adds one                                       |
+| `removeListener`          | removes one                                    |
+| `removeListenerById`      | removes one by its name                        |
+| `hasListener`             | answers whether one is registered              |
+| `hasListenerById`         | answers whether one is registered, by its name |
+| `setListenersForEvent`    | replaces every listener for an event           |
+| `removeListenersForEvent` | removes every listener for an event            |
 
 ```text
 collection = container.getSingleton(ListenerCollectionContract)
@@ -182,9 +183,9 @@ collection.addListener(
 )
 ```
 
-**Every reading and writing method has a by-id form.** A caller holding the event
-object uses the object form; a caller holding only its id uses the id form. The
-two reach the same listeners.
+**Every method that takes an event has a by-id form.** A caller holding the event
+object uses the object form; a caller holding only its id uses the id form. Both
+forms reach the same listeners.
 
 | By object                 | By id                         |
 | ------------------------- | ----------------------------- |

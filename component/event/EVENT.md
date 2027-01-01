@@ -79,19 +79,19 @@ event, and the dispatcher reads it. A port stores declarations rather than
 closures, so the build tool writes them into `Data/EventData` and a cached run
 reads them back.
 
-**Two event contracts, each optional.** An event implements
-`ArgumentsCapableEventContract` where it carries arguments its listeners take,
-and `DispatchCollectableEventContract` where the caller wants what the listeners
-returned. An event that implements neither is a plain event.
+**An event opts into a behavior through a contract, and each of these contracts is
+optional.** An event implements `ArgumentsCapableEventContract` where it carries
+arguments its listeners take, and `DispatchCollectableEventContract` where the caller
+wants what the listeners returned. An event that implements neither is a plain event.
 
 ### Order
 
-| In                          | The order is                                                |
-| --------------------------- | ----------------------------------------------------------- |
-| the dispatcher's operations | dispatch, then the forms that narrow what is dispatched     |
-| the collection's operations | add, then ask, then remove                                  |
-| the event contracts         | arguments, then collectable                                 |
-| the throwables              | the contract, the two bases, then the concrete ones by name |
+| In                          | The order is                                            |
+| --------------------------- | ------------------------------------------------------- |
+| the dispatcher's operations | dispatch, then the forms that narrow what is dispatched |
+| the collection's operations | add, then ask, then remove                              |
+| the event contracts         | arguments, then collectable                             |
+| the throwables              | the contract, the bases, then the concrete ones by name |
 
 ---
 
@@ -219,7 +219,7 @@ a claim that the id is a registered binding.
 
 ## What a listener is
 
-A listener is a data object, not a class to subclass. It holds three things, and
+A listener is a data object, not a class to subclass. It holds these things, and
 each one has a reader and a `with` form that returns a copy:
 
 - the **event id** it listens for
@@ -240,12 +240,13 @@ it dispatches. The function is not memoized — each read runs it again. The rou
 collections in [`HTTP.md`](../http/HTTP.md) and the other protocols hold their routes the
 same way, for the same reason.
 
-The collection is addressable two ways for every operation: by the listener or
-the event itself, and by its id. So each read and write appears twice, once bare
-and once with an `ById` suffix.
+An operation has two forms when it asks after, replaces or removes listeners, or reads
+the listeners of an event. The bare form takes the listener or the event itself. The
+form with a `ById` suffix takes the name of the listener or the id of the event. An add
+takes the listener, which holds both.
 
-It answers whether a listener is registered, adds and removes one, reports every
-listener for an event, replaces the whole set for an event, and exports and
+The collection answers whether a listener is registered, adds and removes one, reports
+every listener for an event, replaces the whole set for an event, and exports and
 imports its own data for the cache.
 
 A listener may be added and removed at run time. The collection is not frozen
@@ -274,7 +275,7 @@ for this uses the standard one rather than declaring its own.
 
 A **listener provider** declares its listeners, the same way a service provider
 declares its bindings ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). It declares
-them two ways, and a port supports both:
+them in these ways, and a port supports each way:
 
 - a literal list of listeners, which the build tool reads statically
 - a list of classes to scan, for a port whose language declares a listener on the
