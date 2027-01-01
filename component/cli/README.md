@@ -678,6 +678,7 @@ myapp list -n=user             // the commands whose name starts with `user`
 myapp help --command=list      // the help page for one command
 myapp list --help              // the same page
 myapp version                  // the version
+myapp version --short          // the version number only
 myapp list:bash myapp          // the command names, for shell completion
 ```
 
@@ -704,6 +705,10 @@ A global option works on every command.
 The first two rewrite the invocation. An input that carries `--help` becomes a
 `help` invocation for the command that was named, so the help page and the
 `help` command print the same thing. The other three set the run's flags.
+
+Warning: an option of your own command must not take a short name from this table.
+One letter means the same thing on every command, so `-s` is always `--silent`. A short
+name is case-sensitive, so `-n` is free and `-N` is not.
 
 Another component ships commands of its own through the same route-provider
 contract.
