@@ -6,9 +6,10 @@ TypeScript provider contracts differ from PHP/Java in several important ways:
 
 - Decorators are supported for routing, alongside explicit registration
 - `new X()` used in array literals — `NewExpression` nodes carry the class name directly
-- Instance methods throughout — the framework receives provider instances and calls methods directly
-- Publisher methods have no annotation — build tool reads method bodies directly from AST
-- TypeScript compiler API resolves module paths via `tsconfig.json`
+- The methods of a provider contract are instance methods. The framework calls them on the provider instances
+- Each publisher and each handler is a static method, because the generated cache calls them on the class
+- Publisher methods have no annotation. The build tool reads the `publishers()` map from AST, and never a method body
+- The build tool resolves each import with NodeNext module resolution, and does not read `tsconfig.json`
 - All methods return simple array/object literals — no conditional logic
 
 ### TypeScript Works Without Cache
@@ -19,33 +20,30 @@ that implement Http's `ComponentProviderContract`. TypeScript has no interface a
 the protocol getter:
 
 ```typescript
-import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
-import type {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrja/http/application/provider/contract'
-
-// a component provider implements Http's contract when it declares the getter
-function isHttpComponentProvider(
-    component: ComponentProviderContract,
-): component is HttpComponentProviderContract {
-    return 'getHttpProviders' in component
-}
+import type {ComponentProviderContract} from '@valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts'
+// a value import, because the guard beside the contract exists at run time
+import {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrjaio/valkyrja/Http/Application/Provider/Contract/ComponentProviderContract.ts'
 
 // framework bootstrap — direct method calls, no cache needed
 for (const component of componentProviders) {
     for (const provider of component.getContainerProviders(app)) { // already an instance ✅
-        for (const [key, callback] of Object.entries(provider.publishers())) {
-            container.bind(key, callback) // direct call ✅
-        }
+        container.register(provider) // keeps each publisher until its key resolves ✅
     }
-    if (!isHttpComponentProvider(component)) {
+    // a component provider implements Http's contract when it declares the getter
+    if (!HttpComponentProviderContract.instanceOf(component)) {
         continue // the component serves no HTTP routes
     }
     for (const provider of component.getHttpProviders(app)) { // already an instance ✅
         for (const route of provider.getRoutes()) { // direct method call ✅
-            router.register(route)
+            collection.add(processor.route(route))
         }
     }
 }
 ```
+
+A publisher is not a factory, so the container never binds a publisher as one. A publisher takes the container, and
+registers its service there. `container.register()` therefore keeps the publisher, and calls the publisher when
+something first resolves the key.
 
 Cache is a cold-start optimization, not a correctness requirement.
 
@@ -61,11 +59,15 @@ TypeScript has full generic type support for all return types:
 | `getEventProviders()`     | `ListenerProviderContract[]`                     | Provider instances returned directly                  |
 | `getCliProviders()`       | `CliRouteProviderContract[]`                     | Provider instances returned directly                  |
 | `getHttpProviders()`      | `HttpRouteProviderContract[]`                    | Provider instances returned directly                  |
-| `getControllerClasses()`  | `Array<new (...args: unknown[]) => unknown>`     | Controller classes to scan for routing decorators     |
-| `getListenerClasses()`    | `Array<new (...args: unknown[]) => unknown>`     | Listener classes to scan for listener decorators      |
+| `getControllerClasses()`  | `Array<new (...args: never[]) => unknown>`       | Controller classes to scan for routing decorators     |
+| `getListenerClasses()`    | `Array<new (...args: never[]) => unknown>`       | Listener classes to scan for listener decorators      |
 | `getRoutes()`             | `RouteContract[]`                                | Concrete route data objects — fully typed             |
 | `getListeners()`          | `ListenerContract[]`                             | Concrete listener data objects — fully typed          |
 | `publishers()`            | `Record<string, (c: ContainerContract) => void>` | Maps binding key string to publisher method reference |
+
+The argument type of a listed class is `never[]`, and not `unknown[]`. With `unknown[]`, the compiler rejects a class
+whose constructor declares its own parameter types, and a controller usually has such a constructor. The type `never[]`
+accepts every public constructor.
 
 `getRoutes()` and `getListeners()` are fully typed as `RouteContract[]` and `ListenerContract[]` — the TypeScript
 compiler validates that all returned objects implement the correct contract at compile time.
@@ -79,10 +81,10 @@ from AST via TypeScript compiler API — must be simple array literals with no c
 be a `new X()` expression — Sindri reads `NewExpression.expression` to extract the provider class name.
 
 ```typescript
-// package: @valkyrja/application/provider/contract
-import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {ServiceProviderContract} from '@valkyrja/container/provider/contract'
-import type {ListenerProviderContract} from '@valkyrja/event/provider/contract'
+// @valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts
+import type {ApplicationContract} from '@valkyrjaio/valkyrja/Application/Kernel/Contract/ApplicationContract.ts'
+import type {ServiceProviderContract} from '@valkyrjaio/valkyrja/Container/Provider/Contract/ServiceProviderContract.ts'
+import type {ListenerProviderContract} from '@valkyrjaio/valkyrja/Event/Provider/Contract/ListenerProviderContract.ts'
 
 /**
  * Defines what a component provider must implement.
@@ -99,15 +101,15 @@ export interface ComponentProviderContract {
 }
 ```
 
-Each protocol has its own contract in its `application/provider/contract` module, under the same name. The protocol
+Each protocol has its own contract in its `Application/Provider/Contract` directory, under the same name. The protocol
 contract extends the shared `ComponentProviderContract`, which an import alias qualifies, and adds one getter. The Cli,
 Grpc and Queue contracts have the same shape as the HTTP contract:
 
 ```typescript
-// package: @valkyrja/http/application/provider/contract
-import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {ComponentProviderContract as ParentComponentProviderContract} from '@valkyrja/application/provider/contract'
-import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
+// @valkyrjaio/valkyrja/Http/Application/Provider/Contract/ComponentProviderContract.ts
+import type {ApplicationContract} from '@valkyrjaio/valkyrja/Application/Kernel/Contract/ApplicationContract.ts'
+import type {ComponentProviderContract as ParentComponentProviderContract} from '@valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts'
+import type {HttpRouteProviderContract} from '@valkyrjaio/valkyrja/Http/Routing/Provider/Contract/HttpRouteProviderContract.ts'
 
 export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
@@ -117,42 +119,47 @@ export interface ComponentProviderContract extends ParentComponentProviderContra
 A component implements only the protocol contracts for which it returns routes. A component with no routes implements
 `ComponentProviderContract` alone.
 
-### HttpComponentProvider Implementation
+### UserComponentProvider Implementation
 
 ```typescript
-import type {ApplicationContract} from '@valkyrja/application/kernel/contract'
-import type {ComponentProviderContract} from '@valkyrja/application/provider/contract'
-import type {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrja/http/application/provider/contract'
-import {HttpContainerProvider} from './HttpContainerProvider'
-import {HttpMiddlewareProvider} from './HttpMiddlewareProvider'
-import {HttpEventProvider} from './HttpEventProvider'
-import {HttpRouteProvider} from './HttpRouteProvider'
+import type {ApplicationContract} from '@valkyrjaio/valkyrja/Application/Kernel/Contract/ApplicationContract.ts'
+import type {ComponentProviderContract} from '@valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts'
+import type {ServiceProviderContract} from '@valkyrjaio/valkyrja/Container/Provider/Contract/ServiceProviderContract.ts'
+import type {ListenerProviderContract} from '@valkyrjaio/valkyrja/Event/Provider/Contract/ListenerProviderContract.ts'
+import type {ComponentProviderContract as HttpComponentProviderContract} from '@valkyrjaio/valkyrja/Http/Application/Provider/Contract/ComponentProviderContract.ts'
+import type {HttpRouteProviderContract} from '@valkyrjaio/valkyrja/Http/Routing/Provider/Contract/HttpRouteProviderContract.ts'
+import {ContainerComponentProvider} from '@valkyrjaio/valkyrja/Container/Provider/ContainerComponentProvider.ts'
+import {EventComponentProvider} from '@valkyrjaio/valkyrja/Event/Provider/EventComponentProvider.ts'
+import {UserServiceProvider} from './UserServiceProvider.ts'
+import {UserMiddlewareServiceProvider} from './UserMiddlewareServiceProvider.ts'
+import {UserListenerProvider} from './UserListenerProvider.ts'
+import {UserHttpRouteProvider} from './UserHttpRouteProvider.ts'
 
-export class HttpComponentProvider implements HttpComponentProviderContract {
+export class UserComponentProvider implements HttpComponentProviderContract {
 
     getComponentProviders(app: ApplicationContract): ComponentProviderContract[] {
         return [
-            new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),       // HTTP depends on Event
+            new ContainerComponentProvider(),  // User depends on Container
+            new EventComponentProvider(),       // User depends on Event
         ]
     }
 
     getContainerProviders(app: ApplicationContract): ServiceProviderContract[] {
         return [
-            new HttpContainerProvider(),
-            new HttpMiddlewareProvider(),
+            new UserServiceProvider(),
+            new UserMiddlewareServiceProvider(),
         ]
     }
 
     getEventProviders(app: ApplicationContract): ListenerProviderContract[] {
         return [
-            new HttpEventProvider(),
+            new UserListenerProvider(),
         ]
     }
 
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[] {
         return [
-            new HttpRouteProvider(),
+            new UserHttpRouteProvider(),
         ]
     }
 }
@@ -163,26 +170,27 @@ export class HttpComponentProvider implements HttpComponentProviderContract {
 ## ServiceProviderContract
 
 Container bindings provider. `publishers()` returns a map of binding key string constant to publisher method reference.
-The build tool reads the map from AST via the TypeScript compiler API, resolves each method reference, and reads that
-method body directly — no annotation needed.
+The build tool reads the map from AST via the TypeScript compiler API, and resolves each key to its string. The tool
+then writes each method reference into the generated file as a call on the class. A publisher needs no annotation,
+because the map names the publisher. The tool never reads the body of a publisher.
 
 ```typescript
-// package: @valkyrja/container/provider/contract
-import type {ContainerContract} from '@valkyrja/container/manager/contract'
+// @valkyrjaio/valkyrja/Container/Provider/Contract/ServiceProviderContract.ts
+import type {ContainerContract} from '@valkyrjaio/valkyrja/Container/Manager/Contract/ContainerContract.ts'
 
 /**
  * Defines what a container service provider must implement.
  *
  * publishers() returns a map of binding key to publisher method reference.
  * The map must be a simple object literal — no conditional logic permitted.
- * Each value must be a method reference on the same class.
+ * Each value must be a static method reference on the same class.
  *
  * The build tool reads the publishers map from AST via the TypeScript
- * compiler API, resolves each method reference to its source location,
- * and reads that method body for cache generation.
+ * compiler API, and writes each method reference into the generated file
+ * as a call on the class. The generated file has no provider instance.
  *
- * No annotation is needed on publisher methods — the method body is
- * read directly from AST.
+ * No annotation is needed on publisher methods, because the map names them.
+ * The build tool never reads a method body.
  *
  * Note: TypeScript has no ::class equivalent — string constants are used
  * for all binding keys. See ContainerServiceId files per component.
@@ -190,12 +198,15 @@ import type {ContainerContract} from '@valkyrja/container/manager/contract'
  * @example
  * publishers(): Record<string, (c: ContainerContract) => void> {
  *     return {
- *         [UserRepositoryClass]: this.publishUserRepository,
+ *         [AppServiceId.UserRepositoryContract]: UserServiceProvider.publishUserRepository,
  *     }
  * }
  *
- * publishUserRepository(c: ContainerContract): void {
- *     c.setSingleton(UserRepositoryClass, new UserRepository(c.getSingleton(DatabaseClass)))
+ * static publishUserRepository(this: void, c: ContainerContract): void {
+ *     c.setSingleton(
+ *         AppServiceId.UserRepositoryContract,
+ *         new UserRepository(c.getSingleton(AppServiceId.DatabaseContract))
+ *     )
  * }
  */
 export interface ServiceProviderContract {
@@ -204,36 +215,35 @@ export interface ServiceProviderContract {
      * Must return a simple object literal — no conditional logic permitted.
      * Each value must be a static method reference on the same class.
      */
-    publishers(): Readonly<Record<string, (c: ContainerContract) => void>>
+    publishers(): Record<string, (c: ContainerContract) => void>
 }
 ```
 
 ### UserServiceProvider Implementation
 
 ```typescript
-import type {ContainerContract} from '@valkyrja/container/manager/contract'
-import type {ServiceProviderContract} from '@valkyrja/container/provider/contract'
-import {UserRepository} from '../repositories/UserRepository'
-import {UserRepositoryClass} from '../repositories/contract/UserRepositoryConstants'
-import {DatabaseClass} from '../services/contract/DatabaseConstants'
+import type {ContainerContract} from '@valkyrjaio/valkyrja/Container/Manager/Contract/ContainerContract.ts'
+import type {ServiceProviderContract} from '@valkyrjaio/valkyrja/Container/Provider/Contract/ServiceProviderContract.ts'
+import {UserRepository} from '../Repository/UserRepository.ts'
+import {AppServiceId} from '../Constant/AppServiceId.ts'
+import type {DatabaseContract} from '../Service/Contract/DatabaseContract.ts'
 
 export class UserServiceProvider implements ServiceProviderContract {
 
     /**
-     * Build tool reads this map from AST via the TypeScript compiler API,
-     * resolves each method reference to its source location,
-     * then reads each method body for cache generation.
+     * The build tool reads this map from AST via the TypeScript compiler API,
+     * then writes each method reference into the generated file.
      */
-    publishers(): Readonly<Record<string, (c: ContainerContract) => void>> {
+    publishers(): Record<string, (c: ContainerContract) => void> {
         return {
-            [UserRepositoryClass]: this.publishUserRepository,
+            [AppServiceId.UserRepositoryContract]: UserServiceProvider.publishUserRepository,
         }
     }
 
-    publishUserRepository(c: ContainerContract): void {
+    static publishUserRepository(this: void, c: ContainerContract): void {
         c.setSingleton(
-            UserRepositoryClass,
-            new UserRepository(c.make<DatabaseContract>(DatabaseClass))
+            AppServiceId.UserRepositoryContract,
+            new UserRepository(c.getSingleton<DatabaseContract>(AppServiceId.DatabaseContract))
         )
     }
 }
@@ -248,8 +258,8 @@ Routes are complete data structures — they cannot be expressed as a publisher-
 router requires.
 
 ```typescript
-// package: @valkyrja/http/routing/provider/contract
-import type {RouteContract} from '@valkyrja/http/routing/data/contract'
+// @valkyrjaio/valkyrja/Http/Routing/Provider/Contract/HttpRouteProviderContract.ts
+import type {RouteContract} from '@valkyrjaio/valkyrja/Http/Routing/Data/Contract/RouteContract.ts'
 
 /**
  * Defines what an HTTP route provider must implement.
@@ -259,7 +269,7 @@ export interface HttpRouteProviderContract {
      * Get the controller classes to scan for routing decorators.
      * Must return a simple array literal — no conditional logic permitted.
      */
-    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
+    getControllerClasses(): Array<new (...args: never[]) => unknown>
 
     /**
      * Get a list of explicit HTTP route definitions.
@@ -277,44 +287,45 @@ export interface HttpRouteProviderContract {
 ### UserHttpRouteProvider Implementation
 
 ```typescript
-import type {RouteContract} from '@valkyrja/http/routing/data/contract'
-import type {HttpRouteProviderContract} from '@valkyrja/http/routing/provider/contract'
-import {HttpRoute} from '@valkyrja/http/routing/data'
-import type {ContainerContract} from '@valkyrja/container/manager/contract'
-import {UserControllerClass} from '../controllers/contract/UserControllerConstants'
-import {OrderControllerClass} from '../controllers/contract/OrderControllerConstants'
-import type {UserController} from '../controllers/UserController'
-import type {OrderController} from '../controllers/OrderController'
+import {RequestMethod} from '@valkyrjaio/valkyrja/Http/Message/Enum/RequestMethod.ts'
+import {Route} from '@valkyrjaio/valkyrja/Http/Routing/Data/Route.ts'
+import type {ContainerContract} from '@valkyrjaio/valkyrja/Container/Manager/Contract/ContainerContract.ts'
+import type {ResponseContract} from '@valkyrjaio/valkyrja/Http/Message/Response/Contract/ResponseContract.ts'
+import type {RouteContract} from '@valkyrjaio/valkyrja/Http/Routing/Data/Contract/RouteContract.ts'
+import type {HttpRouteProviderContract} from '@valkyrjaio/valkyrja/Http/Routing/Provider/Contract/HttpRouteProviderContract.ts'
+import {AppHttpServiceId} from '../Constant/AppHttpServiceId.ts'
+import type {UserController} from '../Controller/UserController.ts'
+import type {OrderController} from '../Controller/OrderController.ts'
 
 export class UserHttpRouteProvider implements HttpRouteProviderContract {
 
-    getControllerClasses(): Array<new (...args: unknown[]) => unknown> {
+    getControllerClasses(): Array<new (...args: never[]) => unknown> {
         return []
     }
 
     /**
-     * Handler is a method reference on this same class.
-     * Sindri reads handler method bodies from this file only.
+     * Each handler is a static method reference on this same class.
+     * Sindri copies each route expression into the generated file.
      */
     getRoutes(): RouteContract[] {
         return [
-            HttpRoute.get('/users', this.indexUsers.bind(this)),
-            HttpRoute.post('/users', this.storeUser.bind(this)),
-            HttpRoute.get('/orders', this.indexOrders.bind(this)),
+            new Route('/users', 'users.index', UserHttpRouteProvider.indexUsersHandler, [RequestMethod.GET]),
+            new Route('/users', 'users.store', UserHttpRouteProvider.storeUserHandler, [RequestMethod.POST]),
+            new Route('/orders', 'orders.index', UserHttpRouteProvider.indexOrdersHandler, [RequestMethod.GET]),
         ]
     }
 
-    /** Handler methods live on the same class — all imports self-contained. */
-    indexUsers(c: ContainerContract, route: RouteContract): ResponseContract {
-        return (c.getSingleton(UserControllerClass) as UserController).index(route)
+    /** Handler methods live on the provider class, so the generated file imports one class for them. */
+    static indexUsersHandler(this: void, c: ContainerContract, route: RouteContract): ResponseContract {
+        return c.getSingleton<UserController>(AppHttpServiceId.UserController).index(route)
     }
 
-    storeUser(c: ContainerContract, route: RouteContract): ResponseContract {
-        return (c.getSingleton(UserControllerClass) as UserController).store(route)
+    static storeUserHandler(this: void, c: ContainerContract, route: RouteContract): ResponseContract {
+        return c.getSingleton<UserController>(AppHttpServiceId.UserController).store(route)
     }
 
-    indexOrders(c: ContainerContract, route: RouteContract): ResponseContract {
-        return (c.getSingleton(OrderControllerClass) as OrderController).index(route)
+    static indexOrdersHandler(this: void, c: ContainerContract, route: RouteContract): ResponseContract {
+        return c.getSingleton<OrderController>(AppHttpServiceId.OrderController).index(route)
     }
 }
 ```
@@ -324,8 +335,8 @@ export class UserHttpRouteProvider implements HttpRouteProviderContract {
 ## CliRouteProviderContract
 
 ```typescript
-// package: @valkyrja/cli/routing/provider/contract
-import type {RouteContract} from '@valkyrja/cli/routing/data/contract'
+// @valkyrjaio/valkyrja/Cli/Routing/Provider/Contract/CliRouteProviderContract.ts
+import type {RouteContract} from '@valkyrjaio/valkyrja/Cli/Routing/Data/Contract/RouteContract.ts'
 
 /**
  * Defines what a CLI route provider must implement.
@@ -335,7 +346,7 @@ export interface CliRouteProviderContract {
      * Get the command controller classes to scan for routing decorators.
      * Must return a simple array literal — no conditional logic permitted.
      */
-    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
+    getControllerClasses(): Array<new (...args: never[]) => unknown>
 
     /**
      * Get a list of explicit CLI route definitions.
@@ -350,8 +361,8 @@ export interface CliRouteProviderContract {
 ## ListenerProviderContract
 
 ```typescript
-// package: @valkyrja/event/provider/contract
-import type {ListenerContract} from '@valkyrja/event/data/contract'
+// @valkyrjaio/valkyrja/Event/Provider/Contract/ListenerProviderContract.ts
+import type {ListenerContract} from '@valkyrjaio/valkyrja/Event/Data/Contract/ListenerContract.ts'
 
 /**
  * Defines what an event listener provider must implement.
@@ -361,12 +372,12 @@ export interface ListenerProviderContract {
      * Get the listener classes to scan for listener decorators.
      * Must return a simple array literal — no conditional logic permitted.
      */
-    getListenerClasses(): Array<new (...args: unknown[]) => unknown>
+    getListenerClasses(): Array<new (...args: never[]) => unknown>
 
     /**
      * Get a list of explicit listener definitions.
      * Fully typed as ListenerContract[] — compiler validates all returned objects.
-     * Listeners carry event type, priority, and handler together.
+     * A listener carries its event id, its name, and its handler together.
      * Cannot be expressed as a key/body map without losing
      * the metadata the event dispatcher requires.
      * Must return a simple array literal — no conditional logic permitted.
@@ -383,15 +394,15 @@ Any method the build tool reads must return a single flat literal with no logic:
 
 ```typescript
 // ✅ simple array of instances
-return [new UserContainerProvider(), new OrderContainerProvider()]
+return [new UserServiceProvider(), new OrderServiceProvider()]
 
-// ✅ simple object literal with method reference
-return {[UserRepositoryClass]: this.publishUserRepository}
+// ✅ simple object literal with a static method reference
+return {[AppServiceId.UserRepositoryContract]: UserServiceProvider.publishUserRepository}
 
 // ✅ simple array of route objects
 return [
-    HttpRoute.get('/users', this.indexUsers.bind(this)),
-    HttpRoute.post('/users', this.storeUser.bind(this)),
+    new Route('/users', 'users.index', UserHttpRouteProvider.indexUsersHandler, [RequestMethod.GET]),
+    new Route('/users', 'users.store', UserHttpRouteProvider.storeUserHandler, [RequestMethod.POST]),
 ]
 
 // ❌ conditional logic
@@ -406,25 +417,38 @@ return routes
 
 // ❌ method calls other than constructors — a static factory is not readable either
 return [...this.getBaseRoutes(), ...this.getExtraRoutes()]
+
+// ❌ a bound method, because the generated file has no instance to bind
+return [new Route('/users', 'users.index', this.indexUsers.bind(this))]
 ```
+
+Sindri must stop at an entry that breaks this rule, and name the entry.
+
+A route in the list names only what the generated file can import. The generated file is another module, so that file
+cannot reach a constant that the provider file declares and does not export.
 
 ---
 
 ## Handler Method Pointer Convention
 
-All handler methods must be **methods on the same class** as the provider or controller that defines the route or
-listener. This is the same pattern used by `publishers()` in service providers.
+A handler is a **static method on the route provider or the listener provider**. An explicit route names the handler
+directly. A controller action names the handler with `@Handler([() => UserHttpRouteProvider, 'indexUsersHandler'])`.
+This is the same pattern used by `publishers()` in service providers.
 
-**Why:** Sindri reads exactly one file per provider or controller. All imports for handler bodies are in that one file —
-no cross-file import aggregation, no conflict detection, no registry needed.
+**Why static:** The generated file holds a reference to the handler, and not the body of the handler. The generated file
+calls the method on the class, and has no provider instance.
+
+**Why on the provider:** The generated file needs one import for the handlers, the provider class. The controller keeps
+methods that take only what they need, and no controller method takes the container. The alternatives are in
+[`DECORATORS.md`](DECORATORS.md#3-options-considered).
 
 ```
-✅ Method reference on the same class
-✅ All type references imported in the same file
+✅ Static method reference on the provider class
+✅ The provider class and the method name in @Handler, on a controller action
 
 ❌ Inline closures or lambdas in route/listener definitions
-❌ References to types not imported in the current file
-❌ Handler methods on a different class
+❌ A method bound to an instance
+❌ Handler methods on the controller
 ```
 
 ---
@@ -435,13 +459,19 @@ An early consideration was expressing routes the same way as container bindings 
 function, with the build tool reading function bodies directly. This was rejected because routes are multi-dimensional
 data structures, not simple key→factory pairs.
 
-A route carries: HTTP method, path pattern, dynamic segment constraints, regex compilation data, middleware chain,
-name/alias, parameter defaults, host constraints, and scheme constraints — all in addition to the handler. The
-`HttpRoute.get("/users/{id}", handler)` call is what populates all of these fields together. Decomposing this into a
+A route carries these fields in addition to the handler:
+
+- the path pattern and the name
+- the request methods
+- the parameters, with their constraints and their defaults
+- the regex
+- the middleware of each stage
+- the request struct and the response struct
+
+One `new Route(...)` or `new DynamicRoute(...)` expression holds all of these fields together. Decomposing this into a
 key/function-body map would lose all metadata the router needs to build its dispatcher index and compile route regexes.
 
-The same reasoning applies to listeners — they carry event type binding, priority, and stop-propagation behavior
-alongside the handler. These cannot be expressed as a flat key/body map without losing the data the event dispatcher
+The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These cannot be expressed as a flat key/body map without losing the data the event dispatcher
 requires.
 
 Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`

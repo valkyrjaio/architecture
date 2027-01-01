@@ -8,8 +8,12 @@
 
 ## Key Language Decisions
 
-- **Module namespace:** `@valkyrja/`
-- **`abstract class`** enforces contracts at compile time
+- **Module namespace:** `@valkyrjaio/valkyrja/`. An import names one file, with
+  the `.ts` extension
+- **`interface`** declares each contract, and the compiler checks the class that
+  implements the contract
+- **`abstract class`** holds the shared behavior, and the compiler rejects a
+  direct instantiation
 - **Decorators plus explicit registration** — both supported, with explicit
   registration the portable form
 - **No `::class` equivalent** — string constants for all binding keys
@@ -17,8 +21,9 @@
   walked directly at runtime
 - **The handler on the route contract** (`getHandler()` / `withHandler()`)
   for typed closures
-- **TypeScript compiler API** for build tool
-- **Node.js worker model** — single bootstrap, routes in memory permanently
+- **TypeScript compiler API**, through `ts-morph`, for the build tool
+- **Node.js worker model:** the worker entry boots once, and the routes stay in
+  memory. The default HTTP entry boots for each request
 - **Result pattern** available as additive opt-in (`tryMake<T>` style) — not
   required
 - Types erased at runtime — no `instanceof` checks on type-erased generics
@@ -29,47 +34,76 @@
 
 **Reference:** `THROWABLES.md`
 
-### Hierarchy — all branches extend Error
+### Hierarchy
 
 ```typescript
-// Throwable branch
-export abstract class ValkyrjaThrowable extends Error {
+// The root contract
+export interface ThrowableContract extends Error {
+    getTraceCode(): string
 }
 
-export abstract class ComponentThrowable extends ValkyrjaThrowable {
-}  // always present
-export class ComponentSpecificThrowable extends ComponentThrowable {
-}  // concrete
-
-// RuntimeException branch
-export abstract class ValkyrjaRuntimeException extends Error {
+// The two bases
+export abstract class ValkyrjaRuntimeException extends Error implements ThrowableContract {
+    // …
 }
 
-export abstract class ComponentRuntimeException extends ValkyrjaRuntimeException {
+export abstract class ValkyrjaInvalidArgumentException extends Error implements ThrowableContract {
+    // …
 }
 
-export class ComponentSpecificException extends ComponentRuntimeException {
-}
+// The contract of a component, which is always present
+export interface ContainerThrowable extends ThrowableContract {}
 
-// InvalidArgumentException branch
-export abstract class ValkyrjaInvalidArgumentException extends Error {
-}
+// The two categoricals of a component, which are always present
+export abstract class ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable {}
 
-export abstract class ComponentInvalidArgumentException extends ValkyrjaInvalidArgumentException {
-}
+export abstract class ContainerInvalidArgumentException
+    extends ValkyrjaInvalidArgumentException
+    implements ContainerThrowable {}
 
-export class ComponentSpecificInvalidArgumentException extends ComponentInvalidArgumentException {
+// A concrete exception
+export class ContainerInvalidReferenceException extends ContainerInvalidArgumentException {
+    constructor(id: string, options?: ErrorOptions) {
+        super(`Service with \`${id}\` not found`, options)
+        this.name = 'ContainerInvalidReferenceException'
+    }
 }
 ```
 
-All three branches extend `Error` — TypeScript has no distinct `RuntimeError` or
+Both bases extend `Error`. TypeScript has no distinct `RuntimeError` or
 `InvalidArgumentError` built-ins.
+
+### Test for the root
+
+Every throwable carries the root contract, so one test finds all of them. The
+compiler removes each interface, so a `catch` block cannot name the contract.
+`instanceof` cannot test for the contract either. **The contract must have one type
+guard, `ThrowableContract.instanceOf`.** The guard checks for `getTraceCode`, which
+the root declares. A caller throws every other value again:
+
+```typescript
+try {
+    container.getSingleton(AppServiceId.UserRepositoryContract)
+} catch (error) {
+    if (!ThrowableContract.instanceOf(error)) {
+        throw error
+    }
+
+    // error is a ThrowableContract here
+}
+```
+
+The contract of a component adds no member, so no guard can tell one component from
+another. To find the failures of one component, test for its two categoricals with
+`instanceof`. The categoricals are classes, so they exist at run time.
 
 ### Rules
 
 - `abstract class` prevents instantiation at compile time
 - Every component ships both categoricals even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
+- A concrete exception sets `this.name` in its constructor. The native `Error`
+  does not read the name of the class, so the exception otherwise reports `Error`
 - No typed throws on function signatures — TypeScript cannot express this
 
 ### Result pattern (additive opt-in)
@@ -80,7 +114,19 @@ type Result<T, E extends Error> =
     | { success: false; error: E }
 
 // available alongside standard throw/catch
-function tryMake<T>(abstract: string): Result<T, ContainerException> {
+function tryMake<T extends object>(
+    container: ContainerContract,
+    id: string,
+): Result<T, ContainerInvalidReferenceException> {
+    try {
+        return { success: true, value: container.getSingleton<T>(id) }
+    } catch (error) {
+        if (error instanceof ContainerInvalidReferenceException) {
+            return { success: false, error }
+        }
+
+        throw error
+    }
 }
 ```
 
@@ -93,27 +139,36 @@ function tryMake<T>(abstract: string): Result<T, ContainerException> {
 ### String constants — required, no ::class equivalent
 
 ```typescript
-// <Component>/Constant/<Component>ServiceId.ts
-export const ContainerServiceId = {
-    CONTAINER: 'Valkyrja.Container.Manager.ContainerContract',
-    ROUTER: 'Valkyrja.Http.Routing.Dispatcher.RouterContract',
-    USER_REPOSITORY: 'App.Repository.UserRepositoryContract',
-} as const
+// Container/Constant/ContainerServiceId.ts
+export class ContainerServiceId {
+    static readonly Contract = 'Valkyrja.Container.Manager.ContainerContract' as const
+    static readonly Data = 'Valkyrja.Container.Data.ContainerData' as const
+}
 ```
+
+Each component owns one `<Component>ServiceId` class. The class holds only the keys
+of that component, so the key of the router is in `HttpRoutingServiceId`. An
+application has its own class, such as `AppServiceId`, for its own keys.
 
 ### Closure-based bindings
 
 ```typescript
+// a new instance for each call
 container.bind(
-    ContainerServiceId.ROUTER,
-    (c: ContainerContract) => new Router(c.getSingleton(ContainerServiceId.DISPATCHER))
+    AppServiceId.UserRepositoryContract,
+    (c: ContainerContract) => new UserRepository(c.getSingleton(AppServiceId.DatabaseContract))
 )
 
+// one instance
 container.bindSingleton(
-    ContainerServiceId.ROUTER,
-    (c: ContainerContract) => new Router(c.getSingleton(ContainerServiceId.DISPATCHER))
+    AppServiceId.UserRepositoryContract,
+    (c: ContainerContract) => new UserRepository(c.getSingleton(AppServiceId.DatabaseContract))
 )
 ```
+
+An inline function is valid here, because nothing reads a direct binding
+statically. A binding that must reach the cache goes in a service provider, which
+names a static method instead.
 
 ---
 
@@ -134,14 +189,14 @@ export interface ComponentProviderContract {
     getEventProviders(app: ApplicationContract): ListenerProviderContract[]
 }
 
-// @valkyrja/http/application/provider/contract, where an import alias names the
-// shared contract ParentComponentProviderContract
+// @valkyrjaio/valkyrja/Http/Application/Provider/Contract/ComponentProviderContract.ts,
+// where an import alias names the shared contract ParentComponentProviderContract
 export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 ```
 
-The `ComponentProviderContract` in the `application/provider/contract` module of
+The `ComponentProviderContract` in the `Application/Provider/Contract` directory of
 Cli, Grpc and Queue has the same shape, and each adds the getter for its
 protocol. A component implements only the protocol contracts for which
 it returns routes.
@@ -165,34 +220,35 @@ export interface ServiceProviderContract {
 }
 ```
 
-No annotation on publisher methods — build tool reads method bodies directly
-from AST via TypeScript compiler API:
+A publisher carries no decorator, because the `publishers()` map names each
+publisher. The build tool reads that map from the AST, and resolves each key to its
+string. The tool then writes each method reference into the generated file as a call
+on the class. The tool never reads the body of a publisher:
 
 ```typescript
-publishers()
-:
-Record < string, (c: ContainerContract) => void > {
+publishers(): Record<string, (c: ContainerContract) => void> {
     return {
-        [UserRepositoryClass]: this.publishUserRepository,
+        [AppServiceId.UserRepositoryContract]: UserServiceProvider.publishUserRepository,
     }
 }
 
-// build tool reads this method body from AST
-publishUserRepository(c
-:
-ContainerContract
-):
-void {
-    c
-    .setSingleton(UserRepositoryClass, new UserRepository(c.getSingleton(DatabaseClass)))
+static publishUserRepository(this: void, c: ContainerContract): void {
+    c.setSingleton(
+        AppServiceId.UserRepositoryContract,
+        new UserRepository(c.getSingleton(AppServiceId.DatabaseContract))
+    )
 }
 ```
+
+**A publisher is static.** The generated file calls the publisher on the class, and
+has no provider instance. The `this: void` parameter makes the compiler reject a
+publisher that reads a member from `this`.
 
 ### HttpRouteProviderContract / CliRouteProviderContract
 
 ```typescript
 export interface HttpRouteProviderContract {
-    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
+    getControllerClasses(): Array<new (...args: never[]) => unknown>
     getRoutes(): RouteContract[]
 }
 ```
@@ -201,10 +257,16 @@ export interface HttpRouteProviderContract {
 
 ```typescript
 export interface ListenerProviderContract {
-    getListenerClasses(): Array<new (...args: unknown[]) => unknown>
+    getListenerClasses(): Array<new (...args: never[]) => unknown>
     getListeners(): ListenerContract[]
 }
 ```
+
+**The argument type of a listed class is `never[]`, and not `unknown[]`.** With
+`unknown[]`, the compiler rejects a class whose constructor declares its own
+parameter types. A controller usually has such a constructor. The type `never[]`
+accepts every public constructor. The framework and `sindri` only read the class,
+and never construct it from this list.
 
 All provider methods must return simple array/object literals — no conditional
 logic.
@@ -219,10 +281,10 @@ them and calls their methods directly at runtime:
 ```typescript
 // framework bootstrap — walk the tree, no cache, no string lookup
 // a type guard on getHttpProviders passes over a component with no HTTP routes
-if (isHttpComponentProvider(component)) {
+if (HttpComponentProviderContract.instanceOf(component)) {
     for (const provider of component.getHttpProviders(app)) {
         for (const route of provider.getRoutes()) {
-            router.register(route)
+            collection.add(processor.route(route))
         }
     }
 }
@@ -265,26 +327,55 @@ modifying the route, per
 
 ### Usage
 
+A handler is a static method on the route provider, and the route names the handler:
+
+```typescript
+// HTTP
+new Route('/users', 'users.index', UserHttpRouteProvider.indexUsersHandler, [RequestMethod.GET])
+
+static indexUsersHandler(this: void, container: ContainerContract, route: RouteContract): ResponseContract {
+    return container.getSingleton<UserController>(AppHttpServiceId.UserController).index(route)
+}
+```
+
+An inline function is valid only on a route or a listener that the code builds at
+run time. `sindri` cannot carry a function body into the generated file, so such a
+route never reaches the cache:
+
 ```typescript
 // HTTP — the route is the second parameter, and withHandler returns a copy
 route = route.withHandler((container, route) =>
-    container.getSingleton<UserController>(UserControllerClass).show(route)
+    container.getSingleton<UserController>(AppHttpServiceId.UserController).show(route)
 )
 
 // CLI
 command = command.withHandler((container, route) =>
-    container.getSingleton<SendEmailCommand>(SendEmailCommandClass).run(route)
+    container.getSingleton<SendEmailCommand>(AppCliServiceId.SendEmailCommand).run(route)
 )
 
 // Listener — a listener has no route, so it takes a map
 listener = listener.withHandler((container, args) =>
-    container.getSingleton<UserCreatedListener>(UserCreatedListenerClass).handle(args['user_id'] as string)
+    container.getSingleton<UserCreatedListener>(AppServiceId.UserCreatedListener).handle(args['user_id'] as string)
 )
 ```
 
-The **route is a parameter**, and it is also set on the container before the
-handler runs, so it is reachable both ways. `ServerRequestContract` is
-container-only — it is never a handler parameter.
+**A handler reads the route from its argument.** The router also sets the route on
+the container before the handler runs. Later code that does not receive the route as
+an argument takes the route from the container. The key is the `RouteContract`
+constant of the protocol, such as `HttpRoutingServiceId.RouteContract`.
+
+Warning: a stage can run without a matched route, such as `ThrowableCaught` after
+an early failure. The container then holds no route, and the container throws.
+Call `has()` with the key first:
+
+```typescript
+if (container.has(HttpRoutingServiceId.RouteContract)) {
+    const route = container.getSingleton<RouteContract>(HttpRoutingServiceId.RouteContract)
+}
+```
+
+A handler takes `ServerRequestContract` from the container only, because the request
+is never a handler parameter.
 
 ---
 
@@ -292,8 +383,10 @@ container-only — it is never a handler parameter.
 
 The port supports both. A provider declares routes explicitly through
 `getRoutes()`, and it declares the controller classes to scan through
-`getControllerClasses()`, whose routing decorators `sindri` reads statically and
-the runtime collector reads on the debug path.
+`getControllerClasses()`. `sindri` reads the routing decorators of those classes
+statically. The runtime collector reads the decorators only when the application
+boots without the cache. That is the case in debug mode, and when the application
+binds no generated data.
 
 Explicit registration remains the portable form, because a port whose language
 has no decorator supports only that one. See
@@ -308,31 +401,32 @@ decorator argument never names a class directly.
 
 - Separate npm package: `@valkyrjaio/sindri`
 - Dev dependency only — never in production
-- Uses TypeScript compiler API (`ts.createProgram`) — full AST with type
-  information
-- Type checker resolves all type references to FQN via module resolution
-- `tsconfig.json` module resolution used to locate source files
-- Must ship `.ts` source files (not just `.d.ts`) and no compiled `.js` —
-  consumers compile the framework together with their own app
+- Reads source with `ts-morph`, which wraps the TypeScript compiler API. The tool
+  parses one file at a time, as syntax only, with no type checker
+- Resolves an import to its file with `ts.resolveModuleName` and NodeNext
+  resolution, which honors the `exports` map of a package. The tool does not read
+  the `tsconfig.json` of the application, so a `paths` alias does not resolve
+- Needs the `.ts` source of each package that registers a provider, because a
+  `.d.ts` file has no method body to read. So the framework ships `.ts` source and
+  no compiled `.js`. Consumers compile the framework together with their own app
+- Ships as an esbuild bundle, `dist/bin/sindri.cjs`
 
 ### Build tool flow
 
 ```
 AppConfig → component providers
         ↓
-ts.createProgram → full AST with type information
+ts-morph → the syntax tree of each provider file
         ↓
-walk register() / getRoutes() / publishers() method bodies
+read publishers() / getRoutes() / getListeners(), and the decorators of each listed class
         ↓
-extract handler arrow functions + parameter data
-        ↓
-type checker → resolve all types to fully qualified module paths
+resolve each import to its file, and each key to its string
         ↓
 ProcessorContract for regex compilation
         ↓
-generate AppHttpRoutingData.ts, AppContainerData.ts etc.
+generate AppContainerData.ts, AppEventData.ts, AppHttpRoutingData.ts, AppCliRoutingData.ts
         ↓
-tsc compiles with generated files
+the loader or the bundler of the application reads the generated files as source
 ```
 
 ---
@@ -348,5 +442,6 @@ tsc compiles with generated files
 ### CGI / Lambda
 
 - Cache required for production cold start optimization
-- `sindri` generates cache data files pre-`tsc`
-- Single compile pass — no two-pass needed
+- `sindri` generates the cache data files before the application starts, or before
+  a bundler runs
+- A bundler needs one pass, because `sindri` reads source and never the output
