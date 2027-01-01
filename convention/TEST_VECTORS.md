@@ -524,10 +524,14 @@ harness reads:
 }
 ```
 
-Each port moves its pin in a pull request of its own. That pull request fails
-until the port passes the new vectors. The failing
-pull request is the visible record of the drift, and other work in the port
-continues.
+**A pin on `master` names a commit of Forseti's `master`.** A pull request can pin the
+head commit of an open Forseti pull request while it is a draft
+([The order of a change of behavior](#the-order-of-a-change-of-behavior)).
+
+A port moves its pin in a pull request, and that pull request also holds each fix that the
+new vectors ask for. Its build fails until the port passes the new vectors of each component
+that the manifest declares. The failing build is the visible record of the drift, and other
+work in the port continues.
 
 ---
 
@@ -554,7 +558,32 @@ failure in both.
 A vector is a contract, so a change to a vector follows the rules for a
 cross-language change in [`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes):
 
-- **A new case** states a behavior that every port must have. Add it in Forseti first.
+- **A new case** states a behavior that every port must have.
 - **A changed `expect`** changes the behavior of every port. The change is a
   fix or a break, and the commit type says which.
 - **A removed case** drops a guarantee. A port can keep its own test for it.
+
+### The order of a change of behavior
+
+Write every pull request of the change before the first one merges: the rule in
+architecture, the vectors in Forseti, and one for each language. The languages then test
+the vectors before the vectors are final.
+
+1. Open the pull request with the rule and the pull request with the vectors.
+2. Open each language pull request as a draft, and pin the head commit of the vector pull
+   request in its `parity.json`. Its tests then run the new cases. Move the pin when that
+   head commit changes.
+3. Wait until every pull request is green and its review has no finding.
+4. Merge the rule, and then the vectors.
+5. Move the pin of each language pull request to the merged commit on Forseti's `master`.
+   Mark the pull request ready. Merge it when it is green again and its review has no finding.
+
+The pin is the only link between the pull requests. No description names another pull
+request ([`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes)).
+
+Warning: a green build does not prove the new cases. A failing case of a component that the
+manifest does not declare is incomplete, and it does not fail the build. Read the test
+report, and state in the description that the new cases pass.
+
+A version branch whose pin stays on an older revision does not run the new cases. A fix on
+that branch proves itself with a test of its own.
