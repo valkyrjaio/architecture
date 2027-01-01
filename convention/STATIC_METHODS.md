@@ -34,7 +34,7 @@ document covers that call, and the static methods that a data object may declare
 
 A call that a class makes on itself is not that call, so this document permits it. PHP
 writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
-it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)).
+it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
 
 An instance method can make the same call on its own class.
 
