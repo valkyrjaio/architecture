@@ -219,8 +219,9 @@ port notes.
 ## Keeping it true
 
 A document that describes the old behavior is worse than no document, because the
-reader trusts it. Two rules follow, and
-[`AGENTS.md`](AGENTS.md) §3 holds both in full:
+reader trusts it. These rules follow, and
+[`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md#keep-a-document-true)
+holds them in full:
 
 - **Update the document in the same pull request as the change.** Never leave it
   for a later sweep.
