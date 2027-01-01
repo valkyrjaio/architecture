@@ -296,7 +296,7 @@ return an outcome, blind to how the job arrived.
 
 ## The outcome
 
-What the pipeline hands back is a closed set.
+What the pipeline hands back is a closed set:
 
 | Outcome       | Means                                                  |
 | ------------- | ------------------------------------------------------ |
@@ -576,7 +576,7 @@ class Config implements ConfigContract, QueueClientConfigContract, QueueRedisCli
 
 Each names an entry of your own application, so the framework has no default to
 fall back to. The provider throws where your config implements neither contract
-and something resolves one of these clients.
+and something resolves `SyncClient` or `DeferredClient`.
 
 The in-memory client has no config contract. It records each job and publishes
 nowhere, so there is nothing to set. Name it as the default in a test that
