@@ -912,16 +912,17 @@ documents: contributors whose first language is not English, and coding agents.
 Both groups fail on the same input — long sentences, passive voice, ambiguous
 pronouns, and one idea written two ways. STE removes that input.
 
-The essentials: one instruction per sentence, the active voice, one term for
-one thing, and a repeated noun instead of an ambiguous pronoun. Write a full
+The essentials: one instruction per sentence, the active voice, one term for one
+thing, and a repeated noun instead of an ambiguous pronoun. Write a full
 sentence, and give a dash-joined afterthought its own sentence. Include a
-sentence only when it changes what the reader does or decides. Every rule that
-has a code shape gets a generic code example, and the example shows PHP first.
-Write an example, never a copy of the source. When you edit an existing
-document, rewrite the paragraph you touch, not the whole file.
+sentence only when it changes what the reader does or decides. State what a port
+must do, never what a port has, lacks or plans. Every rule that has a code shape
+gets a generic code example, and the example shows PHP first. Write an example,
+never a copy of the source. When you edit an existing document, rewrite the
+paragraph you touch, not the whole file.
 
-The scope, the eleven writing rules, the selection rule, the rule for a pointer,
-and the rules for code examples:
+The scope, the eleven writing rules, the selection rule, the rule on the state of
+a port, the rule for a pointer, and the rules for code examples:
 [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md).
 
 ---

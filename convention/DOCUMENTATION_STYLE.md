@@ -157,6 +157,39 @@ rule forbids compressing a needed sentence into a dense one. This rule forbids
 writing a sentence nobody needs. Write every needed sentence plainly, and no
 others.
 
+## State what must be, never what exists
+
+**A document states what a port must do. It never states what a port has, lacks or
+plans.** The source of each port shows what that port implements.
+
+Do not write any of these:
+
+- which port has a component, a protocol, an adapter or a tool
+- a word for progress, such as "not yet", "currently", "in progress" or "planned"
+- a count that changes with the work, such as the number of files or of ports
+- the history of a port, such as a defect that is fixed
+
+Keep the rule when a sentence mixes a rule with a status, and remove the status. Do
+not put a softer sentence in place of the status.
+
+```markdown
+<!-- Wrong — the sentence goes false when the template is finished. -->
+
+New repositories are scaffolded from `project-template-go`, which is in progress.
+```
+
+```markdown
+<!-- Right — the rule alone, and no later work makes it false. -->
+
+New repositories are scaffolded from `project-template-go`.
+```
+
+These are not a status, so a document can hold them:
+
+- a limitation of a language that explains a design
+- a decision about support, such as the ports that a version is supported in
+- an upgrade guide and the changelog
+
 ## Never attach a pointer to the clause that says why
 
 Warning: a pointer on a reason clause reads as the authority for the claim. State
@@ -316,8 +349,8 @@ A document names the real API. A document never reproduces the implementation.
 | An enum's cases                          | A real class that implements a contract |
 
 A contract declares what a caller programs against, so a document quotes the
-contract. A body is how the framework satisfies the contract today, so a
-document states what the body guarantees.
+contract. A body is how the framework satisfies the contract, so a document
+states what the body guarantees.
 
 ### Name the class, do not reproduce it
 
@@ -347,11 +380,10 @@ is false.
 - Confirm a real name in the source tree before you write the name.
 - Invent a name only for the caller's own code, such as an application class or
   an application contract.
-- Reuse the invented names that this project established already.
-  The PHP port's container `README.md` holds `NotifierContract`,
-  `SlackNotifier`, and `TeamsNotifier`. A second document uses those names, and
-  it does not redefine them. A `component/` document establishes no such name,
-  because it carries no example.
+- Reuse the invented names that this project established:
+  `NotifierContract`, `SlackNotifier`, and `TeamsNotifier`. A second document
+  uses those names, and it does not redefine them. A `component/` document
+  establishes no such name, because it carries no example.
 - Never write `Foo` or `Bar`.
 
 ## When you edit an existing document

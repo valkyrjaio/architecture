@@ -84,14 +84,10 @@ document.
 
 ## Status is not recorded here
 
-**This document does not say which port has which component.** A status table
-goes stale the moment a component lands, because the port that lands it has no
-reason to come back and edit this repository. A stale table is worse than no
-table: a reader trusts it and plans against it.
-
-Read the port's own source tree for what it has. The component's document under
-`component/` says what that component **must** be; the port says what it **is**
-today.
+**This document does not say which port has which component**
+([`DOCUMENTATION_STYLE.md`](DOCUMENTATION_STYLE.md#state-what-must-be-never-what-exists)).
+The component's document under `component/` says what that component **must** be. Read
+the port's own source tree for what the port has.
 
 ---
 
