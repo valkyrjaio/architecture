@@ -332,6 +332,11 @@ attribute, or a `GET` route that answers from the body of the request. The appli
 adds the value to the key in `getCacheKey`. A response that names a request header in
 `Vary` stays out of the cache.
 
+**The cache sets no limit on the number of entries.** It deletes an expired entry only
+when a request with the same key arrives, and any visitor can send a new query each time.
+An application deletes the old entries on a schedule, or it refuses the queries that no
+route reads with `isCacheableRequest`.
+
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
 
