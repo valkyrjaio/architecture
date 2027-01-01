@@ -498,11 +498,8 @@ contract, a check of whether a value implements a contract, and a way to name
 two classes that share a name. `language/<name>/README.md` says how each language
 expresses each one, and why. Two languages are exceptions.
 
-**Go composes**, because it has no inheritance. One shared application struct is
-embedded in every protocol application. The construction step of each protocol
-wraps the shared struct in its own protocol struct before the boot binds it. The
-shared boot is typed by the shared contract, and the protocol reader sits on the
-protocol contract only.
+**Go composes**, because it has no inheritance. The application struct of a
+protocol embeds the one shared application struct.
 
 **TypeScript and Go check the protocol getter.** TypeScript has no interface at run
 time, and a Go type does not name the interfaces that it satisfies. In both, a
