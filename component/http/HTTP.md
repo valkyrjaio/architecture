@@ -445,6 +445,20 @@ apart. `getValues` returns a list of one null for a JSON `null`.
 the cookies before the port sees them can drop a repeated name or rewrite a name.
 A port builds each of those collections from the raw query string, the raw body and the raw `Cookie` header. This applies wherever the runtime gives access to the raw source.
 
+**The minor version `0` of HTTP/2 and HTTP/3 is implied** (RFC 9110, section 2.5). A
+server can report `HTTP/2.0` or `HTTP/3.0`, and each one is the same version as `HTTP/2`
+or `HTTP/3`.
+
+**A request takes only a version that exists.** The versions are 1.0, 1.1, 2 and 3. This
+is a rule of the framework, because a handler reads the version as one of a fixed set.
+Each factory method that reads a request from a server throws
+`HttpMessageInvalidProtocolVersionException` for any other version, such as `HTTP/2.1`.
+The exception extends the invalid argument base of Http Message.
+
+**A client cannot send the method `ANY`.** `ANY` is a word for the routes, and it stands
+for every method there. Each factory method that reads a request from a server throws
+`HttpRequestInvalidMethodException` for `ANY`, as it does for an unknown method.
+
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.

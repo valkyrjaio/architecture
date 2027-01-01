@@ -278,7 +278,6 @@ ValkyrjaRuntimeException (abstract)
     └── HttpHeaderInvalidException (concrete)
 
 └── HttpRequestRuntimeException (abstract · always present)
-    └── HttpRequestInvalidMethodException (concrete)
 
 └── HttpResponseRuntimeException (abstract · always present)
     └── HttpResponseInvalidStatusException (concrete)
@@ -288,6 +287,13 @@ ValkyrjaRuntimeException (abstract)
 
 └── UploadedFileRuntimeException (abstract · always present)
     └── UploadedFileInvalidMimeException (concrete)
+
+ValkyrjaInvalidArgumentException (abstract)
+└── HttpMessageInvalidArgumentException (abstract · always present)
+    └── HttpMessageInvalidProtocolVersionException (concrete)
+
+└── HttpRequestInvalidArgumentException (abstract · always present)
+    └── HttpRequestInvalidMethodException (concrete)
 ```
 
 ---
