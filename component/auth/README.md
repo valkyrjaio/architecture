@@ -323,12 +323,30 @@ application with several authenticated users signs one of them out.
 authenticator.unauthenticate(user.getIdValue())
 ```
 
-### Regenerate the session identifier on sign-in
+### The session identifier changes on sign-in
 
-Warning: a session identifier that survives the sign-in lets anyone who knew it
-before act as the user after. Authentication changes the trust level, so
-regenerate the identifier once `authenticate` returns
+An identifier that survives the sign-in lets anyone who knew it before act as the user
+after. So the session authenticator replaces the identifier of the session with a random one
+when a user signs in. The session keeps its values, and your application adds no call.
+A cookie session keeps its identifier, because that is the name of the cookie.
+
+Warning: sign the user in before the response headers are sent. The session of a runtime
+cannot change its identifier after that. The sign-in then goes on with the old identifier,
+and anyone who knew it can act as the user.
+
+If your own sign-in stores the user in a session without this authenticator, give the
+session a random identifier before you store the user. Leave the identifier of a cookie
+session as it is.
+
+An application can carry the identifier itself, as with the cache session. Read the new
+identifier with `getId` after `authenticate` returns. Then give it to the visitor
 ([Session](../session/README.md)).
+
+An application with one user, such as a command-line tool, can open a stored session with
+one fixed identifier. It must keep that identifier, so extend
+`SessionAuthenticator`, and override its protected step `setGeneratedSessionId` to do
+nothing. Then register your class, and name it in `defaultAuthenticator`
+([Adding an authenticator](#adding-an-authenticator)).
 
 ### Read who the caller is
 

@@ -427,10 +427,27 @@ The component says who the caller is and carries the permissions attached. What
 those permissions mean is the application's, enforced in middleware at the
 `RouteMatched` stage ([`LIFECYCLE.md`](../../convention/LIFECYCLE.md)).
 
-### Regenerate the session identifier on sign-in
+### The session identifier changes on sign-in
 
-Authentication changes the trust level, so the session identifier changes with it
-([`SESSION.md`](../session/SESSION.md)).
+Authentication changes the trust level, so the session identifier changes with it. When
+a user signs in, the session authenticator must replace the identifier with a random one by
+itself ([`SESSION.md`](../session/SESSION.md)). It does so before it stores the user, and the
+session keeps its values. An application that signs its users in through this
+authenticator adds no call of its own.
+
+These sessions keep their identifier, and the sign-in must succeed for each:
+
+- **A cookie session**, because the identifier is the name of the cookie and identifies no
+  visitor.
+- **The session of a runtime after the response headers are sent**, because the runtime
+  cannot change the identifier any more.
+
+A token or JWT session stores nothing under its identifier, so the replacement has no effect
+there.
+
+`setGeneratedSessionId` is the protected step of the authenticator that replaces the
+identifier. An application must be able to override it, because an application with one
+user can need to keep its identifier.
 
 ---
 
