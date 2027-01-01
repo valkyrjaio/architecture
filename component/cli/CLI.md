@@ -42,7 +42,7 @@ conversation rather than a message, so the subcomponent is named for that.
 
 ## Structure
 
-The component is five areas.
+The component is divided into these areas.
 
 | Area           | Holds                                                                       |
 | -------------- | --------------------------------------------------------------------------- |
@@ -139,9 +139,9 @@ property per stage, and the default command name
 ([`APPLICATION.md`](../application/APPLICATION.md)). An entry point builds the input from the
 runtime's argument vector and drives the component.
 
-The interaction config carries the level as three independent flags —
+The interaction config carries the level as independent flags —
 interactive, quiet and silent — so a run's level is the combination of them
-rather than one of four named values.
+rather than one named value.
 
 The option that **selects** each level is configured separately: each has its own
 contract holding that option's long and short name, so an application renames one
@@ -278,10 +278,10 @@ A **formatter** carries the style a message renders with. A **format** carries o
 attribute of a style. A message names the formatter it wants; it never writes an
 escape sequence itself.
 
-**The component ships a formatter for four of the kinds**: the error, the
-question, the success and the warning. It ships one more for a highlighted run
-of text. A kind that holds its own text and names no formatter writes that text
-unstyled. A kind that wraps another message keeps the wrapped message's style.
+**The component ships a formatter for these kinds**: the error, the question, the
+success and the warning. It ships one more for a highlighted run of text. A kind that
+holds its own text and names no formatter writes that text unstyled. A kind that wraps
+another message keeps the wrapped message's style.
 
 ---
 
@@ -335,7 +335,7 @@ that wants a warning to fail returns a failing code itself.
 
 ## Interactivity
 
-A run carries three independent flags, and their combination is the level that
+A run carries independent flags, and their combination is the level that
 decides what reaches the person:
 
 | Flag        | Set                                | Clear                                | Default |
@@ -344,7 +344,7 @@ decides what reaches the person:
 | quiet       | a successful run writes no message | a successful run writes its messages | clear   |
 | interactive | a question reads an answer         | a question takes its default answer  | set     |
 
-Each row holds where no row above it applies. Silent beats the other two, and
+Each row holds where no row above it applies. Silent beats the others, and
 quiet beats interactive, so a quiet run takes a question's default answer even
 where interactive is set.
 
@@ -353,7 +353,7 @@ nothing at all, and a run that fails writes everything it would normally write. 
 quiet suppresses the output of a run nobody needs to read, rather than filtering
 the messages of every run.
 
-The three flags live on one interaction config. What is split per contract is the
+The flags live on one interaction config. What is split per contract is the
 **option name** that selects each level, which is why renaming one option does not
 mean constructing the rest. Each contract's shape is in
 [`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md).
@@ -362,7 +362,7 @@ mean constructing the rest. Each contract's shape is in
 
 ## Built-in commands
 
-Every port ships the same four: list the commands, show help for one command,
+Every port ships the same commands: list the commands, show help for one command,
 report the version, and emit a machine-readable command list for shell
 completion.
 
@@ -374,8 +374,8 @@ Every other command prints one, and an application suppresses it globally if it
 wants to.
 
 **The help and version commands carry a configurable name**, as do the built-in
-options, so an application renames one it conflicts with. The two listing
-commands take their names from a constant and are not renameable.
+options, so an application renames one it conflicts with. The listing commands, `list`
+and `list:bash`, take their names from a constant and are not renameable.
 
 ### Commands that read another protocol
 

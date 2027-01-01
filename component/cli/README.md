@@ -41,7 +41,7 @@ A command states its name, its description, its handler, and the arguments and
 options it accepts.
 
 A **route provider** is where an application declares its commands. The
-provider declares them two ways, and one provider uses both:
+provider declares them in these ways, and one provider uses both:
 
 | Method                 | Returns                                   |
 | ---------------------- | ----------------------------------------- |
@@ -270,10 +270,10 @@ The router keeps every declared parameter on the route, whatever the invocation
 gave. So the first pair answers what the command declares, and the second pair
 answers what the person typed.
 
-A value read takes the parameter name first and a default second. An option
-reads three sources in order: the first value the invocation gave, the default
-the call site passes, then the `defaultValue` the option declares. An argument
-declares no default, so it reads the first two.
+A value read takes the parameter name first and a default second. An option reads
+these sources in order: the first value the invocation gave, the default the call
+site passes, then the `defaultValue` the option declares. An argument declares no
+default, so it reads only the first value and the default the call site passes.
 
 ```text
 // The `format` option declares a default value of "json".
@@ -438,7 +438,7 @@ The factory builds one output per destination.
 | `createEmptyOutput`  | nowhere                                     |
 
 Each one takes the exit code and any number of messages, and each copies the
-run's three interaction flags from the interaction config.
+run's interaction flags from the interaction config.
 
 Warning: a flag suppresses a file write and a stream write as well as a
 terminal write. Construct the output directly where the destination must take
@@ -449,7 +449,7 @@ caller owns the truncation.
 
 ### A message, a formatter, a format and a writer
 
-Four pieces produce one line, and each one holds a separate decision.
+These pieces produce one line, and each one holds a separate decision.
 
 | Piece       | Holds                                                  |
 | ----------- | ------------------------------------------------------ |
@@ -499,7 +499,7 @@ message = new Message(
 )
 ```
 
-The component ships a formatter for four of the message kinds: the error, the
+The component ships a formatter for these message kinds: the error, the
 question, the success and the warning. It ships one more for a highlighted run
 of text. Every other kind that holds its own text writes that text unstyled
 unless it is given a formatter. A kind that wraps another message keeps the
@@ -551,8 +551,8 @@ command overrides any one of them.
 
 ### Structure the output before you fill it
 
-A command produces the header, then its work, then a summary. Four rules hold
-in every port:
+A command produces the header, then its work, then a summary. These rules hold in
+every port:
 
 - **A step reports one line.** A detail line appears under a step only where
   that step has something to say, so a run with nothing to report stays short.
@@ -608,7 +608,7 @@ a pipeline.
 
 ### The run's level
 
-A run carries three independent flags, and the combination of them decides what
+A run carries independent flags, and the combination of them decides what
 reaches the person.
 
 | Flag        | Set                                | Clear                                | Default |
@@ -617,7 +617,7 @@ reaches the person.
 | quiet       | a successful run writes no message | a successful run writes its messages | clear   |
 | interactive | a question reads an answer         | a question takes its default answer  | set     |
 
-Each row holds where no row above it applies, so silent beats the other two and
+Each row holds where no row above it applies, so silent beats the others and
 quiet beats interactive.
 
 **Quiet keys on the outcome, not on the message kind.** A run that succeeds
@@ -628,7 +628,7 @@ than filtering the messages of every run.
 A question reads an answer only on an interactive run that is neither quiet nor
 silent. Every other run keeps the answer the question already holds.
 
-The three flags live on one interaction config, and the option that selects
+The flags live on one interaction config, and the option that selects
 each level carries its own config contract.
 [Renaming a built-in command or option](#renaming-a-built-in-command-or-option)
 covers those contracts.
@@ -668,7 +668,7 @@ The exit code also takes a plain integer, for a code the enum does not name.
 
 ## The commands the component ships
 
-Every port ships the same four.
+Every port ships the same commands.
 
 | Command     | Does                                           |
 | ----------- | ---------------------------------------------- |
@@ -710,9 +710,9 @@ A global option works on every command.
 | `--silent`         | `-s`  | writes nothing, and reads no answer |
 | `--no-interaction` | `-N`  | reads no answer                     |
 
-The first two rewrite the invocation. An input that carries `--help` becomes a
-`help` invocation for the command that was named, so the help page and the
-`help` command print the same thing. The other three set the run's flags.
+`--help` and `--version` rewrite the invocation. An input that carries `--help`
+becomes a `help` invocation for the command that was named, so the help page and the
+`help` command print the same thing. The other options set the run's flags.
 
 The table gives the default short names, and your config can change each one. Warning: an
 option of your own command must not take a short name that a global option has in your
@@ -762,9 +762,9 @@ The stage numbering and what each stage guarantees are in
 | `ThrowableCaught` | the input, an output, a throwable | an output              |
 | `ProcessExiting`  | the input, and the written output | nothing                |
 
-Stage 1 returns an input, so a middleware there rewrites the invocation. The
-built-in help and version middleware do that. Stage 2 returns the route, so a
-middleware there rewrites the matched command. Each of the two also answers
+`InputReceived` returns an input, so a middleware there rewrites the invocation. The
+built-in help and version middleware do that. `RouteMatched` returns the route, so a
+middleware there rewrites the matched command. Each of these stages also answers
 with an output, which skips every stage up to the write.
 
 ```text
@@ -812,8 +812,10 @@ middleware where a run must record one.
 
 ### Scheduling middleware
 
-Middleware is scheduled **globally** in the config, one property per stage, or
-**per command** on the route. Four of the six stages take a per-command list.
+Middleware is scheduled **globally** in the config, one property per stage, or **per
+command** on the route. Every stage takes a per-command list, except
+`InputReceived`, which runs before a route exists, and `RouteNotMatched`, which runs
+when no route matched.
 
 ```text
 @Route(
@@ -860,7 +862,7 @@ documents it.
 | `isQuiet`       | whether a successful run writes    | `false` |
 | `isSilent`      | whether any run writes             | `false` |
 
-The output factory copies the three flags onto every output it builds. The
+The output factory copies the flags onto every output it builds. The
 interaction middleware sets them from the global options, so every command
 honors those options with no code of its own.
 
@@ -893,14 +895,13 @@ routes, and it does not rename the command itself. The shipped command keeps
 the name it declares. Declare a command under the new name as well, or the
 option routes to a command that does not exist.
 
-The two listing commands take their names from a constant and are not
-renameable.
+The listing commands, `list` and `list:bash`, take their names from a constant and are
+not renameable.
 
 ## Service registration
 
-Each of the four areas below carries a provider of its own. The `Application`
-subcomponent has no service provider, because the Cli entry binds the
-application and its config.
+Each area below carries a provider of its own. The `Application` subcomponent has no
+service provider, because the Cli entry binds the application and its config.
 
 ### Interaction
 
@@ -934,13 +935,13 @@ it.
 
 ### Server
 
-| Binding                   | Is                                                  |
-| ------------------------- | --------------------------------------------------- |
-| `InputHandlerContract`    | the handler that runs an invocation end to end      |
-| `OutputWriterContract`    | writes the output after the command returns         |
-| each built-in command     | bound under its own name                            |
-| each server middleware    | bound under its own name                            |
-| the five config contracts | your application's own config class, or the default |
+| Binding                | Is                                                  |
+| ---------------------- | --------------------------------------------------- |
+| `InputHandlerContract` | the handler that runs an invocation end to end      |
+| `OutputWriterContract` | writes the output after the command returns         |
+| each built-in command  | bound under its own name                            |
+| each server middleware | bound under its own name                            |
+| the config contracts   | your application's own config class, or the default |
 
 ```text
 class CliServerServiceProvider implements ServiceProviderContract {
