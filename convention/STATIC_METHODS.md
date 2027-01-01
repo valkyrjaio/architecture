@@ -16,7 +16,7 @@ $table = $class::getTable();
 $entity = $class::fromValue($raw);
 ```
 
-No other Valkyrja target language supports this:
+Not every Valkyrja language supports this:
 
 | Language       | Static interface methods | Notes                                                    |
 | -------------- | ------------------------ | -------------------------------------------------------- |
@@ -26,9 +26,14 @@ No other Valkyrja target language supports this:
 | **Go**         | No                       | No static methods at all; interfaces are instance-only   |
 | **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check |
 
-No other language can enforce or dynamically dispatch a static interface method.
+Not every language can enforce or dynamically dispatch a static interface method.
 **No port calls a static method on a variable class, PHP included.** This
 document covers that call, and it covers nothing else.
+
+A call that a class makes on itself is not that call. PHP writes it `static::`,
+Python writes it `cls`, and TypeScript writes it `this` in a static method or
+`this.constructor` in an instance method
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)).
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
@@ -95,8 +100,8 @@ the replacement: a metadata registry that the developer fills in a service
 provider, keyed by class token.
 
 Warning: a call on a _variable_ class does not port, whatever the method
-returns. Only PHP can express `$type::fromValue($value)`, so PHP does not use it
-either. The exemption above covers the declaration, not that call. The
+returns. Java, Kotlin and Go cannot express `$type::fromValue($value)`, so no port
+uses it. The exemption above covers the declaration, not that call. The
 Construction Through a Variable Class section below owns the replacement for
 it.
 
@@ -109,7 +114,7 @@ it.
 PHP pattern:
 
 ```php
-// $type holds a class name. Only PHP can make this call.
+// $type holds a class name. Java, Kotlin and Go cannot make this call.
 $instance = $type::fromValue($raw);
 ```
 
@@ -233,15 +238,16 @@ registry.
 
 ## Summary
 
-| PHP pattern                 | Cross-language equivalent                           |
-| --------------------------- | --------------------------------------------------- |
-| `$class::fromValue($value)` | Container-registered factory                        |
-| `$class::getTable()`        | Entity metadata registry keyed by class token       |
-| `$class::getX()` generally  | Registry lookup via container, keyed by class token |
+| PHP pattern                 | Cross-language equivalent                                   |
+| --------------------------- | ----------------------------------------------------------- |
+| `$class::fromValue($value)` | Container-registered factory                                |
+| `$class::getTable()`        | Entity metadata registry keyed by class token               |
+| `$class::getX()` generally  | Registry lookup via container, keyed by class token         |
+| `$class::doX()`, a behavior | An instance from the container, called through its contract |
 
-The rule: **where PHP could make a static call on a variable class, every port
-uses an explicit registration**. The developer declares how the
-framework finds or creates the value; the framework never guesses.
+The rule: **where a language could make a static call on a variable class, every
+port uses an explicit registration**. The developer declares how the framework
+finds or creates the value; the framework never guesses.
 
 Each row holds `$class`, not a class name. `StringT::fromValue($value)` names the
 class, so it needs no registration and it stays.
