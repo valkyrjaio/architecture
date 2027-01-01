@@ -198,9 +198,12 @@ These are not a status, so a document can hold them:
 
 ## Put each statement where it belongs
 
+This rule governs the architecture repository.
+
 **The root documents, `convention/` and `component/` apply to every language.** They
 state what each port must do. They name a language only for an exception, and they give
-the reason for the exception with it.
+the reason for the exception with it. A list whose subject is the ports, such as the
+ports and their version support, also names each language, and so does an upgrade guide.
 
 **`language/<name>/` says how that language implements what the architecture requires,
 and why that way.** It applies to every repository of that language. It holds the tools,
@@ -226,8 +229,8 @@ decorator. Go does not have it.
 <!-- Right — the requirement, then the exception with its reason. -->
 
 A port lets an application declare a route with a marker on the method that handles it.
-Go has no marker, because the language has no construct that attaches metadata to a
-method.
+Go has no marker, because a Go program cannot read metadata on a method at run time. A
+Go application declares each route in a provider.
 ```
 
 ## Never attach a pointer to the clause that says why
@@ -304,8 +307,7 @@ method that one delegates to is the mechanism that goes stale.
   [Verify every name](#verify-every-name).
 - **Tag every fence with its language** — `php`, `java`, `ts`, `go`, `python`,
   `bash`. Highlighting and tooling read the tag.
-- **Show PHP first.** Add a second
-  example only for a language whose spelling differs. A Layer-2 guide shows only
+- **Show PHP only in a shared document.** A document in `language/<name>/` shows only
   its own language.
 - **The shape is what has to be right, not the surroundings.** An example is an
   illustration, not a compilable unit. See

@@ -9,8 +9,8 @@ documents, to the `template` repo, to the reusable CI workflows and rulesets in
 > it describes the process and the invariants that hold for _any_ port. Concrete,
 > language-specific quirks live in the **Findings log** (§10). Wherever the body
 > says "see Findings," expect that a real language hit a wrinkle there and yours
-> might too. When you finish a port, append your own findings — this is a living
-> document.
+> might too. When you finish a port, write what you found
+> in `language/<lang>/README.md`.
 
 ---
 
@@ -116,7 +116,8 @@ canon. Create the folder with:
 
 Then **update the shared docs** so the language is discoverable:
 
-- Add the language row and its characteristics to [`PORTS.md`](PORTS.md).
+- Add the language row to [`PORTS.md`](PORTS.md), and write its characteristics in
+  `language/<lang>/README.md`.
 - Add its package names to [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md).
 - Add its doc link to the language lists in the top-level `README.md` and
   [`AGENTS.md`](../AGENTS.md).
@@ -502,7 +503,7 @@ fixtures.
 
 Concrete, language-specific wrinkles that arose per port. Treat each as a
 _possibility to check for_ in your language — the analogous issue may or may not
-apply. Append a section when you finish a port.
+apply. Write the findings of a new port in `language/<lang>/README.md`.
 
 ### Python
 
