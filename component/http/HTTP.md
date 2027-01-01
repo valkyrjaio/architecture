@@ -374,6 +374,10 @@ Any other version, such as `HTTP/2.1`, throws
 `HttpMessageInvalidProtocolVersionException`, which extends the invalid argument base of
 Http Message.
 
+**A client cannot send the method `ANY`.** `ANY` is a word for the routes, and it stands
+for every method there. A request that a client sends with the method `ANY` throws
+`HttpRequestInvalidMethodException`, like a request with an unknown method.
+
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
