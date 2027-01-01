@@ -28,7 +28,7 @@ try {
 ### Catch the narrowest contract that covers what you can handle
 
 Each component declares a throwable contract of its own, and each concrete
-failure extends one of two bases: one for a failure the caller caused, one for a
+failure extends the base for a failure the caller caused, or the base for a
 failure at run time.
 
 ```text
