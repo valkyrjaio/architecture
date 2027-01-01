@@ -512,3 +512,71 @@ go build compiles with generated files
 - A cache data file shortens the cold start of a CGI or Lambda application
 - Go binary startup is near-instant — cache less critical here than other
   languages
+
+---
+
+## 8. Contracts
+
+### A contract is an `interface`
+
+Go has no `implements`. A type satisfies a contract when it has each method of the contract. The compiler checks the type
+at the place that uses it as the contract.
+
+```go
+type ChannelContract interface {
+	Send(message string) (int, error)
+	Close() error
+}
+
+type MailChannel struct {
+	sent int
+}
+
+func (c *MailChannel) Send(message string) (int, error) {
+	c.sent++
+
+	return 1, nil
+}
+
+func (c *MailChannel) Close() error { return nil }
+```
+
+**State the contract of a type with an assertion.** Without it, a missing method is an error at the code that uses the
+type, or no error when nothing uses the type yet. With it, the error is beside the type.
+
+```go
+var _ ChannelContract = (*MailChannel)(nil)
+```
+
+A type satisfies each contract whose methods it has, so it can satisfy many at the same time.
+
+### A contract embeds a contract
+
+```go
+type QueuedChannelContract interface {
+	ChannelContract
+
+	Flush() error
+}
+```
+
+### An embedded struct shares an implementation
+
+Go has no abstract class. A struct embeds another struct, and Go promotes the methods of the embedded struct:
+
+```go
+type channelState struct {
+	ready bool
+}
+
+func (s *channelState) IsReady() bool { return s.ready }
+
+type MailChannel struct {
+	channelState
+
+	sent int
+}
+```
+
+Warning: a method of the embedded struct never calls a method that the outer struct declares. A base struct that has
+overridable steps uses a steps contract ([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go)).

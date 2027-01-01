@@ -454,6 +454,8 @@ is false.
   [`language/php/README.md`](../language/php/README.md). A second document uses
   those names, and it does not redefine them. A `component/` document
   establishes no such name, because it carries no example.
+- Use `ChannelContract` and `MailChannel` for an example of a contract, as the
+  section "Contracts" of each language document does.
 - Never write `Foo` or `Bar`.
 
 ## When you edit an existing document

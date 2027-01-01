@@ -463,3 +463,78 @@ the loader or the bundler of the application reads the generated files as source
 - `sindri` generates the cache data files before the application starts, or before
   a bundler runs
 - A bundler needs one pass, because `sindri` reads source and never the output
+
+---
+
+## 9. Contracts
+
+### A contract is an `interface`
+
+A class satisfies a contract when it has each member of the contract. The compiler does that check, and `implements` is
+optional. **Write `implements` on each class that satisfies a contract.** Without it, a missing method is an error at the
+code that uses the class. With it, the error is on the class.
+
+```typescript
+interface ChannelContract {
+    send(message: string): number
+
+    close(): void
+}
+
+class MailChannel implements ChannelContract {
+    send(message: string): number {
+        return 1
+    }
+
+    close(): void {}
+}
+```
+
+A class can implement many contracts, a contract can extend a contract, and a contract can declare a `readonly` property:
+
+```typescript
+interface QueuedChannelContract extends ChannelContract {
+    readonly queue: string
+
+    flush(): void
+}
+```
+
+### An abstract class shares an implementation
+
+A base implements the contract and holds the code that its subclasses share. The base declares each method that it leaves
+out as `abstract`, because TypeScript requires it. The name of the base has no prefix, because its directory has the
+`Abstract` segment.
+
+```typescript
+// App/Channel/Abstract/Channel.ts
+abstract class Channel implements ChannelContract {
+    sendAll(messages: string[]): number {
+        return messages.reduce((total, message) => total + this.send(message), 0)
+    }
+
+    abstract send(message: string): number
+
+    abstract close(): void
+}
+```
+
+### A contract does not exist at run time
+
+The compiler removes each interface. So `instanceof` works with a class and not with a contract, and a contract cannot be a
+container key. A container key is a string for this reason.
+
+```typescript
+channel instanceof MailChannel // true — a class exists at run time
+channel instanceof ChannelContract // compile error — a contract is not a class
+```
+
+**Write one type guard beside the contract to test for it.** The guard tests for a member that only this contract has:
+
+```typescript
+namespace ChannelContract {
+    export function instanceOf(value: unknown): value is ChannelContract {
+        return typeof value === 'object' && value !== null && 'send' in value
+    }
+}
+```

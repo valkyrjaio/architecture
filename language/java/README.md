@@ -452,3 +452,80 @@ The command wins for these reasons:
 - The framework must publish a `-sources.jar`, so the build tool can read the source of
   each framework provider
 - Generates the cache data classes
+
+---
+
+## 9. Contracts
+
+### A contract is an `interface`
+
+A class lists each contract after `implements`. The compiler checks the class, and a missing method is a compile error.
+
+```java
+public interface ChannelContract {
+    int send(String message);
+
+    void close();
+}
+
+public class MailChannel implements ChannelContract {
+    @Override
+    public int send(String message) {
+        return 1;
+    }
+
+    @Override
+    public void close() {}
+}
+```
+
+An interface is the contract, and an abstract class is not, because a class can implement many interfaces and can extend
+only one class. A record can also implement an interface, and it cannot extend a class.
+
+```java
+public class MailChannel implements ChannelContract, AutoCloseable
+```
+
+### An abstract class shares an implementation
+
+A base implements the contract and holds the code that its subclasses share. The name of the base has no prefix, because
+its package has the `abstract_` segment.
+
+```java
+package app.channel.abstract_;
+
+public abstract class Channel implements ChannelContract {
+    public int sendAll(List<String> messages) {
+        return messages.stream().mapToInt(this::send).sum();
+    }
+}
+```
+
+### A contract has no default method
+
+Java permits a `default` method on an interface. **A contract never declares one**
+([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)). Shared behavior goes in an abstract class.
+
+```java
+// Wrong — each channel inherits an answer that it did not choose.
+public interface ChannelContract {
+    default boolean isReady() {
+        return true;
+    }
+}
+
+// Right — each channel gives its own answer.
+public interface ChannelContract {
+    boolean isReady();
+}
+```
+
+### A contract can have a type parameter
+
+```java
+public interface RepositoryContract<T> {
+    T find(String id);
+
+    void save(T entity);
+}
+```

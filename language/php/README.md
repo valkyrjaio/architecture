@@ -1,7 +1,7 @@
 # PHP Port — Implementation Notes
 
 > Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
-> `SINDRI.md`
+> `SINDRI.md`, `CONTRACTS.md`
 
 The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
 component's own document before you act on a rule below.
@@ -414,3 +414,65 @@ A binding-key constants file that a port genuinely needs is a different thing, a
 Every provider list method (`getComponentProviders`, `getContainerProviders`, `getHttpProviders` etc.) returns a literal
 list of constructed providers — never a constant reference, and never a `::class` string, which the declared
 provider-contract array type does not accept. A publish callback is the separate case that takes a method reference.
+
+---
+
+## 8. Contracts
+
+### A contract is an `interface`
+
+A class lists each contract after `implements`. PHP checks the class when the class loads, and a missing method is a fatal
+error. The static analysis finds the same failure before the code runs.
+
+```php
+interface ChannelContract
+{
+    public function send(string $message): int;
+
+    public function close(): void;
+}
+
+class MailChannel implements ChannelContract
+{
+    public function send(string $message): int
+    {
+        return 1;
+    }
+
+    public function close(): void
+    {
+    }
+}
+```
+
+An interface is the contract, and an abstract class is not, because a class can implement many interfaces and can extend
+only one class:
+
+```php
+class MailChannel implements ChannelContract, Stringable
+```
+
+### An abstract class shares an implementation
+
+A base implements the contract and holds the code that its subclasses share. It can leave a method of the contract out,
+because the contract declares the method already. The name of the base has no prefix, because its namespace has the
+`Abstract` segment.
+
+```php
+namespace App\Channel\Abstract;
+
+abstract class Channel implements ChannelContract
+{
+    /** @param list<string> $messages */
+    public function sendAll(array $messages): int
+    {
+        return array_sum(array_map($this->send(...), $messages));
+    }
+}
+```
+
+### The types of a contract
+
+A contract can declare a union type (`int|string`), an intersection type (`ChannelContract&Stringable`) and a nullable
+type (`?string`). PHP checks each one when the method runs. A type that PHP cannot declare, such as `list<string>`, goes in
+the doc comment, and only the static analysis checks it.

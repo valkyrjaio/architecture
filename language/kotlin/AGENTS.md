@@ -32,8 +32,9 @@ Kotlin idiom.
   closed.
 - **Open classes and overridable steps** follow
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
-- **No traits.** Share behavior via `abstract class` or interface default
-  methods.
+- **No traits.** Share behavior via `abstract class`. Kotlin permits a body on a
+  method of an interface, and a contract never has one
+  ([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)).
 - Every file starts with the license header.
 
 ### Exceptions

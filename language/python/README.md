@@ -1,6 +1,6 @@
 # Python Port — Implementation Notes
 
-> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`,
+> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`,
 > `PROVIDER_CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
@@ -32,15 +32,19 @@
 ```python
 # The root — a contract. Every throwable of the framework carries it.
 class ThrowableContract(Exception, ABC):
+    @abstractmethod
+    def get_trace_code(self) -> str: ...
+
+
+# The bases — parity names, native roots
+class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
     def get_trace_code(self) -> str:
         return ThrowableFactory.get_trace_code(self)
 
 
-# The bases — parity names, native roots
-class ValkyrjaRuntimeException(RuntimeError, ThrowableContract): pass
-
-
-class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract): pass
+class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract):
+    def get_trace_code(self) -> str:
+        return ThrowableFactory.get_trace_code(self)
 
 
 # One contract per component — always present
@@ -83,6 +87,9 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
 **Raise only a concrete exception.** Warning: `ABC` does not enforce this rule. `object.__new__` is the method that rejects
 a class with an abstract method, and `BaseException` has a `__new__` of its own. So an abstract exception constructs, and
 an unimplemented `@abstractmethod` on it changes nothing.
+
+Warning: a throwable that extends a contract without one of the bases must declare `get_trace_code`. Python reports nothing
+when the method is missing, and the method then returns `None`.
 
 A base can raise an error in its constructor instead. Each abstract class then marks itself, and the constructor reads the
 mark from the class that the caller named:
@@ -716,3 +723,85 @@ string.Template → generate AppHttpRoutingData etc.
         ↓
 deploy with generated files
 ```
+
+---
+
+## 10. Contracts
+
+### A contract is an `ABC`
+
+Python has no `interface`. A contract is a class that extends `ABC`, and each method has `@abstractmethod`. Python checks a
+class when code constructs it, and a missing method raises `TypeError`.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class ChannelContract(ABC):
+    @abstractmethod
+    def send(self, message: str) -> int:
+        """Send a message, and return the number of receivers."""
+
+    @abstractmethod
+    def close(self) -> None:
+        """Close the connection."""
+
+
+class MailChannel(ChannelContract):
+    def send(self, message: str) -> int:
+        return 1
+
+    def close(self) -> None:
+        pass
+
+
+class BadChannel(ChannelContract):
+    pass
+
+
+BadChannel()  # TypeError — the class does not implement close and send
+```
+
+Warning: Python does not do this check for an exception. Section 1 has the reason.
+
+Write `class ChannelContract(ABC)`, and not `class ChannelContract(metaclass=ABCMeta)`. The result is the same, and the
+first form reads as what it is.
+
+A class can extend many contracts, and it must implement the methods of each one:
+
+```python
+class MailChannel(ChannelContract, ClosableContract): ...
+```
+
+### A base shares an implementation
+
+A base extends the contract and `ABC`, and it holds the code that its subclasses share. Its name has no `Abstract`, because
+its package has the `abstract` segment.
+
+Python permits a body on an abstract method. **A contract never has one**
+([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)), and the method of a contract holds its docstring or
+`...` only. An abstract method of a base can have a body. A subclass must still declare the method, and it can call the body
+with `super()`:
+
+```python
+class Channel(ChannelContract, ABC):
+    @abstractmethod
+    def describe(self) -> dict[str, str]:
+        return {'kind': 'channel'}
+
+
+class MailChannel(Channel):
+    def describe(self) -> dict[str, str]:
+        return super().describe() | {'transport': 'mail'}
+
+    def send(self, message: str) -> int:
+        return 1
+
+    def close(self) -> None:
+        pass
+```
+
+### Python does not check the types
+
+`@abstractmethod` checks that a method exists. It does not check the parameters or the return type. The type checker does
+that check before the code runs. An application that needs the check at run time can use a library such as `beartype`.
