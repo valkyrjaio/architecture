@@ -222,8 +222,9 @@ Each of these tools needs care:
   reports complexity as a warning up to `absoluteComplexity`, and the gate hides
   warnings. Set `complexity` and `absoluteComplexity` to 10.
 - **Checkstyle** allows 150 lines by default, and it counts the line of each brace.
-  Set `max` to 27, and set `countEmpty` to `false`. Its `CyclomaticComplexity`
-  allows 10 by default.
+  Set `max` to 27. Set `countEmpty` to `false`, which leaves out each blank line, each
+  line comment and each block comment. Its `CyclomaticComplexity` allows 10 by
+  default.
 - **ESLint** counts the signature and the closing brace. Set `max` to 27, and
   set `skipBlankLines` and `skipComments`. A signature on several lines makes the
   check stricter. Set `complexity` to 10, because its default is 20.
