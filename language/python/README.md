@@ -32,15 +32,19 @@
 ```python
 # The root — a contract. Every throwable of the framework carries it.
 class ThrowableContract(Exception, ABC):
+    @abstractmethod
+    def get_trace_code(self) -> str: ...
+
+
+# The bases — parity names, native roots
+class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
     def get_trace_code(self) -> str:
         return ThrowableFactory.get_trace_code(self)
 
 
-# The bases — parity names, native roots
-class ValkyrjaRuntimeException(RuntimeError, ThrowableContract): pass
-
-
-class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract): pass
+class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract):
+    def get_trace_code(self) -> str:
+        return ThrowableFactory.get_trace_code(self)
 
 
 # One contract per component — always present
@@ -769,8 +773,12 @@ class MailChannel(ChannelContract, ClosableContract): ...
 ### A base shares an implementation
 
 A base extends the contract and `ABC`, and it holds the code that its subclasses share. Its name has no `Abstract`, because
-its package has the `abstract` segment. A subclass must still declare each abstract method, and it can call the body with
-`super()`:
+its package has the `abstract` segment.
+
+Python permits a body on an abstract method. **A contract never has one**
+([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)), and the method of a contract holds its docstring or
+`...` only. An abstract method of a base can have a body. A subclass must still declare the method, and it can call the body
+with `super()`:
 
 ```python
 class Channel(ChannelContract, ABC):

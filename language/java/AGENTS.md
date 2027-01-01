@@ -77,7 +77,8 @@ Java nuances:
   those segments. The `STRUCTURE.md` _name_ rules still hold (an abstract
   class's name must not contain `Abstract`; an enum's must not contain `Enum`).
 - **No traits.** Java has no trait construct, so there is no `trait` segment —
-  share behavior via abstract classes or interface `default` methods.
+  share behavior via abstract classes. A contract never declares a `default`
+  method ([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)).
 - **Attributes → annotations.** The attribute marker is a Java annotation
   (`@interface`). An annotation type lives in the `attribute` package.
 - **A route attribute's handler element is the class and the method name**

@@ -501,18 +501,22 @@ public abstract class Channel implements ChannelContract {
 }
 ```
 
-### A default method adds to a contract
+### A contract has no default method
 
-An interface can hold a `default` method. A class that implements the contract inherits the method, and it can override it.
-So a contract can get a new method, and each class that implements the contract still compiles.
+Java permits a `default` method on an interface. **A contract never declares one**
+([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)). Shared behavior goes in an abstract class.
 
 ```java
+// Wrong — each channel inherits an answer that it did not choose.
 public interface ChannelContract {
-    int send(String message);
-
     default boolean isReady() {
         return true;
     }
+}
+
+// Right — each channel gives its own answer.
+public interface ChannelContract {
+    boolean isReady();
 }
 ```
 

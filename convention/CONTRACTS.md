@@ -13,9 +13,15 @@ A contract defines:
 - The parameter types and return types of those methods
 - The intent and the behavior expected (the contract documents them, and the type system does not enforce them)
 
-Contracts are never instantiated directly. They exist solely to define the shape of something, not to provide
-implementation. Implementations satisfy the contract — the framework and application code depend on the contract, never
-the implementation.
+Contracts are never instantiated directly. Implementations satisfy the contract. The framework and the application code
+depend on the contract, and never on the implementation.
+
+**A contract never holds an implementation**, also where the language permits one. So an implementer inherits no behavior
+that it did not choose. The implementation that Valkyrja ships shows how it can be done. Shared behavior goes in an
+abstract base, and an implementer chooses whether to extend it.
+
+The rule also holds for a new method on a contract. The new method breaks each implementation, so the change takes the `!`
+marker ([`COMMIT_CONVENTION.md`](COMMIT_CONVENTION.md)).
 
 A contract declares no static method, in any port ([`STATIC_METHODS.md`](STATIC_METHODS.md#the-rules)).
 
