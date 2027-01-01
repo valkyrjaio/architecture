@@ -426,13 +426,15 @@ This is a cross-component rule: the listener collection in
 lookup, and a dynamic path costs a pattern match, so the order is a performance
 rule rather than a preference.
 
-**The `getAll` of the route collection holds each route of its result once, with
-the route name as the key.** Two routes can share one path and answer different
-methods. Where the caller asks for the routes of any method, the result holds
-both of them.
-
 **The compiled pattern is a port-local form.** A port compiles the pattern for
 the engine its language has, and the compiled form never crosses ports.
+
+### The collection lists its routes by name
+
+**`getAll` takes a request method, and it holds each route of its result once,
+with the route name as the key.** The method `ANY` asks for the routes of every
+method. Two routes can share one path and answer different methods, and the result
+for `ANY` holds both of them.
 
 ---
 
