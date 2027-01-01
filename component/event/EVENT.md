@@ -81,8 +81,8 @@ reads them back.
 
 **An event opts into a behavior through a contract, and each of these contracts is
 optional.** An event implements `ArgumentsCapableEventContract` where it carries
-arguments its listeners take, and `DispatchCollectableEventContract` where the caller wants what the listeners
-returned. An event that implements neither is a plain event.
+arguments its listeners take, and `DispatchCollectableEventContract` where the caller
+wants what the listeners returned. An event that implements neither is a plain event.
 
 ### Order
 
@@ -245,8 +245,8 @@ the listeners of an event. The bare form takes the listener or the event itself,
 the form with a `ById` suffix takes its id. An add takes the listener, which holds its
 own ids.
 
-It answers whether a listener is registered, adds and removes one, reports every
-listener for an event, replaces the whole set for an event, and exports and
+The collection answers whether a listener is registered, adds and removes one, reports
+every listener for an event, replaces the whole set for an event, and exports and
 imports its own data for the cache.
 
 A listener may be added and removed at run time. The collection is not frozen
