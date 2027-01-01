@@ -366,7 +366,9 @@ A port builds each of those collections from the raw query string, the raw body 
 
 **The minor version `0` of HTTP/2 and HTTP/3 is implied** (RFC 9110, section 2.5). A
 server can report `HTTP/2.0` or `HTTP/3.0`, and each one is the same version as `HTTP/2`
-or `HTTP/3`. A request with a version that does not exist, such as `HTTP/2.1`, fails.
+or `HTTP/3`. A version that does not exist, such as `HTTP/2.1`, throws
+`HttpMessageInvalidProtocolVersionException`, which extends the invalid argument base of
+Http Message.
 
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
