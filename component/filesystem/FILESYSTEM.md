@@ -122,10 +122,11 @@ separate operations rather than one that guesses.
 moves everything under it. A store that keeps a directory only as the start of its
 files' paths, such as S3, moves each of those files. It copies every file before it
 removes the first original, so a failure loses no file. Each file keeps its
-visibility.
+visibility. Each directory keeps its visibility too, except in a store that holds no
+visibility for a directory.
 
-**A directory exists in such a store when at least one path starts with its name
-and a separator.** So an operation on `dir` never takes a file in `dirt`.
+**In a store such as S3, a directory exists when at least one path starts with the name of
+the directory and a separator.** So an operation on `dir` never takes a file in `dirt`.
 
 **`createDir` makes a directory that exists while it holds no file, in every store.**
 It does the same for each directory of the path, also for one that exists already. The
@@ -227,6 +228,16 @@ the intent and each adapter maps it.
 The two named forms exist because those are the only two intents, and naming them
 removes the chance of passing the wrong value.
 
+**A directory that the component creates is private.** The rule covers a directory that
+`createDir` makes, and each missing directory that an operation makes on the way to a new
+path. The rule does not cover a store that holds no visibility for a directory, such as S3.
+
+**A public file in a private directory is not open to another program on a local disk.** A
+visibility change of a file never changes a directory of the path of the file. Where
+another program must read the file, the caller makes each directory of that path public. No
+operation changes the visibility of the root, so the root gets its permissions outside the
+component.
+
 **A visibility change of a directory changes the directory itself, and never the
 files under it.** So a directory that becomes public never makes a private file
 public. A visibility change of the root does not go, and neither does a visibility change
@@ -300,8 +311,8 @@ many.
 
 ### Set visibility explicitly
 
-An adapter's default differs by service. State the intent on write, so the same
-code gives the same answer on every adapter.
+An adapter's default for a file differs by service. State the intent on write, so the
+same code gives the same answer on every adapter.
 
 ---
 
