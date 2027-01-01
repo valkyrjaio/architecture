@@ -551,6 +551,40 @@ response body as bytes. An uploaded file moves to its target as bytes. A client
 adapter sends and receives a body as bytes. The response cache reads the body as bytes,
 and stores the response only when they are valid UTF-8.
 
+### The limit of a request body
+
+**An entry point that receives the request body itself holds it to a limit.** The body is
+in memory before the application starts on the request. With no limit, one client can fill
+the memory of the server.
+
+`requestBodyLimit` in `HttpConfigContract` holds the limit in bytes, and `HttpConfig`
+sets it to 8,388,608, which is 8 MiB. The setting is in the application config, because
+an entry point receives that config and reads the body before a container of the request
+exists.
+
+**The entry point counts the bytes that arrive.** A body with no `Content-Length`, or
+with a wrong one, meets the same limit. A body as large as the limit is accepted.
+
+| The request                                                                                            | The entry point                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| has a `Content-Length` above the limit                                                                 | answers 413, and keeps no body             |
+| passes the limit while the body arrives                                                                | answers 413, and keeps no more of the body |
+| has a `multipart/form-data` body that cannot be parsed, such as one with no boundary in the media type | answers 400                                |
+| ends because the client breaks off                                                                     | sends no answer, and builds no request     |
+
+Each of these answers has an empty body. No middleware runs, because no request exists.
+
+Warning: a client that is still sending can miss an answer where the server closes the
+connection at once. So an entry point reads and discards the rest of a body that is too
+large, before it closes the connection or uses it again. It can stop after a limit of time
+or size, because a client can send without an end.
+
+**A port has no `requestBodyLimit`, and the table does not apply to it, where the server
+receives the body before the framework runs**, as a web server does for PHP. A limit in
+the framework comes too late there, so the limit of the server holds. Warning:
+`post_max_size` of PHP is not that limit. It stops the parsing of a larger form, and the
+request still runs, with an empty form and no files.
+
 ---
 
 ## Routing
@@ -729,6 +763,7 @@ fresh HTTP application to read the route collection
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
 | an `Attribute` routing subcomponent                                     | reading attributes is optional                                                                                |
 | a `Collector` routing directory                                         | only a port that reads attributes needs one                                                                   |
+| `requestBodyLimit`                                                      | the server receives the body before the framework runs, and holds the limit                                   |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 

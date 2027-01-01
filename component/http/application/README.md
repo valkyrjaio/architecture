@@ -33,16 +33,19 @@ the shared class it extends, the port qualifies the shared class.
 
 `HttpConfigContract` extends `ConfigContract`, and it adds one list per HTTP
 stage. Each list names the middleware classes scheduled globally at that stage.
+`requestBodyLimit` holds the limit of a request body in bytes
+([The limit of a request body](#the-limit-of-a-request-body)).
 
-| Property                    | Holds                            | Default                                                         |
-| --------------------------- | -------------------------------- | --------------------------------------------------------------- |
-| `requestReceivedMiddleware` | the `RequestReceived` middleware | an empty set                                                    |
-| `routeMatchedMiddleware`    | the `RouteMatched` middleware    | an empty set                                                    |
-| `routeNotMatchedMiddleware` | the `RouteNotMatched` middleware | `ViewRouteNotMatchedMiddleware`                                 |
-| `routeDispatchedMiddleware` | the `RouteDispatched` middleware | an empty set                                                    |
-| `throwableCaughtMiddleware` | the `ThrowableCaught` middleware | `LogThrowableCaughtMiddleware`, `ViewThrowableCaughtMiddleware` |
-| `sendingResponseMiddleware` | the `SendingResponse` middleware | an empty set                                                    |
-| `responseSentMiddleware`    | the `ResponseSent` middleware    | an empty set                                                    |
+| Property                    | Holds                              | Default                                                         |
+| --------------------------- | ---------------------------------- | --------------------------------------------------------------- |
+| `requestReceivedMiddleware` | the `RequestReceived` middleware   | an empty set                                                    |
+| `routeMatchedMiddleware`    | the `RouteMatched` middleware      | an empty set                                                    |
+| `routeNotMatchedMiddleware` | the `RouteNotMatched` middleware   | `ViewRouteNotMatchedMiddleware`                                 |
+| `routeDispatchedMiddleware` | the `RouteDispatched` middleware   | an empty set                                                    |
+| `throwableCaughtMiddleware` | the `ThrowableCaught` middleware   | `LogThrowableCaughtMiddleware`, `ViewThrowableCaughtMiddleware` |
+| `sendingResponseMiddleware` | the `SendingResponse` middleware   | an empty set                                                    |
+| `responseSentMiddleware`    | the `ResponseSent` middleware      | an empty set                                                    |
+| `requestBodyLimit`          | the largest request body, in bytes | 8,388,608, which is 8 MiB                                       |
 
 Warning: a list you pass **replaces** the default. Re-list a built-in you keep,
 or the list you pass takes that built-in away.
@@ -162,6 +165,35 @@ App.run(new Config())
 Each runtime that needs its own server gets a directory, and its entry takes the
 runtime's name: `OpenSwoole/OpenSwooleApp`. A port names the runtimes its own
 ecosystem has.
+
+## The limit of a request body
+
+The entry point reads a request body into memory, and it keeps no more than
+`requestBodyLimit`. It answers 413 to a larger body, with a `Content-Length` or without
+one. The limit counts the whole body, so the limit for an upload holds the file and the
+other fields of the form.
+
+Set the limit in your config:
+
+```text
+class Config extends HttpConfig {
+
+    construct() {
+        super(
+            // ...the other settings
+            requestBodyLimit: 32 * 1024 * 1024,
+        )
+    }
+}
+```
+
+Warning: each request in progress can hold a body as large as the limit, and its form and
+its files take more memory. Send a very large file to a file store rather than raise the
+limit for every route.
+
+The entry point also answers 400 to a `multipart/form-data` body that it cannot parse,
+and it sends no answer where the client breaks off. No middleware runs in these cases, and
+none runs for a 413, because no request exists.
 
 ## Serving many requests from one process
 

@@ -41,6 +41,9 @@ A port copies the file and makes these changes:
    is only about markers. Such a port writes each other example that declares with a
    marker as the same declaration in a provider's list. It also leaves
    `getControllerClasses` and `getListenerClasses` out of every example.
+7. In a port with no `requestBodyLimit`, leaves out the section, the sentence and the
+   table row that are about it. Such a port names the limit of its server in that place
+   ([The limit of a request body](http/HTTP.md#the-limit-of-a-request-body)).
 
 A port changes nothing else. The prose is the same in every port, so an edit to
 it belongs in the master rather than in one port's copy. A port that needs the
