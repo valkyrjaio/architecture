@@ -1,7 +1,7 @@
 # ATTRIBUTES.md — what a route attribute declares, and what it is named
 
 The **cross-language** convention for the arguments a route attribute declares.
-It applies in every Valkyrja repository, and in every protocol component.
+It applies in every port that reads attributes, and in every protocol component.
 
 It holds no code example, and it names no component's own attribute or data
 class. A rule that carries a real name goes false when the name changes. So
@@ -12,8 +12,9 @@ This document uses one term for the facility. PHP has an attribute, Java has an
 annotation, and Python and TypeScript have a decorator. One term for one thing is
 the rule, so this document writes **attribute** throughout.
 
-Go has no such facility. A Go application declares each route in a provider
-list, which every port supports. That is a language limit rather than a gap.
+**No port has to read attributes.** They are a feature of a language, and not part of
+[the baseline](PORT_PARITY.md#attributes-are-not-part-of-the-baseline). Every port lets an
+application declare each route in a provider list.
 
 [`HANDLERS.md`](HANDLERS.md) holds the rest of what an attribute is:
 

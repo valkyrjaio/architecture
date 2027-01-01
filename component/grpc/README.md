@@ -27,9 +27,8 @@ provider builds the handlers.
 
 ## Declaring a service
 
-Declare the service name on the class and the remote method on the method, where
-the language has a marker for that. The collector reads each class a route
-provider lists.
+In a port that reads markers, declare the service name on the class and the remote method
+on the method. The collector reads each class a route provider lists.
 
 ```text
 @Service(service: "example.Greeter")
@@ -57,8 +56,10 @@ class GreeterController {
 
 ### Declaring methods in a provider
 
-A route provider returns the classes to scan and any prebuilt route. A
-component provider that implements Grpc's `ComponentProviderContract` returns
+A route provider returns its routes. In a port that reads markers, it also returns the
+classes to scan.
+
+A component provider that implements Grpc's `ComponentProviderContract` returns
 the route provider from `getGrpcProviders`, and the application lists that
 component provider in its config
 ([Grpc Application](application/README.md#the-component-provider)).
@@ -419,9 +420,9 @@ one through the container ([Container](../container/README.md) covers bindings).
 
 ### Middleware on one method
 
-Declare it on the method, and the router appends it to the stage handlers for
-that call alone. A method's route carries a list per stage, and the stage a class
-lands in follows from the contracts the class implements.
+Declare it on the route, and the router appends it to the stage handlers for that call
+alone. A route carries a list per stage. In a port that reads markers, the middleware
+marker names no stage, and the stage follows from the contracts the class implements.
 
 `RouteNotMatched` takes no method-level middleware, because no route matched. An
 unknown method answers `UNIMPLEMENTED`, and that stage is where an application
@@ -465,14 +466,14 @@ documents it.
 
 The component ships one provider per area, and they bind:
 
-| Binding                     | Is                                                    |
-| --------------------------- | ----------------------------------------------------- |
-| `RouteCollectionContract`   | the methods, and the lookup the router uses           |
-| `RouteCollectorContract`    | the collector for the way this port declares a method |
-| `RouterContract`            | the router                                            |
-| each stage handler contract | that stage's handler, as a singleton                  |
-| `ServiceHandlerContract`    | the handler that runs a call end to end               |
-| each shipped middleware     | bound under its own name                              |
+| Binding                     | Is                                          |
+| --------------------------- | ------------------------------------------- |
+| `RouteCollectionContract`   | the methods, and the lookup the router uses |
+| `RouteCollectorContract`    | the collector, in a port that reads markers |
+| `RouterContract`            | the router                                  |
+| each stage handler contract | that stage's handler, as a singleton        |
+| `ServiceHandlerContract`    | the handler that runs a call end to end     |
+| each shipped middleware     | bound under its own name                    |
 
 The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
 `RouteDispatched`. The provider of `Middleware` binds the others.

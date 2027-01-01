@@ -86,23 +86,23 @@ the kind sets the status and the content type rather than the call site.
 
 ### `Routing/`
 
-| Directory     | Holds                                                    |
-| ------------- | -------------------------------------------------------- |
-| `Data/`       | a route, and its parameters, as data                     |
-| `Collection/` | the routes, and the lookup a matcher uses                |
-| `Collector/`  | one per way a port declares a route                      |
-| `Matcher/`    | turns a request into a route, and resolves its casts     |
-| `Dispatcher/` | calls the route's handler                                |
-| `Middleware/` | the contracts and the handlers of the route stages       |
-| `Processor/`  | fills in what a declared route left out                  |
-| `Url/`        | builds a path from a route and its parameters            |
-| `Controller/` | the base a port's controllers extend, where it has one   |
-| `Factory/`    | construction for a route and its parts                   |
-| `Marker/`     | the marker a port declares a route with, and its handler |
+| Directory     | Holds                                                                              |
+| ------------- | ---------------------------------------------------------------------------------- |
+| `Data/`       | a route, and its parameters, as data                                               |
+| `Collection/` | the routes, and the lookup a matcher uses                                          |
+| `Collector/`  | reads the routes that an attribute declares, in a port that reads attributes       |
+| `Matcher/`    | turns a request into a route, and resolves its casts                               |
+| `Dispatcher/` | calls the route's handler                                                          |
+| `Middleware/` | the contracts and the handlers of the route stages                                 |
+| `Processor/`  | fills in what a declared route left out                                            |
+| `Url/`        | builds a path from a route and its parameters                                      |
+| `Controller/` | the base a port's controllers extend, where it has one                             |
+| `Factory/`    | construction for a route and its parts                                             |
+| `Marker/`     | the attributes that declare a route and its parts, in a port that reads attributes |
 
 The collection and the collector are separate. A cached run loads the collection
-and runs no collector, so a port with one way of declaring a route still has
-both.
+and runs no collector, so a port that reads attributes has both. A port that reads none has
+only the collection.
 
 **The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
 `Routing/Middleware/` holds their contracts and their handlers, in the same
@@ -168,10 +168,10 @@ point the runtime at that entry and the framework owns everything inward.
 
 ### Declare routes
 
-Declare them in a **route provider** listed in the application's config, as a
-literal list the build tool can read. A port whose language has attributes or
-decorators may instead declare a route on the controller method and list the
-controller classes to scan ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
+Declare them in a **route provider** listed in the application's config, as a literal
+list the build tool can read. In a port that reads attributes, you can also declare a
+route on the controller method, and list the controller classes to scan
+([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A route states its path, the methods it answers, its name, and its handler.
 
@@ -225,8 +225,8 @@ than the framework's to hide.
 
 ### Refine a declared route
 
-A declaration may be refined rather than repeated, and **which modifiers reach
-the whole class is part of the contract**:
+In a port that reads attributes, a declaration may be refined rather than repeated.
+**Which modifiers reach the whole class is part of the contract**:
 
 | Modifier   | Declared on                        | Applies to                                        |
 | ---------- | ---------------------------------- | ------------------------------------------------- |
@@ -509,8 +509,8 @@ caller sets per request.
 
 The route pipeline is the same in every port:
 
-1. A **collector** reads routes from a provider, or from a declaration on a
-   controller class.
+1. The **route providers** give their routes. In a port that reads attributes, a
+   **collector** also reads routes from the controller classes.
 2. A **processor** turns a declared path into a matchable form, and compiles the
    pattern for a route that carries parameters.
 3. A **collection** holds every route, indexed for lookup rather than scanned,
@@ -616,7 +616,8 @@ fresh HTTP application to read the route collection
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
-| an `Attribute` routing subcomponent                                     | only a language with attributes declares that way                                                             |
+| an `Attribute` routing subcomponent                                     | reading attributes is optional                                                                                |
+| a `Collector` routing directory                                         | only a port that reads attributes needs one                                                                   |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 

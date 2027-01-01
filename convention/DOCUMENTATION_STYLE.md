@@ -60,18 +60,18 @@ It does not govern:
 
 Rules 1, 2, and 7 carry the most weight. This paragraph breaks each of them:
 
-> Because the generated cache must mirror what reflection produces exactly, and
+> Because the generated cache must mirror what the framework produces exactly, and
 > because a duplicate registration is considered to be the developer's error
 > rather than something that ought to be silently repaired by the framework,
-> middleware is appended by both the runtime collector and `sindri` without any
+> middleware is appended by both the framework and `sindri` without any
 > deduplication step being applied to it.
 
 The same content in STE:
 
-> The runtime collector and `sindri` append each middleware in order. Neither one
+> The framework and `sindri` append each middleware in order. Neither one
 > dedupes. A duplicate registration is the developer's error. The framework does
-> not correct the duplicate, because the generated cache must match reflection
-> exactly.
+> not correct the duplicate, because the generated cache must match the result at run
+> time exactly.
 
 **A shorter document is not the goal.** STE often makes a dense paragraph longer,
 because one run-on sentence becomes three plain ones. Count re-reads, not words.
@@ -249,16 +249,15 @@ the rule and not the language ([Code examples](#code-examples)).
 ```markdown
 <!-- Wrong — a list of languages and their spellings, in a document for every language. -->
 
-PHP declares a route with an attribute, Java with an annotation, and TypeScript with a
-decorator. Go does not have it.
+PHP, Java and TypeScript throw an exception on a failure, and Python raises one. Go does
+not have it.
 ```
 
 ```markdown
 <!-- Right — the requirement, then the exception with its reason. -->
 
-A port lets an application declare a route with a marker on the method that handles it.
-Go has no marker, because a Go program cannot read metadata on a method at run time. A
-Go application declares each route in a provider.
+A method reports a failure with a throwable. Go returns an `error` value instead, because Go
+has no exceptions.
 ```
 
 ## Never attach a pointer to the clause that says why

@@ -55,8 +55,8 @@ also run without a match ([`LIFECYCLE.md`](LIFECYCLE.md#the-stages)).
 
 ## The marker is metadata only
 
-A port whose language has attributes, annotations or decorators lets an
-application declare a route on the method that handles it. That declaration is
+In a port that reads attributes, annotations or decorators, an application can declare a
+route on the method that handles it. That declaration is
 **metadata and nothing else**. It records what to register. It never registers
 anything itself, and nothing reads it at run time on the hot path.
 
@@ -68,8 +68,9 @@ method reference, a constant and an enum case each count as a literal. The tool 
 the argument as it is written, so it cannot read a value computed as the marker's
 own file loads, and the run stops ([`SINDRI.md`](SINDRI.md#how-it-reads)).
 
-A port whose language has no such facility declares routes only in a provider
-list, and that is a language limit rather than a gap.
+No port has to read such a marker
+([`PORT_PARITY.md`](PORT_PARITY.md#attributes-are-not-part-of-the-baseline)). An
+application of a port that reads none declares its routes in a provider list.
 
 **Only the classes a provider lists are scanned.** Scanning a whole source tree
 is slow, and it finds markers in code the application did not mean to register.
@@ -78,14 +79,12 @@ is slow, and it finds markers in code the application did not mean to register.
 
 ## Registration
 
-A route provider declares its routes two ways, and a port supports both it can:
+A route provider declares its routes in these ways:
 
 - a **literal list** of routes, which the build tool reads statically
-- a **list of controller classes** to scan, for a port whose language declares a
-  route on the class
+- a **list of controller classes** to scan, in a port that reads attributes
 
-The literal list is the portable form. Every port supports it, and a port whose
-language cannot scan supports only it.
+The literal list is the portable form, and every port must support it.
 
 **A handler is named, not inlined, wherever a declaration is read statically.** A
 route in a provider list and a handler on an attribute both name a method, because
@@ -138,10 +137,10 @@ A route list states the routes. That is why it exists.
 
 ## Permitted variation
 
-| Variation                                  | Reason                                        |
-| ------------------------------------------ | --------------------------------------------- |
-| how a callable is spelled                  | each language names its own function type     |
-| whether a route may be declared on a class | only a language with attributes or decorators |
-| the map type for a listener's arguments    | each language names its own map               |
+| Variation                                  | Reason                                    |
+| ------------------------------------------ | ----------------------------------------- |
+| how a callable is spelled                  | each language names its own function type |
+| whether a route may be declared on a class | reading attributes is optional            |
+| the map type for a listener's arguments    | each language names its own map           |
 
 The parameters, their order and what each one holds do not vary.

@@ -95,19 +95,18 @@ A route states its path, the methods it answers, its name, and its handler. An
 application declares its routes in a **route provider**, which implements
 `HttpRouteProviderContract` and returns these lists.
 
-| Method                 | Returns                                      |
-| ---------------------- | -------------------------------------------- |
-| `getControllerClasses` | the classes a collector reads a marker from  |
-| `getRoutes`            | the routes the provider built itself as data |
+| Method                 | Returns                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `getControllerClasses` | the classes a collector reads a marker from, in a port that reads markers |
+| `getRoutes`            | the routes the provider built itself as data                              |
 
-A provider returns one list, or both. Return an empty list for the way the
-provider does not use.
+Every port declares `getRoutes`. In a port that reads markers, a provider returns both
+lists, and an empty list for the way it does not use.
 
 ### On a controller method, with a marker
 
-A port whose language has a marker on a method declares the route there, beside
-the code the route serves. The provider lists the class, and a collector reads
-each marker.
+In a port that reads markers, an application can declare the route on a method, beside the
+code the route serves. The provider lists the class, and a collector reads each marker.
 
 ```text
 class UserRouteProvider implements HttpRouteProviderContract {
@@ -150,13 +149,11 @@ own route with its own name.
 home() { }
 ```
 
-The default request methods are `HEAD` and `GET`. Name `requestMethods` to serve
-anything else.
-
 ### As data, in the provider
 
-A route is also a data object the provider constructs. Use this where the route
-has no controller class, or where another system generates the routes.
+Every port can declare a route as a data object that the provider constructs. In a port
+that reads markers, use this where the route has no controller class, or where another
+system generates the routes.
 
 ```text
 class UserRouteProvider implements HttpRouteProviderContract {
@@ -188,9 +185,9 @@ Pass an empty `regex`. The **processor** builds the full match pattern from the
 path and the parameters, so a declaration states the path and leaves the pattern
 to the framework.
 
-A `Route` and a `DynamicRoute` take the same arguments the marker takes:
-`requestMethods`, the per-route middleware lists, `requestStruct` and
-`responseStruct`.
+A `Route` and a `DynamicRoute` also take `requestMethods`, the per-route middleware
+lists, `requestStruct` and `responseStruct`. The default request methods are `HEAD` and
+`GET`. Name `requestMethods` to serve anything else, in a marker too.
 
 ### Listing the providers
 
@@ -298,11 +295,11 @@ it.
 show() { }
 ```
 
-A port may place the marker on a method parameter instead. Both places collect
-the same way.
+A port that reads markers may place the marker on a method parameter instead. Both
+places collect the same way.
 
-Warning: the parameter marker does not repeat on a method. A path that captures
-more than one segment places one marker per method parameter.
+Warning: in such a port, the parameter marker does not repeat on a method. A path that
+captures more than one segment places one marker per method parameter.
 
 ```text
 @Route(path: "/{year}/{month}", name: "archive.show")
@@ -905,8 +902,8 @@ Every stage is also scheduled on the route itself, except the global-only stages
 `RequestReceived`, which runs before a route exists, and `RouteNotMatched`, which
 runs when no route matched.
 
-A port with a marker for it names the class once, and the collector reads which
-stage contracts the class implements.
+In a port that reads markers, the middleware marker names the class once. The collector
+reads which stage contracts the class implements.
 
 ```text
 @Route(path: "/admin", name: "admin.dashboard")
@@ -916,8 +913,7 @@ stage contracts the class implements.
 dashboard() { }
 ```
 
-The stage-named arguments do the same with the stage spelled out, which is also
-what a route built as data uses.
+A route also takes one list for each stage, with the stage spelled out.
 
 ```text
 @Route(
@@ -1089,8 +1085,8 @@ The middleware that renders a view reaches the View component
 
 ## Refining a declared route
 
-A declaration is refined rather than repeated. **Which modifier reaches the
-whole class is part of the contract.**
+In a port that reads markers, a declaration is refined rather than repeated. **Which
+modifier reaches the whole class is part of the contract.**
 
 | Modifier   | Declared on                        | Applies to                                        |
 | ---------- | ---------------------------------- | ------------------------------------------------- |
@@ -1299,13 +1295,13 @@ sets a different logger per component.
 The component has one provider per area, and each one binds what that area
 offers.
 
-| Provider's area | Binds                                                                                                                                                                                                               |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Message`       | the response factory                                                                                                                                                                                                |
-| `Routing`       | the router, the collection, the matcher, the collector, the processor, the url builder, the routing response factory, the routing data, and the handlers of `RouteMatched`, `RouteNotMatched` and `RouteDispatched` |
-| `Middleware`    | the handler of each other stage                                                                                                                                                                                     |
-| `Server`        | the server config, the request handler, the default response sender where one exists, and each middleware the component ships                                                                                       |
-| `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                                                                                                  |
+| Provider's area | Binds                                                                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Message`       | the response factory                                                                                                                                                                                                                             |
+| `Routing`       | the router, the collection, the matcher, the collector in a port that reads markers, the processor, the url builder, the routing response factory, the routing data, and the handlers of `RouteMatched`, `RouteNotMatched` and `RouteDispatched` |
+| `Middleware`    | the handler of each other stage                                                                                                                                                                                                                  |
+| `Server`        | the server config, the request handler, the default response sender where one exists, and each middleware the component ships                                                                                                                    |
+| `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                                                                                                                               |
 
 ```text
 class HttpServerServiceProvider implements ServiceProviderContract {

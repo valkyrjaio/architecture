@@ -78,8 +78,9 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
   language's idiom, and **escape any segment that collides with a reserved word or
   a standard-library name** (a trailing underscore is the established convention).
   Drop segments for constructs the language lacks.
-- **Handler/attribute mechanism** — how the handler marker is expressed as **inert
-  metadata**, never a self-registrar.
+- **Attributes** — whether the port reads them. No port has to
+  ([`PORT_PARITY.md`](PORT_PARITY.md#attributes-are-not-part-of-the-baseline)). In a port that
+  does, the handler marker is **inert metadata**, never a self-registrar.
 - **Build tool AST strategy** — which parser/analyzer the build tool uses.
 - **Build tool packaging / distribution** — how the build tool ships as a runnable
   CLI (bundled script, compiled binary, published console-entry, …) and how the
@@ -106,8 +107,8 @@ canon. Create the folder with:
   the throwables, the deployment models, and each place where the language needs its own
   answer.
 - **`PROVIDER_CONTRACTS.md`** — the provider contract interfaces with real code
-  examples (component/service/route/listener providers, handler markers, data
-  classes).
+  examples (component/service/route/listener providers, data classes). A port that reads
+  attributes shows the handler markers too.
 - **`CONVENTIONS.md`** — the layout, the method names, the overridable steps, and the
   spelling of each segment.
 - **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port
@@ -339,13 +340,14 @@ The build tool is the **dev-only cache generator** that keeps the framework AST-
 statically analyzes an application and emits pre-computed data classes the framework loads
 at boot, so dispatch needs **zero reflection**. It is **itself a Valkyrja application** —
 it uses the framework's own container and CLI — so it is built from the `template` like any
-other repo and depends on the _published_ framework (it reads the framework's provider and
-attribute/decorator contracts).
+other repo and depends on the _published_ framework. It reads the framework's provider
+contracts, and the attributes in a port that has them.
 
 - **Pipeline shape** (mirror the module layout the component's document defines): `Ast/` — readers that
   parse (never execute) the app's `Config`, walk the provider tree
-  (component/service/route/listener providers), and read the per-protocol route/param/
-  middleware attributes, returning immutable result/data types; `Generate/` — the
+  (component/service/route/listener providers), and read the routes of each protocol,
+  returning immutable result/data types. A port that reads attributes also has a reader for
+  the route/param/middleware attributes. `Generate/` — the
   orchestrator that drives read → generate; `Generator/` — one generator per output cache
   file; plus its own `Cli/Command`, `Provider`, `Constant`, and `Throwable` trees.
 - **What `sindri generate <config-path>` does:** read the app `Config` → walk its providers

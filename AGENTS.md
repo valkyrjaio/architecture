@@ -107,8 +107,8 @@ one in full, with its reasons.
   them. Binding-_key_ constants files are a different thing. See §4.
 - **A design must be expressible in every language.** Before a shape is settled, state how each port expresses it. See
   [`PORTS.md`](convention/PORTS.md).
-- **Route middleware is appended, never deduplicated**, in every protocol, in the runtime collector and in `sindri`
-  codegen. The same middleware scheduled twice at a stage runs twice. Never add `distinct` / `array_unique` /
+- **Route middleware is appended, never deduplicated**, in every protocol, in the framework at run time and in
+  `sindri` codegen. The same middleware scheduled twice at a stage runs twice. Never add `distinct` / `array_unique` /
   `!contains` to middleware collection.
 
 Full detail: the component document for the component you are working in, and
@@ -364,6 +364,11 @@ The prefixes, and how the languages differ: [`METHOD_NAMING.md`](convention/METH
 "Method names" in `language/<name>/CONVENTIONS.md` gives the detail of each language.
 
 ### Route attributes
+
+Reading attributes is optional for a port. Every port must let an application declare each
+route, command and listener in a provider
+([`PORT_PARITY.md`](convention/PORT_PARITY.md#attributes-are-not-part-of-the-baseline)). The
+rules below hold in a port that reads attributes.
 
 A route attribute declares one argument for each field of the route it builds. The route
 data class is the one statement of what a route holds, so the attribute adds no argument

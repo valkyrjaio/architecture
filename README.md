@@ -162,8 +162,10 @@ table in [`PORT_PARITY.md`](convention/PORT_PARITY.md), and that is the one to
 follow when porting.
 
 A marker facility and a reflection facility have no document, because each one is
-shaped by what one language offers. There is no cross-port contract for either to
-state. Neither has a template. A port writes those two READMEs in its own shape.
+shaped by what one language offers. Neither is part of
+[the baseline](convention/PORT_PARITY.md#attributes-are-not-part-of-the-baseline), so there
+is no cross-port contract for either to state. Neither has a template. A port that
+has one of them writes its README in its own shape.
 
 **Foundation** — everything depends on these.
 

@@ -107,16 +107,15 @@ the sibling modules' `*/throwable/` trees.
 
 ### 6. Registration → the map
 
-Each language uses its idiomatic discovery mechanism to populate `Map<key, Route>`:
+Each port populates `Map<key, Route>` from its route providers:
 
-- An attribute/annotation/decorator marking controllers and their handler methods, plus a
-  repeatable middleware attribute dispatched to its stage by the contract type it
-  implements. A route attribute takes the name of the data class it builds, and a
-  convenience attribute takes the name of the field it declares
-  ([`ATTRIBUTES.md`](ATTRIBUTES.md)).
-- A **collector** that reflects (or, where preferred, code-generates) those into `Route`s.
-- A **route-provider contract** (`getControllerClasses()` + `getRoutes()`) that components supply, so
-  the collection is built at boot from the aggregated providers.
+- A **route-provider contract** (`getRoutes()`) that components supply, so the collection is
+  built at boot from the aggregated providers.
+- In a port that reads attributes, a route attribute and a repeatable middleware attribute.
+  The middleware attribute goes to its stage by the contract type it implements. The
+  route-provider contract then declares `getControllerClasses()` too, and a **collector**
+  turns each attribute into a `Route`. [`ATTRIBUTES.md`](ATTRIBUTES.md) says what each
+  attribute is named.
 
 ## Application wiring
 
@@ -134,7 +133,8 @@ and so the contract has no default implementation.
 Two provider kinds, following the existing pairs:
 
 - **Service providers** publish the module's services into the container via a `publishers()` map
-  (kernel handler, `Router`, `RouteCollection`, collector, and the stage handlers). Publish the stage
+  (kernel handler, `Router`, `RouteCollection`, the stage handlers, and the collector in a port that
+  reads attributes). Publish the stage
   handlers as **singletons** so the `Router` and the kernel handler resolve the _same_ instances —
   otherwise per-route middleware in stages 6 and 7 silently never fires.
 - **Component providers** group the service providers and declare the module's route providers.
@@ -214,7 +214,7 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Stage contracts + handler contracts + result records + abstract `Handler` + concrete handlers.
 - [ ] Kernel handler (+ contract) with try/catch → status mapping; adapter contract.
 - [ ] Throwable contract + base + specific exceptions.
-- [ ] Registration: attributes + collector + route-provider contract.
+- [ ] Registration: route-provider contract. Attributes + collector in a port that reads attributes.
 - [ ] Config + contract; published by the module's service provider.
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
 - [ ] The module's `Application` subcomponent: the application contract, the component provider contract,

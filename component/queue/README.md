@@ -28,9 +28,9 @@ a provider builds it.
 
 ## Declaring a job
 
-A job route is a name, a description and a handler. Declare it on the method
-that handles it, where the language has a marker for that, and the collector
-reads each class a route provider lists.
+A job route is a name, a description and a handler. In a port that reads markers,
+declare it on the method that handles it. The collector reads each class a route provider
+lists.
 
 ```text
 @Name("orders")
@@ -55,22 +55,25 @@ class OrderJobController {
 | the handler     | what to call, as a named reference               |
 | the middleware  | what runs around this job, per stage             |
 
-**The handler is named rather than taken from the method the marker sits on.**
-The marker records what to register, and `@Handler` names the reference the
-route carries. A route that names none is rejected where the routes are
-collected. It is never registered, so no job is taken off the queue and
-discarded unhandled.
+**In a port that reads markers, the handler is named rather than taken from the method
+the marker sits on.** The marker records what to register, and `@Handler` names the
+reference the route carries.
+
+A route that names no handler is rejected where the routes are collected. It is never
+registered, so no job is taken off the queue and discarded unhandled.
 
 **The name is a plain string.** It is the key a consumer matches, so renaming a
 handler class does not strand a job already in the queue.
 
-A `@Name` on the class prefixes every route the class declares, so one class
-holds the jobs of one area.
+In a port that reads markers, a `@Name` on the class prefixes every route the class
+declares, so one class holds the jobs of one area.
 
 ### Declaring routes in a provider
 
-A route provider returns the classes to scan and any prebuilt route. A
-component provider that implements Queue's `ComponentProviderContract` returns
+A route provider returns its routes. In a port that reads markers, it also returns the
+classes to scan.
+
+A component provider that implements Queue's `ComponentProviderContract` returns
 the route provider from `getQueueProviders`, and the application lists that
 component provider in its config
 ([Queue Application](application/README.md#the-component-provider)).
@@ -96,8 +99,8 @@ class AppQueueRouteProvider implements QueueRouteProviderContract {
 ```
 
 Each list is a literal with no conditional logic, because the build tool reads
-the declaration rather than running it. A port whose language has no marker
-returns an empty list from `getControllerClasses`.
+the declaration rather than running it. Only a port that reads markers
+declares `getControllerClasses`.
 
 ## Writing a handler
 
@@ -426,9 +429,9 @@ static chargeCard(container, route) {
 }
 ```
 
-A route carries a list per stage, and the stage a class lands in follows from
-the contracts the class implements. `RouteNotMatched` takes no route-level
-middleware, because no route matched.
+A route carries a list per stage. In a port that reads markers, the middleware marker
+names no stage, and the stage follows from the contracts the class implements.
+`RouteNotMatched` takes no route-level middleware, because no route matched.
 
 ## Clients
 
@@ -586,18 +589,18 @@ asserts on what was published.
 
 The component ships one provider per area, and they bind:
 
-| Binding                     | Is                                                 |
-| --------------------------- | -------------------------------------------------- |
-| `JobFactoryContract`        | the factory that builds a job                      |
-| `RouteCollectionContract`   | the jobs, and the lookup the router uses           |
-| `RouteCollectorContract`    | the collector for the way this port declares a job |
-| `RouterContract`            | the router                                         |
-| each stage handler contract | that stage's handler, as a singleton               |
-| `JobHandlerContract`        | the handler that runs a job end to end             |
-| each shipped middleware     | bound under its own name                           |
-| `ClientContract`            | the client the client config names                 |
-| each client                 | bound under its own name, for an explicit ask      |
-| each client config          | your application's own config class                |
+| Binding                     | Is                                            |
+| --------------------------- | --------------------------------------------- |
+| `JobFactoryContract`        | the factory that builds a job                 |
+| `RouteCollectionContract`   | the jobs, and the lookup the router uses      |
+| `RouteCollectorContract`    | the collector, in a port that reads markers   |
+| `RouterContract`            | the router                                    |
+| each stage handler contract | that stage's handler, as a singleton          |
+| `JobHandlerContract`        | the handler that runs a job end to end        |
+| each shipped middleware     | bound under its own name                      |
+| `ClientContract`            | the client the client config names            |
+| each client                 | bound under its own name, for an explicit ask |
+| each client config          | your application's own config class           |
 
 The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
 `RouteDispatched`. The provider of `Middleware` binds the others.

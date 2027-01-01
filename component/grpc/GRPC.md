@@ -121,16 +121,17 @@ gRPC library you deploy on receives the call and drives the component.
 
 ### Define a service
 
-**A service is a class, and each remote method is a method of that class.** The
-service declares its full service name, in the protocol's own
-`package.Service` form, and each method declares the remote method's name and
-which side streams.
+**A route names one remote method.** Its key is the full service name, in the protocol's own
+`package.Service` form, and the method name. The route also holds which side streams, the
+handler and the middleware.
 
-A method's own middleware is declared on the method, and the declaration is
-repeatable, so a method may carry several.
+In a port that reads attributes, a service can be a class, and each remote method a
+method of that class. The class declares the full service name. Each method declares the
+remote method's name, which side streams, and its own middleware. The middleware
+declaration is repeatable, so a method may carry several.
 
-A collector reads each class that declares a service and each method of it that
-declares a remote method. It builds the routing key from the service name and the
+In such a port, the collector reads each class that declares a service and each method of
+it that declares a remote method. It builds the routing key from the service name and the
 method name, and wires the method as the handler.
 
 **A route carries an optional request message type and an optional response
@@ -153,8 +154,8 @@ container inside the method, not through a constructor.
 
 ### Register the service
 
-A **route provider** returns the controller classes to scan and any prebuilt
-route, and the application lists that provider in its config
+A **route provider** returns its routes. In a port that reads attributes, it can also
+return the controller classes to scan. The application lists that provider in its config
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). The component discovers nothing
 on its own.
 
@@ -374,6 +375,7 @@ be rediscovered.
 | which gRPC library an adapter bridges         | each ecosystem has its own, and the component ships no adapter |
 | the concurrency primitive per call            | each language has its own                                      |
 | whether the library is an optional dependency | the bridge is in core; the library is the application's choice |
-| an `Attribute` routing subcomponent           | only a language with attributes declares that way              |
+| an `Attribute` routing subcomponent           | reading attributes is optional                                 |
+| a `Collector` routing directory               | only a port that reads attributes needs one                    |
 
 Nothing else varies.

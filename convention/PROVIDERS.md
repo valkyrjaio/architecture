@@ -25,7 +25,10 @@ Cli/Application/Provider/Contract/ComponentProviderContract     — extends Comp
   └── CliRouteProviderContract                                  — CLI commands and controllers
 
 Grpc/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+  └── GrpcRouteProviderContract                                 — gRPC methods and controllers
+
 Queue/Application/Provider/Contract/ComponentProviderContract   — extends ComponentProviderContract
+  └── QueueRouteProviderContract                                — Queue jobs and controllers
 ```
 
 The shared `ComponentProviderContract` lives in `Application/Provider/Contract`. Each protocol's contract lives in that
@@ -116,10 +119,10 @@ alike. See [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md).
 Registers HTTP routes, either explicitly via `getRoutes()` or via annotated controller classes via
 `getControllerClasses()`.
 
-| Operation                | Returns                                    | Declared by                                       |
-| ------------------------ | ------------------------------------------ | ------------------------------------------------- |
-| `getControllerClasses()` | the controller classes to scan for a route | a port whose language declares a route on a class |
-| `getRoutes()`            | the routes, each one with its handler      | every port                                        |
+| Operation                | Returns                                    | Declared by                  |
+| ------------------------ | ------------------------------------------ | ---------------------------- |
+| `getControllerClasses()` | the controller classes to scan for a route | a port that reads attributes |
+| `getRoutes()`            | the routes, each one with its handler      | every port                   |
 
 **Handler method pointer convention** — route handlers must be static methods on the same provider class, or named by
 the handler attribute on an annotated controller ([`ATTRIBUTES.md`](ATTRIBUTES.md)). No inline closures or lambdas in
@@ -146,15 +149,22 @@ Identical structure to `HttpRouteProviderContract`. CLI commands instead of HTTP
 
 ---
 
+## GrpcRouteProviderContract and QueueRouteProviderContract
+
+Identical structure to `HttpRouteProviderContract`. A gRPC route provider declares remote methods, and its handlers
+return `ServiceResponseContract`. A Queue route provider declares jobs, and its handlers return `JobResult`.
+
+---
+
 ## ListenerProviderContract
 
 Registers event listeners, either explicitly via `getListeners()` or via annotated listener classes via
 `getListenerClasses()`.
 
-| Operation              | Returns                                  | Declared by                                          |
-| ---------------------- | ---------------------------------------- | ---------------------------------------------------- |
-| `getListenerClasses()` | the listener classes to scan             | a port whose language declares a listener on a class |
-| `getListeners()`       | the listeners, each one with its handler | every port                                           |
+| Operation              | Returns                                  | Declared by                  |
+| ---------------------- | ---------------------------------------- | ---------------------------- |
+| `getListenerClasses()` | the listener classes to scan             | a port that reads attributes |
+| `getListeners()`       | the listeners, each one with its handler | every port                   |
 
 **Why handlers live on the listener, not in a separate list** — the same rationale applies here as for HTTP routes. A
 design where the provider holds a parallel `getHandlers()` list and the event dispatcher pairs listeners with handlers
@@ -362,7 +372,7 @@ AppComponentProvider.getEventProviders()
 UserHttpRouteProvider.getRoutes()
   → [a GET route on /users/{id} with the handler showUser, ...]
 
-UserHttpRouteProvider.getControllerClasses()   // where the language declares a route on the class
+UserHttpRouteProvider.getControllerClasses()   // in a port that reads attributes
   → [UserController, ...]
 ```
 

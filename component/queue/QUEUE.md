@@ -77,13 +77,13 @@ from default.
 
 ### `Routing/`
 
-| Directory     | Holds                                              |
-| ------------- | -------------------------------------------------- |
-| `Data/`       | a job's declaration                                |
-| `Collection/` | the jobs, and the lookup a dispatcher uses         |
-| `Collector/`  | one per way a port declares a job                  |
-| `Dispatcher/` | calls the job's handler                            |
-| `Middleware/` | the contracts and the handlers of the route stages |
+| Directory     | Holds                                                                      |
+| ------------- | -------------------------------------------------------------------------- |
+| `Data/`       | a job's declaration                                                        |
+| `Collection/` | the jobs, and the lookup a dispatcher uses                                 |
+| `Collector/`  | reads the jobs that an attribute declares, in a port that reads attributes |
+| `Dispatcher/` | calls the job's handler                                                    |
+| `Middleware/` | the contracts and the handlers of the route stages                         |
 
 **The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
 `Routing/Middleware/` holds their contracts and their handlers, in the same
@@ -134,9 +134,9 @@ entry, or point your existing web server at the entry that receives a sent job.
 
 ### Declare job routes
 
-A job name routes to a handler, exactly as a path routes to a controller. Declare
-the routes in a **route provider** listed in the config, as a literal list, or
-declare one on the handler method where the language allows it
+A job name routes to a handler, exactly as a path routes to a controller. Declare the
+routes in a **route provider** listed in the config, as a literal list. In a port that
+reads attributes, you can also declare one on the handler method
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 The route's name is the job's `name` field on the wire. It is a plain string, so
@@ -350,11 +350,13 @@ handled at the edge. It is not a field on the job and not a framework contract.
 
 ## Permitted variation
 
-| Variation                        | Reason                                                                              |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| which processors a port bridges  | each ecosystem has its own clients available, and the component bridges none itself |
-| the runtime entry for a sent job | each language has its own server runtimes                                           |
-| the human-readable time twin     | a port may write it or omit it; code never reads it                                 |
+| Variation                           | Reason                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| which processors a port bridges     | each ecosystem has its own clients available, and the component bridges none itself |
+| the runtime entry for a sent job    | each language has its own server runtimes                                           |
+| the human-readable time twin        | a port may write it or omit it; code never reads it                                 |
+| an `Attribute` routing subcomponent | reading attributes is optional                                                      |
+| a `Collector` routing directory     | only a port that reads attributes needs one                                         |
 
 Nothing else varies. The envelope, the outcome set and the pipeline are identical
 in every port.

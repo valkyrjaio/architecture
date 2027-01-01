@@ -66,11 +66,10 @@ An application can declare one construct several ways. A test declares each way,
 and asserts the result for each way.
 
 **Read the shapes from the public API, not from the fixtures that already
-exist.** A data class with a constructor and `with*` methods has two. An
-attribute and a hand-written list are two more. A route is declared as an
-attribute on a controller method, as a bare construction in a provider's route
-list, and as a builder chain over that construction. The example below shows the
-two constructions; the attribute is a third.
+exist.** A data class with a constructor and `with*` methods has two. A route is
+declared as a bare construction in a provider's route list, and as a builder chain
+over that construction. The example below shows both. In a port that reads
+attributes, an attribute on a controller method is one more.
 
 ```php
 // Right — the fixture declares each shape, so a reader that drops one fails.
@@ -96,7 +95,8 @@ $reader->readFile($fileWithComputedRoute);
 ```
 
 The rule governs every reader and every generator in `sindri`, in every port, and
-it governs a runtime collector too, because a collector reads the same shapes.
+it governs a runtime collector too, in a port that has one. A collector reads the same
+shapes.
 
 Warning: a comment written immediately before an item inside a returned list
 attaches to that item in the syntax tree, and a generator emits it with the

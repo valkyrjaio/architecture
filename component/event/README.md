@@ -159,9 +159,8 @@ class AppListenerProvider implements ListenerProviderContract {
 The list is a literal with no conditional logic, because the build tool reads it
 as written rather than running it.
 
-A provider also declares `getListenerClasses`, returning the classes to scan for
-a declared listener where the port declares one with a marker. A port whose
-language has no marker returns an empty list from it.
+In a port that reads markers, a provider also declares `getListenerClasses`. It returns the
+classes to scan for a declared listener.
 
 ### Adding and removing at run time
 
@@ -209,20 +208,20 @@ forms reach the same listeners.
 | `getData`     | returns the listeners as data |
 | `setFromData` | loads listeners from data     |
 
-The build tool reads the providers and the markers, writes the result as data,
-and a cached run loads it rather than collecting again. The collection and the
-collector are separate for this reason: a cached run loads the collection and
-runs no collector.
+The build tool reads the providers, and the markers in a port that reads them. It writes
+the result as data, and a cached run loads it rather than collecting again. In such a
+port, the collection and the collector are separate for this reason: a cached run loads
+the collection and runs no collector.
 
 ## Service registration
 
 The component's provider binds:
 
-| Binding                      | Is                                                      |
-| ---------------------------- | ------------------------------------------------------- |
-| `EventDispatcherContract`    | the dispatcher                                          |
-| `ListenerCollectionContract` | the listeners                                           |
-| `ListenerCollectorContract`  | the collector for the way this port declares a listener |
+| Binding                      | Is                                          |
+| ---------------------------- | ------------------------------------------- |
+| `EventDispatcherContract`    | the dispatcher                              |
+| `ListenerCollectionContract` | the listeners                               |
+| `ListenerCollectorContract`  | the collector, in a port that reads markers |
 
 ```text
 class EventServiceProvider implements ServiceProviderContract {

@@ -35,14 +35,14 @@ is not.
 Every port reaches this set, and a port does not start a component before the
 ones it depends on.
 
-| Tier | Components                                            | Why this tier                          |
-| ---- | ----------------------------------------------------- | -------------------------------------- |
-| 1    | Throwable, Type, Support, Reflection                  | every other component depends on these |
-| 2    | Container, Event, Application                         | nothing runs without them              |
-| 3    | Cli, Http                                             | the first two protocols                |
-| 4    | Log, Validation, Queue, Grpc                          | the remaining first-class protocols    |
-| 5    | Cache, Session, Filesystem, Crypt, Jwt                | the service components                 |
-| 6    | Auth, Orm, View, Mail, Sms, Broadcast, Api, Attribute | the application components             |
+| Tier | Components                                 | Why this tier                          |
+| ---- | ------------------------------------------ | -------------------------------------- |
+| 1    | Throwable, Type, Support                   | every other component depends on these |
+| 2    | Container, Event, Application              | nothing runs without them              |
+| 3    | Cli, Http                                  | the first two protocols                |
+| 4    | Log, Validation, Queue, Grpc               | the remaining first-class protocols    |
+| 5    | Cache, Session, Filesystem, Crypt, Jwt     | the service components                 |
+| 6    | Auth, Orm, View, Mail, Sms, Broadcast, Api | the application components             |
 
 A tier is a dependency order, not a priority. A port finishes a tier before it
 starts the next one, because a component in a later tier depends on an earlier
@@ -50,6 +50,19 @@ one.
 
 A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) has no tier of its own. A
 port adds a bridge after it has both of the bridge's components.
+
+### Attributes are not part of the baseline
+
+An attribute, an annotation and a decorator are features of a language. No port has to
+read them, so the baseline holds no component for them and none for reflection.
+
+**Every port must let an application register each route, each command and each listener
+explicitly, in a provider** ([`PROVIDERS.md`](PROVIDERS.md)). An application works
+without attributes.
+
+A port can read attributes as well, when its language has them.
+[`ATTRIBUTES.md`](ATTRIBUTES.md) then defines what an attribute declares, and it is the same
+in every port that reads one.
 
 ---
 

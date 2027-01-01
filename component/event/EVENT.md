@@ -26,18 +26,18 @@ stage to run middleware at. The pipeline belongs to the protocol components
 
 ## Hierarchy
 
-| Subcomponent | Holds                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| `Dispatcher` | the dispatcher, the one entry point a caller uses                                             |
-| `Collection` | the listener collection, keyed by event id                                                    |
-| `Collector`  | the readers that build listeners from a declaration, where the language declares one that way |
-| `Contract`   | the contracts an event implements to opt into a behavior                                      |
-| `Data`       | the listener data object, and the generated listener set                                      |
-| `Provider`   | the listener provider contract                                                                |
-| `Throwable`  | the component's throwable contract and its exceptions                                         |
+| Subcomponent | Holds                                                                               |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `Dispatcher` | the dispatcher, the one entry point a caller uses                                   |
+| `Collection` | the listener collection, keyed by event id                                          |
+| `Collector`  | the readers that build listeners from an attribute, in a port that reads attributes |
+| `Contract`   | the contracts an event implements to opt into a behavior                            |
+| `Data`       | the listener data object, and the generated listener set                            |
+| `Provider`   | the listener provider contract                                                      |
+| `Throwable`  | the component's throwable contract and its exceptions                               |
 
-A port adds `Attribute` when the language declares a listener with an attribute
-or an annotation, and `Constant` when it needs string binding keys.
+A port adds `Attribute` when it reads attributes, and `Constant` when it needs string
+binding keys.
 
 ---
 
@@ -45,34 +45,34 @@ or an annotation, and `Constant` when it needs string binding keys.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                        | Is                                                |
-| ------------------------------------------------------------ | ------------------------------------------------- |
-| `Dispatcher/Contract/EventDispatcherContract`                | the component contract: dispatch an event         |
-| `Dispatcher/EventDispatcher`                                 | the dispatcher                                    |
-| `Collection/Contract/ListenerCollectionContract`             | the surface for adding and asking after listeners |
-| `Collection/ListenerCollection`                              | the listeners, by event                           |
-| `Collector/Contract/ListenerCollectorContract`               | the surface for finding listeners a port declares |
-| `Collector/<Marker>ListenerCollector`                        | one collector per way a port declares a listener  |
-| `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments          |
-| `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return |
-| `Data/Contract/ListenerContract`                             | one listener's declaration                        |
-| `Data/Listener`                                              | a listener's declaration                          |
-| `Data/EventData`                                             | the generated listeners a cached run loads        |
-| `Marker/Listener`                                            | the marker a port declares a listener with        |
-| `Marker/ListenerHandler`                                     | the handler that turns a marker into a listener   |
-| `Provider/Contract/ListenerProviderContract`                 | the contract a provider of listeners implements   |
-| `Provider/EventComponentProvider`                            | the component aggregator                          |
-| `Provider/EventServiceProvider`                              | the component's own bindings                      |
-| `Throwable/Contract/EventThrowable`                          | the component's throwable contract                |
-| `Throwable/Exception/Abstract/EventInvalidArgumentException` | the caller's-failure base                         |
-| `Throwable/Exception/Abstract/EventRuntimeException`         | the run-time-failure base                         |
-| `Throwable/Exception/EventInvalidEventException`             | raised for an event the dispatcher cannot take    |
+| Class                                                        | Is                                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `Dispatcher/Contract/EventDispatcherContract`                | the component contract: dispatch an event                                                         |
+| `Dispatcher/EventDispatcher`                                 | the dispatcher                                                                                    |
+| `Collection/Contract/ListenerCollectionContract`             | the surface for adding and asking after listeners                                                 |
+| `Collection/ListenerCollection`                              | the listeners, by event                                                                           |
+| `Collector/Contract/ListenerCollectorContract`               | the surface for finding the listeners that an attribute declares, in a port that reads attributes |
+| `Collector/<Marker>ListenerCollector`                        | the collector, in a port that reads attributes                                                    |
+| `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments                                                          |
+| `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return                                                 |
+| `Data/Contract/ListenerContract`                             | one listener's declaration                                                                        |
+| `Data/Listener`                                              | a listener's declaration                                                                          |
+| `Data/EventData`                                             | the generated listeners a cached run loads                                                        |
+| `Marker/Listener`                                            | the listener attribute, in a port that reads attributes                                           |
+| `Marker/ListenerHandler`                                     | the handler attribute, in a port that reads attributes                                            |
+| `Provider/Contract/ListenerProviderContract`                 | the contract a provider of listeners implements                                                   |
+| `Provider/EventComponentProvider`                            | the component aggregator                                                                          |
+| `Provider/EventServiceProvider`                              | the component's own bindings                                                                      |
+| `Throwable/Contract/EventThrowable`                          | the component's throwable contract                                                                |
+| `Throwable/Exception/Abstract/EventInvalidArgumentException` | the caller's-failure base                                                                         |
+| `Throwable/Exception/Abstract/EventRuntimeException`         | the run-time-failure base                                                                         |
+| `Throwable/Exception/EventInvalidEventException`             | raised for an event the dispatcher cannot take                                                    |
 
 **The collection and the collector are separate.** The collection holds
-listeners and answers which apply to an event. The collector finds the ones a
-port declares and puts them in the collection. A port with one way of declaring
-a listener still has both, because the cached run loads the collection without
-running a collector.
+listeners and answers which apply to an event. The collector finds the ones that an
+attribute declares, and puts them in the collection. A port that reads attributes has
+both, because the cached run loads the collection without running a collector. A port that
+reads none has only the collection.
 
 **A listener's declaration is data.** `Data/Listener` says what to call for which
 event, and the dispatcher reads it. A port stores declarations rather than
@@ -187,8 +187,8 @@ port whose language has a standard interface for this uses the standard one.
 ### Register the listeners
 
 Declare a **listener provider** and list it in the application's config. The
-provider declares its listeners as a literal list, and a port whose language
-declares a listener on the class itself may instead list the classes to scan
+provider declares its listeners as a literal list. In a port that reads attributes, it can
+also list the classes to scan
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A listener may also be added to or removed from the collection at run time. The
@@ -275,25 +275,24 @@ for this uses the standard one rather than declaring its own.
 
 A **listener provider** declares its listeners, the same way a service provider
 declares its bindings ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). It declares
-them in these ways, and a port supports each way:
+them in these ways:
 
 - a literal list of listeners, which the build tool reads statically
-- a list of classes to scan, for a port whose language declares a listener on the
-  class itself
+- a list of classes to scan, in a port that reads attributes
 
-A port whose language has no attribute or decorator supports only the literal
-list, and that is a language limit rather than a gap.
+Every port must support the literal list. No port has to read attributes
+([`PORT_PARITY.md`](../../convention/PORT_PARITY.md#attributes-are-not-part-of-the-baseline)).
 
 ---
 
 ## Permitted variation
 
-| Variation                        | Reason                                                          |
-| -------------------------------- | --------------------------------------------------------------- |
-| whether an event declares its id | the language can or cannot name a type cheaply                  |
-| the event id's type              | a type reference where the language has one, else a string      |
-| a `Collector` subcomponent       | only a language that declares a listener on the class needs one |
-| an `Attribute` subcomponent      | only a language with attributes declares that way               |
-| a standard stoppable interface   | a port uses its language's standard where one exists            |
+| Variation                        | Reason                                                     |
+| -------------------------------- | ---------------------------------------------------------- |
+| whether an event declares its id | the language can or cannot name a type cheaply             |
+| the event id's type              | a type reference where the language has one, else a string |
+| a `Collector` subcomponent       | only a port that reads attributes needs one                |
+| an `Attribute` subcomponent      | reading attributes is optional                             |
+| a standard stoppable interface   | a port uses its language's standard where one exists       |
 
 Nothing else varies. The dispatcher surface is the same in every port.

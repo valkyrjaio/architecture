@@ -77,16 +77,16 @@ joined them could not write unstyled text to something that is not a terminal.
 
 ### `Routing/`
 
-| Directory     | Holds                                                      |
-| ------------- | ---------------------------------------------------------- |
-| `Data/`       | a command, its arguments and its options, as data          |
-| `Collection/` | the commands, and the lookup a dispatcher uses             |
-| `Collector/`  | one per way a port declares a command                      |
-| `Caster/`     | resolves an argument's or an option's declared cast        |
-| `Dispatcher/` | calls the command's handler                                |
-| `Middleware/` | the contracts and the handlers of the route stages         |
-| `Controller/` | the base a port's controllers extend, where it has one     |
-| `Marker/`     | the marker a port declares a command with, and its handler |
+| Directory     | Holds                                                                                |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `Data/`       | a command, its arguments and its options, as data                                    |
+| `Collection/` | the commands, and the lookup a dispatcher uses                                       |
+| `Collector/`  | reads the commands that an attribute declares, in a port that reads attributes       |
+| `Caster/`     | resolves an argument's or an option's declared cast                                  |
+| `Dispatcher/` | calls the command's handler                                                          |
+| `Middleware/` | the contracts and the handlers of the route stages                                   |
+| `Controller/` | the base a port's controllers extend, where it has one                               |
+| `Marker/`     | the attributes that declare a command and its parts, in a port that reads attributes |
 
 **The caster holds the container**, because an argument's declaration cannot. It
 takes the declaration and returns the values cast. The rule for where a
@@ -149,9 +149,9 @@ without constructing the others.
 
 ### Declare commands
 
-A command is a route. Declare commands in a **route provider** listed in the
-config, as a literal list, or declare one on the controller method where the
-language allows it and list the controller classes to scan
+A command is a route. Declare commands in a **route provider** listed in the config, as a
+literal list. In a port that reads attributes, you can also declare one on the controller
+method, and list the controller classes to scan
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A command states its name, its description, its handler, and the arguments and
@@ -398,7 +398,8 @@ outcome once, at one place. See [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 | Variation                           | Reason                                               |
 | ----------------------------------- | ---------------------------------------------------- |
 | the argument vector's shape         | each runtime hands over a different vector           |
-| an `Attribute` routing subcomponent | only a language with attributes declares that way    |
+| an `Attribute` routing subcomponent | reading attributes is optional                       |
+| a `Collector` routing directory     | only a port that reads attributes needs one          |
 | the writer's underlying stream      | each language names its standard streams its own way |
 
 Nothing else varies.

@@ -543,9 +543,9 @@ order.
 - **The test** runs `sindri` on the fixture, and it projects the generated data
   class to neutral data.
 
-The runtime collector of the framework produces the same data without the
-cache. The same vector therefore checks the framework and `sindri`, and a
-difference between the two is a failure in both.
+The framework produces the same data at run time, without the cache. The same vector
+therefore checks the framework and `sindri`, and a difference between the two is a
+failure in both.
 
 ---
 

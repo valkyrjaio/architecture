@@ -59,9 +59,9 @@ expresses it. See [`PORTS.md`](PORTS.md#a-design-must-be-expressible-in-every-la
 
 ## Route middleware is appended, never deduplicated
 
-In every protocol, the runtime collector and the code that `sindri` generates append each registered middleware in order.
-Neither of them removes a repeat. The same middleware scheduled twice at a stage runs twice, also when one registration
-spells the qualified name of the class and the other one the simple name.
+In every protocol, the framework at run time and the code that `sindri` generates append each registered middleware in
+order. Neither of them removes a repeat. The same middleware scheduled twice at a stage runs twice, also when one
+registration spells the qualified name of the class and the other one the simple name.
 
 A duplicate is the bug of the developer, and the framework does not fix it silently. The generated cache must mirror
 exactly what the run-time walk produces. See
