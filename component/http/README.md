@@ -1042,7 +1042,8 @@ These conditions hold for each override:
 - **An existing entry is never rewritten.** The write half skips a key that
   already holds an entry.
 - **The read half serves only an entry that `isCacheableResponse` accepts.** It
-  deletes another one, so a stricter override counts for the stored entries too.
+  deletes an entry that the method refuses, so a stricter override counts for the
+  stored entries too. It also deletes an entry that it cannot read.
 - **An entry expires, and the lifetime is fixed.** The read deletes an expired
   entry and lets the request run. No config property changes the lifetime.
 - **A replay has the `Age` header**, with the seconds since the cache stored the

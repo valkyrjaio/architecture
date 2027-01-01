@@ -316,8 +316,8 @@ attribute holds the same key. No override changes this rule.
   the path. The two keys then differ, and the cache stores nothing.
 
 **The read half serves only an entry that `isCacheableResponse` accepts.** It deletes
-another entry, and an entry that it cannot read, and the request goes on as if the
-cache held nothing. A stricter override then counts for the stored entries too.
+an entry that the method refuses, and an entry that it cannot read. The request then
+goes on as if the cache held nothing. A stricter override then counts for the stored entries too.
 
 **The cache comes after each `RequestReceived` middleware that changes or refuses a
 request.** The cache reads the request that the earlier middleware returned, and a
