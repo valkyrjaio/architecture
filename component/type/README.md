@@ -30,8 +30,9 @@ text = slug.asValue()
 ```
 
 **Each type has a named constructor, `fromValue`**, which the contract does not
-declare. The caller names the type it wants and gets that type or a failure. A value that does not satisfy the type raises rather
-than producing a type that lies.
+declare. The caller names the type it wants and gets that type or a failure. A
+value that does not satisfy the type raises rather than producing a type that
+lies.
 
 ```text
 try {
