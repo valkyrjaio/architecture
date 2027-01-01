@@ -100,8 +100,7 @@ names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
 `component/` and `convention/`, which is what keeps the ports from drifting
-apart: one description of the framework, and one implementation of it per port. A port
-being the most complete does not make it the authority.
+apart: one description of the framework, and one implementation of it per port.
 
 ## Components
 

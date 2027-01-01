@@ -47,8 +47,7 @@ Every port is built from those definitions, which is what keeps the ports from
 drifting apart: there is one description of the framework, and one
 implementation of it per port.
 
-So **no port is the reference.** A port may be the most complete, and that still
-does not make it the authority. When a port and a document disagree, the port is
+So **no port is the reference**, however complete it is. When a port and a document disagree, the port is
 the defect: fix the port. When the document is the one that is wrong, change the
 document first, then every port together in one batch (see §7).
 
