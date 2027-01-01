@@ -6,33 +6,30 @@ canonical first: [`AGENTS.md`](../../AGENTS.md). This file records the Kotlin
 build from those, adapting to
 Kotlin idiom.
 
-> **Brand-new port — no Kotlin repos exist yet.** The **first task** is to create
-> **`project-template-kotlin`**, which will **mirror
+> **`project-template-kotlin`** must mirror
 > [`project-template-java`](https://github.com/valkyrjaio/project-template-java)
-> very closely** — same layout, packages, and provider contracts — swapping in
+> very closely — same layout, packages, and provider contracts — swapping in
 > Kotlin idiom only where it clearly wins (`data class`, `object`,
-> Gradle Kotlin DSL). Once it exists it is the structural source of truth every
-> other Kotlin repo is scaffolded from (canonical rule: §3.9). Until then there is
-> **no** structural source of truth — do not hand-assemble repos.
+> Gradle Kotlin DSL). It is the structural source of truth every other Kotlin
+> repo is scaffolded from (canonical rule: §3.9). Do not hand-assemble repos.
 >
-> **Provisional.** Kotlin is "nearly free from Java" and shares the JVM runtime,
-> package root, and provider contracts. Until a Kotlin decision doc exists, the
-> **Java guide is the interim reference** — read [`java/AGENTS.md`](../java/AGENTS.md)
-> alongside this file; Kotlin follows it except where noted. Record Kotlin-only
-> decisions here as they are made.
+> Kotlin is "nearly free from Java" and shares the JVM runtime, package root, and
+> provider contracts. Read [`java/AGENTS.md`](../java/AGENTS.md) alongside this
+> file; Kotlin follows it except where noted. Record a Kotlin-only decision here.
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from **`project-template-kotlin`** (once created —
-  see the note above) — the source of truth for repo/file/class structure
-  (canonical rule: §3.9).
+- **New repos** are scaffolded from **`project-template-kotlin`** — the source
+  of truth for repo/file/class structure (canonical rule: §3.9).
 - **Package root:** `io.valkyrja` (shared with Java; JVM interop). Components map
   to lowercase packages exactly as Java.
 - **Contracts:** `interface` named `*Contract`. **Abstract** → `abstract class`;
-  **enums** → `enum class`; immutable data objects → `data class` (the
-  Java-record equivalent).
+  **enums** → `enum class`. The registration data and the configs →
+  `data class` (the Java-record equivalent). A route, a parameter and a listener →
+  `open class`, because an application can extend them and a data class is always
+  closed.
 - **Open classes and overridable steps** follow
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
 - **No traits.** Share behavior via `abstract class` or interface default
@@ -41,10 +38,29 @@ Kotlin idiom.
 
 ### Exceptions
 
-All exceptions are **unchecked** (Kotlin has no checked exceptions). Framework
-base `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name,
-native root), then abstract `Component*` → concrete
-`Component<Specific>Exception`. Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+All exceptions are **unchecked** (Kotlin has no checked exceptions). The root is the
+interface `ThrowableContract`, and a component contract such as `ContainerThrowable`
+extends it. The bases are abstract, and each one implements the root:
+
+- `ValkyrjaRuntimeException : RuntimeException`
+- `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name, native
+  root)
+
+Then abstract `Component*` → concrete `Component<Specific>Exception`. Only a concrete
+exception is thrown. `Throwable` is a class in Kotlin, so the root cannot extend it, and
+a `catch` cannot name the root. Catch `RuntimeException`, and test for the root:
+
+```kotlin
+try {
+    notifier.send(message)
+} catch (exception: RuntimeException) {
+    if (exception !is ThrowableContract) {
+        throw exception // not a Valkyrja exception
+    }
+}
+```
+
+Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
 
@@ -53,18 +69,19 @@ native root), then abstract `Component*` → concrete
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is enforced by
 **Konsist** (Kotlin's ArchUnit analog). Segments are **lowercase** packages, same
 as Java: `contract`, `provider`, `factory`, `constant`, `exception`, `throwable`,
-`type`, `model`, `entity`, `security`, `command`.
+`type`, `model`, `entity`, `security`, `command`, `attribute`.
 
 Kotlin nuances:
 
 - **Reserved words → trailing underscore, for JVM/Java parity.** Use
   **`abstract_`** and **`enum_`** as package segments (matching Java, since the two
-  share packages). `abstract`/`enum` are Kotlin soft-keywords and could be
-  backtick-escaped, but `_` keeps parity with the Java port. The
+  share packages). `abstract` and `enum` are modifier keywords in Kotlin, so each one
+  is a valid package name there. Java reserves both, so `_` keeps parity with the Java
+  port. The
   `STRUCTURE.md` _name_ rules still hold (no `Abstract`/`Enum` in the class
   name).
 - **No traits** — no `trait` segment.
-- **Attributes → annotations** in an `annotation` package.
+- **Attributes → annotations** in an `attribute` package, as in Java.
 - Name suffixes match `STRUCTURE.md` (`*Contract`, `*ServiceProvider`,
   `*Exception`, …).
 
@@ -76,7 +93,7 @@ Kotlin nuances:
   `io.valkyrja.tests.{unit,functional,fixtures}`, parallel packages, class names
   `<Class>Test`; reusable doubles in `io.valkyrja.tests.fixtures.*`, suffixed
   `*Fixture`.
-- **Framework:** JUnit 5; **MockK** for idiomatic Kotlin mocking (Mockito also
+- **Framework:** JUnit; **MockK** for idiomatic Kotlin mocking (Mockito also
   interops).
 - **Coverage:** **Kover** (or JaCoCo) — **100% (line and branch), never
   dropping**; every code branch has a test.
@@ -85,8 +102,8 @@ Kotlin nuances:
 
 ## Build & CI tools (Gradle)
 
-Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs from
-`.github/ci/<tool>/` as in the Java port.
+Build system is **Gradle (Kotlin DSL)** on the JVM, with the minimum Java version
+of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
 
 | Role                     | Tool                  | Notes                                                                  |
 | ------------------------ | --------------------- | ---------------------------------------------------------------------- |
@@ -97,7 +114,7 @@ Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs fro
 | Security analysis        | Semgrep               | scans the source for insecure patterns                                 |
 | Architecture enforcement | Konsist               | ArchUnit analog                                                        |
 | Automated migration      | OpenRewrite           | shared with Java                                                       |
-| Testing + coverage       | JUnit 5 + Kover       | 100% line and branch                                                   |
+| Testing + coverage       | JUnit + Kover         | 100% line and branch                                                   |
 
 - **Build tool (`sindri-kotlin`):** a Cli application, as in Java. It parses Kotlin
   source, reads the config, the provider tree and the route annotations, and writes the
@@ -119,6 +136,5 @@ full gate: ktlint/Spotless → detekt → Konsist → Semgrep → JUnit + Kover 
 
 ---
 
-Interim reference: [`java/AGENTS.md`](../java/AGENTS.md),
-[`java/PROVIDER_CONTRACTS.md`](../java/PROVIDER_CONTRACTS.md). Kotlin appears in
-[`PORTS.md`](../../convention/PORTS.md) as a future JVM port.
+See also [`java/AGENTS.md`](../java/AGENTS.md),
+[`java/PROVIDER_CONTRACTS.md`](../java/PROVIDER_CONTRACTS.md).
