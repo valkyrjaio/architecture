@@ -107,7 +107,7 @@ it.
 
 ---
 
-## Two Categories of Static PHP Patterns
+## Categories of Static PHP Patterns
 
 ### 1. Construction Through a Variable Class
 
@@ -216,6 +216,12 @@ String table = meta.getTable();
 This is the same pattern used for routes: the developer provides a list of data
 objects; the framework stores and queries them by key. Nothing is inferred by
 convention.
+
+### 3. A Behavior
+
+The framework holds a class in a variable and calls an operation on it. The framework
+resolves an instance from the container instead, and calls the operation through its
+contract.
 
 ---
 
