@@ -13,7 +13,7 @@ This document holds no code example. The examples live in the documents of each 
 The component provider contracts return the leaf provider contracts. Each contract has a distinct responsibility:
 
 ```
-ComponentProviderContract              — top-level aggregator per component
+ComponentProviderContract              — the aggregator of a component or of a subcomponent
   ├── getComponentProviders()          — declares dependencies on other components
   ├── ServiceProviderContract          — container bindings (publishers map)
   └── ListenerProviderContract         — event listeners
@@ -38,7 +38,7 @@ references. The leaf providers are the ones that register things.
 
 ## ComponentProviderContract
 
-The top-level aggregator. One per component. The shared contract declares the three operations that every component
+The top-level aggregator. One per component, or one for each subcomponent that has its own. The shared contract declares the three operations that every component
 has.
 
 | Operation                 | Takes           | Returns                                                |
@@ -71,7 +71,7 @@ lists from AST.
 listed components are fully registered before this component's providers are registered. This removes the burden of
 manually ordering providers in the app config.
 
-**One ComponentProvider per component.** The application config lists only the ComponentProviders it directly uses —
+**One component provider for each component, or for each subcomponent that has its own.** The application config lists only the ComponentProviders it directly uses —
 transitive dependencies are resolved automatically via `getComponentProviders()`.
 
 ---
@@ -177,8 +177,8 @@ file. In most languages, two classes with the same simple name collide in one fi
 class replaces the other. Unique names are a hard requirement, not a style preference.
 
 **PHP is the exception**, because the full name of a class at each use is normal in PHP. PHP uses the same unique names,
-because a provider has the same name in every port. `language/<name>/CONVENTIONS.md` says how the collision shows in each
-language.
+because a provider has the same name in every port. The `CONVENTIONS.md` of each other language says how the
+collision shows there.
 
 Unique class names across the framework eliminate the collision. No class needs an alias or its full name at each
 use. In Go, a package still needs an alias, because each component has a package `provider`.
@@ -197,7 +197,7 @@ ComponentName + Type + Provider
 
 Where `Type` is one of:
 
-- `Component` — top-level aggregator (one per component)
+- `Component` — the aggregator of a component or of a subcomponent
 - `Service` — container bindings
 - `HttpRoute` — HTTP route definitions
 - `CliRoute` — CLI route definitions
@@ -217,7 +217,7 @@ CliRouting + CliRoute + Provider = CliRoutingCliRouteProvider
 
 ```
 ServiceProvider                  — not unique (every component has one)
-HttpServiceProvider              — not unique (every subcomponent of Http has one)
+HttpServiceProvider              — not unique (several subcomponents of Http have one)
 HttpServerServiceProvider        — unique ✅
 
 CliRouteProvider                 — not unique (each subcomponent can have CLI commands)
@@ -237,7 +237,8 @@ EventComponentProvider              the Event component
 EventServiceProvider                its container bindings
 ```
 
-A component with subcomponents has a component provider for each of them, and the names hold both parts:
+Where a subcomponent has bindings or routes of its own, it has its own component provider, and the names hold both
+parts:
 
 ```
 HttpServerComponentProvider         the Server subcomponent of Http
@@ -338,10 +339,10 @@ If any provider method violates this contract, Sindri stops and names the provid
 
 ```
 AppConfig.getProviders()
-  → [HttpRoutingComponentProvider, AppComponentProvider]
+  → [HttpApplicationComponentProvider, AppComponentProvider]
 
-HttpRoutingComponentProvider.getComponentProviders()
-  → [the components that its bindings need]
+HttpApplicationComponentProvider.getComponentProviders()
+  → [..., HttpRoutingComponentProvider, HttpServerComponentProvider, ...]
   — framework ensures these are registered first
 
 HttpRoutingComponentProvider.getContainerProviders()
