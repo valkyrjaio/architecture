@@ -105,10 +105,10 @@ constructs does.
 
 ### Order
 
-| In                  | The order is                                    |
-| ------------------- | ----------------------------------------------- |
-| a kind's operations | `fromValue`, `asValue`, `asFlatValue`, `modify` |
-| the kinds           | the groups above, in that order                 |
+| In                  | The order is                                                   |
+| ------------------- | -------------------------------------------------------------- |
+| a kind's operations | the named constructor, then `asValue`, `asFlatValue`, `modify` |
+| the kinds           | the groups above, in that order                                |
 
 ---
 
