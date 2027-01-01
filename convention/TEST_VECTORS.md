@@ -528,10 +528,10 @@ harness reads:
 head commit of an open Forseti pull request while it is a draft
 ([The order of a change of behavior](#the-order-of-a-change-of-behavior)).
 
-A port moves its pin in the pull request that changes the behavior, or in a pull request
-of its own when its code does not change. The pull request fails until the port passes the
-new vectors of each component that its manifest declares. The failing pull request is the
-visible record of the drift, and other work in the port continues.
+A port moves its pin in a pull request, and that pull request also holds each fix that the
+new vectors ask for. Its build fails until the port passes the new vectors of each component
+that the manifest declares. The failing build is the visible record of the drift, and other
+work in the port continues.
 
 ---
 
