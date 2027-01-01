@@ -11,9 +11,12 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 > **Cold-start note.** By default, an import runs its module at once, and no
 > contract relies on a lazy import. Correctness rests on string-constant binding
-> keys + lambda-wrapped values (see Layout & naming), which avoid eager imports
-> in any Python version. Eager-import cold start is a known Python weakness —
-> the Go/TS ports are the escape valve for Lambda-heavy workloads.
+> keys (see Layout & naming), and on generated values that are functions. Such a
+> function holds its import in its body, so the provider module loads when the
+> binding first resolves. Both hold in every Python version. Eager-import cold
+> start is a known Python weakness, and the Go and TypeScript ports are the
+> escape valve for Lambda-heavy workloads. [`README.md`](README.md) §5 gives the
+> reasons and the rejected alternatives.
 
 ---
 
@@ -23,12 +26,20 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
   of truth for repo/file/class structure (canonical rule: §3.9).
 - **Package root:** `valkyrja` (lowercase). Components map to snake_case
   subpackages (`valkyrja.container`, `valkyrja.http`, `valkyrja.event`,
-  `valkyrja.cli`).
+  `valkyrja.cli`). The root of the build tool is `sindri`, and the root of an
+  application is `app`.
+- **One class per module.** The module has the snake_case name of the class, and
+  an import names the module:
+  `from valkyrja.container.manager.contract.container_contract import ContainerContract`.
+  An `__init__.py` holds the license header only, so the import of a package runs
+  no code of the application.
 - **Namespace package (PEP 420):** the `valkyrja` root is an _implicit namespace
-  package_ — **no `__init__.py` at `src/valkyrja/`** in any repo, so every
-  component repo contributes into the shared `valkyrja` namespace (the direct
-  analog of PHP's `Valkyrja\` PSR-4 spread across repos). Sub-packages
-  (`valkyrja/container/`, …) are regular packages with `__init__.py`.
+  package_ — **no `__init__.py` at `src/valkyrja/`** in any repo, so the
+  framework, the template and each `ci-*` package contribute into the shared
+  `valkyrja` namespace (the direct analog of PHP's `Valkyrja\` PSR-4 spread
+  across repos). Sub-packages (`valkyrja/container/`, …) are regular packages
+  with `__init__.py`. `src/sindri/` and `src/app/` are regular packages too,
+  because neither one is a part of the `valkyrja` namespace.
 - **Contracts:** `ABC` + `@abstractmethod` (Python has no `interface`). The
   **name keeps the `*Contract` suffix** (`ContainerContract`,
   `ServiceProviderContract`).
@@ -37,22 +48,38 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
   (`container/constant/container_service_id.py` →
   `ContainerServiceId.CONTRACT`, …). The
   `class_()` helper builds an FQN string from a class (needed because `class` is
-  reserved).
+  reserved). That string names the module file too, so it is not a binding key.
+- **Constant classes:** `@final` from `typing` on the class, and `Final[str]` on
+  each constant.
 - **Data objects:** `@dataclass(frozen=True)` (the readonly-class equivalent).
-- **Handler markers:** `@handler` / `@parameter` are **metadata only** — they
-  attach `_valkyrja_handler` / `_valkyrja_parameters` to the function; the
-  framework reads them at bootstrap and skips them when cache is loaded.
+- **Route markers:** `@route` / `@handler` / `@parameter` are **metadata only** —
+  they attach `_valkyrja_routes` / `_valkyrja_handler` / `_valkyrja_parameter` to
+  the function; the framework reads them at bootstrap and skips them when cache
+  is loaded.
+- **Never name a class directly in a decorator argument.** Python evaluates the
+  argument when it imports the module. Write a lambda, and import the module
+  rather than the class: `@handler(lambda: user_provider.UserProvider.show)`. The
+  lambda alone does not prevent a circular import
+  ([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
 - **Open classes and overridable steps** follow
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python).
 - Every file starts with the license header.
 
 ### Exceptions
 
-Keep the **`*Exception` name parity** even though the native bases differ:
-`ValkyrjaThrowable(BaseException, ABC)`, `ValkyrjaRuntimeException(RuntimeError,
-ABC)`, `ValkyrjaInvalidArgumentException(ValueError, ABC)` → abstract
-`Component*` → concrete `Component<Specific>Exception`. Detail:
-[`THROWABLES.md`](../../convention/THROWABLES.md).
+Keep the **`*Exception` name parity** even though the native bases differ. The
+root is the contract `ThrowableContract(Exception, ABC)`. The two bases carry
+the root: `ValkyrjaRuntimeException(RuntimeError, ThrowableContract)` and
+`ValkyrjaInvalidArgumentException(ValueError, ThrowableContract)`. Each component
+adds `<Component>Throwable(ThrowableContract)`, its two abstract bases, and its
+concrete `Component<Specific>Exception` classes. Detail:
+[`README.md`](README.md) §1 and [`THROWABLES.md`](../../convention/THROWABLES.md).
+
+- **Only a concrete exception is raised, and Python does not enforce it.** `ABC`
+  does not stop the instantiation of an exception class. Each of the two bases can
+  raise `TypeError` in its constructor instead ([`README.md`](README.md) §1).
+- **The Ruff configuration ignores `N818`.** That rule demands the `Error` suffix
+  on an exception, and the name parity above requires `*Exception`.
 
 ---
 
@@ -105,45 +132,67 @@ Python nuances:
 
 ## Build & CI tools
 
-- **Build tool (`sindri-python`):** stdlib `ast` + `inspect` only (no external AST
-  lib); reads `@handler`/`@parameter` metadata and the provider tree, generates
+- **Build tool (`sindri-python`):** stdlib only, with `ast` for the source (no external AST
+  lib); reads the `@route`/`@handler`/`@parameter` calls and the provider tree, generates
   the cache data file of each major component. Dev-only; the framework has zero AST deps.
 - **CI:** a check on `ast` (structure taxonomy) · `import-linter` (module boundaries) · **Ruff** (lint + format) ·
   **mypy** (`strict`) · **Bandit** (security) · **Vulture** (dead code) · **pytest** (+ coverage).
 - **Isolation & how to run:** each tool lives under its own `.github/ci/<tool>/`
   with its own `pyproject.toml` + `uv.lock` — the **uv** analog of PHP's per-tool
   `composer.json`/`vendor` and TS's `package.json`/`node_modules` (uv maps to those
-  toolchains 1:1). Run a tool via `uv run --directory .github/ci/<tool> …`; the
-  root `pyproject.toml` exposes shortcut tasks — check it first for exact names.
+  toolchains 1:1). The directory of `import-linter` is `.github/ci/importlinter`,
+  and its task sets `PYTHONPATH=src`.
+- **Root tasks:** `uv` has no scripts block, so **poethepoet** supplies one. Each
+  task is in `[tool.poe.tasks]` in the root `pyproject.toml`. Run a tool from the
+  repository root through its task, such as `uv run poe ruff`. The task runs
+  `uv run -q --project .github/ci/<tool> …`. Use `--project` and not
+  `--directory`, because `--directory` changes the working directory, and the
+  paths `src` and `tests` then do not resolve. `-q` hides the messages of `uv`
+  and keeps the output of the tool.
+
+```bash
+uv run poe ci               # the full gate
+uv run poe ruff-format      # write the format
+uv run poe copyright-header # write the license header
+```
 
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
-full gate: `ruff format` + `ruff check` → `mypy` → the check on `ast` → `import-linter` → `bandit`
-→ `vulture` → `pytest --cov` (100%).
+full gate with `uv run poe ci`: `copyright-header-check` → `ruff-format-check` →
+`ruff` → `mypy` → the check on `ast` → `import-linter` → `bandit` → `vulture` →
+`pytest-coverage` (100%).
+
+Ruff reports a wrong license header (`CPY001`) and corrects nothing. The
+`valkyrja-ruff-header` command of the `valkyrja-ci-ruff` package writes the
+header, and the `copyright-header` task runs it.
 
 ---
 
 ## Python-specific notes
 
-- **Namespace packages (PEP 420):** no `__init__.py` at `src/valkyrja/` — every
-  repo shares the `valkyrja` namespace (see Layout & naming).
+- **Namespace packages (PEP 420):** no `__init__.py` at `src/valkyrja/` (see
+  Layout & naming).
 - **Source shipping is free.** Unlike Java (`-sources.jar`) and TypeScript (ship
   `.ts`), Python ships `.py` by default, so the cache-optional runtime always has
   source available for provider-tree traversal.
-- **Entry adapters / deployment:** each `entry/*` wraps an **ASGI** server —
-  **Uvicorn / Hypercorn / Granian** (Rust-based) — as the worker deployment
-  model. Python additionally supports a **CGI / Lambda** mode (cache optional in
-  dev, required in prod). One app, two entry points: `valkyrja.worker.run(app)`
-  (ASGI) and `valkyrja.cgi.run(app)` (CGI). The GIL limits true thread
-  parallelism — async ASGI is the idiomatic concurrency model.
-- **`sindri` (build tool)** resolves classes to source with `inspect.getfile()`,
-  parses via stdlib `ast`, and emits the cache data class of each major component through
-  `string.Template`. Dev-only; the framework has zero AST/build deps.
+- **Entry points / deployment:** each `valkyrja.<protocol>.application.entry.<runtime>`
+  package wraps one **ASGI** server — **Uvicorn / Hypercorn / Granian**
+  (Rust-based) — as the worker deployment model. These packages are the analog of
+  Java's `jetty`, `netty` and `tomcat` entries. The class is `<Runtime>App`, such
+  as `UvicornApp`. Python additionally supports a **CGI / Lambda** mode (cache
+  optional in dev, required in prod), and the default entry `App` runs it. An
+  application holds one entry for each mode, and both share its config and its
+  providers. `run` takes the config: `App.run(Config())`. The GIL limits true
+  thread parallelism — async ASGI is the idiomatic concurrency model.
+- **`sindri` (build tool)** resolves a class to its source from the import
+  statements and `importlib.util.find_spec()`, parses via stdlib `ast`, and emits
+  the cache data class of each major component through `string.Template`. Dev-only; the framework has zero AST/build deps.
 - **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, matched with
   `fullmatch`.** Python's `re` **cannot** use the `(?<name>…)` named-group
-  spelling — it raises `error: unknown extension ?<i`. Named groups must be
-  written `(?P<name>…)`, so `Regex.START_CAPTURE_GROUP_NAME` is `?P<`, not `?<`;
+  spelling that Java and TypeScript use. It raises
+  `re.PatternError: unknown extension ?<i` for a group named `id`. Named groups
+  must be written `(?P<name>…)`, so `Regex.START_CAPTURE_GROUP_NAME` is `?P<`, not `?<`;
   the rest of the group syntax (`(`, `(?:`, `)`, `)?`, `>`) is identical.
   Anchors are `^` / `$` with **no** delimiters — `re.compile` takes a bare
   pattern, and PHP's `/^…$/` would be read as literal slashes (PHP needs them
@@ -153,6 +202,19 @@ full gate: `ruff format` + `ruff check` → `mypy` → the check on `ast` → `i
   just before a trailing newline, so `re.match` lets `/users/42\n` satisfy a
   `^…$` route — `fullmatch` (or ending with `\Z`) closes that. Read captured
   parameters with `m.group('name')` / `m.groupdict()`.
+- **Compile each route regex with `re.ASCII`.** In a `str` pattern, `\d` and `\w`
+  match every Unicode digit and letter. Without the flag, `Regex.NUM` and
+  `Regex.ID` accept `١٢`, and `Regex.ALPHA_NUM_UNDERSCORE` accepts `é`. PHP
+  matches ASCII only for the same constants, because its pattern has no `u`
+  modifier.
+
+  ```python
+  # Wrong — this matches the Arabic digits.
+  re.compile(r'^\/users\/(?P<id>\d+)$').fullmatch('/users/١٢')
+
+  # Right — no match, so the route answers 0 to 9 only.
+  re.compile(r'^\/users\/(?P<id>\d+)$', re.ASCII).fullmatch('/users/١٢')
+  ```
 
 ---
 

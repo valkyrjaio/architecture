@@ -9,15 +9,16 @@
 ## Key Language Decisions
 
 - **Module namespace:** `valkyrja`
-- **ABC** enforces abstract contracts — `TypeError` on direct instantiation
+- **ABC** enforces abstract contracts — `TypeError` on the instantiation of a class with an abstract method, except for an
+  exception class (see §1)
 - **`@abstractmethod`** on each method of a contract — a provider is an object, and its contract declares instance methods
-- **`inspect.getfile()`** for class-to-file resolution (equivalent of PHP's `ReflectionClass::getFileName()`)
+- **`importlib.util.find_spec()`** for the resolution of a module to its file (see §9 for why it is not `inspect.getfile()`)
 - **`ast` module** for build tool AST parsing
-- **Decorators are runtime-executable**, which is why `@handler` must be metadata only and never self-register
+- **Decorators are runtime-executable**, which is why a marker must be metadata only and never self-register
 - **`class_()` helper** for FQN derivation (`class` is reserved in Python)
 - **ASGI (Uvicorn/Hypercorn)** as the worker mode deployment model
 - **CGI mode** supported — Python is interpreted, cache optional in dev
-- **Granian** (Rust-based) as an emerging alternative for true multi-threaded workers
+- **Granian** (Rust-based) as an alternative for true multi-threaded workers
 - GIL limits true thread parallelism — ASGI async is the idiomatic concurrency model
 
 ---
@@ -29,31 +30,30 @@
 ### Hierarchy
 
 ```python
-# Throwable branch
-class ValkyrjaThrowable(BaseException, ABC): pass
+# The root — a contract. Every throwable of the framework carries it.
+class ThrowableContract(Exception, ABC): pass
 
 
-class ComponentThrowable(ValkyrjaThrowable, ABC): pass  # always present
+# The two bases — parity names, native roots
+class ValkyrjaRuntimeException(RuntimeError, ThrowableContract): pass
 
 
-class ComponentSpecificThrowable(ComponentThrowable): pass  # concrete
+class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract): pass
 
 
-# RuntimeException branch
-class ValkyrjaRuntimeException(RuntimeError, ABC): pass
+# One contract per component — always present
+class ComponentThrowable(ThrowableContract, ABC): pass
 
 
-class ComponentRuntimeException(ValkyrjaRuntimeException, ABC): pass  # always present
+# The two bases of the component — always present
+class ComponentRuntimeException(ValkyrjaRuntimeException, ComponentThrowable): pass
 
 
-class ComponentSpecificException(ComponentRuntimeException): pass  # concrete
+class ComponentInvalidArgumentException(ValkyrjaInvalidArgumentException, ComponentThrowable): pass
 
 
-# InvalidArgumentException branch — parity name, extends ValueError
-class ValkyrjaInvalidArgumentException(ValueError, ABC): pass
-
-
-class ComponentInvalidArgumentException(ValkyrjaInvalidArgumentException, ABC): pass
+# Concrete — the only kind that a caller raises
+class ComponentSpecificException(ComponentRuntimeException): pass
 
 
 class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentException): pass
@@ -61,11 +61,48 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
 
 ### Rules
 
+- `ThrowableContract` extends `Exception`. It cannot be a plain `ABC`, because an `except` clause accepts only a subclass of
+  `BaseException`. `except` with a plain `ABC` raises
+  `TypeError: catching classes that do not inherit from BaseException is not allowed` when an exception reaches it.
+- The root extends `Exception` and not `BaseException` directly. A class directly under `BaseException`, such as
+  `KeyboardInterrupt`, is one that `except Exception` must not catch. A throwable of the framework is not such a class.
+- Each base extends the native exception and the root, so `except ThrowableContract` catches every throwable of the
+  framework, and `except RuntimeError` still works.
 - `ValkyrjaInvalidArgumentException` extends `ValueError` for language-level catchability
-- All base and categorical exceptions are abstract via ABC
+- All base and categorical exceptions are abstract by rule. Python does not enforce it (see the next section).
 - Every component ships both categoricals even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
-- `except ContainerNotFoundException as e:` — Python resolves top-to-bottom, specific first
+- `except ContainerInvalidReferenceException as e:` — Python resolves top-to-bottom, specific first
+
+### Python does not enforce an abstract exception
+
+**Raise only a concrete exception.** Warning: `ABC` does not enforce this rule. `object.__new__` is the method that rejects
+a class with an abstract method, and `BaseException` has a `__new__` of its own. So an abstract exception constructs, and
+an unimplemented `@abstractmethod` on it changes nothing.
+
+A base can raise an error in its constructor instead. Each abstract class then marks itself, and the constructor reads the
+mark from the class that the caller named:
+
+```python
+class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
+    _valkyrja_abstract = True
+
+    def __new__(cls, *args: object, **kwargs: object) -> Self:
+        # vars() reads the class itself, so a concrete subclass does not inherit the mark
+        if '_valkyrja_abstract' in vars(cls):
+            raise TypeError(f'{cls.__name__} is abstract')
+
+        return super().__new__(cls, *args, **kwargs)
+
+
+class ComponentRuntimeException(ValkyrjaRuntimeException, ComponentThrowable):
+    _valkyrja_abstract = True
+```
+
+- **Put the check in each of the two bases, and not in `ThrowableContract`.** The native exception is first in the base
+  list. `RuntimeError` has a `__new__` of its own, so a `__new__` on the contract never runs.
+- **Put the check in `__new__` and not in `__init__`.** A subclass that declares its own `__init__` without a call to the
+  base skips a check in `__init__`.
 
 ---
 
@@ -80,33 +117,46 @@ imported at key definition time — the class object cannot exist without its mo
 eager import entirely (see §5).
 
 ```python
-# container_service_id.py — required per component
+# valkyrja/container/constant/container_service_id.py — one file per component
+@final
 class ContainerServiceId:
-    CONTAINER = "valkyrja.container.manager.ContainerContract"
-    ROUTER = "valkyrja.http.routing.dispatcher.RouterContract"
-    USER_REPOSITORY = "app.repository.UserRepositoryContract"
-    DATABASE = "app.service.DatabaseContract"
+    CONTRACT: Final[str] = "valkyrja.container.manager.ContainerContract"
+
+
+# app/constant/app_service_id.py — the keys that the application owns
+@final
+class AppServiceId:
+    DATABASE: Final[str] = "app.service.DatabaseContract"
+    USER_REPOSITORY: Final[str] = "app.repository.UserRepositoryContract"
 ```
 
 ```python
 # bind and resolve via string constant
 container.bind(
-    ContainerServiceId.USER_REPOSITORY,
-    lambda c: UserRepository(c.get_singleton(ContainerServiceId.DATABASE))
+    AppServiceId.USER_REPOSITORY,
+    lambda c, arguments: UserRepository(c.get_singleton(AppServiceId.DATABASE)),
 )
 
-repo = container.get(ContainerServiceId.USER_REPOSITORY)
+repo = container.get(AppServiceId.USER_REPOSITORY)
 # UserRepository is only *used* when the lambda runs; its top-level import still loads eagerly
 ```
 
-### FQN helper — for generating string constants
+**Write the keys of a component before its provider and its bindings.** Each binding names a key, and Python has no class
+reference that can stand in for a key that does not exist yet.
+
+### FQN helper
 
 ```python
 # 'class' is reserved — use class_()
-# Useful for generating constant values, logging, debugging
-def class_(cls) -> str:
+# Useful for logging and debugging, and as the start of a constant value
+def class_(cls: type) -> str:
     return f"{cls.__module__}.{cls.__qualname__}"
 ```
+
+Warning: the result is not a binding key. `cls.__module__` names the module file and the `contract` package, and a key
+holds neither one. For `ContainerContract`, the helper returns
+`valkyrja.container.manager.contract.container_contract.ContainerContract`, and the key is
+`valkyrja.container.manager.ContainerContract`. Remove the two segments when you write the constant.
 
 ---
 
@@ -116,13 +166,16 @@ def class_(cls) -> str:
 
 ### Type hints
 
-```python
+```text
+get_component_providers() -> list[ComponentProviderContract]  # the components this one depends on
 get_container_providers() -> list[ServiceProviderContract]  # constructed providers
 get_event_providers()     -> list[ListenerProviderContract]
 get_cli_providers()       -> list[CliRouteProviderContract]  # Cli's ComponentProviderContract only
+get_grpc_providers()      -> list[GrpcRouteProviderContract]  # Grpc's ComponentProviderContract only
 get_http_providers()      -> list[HttpRouteProviderContract]  # Http's ComponentProviderContract only
-get_controller_classes()  -> list[type]  # classes with @handler decorators
-get_listener_classes()    -> list[type]
+get_queue_providers()     -> list[QueueRouteProviderContract]  # Queue's ComponentProviderContract only
+get_controller_classes()  -> list[type]  # classes with @route decorators
+get_listener_classes()    -> list[type]  # classes with @listener decorators
 get_routes()              -> list[RouteContract]  # concrete route objects
 get_listeners()           -> list[ListenerContract]
 publishers()              -> dict[str, Callable[[ContainerContract], None]]
@@ -132,6 +185,9 @@ publishers()              -> dict[str, Callable[[ContainerContract], None]]
 
 ```python
 class ComponentProviderContract(ABC):
+    @abstractmethod
+    def get_component_providers(self, app: ApplicationContract) -> list[ComponentProviderContract]: ...
+
     @abstractmethod
     def get_container_providers(self, app: ApplicationContract) -> list[ServiceProviderContract]: ...
 
@@ -171,15 +227,18 @@ class ServiceProviderContract(ABC):
 The `publishers()` map names each publisher method, and the build tool reads that map from AST:
 
 ```python
-def publishers(self) -> dict:
+def publishers(self) -> dict[str, Callable[[ContainerContract], None]]:
     return {
-        UserRepositoryClass: UserServiceProvider.publish_user_repository,
+        AppServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository,
     }
 
 
 @staticmethod
 def publish_user_repository(container: ContainerContract) -> None:
-    container.set_singleton(UserRepositoryClass, UserRepository(container.get_singleton(DatabaseClass)))
+    container.set_singleton(
+        AppServiceId.USER_REPOSITORY,
+        UserRepository(container.get_singleton(AppServiceId.DATABASE)),
+    )
 ```
 
 ### HttpRouteProviderContract
@@ -187,7 +246,7 @@ def publish_user_repository(container: ContainerContract) -> None:
 ```python
 class HttpRouteProviderContract(ABC):
     @abstractmethod
-    def get_controller_classes(self) -> list[type]: ...  # classes with @handler decorators
+    def get_controller_classes(self) -> list[type]: ...  # classes with @route decorators
 
     @abstractmethod
     def get_routes(self) -> list[RouteContract]: ...
@@ -201,20 +260,27 @@ All provider methods must return simple list/dict literals — no conditional lo
 
 **Reference:** `HANDLERS.md`
 
-### Three Callable type aliases
+### One Callable type alias for each handler
 
 A route handler takes the container and the **route**. Only a listener takes a
 map, because a listener has no route. See
 [`HANDLERS.md`](../../convention/HANDLERS.md).
 
 ```python
-from typing import Callable, Any
+from collections.abc import Callable
+from typing import Any
 
 # HTTP route
 Callable[[ContainerContract, RouteContract], ResponseContract]
 
 # CLI route
 Callable[[ContainerContract, RouteContract], OutputContract]
+
+# gRPC route
+Callable[[ContainerContract, RouteContract], ServiceResponseContract]
+
+# Queue route
+Callable[[ContainerContract, RouteContract], JobResult]
 
 # Event listener
 Callable[[ContainerContract, dict[str, Any]], Any]
@@ -227,16 +293,24 @@ There is no handler contract per concern. The route contract declares
 modifying the route, per
 [`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md).
 
-### @handler decorator on controller methods
+### Decorators on controller methods
 
 ```python
-@handler(UserHttpRouteProvider.show_user)
-@parameter('id', pattern='[0-9]+')
-def show(self, route: RouteContract) -> ResponseContract:
-    pass
+from app.http.provider import user_http_route_provider
+
+
+class UserController:
+    @route(path='/users/{id}', name='users.show')
+    @parameter(name='id', regex=Regex.ID)
+    @handler(lambda: user_http_route_provider.UserHttpRouteProvider.show_user)
+    def show(self, route: RouteContract) -> ResponseContract: ...
 ```
 
-The **route is a parameter**, and it is also set on the container before the
+`@route` declares the route, and `@handler` names the static method that handles it. Without `@route` there is no path and
+no name to register. `@handler` takes a lambda, because Python evaluates a decorator argument when it imports the module
+([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
+
+The **route is a parameter** of the handler, and it is also set on the container before the
 handler runs, so it is reachable both ways. `ServerRequestContract` is
 container-only — it is never a handler parameter.
 
@@ -256,23 +330,36 @@ a lazy import. The container design holds two rules for correctness:
   {UserRepositoryContract: lambda: ...}  # UserRepositoryContract accessed → loads
 
   # string key — no import triggered
-  {'app.repositories.UserRepositoryContract': lambda: ...}  # string literal — nothing loads
+  {'app.repository.UserRepositoryContract': lambda: ...}  # string literal — nothing loads
   ```
 
-- **Lambda-wrapped values** defer _when the provider method is referenced_ from cache-load time to first resolution.
-  Also version-independent — a name inside a lambda body is not evaluated until the lambda runs:
+- **A generated value is a function that holds its import.** The provider module then loads when the binding first
+  resolves, and not when the cache loads. This is plain Python too: an `import` statement in a function body runs when the
+  function runs.
 
   ```python
-  # NO lambda — UserServiceProvider accessed at module level when the dict is built (loads at cache load)
-  {ContainerServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository}
+  # Wrong — the name is evaluated when the dict is built, so the file must import the provider at the top
+  {AppServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository}
 
-  # WITH lambda — UserServiceProvider inside the lambda body — loads only when the lambda is called
-  {ContainerServiceId.USER_REPOSITORY: lambda: UserServiceProvider.publish_user_repository}
+
+  # Right — the provider module loads at the first call
+  def _publish_user_repository() -> Callable[[ContainerContract], None]:
+      from app.provider.user_service_provider import UserServiceProvider
+
+      return UserServiceProvider.publish_user_repository
+
+
+  {AppServiceId.USER_REPOSITORY: _publish_user_repository}
   ```
 
-  The thunk is required wherever the language has **no compile-time reference to a type**, which is the permitted
+  The function is required wherever the language has **no compile-time reference to a type**, which is the permitted
   variation in `convention/CONTAINER_BINDINGS.md`. A port whose reference is resolved by the compiler names the method
   directly and loads nothing.
+
+**Why not a lambda as the value?** A lambda defers the _lookup_ of a name, and never its _import_. With
+`lambda: UserServiceProvider.publish_user_repository`, the file has two choices, and both fail. An import at the top of the
+file loads the provider with the cache. No import at all raises `NameError` at the first call. A lambda cannot hold an
+`import` statement, so the value is a `def`.
 
 **Why not a lambda as the key?** The deferral trick that works for values cannot work for keys — Python must evaluate
 every key at dict-construction time to know where to store the value, and would have to re-call a key-lambda on every
@@ -282,12 +369,32 @@ per-component constants files are required. Accepted and closed.
 None of this removes the **top-level `import` of a provider's own dependencies**: once a provider module loads, its
 module-level imports load eagerly.
 
+### Why not a lazy import
+
+Python has no implicit lazy import. PEP 690 proposed one, and the Python project rejected it. So a design that expects a
+top-level import to wait for the first use of the name is wrong: the import runs at once.
+
+PEP 810 adds an explicit form, `lazy import` and `lazy from … import …`, in Python 3.15. Python 3.14 is the minimum version
+of this port, and the form is a syntax error there. So the framework and the generated files do not use it, and the
+function that holds its import gives the same deferral in every version.
+
+An application that requires Python 3.15 can use the form in its own modules, and no contract changes for it. Know where it
+does not help. Python loads the module at the first use of the name, so a name that the module body itself uses loads at
+once:
+
+- a base class, and a decorator argument with no lambda
+- a list element or a dictionary key at module level, such as `{MyClass: …}`
+- an `isinstance`, `hasattr` or `getattr` call at module level, and each other read of an attribute there
+
+The same use in a method body loads the module when the method runs. `get_controller_classes()` and
+`get_listener_classes()` are such methods.
+
 ### What the cache provides
 
 ```
 Without cache — every boot:
   ✗ Traverse the provider tree
-  ✗ Scan @handler decorators across all controllers
+  ✗ Scan the decorators across all controllers
   ✗ Build the route dispatcher index (regex compilation, path indexing)
   ✗ Register all container bindings
 
@@ -307,79 +414,87 @@ the recommended answer for cold-start-sensitive deployments.
 
 ---
 
-## 6. Container — Uniform Lambda Format
+## 6. Container — Uniform Deferred Format
 
-The container's internal bindings map always stores lambdas — whether populated from a service provider at runtime or
-loaded from a cache data file. This makes the internal format identical in both paths, and resolution always calls the
-lambda with no conditional logic.
+The container's internal map of publishers always stores a function that takes nothing and returns the publisher — whether
+populated from a service provider at runtime or loaded from a cache data file. This makes the internal format identical in
+both paths, and resolution always calls the function with no conditional logic.
 
 ### Three Parties, One Job Each
 
-**Service provider** — uses string constant key, plain method reference value. No lambda:
+**Service provider** — uses string constant key, plain method reference value. No wrapper:
 
 ```python
 class UserServiceProvider(ServiceProviderContract):
     def publishers(self) -> dict[str, Callable[[ContainerContract], None]]:
         return {
-            ContainerServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository,
+            AppServiceId.USER_REPOSITORY: UserServiceProvider.publish_user_repository,
         }
 
     @staticmethod
     def publish_user_repository(c: ContainerContract) -> None:
         c.set_singleton(
-            ContainerServiceId.USER_REPOSITORY,
-            UserRepository(c.get_singleton(ContainerServiceId.DATABASE))
+            AppServiceId.USER_REPOSITORY,
+            UserRepository(c.get_singleton(AppServiceId.DATABASE)),
         )
 ```
 
-**Container** — wraps the method reference in a lambda when registering from a provider. Internal map always stores
-lambdas:
+**Container** — wraps the method reference in a lambda when it registers a provider. A lambda is enough here, because the
+provider module is loaded already:
 
 ```python
-class Container:
+class Container(ContainerContract):
+    def register(self, provider: ServiceProviderContract) -> None:
+        for key, publisher in provider.publishers().items():
+            # p=publisher keeps the value of this turn of the loop
+            self._callbacks[key] = lambda p=publisher: p
 
-    def register_provider(self, provider: ServiceProviderContract) -> None:
-        for key, callable_ref in provider.publishers().items():
-            # wrap in lambda — internal map always stores lambdas
-            self._bindings[key] = lambda c=callable_ref: c
+    def set_from_data(self, data: ContainerData) -> None:
+        # the cache data has the same format already — add it as it is
+        self._callbacks.update(data.callbacks)
 
-    def load_cache(self, data: dict) -> None:
-        # cache data already in lambda format — register as-is
-        self._bindings.update(data)
+    def get_singleton(self, key: str) -> object:
+        if key not in self._instances and key in self._callbacks:
+            # the publisher sets the service on the container, and it returns nothing
+            self._callbacks.pop(key)()(self)
 
-    def get_service(self, key: str):
-        # always call the lambda — uniform, no conditional check needed
-        callable_ref = self._bindings[key]()
-        return callable_ref(self)
-
-    def get_singleton(self, key: str):
-        if key not in self._singletons:
-            self._singletons[key] = self.get_service(key)
-        return self._singletons[key]
+        return self._instances[key]
 ```
 
-**sindri** (the build tool) — reads `publishers()` from AST. Writes constant keys as module-level imports (load at boot). Wraps method
-reference values in lambdas (load only when binding resolved). Cache matches the container's internal format exactly:
+The example leaves out the bindings, the aliases and the failures. Keep the publishers apart from the bindings, because the
+two have different results: a publisher registers a service, and a factory returns one.
+
+**sindri** (the build tool) — reads `publishers()` from AST. Writes constant keys as module-level imports (load at boot).
+Writes each method reference as a function that holds the import of its provider (loads only when the binding resolves).
+Cache matches the container's internal format exactly:
 
 ```python
-# generated AppContainerData
-from app.constant.container_service_id import ContainerServiceId  # loads at boot
+from app.constant.app_service_id import AppServiceId  # loads at boot
 
-APP_CONTAINER_DATA = {
-    ContainerServiceId.USER_REPOSITORY: lambda: UserServiceProvider.publish_user_repository,
-    ContainerServiceId.ORDER_REPOSITORY: lambda: OrderServiceProvider.publish_order_repository,
-    # constants load at boot — providers load only when lambda is called
-}
+
+def _publish_user_repository() -> Callable[[ContainerContract], None]:
+    from app.provider.user_service_provider import UserServiceProvider  # loads at the first resolution
+
+    return UserServiceProvider.publish_user_repository
+
+
+class AppContainerData(ContainerData):
+    def __init__(self) -> None:
+        super().__init__(
+            callbacks={
+                AppServiceId.USER_REPOSITORY: _publish_user_repository,
+            },
+        )
 ```
 
-This is the only Python-specific behaviour in the container registration path. The resolution path (`make()`) is uniform
-with no conditionals. The service provider stays clean with no framework-specific lambda syntax.
+The resolution path (`get`, `get_singleton`, `get_service`) is uniform with no conditionals. The service provider stays
+clean with no framework-specific wrapper syntax.
 
 ---
 
 ## 7. Decorators — Metadata Markers, Not Self-Registrars
 
-Python decorators execute at import time — but `@handler` must **not** self-register routes. It must be a
+Python decorators execute at import time — but a marker must **not** self-register routes. It must be a
 metadata marker only:
 
 ```python
@@ -391,20 +506,40 @@ def handler(handler_ref):
     return decorator
 ```
 
-**Why not self-registration:** The cache data file imports controller classes to reference them in route objects. Those
-imports cannot be avoided. If `@handler` self-registered, loading from cache would cause double registration or
-conflicting state — routes registered from cache AND from decorator execution on import.
+**Why not self-registration:** the import of a controller is not a request to register it. Without the cache, the provider
+names the classes to scan, and a decorator that registers would add the routes of every controller that any module
+imports. With the cache, a provider that loads for its handler can import the controller. The decorator would then add a
+route that the cache holds already, which causes double registration or conflicting state.
 
-**How it works without cache:** The framework scans controller classes for `_valkyrja_handler` metadata during
+**Write the provider list first, and the decorators second.** The list of routes is the portable declaration. A decorator
+is a second way to fill the same collection, so it needs the route, the collection and the provider contract before it.
+
+**How it works without cache:** The framework scans controller classes for `_valkyrja_routes` metadata during
 bootstrap. It reads the metadata and registers routes from it.
 
 **How it works with cache:** The framework loads cache data files directly and never calls `get_controller_classes()` or
-scans for `_valkyrja_handler`. Decorator metadata is never read.
+scans for `_valkyrja_routes`. Decorator metadata is never read.
 
-The `@handler` decorator carries a reference to the handler method for build tool extraction. The build tool reads `_valkyrja_handler`
-metadata from AST via `inspect.getfile()` + `ast.parse()`.
+The `@handler` decorator carries a reference to the handler method for build tool extraction. The build tool reads the
+`@route(…)`, `@handler(…)` and `@parameter(…)` calls from the AST, and it takes the class and the method from the body of
+the lambda. The `_valkyrja_*` attributes exist only after the module runs, so only the framework reads them.
 
-### Accessing _valkyrja_handler at Runtime
+### `@route` can repeat on a method
+
+One method can answer two routes, so the metadata is a list. Python applies the lowest decorator first. Insert each route
+at the front, so the list keeps the order of the source:
+
+```python
+def route(path: str, name: str):
+    def decorator(func):
+        routes = func.__dict__.setdefault('_valkyrja_routes', [])
+        routes.insert(0, {'path': path, 'name': name})
+        return func
+
+    return decorator
+```
+
+### Accessing the metadata at runtime
 
 The framework reads the metadata from each method during bootstrap (no cache path):
 
@@ -412,46 +547,54 @@ The framework reads the metadata from each method during bootstrap (no cache pat
 import inspect
 
 
-def scan_controller_for_handlers(controller_class: type) -> list[dict]:
-    """
-    Scan a controller class for methods carrying _valkyrja_handler metadata.
-    Called by the framework during bootstrap when no cache is loaded.
-    Never called when loading from cache.
-    """
-    handlers = []
+def scan_controller_for_routes(controller_class: type) -> list[dict]:
+    """Get each route that a method of the controller class declares."""
+    routes = []
 
-    for name, method in inspect.getmembers(controller_class, predicate=inspect.isfunction):
-        if not hasattr(method, '_valkyrja_handler'):
-            continue
+    for _, method in inspect.getmembers(controller_class, predicate=inspect.isfunction):
+        for declared in getattr(method, '_valkyrja_routes', []):
+            handler_ref = getattr(method, '_valkyrja_handler', None)
 
-        handler_ref = method._valkyrja_handler
+            routes.append({
+                **declared,
+                # the lambda runs here, when every module is loaded
+                'handler': handler_ref() if handler_ref else None,
+                'parameter': getattr(method, '_valkyrja_parameter', None),
+            })
 
-        # @parameter decorator attaches parameter list similarly
-        parameters = getattr(method, '_valkyrja_parameters', [])
-
-        handlers.append({
-            'method': name,
-            'handler': handler_ref,
-            'parameters': parameters,
-        })
-
-    return handlers
+    return routes
 ```
 
-The `@parameter` decorator follows the same pattern:
+### `@parameter` does not repeat on a method
+
+A path with one captured segment takes `@parameter` on the method:
 
 ```python
-def parameter(name: str, pattern: str = '[^/]+'):
+def parameter(name: str, regex: str):
     def decorator(func):
-        if not hasattr(func, '_valkyrja_parameters'):
-            func._valkyrja_parameters = []
-        func._valkyrja_parameters.append({'name': name, 'pattern': pattern})
+        if hasattr(func, '_valkyrja_parameter'):
+            raise TypeError(f'{func.__qualname__} declares @parameter twice')
+
+        func._valkyrja_parameter = Parameter(name=name, regex=regex)
         return func
 
     return decorator
 ```
 
-Both attributes are simple lists/values attached directly to the function object — readable via `hasattr` / `getattr`
+A path with more than one captured segment places one marker on each method parameter. Python has no decorator for a
+parameter, so the marker is metadata in `Annotated`. `typing.get_type_hints(method, include_extras=True)` reads it:
+
+```python
+@route(path='/{year}/{month}', name='archive.show')
+@handler(lambda: archive_http_route_provider.ArchiveHttpRouteProvider.show_archive)
+def show(
+    self,
+    year: Annotated[int, Parameter(name='year', regex=Regex.NUM)],
+    month: Annotated[int, Parameter(name='month', regex=Regex.NUM)],
+) -> ResponseContract: ...
+```
+
+Each marker is a plain value on the function object — readable via `hasattr` / `getattr`
 anywhere the function is accessible.
 
 ---
@@ -462,7 +605,6 @@ anywhere the function is accessible.
 
 - Cache optional in dev — full provider tree traversal at import
 - Cache required for production — build tool generates `AppHttpRoutingData` etc.
-- `sindri` Python implementation uses `ast` module + `inspect.getfile()`
 
 ### Worker (ASGI)
 
@@ -477,19 +619,25 @@ async def __call__(self, scope, receive, send):
 
 ### CGI and Worker mode
 
-Framework supports both via different entry points. Developer writes application once:
+Framework supports both via different entry points. Developer writes application once. Each entry takes the config, and
+each one is a class that an application can extend:
 
 ```python
-# CGI entry
-from valkyrja import cgi
+# CGI and Lambda — the default entry
+from app.http.app import App
 
-cgi.run(app)
+App.run(Config())
 
-# Worker entry
-from valkyrja import worker
+# Worker — one entry for each ASGI server
+from app.http.uvicorn_app import UvicornApp
 
-worker.run(app)
+UvicornApp.run(Config())
 ```
+
+`App` extends `valkyrja.http.application.entry.app.App`, and `UvicornApp` extends
+`valkyrja.http.application.entry.uvicorn.uvicorn_app.UvicornApp`. The boot steps are class methods, because a
+`@staticmethod` receives no class and an override of a step then never runs
+([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python)).
 
 ---
 
@@ -497,25 +645,39 @@ worker.run(app)
 
 **Reference:** `SINDRI.md`
 
-- Separate PyPI package: `sindri`
+- Separate PyPI package: `valkyrja-sindri`, because another project owns the name `sindri` on PyPI. The import root is
+  `sindri`.
 - Dev dependency only — never in production
-- Uses `ast` (stdlib) + `inspect` (stdlib) — no external AST library needed
-- `inspect.getfile(ClassName)` resolves any importable class to its source file
+- Uses `ast` (stdlib) + `importlib` (stdlib) — no external AST library needed
+- `collect_imports()` reads the import statements of a file, which gives the module of each class name
+- `importlib.util.find_spec(module).origin` resolves that module to its source file
 - `ast.parse()` + `ast.walk()` for provider tree and decorator extraction
 - Generated files use `string.Template` for output
+
+**Why not `inspect.getfile()`:** it is the closest equivalent of PHP's `ReflectionClass::getFileName()`, but it takes a live
+class. The tool must then import the module of each provider and controller, and an import runs the module. The tool reads
+a declaration, and it never runs one. `find_spec()` finds the file of a module and does not run that module:
+
+```python
+spec = importlib.util.find_spec('app.provider.user_service_provider')
+tree = ast.parse(Path(spec.origin).read_text())
+```
+
+Warning: `find_spec()` imports the parent packages, so it runs each `__init__.py` above the module. Keep an `__init__.py`
+free of code.
 
 ### Build tool flow
 
 ```
 AppConfig → component providers
         ↓
-inspect.getfile(ProviderClass) → source file path
+collect_imports() → module of each provider class
         ↓
-ast.parse(source) → AST
+importlib.util.find_spec(module).origin → source file path
         ↓
-collect_imports() → import map for FQN resolution
+ast.parse(source) → AST, for each provider in the tree
         ↓
-extract @handler decorators + @parameter decorators
+extract the @route, @handler and @parameter calls
         ↓
 resolve type references to FQN
         ↓
