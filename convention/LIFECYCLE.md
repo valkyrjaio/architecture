@@ -284,9 +284,6 @@ is better than an outcome that nobody receives. An entry that has no receiver, s
 as the Queue entry that runs one job, binds an object that does nothing. The
 README that describes the entry says so.
 
-Warning: a port that still carries a different name for one of these is behind
-this document, not an exception to it.
-
 ---
 
 ## The routing stages are a router concern
