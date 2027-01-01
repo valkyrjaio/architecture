@@ -244,8 +244,9 @@ Three, whatever else the port adds.
 | in-memory | each record in a list the caller can read back | asserting on records in a test    |
 
 The **file** adapter takes no dependency outside the language, so a port is
-useful before an application chooses a logging library. A port whose ecosystem
-interface already writes files satisfies this through that adapter.
+useful before an application chooses a logging library. A port whose standard
+logging interface already writes files satisfies this through the adapter for
+that interface.
 
 The **in-memory** adapter is what makes a record assertable. A test binds it,
 makes the call, and reads the list, rather than reading a file or trusting that
