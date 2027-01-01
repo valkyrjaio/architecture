@@ -79,8 +79,8 @@ transitive dependencies are resolved automatically via `getComponentProviders()`
 ## ServiceProviderContract
 
 Registers container bindings. Returns a map of binding key to publisher method reference.
-`publishers()` takes no argument. A publisher takes the container and does not return the service. It registers its
-service on the container itself.
+`publishers()` takes no argument. A publisher takes the container and returns nothing. It registers its service on the
+container itself.
 
 **The `publishers()` map** — keys are binding identifiers, values are method references on the same class. Sindri reads
 this from AST and writes each value into the generated `AppContainerData` in the same shape the provider declared it — a

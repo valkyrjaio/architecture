@@ -292,6 +292,7 @@ package provider
 
 import (
 	ctnContract "github.com/valkyrjaio/valkyrja-go/vN/container/manager/contract"
+	"github.com/valkyrjaio/valkyrja-go/vN/http/message/constant"
 	msgContract "github.com/valkyrjaio/valkyrja-go/vN/http/message/response/contract"
 	"github.com/valkyrjaio/valkyrja-go/vN/http/routing/data"
 	dataContract "github.com/valkyrjaio/valkyrja-go/vN/http/routing/data/contract"
@@ -301,8 +302,18 @@ type UserHttpRouteProvider struct{}
 
 func (p *UserHttpRouteProvider) GetRoutes() []dataContract.RouteContract {
 	return []dataContract.RouteContract{
-		data.NewRoute("/users", "users.index", p.IndexUsers),
-		data.NewRoute("/orders", "orders.index", p.IndexOrders),
+		// No request method, so the route answers HEAD and GET.
+		&data.Route{
+			Path:    "/users",
+			Name:    "users.index",
+			Handler: p.IndexUsers,
+		},
+		&data.Route{
+			Path:           "/users",
+			Name:           "users.store",
+			Handler:        p.StoreUser,
+			RequestMethods: []constant.RequestMethod{constant.RequestMethodPost},
+		},
 	}
 }
 
@@ -319,11 +330,29 @@ func (p *UserHttpRouteProvider) IndexUsers(
 	return controller.Index(route)
 }
 
-// IndexOrders has the same form as IndexUsers.
+// StoreUser has the same form as IndexUsers.
 ```
 
-Call the constructor of the route in the list. The build tool resolves a constructor call, and no other function call. A
-helper for one request method, such as `data.Get(...)`, therefore stops the build tool.
+**Write the route struct itself in the list, with named fields.** A route has no constructor function. Go has no named
+argument and no default argument, so a constructor would need every field, in one order. A struct literal names each field,
+and it leaves out each field that keeps its default.
+
+- **A field that is left out takes the default of the route.** The getter returns the default. For example,
+  `GetRequestMethods` returns HEAD and GET when `RequestMethods` is empty.
+- **The path, the name and the handler are required.** The compiler does not report a missing field. The route collection
+  must therefore return an error when one of the three is missing, and Sindri must stop on that error.
+- **No function call builds a route.** The build tool reads the struct literal from AST, and resolves no function call. A
+  helper for one request method, such as `data.Get(...)`, therefore stops the build tool.
+
+A Cli, gRPC or Queue route and an event listener have the same form:
+
+```go
+&data.Listener{
+	EventID: constant.UserCreatedEventID,
+	Name:    "users.created.welcome",
+	Handler: p.SendWelcome,
+}
+```
 
 ---
 
@@ -373,7 +402,7 @@ Any method or function the build tool reads must return a single flat literal wi
 ```go
 // ✅ simple slice of route objects, each handler a method reference
 return []dataContract.RouteContract{
-	data.NewRoute("/users", "users.index", p.IndexUsers),
+	&data.Route{Path: "/users", Name: "users.index", Handler: p.IndexUsers},
 }
 
 // ✅ simple map with method reference
@@ -437,7 +466,7 @@ A route carries these fields in addition to the handler:
 - an optional request struct and an optional response struct
 - for a dynamic route, the regex and the parameters, each with its constraint and its default
 
-The constructor call populates these fields together. Decomposing the call into a key/function-body map would lose all
+One struct literal holds these fields together. Decomposing the literal into a key/function-body map would lose all
 metadata the router needs to build its dispatcher index and compile route regexes.
 
 The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These cannot
