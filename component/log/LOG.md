@@ -43,24 +43,24 @@ is named for the role rather than for the component, so here it is `Logger`.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                      | Is                                                                            |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `Logger/Contract/LoggerContract`                           | the component contract: one method per severity, `log`, `throwable`           |
-| `Logger/Abstract/Logger`                                   | a base the adapters share, where the port wants one                           |
-| `Logger/NullLogger`                                        | the adapter that discards every record                                        |
-| `Logger/FileLogger`                                        | writes each record to a file; a standard logger that writes files replaces it |
-| `Logger/InMemoryLogger`                                    | keeps each record in a list, with its text                                    |
-| `Logger/<Integration>Logger`                               | one class per integration the port ships                                      |
-| `Data/Contract/LogConfigContract`                          | the component config contract: the default adapter                            |
-| `Data/LogConfig`                                           | the component config a port ships, used where the application writes none     |
-| `Data/Contract/Log<Adapter>ConfigContract`                 | one per adapter that has settings                                             |
-| `Enum/LogLevel`                                            | the severities, each carrying its own name as its value                       |
-| `Provider/LogComponentProvider`                            | the component aggregator                                                      |
-| `Provider/LogServiceProvider`                              | the container bindings                                                        |
-| `Throwable/Contract/LogThrowable`                          | the component's throwable contract                                            |
-| `Throwable/Exception/Abstract/LogInvalidArgumentException` | the invalid-argument base                                                     |
-| `Throwable/Exception/Abstract/LogRuntimeException`         | the runtime base                                                              |
-| `Throwable/Exception/LogInvalidLogLevelException`          | raised for a severity outside the closed set                                  |
+| Class                                                      | Is                                                                          |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `Logger/Contract/LoggerContract`                           | the component contract: one method per severity, `log`, `throwable`         |
+| `Logger/Abstract/Logger`                                   | a base the adapters share, where the port wants one                         |
+| `Logger/NullLogger`                                        | the adapter that discards every record                                      |
+| `Logger/FileLogger`                                        | writes each record to a file, unless the standard logging interface does so |
+| `Logger/InMemoryLogger`                                    | keeps each record in a list, with its text                                  |
+| `Logger/<Integration>Logger`                               | one class per integration the port ships                                    |
+| `Data/Contract/LogConfigContract`                          | the component config contract: the default adapter                          |
+| `Data/LogConfig`                                           | the component config a port ships, used where the application writes none   |
+| `Data/Contract/Log<Adapter>ConfigContract`                 | one per adapter that has settings                                           |
+| `Enum/LogLevel`                                            | the severities, each carrying its own name as its value                     |
+| `Provider/LogComponentProvider`                            | the component aggregator                                                    |
+| `Provider/LogServiceProvider`                              | the container bindings                                                      |
+| `Throwable/Contract/LogThrowable`                          | the component's throwable contract                                          |
+| `Throwable/Exception/Abstract/LogInvalidArgumentException` | the invalid-argument base                                                   |
+| `Throwable/Exception/Abstract/LogRuntimeException`         | the runtime base                                                            |
+| `Throwable/Exception/LogInvalidLogLevelException`          | raised for a severity outside the closed set                                |
 
 ### Order
 
