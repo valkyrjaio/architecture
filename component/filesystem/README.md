@@ -21,6 +21,11 @@ A path is a string, and a caller writes the same path for every adapter. The
 adapter decides what the path reaches: a location on a disk, a key in a bucket,
 or an entry in a map.
 
+**A path is relative to the root of the storage, with or without a `/` at its start.**
+`/dir/a.txt` and `dir/a.txt` name one file. An empty path is refused: a change and
+`exists` return false, and every other question about the path raises. Only
+`listContents` takes one, and it lists the root. The null adapter refuses no path.
+
 **An operation gives the result of its shell command, in every store.** `rename` is
 `mv`, `copy` is `cp`, `delete` is `rm`, and `deleteDir` is `rm -r`. `createDir` is
 `mkdir -p`, and `listContents` is `ls`. Where the command fails, a call that
@@ -218,7 +223,7 @@ as S3. There the file gets the time of the move. A `copy` gives the new file the
 the copy. A directory cannot move to a path under itself.
 
 A `createDir` of a directory that exists returns true, and it changes no file and no
-visibility.
+visibility. A `createDir` of the root returns false.
 
 A `copy` takes a file only. A `delete` of a missing path or of a directory returns
 false, and so does a `deleteDir` of a missing path, of a file or of the root.
@@ -256,8 +261,9 @@ type = filesystem.mimetype("uploads/4821.pdf")
 ```
 
 Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
-raise for a path that holds no file. This rule does not cover the null adapter.
-Call `exists` first where the file can be missing.
+raise for a path that holds no file. `visibility` also takes a directory, except in a
+store that holds no visibility for one, such as S3. This rule does not cover the null
+adapter. Call `exists` first where the file can be missing.
 
 A `listContents` of a missing directory or of a file returns an empty list. The list
 holds the names that start with a dot.
@@ -560,6 +566,9 @@ class AppFilesystemServiceProvider implements ServiceProviderContract {
     }
 }
 ```
+
+Every adapter except the null adapter refuses an empty path, in every operation except
+`listContents`. So check the path before you ask the store.
 
 An adapter whose store knows nothing of a question answers with what it always
 has. A store with no notion of visibility reports one value for every path.
