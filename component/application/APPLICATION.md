@@ -26,11 +26,13 @@ installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
 Only these places construct or boot an application: this component, the protocol
-`Application` subcomponents, a bridge that reads another protocol for Cli, and an
-in-process client of Queue. The bridge boots the other protocol's application through
-its entry point ([Cli reads another protocol](#cli-reads-another-protocol)). The
-client boots the queue application through the entry that its config names. Every other
-component reads an application only through a contract that the container resolves: the shared `ApplicationContract`, or its own protocol's contract.
+`Application` subcomponents, a bridge that reads another protocol for Cli, and the
+`SyncClient` and the `DeferredClient` of Queue. The bridge boots the other protocol's
+application through its entry point
+([Cli reads another protocol](#cli-reads-another-protocol)). Each of these clients
+boots the queue application through the entry that its config names. Every other
+component reads an application only through a contract that the container resolves:
+the shared `ApplicationContract`, or its own protocol's contract.
 
 ---
 
