@@ -93,7 +93,7 @@ Every port shares the same architectural identity:
 
 **Worker mode:** JVM stays warm, Project Loom virtual threads, no FrankenPHP equivalent needed
 
-**Build toolchain:** Spotless, ArchUnit, ErrorProne + NullAway, JUnit 5
+**Build toolchain:** [`CI_TOOLS.md`](CI_TOOLS.md#java)
 
 **Package namespace:** `io.valkyrja`
 

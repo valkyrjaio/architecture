@@ -247,13 +247,14 @@ real request.
 
 Run from the repo root via composer scripts (see [CI_TOOLS.md](CI_TOOLS.md) for roles):
 
-1. `composer phpstan` — no errors.
-2. `composer psalm` — no errors, 100% inferred.
-3. `composer phpcodesniffer` — no errors.
-4. `composer phpcsfixer` (auto-fix) then `composer phpcsfixer-check` — it commonly reformats arrays (`=>` alignment) and
+1. `composer phparkitect` — no errors.
+2. `composer phpstan` — no errors.
+3. `composer psalm` — no errors, 100% inferred.
+4. `composer phpcodesniffer` — no errors.
+5. `composer phpcsfixer` (auto-fix) then `composer phpcsfixer-check` — it commonly reformats arrays (`=>` alignment) and
    enforces a trailing newline; apply its fixes before committing.
-5. `composer rector-check` — no changes suggested.
-6. `composer phpunit-coverage` — green and 100% (line and branch).
+6. `composer rector-check` — no changes suggested.
+7. `composer phpunit-coverage` — green and 100% (line and branch).
 
 Other standing rules: every file ends with a trailing newline; American English in prose; a bug fix
 or a correction to an existing document targets the lowest affected `??.x` branch that the port supports, everything else targets `master`.
@@ -281,7 +282,7 @@ When porting a module to another language, reproduce **three things together**: 
 (mirrored path + name), and the coverage outcome (100%). Translate the recipe, not just the code:
 
 - A PHP `ServiceProviderTestCase` test → the target's DI-container provider test.
-- A Rector fixture suite → the target migration tool's fixture suite (or skip if the role has no equivalent — see
-  CI_TOOLS.md gaps).
+- A Rector fixture suite → the target migration tool's fixture suite (or skip it where
+  [`CI_TOOLS.md`](CI_TOOLS.md) names no migration tool for the port).
 - The same gotchas recur: exclude example/template files, extract un-coverable default literals to named constants,
   and unit-test unreachable defensive guards with synthetic inputs.

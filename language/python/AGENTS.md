@@ -80,12 +80,8 @@ Python nuances:
 - **`interface` → `ABC`**, **abstract class → `ABC` + `@abstractmethod`**, **enum
   → `enum.Enum`**. **No traits** — use mixins/multiple inheritance; no `trait`
   segment.
-- **No strong architecture linter** (import-linter only checks the import graph) —
-  enforce the taxonomy in **review**, as TypeScript does. Python's stdlib `ast`
-  leaves room to add mechanical checks later: a `python/ci/pytest` package with
-  `ast`-based rules could enforce the name↔segment agreement import-linter can't —
-  the analog of PHP's `php/ci/phparkitect` `Rules`. Future enhancement, not
-  required now.
+- **A check on the `ast` module enforces the taxonomy.** This project writes it,
+  because `import-linter` reads the import graph only.
 
 ---
 
@@ -118,8 +114,8 @@ Python nuances:
 - **Build tool (`sindri-python`):** stdlib `ast` + `inspect` only (no external AST
   lib); reads `@handler`/`@parameter` metadata and the provider tree, generates
   the cache data file of each major component. Dev-only; the framework has zero AST deps.
-- **CI:** `import-linter` (module boundaries) · **Ruff** (lint + format) ·
-  **mypy** (`strict`) · **Bandit** (security) · **pytest** (+ coverage).
+- **CI:** a check on `ast` (structure taxonomy) · `import-linter` (module boundaries) · **Ruff** (lint + format) ·
+  **mypy** (`strict`) · **Bandit** (security) · **Vulture** (dead code) · **pytest** (+ coverage).
 - **Isolation & how to run:** each tool lives under its own `.github/ci/<tool>/`
   with its own `pyproject.toml` + `uv.lock` — the **uv** analog of PHP's per-tool
   `composer.json`/`vendor` and TS's `package.json`/`node_modules` (uv maps to those
@@ -129,8 +125,8 @@ Python nuances:
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
-full gate: `ruff format` + `ruff check` → `mypy` → `import-linter` → `bandit`
-→ `pytest --cov` (100%).
+full gate: `ruff format` + `ruff check` → `mypy` → the check on `ast` → `import-linter` → `bandit`
+→ `vulture` → `pytest --cov` (100%).
 
 ---
 

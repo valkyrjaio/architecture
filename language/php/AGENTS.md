@@ -115,24 +115,24 @@ Every tool is isolated under `.github/ci/<tool>/` with its own `composer.json`;
 binaries live at `.github/ci/<tool>/vendor/bin/`. **Always drive them through the
 root `composer.json` script shortcuts** — check that file first for exact names.
 
-| Role                         | Tool            | Command(s)                                      |
-| ---------------------------- | --------------- | ----------------------------------------------- |
-| Architecture enforcement     | PHPArkitect     | `composer phparkitect`                          |
-| Static analysis              | PHPStan         | `composer phpstan`                              |
-| Static analysis + taint      | Psalm           | `composer psalm` (`psalm-check`, `psalm-stats`) |
-| Code standards               | PHP CodeSniffer | `composer phpcodesniffer`                       |
-| Formatting                   | PHP-CS-Fixer    | `composer phpcsfixer` then `phpcsfixer-check`   |
-| Automated migration          | Rector          | `composer rector` / `rector-check`              |
-| Testing                      | PHPUnit         | `composer phpunit` / `phpunit-coverage`         |
-| Branch coverage (`valkyrja`) | PHPUnit         | `composer phpunit-path-coverage-parallel`       |
+| Role                                | Tool            | Command(s)                                      |
+| ----------------------------------- | --------------- | ----------------------------------------------- |
+| Architecture enforcement            | PHPArkitect     | `composer phparkitect`                          |
+| Static analysis                     | PHPStan         | `composer phpstan`                              |
+| Static analysis + taint + dead code | Psalm           | `composer psalm` (`psalm-check`, `psalm-stats`) |
+| Code standards                      | PHP CodeSniffer | `composer phpcodesniffer`                       |
+| Formatting                          | PHP-CS-Fixer    | `composer phpcsfixer` then `phpcsfixer-check`   |
+| Automated migration                 | Rector          | `composer rector` / `rector-check`              |
+| Testing                             | PHPUnit         | `composer phpunit` / `phpunit-coverage`         |
+| Branch coverage (`valkyrja`)        | PHPUnit         | `composer phpunit-path-coverage-parallel`       |
 
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
 full gate, not a subset:
 
-`phpstan` → `psalm` → `phpcodesniffer` → `phpcsfixer` then `phpcsfixer-check`
-→ `rector-check` → `phpunit-coverage`.
+`phparkitect` → `phpstan` → `psalm` → `phpcodesniffer` → `phpcsfixer` then
+`phpcsfixer-check` → `rector-check` → `phpunit-coverage`.
 
 If a `composer.json` changed: `composer validate --strict` (root) or
 `composer validate --no-check-publish` (others).

@@ -210,17 +210,21 @@ Configure the linter of the port to fail at each limit:
 | Port       | Length                                                             | Complexity                                              |
 | ---------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
 | PHP        | PHP CodeSniffer, `SlevomatCodingStandard.Functions.FunctionLength` | PHP CodeSniffer, `Generic.Metrics.CyclomaticComplexity` |
-| Java       | no tool in the gate counts lines, so review enforces it            | no tool in the gate measures it, so review enforces it  |
+| Java       | Checkstyle, `MethodLength`                                         | Checkstyle, `CyclomaticComplexity`                      |
 | Go         | golangci-lint, `funlen`                                            | golangci-lint, `cyclop`                                 |
 | Python     | Ruff, `PLR0915`                                                    | Ruff, `C901`                                            |
 | TypeScript | ESLint, `max-lines-per-function`                                   | ESLint, `complexity`                                    |
 | Kotlin     | detekt, `LongMethod`                                               | detekt, `CyclomaticComplexMethod`                       |
 
-Five of these tools need care:
+Each of these tools needs care:
 
 - **PHP CodeSniffer** allows 20 lines by default. Set `maxLinesLength` to 25. It
   reports complexity as a warning up to `absoluteComplexity`, and the gate hides
   warnings. Set `complexity` and `absoluteComplexity` to 10.
+- **Checkstyle** allows 150 lines by default, and it counts the line of each brace.
+  Set `max` to 27. Set `countEmpty` to `false`, which leaves out each blank line, each
+  line comment and each block comment. Its `CyclomaticComplexity` allows 10 by
+  default.
 - **ESLint** counts the signature and the closing brace. Set `max` to 27, and
   set `skipBlankLines` and `skipComments`. A signature on several lines makes the
   check stricter. Set `complexity` to 10, because its default is 20.

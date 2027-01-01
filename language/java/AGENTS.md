@@ -108,17 +108,18 @@ Build system is **Gradle (Kotlin DSL)**. Each tool runs from its own
 `.github/ci/<tool>/` via delegated tasks. Check the root `build.gradle.kts` for
 exact task names.
 
-| Role                       | Tool                          | Task                              |
-| -------------------------- | ----------------------------- | --------------------------------- |
-| Formatting                 | Spotless (Google Java Format) | `spotlessApply` / `spotlessCheck` |
-| Architecture enforcement   | ArchUnit                      | `archunit`                        |
-| Static analysis            | ErrorProne + NullAway         | (compile-time)                    |
-| Static analysis + security | SpotBugs + FindSecBugs        | (bytecode)                        |
-| Automated migration        | OpenRewrite                   | (recipe-based)                    |
-| Testing + coverage         | JUnit 5 + JaCoCo              | `junit`                           |
+| Role                        | Tool                          | Task                              |
+| --------------------------- | ----------------------------- | --------------------------------- |
+| Formatting                  | Spotless (Google Java Format) | `spotlessApply` / `spotlessCheck` |
+| Architecture enforcement    | ArchUnit                      | `archunit`                        |
+| Static analysis + dead code | ErrorProne + NullAway         | (compile-time)                    |
+| Limits on a method          | Checkstyle                    | `checkstyle`                      |
+| Static analysis + security  | SpotBugs + FindSecBugs        | (bytecode)                        |
+| Automated migration         | OpenRewrite                   | (recipe-based)                    |
+| Testing + coverage          | JUnit 5 + JaCoCo              | `junit`                           |
 
-**Scope:** Spotless, ArchUnit, Error Prone, and SpotBugs all cover **both** `src`
-and the JUnit test tree — each CI build compiles the tests as well as `src`, and
+**Scope:** Spotless, ArchUnit, Error Prone, Checkstyle, and SpotBugs all cover
+**both** `src` and the JUnit test tree — each CI build compiles the tests as well as `src`, and
 each job's `files:` filter watches both paths. Two deliberate exceptions:
 
 - **NullAway is `src`-only.** The tests pass `null` on purpose to reach the
@@ -139,7 +140,7 @@ checking them.
 
 **Every check green, all tests pass, coverage 100% (line and branch).**
 `./gradlew ci` runs the full gate: `spotlessCheck` → `archunit` → ErrorProne →
-SpotBugs → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
+`checkstyle` → SpotBugs → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
 
 ---
 

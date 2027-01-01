@@ -15,7 +15,7 @@
 - **`@Provides` annotation** with `RetentionPolicy.RUNTIME`
 - **Annotation processor + JavaPoet** for cache data class generation
 - **Java's built-in `HttpServer`** as zero-dependency default
-- **Build toolchain:** Spotless, ArchUnit, ErrorProne + NullAway, JUnit 5
+- **Build toolchain:** [`CI_TOOLS.md`](../../convention/CI_TOOLS.md#java)
 - **Project Loom virtual threads** for concurrency
 - All Valkyrja exceptions extend `RuntimeException` (unchecked) — no `throws`
   declarations

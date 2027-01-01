@@ -88,13 +88,16 @@ Kotlin nuances:
 Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs from
 `.github/ci/<tool>/` as in the Java port.
 
-| Role                     | Tool                  | Notes                  |
-| ------------------------ | --------------------- | ---------------------- |
-| Formatting               | ktlint (via Spotless) | Kotlin official style  |
-| Static analysis / style  | detekt                | Kotlin static analysis |
-| Architecture enforcement | Konsist               | ArchUnit analog        |
-| Automated migration      | OpenRewrite           | shared with Java       |
-| Testing + coverage       | JUnit 5 + Kover       | 100% line and branch   |
+| Role                     | Tool                  | Notes                                                                  |
+| ------------------------ | --------------------- | ---------------------------------------------------------------------- |
+| Formatting               | ktlint (via Spotless) | Kotlin official style                                                  |
+| Static analysis / style  | detekt                | Kotlin static analysis                                                 |
+| Limits on a method       | detekt                | `LongMethod`, `CyclomaticComplexMethod`                                |
+| Dead code                | detekt                | `UnusedPrivateClass`, `UnusedPrivateFunction`, `UnusedPrivateProperty` |
+| Security analysis        | Semgrep               | scans the source for insecure patterns                                 |
+| Architecture enforcement | Konsist               | ArchUnit analog                                                        |
+| Automated migration      | OpenRewrite           | shared with Java                                                       |
+| Testing + coverage       | JUnit 5 + Kover       | 100% line and branch                                                   |
 
 - **Build tool (`sindri-kotlin`):** KSP (Kotlin Symbol Processing) — or the shared
   Java annotation processor — reads `@Handler`/`@Provides` and generates the
@@ -103,7 +106,7 @@ Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs fro
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
-full gate: ktlint/Spotless → detekt → Konsist → JUnit + Kover (100%).
+full gate: ktlint/Spotless → detekt → Konsist → Semgrep → JUnit + Kover (100%).
 
 ---
 

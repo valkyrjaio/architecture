@@ -151,22 +151,25 @@ are a contract.**
 **each tool gets its own dependency manifest and committed lockfile, with any
 installed dependencies gitignored** — so tools never share dependency versions.
 Some ecosystems have no per-repo installed-deps directory (a global cache
-instead), and some collapse _all_ tooling into a single binary so the whole
-`.github/ci/` reduces to one directory — see Findings.
+instead), and one tool can cover several roles from one directory — see Findings.
 
-**Choose the tool set** to cover these roles, mapping from the reference
-implementation's `.github/ci/` and the closest existing port:
+**Choose the tool set** to cover the roles of
+[`CI_TOOLS.md`](CI_TOOLS.md#role-categories), mapping from the closest existing
+port:
 
 - **Lint / format**
 - **Type / static analysis**
 - **Architecture** (segment/naming enforcement)
+- **Limits on a method** ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#length-and-complexity))
 - **Security**
+- **Dead code**
 - **Tests + coverage**
 - **Migration / codemods** (optional)
+- **Mutation testing** (on a schedule, never on a pull request)
 
-Not every role has a strong tool in every language — **note any gap explicitly
-rather than pretending it's covered.** Conversely, some languages cover several
-roles with one tool, collapsing multiple CI jobs into one (see Findings).
+**Every role except migration and mutation testing needs a check in the gate.**
+Where no ready tool exists, write the check in the port. Some languages cover
+several roles with one tool, collapsing multiple CI jobs into one (see Findings).
 
 **Placeholder source + info file.** A placeholder source namespace with an info
 class carrying `VERSION` and `VERSION_BUILD_DATE_TIME` (the release workflow
@@ -543,8 +546,10 @@ apply. Append a section when you finish a port.
 - **One tool covers five roles.** golangci-lint bundles lint, format
   (gofmt/goimports), static analysis (staticcheck/govet), security (gosec),
   and dead-code (unused); `go test` does
-  tests+coverage. So `.github/ci/` is a single `.github/ci/lint/` module and CI is
-  2 jobs (`golangci-lint`, `Test`) — hence 2 ruleset contexts, not 4–7.
+  tests+coverage. The architecture check is the one addition, an analyzer on
+  `go/analysis` in its own module. So `.github/ci/` holds `lint/` and
+  `architecture/`, and CI is 3 jobs (`golangci-lint`, `Architecture`, `Test`) —
+  hence 3 ruleset contexts.
 - **Tool pinned via a `tool` directive (Go 1.24+), not a vendored dir.**
   golangci-lint lives in `.github/ci/lint/go.mod` + committed `go.sum`, run from the
   repo root as `go tool -modfile=.github/ci/lint/go.mod golangci-lint`. Root facade
