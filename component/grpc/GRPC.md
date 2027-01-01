@@ -46,7 +46,7 @@ the only place a library is named.
 
 ## Structure
 
-The component is the five areas every protocol has.
+The component is the areas that every protocol has.
 
 | Area           | Holds                                                                         |
 | -------------- | ----------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ The component is the five areas every protocol has.
 
 | Directory       | Holds                                               |
 | --------------- | --------------------------------------------------- |
-| `Call/`         | one call, and which of the four shapes it is        |
+| `Call/`         | one call, and which shape it is                     |
 | `Response/`     | what the method answers with                        |
 | `Status/`       | the outcome, as the protocol's own code and message |
 | `Metadata/`     | the key and value pairs a call carries each way     |
@@ -130,8 +130,8 @@ A method's own middleware is declared on the method, and the declaration is
 repeatable, so a method may carry several.
 
 A collector reads each class that declares a service and each method of it that
-declares a remote method. It builds the routing key from the **two** names — the
-service name and the method name — and wires the method as the handler.
+declares a remote method. It builds the routing key from the
+service name and the method name, and wires the method as the handler.
 
 **A route carries an optional request message type and an optional response
 message type.** Each one names the generated message class. A `with` form sets
@@ -248,7 +248,7 @@ a caller tests the meaning rather than comparing codes.
 
 ---
 
-## The two call shapes
+## The call shapes
 
 | Shape     | Means                                                          |
 | --------- | -------------------------------------------------------------- |

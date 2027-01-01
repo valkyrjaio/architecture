@@ -134,10 +134,9 @@ The call is immutable, and `withSink` is the only change. The service handler ca
 `withSink`, and an application never does. The response is
 immutable too, with a `with` form for each part of it.
 
-## The four shapes, and the two models
+## The shapes and the models
 
-A method declares which side streams, and the two flags give the protocol's four
-shapes.
+A method declares which side streams, and the flags give each shape of the protocol.
 
 | Shape            | Declares                                | Runs under |
 | ---------------- | --------------------------------------- | ---------- |
@@ -306,7 +305,7 @@ as one could not tell a slow call from an abandoned one.
 | Asks on the cancellation | Does                                  |
 | ------------------------ | ------------------------------------- |
 | `isCancelled`            | answers whether the caller gave up    |
-| `getReason`              | reads which of the two causes it was  |
+| `getReason`              | reads the cause                       |
 | `throwIfCancelled`       | throws instead of answering           |
 | `onCancelled`            | runs a listener when the call cancels |
 
@@ -355,7 +354,7 @@ A handler that does not check runs to completion after the caller has gone.
 
 ## Middleware
 
-Seven stages run around a call, and each one has its own contract. An
+These stages run around a call, and each one has its own contract. An
 application implements the contract for the stage it wants, and one class may
 implement several.
 
