@@ -3,8 +3,11 @@
 CI toolchain for all five Valkyrja language ports. Tools are grouped by role so equivalents across languages are easy to
 identify.
 
-**The gate of each port below has a check for each role**, except automated migration. A role with no ready tool takes a
-check that this project writes.
+**The gate of each port below has a check for each role**, except automated migration and mutation testing. A role with no
+ready tool takes a check that this project writes.
+
+**Mutation testing runs on a schedule, about once a week, and never on a pull request.** It reports each mutant that no
+test detects, and it blocks no change.
 
 **Psalm, Vulture and Knip report the public API of a framework as unused, unless the port declares it.** Let each one read
 the tests too. Mark the API with `@psalm-api` for Psalm, name it in a whitelist for Vulture, and list the entry files for
@@ -63,6 +66,7 @@ and the linter setting for each one.
 | **Automated migration**      | Automated refactoring, version upgrades, deprecation removal                   |
 | **Dead code detection**      | Unused exports, files, dependencies, variables                                 |
 | **Testing**                  | Unit and integration test runner                                               |
+| **Mutation testing**         | Changes the code in small steps, and reports each change that no test detects  |
 
 ---
 
@@ -77,6 +81,7 @@ and the linter setting for each one.
 | PHP CodeSniffer | Static analysis            | Code standards, and the limits on a method                       |
 | Rector          | Automated migration        | PHP version upgrades, deprecation removal, automated refactoring |
 | PHPUnit         | Testing                    | Standard PHP test runner                                         |
+| Infection       | Mutation testing           | Runs on a schedule, outside the gate                             |
 
 PHPStan and Psalm overlap but complement — PHPStan is stronger on type inference, Psalm is stronger on security taint
 analysis.
@@ -94,6 +99,7 @@ analysis.
 | Spotless (Google Java Format) | Formatting                 | Enforces Google Java Format via Gradle/Maven plugin                                                                                                                                                                                             |
 | OpenRewrite                   | Automated migration        | Java version upgrades, framework migrations, automated refactoring. Rector equivalent                                                                                                                                                           |
 | JUnit 5                       | Testing                    | Standard Java test runner                                                                                                                                                                                                                       |
+| PIT                           | Mutation testing           | Runs on a schedule, outside the gate. Changes the bytecode                                                                                                                                                                                      |
 
 **ErrorProne vs SpotBugs:** <br>ErrorProne runs during compilation (catches errors before bytecode exists). SpotBugs
 runs on compiled bytecode (finds different patterns, particularly concurrency and null dereference). The overlap is
@@ -106,12 +112,13 @@ upgrades, dependency updates, and automated refactoring with a recipe-based syst
 
 ## Go
 
-| Tool              | Role                                       | Notes                                                                                                                                |
-| ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `go/analysis`     | Architecture enforcement                   | An analyzer that this project writes. It checks the name, the package and the kind of each type, and the direction of the imports    |
-| golangci-lint     | Everything except architecture and testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
-| go test           | Testing                                    | Built into the language — no separate tool needed                                                                                    |
-| gofmt / goimports | Formatting                                 | Built into the language — gofmt is the standard, goimports adds import management                                                    |
+| Tool              | Role                                                         | Notes                                                                                                                                |
+| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `go/analysis`     | Architecture enforcement                                     | An analyzer that this project writes. It checks the name, the package and the kind of each type, and the direction of the imports    |
+| golangci-lint     | Everything except architecture, testing and mutation testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
+| go test           | Testing                                                      | Built into the language — no separate tool needed                                                                                    |
+| gofmt / goimports | Formatting                                                   | Built into the language — gofmt is the standard, goimports adds import management                                                    |
+| Gremlins          | Mutation testing                                             | Runs on a schedule, outside the gate                                                                                                 |
 
 Go's toolchain is the simplest of all five languages. golangci-lint is the de facto standard used by Kubernetes,
 Prometheus, and Terraform. It covers these roles in a single tool:
@@ -157,15 +164,16 @@ formatters:
 
 ## Python
 
-| Tool          | Role                         | Notes                                                                                                                            |
-| ------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `ast`         | Architecture enforcement     | A check that this project writes. It checks the name, the package and the kind of each class                                     |
-| import-linter | Architecture enforcement     | Enforces import boundaries and layer contracts                                                                                   |
-| Ruff          | Static analysis + formatting | Replaces flake8, black, isort, and many flake8 plugins. Written in Rust — 10-100x faster. Single tool for linting and formatting |
-| mypy          | Type checking                | Static type analysis against PEP 484 type hints. Validates type correctness across the entire codebase                           |
-| Bandit        | Security analysis            | AST-based security scanner — hardcoded credentials, injection risks, insecure function use                                       |
-| Vulture       | Dead code detection          | Finds unused functions, classes, methods, variables and imports                                                                  |
-| pytest        | Testing                      | Standard Python test runner                                                                                                      |
+| Tool                 | Role                         | Notes                                                                                                                            |
+| -------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `ast`                | Architecture enforcement     | A check that this project writes. It checks the name, the package and the kind of each class                                     |
+| import-linter        | Architecture enforcement     | Enforces import boundaries and layer contracts                                                                                   |
+| Ruff                 | Static analysis + formatting | Replaces flake8, black, isort, and many flake8 plugins. Written in Rust — 10-100x faster. Single tool for linting and formatting |
+| mypy                 | Type checking                | Static type analysis against PEP 484 type hints. Validates type correctness across the entire codebase                           |
+| Bandit               | Security analysis            | AST-based security scanner — hardcoded credentials, injection risks, insecure function use                                       |
+| Vulture              | Dead code detection          | Finds unused functions, classes, methods, variables and imports                                                                  |
+| pytest               | Testing                      | Standard Python test runner                                                                                                      |
+| mutmut or Cosmic Ray | Mutation testing             | Runs on a schedule, outside the gate                                                                                             |
 
 **The two architecture checks divide the work.** `import-linter` reads the import graph only, so the check on `ast`
 enforces the structure taxonomy.
@@ -212,6 +220,7 @@ testpaths = ["tests"]
 | Biome                      | Formatting               | Prettier replacement written in Rust — significantly faster, single binary for format + basic lint                             |
 | Knip                       | Dead code detection      | Finds unused exports, files, dependencies. Helps Vercel delete ~300k lines of unused code.                                     |
 | Vitest                     | Testing                  | Modern Vite-native test runner. Jest is the alternative for non-Vite projects                                                  |
+| StrykerJS                  | Mutation testing         | Runs on a schedule, outside the gate                                                                                           |
 
 **ESLint vs Biome:** These are complementary. Biome handles formatting and basic lint rules with superior speed.
 ESLint + typescript-eslint handles type-aware rules that Biome cannot yet replicate (type information is required). Both
@@ -243,15 +252,16 @@ are needed.
 | Dead code detection      | Psalm                | ErrorProne (private code) | `unused`                           | Vulture                       | Knip                    |
 | Testing                  | PHPUnit              | JUnit 5                   | go test                            | pytest                        | Vitest                  |
 | Automated migration      | Rector               | OpenRewrite               | —                                  | —                             | —                       |
+| Mutation testing         | Infection            | PIT                       | Gremlins                           | mutmut or Cosmic Ray          | StrykerJS               |
 
 ---
 
 ## Per-Language Toolchain Summary
 
 ```
-PHP         — PHPArkitect + PHPStan + Psalm + PHP CodeSniffer + PHP-CS-Fixer + Rector + PHPUnit
-Java        — ArchUnit + ErrorProne/NullAway + Checkstyle + SpotBugs/FindSecBugs + Spotless + OpenRewrite + JUnit 5
-Go          — go/analysis + golangci-lint + go test + gofmt
-Python      — ast + import-linter + Ruff + mypy + Bandit + Vulture + pytest
-TypeScript  — tsc + ESLint/typescript-eslint + Semgrep + Biome + Knip + Vitest
+PHP         — PHPArkitect + PHPStan + Psalm + PHP CodeSniffer + PHP-CS-Fixer + Rector + PHPUnit + Infection
+Java        — ArchUnit + ErrorProne/NullAway + Checkstyle + SpotBugs/FindSecBugs + Spotless + OpenRewrite + JUnit 5 + PIT
+Go          — go/analysis + golangci-lint + go test + gofmt + Gremlins
+Python      — ast + import-linter + Ruff + mypy + Bandit + Vulture + pytest + mutmut or Cosmic Ray
+TypeScript  — tsc + ESLint/typescript-eslint + Semgrep + Biome + Knip + Vitest + StrykerJS
 ```

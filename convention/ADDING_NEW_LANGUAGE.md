@@ -165,10 +165,11 @@ port:
 - **Dead code**
 - **Tests + coverage**
 - **Migration / codemods** (optional)
+- **Mutation testing** (on a schedule, never on a pull request)
 
-**Every role except migration needs a check in the gate.** Where no ready tool
-exists, write the check in the port. Some languages cover several roles with one
-tool, collapsing multiple CI jobs into one (see Findings).
+**Every role except migration and mutation testing needs a check in the gate.**
+Where no ready tool exists, write the check in the port. Some languages cover
+several roles with one tool, collapsing multiple CI jobs into one (see Findings).
 
 **Placeholder source + info file.** A placeholder source namespace with an info
 class carrying `VERSION` and `VERSION_BUILD_DATE_TIME` (the release workflow
