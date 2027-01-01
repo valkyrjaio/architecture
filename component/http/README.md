@@ -991,8 +991,8 @@ account() { }
 | `ViewThrowableCaughtMiddleware`   | `ThrowableCaught`                    | renders the error view                 |
 | `NoCacheResponseMiddleware`       | `SendingResponse`                    | tells the client not to store          |
 
-The redirect of a trailing slash keeps the path, the query and the fragment, and it
-always stays on the same host.
+The redirect of a trailing slash always stays on the same host, because its target
+names no scheme and no host.
 
 The two that render a view reach the View component
 ([View](../view/README.md)). The one that records a throwable reaches Log
