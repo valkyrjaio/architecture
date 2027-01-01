@@ -67,6 +67,20 @@ would write into two sessions, and one would lose.
 session the visitor still has; destroying ends it. A sign-out destroys, so the
 identifier the visitor holds stops naming anything.
 
+### The id of a stored session
+
+An adapter can store the session under its id. The cache adapter does. Such an
+adapter must follow these rules:
+
+- **It must use the id that it gets.**
+- **It must make a random id when it gets none**, from a source that nobody can
+  predict. A visitor who guesses an id reads the session of somebody else.
+- **It must never fall back to a shared key**, because all visitors would then share
+  one session.
+
+The application chooses how the id travels. A browser can carry the id in a
+cookie, but a command, a queue job and a gRPC call carry it another way.
+
 ### The forgery token
 
 | Operation           | Does                                                        |

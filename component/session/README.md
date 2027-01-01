@@ -276,9 +276,30 @@ override, and implementing nothing leaves every default in place.
 `sessionId` and `sessionName` sit on the component config rather than on an
 adapter config, because every adapter takes both.
 
-Warning: an adapter that stores the session under the identifier keys every
-visitor alike without one. The cache adapter stores that way, so set `sessionId`
-where the application uses that adapter.
+Warning: one fixed `sessionId` shares one session between all visitors on an
+adapter that stores the session under its id. The cache adapter is one. Leave
+`sessionId` unset there, and pass the id of each visitor to the adapter.
+
+### Passing the id of a visitor to a stored session
+
+The cache adapter uses the id that it gets. Without one, it makes a random id, and
+the session starts empty. Give that id to the visitor, and pass it to the adapter on
+the next unit of work.
+
+Your application chooses how the id travels: in a cookie, in a request header, on a
+command-line option, or in the metadata of a message. This provider reads the id from
+a header:
+
+```text
+static publishCacheSession(container) {
+    request = container.getSingleton(ServerRequestContract)
+
+    container.setSingleton(CacheSession, new CacheSession(
+        container.getSingleton(CacheContract),
+        sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
+    ))
+}
+```
 
 ### Changing the default adapter
 
@@ -463,19 +484,22 @@ class AppSessionServiceProvider implements ServiceProviderContract {
 
     static publishMemcachedSession(container) {
         config = container.getSingleton(SessionConfigContract)
+        request = container.getSingleton(ServerRequestContract)
 
         container.setSingleton(MemcachedSession, new MemcachedSession(
             container.getSingleton(MemcachedClient),
             container.getSingleton(SessionMemcachedConfigContract),
-            sessionId: config.sessionId,
+            sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
             sessionName: config.sessionName,
         ))
     }
 }
 ```
 
-An adapter you write takes the identifier and the name from the component
-config, as the component's own adapters do.
+This adapter stores the session under its id, so it takes the id of the visitor
+([Passing the id of a visitor](#passing-the-id-of-a-visitor-to-a-stored-session)). An
+adapter that stores nothing under the id takes the id from the component config, and
+every adapter takes the name from there.
 
 ## Service registration
 
