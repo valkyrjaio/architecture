@@ -654,6 +654,9 @@ A json response reads and replaces its own data with `getBodyAsJson` and
 javascript content type. `withoutCallback` writes the data back as json and sets
 the json content type.
 
+`getBodyAsJson` and `withCallback` read the whole body from any position of its stream,
+so a middleware that reads the body first does not change their result.
+
 ### A redirect
 
 A redirect takes a uri rather than a string. A status that is not a redirect
