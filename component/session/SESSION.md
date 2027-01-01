@@ -214,6 +214,11 @@ opens the stored session of a visitor.
 Destroy rather than clear, so the identifier the visitor holds stops naming a
 session.
 
+After `destroy`, `isActive` must answer false only in an adapter that needs `start` before
+it can store a value again, such as the adapter over the session of a runtime. Every other
+adapter stays active. An adapter that reads the request in `start` would otherwise bring
+the ended session back.
+
 ---
 
 ## The adapters every port ships
