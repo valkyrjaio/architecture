@@ -239,7 +239,7 @@ that it disables. So a new linter of an upgrade runs at once.
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
 
 **`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set `ignore-comments`. Set `max-complexity` of
-`cyclop` to 10. The package `ci-golangcilint-go` must hold both settings.
+`cyclop` to 10. The package `ci-golangcilint-go` must hold these settings.
 
 ### CI gate (run before done)
 
