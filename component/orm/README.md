@@ -735,8 +735,9 @@ new EntityMetadata(
 )
 ```
 
-Each setting has a default, so register only what differs. The default of `format` is
-`DateFormat.DEFAULT`. The other settings name a field:
+Each setting of `DatedMetadata` and `SoftDeleteMetadata` has a default, so register only
+what differs. The default of `format` is `DateFormat.DEFAULT`. The other settings name a
+field:
 
 | Metadata             | Setting          | Names the field that holds    | Default      |
 | -------------------- | ---------------- | ----------------------------- | ------------ |
