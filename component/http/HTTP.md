@@ -316,17 +316,25 @@ attribute holds the same key. No override changes this rule.
   the path. The two keys then differ, and the cache stores nothing.
 
 **The cache comes after each `RequestReceived` middleware that changes the
-request.** The key cannot show every change. A later middleware that picks a
-language, for example, puts it in an attribute, and the key holds no attribute.
+request.** The cache reads the request that the earlier middleware returned.
+
+**The key holds no attribute.** A middleware that picks a language, for example,
+puts it in an attribute, and the cache then serves one language to every visitor.
+An application with such a middleware lists the cache after it, and adds the
+attribute to the key in `getCacheKey`.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
 
-**`NoCacheResponseMiddleware` sets `Cache-Control` to `no-store, no-cache,
-must-revalidate, post-check=0, pre-check=0`.** It also sets `Pragma` to `no-cache`
-and `Expires` to `Sun, 01 Jan 2014 00:00:00 GMT`. It runs in the `SendingResponse`
-stage, which comes before the write half, so the cache does not store the
-response of a route that lists it.
+**An entry is JSON, so a response that JSON cannot hold is never stored.** That is
+a response with bytes in its body or in a header that are not valid UTF-8, such as
+an image. The write half never replaces such a byte. The client receives the
+response unchanged, no part of an entry stays behind, and a failed write reports no
+error.
+
+**`NoCacheResponseMiddleware` sets a `Cache-Control` that holds `no-store`.** It runs
+in the `SendingResponse` stage, which comes before the write half, so the cache does
+not store the response of a route that lists it.
 
 The cache directory and the debug flag come from a config contract. An
 application that sets them implements that contract on its own config class,
