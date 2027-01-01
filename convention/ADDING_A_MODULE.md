@@ -61,6 +61,11 @@ modules exactly.
   run the post-handler middleware. A missing entry routes to the "not matched" stage with a protocol
   default (HTTP 404, gRPC `UNIMPLEMENTED`, …). Keep the name `Router` even for map lookup — the role
   (resolve + dispatch) is identical; only the resolution strategy differs.
+- **Route stages** — the contracts, the handlers and the result records of `RouteMatched`,
+  `RouteNotMatched` and `RouteDispatched`, in `Routing/Middleware/`. The service provider of
+  `Routing` binds their handlers. They take the shape that the next section gives. In `Middleware/`
+  they would make `Routing` and `Middleware` depend on each other, because a route lists its
+  middleware and `RouteMatched` and `RouteDispatched` receive the route.
 
 ### 3. Middleware pipeline
 
@@ -75,6 +80,9 @@ modules exactly.
   cancellation check so every request-processing stage inherits it. A middleware that returns without
   calling `next` structurally short-circuits.
 - **Concrete stage handlers** — one per stage, extending the base.
+
+`Middleware/` holds the base, and the contracts, the handlers and the result records of every stage
+that is not a route stage.
 
 Middleware is passive: resolved from the container, called via `handle(inbound, [response], next)`,
 free to return a response directly (short-circuit) or delegate to `next`.

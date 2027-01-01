@@ -34,8 +34,8 @@ platform that delivers over HTTP.
 | Subcomponent  | Holds                                                                                      |
 | ------------- | ------------------------------------------------------------------------------------------ |
 | `Message`     | the job, its payload, its attributes, and the outcome enum                                 |
-| `Routing`     | route data, collection, matching, and dispatch                                             |
-| `Middleware`  | the stage contracts and the stage handlers                                                 |
+| `Routing`     | route data, collection, matching, dispatch, and the route stages                           |
+| `Middleware`  | the contracts and the handlers of the other stages                                         |
 | `Server`      | the job handler that runs the pipeline                                                     |
 | `Client`      | the outbound client, for a job this application publishes                                  |
 | `Throwable`   | the component's throwable contract and its exceptions                                      |
@@ -56,7 +56,7 @@ The component is the five areas every protocol has, plus the producing side.
 | `Message/`     | the job, and the envelope it travels in                                                  |
 | `Routing/`     | the jobs, and what turns a delivered message into one                                    |
 | `Server/`      | the handler that runs a job end to end, and the result settler's contract in `Delivery/` |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                                        |
+| `Middleware/`  | one contract per stage that `Routing/` does not hold, and the handlers                   |
 | `Client/`      | the producing side: putting a job on a queue                                             |
 | `Application/` | the queue application, its entry points, its component provider and its config           |
 
@@ -77,12 +77,28 @@ from default.
 
 ### `Routing/`
 
-| Directory     | Holds                                      |
-| ------------- | ------------------------------------------ |
-| `Data/`       | a job's declaration                        |
-| `Collection/` | the jobs, and the lookup a dispatcher uses |
-| `Collector/`  | one per way a port declares a job          |
-| `Dispatcher/` | calls the job's handler                    |
+| Directory     | Holds                                              |
+| ------------- | -------------------------------------------------- |
+| `Data/`       | a job's declaration                                |
+| `Collection/` | the jobs, and the lookup a dispatcher uses         |
+| `Collector/`  | one per way a port declares a job                  |
+| `Dispatcher/` | calls the job's handler                            |
+| `Middleware/` | the contracts and the handlers of the route stages |
+
+**The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
+`Routing/Middleware/` holds their contracts and their handlers, in the same
+`Contract/` and `Handler/` directories as the `Middleware/` area. The service
+provider of `Routing` binds their handlers. A route lists its middleware, and
+`RouteMatched` and `RouteDispatched` receive the route, so the stages in
+`Middleware/` would make the subcomponents depend on each other.
+
+### `Middleware/`
+
+This area holds the other stages: `JobReceived`, `ThrowableCaught`,
+`SettlingResult` and `ResultSettled`. `Contract/` holds
+**exactly one contract per stage**, named for the stage, and `Handler/` holds one
+handler per stage that runs the middleware attached to it. The stages and their
+names are in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 
 ### `Client/`
 

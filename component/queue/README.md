@@ -599,6 +599,9 @@ The component ships one provider per area, and they bind:
 | each client                 | bound under its own name, for an explicit ask      |
 | each client config          | your application's own config class                |
 
+The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
+`RouteDispatched`. The provider of `Middleware` binds the others.
+
 ```text
 class QueueServerServiceProvider implements ServiceProviderContract {
 
