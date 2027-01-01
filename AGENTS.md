@@ -997,3 +997,4 @@ Then the port:
 - `language/{name}/CONVENTIONS.md` — the layout, the method names, the overridable steps and the segments
 - `language/{name}/CI_TOOLS.md` — the tools, the reason for each one, the settings and the gate
 - `language/{name}/TESTING.md` — the test tree, the recipes and the coverage
+- `language/{name}/RELEASING.md` — what the release of that port adds, where the port has the document

@@ -9,14 +9,15 @@ says what the module system of Go changes.
 ## The module path holds the major version
 
 Go requires `/vN` in the module path of each major version from 2. So a new major version rewrites the
-suffix in `go.mod` and in each internal import, and no field of a manifest holds the version.
+suffix in `go.mod` and in each internal import, and no field of a manifest holds the version. The workflow that
+creates the version branch rewrites both.
 
 ```go
 // go.mod
-module github.com/valkyrjaio/valkyrja-go/v26
+module github.com/valkyrjaio/valkyrja-go/vN
 ```
 
-Warning: a tag such as `v26.0.0` is not valid on a module path without the suffix.
+Warning: a tag `vN.0.0` is not valid on a module path without the suffix `/vN`.
 
 ## No workflow publishes the module
 

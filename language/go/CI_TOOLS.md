@@ -14,8 +14,8 @@ port has each one, how to run it, and how to configure it.
   tree, and it generates the cache data struct of each major component. The command is
   `go tool sindri generate`, and an application runs it through `go generate`. The tool is for
   development only, and the framework has no AST dependency.
-- **Each tool module is isolated.** The lint tools share `.github/ci/lint/`, and the analyzer of the
-  architecture has `.github/ci/architecture/`. Each module has a committed `go.sum`, and a `tool` directive
+- **Each tool module is isolated.** The lint tools share `.github/ci/lint/`, the analyzer of the
+  architecture has `.github/ci/architecture/`, and Gremlins has `.github/ci/gremlins/`. Each module has a committed `go.sum`, and a `tool` directive
   pins each tool. The module cache of Go is global, so Go installs nothing in the repository and
   `.gitignore` names no directory of a tool.
 - **A `Makefile` at the root holds the tasks**, because Go has no scripts block.
@@ -69,6 +69,7 @@ from the root `Makefile`:
 | `lint`         | runs `golangci-lint`                                                                                         |
 | `coverage`     | runs the tests, and fails below 100% statement coverage in any profile ([`TESTING.md`](TESTING.md#coverage)) |
 
+- **The ruleset must require one check for each of the jobs** `golangci-lint`, `Architecture` and `Test`.
 - **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
   passes at any value.
 - **Never edit `.golangci.yml` by hand.** `valkyrjalint` writes the file from the package

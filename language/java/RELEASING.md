@@ -6,6 +6,11 @@ says what a Java package adds to them.
 
 ---
 
+## The sources jar
+
+**The framework must publish a `-sources.jar`**, because `sindri` reads the source of each framework provider,
+and the compiled jar holds no source.
+
 ## The Gradle plugin id
 
 A Gradle plugin has a name of its own, its plugin id. A build script states the

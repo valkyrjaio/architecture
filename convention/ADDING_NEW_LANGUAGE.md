@@ -112,6 +112,8 @@ canon. Create the folder with:
 - **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port
   measures the coverage.
 - **`CI_TOOLS.md`** — the tools, the reason for each one, the settings and the gate.
+- **`RELEASING.md`** — what the release of the port adds to the shared documents. Write it only when
+  the port adds something.
 - **`AGENTS.md`** — the Layer-2 agent guide. It holds a summary, and it names the
   document to read for each task. Follow the sibling structure exactly:
   _Layout & naming_ → _Exceptions_ → _Structure taxonomy_ (a summary of
@@ -522,6 +524,6 @@ are an exception. The documents of each language give the reason and the detail.
 | Does a lint rule reject a name that parity needs?               | [`revive`](../language/go/CI_TOOLS.md#why-these-tools) does in Go, and [Ruff](../language/python/CI_TOOLS.md#why-these-tools) (`N818`) does in Python. Disable the rule, and keep the name.                                             |
 | Where do the tests live?                                        | Go holds a test beside its source ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md#2-test-organization)).                                                                                                                             |
 | Does the coverage tool measure branches?                        | Go reports statements only ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md#2-test-organization)).                                                                                                                                    |
-| Does the coverage gate pass without a test?                     | pytest fails, so the [Python](../language/python/TESTING.md) template has a smoke test. In Go the gate of the template passes, because a package of constants has no statement to cover.                                                |
+| Does the coverage gate pass without a test?                     | pytest fails, so the [Python](../language/python/TESTING.md) template must hold a test. In Go the gate of the template passes, because a package of constants has no statement to cover.                                                |
 | Which segment is a reserved word?                               | `type` in [Go](../language/go/CONVENTIONS.md#structure-taxonomy), and `abstract` and `enum` in [Java](../language/java/CONVENTIONS.md#structure-taxonomy). Kotlin uses the names of Java, for parity. Each takes a trailing underscore. |
 | Does the design need a feature that the language does not ship? | [Python](../language/python/README.md#why-not-a-lazy-import) has no implicit lazy import, so no design relies on one.                                                                                                                   |
