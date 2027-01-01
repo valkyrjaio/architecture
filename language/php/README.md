@@ -2,8 +2,7 @@
 
 > Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`
 
-PHP is the most complete port. The documents in `component/` and `convention/` are what every port is measured
-against, PHP included.
+The documents in `component/` and `convention/` are what every port is measured against, PHP included.
 
 > **Warning: this document is a plan, and parts of it predate the current contracts.** It was written before the
 > component and convention documents existed, so an item here may describe a shape those documents have since settled

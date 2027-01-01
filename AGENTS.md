@@ -47,13 +47,13 @@ Every port is built from those definitions, which is what keeps the ports from
 drifting apart: there is one description of the framework, and one
 implementation of it per port.
 
-So **no port is the reference.** A port may be the most complete, and that still
-does not make it the authority. When a port and a document disagree, the port is
-the defect: fix the port. When the document is the one that is wrong, change the
-document first, then every port together in one batch (see §7).
+So **no port is the reference**, however complete it is. When a port and a
+document disagree, the port is the defect: fix the port. When the document is the
+one that is wrong, change the document first, then every port together in one
+batch (see §7).
 
-[`PORTS.md`](convention/PORTS.md) lists the ports, with the priority and the status
-of each one. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
+[`PORTS.md`](convention/PORTS.md) lists the ports, in the order of their
+priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
 names and the source namespaces.
 
 Each language has parallel repos: the **framework** (runtime, zero build/AST
@@ -83,7 +83,7 @@ These hold in **every** language. Do not violate them in a port.
   generation lives in `sindri` (the build tool), never in the framework.
 - **One data class per major component.** `sindri` aggregates every provider
   into one generated class for each major component — container, event, HTTP,
-  CLI, Queue and gRPC today. The framework loads one object per component at
+  CLI, Queue and gRPC. The framework loads one object per component at
   boot.
 - **Handler signatures are typed.** Handlers are explicit
   typed closures — HTTP → `ResponseContract`, CLI → `OutputContract`, Queue →
@@ -886,8 +886,8 @@ existing contract is one pull request, and a bug fix is one pull request.
 ### Cross-language changes
 
 If a change affects more than one language port, make it in **every affected
-language in the same batch** — never a deferred follow-up. A bug fixed in the PHP
-most complete port that also exists in the others is fixed in those
+language in the same batch** — never a deferred follow-up. A bug fixed in
+one port that also exists in the others is fixed in those
 at the same time, code and tests together. Open one PR per language repo.
 
 **Warning: never cross-link the sibling PRs.** The cost of a cross-link is a

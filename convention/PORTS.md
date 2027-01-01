@@ -2,32 +2,21 @@
 
 ## Overview
 
-This table owns the list of the ports and their status. Another document points here, and it does
+This table owns the list of the ports. Another document points here, and it does
 not copy the table. The order is the priority, which comes from developer audience size, architectural fit, and the
 framework's cross-language consistency goals.
 
-| #   | Port                     | Status      | Why                                                          |
-| --- | ------------------------ | ----------- | ------------------------------------------------------------ |
-| 1   | **PHP**                  | Production  | The original, and the most complete port                     |
-| 2   | **Java**                 | In progress | Enterprise market                                            |
-| 3   | **Go**                   | In progress | Cloud-native sweet spot                                      |
-| 4   | **Python**               | Skeleton    | Large developer audience, clear differentiation from FastAPI |
-| 5   | **TypeScript / Node.js** | In progress | Backend framework, explicit registration model               |
-| 6   | **Kotlin**               | Planned     | Maps 1:1 from the Java port                                  |
-
-- **Production** — an application can depend on the port.
-- **In progress** — the port has framework components, and it does not have all of them.
-- **Skeleton** — the repositories and their checks exist, and the port has no framework component.
-- **Planned** — the port has no repository.
+| #   | Port                     | Why                                                          |
+| --- | ------------------------ | ------------------------------------------------------------ |
+| 1   | **PHP**                  | The original                                                 |
+| 2   | **Java**                 | Enterprise market                                            |
+| 3   | **Go**                   | Cloud-native sweet spot                                      |
+| 4   | **Python**               | Large developer audience, clear differentiation from FastAPI |
+| 5   | **TypeScript / Node.js** | Backend framework, explicit registration model               |
+| 6   | **Kotlin**               | Maps 1:1 from the Java port                                  |
 
 The first five ports shaped the architecture, and the rest of this document compares those five.
 Kotlin builds on the Java port.
-
-Future ports (lower priority, some nearly free from earlier work):
-
-- **Scala** — JVM overlap with Java/Kotlin
-- **Rust** — performance-critical niche, when the time is right
-- **Ruby** — existing community, lower growth trajectory
 
 ---
 
@@ -36,7 +25,7 @@ Future ports (lower priority, some nearly free from earlier work):
 A solution that depends on a feature only one language has is not a design. It is
 that language's habit.
 
-The most complete port is where this breaks first. Its shape reads as the
+The first port to build a shape is where this breaks first. Its shape reads as the
 architecture rather than as a dependency on its language, so the dependency goes
 unnoticed until a second port cannot express it.
 
@@ -234,11 +223,10 @@ result is identical everywhere: a caller, a command name, positional arguments, 
 | PHP        | `$argv`               | `[script, ...args]`           | index 0 (the script path)  | index 1      |
 | Java       | `main(String[] args)` | `[...args]`                   | app name (not in vector)   | index 0      |
 | TypeScript | `process.argv`        | `[execPath, script, ...args]` | index 0 (after slicing)    | index 1      |
-| Go         | `os.Args`             | `[program, ...args]`          | _CLI input not yet ported_ | —            |
-| Python     | `sys.argv`            | `[script, ...args]`           | _CLI input not yet ported_ | —            |
+| Go         | `os.Args`             | `[program, ...args]`          | index 0 (the program path) | index 1      |
+| Python     | `sys.argv`            | `[script, ...args]`           | index 0 (the script path)  | index 1      |
 
-Go and Python already lead their vector with a path, so when their CLI input lands they follow the
-PHP row — caller at index 0, command name at index 1 — with no normalization needed.
+Go and Python lead their vector with a path, as PHP does, so they need no normalization.
 
 Rules that follow from this:
 
@@ -261,34 +249,13 @@ Rules that follow from this:
 
 ---
 
-## Discussion Summary
-
-The port list was arrived at by evaluating developer audience size, architectural fit, and the framework's ability to
-express its core concepts idiomatically in each language. The original list considered C#, Scala, Play, C++, and Ruby
-alongside the five chosen.
-
-C++ was dropped — no meaningful web framework audience. Play was identified as a Scala/Java framework, not a language.
-C# and Kotlin were retained as future ports (C# for enterprise/Azure, Kotlin nearly free from Java). Rust and Ruby were
-acknowledged as valid but lower priority.
-
-The key insight driving the final list: Go and Java are being developed concurrently with Java taking priority given
-further progress. Python was chosen over C# primarily due to audience size and a clear architectural differentiation
-story against FastAPI — Valkyrja's compile-once cached bootstrap model offers something FastAPI explicitly doesn't.
-TypeScript was identified as missing from the original list and added due to the prevalence of Vue.js and React.js
-ecosystems and NestJS being the closest philosophical equivalent.
-
-The cross-port legibility goal — that a developer familiar with one Valkyrja port can immediately read another — was
-established as a north star that guides every language-specific architectural decision.
-
----
-
 ## Why These Five Languages Are the Right Architectural Foundation
 
 The five chosen languages are not arbitrary. Together they represent the full spectrum of paradigms any future port
 could encounter. Every architectural decision made for these five has already been stress-tested against the hardest
 cases each paradigm presents.
 
-**PHP** — dynamic, interpreted, autoloaded. The origin, and the most complete port. Establishes the baseline patterns
+**PHP** — dynamic, interpreted, autoloaded. The origin. Establishes the baseline patterns
 everything else maps from. If a decision works cleanly in PHP it is a valid framework pattern.
 
 **Java** — strictly compiled, JVM, annotation processor, generics, checked exceptions. The enterprise end of the
@@ -340,11 +307,3 @@ and documented:
 
 No future port requires a new architectural discovery. The decisions are made. The patterns exist. Implementation is a
 mapping exercise, not a design exercise.
-
-### Why This Was Done Now
-
-All architectural decisions were made with all five ports in mind before any port reached mass adoption. This is
-deliberate — a multi-language reorg after adoption would require coordinated breaking changes across all five language
-implementations simultaneously, effectively making reorg impossible. The diversity of the five languages is what makes
-the architecture robust: a decision that survives the constraints of Go, Python, and TypeScript simultaneously is a
-decision that will survive any future language's constraints.

@@ -4,9 +4,8 @@ Per-language guide for the **PHP** Valkyrja repos. Read the cross-language
 canonical first: [`AGENTS.md`](../../AGENTS.md). This file only records the PHP
 **deltas**.
 
-PHP is the **most complete port**, and it is not the reference. The documents in
-`component/` and `convention/` are. When PHP and a document disagree, PHP is the
-defect — the fact that PHP shipped it first does not make it right.
+PHP is not the reference. The documents in `component/` and `convention/` are.
+When PHP and a document disagree, PHP is the defect — the fact that PHP shipped it first does not make it right.
 
 ---
 
@@ -249,8 +248,8 @@ excused:
   `^…$` and it errors ("Delimiter must not be alphanumeric, backslash, or NUL")
   rather than simply failing to match. Every other port strips the delimiters,
   because none of their engines take any — `java.util.regex.Pattern`,
-  `new RegExp(string)`, Python `re.compile`, Go `regexp.Compile` — and each records
-  that as a deliberate deviation in its own guide
+  `new RegExp(string)`, Python `re.compile`, Go `regexp.Compile` — and
+  [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits each form
   ([`java/AGENTS.md`](../java/AGENTS.md),
   [`typescript/AGENTS.md`](../typescript/AGENTS.md),
   [`python/AGENTS.md`](../python/AGENTS.md),

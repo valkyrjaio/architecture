@@ -74,7 +74,7 @@ read it as "not yet decided".
 
 Kotlin has no row. The Kotlin port is planned and it has no repository, so it
 has no release and no declared runtime. See [`PORTS.md`](PORTS.md) for the
-port list and the status of each port.
+port list.
 
 ## Where each port publishes this
 

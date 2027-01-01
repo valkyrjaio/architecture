@@ -32,8 +32,8 @@ document fixes that detail for Valkyrja's own implementations.
 **Ask one question of every change: can two ports give a different result?** When
 the answer is yes, the component's document needs a rule, or a permitted variation
 with its reason. A rule gets a test vector where
-[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) allows one. A port still spells the
-code its own way, as [`PORTS.md`](convention/PORTS.md) permits.
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) allows one. A port spells the
+code its own way only where a document leaves the spelling to it.
 
 ## How it is organized
 
@@ -94,14 +94,13 @@ definition every later port inherits. Take these steps in order:
 
 ## The ports
 
-[`PORTS.md`](convention/PORTS.md) lists the ports, with the priority and the status
-of each one. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
+[`PORTS.md`](convention/PORTS.md) lists the ports, in the order of their
+priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
 names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
 `component/` and `convention/`, which is what keeps the ports from drifting
-apart: one description of the framework, and one implementation of it per port. A port
-being the most complete does not make it the authority.
+apart: one description of the framework, and one implementation of it per port.
 
 ## Components
 
@@ -195,7 +194,7 @@ those two READMEs in its own shape.
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes           |
 | [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors           |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches             |
-| [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and transforms |
+| [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and priorities |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |
 | [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md) | adding a port                               |
 | [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the gate each language runs                 |

@@ -1,8 +1,6 @@
 # Port Parity
 
-The **baseline every port reaches**, and the order it reaches it in. This
-document replaces the per-language `TODO.md` files, which tracked each port's
-gaps separately and so let a port fall behind without anything saying so.
+The **baseline every port reaches**, and the order it reaches it in.
 
 A gap between a port and this baseline is missing work, not a variation. The
 baseline does not move to accommodate a port.
@@ -15,8 +13,8 @@ Two ports are at parity for a component when all of these hold:
 
 1. The component's hierarchy matches its `component/` document.
 2. Every canonical contract exists, with every canonical operation on it.
-3. Every canonical name matches, transformed only as
-   [`PORTS.md`](PORTS.md) permits.
+3. Every canonical name matches, except as the document that defines the name
+   permits.
 4. The component's tests cover the same behavior the other ports' tests cover.
    The tests consume every test vector of the component
    ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
@@ -124,11 +122,15 @@ A repository is not at parity on its source alone. Each port also carries:
 
 ---
 
-## A deviation is recorded, not discovered
+## The defining document permits a variation, never the port
 
-A port that cannot match a name or a shape records the reason in its own
-`language/<name>/AGENTS.md`, and the permitted transforms are in
-[`PORTS.md`](PORTS.md). A difference that is not recorded is a defect by default.
+The document that defines a name or a shape lists each permitted variation of it,
+with the reason. The reason is a limit of the language, its runtime or its
+ecosystem. A difference that no document permits is a defect.
+
+A port never permits its own variation in `language/<name>/AGENTS.md`. That guide
+states how the port spells a shape where the defining document leaves the
+spelling to it.
 
 Warning: "the language cannot do this" is a claim, and it is checked before it is
 written. Most apparent limits are a missing abstraction rather than a language
