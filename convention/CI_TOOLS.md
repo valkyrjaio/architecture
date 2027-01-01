@@ -226,7 +226,8 @@ testpaths = ["tests"]
 rules, which include the rules that need type information.
 
 **Prettier, and not Biome.** Biome is faster, and a single binary handles the format and the basic lint rules. Biome cannot
-replicate the rules that need type information. ESLint therefore stays in either case, and Biome would remove no tool.
+replicate the rules that need type information. ESLint therefore stays in either case, and Biome would
+only take the place of Prettier.
 
 ```json
 // tsconfig.json — strict baseline
