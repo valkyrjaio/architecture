@@ -22,6 +22,9 @@ there is no contract, no adapter and no config.
 | the second clock      | whole seconds |
 | the millisecond clock | milliseconds  |
 
+A clock cuts off the digits that it does not hold, and never rounds to the
+nearest value. The second clock cuts off the fraction of a second.
+
 Each declares the same three operations.
 
 | Operation  | Does                                                         | Returns     |
@@ -38,7 +41,8 @@ now = Time.get()
 startedAt = Microtime.get()
 ```
 
-The millisecond clock also answers in whole milliseconds, for a caller that wants
+The `get` and `freeze` of the millisecond clock use milliseconds, in every
+language. This clock also answers in whole milliseconds, for a caller that wants
 an integer rather than the clock's own fractional value.
 
 ```text
@@ -80,8 +84,9 @@ step unfreezes in the matching teardown.
 
 ## Rendering an instant
 
-The renderer turns a count of milliseconds into text, in **RFC 3339** — the one
-rendering a person reads and a machine parses.
+The renderer turns a count of whole milliseconds into text, in **RFC 3339** — the one
+rendering a person reads and a machine parses. The text is always in UTC, with
+three fractional digits, such as `2026-01-16T13:19:58.007Z`.
 
 ```text
 text = Rfc3339.fromMilliseconds(Microtime.getMilliseconds())
