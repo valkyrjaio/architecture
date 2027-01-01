@@ -269,8 +269,8 @@ the collection actually holds.
 ### Cache a whole response
 
 A response cache is middleware, and it needs **both** halves registered: the
-stage-1 side reads the cache and short-circuits, and the stage-7 side writes it.
-Registering only one half silently does nothing useful — the read with no write
+`RequestReceived` side reads the cache and short-circuits, and the `ResponseSent` side
+writes it. Registering only one half silently does nothing useful — the read with no write
 never hits, and the write with no read never serves.
 
 One entry answers every visitor, so a response that belongs to one visitor must
@@ -309,7 +309,7 @@ every other attribute. It does so in debug mode too. The write half makes the ke
 of the request that it receives, and it stores the response only when the
 attribute holds the same key. No override changes this rule.
 
-- A response of the first stage, a replay included, comes before the dispatch.
+- A response of `RequestReceived`, a replay included, comes before the dispatch.
   The write half then receives the request that arrived, which holds no key.
 - A `RequestReceived` middleware listed after the cache can change the host or
   the path. The two keys then differ, and the cache stores nothing.
@@ -403,7 +403,7 @@ several parts of a `multipart/form-data` body share one name, and RFC 6265 lets
 a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
 names one parameter and is never a path into a tree.
 
-Each of these collections maps a name to the list of its values, in the order the
+Each of these list collections maps a name to the list of its values, in the order the
 request sent them. The collection keeps the names in the order each name first
 appears. A value that is empty stays in its list. The name order is this contract's
 own rule, because the map of a language can promise no order.
@@ -485,7 +485,7 @@ The body is a stream in every port, and the contract is the same: read, write,
 seek, tell, close, detach, report its size, report whether it is readable,
 writable and seekable, and report its metadata.
 
-More than one backing satisfies it, and which one a port uses is a language fact:
+Each of these backings satisfies it, and which one a port uses is a language fact:
 
 | Backing             | Used where                                              |
 | ------------------- | ------------------------------------------------------- |

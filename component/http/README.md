@@ -495,7 +495,7 @@ body.rewind()
 contents = body.getContents()
 ```
 
-More than one backing satisfies the contract. A port whose language has seekable
+The backing depends on the language. A port whose language has seekable
 synchronous I/O wraps a native handle. A port whose streams are asynchronous
 holds an in-memory buffer instead. A buffer-backed stream cannot wrap a file
 descriptor, so a port on that backing delivers a large file through a response
@@ -649,7 +649,7 @@ redirect  = new RedirectResponse(new Uri(path: "/dashboard"))
 permanent = new RedirectResponse(new Uri(path: "/dashboard"), StatusCode.MOVED_PERMANENTLY)
 ```
 
-These forms rewrite the target from the current request. `back` returns to the
+`back` and `secure` rewrite the target from the current request. `back` returns to the
 referring address, or to the root where the referrer is missing or belongs to
 another host. `secure` targets the secure scheme on the current host.
 
@@ -901,7 +901,7 @@ publishes its own.
 
 ### Per route
 
-Most stages are also scheduled on the route itself. The global-only stages are
+Every stage is also scheduled on the route itself, except the global-only stages:
 `RequestReceived`, which runs before a route exists, and `RouteNotMatched`, which
 runs when no route matched.
 
@@ -1083,8 +1083,9 @@ account() { }
 
 The redirect of a trailing slash always stays on the same host.
 
-Those that render a view reach the View component ([View](../view/README.md)). The
-one that records a throwable reaches Log ([Log](../log/README.md)).
+The middleware that renders a view reaches the View component
+([View](../view/README.md)). The middleware that records a throwable reaches Log
+([Log](../log/README.md)).
 
 ## Refining a declared route
 
