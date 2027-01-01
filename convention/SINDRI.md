@@ -160,24 +160,30 @@ generating:
 not rewritten, so a repeated run reports skipped.
 
 **A failure says what failed.** The tool writes the reason on a detail line under
-the line of the failed class. The detail names the provider and its file when a
-provider caused the failure.
+the line of the failed class. The detail names the file that caused the
+failure, and the provider when a provider caused it.
 
 **One failed class fails the run.** The tool continues with the next class, so one
 run reports every failure. The run then returns the general error of
 [`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
 wrote or skipped every class.
 
-**A failure in the provider walk stops the run.** The walk ends before the first
-class, and it has three failures:
+**A failure in the walk of the component providers stops the run.** The tool finishes
+this walk before it generates the first class. The walk has three failures:
 
 - a config file that the tool cannot find
-- a config file or a provider file that the tool cannot parse
+- a config file or a component provider file that the tool cannot parse
 - a provider cycle
 
 The tool generates no class, writes the reason as an error, and returns the general
-error. The reason names the file, or each provider on the cycle. A file that the tool
-cannot parse holds a syntax error, so the silent skip above does not apply to it.
+error. The reason names the file, or each provider on the cycle.
+
+**Any other file that the tool cannot parse fails the class that reads it.** Such a
+file holds a service provider, a listener provider, a route provider, a controller or
+a listener.
+
+A file that the tool cannot parse holds a syntax error, so the silent skip above does
+not apply to it.
 
 ---
 
