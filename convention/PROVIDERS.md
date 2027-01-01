@@ -85,7 +85,7 @@ container itself.
 **The `publishers()` map** — keys are binding identifiers, values are method references on the same class. Sindri reads
 this from AST and writes each value into the generated `AppContainerData` in the same shape the provider declared it — a
 method reference, not a lambda. A port whose language has no compile-time type
-reference wraps that reference in a thunk in the generated file, for the import
+reference wraps that reference in a function in the generated file, for the import
 reason in [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md). The publishers map
 is the sole source of truth for what a service provider registers.
 

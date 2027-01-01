@@ -124,9 +124,12 @@ language with a compile-time reference to a type names the method in the
 generated file and loads nothing. A language without one evaluates the name as
 the file loads, which would import every provider module at cache load and undo
 the saving the cache exists for. Such a port wraps each generated value in a
-thunk, so the name is looked up when the binding first resolves rather than when
-the cache loads. The declared shape is unchanged; only the generated file differs. That wrapping is the
-container's, not the author's — it is why a resolution path has no branch, and it
+function, so the name is looked up when the binding first resolves rather than
+when the cache loads. In a language that runs an import at the top of the file,
+that function also holds the import. A function that only names the provider
+defers the lookup, and the import at the top still loads the module with the
+cache. The declared shape is unchanged; only the generated file differs. That
+wrapping is the container's, not the author's — it is why a resolution path has no branch, and it
 is not an invitation to write the function by hand. The build tool writes the generated form in the same shape
 the container holds at run time, so the cached path and the uncached path behave
 identically.
