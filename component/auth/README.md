@@ -333,8 +333,9 @@ An application that carries the identifier itself, as with the cache session, re
 new one with `getId` after `authenticate` returns, and gives it to the visitor
 ([Session](../session/README.md#passing-the-id-of-a-visitor-to-the-cache-adapter)).
 
-An application that opens every session with one fixed identifier must keep that
-identifier. Override the step of the authenticator that replaces it.
+An application with one user, such as a command-line tool, can open a stored session with
+one fixed identifier. It must keep that identifier, so override the step of the
+authenticator that replaces it.
 
 ### Read who the caller is
 
