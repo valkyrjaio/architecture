@@ -100,8 +100,8 @@ application declares its routes in a **route provider**, which implements
 | `getControllerClasses` | the classes a collector reads a marker from, in a port that reads markers |
 | `getRoutes`            | the routes the provider built itself as data                              |
 
-A provider returns one list, or both. Return an empty list for the way the
-provider does not use.
+Every port declares `getRoutes`. In a port that reads markers, a provider returns both lists.
+Return an empty list for the way the provider does not use.
 
 ### On a controller method, with a marker
 
