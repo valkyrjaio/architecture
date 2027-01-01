@@ -31,7 +31,9 @@
 
 ```python
 # The root — a contract. Every throwable of the framework carries it.
-class ThrowableContract(Exception, ABC): pass
+class ThrowableContract(Exception, ABC):
+    def get_trace_code(self) -> str:
+        return ThrowableFactory.get_trace_code(self)
 
 
 # The two bases — parity names, native roots
