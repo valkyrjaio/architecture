@@ -209,6 +209,10 @@ moves each file. The call takes longer for a directory that holds more files. It
 copies every file before it removes the first original, so a failure loses no file.
 A failure can leave some of the copies.
 
+A `rename` keeps the visibility of each file that moves. A `rename` of a directory also
+keeps the visibility of the directory and of each directory under it, except in a store
+that holds no visibility for a directory, such as S3.
+
 A `rename` or a `copy` of a file replaces a file at the new path. Every other new path
 that holds something makes the call return false, and nothing changes:
 
