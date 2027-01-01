@@ -14,7 +14,7 @@ The component also hashes a password. Hashing is **one-way**. Nothing reads the
 password back, this application included. Encryption is two-way, and the Crypt
 component owns it ([Crypt](../crypt/README.md)).
 
-Four things are swappable, each on its own. An **authenticator** decides what
+These things are swappable, each on its own. An **authenticator** decides what
 authenticating means. A **store** reads and writes the user record. A **hasher**
 turns a secret into the value that is stored. An **entity** is what the
 application's user is.
@@ -99,7 +99,7 @@ class AppAuthServiceProvider implements ServiceProviderContract {
 Each audience keeps its decision under a session item id of its own, so signing
 in as a customer does not sign anyone in as an administrator.
 
-## The four surfaces
+## The surfaces
 
 | Surface           | Decides                                                   | Named by               |
 | ----------------- | --------------------------------------------------------- | ---------------------- |
@@ -114,7 +114,7 @@ Reading the user from a directory rather than a database changes the store
 alone. Changing the hash changes the hasher alone. Adding a capability to the
 user changes the entity alone.
 
-The authenticator takes the other three. It holds the store it reads users from,
+The authenticator takes the others. It holds the store it reads users from,
 the hasher it checks passwords with, and the class of the user it retrieves.
 
 ## The operations
@@ -401,7 +401,7 @@ if (user.isDenied("orders.refund")) {
 wants. The component reads only what the user implements, so a feature the
 application did not opt into does not exist for it.
 
-`UserContract` declares the two values authentication reads: the value that
+`UserContract` declares the values authentication reads: the value that
 identifies the user, through `getUsernameValue`, and the value a check compares
 a password against, through `getPasswordValue`.
 
@@ -491,8 +491,8 @@ static publishConfig(container) {
 | `defaultStore`         | the store `StoreContract` resolves to                 | the Orm store             |
 | `defaultUserEntity`    | the user class the authenticator retrieves            | the component's own user  |
 
-Three of the four surfaces are named here. The hasher is the fourth, and
-[Changing the hasher](#changing-the-hasher) covers it.
+Every surface except the hasher is named here.
+[Changing the hasher](#changing-the-hasher) covers the hasher.
 
 ### Changing the default authenticator
 
@@ -611,7 +611,7 @@ a code before you make the code shorter.
 | `InMemoryStore` | a set of users it is constructed with       |
 | `NullStore`     | nothing; no user is ever retrievable        |
 
-Every port ships all three. The in-memory store takes its users as a
+Every port ships each of these stores. The in-memory store takes its users as a
 constructor argument, which is what a test authenticates against.
 
 ### Available hashers
@@ -734,7 +734,7 @@ interface AuthLdapConfigContract {
 
 `storeOneTimeCode` always writes the code, its expiration and 0 attempts.
 
-`consumeOneTimeCode` clears the three values only when the record still holds the
+`consumeOneTimeCode` clears these values only when the record still holds the
 code that the user was read with. `addCodeAttempt` adds one attempt under the same
 condition, and the number of attempts must also be unchanged. Each one answers
 whether it made the change.
@@ -815,8 +815,7 @@ null store where an environment authenticates nobody.
 
 ## Adding a hasher
 
-A hasher implements `PasswordHasherContract`. Two methods, and neither one
-returns a password.
+A hasher implements `PasswordHasherContract`. No method of it returns a password.
 
 ```text
 class Argon2PasswordHasher implements PasswordHasherContract {
