@@ -793,17 +793,9 @@ they frequently do.
 
 `prefix/descriptive-name`, kebab-case. When an issue tracks the work, include it:
 `prefix/ISSUE-{number}-descriptive-name` (e.g. `fix/ISSUE-123-header-normalization`).
-The change type sets the prefix and the base branch. The `.github` and `ci-*` repositories take their base branch from
-the exceptions above:
-
-| Change type     | Target (base) branch                                              | Branch prefix  |
-| --------------- | ----------------------------------------------------------------- | -------------- |
-| Bug fix         | Lowest affected `??.x` that the port supports, otherwise `master` | `fix/`         |
-| Improvement     | `master`                                                          | `improvement/` |
-| New feature     | `master`                                                          | `feature/`     |
-| Deprecation     | `master`                                                          | `deprecation/` |
-| Breaking change | `master` (unless a bug fix — open issue first)                    | `breaking/`    |
-| Documentation   | The bug fix target for a correction, otherwise `master`           | `docs/`        |
+The change type sets the prefix: `fix/`, `improvement/`, `feature/`, `deprecation/`, `breaking/` or `docs/`. It also sets
+the base branch, as the rules above say. A breaking change targets `master` (unless a bug fix — open issue first).
+[`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md#the-target-branch) has the table.
 
 ### Contracts land first
 
