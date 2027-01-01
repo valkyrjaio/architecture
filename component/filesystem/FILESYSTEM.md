@@ -75,9 +75,9 @@ adapter, because it holds nothing.
 `dir/a.txt` name one file, in every operation and on every adapter. A path in a result
 has no `/` at its start.
 
-**An empty path is refused.** It names the root itself, and so does `/`. An operation
-that reports whether it went reports that it did not go, and nothing changes. An
-operation that gives a fact or a content fails. `exists` answers no.
+**An empty path is refused.** An empty path names the root itself, and so does `/`. An
+operation that reports whether it went reports that it did not go, and nothing changes.
+An operation that gives a fact or a content fails. `exists` answers no.
 
 **A `listContents` of an empty path lists the root.** No other operation takes the root.
 
@@ -165,8 +165,8 @@ and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3
 both, so its adapter checks the path first.
 
 **A `createDir` of a directory that exists goes, but a `createDir` of the root does
-not.** It changes no file and no visibility. The directory then stays while it holds no
-file, as a new one does.
+not.** The `createDir` changes no file and no visibility. The directory then stays while
+the directory holds no file, as a new directory does.
 
 **A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
 store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there
@@ -198,8 +198,9 @@ Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
 
 **A `visibility` also takes a directory, and gives the visibility of the directory
-itself.** It is the one exception to the rule for a path that holds no file. It fails in a
-store that holds no visibility for a directory, such as S3.
+itself.** This is the one exception to the rule that a single-fact operation fails for a
+path that holds no file. A `visibility` of a directory fails in a store that holds no
+visibility for a directory, such as S3.
 
 **A `listContents` of a missing directory gives an empty list.** The command fails, but a
 list cannot say that the operation failed.
