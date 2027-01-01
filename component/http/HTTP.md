@@ -429,6 +429,16 @@ rule rather than a preference.
 **The compiled pattern is a port-local form.** A port compiles the pattern for
 the engine its language has, and the compiled form never crosses ports.
 
+### A route with a placeholder matches only through its pattern
+
+**A dynamic route whose path holds a placeholder matches only through its pattern.** The
+declared path does not address the route. Take a route `/users/{id}` whose `id` takes
+digits. A request for `/users/{id}` or `/users/%7Bid%7D` does not match the route. When
+no other route matches, the response is 404 for every method.
+
+A dynamic route whose path holds no placeholder has no pattern, so it matches by its
+path.
+
 ### The collection lists its routes by name
 
 **`getAll` takes a request method, and it holds each route of its result once,
