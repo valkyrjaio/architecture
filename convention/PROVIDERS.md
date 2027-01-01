@@ -334,7 +334,7 @@ All provider list methods must satisfy the build tool contract — simple litera
 ✅ Simple list/array literal
 ✅ Class references, in the form that the language has
 ✅ References to a named method
-✅ A route, a listener or a route parameter constructed in place. Each argument is a literal, a constant, an enum case,
+✅ A provider, a route, a listener or a route parameter constructed in place. Each argument is a literal, a constant, an enum case,
    a class reference, a named method, another object constructed in place, or a list of these
 
 ❌ Conditional logic (if / switch / ternary)
