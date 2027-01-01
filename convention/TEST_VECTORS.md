@@ -172,10 +172,9 @@ The rules:
   in any order or as a set.** Each element counts in both cases, so two equal elements
   are two elements.
 - **`throws` names the throwable that the ports share.** A port matches the
-  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). A shared
-  name that breaks the naming rules there stays in
-  the vector, and the name goes to the audit of the component's contracts. The
-  rename then changes the vector and every port together.
+  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). The
+  vector holds the correct name under the naming rules there, and every port uses
+  that name.
 - **`message` beside `throws` gives the exact message of the throwable.** The
   message comes from the component document, as [`THROWABLES.md`](THROWABLES.md#messages)
   requires. The vector holds the final text, with each value in its place. The test
@@ -200,9 +199,10 @@ Three shapes extend the basic case:
 - **`"compare": "subset"` compares only the fields that a case lists.** The key
   sits at the top level of the file, beside `returns`, and it applies to every
   case in the file. Use it
-  when the full projection holds a value that no document defines. Warning: a
-  full projection copied from one port puts that port's behavior into the
-  vector. The subset keeps the expected value independent of every port.
+  only when the full projection holds a value that the language sets, such as the
+  path of a source file. A value that no document defines gets a definition first.
+  Warning: a full projection copied from one port puts that port's behavior into the
+  vector.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
   object, in order. `expect` holds one result for each step, and a call with no
   result gives `null`. When `returns` is a map of fields, `expect` holds those
