@@ -176,7 +176,7 @@ Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's 
 - If (and only if) the protocol can run on a zero-dependency in-core server, add one (HTTP's
   `Exchange*`). Most protocols cannot and rely entirely on external adapter modules.
 
-Name them as [`AGENTS.md` § Application entry points](../AGENTS.md#application-entry-points) says: the
+Name them as [`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) says: the
 runtime goes in the class name in the framework (`Grpc/Application/Entry/OpenSwoole/OpenSwooleApp`) and in
 the starter app and `template` (`App\Grpc\App`, `App\Grpc\OpenSwooleApp`). A new module adds an
 `App\<Module>` namespace to the app, never a per-runtime one.

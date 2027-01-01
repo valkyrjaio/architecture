@@ -269,50 +269,22 @@ takes the bare name (`Container`, `Router`); shared behavior goes in an
 
 ### Application entry points
 
-Entry points are grouped by **protocol**, and the runtime goes in the **class
-name**. The framework and the starter apps follow the same rule, so a runtime
-entry has the same name in both. The default entry keeps the bare name `App`,
-and a runtime entry is `<Runtime>App`.
+Entry points are grouped by **protocol**, and the runtime goes in the **class name**, in the framework and in the starter
+apps. The default entry keeps the bare name `App`, and a runtime entry is `<Runtime>App`:
 
-**Framework — the protocol's `Application` subcomponent holds the entries.** A
-runtime that needs its own server gets a directory, and the class inside it
-carries the runtime's name:
+- **Framework** — `<Protocol>/Application/Entry/App`, and `<Protocol>/Application/Entry/<Runtime>/<Runtime>App` for a
+  runtime that needs its own server. What the entries share is in `Entry/Abstract/App` and
+  `Entry/Abstract/WorkerApp`. Cli has only `Entry/App`.
+- **Starter app and `template`** — the runtime entry sits beside `App` in the protocol module, with no directory of its
+  own: in PHP, `App\Http\App` and `App\Http\OpenSwooleApp`.
 
-```
-Http/Application/Entry/
-├── App                         ← default, in-core
-├── Abstract/
-│   ├── App                     ← what every entry of the protocol shares
-│   └── WorkerApp               ← what a persistent runtime shares
-├── OpenSwoole/OpenSwooleApp
-├── RoadRunner/RoadRunnerApp
-└── FrankenPhp/FrankenPhpApp
-```
+**Never name a runtime entry `App` inside a runtime directory** (`App\Http\OpenSwoole\App`). Queue tells its entries
+apart by **who initiates a delivery**: the entry for a sent job is `PushApp`, and each processor that a
+runtime polls gets a `<Runtime>App` over the abstract `PullApp`.
 
-Grpc and Queue each have the same `Application/Entry/` tree, and a protocol
-added later takes it too. Cli has only `Entry/App`, because a Cli process runs
-one command and exits. Java spells the tree
-`http.application.entry.netty.NettyApp` and
-`http.application.entry.jetty.JettyApp`, over an
-`http.application.entry.abstract_.WorkerApp` that extends
-`http.application.entry.abstract_.App`.
-
-**Starter app and `template` — the protocol module holds the entries.** The
-app's axis is the protocol module, which owns `Config`, the controllers, the
-routing data, and the providers. Only the server driving them differs, so the
-runtime entry sits beside `App`, with no directory of its own:
-
-|         | PHP                      | Java                |
-| ------- | ------------------------ | ------------------- |
-| default | `App\Http\App`           | `app.http.App`      |
-| variant | `App\Http\OpenSwooleApp` | `app.http.JettyApp` |
-
-**Never name a runtime entry `App` inside a runtime directory**
-(`App\Http\OpenSwoole\App`). It yields several entries named `App` inside one
-protocol. The variant axis is also not always an adapter. Queue tells its
-entries apart by **who initiates a delivery**. The entry for a sent job is
-`PushApp`, and each processor that a runtime polls gets a `<Runtime>App` over
-the abstract `PullApp`. Each one needs a name inside the Queue entries.
+[`APPLICATION.md`](component/application/APPLICATION.md#entry-points) gives the reasons, and
+[what each entry holds](component/application/APPLICATION.md#each-entry-builds-its-own-protocols-application).
+Where a language needs its own spelling, `language/<name>/README.md` gives it.
 
 ### Structure taxonomy (enforced)
 
