@@ -326,12 +326,12 @@ authenticator.unauthenticate(user.getIdValue())
 ### The session identifier changes on sign-in
 
 An identifier that survives the sign-in lets anyone who knew it before act as the user
-after. So the session authenticator replaces the identifier of the session when a user
-signs in, and your application adds no call for it.
+after. So the session authenticator replaces the identifier of the session with a random one
+when a user signs in. The session keeps its values, and your application adds no call.
 
 An application that carries the identifier itself, as with the cache session, reads the
 new one with `getId` after `authenticate` returns, and gives it to the visitor
-([Session](../session/README.md#passing-the-id-of-a-visitor-to-the-cache-adapter)).
+([Session](../session/README.md)).
 
 An application with one user, such as a command-line tool, can open a stored session with
 one fixed identifier. It must keep that identifier, so override the step of the

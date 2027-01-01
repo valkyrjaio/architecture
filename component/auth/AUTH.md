@@ -429,10 +429,12 @@ those permissions mean is the application's, enforced in middleware at the
 
 ### The session identifier changes on sign-in
 
-Authentication changes the trust level, so the session identifier changes with it. The
-session authenticator must call `setGeneratedId` by itself when a user signs in, before it
-stores the user ([`SESSION.md`](../session/SESSION.md)). An application adds no call of
-its own. The call is an overridable step, because an application with one user can need to
+Authentication changes the trust level, so the session identifier changes with it. When
+a user signs in, the session authenticator must replace the identifier with a random one by
+itself ([`SESSION.md`](../session/SESSION.md)). It does so before it stores the user, and the
+session keeps its values. An application adds no call of its own.
+
+The replacement is an overridable step, because an application with one user can need to
 keep its identifier.
 
 ---
