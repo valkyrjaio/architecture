@@ -6,28 +6,23 @@ canonical first: [`AGENTS.md`](../../AGENTS.md). This file records the Kotlin
 build from those, adapting to
 Kotlin idiom.
 
-> **Brand-new port — no Kotlin repos exist yet.** The **first task** is to create
-> **`project-template-kotlin`**, which will **mirror
+> **`project-template-kotlin`** mirrors
 > [`project-template-java`](https://github.com/valkyrjaio/project-template-java)
-> very closely** — same layout, packages, and provider contracts — swapping in
+> very closely — same layout, packages, and provider contracts — swapping in
 > Kotlin idiom only where it clearly wins (`data class`, `object`,
-> Gradle Kotlin DSL). Once it exists it is the structural source of truth every
-> other Kotlin repo is scaffolded from (canonical rule: §3.9). Until then there is
-> **no** structural source of truth — do not hand-assemble repos.
+> Gradle Kotlin DSL). It is the structural source of truth every other Kotlin
+> repo is scaffolded from (canonical rule: §3.9). Do not hand-assemble repos.
 >
-> **Provisional.** Kotlin is "nearly free from Java" and shares the JVM runtime,
-> package root, and provider contracts. Until a Kotlin decision doc exists, the
-> **Java guide is the interim reference** — read [`java/AGENTS.md`](../java/AGENTS.md)
-> alongside this file; Kotlin follows it except where noted. Record Kotlin-only
-> decisions here as they are made.
+> Kotlin is "nearly free from Java" and shares the JVM runtime, package root, and
+> provider contracts. Read [`java/AGENTS.md`](../java/AGENTS.md) alongside this
+> file; Kotlin follows it except where noted. Record a Kotlin-only decision here.
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from **`project-template-kotlin`** (once created —
-  see the note above) — the source of truth for repo/file/class structure
-  (canonical rule: §3.9).
+- **New repos** are scaffolded from **`project-template-kotlin`** — the source
+  of truth for repo/file/class structure (canonical rule: §3.9).
 - **Package root:** `io.valkyrja` (shared with Java; JVM interop). Components map
   to lowercase packages exactly as Java.
 - **Contracts:** `interface` named `*Contract`. **Abstract** → `abstract class`;
@@ -119,6 +114,5 @@ full gate: ktlint/Spotless → detekt → Konsist → Semgrep → JUnit + Kover 
 
 ---
 
-Interim reference: [`java/AGENTS.md`](../java/AGENTS.md),
-[`java/PROVIDER_CONTRACTS.md`](../java/PROVIDER_CONTRACTS.md). Kotlin appears in
-[`PORTS.md`](../../convention/PORTS.md) as a future JVM port.
+See also [`java/AGENTS.md`](../java/AGENTS.md),
+[`java/PROVIDER_CONTRACTS.md`](../java/PROVIDER_CONTRACTS.md).
