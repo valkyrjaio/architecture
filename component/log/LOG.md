@@ -73,11 +73,11 @@ A port declares these in one order, so the same file reads alike in every port.
 | the provider's map     | the config contracts, the component contract, the adapters, then what an adapter depends on |
 | the adapters           | each integration, then file, then in-memory, then null                                      |
 
-### `Throwable/` carries two bases and one exception
+### `Throwable/` carries the bases and the exceptions
 
-The two abstract bases exist so that a caller catches the component's failures by
+The abstract bases exist so that a caller catches the component's failures by
 kind: one for an argument the caller got wrong, one for a failure at run time.
-Every concrete exception extends one of them, and both implement
+Every concrete exception extends one of them, and each base implements
 `LogThrowable`.
 
 `LogInvalidLogLevelException` is the only concrete exception the contract
@@ -88,7 +88,8 @@ write that fails.
 
 ## Canonical operations
 
-One method per severity, named for the severity, plus two general forms:
+One method per severity, named for the severity, plus the general forms `log` and
+`throwable`:
 
 | Operation   | Records                                        |
 | ----------- | ---------------------------------------------- |
@@ -222,12 +223,12 @@ JSON writer of the language spells each value, and no port writes an encoder of 
 
 ## Where a record goes
 
-The file's name has two parts: a **name**, and the extension for a log. The name
+The file's name is the configured **name**, then the extension for a log. That name
 defaults to the application's own name and the current date in the default time
 zone, so a run writes beside the days around it rather than into one growing file.
 
-The directory defaults to the framework's own logs location. The config sets
-either part ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
+The directory defaults to the framework's own logs location. The config sets the
+name and the directory ([`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md)).
 
 ## What `throwable` records
 
@@ -281,7 +282,7 @@ contract chooses between, then anything an adapter needs built for it.
 
 ## The adapters every port ships
 
-Three, whatever else the port adds.
+Every port ships each of these, whatever else the port adds.
 
 | Adapter   | Records                                                           | Is for                            |
 | --------- | ----------------------------------------------------------------- | --------------------------------- |
@@ -302,10 +303,10 @@ caller passed them, and its text.
 A port whose ecosystem has a standard logging interface ships an adapter for it
 as well. Which further integrations ship is the port's own choice.
 
-Apart from the Application component, the adapters that Valkyrja ships read two
-components only: the clock of Support and the trace code of Throwable. Every other
-component can log, so an adapter that reached one would invert the dependency. A
-failure in that component would then have nowhere to report itself.
+Apart from the Application component, the adapters that Valkyrja ships read only the
+clock of Support and the trace code of Throwable. Every other component can log, so an
+adapter that reached one would invert the dependency. A failure in that component
+would then have nowhere to report itself.
 
 A service component that reaches a third party also ships a **log adapter**,
 which records what it would have done instead of doing it. That adapter resolves
