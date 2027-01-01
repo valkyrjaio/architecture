@@ -187,8 +187,9 @@ class Config extends HttpConfig {
 }
 ```
 
-Warning: each request in progress can use at least that much memory. Send a very large
-file to a file store rather than raise the limit for every route.
+Warning: each request in progress can hold a body as large as the limit, and its form and
+its files take more memory. Send a very large file to a file store rather than raise the
+limit for every route.
 
 The entry point also answers 400 to a `multipart/form-data` body that it cannot parse,
 and it sends no answer where the client breaks off. No middleware runs in these cases, and
