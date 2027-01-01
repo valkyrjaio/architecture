@@ -1248,8 +1248,10 @@ The **request handler** owns the pipeline. [Pointing a runtime at the
 component](#pointing-a-runtime-at-the-component) lists its methods.
 
 A stage handler holds the middleware scheduled at its stage, and `add` is what
-registers one. The middleware provider reads the config and adds each class as
-it builds the handler.
+registers one. The provider reads the config and adds each class as it builds the
+handler. The `Routing` provider binds the handlers of `RouteMatched`,
+`RouteNotMatched` and `RouteDispatched`, and the `Middleware` provider binds the
+others.
 
 ```text
 class HttpMiddlewareServiceProvider implements ServiceProviderContract {
@@ -1257,7 +1259,7 @@ class HttpMiddlewareServiceProvider implements ServiceProviderContract {
     publishers() {
         return {
             RequestReceivedHandlerContract: [self, "publishRequestReceivedHandler"],
-            // ...one publisher per stage
+            // ...one publisher for each of the other three stages
         }
     }
 

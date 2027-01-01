@@ -1,0 +1,27 @@
+{
+  "operation": "http.routing.provider.http-routing-service-provider.publishers",
+  "returns": "bool (the publishers hold the binding key the input names)",
+  "cases": [
+    {
+      "id": "publishers-bind-the-route-matched-handler",
+      "input": {
+        "key": "RouteMatchedHandlerContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-route-not-matched-handler",
+      "input": {
+        "key": "RouteNotMatchedHandlerContract"
+      },
+      "expect": true
+    },
+    {
+      "id": "publishers-bind-the-route-dispatched-handler",
+      "input": {
+        "key": "RouteDispatchedHandlerContract"
+      },
+      "expect": true
+    }
+  ]
+}

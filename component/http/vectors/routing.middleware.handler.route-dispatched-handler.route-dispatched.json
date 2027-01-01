@@ -1,5 +1,5 @@
 {
-  "operation": "http.middleware.handler.route-dispatched-handler.route-dispatched",
+  "operation": "http.routing.middleware.handler.route-dispatched-handler.route-dispatched",
   "returns": {
     "ran": "list<string> (the fixture names, in the order they ran)",
     "shortCircuited": "boolean (a middleware returned its own result without calling the handler; for request-received and route-matched this means the result is a response)"

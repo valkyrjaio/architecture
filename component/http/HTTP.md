@@ -29,8 +29,8 @@ component a request; the component never binds a port or reads a socket.
 | Subcomponent  | Holds                                                                                     |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `Message`     | the request, the response, and every value type they carry                                |
-| `Routing`     | route data, collection, matching, and dispatch                                            |
-| `Middleware`  | the stage contracts and the stage handlers                                                |
+| `Routing`     | route data, collection, matching, dispatch, and the route stages                          |
+| `Middleware`  | the contracts and the handlers of the stages that take no route                           |
 | `Server`      | the request handler that runs the pipeline                                                |
 | `Client`      | the outbound client, for a request this application sends                                 |
 | `Struct`      | typed request and response data, validated at the boundary                                |
@@ -42,8 +42,8 @@ component a request; the component never binds a port or reads a socket.
 
 `Message` and `Routing` each divide again. `Message` holds `Request`,
 `Response`, `Header`, `Param`, `File`, `Stream` and `Uri`. `Routing` holds
-`Data`, `Collection`, `Collector`, `Matcher`, `Dispatcher`, `Processor`,
-`Factory` and `Url`.
+`Data`, `Collection`, `Collector`, `Matcher`, `Dispatcher`, `Middleware`,
+`Processor`, `Factory` and `Url`.
 
 ---
 
@@ -57,7 +57,7 @@ repeats.
 | `Message/`     | the value types a request and a response are made of                          |
 | `Routing/`     | the routes, and everything that turns a request into one                      |
 | `Server/`      | the handler that runs a unit of work end to end                               |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                             |
+| `Middleware/`  | one contract per stage that `Routing/` does not hold, and the handlers        |
 | `Struct/`      | the declared shape of a request's input and a response's output               |
 | `Client/`      | the outbound side: the framework making a request itself                      |
 | `Application/` | the HTTP application, its entry points, its component provider and its config |
@@ -94,6 +94,7 @@ the kind sets the status and the content type rather than the call site.
 | `Collector/`  | one per way a port declares a route                      |
 | `Matcher/`    | turns a request into a route, and resolves its casts     |
 | `Dispatcher/` | calls the route's handler                                |
+| `Middleware/` | the contracts and the handlers of the route stages       |
 | `Processor/`  | fills in what a declared route left out                  |
 | `Url/`        | builds a path from a route and its parameters            |
 | `Controller/` | the base a port's controllers extend, where it has one   |
@@ -104,10 +105,19 @@ The collection and the collector are separate. A cached run loads the collection
 and runs no collector, so a port with one way of declaring a route still has
 both.
 
+**The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
+`Routing/Middleware/` holds their contracts and their handlers, in the same
+`Contract/` and `Handler/` directories as the `Middleware/` area. The service
+provider of `Routing` binds the three handlers. A route lists its middleware, and
+two of these stages receive the route, so the stages in `Middleware/` would make
+the two subcomponents depend on each other.
+
 ### `Middleware/`
 
-`Contract/` holds **exactly one contract per stage**, named for the stage, and
-`Handler/` holds one handler per stage that runs the middleware attached to it.
+This area holds the stages that take no route: `RequestReceived`,
+`ThrowableCaught`, `SendingResponse` and `ResponseSent`. `Contract/` holds
+**exactly one contract per stage**, named for the stage, and `Handler/` holds one
+handler per stage that runs the middleware attached to it.
 The stages and their names are in
 [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 
