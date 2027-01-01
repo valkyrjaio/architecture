@@ -80,6 +80,33 @@ throughout (not `*Exception`, which is foreign to Go).
 [`README.md`](README.md#1-throwables--errors) holds the form of each type. Detail:
 [`THROWABLES.md`](../../convention/THROWABLES.md).
 
+### Method names
+
+[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. Go exports a name by its first letter, so an
+exported method starts with a capital: `IsValidPath`, `GetParsedPath`, `WithPath`.
+
+- **Keep the `Get` prefix.** The idiom of Go drops it, as in `x.Name()`. The prefix carries meaning here, because
+  `GetParsedPath` and `ParsePath` are different operations.
+- **A method that can fail returns an `error`**, because Go has no exceptions. `IsValidPath` returns a `bool` only:
+
+  ```go
+  // ValidatePath reports a path that is not valid.
+  ValidatePath(path string) error
+
+  // InvalidatePath reports a path that is valid.
+  InvalidatePath(path string) error
+
+  // IsValidPath checks whether the path is valid.
+  IsValidPath(path string) bool
+
+  // GetParsedPath returns a parsed copy of the path.
+  GetParsedPath(path string) (string, error)
+  ```
+
+- **The in-place form takes a pointer**, so it can change a value of any type: `ParsePath(path *string) error`.
+- **A `With` method returns the type of its contract.** Go has no type for "the type of this value", and a method of an
+  embedded struct does not know the struct that embeds it.
+
 ---
 
 ## Structure taxonomy

@@ -79,6 +79,33 @@ PHPStan, and a test must fail when the two disagree.
 `<Component>Throwable`, which extends `ThrowableContract`. Detail:
 [`THROWABLES.md`](../../convention/THROWABLES.md).
 
+### Method names
+
+[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+
+- **The in-place form takes its argument by reference**, with `&`, so it can change a value of any type:
+
+  ```php
+  // Right — "parse" changes the argument; "getParsed" returns a copy.
+  public function parsePath(string &$path): void
+
+  public function getParsedPath(string $path): string
+  ```
+
+- **A `with` method returns `static`, and not `self`.** `self` is the class that declares the method, so a subclass loses
+  its own type:
+
+  ```php
+  // Wrong — a subclass gets the declaring class back.
+  public function withPath(string $path): self
+
+  // Right — a subclass gets its own type back.
+  public function withPath(string $path): static
+  ```
+
+- **Give the `@return static` tag on a templated contract a description.** Psalm needs the tag to infer the subtype. Rector
+  deletes a tag without a description, because its `RemoveUselessReturnTagRector` rule reads it as redundant.
+
 ---
 
 ## Structure taxonomy

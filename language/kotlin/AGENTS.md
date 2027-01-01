@@ -72,6 +72,15 @@ try {
 
 Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
+### Method names
+
+[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+
+- **The in-place form is for a mutable object only.** A parameter is read-only, and a `String`, a number and a `Boolean`
+  cannot change. Use the `get` form for them.
+- **A `with` method returns the type of its contract.** Kotlin has no type for "the class of this object". A more specific
+  contract declares the method again with its own type, because Kotlin permits an override to return a subtype.
+
 ---
 
 ## Structure taxonomy

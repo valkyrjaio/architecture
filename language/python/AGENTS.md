@@ -81,6 +81,19 @@ concrete `Component<Specific>Exception` classes. Detail:
 - **The Ruff configuration ignores `N818`.** That rule demands the `Error` suffix
   on an exception, and the name parity above requires `*Exception`.
 
+### Method names
+
+[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is snake_case, as PEP 8 asks, so
+an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path`.
+
+- **The in-place form is for a mutable object only.** A `str`, an `int` and a `bool` cannot change. Use the `get` form for
+  them.
+- **A `with_` method returns `Self`** from `typing`, so a subclass gets its own type back:
+
+  ```python
+  def with_path(self, path: str) -> Self: ...
+  ```
+
 ---
 
 ## Structure taxonomy

@@ -46,6 +46,18 @@ guard `ThrowableContract.instanceOf(error)`. The code shapes are in
 [`README.md`](README.md#1-throwables), and the naming rules are in
 [`THROWABLES.md`](../../convention/THROWABLES.md).
 
+### Method names
+
+[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+
+- **The in-place form is for a mutable object only.** A `string`, a `number` and a `boolean` cannot change. Use the `get`
+  form for them.
+- **A `with` method returns `this`**, so a subclass gets its own type back:
+
+  ```typescript
+  withPath(path: string): this;
+  ```
+
 ---
 
 ## Structure taxonomy
