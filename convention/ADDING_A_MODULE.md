@@ -40,7 +40,8 @@ The immutable inbound and outbound value types plus their supporting values and 
 
 - **Inbound** (`Request`/`Input`/`ServiceCall`/`Message`): what the adapter hands in. Carries the map
   key used for routing, the payload/messages, metadata, and any per-invocation context (deadline,
-  cancellation, peer, attempt count, …). Exposes the resolved `Route` once matched.
+  cancellation, peer, attempt count, …). It never holds the matched `Route`: a handler takes the
+  route as an argument, and later code takes it from the container.
 - **Outbound** (`Response`/`Output`/`ServiceResponse`/`Result`): what goes back. Carries a status/
   outcome, metadata, and the payload/messages.
 - **Supporting values**: status/outcome types, a metadata multi-map, timeouts/deadlines, cancellation,
