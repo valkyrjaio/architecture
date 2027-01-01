@@ -1,12 +1,10 @@
 # Testing & Coverage Methodology
 
-How every Valkyrja repository is tested, and how to reach **100% code coverage (line and branch)**. This is language-agnostic guidance
-with PHP specifics called out; ports (Go, Python, TypeScript, Java) mirror the same structure and recipes against their
-equivalent tooling (see [CI_TOOLS.md](CI_TOOLS.md)).
+How every Valkyrja repository is tested, and how to reach **100% code coverage (line and branch)**. The tests section of
+`language/<name>/AGENTS.md` gives the paths, the base classes and the tools of each port.
 
-> **Porting rule:** port code **and its tests together**, not as a later pass. The goal is 100% coverage — line and branch — in every
-> language. Mirror the source repo's test directory layout and map the test framework (e.g. PHPUnit → Vitest:
-> `assertSame` → `expect().toBe`, data providers → `it.each`, `setUp` → `beforeEach`).
+> **Porting rule:** port code **and its tests together**, not as a later pass. Mirror the test directory layout, and map the
+> test framework.
 
 ---
 
@@ -106,62 +104,32 @@ expression. Keep per-item comments out of a fixture a generator reads.
 
 ---
 
-## 2. Repository anatomy
+## 2. Test organization
 
-Every PHP repo under `php/` shares this shape:
+All tests of a repository live under one test root. Inside it, a fixed taxonomy separates the tests by kind. The layout is
+the same in every repository and in every port:
 
-```
-src/<Namespace>/...                  # production code (PSR-4: Vendor\Namespace\ -> src/Namespace/)
-tests/
-  bootstrap.php                      # requires ../vendor/autoload.php (root vendor: deps + src + tests autoload)
-  Tests/
-    Abstract/<Repo>TestCase.php      # per-repo base test case
-    Unit/...                         # unit tests              (namespace Vendor\Tests\Unit\...)
-    Functional/...                   # functional/integration  (namespace Vendor\Tests\Functional\...)
-    Fixtures/...                     # reusable test fixtures/doubles (real classes, not *Test.php)
-.github/ci/<tool>/                   # one dir per CI tool, each with its own composer.json + vendor
-  phpunit/phpunit.xml.dist           # bootstrap, <testsuite>, <source> include/exclude
-```
+| Kind           | Holds                                                                                                                                                                     | A test? |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| **Unit**       | The tests of one class in isolation. The path **mirrors the source path** of the class under test.                                                                        | yes     |
+| **Functional** | The tests that boot the application, or that use several units together.                                                                                                  | yes     |
+| **Abstract**   | The base test cases.                                                                                                                                                      | no      |
+| **Fixtures**   | Reusable, production-shaped types that the tests use: doubles, providers, entities, commands, and sample attributes and enums. A directory for each concept divides them. | no      |
 
-Key conventions:
+- A repository has only the kinds that it needs.
+- **A fixture is named `*Fixture`, and never like a test.** A fixture that is an enum, a trait or a contract keeps the name of
+  its kind ([`STRUCTURE.md`](STRUCTURE.md)). So the architecture check can tell a fixture from a test.
+- **Go has no test root**, because Go requires a test in the package that it tests. Its fixtures still live in a `fixtures`
+  package that mirrors the source tree.
 
-- **Test classes** end in `Test.php` (the phpunit `<testsuite>` matches `suffix="Test.php"`) and are `final`.
-- **Namespace ↔ dir:** `autoload-dev` maps `Vendor\Tests\` → `tests/Tests/`. Test namespaces mirror the class under
-  test (`Vendor\Tests\Unit\<MirrorOfSrcPath>`).
-- **CI binaries** live under `.github/ci/<tool>/vendor/bin/` (e.g. phpunit at `.github/ci/phpunit/vendor/bin/phpunit`).
-  Always drive tools through the **root `composer.json` script shortcuts** (`composer phpunit`, `composer psalm`, …).
-- **Coverage** is produced by `composer phpunit-coverage` (`phpunit --coverage-text`); the `<source>` block defines what
-  counts toward coverage.
-
-### Test organization (the `Tests` namespace)
-
-All tests live under a single root namespace `Vendor\Tests\` mapped to `tests/Tests/` (PSR-4 `autoload-dev`). Inside it,
-a fixed taxonomy of sub-namespaces separates tests by kind — **this layout is consistent across every repo and must be
-preserved in ports**:
-
-| Sub-namespace               | Directory                 | Holds                                                                                                                                                                                                                     | `*Test.php`? |
-| --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `Vendor\Tests\Unit\…`       | `tests/Tests/Unit/`       | Unit tests for a single class in isolation. The path **mirrors the `src` path** of the class under test (e.g. `src/View/Provider/ViewServiceProvider.php` → `tests/Tests/Unit/View/Provider/ServiceProviderTest.php`).    | yes          |
-| `Vendor\Tests\Functional\…` | `tests/Tests/Functional/` | Functional/integration tests that boot the app or exercise several units together.                                                                                                                                        | yes          |
-| `Vendor\Tests\Abstract\…`   | `tests/Tests/Abstract/`   | Abstract base test cases (e.g. `<Repo>TestCase`) — **not** themselves tests.                                                                                                                                              | no           |
-| `Vendor\Tests\Fixtures\…`   | `tests/Tests/Fixtures/`   | Reusable real classes used **by** tests: doubles, fixtures, stub providers/entities/commands, sample attribute/trait/enum classes. Subdivided by concept (`Fixtures/Provider`, `Fixtures/Trait`, `Fixtures/Contract`, …). | no           |
-| `Vendor\Tests\<X>` (root)   | `tests/Tests/*.php`       | Shared top-level helpers, e.g. `EnvClass` (a test `Env` subclass) used across suites.                                                                                                                                     | no           |
-
-Notes:
-
-- A repo only creates the sub-namespaces it needs.
-- Things in `Fixtures/` are production-shaped classes (named `*Class`, `*Provider`, etc. — never `*Test`) so the
-  architecture rules (PHPArkitect) can assert "testable classes are named appropriately and are not tests."
-- Rector fixture data is the one exception that lives **outside** `tests/Tests/` (see §3) — it is `require`d data, not
-  autoloaded test code.
-
-### Test base classes
-
-- `Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase` (from the `valkyrja/ci-phpunit` package) — base for most repos.
-- `Valkyrja\PhpUnit\Abstract\ServiceProviderTestCase` — boots a `Container` with a base `Env`, `ApplicationContract`
-  stub, and `Config`; set `protected static string $provider`. Use for testing service providers' `publishers()` and
-  `publishX()` methods.
-- Each repo defines `tests/Tests/Abstract/<Repo>TestCase.php` extending one of the above (or PHPUnit `TestCase`).
+| Language       | Test root                                               | Name of a test | Framework | Doubles                      | Coverage                                 |
+| -------------- | ------------------------------------------------------- | -------------- | --------- | ---------------------------- | ---------------------------------------- |
+| **PHP**        | `tests/Tests/`                                          | `*Test.php`    | PHPUnit   | stubs and mocks of PHPUnit   | PHPUnit with Xdebug                      |
+| **Java**       | the package `<root>.tests`, such as `io.valkyrja.tests` | `*Test`        | JUnit     | Mockito                      | JaCoCo                                   |
+| **Kotlin**     | the package `<root>.tests`, such as `io.valkyrja.tests` | `*Test`        | JUnit     | MockK                        | Kover                                    |
+| **Go**         | none                                                    | `*_test.go`    | `go test` | fixtures                     | `go test`, which reports statements only |
+| **Python**     | `tests/`                                                | `test_*.py`    | pytest    | fixtures                     | `coverage.py`                            |
+| **TypeScript** | `tests/Tests/`                                          | `*.test.ts`    | Vitest    | fixtures, and `vi` of Vitest | Vitest                                   |
 
 ---
 
@@ -169,62 +137,40 @@ Notes:
 
 ### Plain classes / services
 
-Unit-test each public method. Lock observable behavior with `assertSame`.
+Unit-test each public method. Lock the observable behavior with a strict comparison.
 
 ### Service providers
 
-Use `ServiceProviderTestCase`. For each entry in `publishers()`, invoke the publisher callback against the container and
-assert the singleton was registered as the expected type. Cover any branching in `publish()` (e.g. debug-mode vs not).
+Call each publisher against a container, and assert that the container holds a service of the expected type. Cover each
+branch of a publisher, such as debug mode and its opposite.
 
-### Config / Data classes (constructors that build arrays)
+### Config / Data classes (constructors that build lists)
 
-Instantiate and assert the resulting structure. These are often large but single-method — one instantiation covers them.
+Construct the class, and assert the resulting structure. These are often large but have one method, so one construction
+covers them.
 
-### CI-tool config repos (php-cs-fixer, phparkitect, phpstan, psalm, phpcodesniffer)
+### A repository that holds the configuration of a CI tool
 
-**Test that the expected rules exist and are configured exactly as expected.**
+**Test that the expected rules exist and are configured exactly as expected.** Build the configuration, and compare the full
+rule set with one literal. A rule that someone adds, removes or changes then fails the test. Test both branches of each rule
+that this project writes: a match, and no match.
 
-- Call the config builder (`Rules::getConfig(...)`, `Rules::getRules(...)`).
-- Assert the returned object type and top-level settings (e.g. risky allowed, finder passed through).
-- **Lock the full rule set** with a single `assertSame($expectedCompleteArray, $config->getRules())`. This makes any
-  added/removed/changed rule fail the test. (php-cs-fixer's `Config::getRules()` returns the array as-passed, without
-  expanding rule sets, so the literal comparison is stable.)
-- Custom architecture expressions (e.g. PHPArkitect `NotHaveAttribute`): build a `ClassDescription` via
-  `ClassDescriptionBuilder` and test **both** branches (`describe()`, and `evaluate()` with and without a match).
+### Entry / worker packages
 
-### Rector rules
+`run()` of a worker entry is an infinite loop on a server runtime, so a unit test cannot run it as written. Every worker
+entry follows this pattern:
 
-- Integration: extend `Rector\Testing\PHPUnit\AbstractRectorTestCase`; `provideData()` →
-  `yieldFilesFromDirectory(...)`; `provideConfigFilePath()` → a config registering only the rule under test.
-- **Fixtures and config live OUTSIDE the PSR-4 test tree** (they are `require`d/data, not autoloaded classes):
-  `tests/Fixture/<RuleName>/*.php.inc` and `tests/config/<RuleName>/configured_rule.php`. The `Test.php` stays in the
-  namespaced `tests/Tests/...`.
-- Fixture format: input, then a line `-----`, then expected output. Omit the separator for "no change" cases.
-- Add fixtures for **every reachable branch** (each transform path + each "skip/keep" guard). Build permutations from
-  valid PHP only — illegal constructs (e.g. duplicate import names) are not testable.
-- Defensive guards and `getRuleDefinition()`/`getNodeTypes()` that fixtures cannot reach: cover with a **plain unit
-  test** that instantiates the rule (`new Rule()`) and calls `refactor()` directly with synthetic PhpParser nodes
-  (e.g. a `Nop` for the unsupported-node branch, degenerate `Use_` nodes for `count`/`isset` guards).
-- Exclude fixtures from formatting/standards: add `<exclude-pattern>*/tests/Fixture/*</exclude-pattern>` to the
-  phpcodesniffer ruleset (fixtures are intentionally non-conforming).
-
-### Entry / worker packages (roadrunner, openswoole, frankenphp, jetty, netty, tomcat)
-
-`run()` is an infinite worker loop bound to a runtime-only dependency (`Worker::create()`, blocking `$server->start()`,
-`frankenphp_handle_request()`, `server.join()`), so it cannot be unit-tested as written. Every worker entry
-follows this pattern:
-
-1. **Isolate each irreducible runtime call behind its own small overridable seam** — one method that does nothing but
-   make that call (`sendSwooleBody()`, `startServer()`, `waitForRequest()`, `readBody()`). Mark it excluded from
-   coverage (`@codeCoverageIgnore`; a JaCoCo package exclusion in Java) — it holds no logic to test.
-2. **Put every decision outside the seams.** Request marshaling, response emission, header folding and the dispatch
-   pipeline are ordinary methods, tested directly against synthetic input.
-3. **Drive the loop from a `Fixtures` subclass** that overrides the seams with doubles, so the worker's branches and
-   failure paths run without a live runtime.
-4. **Prove it end to end once.** A smoke test boots a real application and drives the whole per-request path —
-   convert the native request → dispatch → emit through the native response — with only the irreducible runtime call
-   doubled. A starter application also starts the real server, makes a live HTTP request, and asserts the rendered
-   response. Each such test skips where that runtime is not available.
+1. **Isolate each irreducible runtime call behind its own small overridable seam.** The seam is one method that only makes
+   that call, such as the one that starts the server or waits for a request. Exclude it from the coverage, because it holds
+   no logic to test.
+2. **Put every decision outside the seams.** The conversion of the request, the emission of the response, the folding of the
+   headers and the dispatch are ordinary methods. Test them directly against synthetic input.
+3. **Drive the loop from a fixture** that overrides the seams with doubles, so the branches and the failure paths of the
+   worker run without a live runtime.
+4. **Prove it end to end once.** A smoke test boots a real application and drives the whole path of a request, with only the
+   irreducible runtime call doubled. It converts the native request, dispatches it, and emits through the native response. A
+   starter application also starts the real server, makes a live HTTP request, and asserts the rendered response. Each such
+   test skips where that runtime is not available.
 
 These tests catch the defects that the shape hides, such as a worker that ignores the runtime's request and rebuilds it
 from globals, or one that never writes the response back to the runtime.
@@ -233,31 +179,20 @@ from globals, or one that never writes the response back to the runtime.
 
 ## 4. Coverage gotchas & their fixes
 
-| Situation                                                                                                                                                 | Effect on coverage                                                                     | Fix                                                                                                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Constant-only or empty classes (`Constant/*Info`, empty `Rules {}`)                                                                                       | 0 executable lines → counted as 0/0 (vacuously 100%)                                   | No test needed.                                                                                                                                                        |
-| Example/template files (`*.example.php`) duplicating real classes                                                                                         | Never autoloaded → permanently uncovered                                               | Exclude from the phpunit `<source>`: `<exclude><directory suffix=".example.php">…/src</directory></exclude>`.                                                          |
-| Closing `];` of a multiline array used as a `??` fallback                                                                                                 | PHP attributes no opcode to that line → unreachable, even when the default branch runs | Extract the default array into a dedicated **constant collection class** (e.g. `OrkaReplacementCollection::CORE`); the method line becomes a single covered statement. |
-| Defensive guards required by static analysis but unreachable by real input (`!isset($x[0])` after `count===1`, `!$c instanceof Comment` on a typed array) | Permanently uncovered via normal input                                                 | Cover with synthetic-node unit tests that construct the degenerate state directly. Do **not** delete the guard (static analysis needs it).                             |
-| `getAttribute()` / dynamic-property `mixed` (Psalm `MixedAssignment` at errorLevel 1)                                                                     | n/a (analysis, not coverage)                                                           | Contain the `mixed` behind a typed helper (`getOriginalName(Node): ?Name`) or a declared-`mixed` interface return; avoid inferred-mixed.                               |
+| Situation                                                                     | Effect on coverage                                                    | Fix                                                                              |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A type that holds constants only                                              | Some tools count no line, and others count the line of each constant. | Where the report counts it, test the constants.                                  |
+| An example or a template file that duplicates a real class                    | never loaded, so never covered                                        | Exclude it in the configuration of the coverage tool.                            |
+| A default value that the coverage tool cannot attribute to a line             | the line stays uncovered, also when the default applies               | Extract the value into a named constant.                                         |
+| A defensive guard that static analysis needs and that real input cannot reach | uncovered with normal input                                           | Build the degenerate state directly in a unit test. Do **not** delete the guard. |
 
 ---
 
 ## 5. CI gate to run on every change
 
-Run from the repo root via composer scripts (see [CI_TOOLS.md](CI_TOOLS.md) for roles):
-
-1. `composer phparkitect` — no errors.
-2. `composer phpstan` — no errors.
-3. `composer psalm` — no errors, 100% inferred.
-4. `composer phpcodesniffer` — no errors.
-5. `composer phpcsfixer` (auto-fix) then `composer phpcsfixer-check` — it commonly reformats arrays (`=>` alignment) and
-   enforces a trailing newline; apply its fixes before committing.
-6. `composer rector-check` — no changes suggested.
-7. `composer phpunit-coverage` — green and 100% (line and branch).
-
-Other standing rules: every file ends with a trailing newline; American English in prose; a bug fix
-or a correction to an existing document targets the lowest affected `??.x` branch that the port supports, everything else targets `master`.
+Run the full gate of the port from the root of the repository. [`CI_TOOLS.md`](CI_TOOLS.md) gives the roles, and "CI gate" in
+`language/<name>/AGENTS.md` gives the commands. Run the formatter, and then the check of the
+format. When the formatter changes a file, run the other checks again.
 
 ---
 
@@ -266,8 +201,8 @@ or a correction to an existing document targets the lowest affected `??.x` branc
 When porting a module to another language, reproduce **three things together**: the source class, its test class
 (mirrored path + name), and the coverage outcome (100%). Translate the recipe, not just the code:
 
-- A PHP `ServiceProviderTestCase` test → the target's DI-container provider test.
-- A Rector fixture suite → the target migration tool's fixture suite (or skip it where
-  [`CI_TOOLS.md`](CI_TOOLS.md) names no migration tool for the port).
+- The test of a service provider becomes a test of the provider against the container of the target.
+- The fixture suite of a migration rule becomes the fixture suite of the migration tool of the target. Skip it where
+  [`CI_TOOLS.md`](CI_TOOLS.md) names no migration tool for the port.
 - The same gotchas recur: exclude example/template files, extract un-coverable default literals to named constants,
   and unit-test unreachable defensive guards with synthetic inputs.

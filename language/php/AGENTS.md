@@ -137,7 +137,8 @@ PHP nuances:
   mirror `src/`.
 - **Naming:** test classes end in `Test.php`, are `final`, methods `testX()`.
 - **Base cases:** `Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase`; providers via
-  `ServiceProviderTestCase` (set `protected static string $provider`, assert each
+  `ServiceProviderTestCase`, which supplies a container with an
+  application stub and a config (set `protected static string $provider`, assert each
   `publishers()` entry registers the expected singleton). Each repo also defines
   `tests/Tests/Abstract/<Repo>TestCase.php`. The framework names its own
   `TestCase`, because `valkyrja/ci-phpunit` holds `ValkyrjaTestCase`.
@@ -151,6 +152,55 @@ PHP nuances:
   branches. Check them before calling work done (see the CI tools section).
   Recipes & gotchas:
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md).
+
+### Anatomy of a test tree
+
+```
+src/<Namespace>/…                # production code (PSR-4: Vendor\Namespace\ → src/Namespace/)
+tests/
+  bootstrap.php                  # requires the autoloader of the root
+  Tests/                         # Vendor\Tests\ → tests/Tests/, through autoload-dev
+    Abstract/<Repo>TestCase.php  # the base test case of the repository
+    Unit/…
+    Functional/…
+    Fixtures/…
+.github/ci/phpunit/
+  bootstrap.php                  # loads the autoloader of the tool, and then tests/bootstrap.php
+  phpunit.xml.dist               # the bootstrap, the test suite, and what counts as source
+```
+
+The `<testsuite>` matches `suffix="Test.php"`, and the `<source>` block defines what counts toward the coverage.
+
+### Recipes for the PHP tools
+
+- **A CI-tool config repo.** Call `Rules::getConfig(…)`, and assert its type and its top-level settings. Then lock the rule
+  set with one `assertSame($expected, $config->getRules())`. The literal is stable, because `Config::getRules()` of
+  PHP-CS-Fixer returns the array as the caller passed it, and expands no rule set.
+- **An expression of PHPArkitect.** Build a `ClassDescription` through `ClassDescriptionBuilder`. Test `describe()`, and
+  test `evaluate()` with a match and without one.
+- **A Rector rule.** Extend `Rector\Testing\PHPUnit\AbstractRectorTestCase`. `provideData()` yields the files of a directory
+  through `yieldFilesFromDirectory(…)`, and `provideConfigFilePath()` names a config that registers only the rule under test.
+  - **The fixtures and the config of a rule live outside `tests/Tests/`**, in `tests/Fixture/<RuleName>/*.php.inc` and in
+    `tests/config/<RuleName>/`, because Rector reads them as data and no autoloader loads them.
+  - A fixture holds the input, a line with `-----`, and the expected output. Leave out the separator when the rule changes
+    nothing.
+  - Add a fixture for each reachable branch: each change, and each guard that keeps the code. Use valid PHP only, so a
+    duplicate import name is not a fixture.
+  - Cover `getRuleDefinition()`, `getNodeTypes()` and each guard that no fixture reaches with a unit test. Construct the rule,
+    and call `refactor()` with synthetic nodes of PhpParser.
+  - Exclude the fixtures from PHP CodeSniffer with `<exclude-pattern>*/tests/Fixture/*</exclude-pattern>`, because a fixture
+    breaks the standard on purpose.
+
+### Coverage gaps of PHP
+
+- **The closing `];` of an array after `??`** has no opcode, so it stays uncovered also when the default applies. Extract the
+  array into a constant of a collection class, as `OrkaReplacementCollection::CORE` does.
+- **An example file**, `*.example.php`, duplicates a class that the application owns. Exclude it in `<source>`:
+  `<exclude><directory suffix=".example.php">…/src</directory></exclude>`.
+- **A guard that static analysis needs**, such as `!isset($x[0])` after a count of one, gets a unit test that passes a
+  synthetic argument to the public method. Delete a guard that no analysis needs.
+- **A `mixed` value of `getAttribute()`** makes Psalm report `MixedAssignment`. Put the call behind a helper with a declared
+  return type, such as `getOriginalName(Node $node): ?Name`, or behind an interface that declares the `mixed` return.
 
 ---
 
@@ -178,6 +228,7 @@ root `composer.json` script shortcuts** — check that file first for exact name
   Psalm also does the taint analysis, and it finds dead code (`findUnusedCode`).
 - **Psalm reports the public API of the framework as unused.** Mark the API with `@psalm-api`, and let Psalm read the tests
   too.
+- **Psalm must infer 100% of the types.**
 - **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
 - **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
 
@@ -298,7 +349,7 @@ excused:
 - **A CI-tool config repo** (`ci/*`) that holds a rule set must have a test that
   asserts the full rule set is configured exactly as expected (`assertSame` lock
   on `getRules()`), plus branch tests for any custom expressions/rules. See
-  [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md) §3.
+  [Recipes for the PHP tools](#recipes-for-the-php-tools).
 - **Entry workers** (each `<Protocol>\Application\Entry\<Runtime>` worker of
   Http, Grpc and Queue) must reach **100% line + branch** coverage. Each `run()`
   wraps its irreducible runtime call in a small overridable seam marked

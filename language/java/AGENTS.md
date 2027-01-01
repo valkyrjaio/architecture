@@ -143,7 +143,9 @@ Java nuances:
   named for it).
 - **Coverage:** **JaCoCo — 100% (line and branch), never dropping** — every code
   branch has a test. Exclude only Java-only, non-unit-testable infra (e.g.
-  `**/benchmark/**`, some `entry/*` adapters).
+  `**/benchmark/**`, some `entry/*` adapters). The list
+  `coverageExclusions` in the JUnit build names each one, so the report and the gate
+  measure the same classes.
 
 ---
 
