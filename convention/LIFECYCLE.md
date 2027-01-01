@@ -229,10 +229,18 @@ to the middleware and to the stage handlers. A step can run a stage, as
 **Cli delivers without a stage**, because Cli has no stage 6. `write` writes the
 messages that the command did not write.
 
-**The finish step runs after a failed delivery.** `run` calls `terminate` with the
-outcome that `handle` returned, and the throwable then leaves `run`. Cli is
-different, because it can still report the failure. It runs `ThrowableCaught`,
-writes the report, and passes the report to `exit`.
+**The finish step runs after a failed delivery.** `run` calls `terminate`, and the
+throwable then leaves `run`. `terminate` gets the outcome that stage 6 returned,
+because a later stage sees what the earlier ones did. Otherwise a response cache
+in stage 7 misses the `no-store` that stage 6 added, and it stores a page that
+belongs to one visitor. When stage 6 itself threw, `terminate` gets the outcome
+that `handle` returned.
+
+The container holds the right outcome in both cases. `handle` binds its outcome
+there, and the deliver step binds the outcome of stage 6 before it delivers.
+
+Cli is different, because it can still report the failure. It runs
+`ThrowableCaught`, writes the report, and passes the report to `exit`.
 
 **A throwable that leaves `handle` ends the run.** No outcome exists, so no later
 step runs. This is the one exception to the stages that always run. Debug mode
