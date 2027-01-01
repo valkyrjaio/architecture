@@ -22,7 +22,7 @@ An **entity** is the application's own record class. The component reads the
 metadata about an entity from the `Registry`, keyed by the entity class, and the
 entity declares none of that metadata itself.
 
-A caller works through layers, and each layer hides the one below it.
+A caller works through these layers, and each layer hides the one below it.
 
 | Layer         | Reach for it when                                          |
 | ------------- | ---------------------------------------------------------- |
@@ -784,7 +784,7 @@ These bases cover the common shapes.
 
 | Base                     | Gives                                                           |
 | ------------------------ | --------------------------------------------------------------- |
-| `Migration`              | the manager, and the directions to write                        |
+| `Migration`              | the manager, and leaves `run` and `rollback` to write           |
 | `TransactionalMigration` | each direction in a transaction, with a rollback on a throwable |
 
 ```text

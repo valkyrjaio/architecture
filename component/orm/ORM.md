@@ -18,7 +18,8 @@ Orm reads and writes an application's own records in a relational store. It is a
 **service component** on the shape in [`LOG.md`](../log/LOG.md), with the adapters named
 for the stores they speak to.
 
-Every port must have the [layers](#layers-each-hiding-the-next), in the order of that table, because each layer hides the one beneath it.
+Every port must have each of the [layers](#layers-each-hiding-the-next), in the order of
+that table, because each layer hides the one beneath it.
 
 ---
 
