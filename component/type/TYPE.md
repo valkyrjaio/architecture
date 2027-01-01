@@ -79,8 +79,8 @@ Each kind holds each of these classes, named for the kind.
 | `<Kind>/<Kind>T`                                             | the type class                      |
 | `<Kind>/Throwable/Exception/<Kind>InvalidFromValueException` | raised for a value the kind rejects |
 
-A kind adds a class of its own where the kind has more than one shape, such as the
-constants of a boolean or an array that cannot be empty. It adds a `Factory/`
+A kind adds a class of its own where the kind has more than one shape, such as a
+boolean that is always true, or an array that cannot be empty. It adds a `Factory/`
 where construction takes work beyond proving the value, and a `Support/` for a
 calculation the type delegates.
 
@@ -200,5 +200,4 @@ order would leak something. Decide once per application rather than per table.
 | how the flat form represents a structure                   | each language names its own scalar conversions   |
 | whether a type is a class or a wrapper over a native value | a language with value types may not need a class |
 
-The contract, its operations, the families and the identifier schemes do
-not vary.
+The contract, its operations, the families and the identifier schemes do not vary.
