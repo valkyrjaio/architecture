@@ -98,6 +98,8 @@ exported method starts with a capital: `IsValidPath`, `GetParsedPath`, `WithPath
   embedded struct does not know the struct that embeds it. A more specific contract cannot declare the method again with
   its own type, because Go rejects the duplicate method. So a struct that embeds another struct declares each `With`
   method itself, and returns its own type as the contract. A caller then asserts the more specific contract.
+- **The stream of an HTTP message has no `GetBytes` and no `WriteBytes`.** A `string` holds any byte, so `GetContents` and `Write`
+  keep every byte ([`HTTP.md`](../../component/http/HTTP.md#the-stream)).
 
 ## Overridable steps
 

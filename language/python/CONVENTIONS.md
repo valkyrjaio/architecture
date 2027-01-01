@@ -77,6 +77,9 @@ an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path
   def with_path(self, path: str) -> Self: ...
   ```
 
+- **The stream of an HTTP message has no `get_bytes` and no `write_bytes`.** `read` and `get_contents` return `bytes`, and
+  `write` takes `bytes`, so each keeps every byte ([`HTTP.md`](../../component/http/HTTP.md#the-stream)).
+
 ## Overridable steps
 
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.

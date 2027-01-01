@@ -481,8 +481,8 @@ and the value, so `/` becomes `%2F` and `=` becomes `%3D`.
 
 ## The stream
 
-The body is a stream in every port, and the contract is the same: read, write,
-seek, tell, close, detach, report its size, report whether it is readable,
+The body is a stream in every port, and every port has these operations: read,
+write, seek, tell, close, detach, report its size, report whether it is readable,
 writable and seekable, and report its metadata.
 
 Each of these backings satisfies it, and which one a port uses is a language fact:
@@ -496,6 +496,31 @@ A buffer-backed stream satisfies every method for a message body. It cannot wrap
 a file descriptor or a socket, so a port on that backing delivers a large file
 through a response type that writes the file directly rather than through the
 stream.
+
+**A stream gives back every byte that it took.** An uploaded image, or an image in
+a response, keeps each byte on its way through the stream.
+
+In some languages, `read`, `getContents` and `write` take or give text that holds
+characters and not bytes, so a byte that is not valid UTF-8 is lost. A port in such a
+language adds these methods to the contract. They take and give the byte type of the
+language. The comment on each method is the text in this table:
+
+| Method       | Comment                                                                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `getBytes`   | Get a copy of the bytes from the position to the end, and move the position to the end.                                           |
+| `writeBytes` | Write a copy of the bytes to the place where `write` writes, move the position to their end, and get the number of bytes written. |
+
+`getBytes` fails where `getContents` fails, and `writeBytes` fails where `write`
+fails. Each text method reads or writes the same bytes as UTF-8.
+
+A port whose `read`, `getContents` and `write` keep every byte already leaves both
+methods out.
+
+**The framework passes a body as bytes.** The entry point reads the request body as
+bytes, the parser splits a multipart body as bytes, and the sender writes the
+response body as bytes. An uploaded file moves to its target as bytes. A client
+adapter sends and receives a body as bytes. The response cache reads the body as bytes,
+and stores the response only when they are valid UTF-8.
 
 ---
 
@@ -613,6 +638,7 @@ fresh HTTP application to read the route collection
 | Variation                                                               | Reason                                                                                                        |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | the stream's backing                                                    | the language has seekable synchronous I/O or not                                                              |
+| the byte methods of the stream                                          | `read` and `write` of the language keep every byte or not                                                     |
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |

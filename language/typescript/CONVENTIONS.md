@@ -63,6 +63,15 @@ provider has a name that is unique in the framework.
   withPath(path: string): this;
   ```
 
+- **The stream of an HTTP message has the byte methods.** A `string` holds characters and not bytes, so
+  the contract adds them ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+
+  ```typescript
+  getBytes(): Uint8Array;
+
+  writeBytes(bytes: Uint8Array): number;
+  ```
+
 ## Overridable steps
 
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
