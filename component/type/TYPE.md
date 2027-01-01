@@ -26,18 +26,18 @@ depends on it.
 
 ## One contract
 
-Every type in the component implements the same contract, and it declares four
+Every type in the component implements the same contract, and it declares three
 operations:
 
 | Operation     | Does                                                       |
 | ------------- | ---------------------------------------------------------- |
-| `fromValue`   | builds the type from a raw value, proving it               |
 | `asValue`     | returns the underlying value                               |
 | `asFlatValue` | returns it reduced to a scalar                             |
 | `modify`      | returns a copy whose value a caller's function transformed |
 
-**`fromValue` is a named constructor, and it is the one static method a data
-object keeps**, because it returns the type's own kind.
+**Each type has a named constructor, `fromValue`**, which builds the type from a raw
+value and proves it. It belongs to the class and not to the contract, because a contract
+declares no static method ([`STATIC_METHODS.md`](../../convention/STATIC_METHODS.md)).
 
 **`asFlatValue` exists because a type may wrap a structure.** A collection or a
 model returns its structure from `asValue`, and something that must store or
@@ -49,7 +49,7 @@ changed value passes a function and receives a new type, so the validity is
 re-proved on the way out rather than bypassed by a setter.
 
 That one contract is the component's whole reason for existing: a caller that
-works with any type knows these four operations, whatever the type is.
+works with any type knows these three operations, whatever the type is.
 
 ---
 
@@ -200,5 +200,5 @@ order would leak something. Decide once per application rather than per table.
 | how the flat form represents a structure                   | each language names its own scalar conversions   |
 | whether a type is a class or a wrapper over a native value | a language with value types may not need a class |
 
-The contract, its four operations, the families and the identifier schemes do
+The contract, its three operations, the families and the identifier schemes do
 not vary.
