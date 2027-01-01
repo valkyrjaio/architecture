@@ -269,9 +269,9 @@ the collection actually holds.
 ### Cache a whole response
 
 A response cache is middleware, and it needs **both** halves registered: the
-`RequestReceived` side reads the cache and short-circuits, and the `ResponseSent` side
-writes it. Registering only one half silently does nothing useful — the read with no write
-never hits, and the write with no read never serves.
+`RequestReceived` side reads the cache and short-circuits, and the `ResponseSent`
+side writes it. Registering only one half silently does nothing useful — the read
+with no write never hits, and the write with no read never serves.
 
 One entry answers every visitor, so a response that belongs to one visitor must
 stay out of the cache. These rules decide, and each rule is one protected method
