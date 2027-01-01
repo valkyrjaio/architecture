@@ -244,9 +244,9 @@ and a dependency scanner resolve the jar, and neither one reads the marker.
   prefix states what the package is, and a dependency list is where that reading
   matters most.
 
-- **Do not name the package after the repository out of habit.** `ci-spotless-java`
-  was published once as `io.valkyrja:ci-spotless-java`, which kept the language
-  suffix, and it had to be republished as `io.valkyrja:ci-spotless`.
+- **Do not name the package after the repository out of habit.** The
+  repository `ci-spotless-java` keeps the language suffix, and its package is
+  `io.valkyrja:ci-spotless`.
 
 - **Do not name a plugin after its source namespace.** `io.valkyrja.spotless` is
   the Java package, not the plugin id. The plugin id keeps the `ci-` prefix.
