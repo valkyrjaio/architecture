@@ -526,11 +526,15 @@ container key. A container key is a string for this reason.
 
 ```typescript
 channel instanceof MailChannel // true — a class exists at run time
-channel instanceof ChannelContract // compile error — a contract is only a type
+channel instanceof ChannelContract // compile error — a contract is not a class
 ```
 
-**Use a type guard to test for a contract.** It tests for a member that only this contract has:
+**Write one type guard beside the contract to test for it.** The guard tests for a member that only this contract has:
 
 ```typescript
-const isChannel = (value: object): value is ChannelContract => 'send' in value
+namespace ChannelContract {
+    export function instanceOf(value: unknown): value is ChannelContract {
+        return typeof value === 'object' && value !== null && 'send' in value
+    }
+}
 ```
