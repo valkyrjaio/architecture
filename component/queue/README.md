@@ -55,11 +55,12 @@ class OrderJobController {
 | the handler     | what to call, as a named reference               |
 | the middleware  | what runs around this job, per stage             |
 
-**The handler is named rather than taken from the method the marker sits on.**
-The marker records what to register, and `@Handler` names the reference the
-route carries. A route that names none is rejected where the routes are
-collected. It is never registered, so no job is taken off the queue and
-discarded unhandled.
+**In a port that reads markers, the handler is named rather than taken from the method
+the marker sits on.** The marker records what to register, and `@Handler` names the
+reference the route carries.
+
+A route that names no handler is rejected where the routes are collected. It is never
+registered, so no job is taken off the queue and discarded unhandled.
 
 **The name is a plain string.** It is the key a consumer matches, so renaming a
 handler class does not strand a job already in the queue.

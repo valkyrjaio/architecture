@@ -130,8 +130,8 @@ method of that class. The class declares the full service name. Each method decl
 remote method's name, which side streams, and its own middleware. The middleware
 declaration is repeatable, so a method may carry several.
 
-The collector reads each class that declares a service and each method of it that
-declares a remote method. It builds the routing key from the service name and the
+In such a port, the collector reads each class that declares a service and each method of
+it that declares a remote method. It builds the routing key from the service name and the
 method name, and wires the method as the handler.
 
 **A route carries an optional request message type and an optional response

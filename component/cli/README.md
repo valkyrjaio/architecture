@@ -827,8 +827,9 @@ when no route matched.
 run() { }
 ```
 
-The route's lists name a stage each. The middleware marker names no stage, and
-the collector sorts the class into every stage whose contract it implements.
+The route's lists name a stage each. In a port that reads markers, the middleware marker
+names no stage, and the collector sorts the class into every stage whose contract it
+implements.
 
 Both lists run at the stage they are scheduled for, global first. **Neither one
 is deduplicated**, so a class scheduled twice at one stage runs twice. A
