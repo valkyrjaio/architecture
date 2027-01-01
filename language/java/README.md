@@ -347,20 +347,4 @@ source file via Trees API.
 - Generates the cache data classes
 - The annotation processor handles cache generation at compile time for
   application code
-- Framework ships pre-generated cache files alongside compiled artifacts
-
----
-
-## Priority Order
-
-1. Container component (first per port order)
-2. Throwable hierarchy — abstract, renamed, ComponentName* convention
-3. Explicit binding factories
-4. Provider contracts — ComponentProvider, ServiceProvider, RouteProvider,
-   ListenerProvider
-5. The handler on the route contract — getHandler / withHandler
-6. @Handler and @Parameter annotations
-7. Records for data classes
-8. Annotation processor setup + Trees API declaration extraction
-9. JavaPoet cache data class generation
-10. `sindri` Java artifact
+- The framework must ship pre-generated cache files alongside compiled artifacts

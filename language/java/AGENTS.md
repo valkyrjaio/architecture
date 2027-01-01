@@ -153,37 +153,29 @@ checking them.
   classes. Dev-only; the framework has zero AST/build deps.
 - **Runtime entry adapters.** The worker entries for the servlet / embedded
   runtimes live in `io.valkyrja.http.application.entry.<runtime>` and
-  `io.valkyrja.grpc.application.entry.<runtime>` (`jetty`, `netty`, `tomcat`,
-  plus the built-in JDK `exchange`), each a thin subclass of that protocol's
-  `WorkerApp`. Their runtime SDKs (jetty-server, netty-codec-http,
-  tomcat-embed-core, the grpc-servlet / grpc-netty transports) are declared
-  **`compileOnly`** — the **"optional adapter" philosophy** (the Gradle analog of
-  PHP's Composer `suggest`): non-transitive, absent from the published POM, so a
-  consumer pulls only the runtime it actually uses and adds that SDK's
-  `implementation` in its own build. Core still builds and is consumable with none
-  of them on the runtime classpath; the JDK `HttpServer` (`exchange`) needs no extra
-  dependency and is the zero-dependency default. Every CI build that compiles `src`
-  therefore also declares these `compileOnly`. Adapters whose `run()` starts a
-  blocking, non-daemon server are excluded from JaCoCo (they can't reach full branch
-  coverage without hanging the test JVM); the reusable logic they build on
-  (each protocol's `WorkerApp`, and `GrpcBridge`) is covered directly.
+  `io.valkyrja.grpc.application.entry.<runtime>`, each a thin subclass of that
+  protocol's `WorkerApp`. Each runtime SDK is declared **`compileOnly`** — the
+  **"optional adapter" philosophy**: non-transitive, absent from the published
+  POM, so a consumer pulls only the runtime it actually uses and adds that SDK's
+  `implementation` in its own build. Core still builds and is consumable with
+  none of them on the runtime classpath; the JDK `HttpServer` (`exchange`) needs
+  no extra dependency and is the zero-dependency default. Every CI build that
+  compiles `src` therefore also declares these `compileOnly`. Adapters whose
+  `run()` starts a blocking, non-daemon server are excluded from JaCoCo (they
+  can't reach full branch coverage without hanging the test JVM); the reusable
+  logic they build on (each protocol's `WorkerApp`, and `GrpcBridge`) is covered
+  directly.
 - **Dynamic route regexes: native anchors, and two test guards.** Java stores a
-  dynamic route's match regex as a Java-native anchored pattern (`^…$`), not the PHP
-  reference's PCRE-delimited `/^…$/` — `java.util.regex.Pattern` takes no delimiters
-  and would read those slashes as literal characters. TypeScript made the same move;
-  PHP keeps its delimiters. The consequence for `sindri` is structural: Java
-  precomputes that regex in `HttpRouteAttributeReader`, a layer **above** the
-  generator, whereas PHP and TypeScript compute it inside
-  `AstHttpDataFileGenerator` by calling the framework `Processor`. A
-  generator-level golden snapshot therefore sits on the production path in those
-  ports but cannot reach it in Java. Java consequently carries **two** guards where
-  the others carry one — its golden feeds the dynamic route a `Processor`-computed
-  regex, and `GenerateDataFromConfigCommandTest` additionally pins the full escaped
-  regex end-to-end. **This asymmetry is deliberate**; do not collapse it into
-  parity when lining the ports' test suites up side by side. A fragment assertion
-  (matching only `(?<id>…)`) is not a substitute for either: it survives the
-  framing changing on both sides of it, which is exactly how a delimiter change
-  once rode through a dependency bump unnoticed.
+  dynamic route's match regex as a Java-native anchored pattern (`^…$`) —
+  `java.util.regex.Pattern` takes no delimiters and would read PCRE delimiters
+  as literal characters. Java precomputes that regex in
+  `HttpRouteAttributeReader`, a layer **above** the generator. A generator-level
+  golden snapshot therefore cannot reach the production path. Java consequently
+  carries **two** guards — its golden feeds the dynamic route a
+  `Processor`-computed regex, and `GenerateDataFromConfigCommandTest`
+  additionally pins the full escaped regex end-to-end. Keep both guards. A
+  fragment assertion (matching only `(?<id>…)`) is not a substitute for either:
+  it survives the framing changing on both sides of it.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).
