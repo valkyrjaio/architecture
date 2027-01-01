@@ -180,8 +180,8 @@ keeps every other entry. An alias therefore stays when the import has a factory 
 same id.
 
 A singleton and a service both have their factory in the one part for factories. An
-imported factory therefore replaces the factory of a singleton that is not built yet, and
-the id stays a singleton. An imported singleton binding makes a held service of the same id
+imported factory therefore replaces the factory of a singleton, and the id stays a
+singleton. An imported singleton binding makes a held service of the same id
 a singleton.
 
 The data holds no built object, and it does not tell which publishers ran. An object that
