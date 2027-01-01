@@ -270,8 +270,9 @@ the fences is `No stack trace.`
 
 The component provider declares the component's dependencies on other
 components, and the leaf providers for each concern. The provider of Log names no
-other component, and it registers no route, no command and no listener, so every
-list it returns is empty except the one naming `LogServiceProvider`.
+other component, because Support and Throwable have no provider. It registers no
+route, no command and no listener, so every list it returns is empty except the
+one naming `LogServiceProvider`.
 
 The service provider's map is ordered, and the order is in **Order** above. It
 reads from the most general binding to the most specific: the config contracts
@@ -301,10 +302,10 @@ caller passed them, and its text.
 A port whose ecosystem has a standard logging interface ships an adapter for it
 as well. Which further integrations ship is the port's own choice.
 
-Log reads the clock of Support and the trace code of Throwable, and it takes no
-dependency on any other component for these. Every component logs, so an adapter
-that reached one would invert the dependency, and a failure in that component
-would have nowhere to report itself.
+Apart from the Application component, the adapters that Valkyrja ships read two
+components only: the clock of Support and the trace code of Throwable. Every other
+component can log, so an adapter that reached one would invert the dependency. A
+failure in that component would then have nowhere to report itself.
 
 A service component that reaches a third party also ships a **log adapter**,
 which records what it would have done instead of doing it. That adapter resolves
