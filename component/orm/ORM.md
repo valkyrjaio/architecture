@@ -18,9 +18,9 @@ Orm reads and writes an application's own records in a relational store. It is a
 **service component** on the shape in [`LOG.md`](../log/LOG.md), with the adapters named
 for the stores they speak to.
 
-It is the largest component, and the one where a port has the most room to invent
-its own shape. The layers below are the shape, and they exist in this order
-because each one hides the one beneath it.
+It is the component where a port has the most room to invent its own shape. The
+layers below are the shape, and they exist in this order because each one hides
+the one beneath it.
 
 ---
 
