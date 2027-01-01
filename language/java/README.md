@@ -452,3 +452,76 @@ The command wins for these reasons:
 - The framework must publish a `-sources.jar`, so the build tool can read the source of
   each framework provider
 - Generates the cache data classes
+
+---
+
+## 9. Contracts
+
+### A contract is an `interface`
+
+A class lists each contract after `implements`. The compiler checks the class, and a missing method is a compile error.
+
+```java
+public interface NotifierContract {
+    int send(String message);
+
+    void close();
+}
+
+public class MailNotifier implements NotifierContract {
+    @Override
+    public int send(String message) {
+        return 1;
+    }
+
+    @Override
+    public void close() {}
+}
+```
+
+An interface is the contract, and an abstract class is not, because a class can implement many interfaces and can extend
+only one class. A record can also implement an interface, and it cannot extend a class.
+
+```java
+public class MailNotifier implements NotifierContract, AutoCloseable
+```
+
+### An abstract class shares an implementation
+
+A base implements the contract and holds the code that its subclasses share. The name of the base has no prefix, because
+its package has the `abstract_` segment.
+
+```java
+package app.notifier.abstract_;
+
+public abstract class Notifier implements NotifierContract {
+    public int sendAll(List<String> messages) {
+        return messages.stream().mapToInt(this::send).sum();
+    }
+}
+```
+
+### A default method adds to a contract
+
+An interface can hold a `default` method. A class that implements the contract inherits the method, and it can override it.
+So a contract can get a new method, and each class that implements the contract still compiles.
+
+```java
+public interface NotifierContract {
+    int send(String message);
+
+    default boolean isReady() {
+        return true;
+    }
+}
+```
+
+### A contract can have a type parameter
+
+```java
+public interface RepositoryContract<T> {
+    T find(String id);
+
+    void save(T entity);
+}
+```

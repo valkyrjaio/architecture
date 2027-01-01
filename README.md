@@ -171,7 +171,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | ------------------------------------------------------------- | ------------------------------------------- |
 | [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages and their guarantees    |
 | [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                      |
-| [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, per language mechanism  |
+| [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, and how languages vary |
 | [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts    |
 | [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming      |
 | [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration         |

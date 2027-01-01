@@ -716,3 +716,79 @@ string.Template → generate AppHttpRoutingData etc.
         ↓
 deploy with generated files
 ```
+
+---
+
+## 10. Contracts
+
+### A contract is an `ABC`
+
+Python has no `interface`. A contract is a class that extends `ABC`, and each method has `@abstractmethod`. Python checks a
+class when code constructs it, and a missing method raises `TypeError`.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class NotifierContract(ABC):
+    @abstractmethod
+    def send(self, message: str) -> int:
+        """Send a message, and return the number of receivers."""
+
+    @abstractmethod
+    def close(self) -> None:
+        """Close the connection."""
+
+
+class MailNotifier(NotifierContract):
+    def send(self, message: str) -> int:
+        return 1
+
+    def close(self) -> None:
+        pass
+
+
+class BadNotifier(NotifierContract):
+    pass
+
+
+BadNotifier()  # TypeError — the class does not implement close and send
+```
+
+Warning: Python does not do this check for an exception. Section 1 has the reason.
+
+Write `class NotifierContract(ABC)`, and not `class NotifierContract(metaclass=ABCMeta)`. The result is the same, and the
+first form reads as what it is.
+
+A class can extend many contracts, and it must implement the methods of each one:
+
+```python
+class MailNotifier(NotifierContract, ClosableContract): ...
+```
+
+### An abstract method can hold a body
+
+A subclass must still declare the method, and it can call the body with `super()`:
+
+```python
+class Notifier(NotifierContract, ABC):
+    @abstractmethod
+    def describe(self) -> dict[str, str]:
+        return {'kind': 'notifier'}
+
+
+class MailNotifier(Notifier):
+    def describe(self) -> dict[str, str]:
+        return super().describe() | {'transport': 'mail'}
+
+    def send(self, message: str) -> int:
+        return 1
+
+    def close(self) -> None:
+        pass
+```
+
+### Python does not check the types
+
+`@abstractmethod` checks that a method exists. It does not check the parameters or the return type. The type checker does
+that check before the code runs. An application that needs the check at run time can use a library such as `beartype`.
