@@ -96,8 +96,8 @@ class AppQueueRouteProvider implements QueueRouteProviderContract {
 ```
 
 Each list is a literal with no conditional logic, because the build tool reads
-the declaration rather than running it. Only a port that reads
-markers declares `getControllerClasses`.
+the declaration rather than running it. Only a port that reads markers
+declares `getControllerClasses`.
 
 ## Writing a handler
 

@@ -149,9 +149,9 @@ without constructing the others.
 
 ### Declare commands
 
-A command is a route. Declare commands in a **route provider** listed in the
-config, as a literal list, or, in a port that reads attributes, declare one on
-the controller method and list the controller classes to scan
+A command is a route. Declare commands in a **route provider** listed in the config, as a
+literal list. In a port that reads attributes, you can also declare one on the controller
+method, and list the controller classes to scan
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A command states its name, its description, its handler, and the arguments and

@@ -107,8 +107,8 @@ canon. Create the folder with:
   the throwables, the deployment models, and each place where the language needs its own
   answer.
 - **`PROVIDER_CONTRACTS.md`** — the provider contract interfaces with real code
-  examples (component/service/route/listener providers, data classes, and the handler markers in a
-  port that reads attributes).
+  examples (component/service/route/listener providers, data classes). A port that reads
+  attributes shows the handler markers too.
 - **`CONVENTIONS.md`** — the layout, the method names, the overridable steps, and the
   spelling of each segment.
 - **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port

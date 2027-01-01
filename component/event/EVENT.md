@@ -70,9 +70,9 @@ Every class a port builds, where it sits, and what it does.
 
 **The collection and the collector are separate.** The collection holds
 listeners and answers which apply to an event. The collector finds the ones that an
-attribute declares, and puts them in the collection. A port that reads attributes has both, because the cached
-run loads the collection without running a collector. A port that reads none has only the
-collection.
+attribute declares, and puts them in the collection. A port that reads attributes has
+both, because the cached run loads the collection without running a collector. A port that
+reads none has only the collection.
 
 **A listener's declaration is data.** `Data/Listener` says what to call for which
 event, and the dispatcher reads it. A port stores declarations rather than
@@ -187,8 +187,8 @@ port whose language has a standard interface for this uses the standard one.
 ### Register the listeners
 
 Declare a **listener provider** and list it in the application's config. The
-provider declares its listeners as a literal list, and a port that
-reads attributes may also list the classes to scan
+provider declares its listeners as a literal list. In a port that reads attributes, it can
+also list the classes to scan
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A listener may also be added to or removed from the collection at run time. The

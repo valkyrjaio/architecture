@@ -106,8 +106,7 @@ provider does not use.
 ### On a controller method, with a marker
 
 In a port that reads markers, an application can declare the route on a method, beside the
-code the route serves. The provider lists the class, and a collector reads
-each marker.
+code the route serves. The provider lists the class, and a collector reads each marker.
 
 ```text
 class UserRouteProvider implements HttpRouteProviderContract {
