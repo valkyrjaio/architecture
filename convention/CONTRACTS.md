@@ -37,13 +37,14 @@ Most languages check a contract by its name: a class states which contracts it i
   contract, and a container key cannot be a contract. A type guard tests for a member of the contract instead.
 - **Go has no abstract class.** A struct embeds another struct to share an implementation.
 
-|                | Contract                  | Checked by | A missing method fails | Shared implementation | Test at run time |
-| -------------- | ------------------------- | ---------- | ---------------------- | --------------------- | ---------------- |
-| **PHP**        | `interface`               | name       | when the class loads   | `abstract class`      | `instanceof`     |
-| **Java**       | `interface`               | name       | at compile time        | `abstract class`      | `instanceof`     |
-| **Go**         | `interface`               | shape      | at compile time        | embedded struct       | a type assertion |
-| **Python**     | `ABC` + `@abstractmethod` | name       | at construction        | `ABC`                 | `isinstance()`   |
-| **TypeScript** | `interface`               | shape      | at compile time        | `abstract class`      | a type guard     |
+|                | Contract                  | Checked by | A missing method fails                                        | Shared implementation | Test at run time | Reflection                                   |
+| -------------- | ------------------------- | ---------- | ------------------------------------------------------------- | --------------------- | ---------------- | -------------------------------------------- |
+| **PHP**        | `interface`               | name       | when the class loads                                          | `abstract class`      | `instanceof`     | `ReflectionClass`                            |
+| **Java**       | `interface`               | name       | at compile time                                               | `abstract class`      | `instanceof`     | `java.lang.reflect`                          |
+| **Kotlin**     | `interface`               | name       | at compile time                                               | `abstract class`      | `is`             | as in Java, because both run on the JVM      |
+| **Go**         | `interface`               | shape      | at compile time, where the code uses the type as the contract | embedded struct       | a type assertion | the `reflect` package, on a value            |
+| **Python**     | `ABC` + `@abstractmethod` | name       | at construction                                               | `ABC`                 | `isinstance()`   | `__mro__` and `inspect`                      |
+| **TypeScript** | `interface`               | shape      | at compile time                                               | `abstract class`      | a type guard     | none, because no contract exists at run time |
 
 A type can satisfy more than one contract in every language.
 
