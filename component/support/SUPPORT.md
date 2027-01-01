@@ -112,10 +112,9 @@ compared with a stored instant, so a component that reads one cannot tell whethe
 a stored expiry has passed. `freeze` takes the value to freeze at, so a test can
 place the clock at a boundary rather than only stopping it where it is.
 
-Each unit has its own clock, because the choice of the unit has consequences. Use whole
-seconds for a human-facing value, and milliseconds for anything that measures or
-orders.
-The millisecond is also the unit the Queue envelope uses
+Each unit has its own clock, because the choice of the unit has consequences. Use
+whole seconds for a human-facing value, and milliseconds for anything that measures
+or orders. The millisecond is also the unit the Queue envelope uses
 ([`QUEUE.md`](../queue/QUEUE.md)).
 
 A format helper renders a machine-readable instant from milliseconds, so two

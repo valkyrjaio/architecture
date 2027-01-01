@@ -24,7 +24,7 @@ there is no contract, no adapter and no config.
 A clock cuts off the digits that it does not hold, and never rounds to the
 nearest value. The second clock cuts off the fraction of a second.
 
-Each clock declares each of these operations.
+Each clock declares these operations.
 
 | Operation  | Does                                                         | Returns     |
 | ---------- | ------------------------------------------------------------ | ----------- |
