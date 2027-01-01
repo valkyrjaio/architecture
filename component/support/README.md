@@ -9,8 +9,7 @@ The Support component holds the clock. Reading the time through it rather than
 from the language is what makes a test over anything time-dependent possible: a
 test freezes the clock, runs the code, and gets the same answer every run.
 
-There are two clocks, one per unit, and a renderer that turns an instant
-into text.
+There is one clock per unit, and a renderer that turns an instant into text.
 
 Nothing resolves these from the container. A clock is a value a caller reads, so
 there is no contract, no adapter and no config.
@@ -25,7 +24,7 @@ there is no contract, no adapter and no config.
 A clock cuts off the digits that it does not hold, and never rounds to the
 nearest value. The second clock cuts off the fraction of a second.
 
-Each declares the same three operations.
+Each clock declares each of these operations.
 
 | Operation  | Does                                                         | Returns     |
 | ---------- | ------------------------------------------------------------ | ----------- |
