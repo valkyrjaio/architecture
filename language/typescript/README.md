@@ -42,9 +42,18 @@ export interface ThrowableContract extends Error {
     getTraceCode(): string
 }
 
+// The guard exists at run time, and the interface does not
+export namespace ThrowableContract {
+    export function instanceOf(value: unknown): value is ThrowableContract {
+        return value instanceof Error && 'getTraceCode' in value
+    }
+}
+
 // The bases
 export abstract class ValkyrjaRuntimeException extends Error implements ThrowableContract {
-    // …
+    getTraceCode(): string {
+        return ThrowableFactory.getTraceCode(this)
+    }
 }
 
 export abstract class ValkyrjaInvalidArgumentException extends Error implements ThrowableContract {
@@ -102,6 +111,8 @@ another. To find the failures of one component, test for its categoricals with
 - `abstract class` prevents instantiation at compile time
 - Every component ships each categorical even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
+- The suffix is `*Exception`, as in `HttpException` of NestJS. The built-in errors use
+  `*Error`. Valkyrja uses `*Exception`, so that the names match the other ports
 - A concrete exception sets `this.name` in its constructor. The native `Error`
   does not read the name of the class, so the exception otherwise reports `Error`
 - No typed throws on function signatures — TypeScript cannot express this
