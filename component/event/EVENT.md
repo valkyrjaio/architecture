@@ -79,9 +79,9 @@ event, and the dispatcher reads it. A port stores declarations rather than
 closures, so the build tool writes them into `Data/EventData` and a cached run
 reads them back.
 
-**Each event contract is optional.** An event implements
-`ArgumentsCapableEventContract` where it carries arguments its listeners take,
-and `DispatchCollectableEventContract` where the caller wants what the listeners
+**An event opts into a behavior through a contract, and each of these contracts is
+optional.** An event implements `ArgumentsCapableEventContract` where it carries
+arguments its listeners take, and `DispatchCollectableEventContract` where the caller wants what the listeners
 returned. An event that implements neither is a plain event.
 
 ### Order
@@ -240,9 +240,10 @@ it dispatches. The function is not memoized — each read runs it again. The rou
 collections in [`HTTP.md`](../http/HTTP.md) and the other protocols hold their routes the
 same way, for the same reason.
 
-Every operation addresses the collection by the listener or the event itself, and
-also by its id. So each read and write appears twice, once bare
-and once with an `ById` suffix.
+An operation has two forms when it asks after, replaces or removes listeners, or reads
+the listeners of an event. The bare form takes the listener or the event itself, and
+the form with a `ById` suffix takes its id. An add takes the listener, which holds its
+own ids.
 
 It answers whether a listener is registered, adds and removes one, reports every
 listener for an event, replaces the whole set for an event, and exports and
@@ -274,7 +275,7 @@ for this uses the standard one rather than declaring its own.
 
 A **listener provider** declares its listeners, the same way a service provider
 declares its bindings ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). It declares
-them in these ways, and a port supports each of them:
+them in these ways, and a port supports each way:
 
 - a literal list of listeners, which the build tool reads statically
 - a list of classes to scan, for a port whose language declares a listener on the
