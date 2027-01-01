@@ -283,7 +283,8 @@ adapter that stores the session under its id. The cache adapter is one. Leave
 ### Passing the id of a visitor to a stored session
 
 The cache adapter uses the id that it gets. Without one, it makes a random id, and
-the session starts empty. Give that id to the visitor, and pass it to the adapter on
+the session starts empty. An empty id counts as none, so the header in the example below
+can be absent. Give that id to the visitor, and pass it to the adapter on
 the next unit of work.
 
 Your application chooses how the id travels: in a cookie, in a request header, on a
