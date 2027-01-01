@@ -578,14 +578,14 @@ the vectors before the vectors are final.
    head commit changes.
 4. Wait until the checks of every pull request are green, every language passes the new
    cases, and the pull request with the rule has no open finding. Merge the rule.
-5. Mark the vector pull request ready. If it gets the label, add the label first. Merge it
-   when it has no open finding.
+5. Mark the vector pull request ready. To give it the label, add the label before you mark
+   it ready. Merge it when it has no open finding.
 6. Move the pin of each language pull request to the merged commit on Forseti's `master`.
    Mark the pull request ready. Merge it when it is green again and has no open finding.
 
-When the rule is merged already, leave out step 1 and the part of step 4 about the rule.
-The vector pull request can then get the label as soon as it opens. It still stays a draft
-until every language passes the new cases.
+When the rule is merged already, leave out step 1, and the parts of steps 2 and 4 about the
+label and the rule. The vector pull request can then get the label as soon as it opens. It
+still stays a draft until every language passes the new cases.
 
 The pin is the only link between the pull requests. No description names another pull
 request ([`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes)).
