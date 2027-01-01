@@ -232,12 +232,13 @@ session.destroy()
 session.clear()
 ```
 
-The visitor still holds the old identifier after `destroy`. To store a value in that
-session again, replace the identifier first. Start the session only when it is not active:
+You can store a value again after `destroy`. The session never stores it under the ended
+identifier, so you make no call for a new one. If your application carries the identifier,
+read the new one with `getId` after you store the value. Start the session first, but only
+when it is not active:
 
 ```text
 session.destroy()
-session.setGeneratedId()
 
 if (! session.isActive()) {
     session.start()
@@ -477,8 +478,8 @@ adapters share, extend that instead and implement `start`. The base holds the
 values, the forgery token and the operations over both, so an adapter supplies
 the carrier. Some adapters override one more operation:
 
-- An adapter that keeps the sessions of all visitors in one store overrides `setId`, as the
-  example does.
+- An adapter that keeps the sessions of all visitors in one store overrides `setId` and
+  `destroy`, as the example does.
 - An adapter whose identifier names its carrier, such as a cookie, overrides
   `setGeneratedId` to do nothing.
 
@@ -530,6 +531,9 @@ class MemcachedSession extends Session {
         super.destroy()
 
         this.client.delete(this.storeKey())
+
+        // A later write must not store a value under the ended id.
+        super.setId(this.generateId())
     }
 
     // ...remove and clear also write, but only when they removed a value

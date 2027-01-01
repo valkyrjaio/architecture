@@ -93,7 +93,8 @@ These operations change the stored entry:
   session can belong to a visitor, so the current values must never overwrite it.
 - **`setGeneratedId` must give the session an id from `generateId`, move the values
   to it and remove the old entry.**
-- **`destroy` must remove the entry.** The session keeps its id.
+- **`destroy` must remove the entry, and a later value must go under a new random id.**
+  The adapter replaces the ended id by itself, so an application makes no call for it.
 
 The adapter must take an optional lifetime. Without one, an entry stays until
 something removes it, so an application that uses random ids needs a lifetime.
@@ -213,6 +214,9 @@ opens the stored session of a visitor.
 
 Destroy rather than clear, so the identifier the visitor holds stops naming a
 session.
+
+A session must never store a value under an id that `destroy` ended. The adapter takes care
+of it. A cookie adapter keeps its id, because that id is the name of the cookie.
 
 After `destroy`, `isActive` must answer false only in an adapter that needs `start` before
 it can store a value again, such as the adapter over the session of a runtime. Every other
