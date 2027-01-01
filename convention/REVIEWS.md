@@ -35,8 +35,8 @@ not. Read the branch's commits for the reversal below:
   each way the call fails before you write the guard. A call reports a failure
   through a return value, through a warning, and through a throwable. A call can
   also do part of the work and report the count instead of a failure. One call
-  reports several failures, and each one takes a guard. This example writes the guards for the two
-  the return value reports:
+  reports several failures, and each one takes a guard. This example writes the
+  guards for the two the return value reports:
 
   ```php
   // fwrite returns false for a failed write, and a count below the length for
@@ -64,9 +64,8 @@ the push that carries it.
 **A pull request that carries the `claude-review` label is done when the review
 has reported and every finding has an answer**, and not when it opens. Wait for
 that review. The review runs after the other checks, and a busy organization can
-hold it for many minutes. A
-pull request left the moment it opens is a pull request whose findings nobody
-reads.
+hold it for many minutes. A pull request left the moment it opens is a pull
+request whose findings nobody reads.
 
 Warning: a finding can be wrong. **Verify each one against the code and the
 documentation before you act on it.** A reviewer that states a fact you can check
