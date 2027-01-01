@@ -9,7 +9,8 @@ port has each one, how to run it, and how to configure it.
 ## Run a tool
 
 Gradle builds the port, with the Kotlin DSL. It runs on the JVM, with the minimum Java version of the
-Java port. Each tool runs from `.github/ci/<tool>/`, as in the Java port.
+Java port. Each tool runs from `.github/ci/<tool>/`, as in the Java port. Gradle keeps the
+dependencies in its own cache, outside the repository, so `.gitignore` names no dependency directory.
 
 | Role                     | Tool                  | Notes                                                                  |
 | ------------------------ | --------------------- | ---------------------------------------------------------------------- |
