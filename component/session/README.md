@@ -487,7 +487,8 @@ the carrier. Some adapters override more operations:
 - An adapter that keeps the sessions of all visitors in one store overrides `setId` and
   `destroy`, as the example does.
 - An adapter whose identifier names its carrier, such as a cookie, overrides
-  `setGeneratedId` to do nothing.
+  `setGeneratedId` to do nothing. It adds its cookie to the
+  [response cookie collection](../http/README.md#set-a-cookie-without-the-response).
 
 ```text
 class MemcachedSession extends Session {

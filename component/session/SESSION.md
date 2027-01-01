@@ -127,10 +127,12 @@ The framework makes each random id, so an application never has to.
 [response cookie collection](../http/HTTP.md#the-response-cookie-collection) when the
 container holds one.** The adapter has no access to the response, and the collection puts
 the cookie there. The client then receives the cookie in every runtime, and the response
-cache stores no page that belongs to one visitor.
+cache refuses a response that carries it.
 
-The container holds no collection before the request handler runs. The adapter then sends
-the cookie through the runtime, where the runtime can send one.
+The adapter looks for the collection each time it writes the cookie, and not when it is
+built. The container holds no collection before the request handler runs. The adapter then
+sends the cookie through the runtime, where the runtime can send one. Both ways must send
+the same cookie, with the same path, domain and attributes.
 
 ### The forgery token
 
