@@ -344,8 +344,8 @@ Queue entries.
 
 A class's _kind_ is encoded three ways at once — its **name suffix**, the
 **segment** (namespace/package/directory) it lives in, and its **modifier** —
-and all three must agree, bidirectionally. The spec is machine-verified where
-the language has an architecture linter, and review enforces it elsewhere. For
+and all three must agree, bidirectionally. An
+architecture check in the gate of each port verifies the spec. For
 `Abstract`, `Enum`, and `Trait` the segment carries the meaning, so the name
 must not repeat it — an abstract `Stream` is `Abstract\Stream`, never
 `AbstractStream`. Each Layer-2 guide gives the per-language spelling. The full

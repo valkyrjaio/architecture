@@ -113,6 +113,7 @@ exact task names.
 | Formatting                 | Spotless (Google Java Format) | `spotlessApply` / `spotlessCheck` |
 | Architecture enforcement   | ArchUnit                      | `archunit`                        |
 | Static analysis            | ErrorProne + NullAway         | (compile-time)                    |
+| Limits on a method         | Checkstyle                    | `checkstyle`                      |
 | Static analysis + security | SpotBugs + FindSecBugs        | (bytecode)                        |
 | Automated migration        | OpenRewrite                   | (recipe-based)                    |
 | Testing + coverage         | JUnit 5 + JaCoCo              | `junit`                           |
@@ -139,7 +140,7 @@ checking them.
 
 **Every check green, all tests pass, coverage 100% (line and branch).**
 `./gradlew ci` runs the full gate: `spotlessCheck` → `archunit` → ErrorProne →
-SpotBugs → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
+`checkstyle` → SpotBugs → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
 
 ---
 

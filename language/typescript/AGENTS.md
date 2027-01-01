@@ -48,8 +48,8 @@ The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) ap
 
 TypeScript nuances:
 
-- **No architecture linter** (no ArchUnit/PHPArkitect equivalent) — the taxonomy
-  is enforced in **review**; keep it exact anyway.
+- **typescript-eslint rules enforce the taxonomy.** This project writes them,
+  because no ready linter checks these rules.
 - **No traits** — no `Trait/` segment; share behavior via an `Abstract/` base.
 - **Interfaces erase at runtime** — contracts cannot be binding keys, so use the
   string-constant keys (see Layout & naming). Name suffixes match `STRUCTURE.md`
@@ -87,13 +87,15 @@ Each tool runs from its own `.github/ci/<tool>/`; the root `package.json` expose
 script shortcuts (`cd .github/ci/<tool> && npm run …`). Check `package.json` for
 exact names.
 
-| Role            | Tool                                       | Command(s)                            |
-| --------------- | ------------------------------------------ | ------------------------------------- |
-| Type checking   | `tsc --noEmit`                             | `npm run typescript` / `build`        |
-| Static analysis | ESLint + typescript-eslint                 | `npm run eslint` / `eslint-check`     |
-| Formatting      | Prettier (Biome is the arch-preferred alt) | `npm run prettier` / `prettier-check` |
-| Dead code       | Knip                                       | (as configured)                       |
-| Testing         | Vitest                                     | `npm run vitest` / `vitest-coverage`  |
+| Role                     | Tool                                       | Command(s)                            |
+| ------------------------ | ------------------------------------------ | ------------------------------------- |
+| Type checking            | `tsc --noEmit`                             | `npm run typescript` / `build`        |
+| Static analysis          | ESLint + typescript-eslint                 | `npm run eslint` / `eslint-check`     |
+| Architecture enforcement | typescript-eslint rules                    | (as configured)                       |
+| Security analysis        | Semgrep                                    | (as configured)                       |
+| Formatting               | Prettier (Biome is the arch-preferred alt) | `npm run prettier` / `prettier-check` |
+| Dead code                | Knip                                       | (as configured)                       |
+| Testing                  | Vitest                                     | `npm run vitest` / `vitest-coverage`  |
 
 Prettier config: 4-space indent, single quotes, `printWidth: 120`, trailing
 commas `all`.
@@ -185,9 +187,6 @@ so a failed run still reports a signed statement.
   class than the generated data cache references.
 - **`sindri` (build tool)** uses the TypeScript compiler API to generate the
   cache data classes. Dev-only; the framework has zero AST/build deps.
-- **Architecture-enforcement & security are known toolchain gaps** in TS
-  (no strong ArchUnit/PHPArkitect equivalent, no dedicated taint scanner) —
-  enforce those rules in review. See [`CI_TOOLS.md`](../../convention/CI_TOOLS.md).
 - **Discriminate contracts with reusable type guards, not inline `in` checks.**
   TS has no `instanceof` for interface contracts, so runtime discrimination
   (request vs response vs route, etc.) is structural. Put the check in one place —

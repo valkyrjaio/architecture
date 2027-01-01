@@ -91,7 +91,8 @@ Go nuances:
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go) defines.
 - **Contracts by structure, not suffix-in-namespace** — interfaces live in
   `contract` packages and keep the `*Contract` name.
-- **No architecture linter** — enforce the taxonomy in review.
+- **An analyzer on `go/analysis` enforces the taxonomy.** This project writes it,
+  because no ready linter checks these rules.
 
 ---
 
@@ -113,14 +114,14 @@ Go nuances:
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
   walk the provider tree and generate the cache data struct of each major component; triggered via
   `go generate`. Dev-only; the framework has zero AST deps.
-- **CI (`golangci-lint` — one meta-linter for everything except architecture and
-  tests):** bundles staticcheck, `go vet`, errcheck, gosec (security), revive,
+- **CI (an analyzer on `go/analysis` for architecture, and `golangci-lint` for everything
+  else except tests):** bundles staticcheck, `go vet`, errcheck, gosec (security), revive,
   unused (dead code), gofmt/goimports (formatting).
 
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100%.** Run the full gate:
-`gofmt`/`goimports` (clean) → `golangci-lint run` → `go test -cover ./...`.
+`gofmt`/`goimports` (clean) → the analyzer on `go/analysis` → `golangci-lint run` → `go test -cover ./...`.
 
 ### Pinned tool modules: upgrade with `go get tool`, never `go get -u tool`
 
