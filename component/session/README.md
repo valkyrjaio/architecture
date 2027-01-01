@@ -225,7 +225,19 @@ stored entry. Another request that has the session open can store the entry agai
 sign-out destroys.
 
 The visitor still holds the old identifier after `destroy`. To store a value in that
-session again, call `setGeneratedId` and then `start`.
+session again, replace the identifier first. Start the session only when it is not active:
+
+```text
+session.destroy()
+session.setGeneratedId()
+
+if (! session.isActive()) {
+    session.start()
+}
+```
+
+Warning: never call `start` on a session that is active. A cookie, token or JWT adapter then
+reads the values of the request again, and the ended session comes back.
 
 ```text
 // A sign-out ends the session.
