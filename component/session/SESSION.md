@@ -74,7 +74,7 @@ adapter must follow these rules:
 
 - **It must use the id that it gets.**
 - **It must make a random id when it gets none**, from a source that nobody can
-  predict. A visitor who guesses an id reads the session of somebody else. An empty
+  predict, with at least 128 bits. A visitor who guesses an id reads the session of somebody else. An empty
   id counts as none.
 - **It must never fall back to a shared key**, because all visitors would then share
   one session.
