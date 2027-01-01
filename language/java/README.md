@@ -6,14 +6,14 @@
 
 ## Documents
 
-| Document                                         | Holds                                                                |
-| ------------------------------------------------ | -------------------------------------------------------------------- |
-| [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
-| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
-| [`CI_TOOLS.md`](CI_TOOLS.md)                     | the tools, the reason for each one, the settings and the gate        |
-| [`RELEASING.md`](RELEASING.md)                   | the Gradle plugin id, and where the build states each name           |
-| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
-| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
+| Document                                         | Holds                                                                       |
+| ------------------------------------------------ | --------------------------------------------------------------------------- |
+| [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments        |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage                      |
+| [`CI_TOOLS.md`](CI_TOOLS.md)                     | the tools, the reason for each one, the settings and the gate               |
+| [`RELEASING.md`](RELEASING.md)                   | the sources jar, the Gradle plugin id, and where the build states each name |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                                  |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                       |
 
 ---
 
