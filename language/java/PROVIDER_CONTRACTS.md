@@ -48,9 +48,9 @@ Cache is a cold-start optimization for environments where startup time is critic
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns lists of sub-provider **instances** by category. Build tool reads return values directly
-from AST — must be simple `List.of()` literals with no conditional logic. Each list element must be a `new X()`
-expression — Sindri reads `ObjectCreationExpr.type` to extract the provider class name.
+The aggregator of a component or of a subcomponent. Returns lists of sub-provider **instances** by category. Build
+tool reads return values directly from AST — must be simple `List.of()` literals with no conditional logic. Each list
+element must be a `new X()` expression — Sindri reads `ObjectCreationExpr.type` to extract the provider class name.
 
 ```java
 // package: io.valkyrja.application.provider.contract

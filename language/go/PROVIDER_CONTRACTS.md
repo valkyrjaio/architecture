@@ -55,8 +55,8 @@ less critical here than in other languages, but it is fully supported via `sindr
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns slices of sub-provider interface values. Build tool reads return values directly from
-AST — must be simple slice literals with no conditional logic.
+The aggregator of a component or of a subcomponent. Returns slices of sub-provider interface values. Build tool reads
+return values directly from AST — must be simple slice literals with no conditional logic.
 
 ```go
 // package: github.com/valkyrjaio/valkyrja-go/vN/application/provider/contract

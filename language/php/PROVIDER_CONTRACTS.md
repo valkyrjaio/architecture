@@ -47,9 +47,10 @@ runtime-correct path; the cache eliminates repeated traversal only.
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns arrays of sub-provider **instances** by category. Build tool reads return values directly
-from AST — must be simple array literals with no conditional logic. Each array element must be a `new X()` expression —
-Sindri reads `Expr\New_.class` (a `Name` node) to extract the provider class name.
+The aggregator of a component or of a subcomponent. Returns arrays of sub-provider **instances** by category. Build
+tool reads return values directly from AST — must be simple array literals with no conditional logic. Each array
+element must be a `new X()` expression — Sindri reads `Expr\New_.class` (a `Name` node) to extract the provider class
+name.
 
 ```php
 // package: Valkyrja\Application\Provider\Contract

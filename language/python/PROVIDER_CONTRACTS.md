@@ -74,10 +74,10 @@ objects.
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns lists of sub-provider **instances** by category. Build tool reads return values directly
-from AST — must be simple list literals with no conditional logic. The application config lists the component providers.
-Each list element must be a `X()` call expression — Sindri reads `Call.func` (a `Name` node) to extract the provider
-class name.
+The aggregator of a component or of a subcomponent. Returns lists of sub-provider **instances** by category. Build
+tool reads return values directly from AST — must be simple list literals with no conditional logic. The application
+config lists the component providers. Each list element must be a `X()` call expression — Sindri reads `Call.func` (a
+`Name` node) to extract the provider class name.
 
 ```python
 # package: valkyrja.application.provider.contract
