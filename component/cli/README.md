@@ -895,14 +895,13 @@ routes, and it does not rename the command itself. The shipped command keeps
 the name it declares. Declare a command under the new name as well, or the
 option routes to a command that does not exist.
 
-The listing commands take their names from a constant and are not
-renameable.
+The listing commands, `list` and `list:bash`, take their names from a constant and are
+not renameable.
 
 ## Service registration
 
-Each area below carries a provider of its own. The `Application`
-subcomponent has no service provider, because the Cli entry binds the
-application and its config.
+Each area below carries a provider of its own. The `Application` subcomponent has no
+service provider, because the Cli entry binds the application and its config.
 
 ### Interaction
 

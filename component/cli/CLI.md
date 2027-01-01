@@ -278,10 +278,10 @@ A **formatter** carries the style a message renders with. A **format** carries o
 attribute of a style. A message names the formatter it wants; it never writes an
 escape sequence itself.
 
-**The component ships a formatter for these kinds**: the error, the
-question, the success and the warning. It ships one more for a highlighted run
-of text. A kind that holds its own text and names no formatter writes that text
-unstyled. A kind that wraps another message keeps the wrapped message's style.
+**The component ships a formatter for these kinds**: the error, the question, the
+success and the warning. It ships one more for a highlighted run of text. A kind that
+holds its own text and names no formatter writes that text unstyled. A kind that wraps
+another message keeps the wrapped message's style.
 
 ---
 
@@ -374,7 +374,8 @@ Every other command prints one, and an application suppresses it globally if it
 wants to.
 
 **The help and version commands carry a configurable name**, as do the built-in
-options, so an application renames one it conflicts with. The listing commands take their names from a constant and are not renameable.
+options, so an application renames one it conflicts with. The listing commands, `list`
+and `list:bash`, take their names from a constant and are not renameable.
 
 ### Commands that read another protocol
 
