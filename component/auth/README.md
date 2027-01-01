@@ -330,6 +330,9 @@ after. So the session authenticator replaces the identifier of the session with 
 when a user signs in. The session keeps its values, and your application adds no call.
 A cookie session keeps its identifier, because that is the name of the cookie.
 
+A sign-in that you write without this authenticator replaces the identifier itself
+([Session](../session/README.md#replace-the-identifier-when-the-trust-level-changes)).
+
 An application that carries the identifier itself, as with the cache session, reads the
 new one with `getId` after `authenticate` returns, and gives it to the visitor
 ([Session](../session/README.md)).
