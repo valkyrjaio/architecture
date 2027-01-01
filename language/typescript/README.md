@@ -78,8 +78,8 @@ Each base extends `Error`. TypeScript has no distinct `RuntimeError` or
 Every throwable carries the root contract, so one test finds all of them. The
 compiler removes each interface, so a `catch` block cannot name the contract.
 `instanceof` cannot test for the contract either. **The contract must have one type
-guard, `ThrowableContract.instanceOf`.** The guard checks for `getTraceCode`, which
-the root declares. A caller throws every other value again:
+guard, `ThrowableContract.instanceOf`.** The guard checks that the value is an
+`Error` with `getTraceCode`, which the root declares. A caller throws every other value again:
 
 ```typescript
 try {
@@ -280,7 +280,7 @@ them and calls their methods directly at runtime:
 
 ```typescript
 // framework bootstrap — walk the tree, no cache, no string lookup
-// a type guard on getHttpProviders passes over a component with no HTTP routes
+// the guard beside the contract (PROVIDER_CONTRACTS.md) passes over a component with no HTTP routes
 if (HttpComponentProviderContract.instanceOf(component)) {
     for (const provider of component.getHttpProviders(app)) {
         for (const route of provider.getRoutes()) {
@@ -391,9 +391,9 @@ The port supports both, for routes and for listeners:
 - A listener provider declares listeners explicitly through `getListeners()`. It
   declares the listener classes to scan through `getListenerClasses()`.
 
-`sindri` reads the decorators of those classes statically. The runtime collector reads the decorators only when the application
-boots without the cache. That is the case in debug mode, and when the application
-binds no generated data.
+`sindri` reads the decorators of those classes statically. The runtime collector
+reads the decorators only when the application boots without the cache. That is the
+case in debug mode, and when the application binds no generated data.
 
 Explicit registration remains the portable form, because a port whose language
 has no decorator supports only that one. See

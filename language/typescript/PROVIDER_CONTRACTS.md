@@ -99,6 +99,13 @@ export interface ComponentProviderContract {
 
     getEventProviders(app: ApplicationContract): ListenerProviderContract[]
 }
+
+// The guard exists at run time, and the interface does not.
+export namespace ComponentProviderContract {
+    export function instanceOf(value: unknown): value is ComponentProviderContract {
+        return typeof value === 'object' && value !== null && 'getComponentProviders' in value
+    }
+}
 ```
 
 Each protocol has its own contract in its `Application/Provider/Contract` directory, under the same name. The protocol
@@ -108,23 +115,23 @@ Grpc and Queue contracts have the same shape as the HTTP contract:
 ```typescript
 // @valkyrjaio/valkyrja/Http/Application/Provider/Contract/ComponentProviderContract.ts
 import type {ApplicationContract} from '@valkyrjaio/valkyrja/Application/Kernel/Contract/ApplicationContract.ts'
-import type {ComponentProviderContract as ParentComponentProviderContract} from '@valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts'
+import {ComponentProviderContract as ParentComponentProviderContract} from '@valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts'
 import type {HttpRouteProviderContract} from '@valkyrjaio/valkyrja/Http/Routing/Provider/Contract/HttpRouteProviderContract.ts'
 
 export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
 
-// The guard exists at run time, and the interface does not.
 export namespace ComponentProviderContract {
-    export function instanceOf(value: object): value is ComponentProviderContract {
-        return 'getHttpProviders' in value
+    export function instanceOf(value: unknown): value is ComponentProviderContract {
+        return ParentComponentProviderContract.instanceOf(value) && 'getHttpProviders' in value
     }
 }
 ```
 
-**Each protocol contract must declare its own guard**, which tests for the getter of that protocol. The HTTP application
-calls the guard to find the components that serve HTTP routes.
+**Each protocol contract must declare its own guard**, which tests for the shared contract and then for the getter of
+that protocol. A test for the getter alone is too wide, because the application contract of the protocol declares a getter
+of the same name. The HTTP application calls the guard to find the components that serve HTTP routes.
 
 A component implements only the protocol contracts for which it returns routes. A component with no routes implements
 `ComponentProviderContract` alone.

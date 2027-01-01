@@ -1,6 +1,6 @@
-# Routing decorators — design rationale (TypeScript, and what it means for Python)
+# Route and listener decorators — design rationale (TypeScript, and what it means for Python)
 
-Why Valkyrja's TypeScript routing decorators look the way they do, which
+Why Valkyrja's TypeScript route and listener decorators look the way they do, which
 alternatives were tried and rejected, and which parts of this carry over to
 Python.
 
@@ -175,9 +175,11 @@ they keep the plain `::class` / `.class` form.
    the arrow an expression body, because the build tool does not unwrap a block
    body.
 2. Keep handlers on the route provider; keep `@Route` on the controller action.
-3. `getControllerClasses()` returns plain class references — it is a method body,
-   so it is already deferred and needs no thunk. A provider whose controllers
-   declare every route returns an empty list from `getRoutes()`. A provider can
+   Keep the handler of a listener on the listener provider in the same way.
+3. `getControllerClasses()` and `getListenerClasses()` return plain class references.
+   Each one is a method body, so it is already deferred and needs no thunk. A provider whose controllers
+   declare every route returns an empty list from `getRoutes()`, and a listener provider
+   does the same with `getListeners()`. A provider can
    also use both lists.
 4. Decorated source cannot run under `node --experimental-strip-types`. A
    decorator-capable loader (`tsx`, or `node --import` with an esbuild/swc hook),
@@ -196,7 +198,7 @@ they keep the plain `::class` / `.class` form.
    on the command method.
 8. The build tool reads a decorator from the source and never executes it. The
    routes from the decorators and the routes from `getRoutes()` merge into the same
-   generated data.
+   generated data. Listeners from the decorators and from `getListeners()` do too.
 
 ### The decorators
 

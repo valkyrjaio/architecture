@@ -21,7 +21,7 @@ reference; build from those.
   enums `Enum/*.ts`.
 - Every file starts with the license header. `tsconfig` is **strict** (target
   ES2023, NodeNext) with `noUncheckedIndexedAccess`, `noImplicitOverride`,
-  `exactOptionalPropertyTypes`. `lib` names `ESNext.Decorators`, which the routing
+  `exactOptionalPropertyTypes`. `lib` names `ESNext.Decorators`, which the
   decorators need. `experimentalDecorators` stays off.
 - **Style:** contracts are `interface` (never `type` aliases); shared behavior in
   an `abstract class` implementing the contract; concrete classes extend it.
@@ -235,8 +235,8 @@ so a failed run still reports a signed statement.
   Full rationale, rejected alternatives, and the
   Python implications: [`DECORATORS.md`](DECORATORS.md).
 
-- **A route decorator takes one options object.** Each key is the name of the
-  route's own field. An absent optional key leaves the field to its convenience
+- **A decorator that builds a route or a listener takes one options object.** Each
+  key is the name of a field of that route or listener. An absent optional key leaves the field to its convenience
   decorator, or to the default of the route. For example, a route with no request method
   answers HEAD and GET. A decorator that declares one field takes that value alone:
 
