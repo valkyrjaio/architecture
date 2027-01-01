@@ -347,8 +347,7 @@ that it reads in `getCacheKey`, which keeps the number of entries lower.
 
 **An entry has a lifetime of 1800 seconds by default.** An entry that is older has expired.
 The read half deletes it, and the request goes on as if the cache held nothing. An
-application that extends the middleware can set another lifetime. A port must name the
-method or the field for it in its Http README.
+application that extends the middleware can set another lifetime.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.

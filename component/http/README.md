@@ -1108,8 +1108,8 @@ These conditions hold for each override:
   deletes an entry that the method refuses, so a stricter override counts for the
   stored entries too. It also deletes an entry that it cannot read.
 - **An entry expires after 1800 seconds by default.** The read deletes an expired
-  entry and lets the request run. No config property changes the lifetime, but a
-  subclass can set another one.
+  entry and lets the request run. No config property changes the lifetime. A
+  subclass changes it through the method or the field that holds it.
 - **A replay has the `Age` header**, with the seconds since the cache stored the
   response.
 
