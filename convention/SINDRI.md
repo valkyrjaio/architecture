@@ -168,10 +168,10 @@ run reports every failure. The run then returns the general error of
 [`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
 wrote or skipped every class.
 
-**A failure before the first class stops the run.** A config file that
-the tool cannot find or parse is such a failure, and so is a provider cycle. The tool
-generates no class, writes the reason as an error, and returns the general error. For a cycle, the reason names each provider
-on the cycle.
+**A failure before the first class stops the run.** A config file that the tool cannot
+find or parse is such a failure, and so is a provider cycle. The tool generates no
+class, writes the reason as an error, and returns the general error. For a cycle, the
+reason names each provider on the cycle.
 
 ---
 
