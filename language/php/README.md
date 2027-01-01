@@ -1,6 +1,7 @@
 # PHP Port — Implementation Notes
 
-> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`
+> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
+> `SINDRI.md`
 
 The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
 component's own document before you act on a rule below.
@@ -15,7 +16,9 @@ component's own document before you act on a rule below.
 
 Every exception and throwable across every component must follow the convention:
 
-- Root → the interface `ThrowableContract`, with no framework prefix
+- Root → the interface `ThrowableContract`, with no framework prefix. Every throwable of the framework carries it, the
+  two bases included, so one `catch (ThrowableContract $e)` catches them all
+- Component contract → `<Component>Throwable` (e.g. `ContainerThrowable`), which extends `ThrowableContract`
 - Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`)
 - Component → `ComponentName*` (e.g. `ContainerRuntimeException`, `HttpRuntimeException`)
 - Shared subcomponent → `ParentComponentSubComponent*` (e.g. `HttpRoutingRuntimeException`,
@@ -113,7 +116,8 @@ by its contract.
 
 ### Static `make()` factory — an optional alternative
 
-The publisher constructs the service inline. A service class implements its contract and carries no registration code.
+The publisher constructs the service inline, and the framework uses this form everywhere. A service class implements its
+contract and carries no registration code.
 
 A service class may instead expose a static `make()` factory that the publisher delegates to:
 
@@ -188,18 +192,31 @@ A route handler takes the container and the **route**; only a listener takes a m
 
 A controller/action method takes the `#[Handler]` attribute, and a listener method takes the `#[Handler]` attribute of
 the Event component. Each attribute carries a reference to the handler method, not an inline closure, because the build
-tool reads the attribute and cannot carry a function body:
+tool reads the attribute and cannot carry a function body. PHP 8.4 also rejects a closure there at compile time, because
+an attribute argument has to be a constant expression. PHP 8.5 accepts a static closure, and the rule stays for the first
+reason:
 
 ```php
 #[Handler([UserController::class, 'showHandler'])]
 #[Parameter('id', regex: '[0-9]+')]
-public function show(int $id): ResponseContract {}
+public function show(string $id): ResponseContract {}
 ```
 
 ### The #[Parameter] attribute
 
 A controller/action method of a route with dynamic segments takes a `#[Parameter]` attribute that carries the parameter
-name and regex.
+name and regex. The attribute goes on the method, or on the method parameter that receives the value. The attribute does
+not repeat, so a route with two dynamic segments puts one on each method parameter:
+
+```php
+#[Handler([PostController::class, 'showHandler'])]
+public function show(
+    #[Parameter('user', regex: '[0-9]+')]
+    string $user,
+    #[Parameter('post', regex: '[0-9]+')]
+    string $post,
+): ResponseContract {}
+```
 
 ---
 
@@ -222,7 +239,7 @@ framework must hold no cache generation command.
 
 ## 6. Provider Contracts
 
-**Reference:** `DATA_CACHE.md`
+**Reference:** `PROVIDERS.md`, `DATA_CACHE.md`
 
 ### ComponentProviderContract and the protocol contracts
 
@@ -233,8 +250,8 @@ interface ComponentProviderContract
      * Get the component providers this component depends on.
      * The framework ensures all listed components are fully registered
      * before this component's providers are registered.
-     * Sindri reads this list during the dependency resolution pass (Step 1a), in
-     * the order it is declared, and reads a provider each time a list names it.
+     * Sindri reads this list when it walks the provider tree, in the order it
+     * is declared, and reads a provider each time a list names it.
      */
     public function getComponentProviders(ApplicationContract $app): array;
     public function getContainerProviders(ApplicationContract $app): array;
@@ -259,34 +276,37 @@ implements only the protocol contracts for which it returns routes.
 Example implementation:
 
 ```php
+use App\Provider\UserServiceProvider;
 use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
+use Valkyrja\Http\Application\Provider\HttpApplicationComponentProvider;
+use Valkyrja\Session\Provider\SessionComponentProvider;
 
-class HttpComponentProvider implements ComponentProviderContract
+class AppHttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
         return [
-            new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),       // HTTP depends on Event
+            new HttpApplicationComponentProvider(),  // the components that HTTP needs
+            new SessionComponentProvider(),          // the application uses Session
         ];
     }
 
     public function getContainerProviders(ApplicationContract $app): array
     {
         return [
-            new HttpServiceProvider(),
-            new HttpMiddlewareServiceProvider(),
+            new AppHttpServiceProvider(),
+            new UserServiceProvider(),
         ];
     }
 
     public function getEventProviders(ApplicationContract $app): array
     {
-        return [new HttpListenerProvider()];
+        return [new AppHttpListenerProvider()];
     }
 
     public function getHttpProviders(ApplicationContract $app): array
     {
-        return [new HttpRouteProvider()];
+        return [new AppHttpRouteProvider()];
     }
 }
 ```
@@ -333,20 +353,35 @@ interface ListenerProviderContract
 ### No valkyrja.yaml needed
 
 The application config class is the build tool entry point — it already lists all component providers. No separate yaml
-file required.
+file required. Each protocol that the application serves has its own config class:
 
 ```php
-// AppConfig — this IS the build tool entry point
-new AppConfig(
-    providers: [
-        new HttpComponentProvider(),
-        new ContainerComponentProvider(),
-        new EventComponentProvider(),
-        new CliComponentProvider(),
-        new App\Providers\AppProvider(),
-    ]
-)
+namespace App\Http;
+
+use App\Http\Provider\AppHttpComponentProvider;
+use Valkyrja\Http\Application\Data\HttpConfig;
+
+// The HTTP config — this IS the build tool entry point
+final class Config extends HttpConfig
+{
+    public function __construct()
+    {
+        parent::__construct(
+            namespace: 'App',
+            dir: __DIR__ . '/../../..',
+            dataPath: 'src/App/Http/Data',
+            dataNamespace: 'App\\Http\\Data',
+            providers: [
+                new AppHttpComponentProvider(),
+            ],
+        );
+    }
+}
 ```
+
+Sindri reads the class and does not run it. It reads `namespace`, `dir`, `dataPath`, `dataNamespace` and `providers` from
+the `parent::__construct()` call. So pass each one there by name, as a literal. `dir` can also join `__DIR__` to a
+literal.
 
 ### No component provider constants class
 
