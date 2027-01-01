@@ -681,7 +681,7 @@ UvicornApp.run(Config())
 `App` extends `valkyrja.http.application.entry.app.App`, and `UvicornApp` extends
 `valkyrja.http.application.entry.uvicorn.uvicorn_app.UvicornApp`. The boot steps are class methods, because a
 `@staticmethod` receives no class and an override of a step then never runs
-([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python)).
+([`AGENTS.md`](AGENTS.md#overridable-steps)).
 
 ### How the port differs from FastAPI
 

@@ -36,7 +36,7 @@ any port; build from those.
 - **Nullness:** JSpecify `@Nullable` marks each type that can be null. An
   unannotated type is non-null, and NullAway enforces it.
 - **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#java).
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
 - **Style:** mark each override `@Override`.
 - **Records:** the registration data of a component (`ContainerData`, `EventData`,
   `HttpRoutingData`) and the application configs are **records**. A compact
@@ -86,6 +86,32 @@ Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 - **A `with` method returns the type of its contract.** Java has no type for "the class of this object". A more specific
   contract declares the method again with its own type, because Java permits an override to return a subtype.
+
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+A static method in a subclass hides the static method of the base. A call inside
+the base class still runs the method of the base. So a step that an application
+replaces is never a static method. Mark each override `@Override`, because the
+compiler then rejects a static method that only hides.
+
+```java
+// Wrong — OrdersNotifier.getText() hides this method, and send() never calls it.
+protected static String getText(String message)
+```
+
+```java
+// Right — an instance method, so the call reaches the override.
+protected String getText(String message)
+```
+
+The steps of an entry point follow the same rule:
+
+```java
+// Right — run() is an instance method, so it reaches each step of OrdersApp.
+new OrdersApp().run(new Config());
+```
 
 ---
 
@@ -178,6 +204,15 @@ checking them.
 - **Checkstyle** has the limits on a method: `MethodLength` and `CyclomaticComplexity`.
 - **OpenRewrite** is the equivalent of Rector. It applies a recipe for an upgrade of the Java version or of a library.
 - **PIT** changes the class files, and not the source.
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**Checkstyle** allows 150 lines by default, and it counts the line of each brace.
+Set `max` to 27. Set `countEmpty` to `false`, which leaves out each blank line, each
+line comment and each block comment. Its `CyclomaticComplexity` allows 10 by
+default.
 
 ### CI gate (run before done)
 

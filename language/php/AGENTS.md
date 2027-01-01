@@ -117,6 +117,13 @@ PHPStan, and a test must fail when the two disagree.
   deletes a plain `@return static` without a description, because its `RemoveUselessReturnTagRector` rule reads it as
   redundant. It keeps `@return static<T>`.
 
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+A step is a `protected` method, or a static method that the class calls with `static::`.
+[Static methods](../../convention/EXTENSIBILITY.md#static-methods) says why `self::` is wrong, with an example.
+
 ---
 
 ## Structure taxonomy
@@ -180,6 +187,14 @@ root `composer.json` script shortcuts** — check that file first for exact name
 - **Psalm must infer 100% of the types.**
 - **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
 - **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**PHP CodeSniffer** allows 20 lines by default. Set `maxLinesLength` to 25. It
+reports complexity as a warning up to `absoluteComplexity`, and the gate hides
+warnings. Set `complexity` and `absoluteComplexity` to 10.
 
 ### CI gate (run before done)
 

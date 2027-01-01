@@ -118,6 +118,64 @@ exported method starts with a capital: `IsValidPath`, `GetParsedPath`, `WithPath
   its own type, because Go rejects the duplicate method. So a struct that embeds another struct declares each `With`
   method itself, and returns its own type as the contract. A caller then asserts the more specific contract.
 
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+Go has no inheritance. An outer struct embeds a base struct, and it can declare
+a method with the same name. The base never calls that method, because its
+receiver is always the base.
+
+So a base struct reaches its steps through a **steps contract**:
+
+- The steps contract is an interface that lists each step. Its name is
+  `<Struct>StepsContract`, and it lives in the `contract` package.
+- The base struct holds the steps contract in a field named `self`. The
+  constructor sets `self` to the base struct.
+- The base struct calls each step through `self`.
+- `SetSelf` replaces `self`. The constructor of the outer struct calls it.
+
+```go
+// Right — the base calls each step through self, so an override runs.
+type SlackNotifierStepsContract interface {
+	GetText(message string) string
+	Send(text string) error
+}
+
+func (n *SlackNotifier) Notify(message string) error {
+	return n.self.Send(n.self.GetText(message))
+}
+```
+
+```go
+// Right — the outer struct installs itself, and it replaces one step.
+type OrdersNotifier struct{ *SlackNotifier }
+
+func NewOrdersNotifier(webhookURL string) *OrdersNotifier {
+	notifier := &OrdersNotifier{NewSlackNotifier(webhookURL)}
+	notifier.SetSelf(notifier)
+
+	return notifier
+}
+
+func (n *OrdersNotifier) GetText(message string) string {
+	return "[orders] " + n.SlackNotifier.GetText(message)
+}
+```
+
+Warning: every step is exported. An outer struct in another package can declare
+an unexported method with the same name, and Go ignores it without an error.
+
+Warning: an outer struct that does not call `SetSelf` compiles, and its override
+never runs. Test each override through the public method that uses the step.
+
+Warning: call `SetSelf` in the constructor only. A later call is a data race
+when goroutines share the struct.
+
+Only a service and an entry point have a steps contract. A `with` method copies
+the struct, and the copy still holds the `self` of the original. An application
+replaces a data object with its own implementation of the contract.
+
 ---
 
 ## Structure taxonomy
@@ -135,7 +193,7 @@ Go nuances:
 - **No abstract classes, enums, or traits.** Enums are `const` blocks; shared
   behavior is struct embedding; there are no `abstract`/`enum`/`trait` segments.
 - **Overridable steps** use a steps contract, which
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go) defines.
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) defines.
 - **Contracts by structure, not suffix-in-namespace** — interfaces live in
   `contract` packages and keep the `*Contract` name.
 - **An analyzer on `go/analysis` enforces the taxonomy.** This project writes it,
@@ -177,6 +235,13 @@ Go nuances:
 The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
 that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set
+`ignore-comments`.
 
 ### CI gate (run before done)
 

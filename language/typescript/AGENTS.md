@@ -36,7 +36,7 @@ reference; build from those.
 - **Style:** contracts are `interface` (never `type` aliases); shared behavior in
   an `abstract class` implementing the contract; concrete classes extend it.
   Overridable steps follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#typescript).
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
   Binding keys are `static readonly` string constants (no `::class` equivalent);
   provider lists hold **constructed providers** (`ComponentProviderContract[]`),
   which `sindri` reads as construction expressions through the compiler API.
@@ -67,6 +67,24 @@ guard `ThrowableContract.instanceOf(error)`. The code shapes are in
   ```typescript
   withPath(path: string): this;
   ```
+
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+`protected` and `private` exist at compile time only. A step calls another step
+through `this`, in a static method too. A static method that the caller passes
+as a bare reference loses `this`, so pass a closure instead.
+
+```ts
+// Wrong — run() loses its class, and its first step throws a TypeError.
+process.nextTick(OrdersApp.run, config);
+```
+
+```ts
+// Right — the closure keeps the class.
+process.nextTick(() => OrdersApp.run(config));
+```
 
 ---
 
@@ -149,6 +167,14 @@ The baseline of `tsconfig.json`:
   }
 }
 ```
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**ESLint** counts the signature and the closing brace. Set `max` to 27, and
+set `skipBlankLines` and `skipComments`. A signature on several lines makes the
+check stricter. Set `complexity` to 10, because its default is 20.
 
 ### CI gate (run before done)
 

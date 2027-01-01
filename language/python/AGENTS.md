@@ -71,7 +71,7 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
   lambda alone does not prevent a circular import
   ([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
 - **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python).
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
 - Every file starts with the license header.
 
 ### Exceptions
@@ -102,6 +102,26 @@ an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path
   ```python
   def with_path(self, path: str) -> Self: ...
   ```
+
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+Python has no access modifier. One leading underscore means `protected`, by
+convention. Two leading underscores mean `private`. Python adds the name of the
+class to that method, so an override in a class with another name never runs.
+
+A static step is a `@classmethod`, because a `@staticmethod` receives no class.
+
+```python
+# Wrong — a subclass cannot replace this step.
+def __get_text(self, message: str) -> str: ...
+```
+
+```python
+# Right — self._get_text() reaches the override.
+def _get_text(self, message: str) -> str: ...
+```
 
 ---
 
@@ -198,6 +218,13 @@ max-statements = 25
 [tool.ruff.lint.mccabe]
 max-complexity = 10
 ```
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**Ruff** counts statements, not lines. Set `max-statements` to 25, and
+`max-complexity` to 10.
 
 ### CI gate (run before done)
 

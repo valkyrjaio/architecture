@@ -39,7 +39,7 @@ Kotlin idiom.
   `open class`, because an application can extend them and a data class is always
   closed.
 - **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
+  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md).
 - **No traits.** Share behavior via `abstract class`. Kotlin permits a body on a
   method of an interface, and a contract never has one
   ([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)).
@@ -88,6 +88,22 @@ Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
   cannot change. Use the `get` form for them.
 - **A `with` method returns the type of its contract.** Kotlin has no type for "the class of this object". A more specific
   contract declares the method again with its own type, because Kotlin permits an override to return a subtype.
+
+### Overridable steps
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.
+
+A Kotlin class and its methods are closed until each one says `open`. Write
+`open` on the class and on every step. A method marked `override` is the
+exception: it stays open until it says `final`. A companion object holds no
+overridable step.
+
+```kotlin
+// Right — the class and the step are both open.
+open class SlackNotifier : NotifierContract {
+    protected open fun getText(message: String): String = message
+}
+```
 
 ---
 
@@ -155,6 +171,13 @@ of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
 - **detekt finds dead private code only**, so no tool of the port finds unused public code.
 - **OpenRewrite and JUnit** are the tools of the Java port. OpenRewrite reads Kotlin source, and JUnit runs the compiled
   tests.
+
+### Limits on a method
+
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
+
+**detekt** allows more by default. Set `allowedLines` to 25, and
+`allowedComplexity` to 10.
 
 ### CI gate (run before done)
 
