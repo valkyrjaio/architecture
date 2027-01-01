@@ -57,8 +57,8 @@ reading ten keys calls `many` once rather than `get` ten times, and an adapter
 over a network turns that into one request.
 
 **`increment` and `decrement` are atomic.** A read, an addition and a write are
-three operations and two callers interleave between them, so a counter built that
-way loses increments. These two are the reason the component declares them at all.
+separate operations, and two callers interleave between them, so a counter built that
+way loses increments. That is the reason the component declares them at all.
 
 **`forever` is a separate operation, not a lifetime value.** A caller that means
 "no expiry" says so, rather than passing a number that happens to be large.
@@ -139,12 +139,12 @@ nothing. A tagger over an adapter that keeps nothing reports an empty set.
 
 ### Order
 
-| In                   | The order is                                        |
-| -------------------- | --------------------------------------------------- |
-| the adapters         | each integration, then the shared kinds, then null  |
-| the config contracts | the component's own, then one per adapter           |
-| the provider's map   | the configs, the component contract, the adapters   |
-| the throwables       | the contract, the two bases, then the concrete ones |
+| In                   | The order is                                       |
+| -------------------- | -------------------------------------------------- |
+| the adapters         | each integration, then the shared kinds, then null |
+| the config contracts | the component's own, then one per adapter          |
+| the provider's map   | the configs, the component contract, the adapters  |
+| the throwables       | the contract, the bases, then the concrete ones    |
 
 ---
 

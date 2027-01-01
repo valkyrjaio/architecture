@@ -230,7 +230,7 @@ class Config implements ConfigContract, CacheConfigContract, CacheRedisConfigCon
 | `cacheLogLogger` | which logger the records go to  | the default logger |
 | `cacheLogPrefix` | what every key is prefixed with | nothing            |
 
-These two properties carry the component's name as well as the adapter's.
+These properties carry the component's name as well as the adapter's.
 Several components log through this one adapter and would each declare a
 `logLogger`, so each one adds its own name. A contract that adds its name adds
 it to every property
