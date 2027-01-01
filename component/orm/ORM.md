@@ -72,8 +72,8 @@ extending a base, so the application owns the class.
 
 **The changed-only form is what makes an update cheap and safe.** Writing every
 property overwrites a column another process changed between the read and the
-write. The first `update` after a read writes only what this caller changed, so it
-does not.
+write. The first `update` after a read or a `create` writes only what this caller
+changed, so it does not.
 
 **A property that an earlier write changed stays in that form.** Every later `update`
 of the same record writes it again. A value that goes back to what it was before the
@@ -81,12 +81,10 @@ write therefore reaches the store. Such an `update` also overwrites a value that
 another process wrote to the property in between. Read the record again when another
 process can change it.
 
-**A `create` is the exception.** The port decides whether a later `update` writes the
-properties of that `create` again. Change a property before that `update`, because it
-can have nothing else to write.
-
-**After a `create`, a value that the application sets for the first time is a
-change.** So is the date that a soft deletion stamps.
+**A `create` changes no property.** The values that it stored, and an identifier that
+the store generated, are what a later write compares with, the same as after a read. A
+value that the application sets for the first time after the `create` is therefore a
+change. So is the date that a soft deletion stamps.
 
 The component also reads metadata about an entity:
 
