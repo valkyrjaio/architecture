@@ -192,9 +192,10 @@ checking them.
   of its own.
 - **The query, the form, the cookies and the uploaded files.** The value lists of
   [`HTTP.md`](../../component/http/HTTP.md) match the parameter map of the servlet API,
-  which also maps a name to all its values. The `Map` contract promises no order, and the
-  collection must keep the names in the order each name first appears. So use a
-  `LinkedHashMap`, and never `Map.of` or a `HashMap`.
+  which also maps a name to all its values. Do not build a collection from that map,
+  because it merges the query and the form. The `Map` contract promises no order, and
+  the collection must keep the names in the order each name first appears. So use a
+  `LinkedHashMap`, and never `Map.of`, `Map.copyOf` or a `HashMap`.
 - **Optional adapters.** Each runtime SDK is declared **`compileOnly`**: `jetty-server`,
   `jetty-ee10-servlet`, `netty-codec-http`, `tomcat-embed-core`, `grpc-api`, and the
   gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's

@@ -246,9 +246,13 @@ public static ResponseContract showHandler(ContainerContract c, RouteContract ro
 `@Route` declares the route. `@Handler` names the static method that the router calls.
 
 The **route is a parameter**, and it is also set on the container before the
-handler runs. The handler reads the route from its argument. Anything that runs later
-takes the route from the container, under `RouteContract.class`. The container alone
-holds `ServerRequestContract`, and it is never a handler parameter.
+handler runs. The handler reads the route from its argument. Later code that does not
+receive the route as an argument takes it from the container, under
+`RouteContract.class`. The container alone holds `ServerRequestContract`, and it is never
+a handler parameter.
+
+Warning: the last two stages also run when no route matched, and the container then
+throws. Call `has(RouteContract.class)` first.
 
 ---
 
