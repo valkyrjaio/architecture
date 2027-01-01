@@ -15,7 +15,7 @@ and the spelling then travels further than the rule.
 ## What the component owns
 
 Support holds what the framework needs from outside itself, behind something a
-test can control. Today that is **time**.
+test can control. It holds **time**.
 
 It is deliberately small, and it is **not a place to put things that do not fit
 elsewhere.** A support class earns its place by making something untestable
