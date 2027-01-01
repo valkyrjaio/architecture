@@ -201,17 +201,14 @@ the example and be correct.
 code example at all.** Every component contract, `component/<NAME>/<NAME>.md`, is
 one, and so is a `convention/` document whose subject is a contract the ports
 implement rather than a rule about how code is written — the lifecycle, the
-handlers, the binding keys, the generated data, the build tool, and the parity
-baseline.
-
-`PROVIDERS.md` is the one contract document that still carries per-language code
-blocks. It predates this rule, and stripping them is a change of its own rather
-than part of applying the rule, so it is a known exception until that happens.
+handlers, the providers, the binding keys, the generated data, the build tool, and
+the parity baseline.
 
 The reason is that an example has to pick one language. A reader then copies the
 syntax instead of satisfying the contract, and the port that reads it last
 inherits the first port's spelling as though it were the rule. The examples live
-in each port's own `README.md`, next to the code they describe.
+in each port's own `README.md`, next to the code they describe. The examples for the
+providers live in the documents of each port under `language/`.
 
 A `convention/` document whose subject **is** a code shape still carries examples,
 because the shape is the rule: the structure taxonomy, the comment rules, the

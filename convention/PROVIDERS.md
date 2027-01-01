@@ -4,6 +4,8 @@ Providers are the mechanism by which Valkyrja's framework and application code i
 container bindings, routes, CLI commands, and event listeners. This document covers the provider type hierarchy, the
 naming convention, and the contracts each provider type must satisfy.
 
+This document holds no code example. The examples live in the documents of each port under `language/`.
+
 ---
 
 ## Provider Type Hierarchy
@@ -39,31 +41,18 @@ references. The leaf providers are the ones that register things.
 The top-level aggregator. One per component. The shared contract declares the three operations that every component
 has.
 
-```php
-// PHP
-interface ComponentProviderContract
-{
-    public function getComponentProviders(ApplicationContract $app): array;
-    public function getContainerProviders(ApplicationContract $app): array;
-    public function getEventProviders(ApplicationContract $app): array;
-}
-```
+| Operation                 | Takes           | Returns                                                |
+| ------------------------- | --------------- | ------------------------------------------------------ |
+| `getComponentProviders()` | the application | the component providers that this component depends on |
+| `getContainerProviders()` | the application | the service providers of this component                |
+| `getEventProviders()`     | the application | the listener providers of this component               |
+
+Each list holds constructed providers, not references to their types.
 
 Each protocol has its own contract. The protocol contract extends the shared contract and adds one getter for the
-protocol's route providers. The protocol contract has the shared contract's name, so the port qualifies the shared one:
+protocol's route providers. The protocol contract has the shared contract's name, so the port qualifies the shared one.
 
-```php
-// PHP
-namespace Valkyrja\Http\Application\Provider\Contract;
-
-use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Application\Provider\Contract\ComponentProviderContract as ParentComponentProviderContract;
-
-interface ComponentProviderContract extends ParentComponentProviderContract
-{
-    public function getHttpProviders(ApplicationContract $app): array;
-}
-```
+The getter takes the application, as the shared operations do.
 
 | Contract                                                        | Adds                  |
 | --------------------------------------------------------------- | --------------------- |
@@ -82,165 +71,37 @@ lists from AST.
 listed components are fully registered before this component's providers are registered. This removes the burden of
 manually ordering providers in the app config.
 
-```php
-namespace Valkyrja\Http\Provider;
-
-use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
-
-class HttpComponentProvider implements ComponentProviderContract
-{
-    public function getComponentProviders(ApplicationContract $app): array
-    {
-        return [
-            new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),      // HTTP depends on Event
-        ];
-    }
-
-    public function getContainerProviders(ApplicationContract $app): array
-    {
-        return [
-            new HttpServiceProvider(),
-        ];
-    }
-
-    public function getEventProviders(ApplicationContract $app): array
-    {
-        return [
-            new HttpRoutingListenerProvider(),
-        ];
-    }
-
-    public function getHttpProviders(ApplicationContract $app): array
-    {
-        return [
-            new UserHttpRouteProvider(),
-        ];
-    }
-}
-```
-
-The example declares no `getCliProviders()`, because the component declares no CLI routes and does not implement Cli's
-`ComponentProviderContract`.
-
 **One ComponentProvider per component.** The application config lists only the ComponentProviders it directly uses —
-transitive dependencies are resolved automatically via `getComponentProviders()`:
-
-```php
-class AppConfig implements ConfigContract
-{
-    public function getProviders(): array
-    {
-        return [
-            new HttpComponentProvider(),   // Container and Event loaded automatically
-            new AppComponentProvider(),    // application-defined
-        ];
-    }
-}
-```
+transitive dependencies are resolved automatically via `getComponentProviders()`.
 
 ---
 
 ## ServiceProviderContract
 
 Registers container bindings. Returns a map of binding key to publisher method reference.
-
-```php
-// PHP
-interface ServiceProviderContract
-{
-    public function publishers(): array;
-}
-```
-
-```java
-// Java
-public interface ServiceProviderContract {
-    Map<Class<?>, Consumer<ContainerContract>> publishers();
-}
-```
-
-```go
-// Go
-type ServiceProviderContract interface {
-Publishers() map[string]func (ContainerContract)
-}
-```
-
-```python
-# Python
-class ServiceProviderContract(ABC):
-    @abstractmethod
-    def publishers(self) -> dict[str, Callable[[ContainerContract], None]]: ...
-```
-
-```typescript
-// TypeScript
-interface ServiceProviderContract {
-    publishers(): Record<string, (c: ContainerContract) => void>
-}
-```
+`publishers()` takes no argument. A publisher takes the container and returns nothing. It registers its service on the
+container itself.
 
 **The `publishers()` map** — keys are binding identifiers, values are method references on the same class. Sindri reads
 this from AST and writes each value into the generated `AppContainerData` in the same shape the provider declared it — a
 method reference, not a lambda. A port whose language has no compile-time type
 reference wraps that reference in a thunk in the generated file, for the import
-reason in [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md). The `provides()` method from
-earlier versions is removed — the publishers map is the sole source of truth for what a service provider registers.
+reason in [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md). The publishers map
+is the sole source of truth for what a service provider registers.
 
 > **Cache compatibility:** Bindings registered imperatively inside `getContainerProviders()` (e.g. calling
-> `$container->bindSingleton()` directly) are invisible to Sindri and will not appear in the generated cache. All bindings
+> `bindSingleton()` on the container directly) are invisible to Sindri and will not appear in the generated cache. All bindings
 > intended for cache-based deployments must be declared through service providers returned from `getContainerProviders()`.
 > See [`SINDRI.md`](SINDRI.md) for the full explanation.
 
 **The static `make()` factory** — an optional companion pattern for service classes. A publisher normally constructs the
 service inline, and the service class carries no registration code. A service class may instead define a static `make()`
-factory that receives the container and returns an instance. The publisher then delegates to it:
-
-```php
-class UserRepository implements UserRepositoryContract
-{
-    public static function make(ContainerContract $container, array $arguments = []): static
-    {
-        return new static($container->getSingleton(DatabaseContract::class));
-    }
-}
-
-// Publisher delegates to the class's own factory
-public static function publishUserRepository(ContainerContract $container): void
-{
-    $container->setSingleton(
-        UserRepositoryContract::class,
-        UserRepository::make($container)
-    );
-}
-```
+factory that receives the container and returns an instance of its own class. The publisher then
+delegates to it.
 
 This moves ownership of instantiation into the class. Use it when more than one caller must reuse the construction step.
 Otherwise construct the service in the publisher, which is the usual form. Neither form uses
 reflection or autowiring.
-
-```php
-class HttpServiceProvider implements ServiceProviderContract
-{
-    public function publishers(): array
-    {
-        return [
-            RouterContract::class     => [self::class, 'publishRouter'],
-            MatcherContract::class    => [self::class, 'publishMatcher'],
-            MiddlewareContract::class => [self::class, 'publishMiddleware'],
-        ];
-    }
-
-    public static function publishRouter(ContainerContract $c): void
-    {
-        $c->setSingleton(RouterContract::class, new Router($c->getSingleton(MatcherContract::class)));
-    }
-
-    // ... other publisher methods
-}
-```
 
 **The container wraps every registration, in every port.** A provider declares a method reference; the container wraps
 it so that resolution always invokes something callable and no resolution path needs a conditional. The generated cache
@@ -254,32 +115,14 @@ alike. See [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md).
 Registers HTTP routes, either explicitly via `getRoutes()` or via annotated controller classes via
 `getControllerClasses()`.
 
-```php
-// PHP
-interface HttpRouteProviderContract
-{
-    public function getControllerClasses(): array;  // a port whose language declares a route on the class
-    public function getRoutes(): array;
-}
-```
-
-```go
-// Go — no getControllerClasses(), annotations not supported
-type HttpRouteProviderContract interface {
-GetRoutes() []RouteContract
-}
-```
-
-```typescript
-// TypeScript — decorators are supported, so it declares getControllerClasses() too
-interface HttpRouteProviderContract {
-    getRoutes(): RouteContract[]
-}
-```
+| Operation                | Returns                                    | Declared by                                       |
+| ------------------------ | ------------------------------------------ | ------------------------------------------------- |
+| `getControllerClasses()` | the controller classes to scan for a route | a port whose language declares a route on a class |
+| `getRoutes()`            | the routes, each one with its handler      | every port                                        |
 
 **Handler method pointer convention** — route handlers must be static methods on the same provider class, or named by
 the handler attribute on an annotated controller ([`ATTRIBUTES.md`](ATTRIBUTES.md)). No inline closures or lambdas in
-route definitions.
+route definitions. [`HANDLERS.md`](HANDLERS.md) states what each handler takes and returns.
 
 **Why handlers live on the route, not in a separate list** — an alternative design would have the provider expose a
 separate `getHandlers()` method (or similar), leaving each route without a handler at definition time, and rely on the
@@ -293,48 +136,12 @@ router or collection to pair routes with handlers later. That approach is reject
    separate lists and trust that they stay in sync. The Route object is the natural owner of its handler data; the
    provider is the natural place to write that data in; there is no reason to introduce a third party to join them.
 
-```php
-class UserHttpRouteProvider implements HttpRouteProviderContract
-{
-    public function getControllerClasses(): array
-    {
-        return [UserController::class, OrderController::class];
-    }
-
-    public function getRoutes(): array
-    {
-        return [
-            HttpRoute::get('/users/{id}', [self::class, 'showUser']),
-            HttpRoute::post('/users',     [self::class, 'createUser']),
-        ];
-    }
-
-    public static function showUser(ContainerContract $c, RouteContract $route): ResponseContract
-    {
-        return $c->getSingleton(UserController::class)->show($route);
-    }
-
-    public static function createUser(ContainerContract $c, RouteContract $route): ResponseContract
-    {
-        return $c->getSingleton(UserController::class)->create($route);
-    }
-}
-```
-
 ---
 
 ## CliRouteProviderContract
 
 Identical structure to `HttpRouteProviderContract`. CLI commands instead of HTTP routes. Handler returns
 `OutputContract` instead of `ResponseContract`.
-
-```php
-interface CliRouteProviderContract
-{
-    public function getControllerClasses(): array;  // a port whose language declares a route on the class
-    public function getRoutes(): array;
-}
-```
 
 ---
 
@@ -343,43 +150,10 @@ interface CliRouteProviderContract
 Registers event listeners, either explicitly via `getListeners()` or via annotated listener classes via
 `getListenerClasses()`.
 
-```php
-// PHP
-interface ListenerProviderContract
-{
-    public function getListenerClasses(): array;  // a port whose language declares a route on the class
-    public function getListeners(): array;
-}
-```
-
-```go
-// Go — no getListenerClasses()
-type ListenerProviderContract interface {
-GetListeners() []ListenerContract
-}
-```
-
-```php
-class UserEventListenerProvider implements ListenerProviderContract
-{
-    public function getListenerClasses(): array
-    {
-        return [UserCreatedListener::class];
-    }
-
-    public function getListeners(): array
-    {
-        return [
-            Listener::on(UserCreatedEvent::class, [self::class, 'onUserCreated']),
-        ];
-    }
-
-    public static function onUserCreated(ContainerContract $c, array $args): mixed
-    {
-        return $c->getSingleton(UserCreatedListener::class)->handle($args['user_id']);
-    }
-}
-```
+| Operation              | Returns                                  | Declared by                                          |
+| ---------------------- | ---------------------------------------- | ---------------------------------------------------- |
+| `getListenerClasses()` | the listener classes to scan             | a port whose language declares a listener on a class |
+| `getListeners()`       | the listeners, each one with its handler | every port                                           |
 
 **Why handlers live on the listener, not in a separate list** — the same rationale applies here as for HTTP routes. A
 design where the provider holds a parallel `getHandlers()` list and the event dispatcher pairs listeners with handlers
@@ -558,8 +332,8 @@ All provider list methods must satisfy the build tool contract — simple litera
 
 ```
 ✅ Simple list/array literal
-✅ Class references (::class / .class / ClassName / string constants)
-✅ Method pointer references ([self::class, 'method'])
+✅ Class references, in the form that the language has
+✅ References to a named method
 ✅ Route/Listener constructor calls with literal arguments
 
 ❌ Conditional logic (if / switch / ternary)
@@ -594,13 +368,13 @@ HttpComponentProvider.getEventProviders()
   → [HttpRoutingListenerProvider]
 
 HttpServiceProvider.publishers()
-  → { RouterContract::class => [self::class, 'publishRouter'], ... }
+  → { RouterContract: publishRouter, ... }
 
 UserHttpRouteProvider.getRoutes()
-  → [HttpRoute::get('/users/{id}', [self::class, 'showUser']), ...]
+  → [a GET route on /users/{id} with the handler showUser, ...]
 
 UserHttpRouteProvider.getControllerClasses()   // where the language declares a route on the class
-  → [UserController::class, ...]
+  → [UserController, ...]
 ```
 
 A protocol application reads a protocol getter only from the component providers that implement that protocol's
