@@ -6,8 +6,9 @@
 have no interface that can require one.
 
 **No port calls a static method on a variable class, PHP included.** Where the framework
-holds a class in a variable, the application defines that class in the container, and the
-framework asks the container.
+creates an object from a class that it holds in a variable, the application defines that
+class in the container, and the framework asks the container. The categories below give
+the replacement for metadata and for a behavior.
 
 ```php
 // Wrong — the contract requires a static method, and the framework calls it on $class.
@@ -21,7 +22,7 @@ $entity = $class::fromValue($raw);
 
 ```php
 // Right — the application defined $class in a service provider.
-$entity = $container->getService($class, [$raw]);
+$entity = $container->getService($class, ['raw' => $raw]);
 ```
 
 A call that a class makes on itself is not a call on a variable class, so this document
@@ -46,8 +47,9 @@ not the state, so it belongs to another class. Three rules place it:
 - A **factory** takes construction, such as the conversion of a raw value.
 - A **support class** takes a calculation or a rendering.
 - An **enum** is exempt. Every language gives an enum static members of its own
-  (PHP `from`, `cases`), and a method on an enum case reads that case. A contract that
-  an enum implements declares instance methods only, and the caller calls them on a case.
+  (PHP `from`, `cases`), and a method on an enum case reads that case. The
+  contract of an enum or a struct declares instance methods only, and the caller calls
+  them on a case or a field.
 
 One static method stays on the data object: a named constructor that returns its
 own type. `Header::fromValue()` returns a `Header`, so `Header` keeps it. The

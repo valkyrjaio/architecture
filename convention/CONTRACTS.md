@@ -17,6 +17,8 @@ Contracts are never instantiated directly. They exist solely to define the shape
 implementation. Implementations satisfy the contract — the framework and application code depend on the contract, never
 the implementation.
 
+A contract declares no static method, in any port ([`STATIC_METHODS.md`](STATIC_METHODS.md#the-rules)).
+
 ---
 
 ## Language Mechanisms
