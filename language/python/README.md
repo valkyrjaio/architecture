@@ -32,29 +32,21 @@
 # Throwable branch
 class ValkyrjaThrowable(BaseException, ABC): pass
 
-
 class ComponentThrowable(ValkyrjaThrowable, ABC): pass  # always present
 
-
 class ComponentSpecificThrowable(ComponentThrowable): pass  # concrete
-
 
 # RuntimeException branch
 class ValkyrjaRuntimeException(RuntimeError, ABC): pass
 
-
 class ComponentRuntimeException(ValkyrjaRuntimeException, ABC): pass  # always present
 
-
 class ComponentSpecificException(ComponentRuntimeException): pass  # concrete
-
 
 # InvalidArgumentException branch — parity name, extends ValueError
 class ValkyrjaInvalidArgumentException(ValueError, ABC): pass
 
-
 class ComponentInvalidArgumentException(ValkyrjaInvalidArgumentException, ABC): pass
-
 
 class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentException): pass
 ```
@@ -77,7 +69,7 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
 
 Python requires string constants for container binding keys. Using class objects as keys forces the module to be
 imported at key definition time — the class object cannot exist without its module loading. String keys avoid that
-eager import entirely, independent of any lazy-import language feature (see §5).
+eager import entirely (see §5).
 
 ```python
 # container_service_id.py — required per component
@@ -96,7 +88,7 @@ container.bind(
 )
 
 repo = container.get(ContainerServiceId.USER_REPOSITORY)
-# UserRepository is only *used* when the lambda runs; without PEP 810 its top-level import still loads eagerly
+# UserRepository is only *used* when the lambda runs; its top-level import still loads eagerly
 ```
 
 ### FQN helper — for generating string constants
@@ -138,7 +130,6 @@ class ComponentProviderContract(ABC):
     @abstractmethod
     def get_event_providers(self, app: ApplicationContract) -> list[ListenerProviderContract]: ...
 
-
 # package valkyrja.http.application.provider.contract
 class ComponentProviderContract(application_contract.ComponentProviderContract):
     @abstractmethod
@@ -175,7 +166,6 @@ def publishers(self) -> dict:
     return {
         UserRepositoryClass: UserServiceProvider.publish_user_repository,
     }
-
 
 @staticmethod
 def publish_user_repository(container: ContainerContract) -> None:
@@ -242,23 +232,11 @@ container-only — it is never a handler parameter.
 
 ---
 
-## 5. Python Imports and Cold Start — an Open Problem (PEP 690 Withdrawn)
+## 5. Python Imports and Cold Start
 
 Eager imports are a well-known Python cold-start cost. FastAPI, Django, and Flask all pay it; large applications on AWS
-Lambda have reported multi-second cold starts. Python imports every referenced module at import time, and **no stable
-language feature changes this today.**
-
-### The lazy-import plan changed — PEP 690 was withdrawn
-
-An earlier draft of this port assumed **PEP 690 (implicit lazy imports)** would ship in Python 3.14 and make top-level
-imports lazy by default. **That did not happen.** PEP 690 was withdrawn and never merged; Python 3.14 does **not**
-lazy-load imports. Its successor, **PEP 810 (explicit lazy imports)** — an opt-in `lazy import ...` form — is still under
-discussion and unshipped as of this writing. Treat lazy imports as a **possible future optimization**, not something the
-port relies on.
-
-### Why the architecture still holds
-
-The container design does **not** depend on lazy imports for correctness — it only _benefits_ from them if they arrive:
+Lambda have reported multi-second cold starts. An import runs its module at once, and no contract relies on a lazy
+import. The container design holds two rules for correctness:
 
 - **String-constant binding keys** avoid importing the bound class at key-definition time. This is plain Python, true in
   every version: a string literal loads nothing, whereas a class-object key forces the import.
@@ -291,11 +269,10 @@ every key at dict-construction time to know where to store the value, and would 
 lookup. **String constants are the correct and final answer for binding keys** (same as Go and TypeScript);
 per-component constants files are required. Accepted and closed.
 
-What none of this removes today is the **top-level `import` of a provider's own dependencies**: once a provider module
-loads, its module-level imports load eagerly. A future PEP 810 could turn those into `lazy import` and defer them
-per-name — and the framework would need no change to benefit — but it works correctly without it.
+None of this removes the **top-level `import` of a provider's own dependencies**: once a provider module loads, its
+module-level imports load eagerly.
 
-### What the cache provides (independent of lazy imports)
+### What the cache provides
 
 ```
 Without cache — every boot:
@@ -309,14 +286,14 @@ With cache — every boot:
   ✓ Skip provider-tree traversal, annotation scanning, and route-index construction
 ```
 
-Cache removes the framework's own boot work. It does **not** eliminate Python's module-import cost — that remains the
-language's cold-start weakness until (and unless) explicit lazy imports ship.
+Cache removes the framework's own boot work. It does **not** eliminate Python's module-import cost — that is the
+language's cold-start weakness.
 
 ### The Multi-Language Escape Valve
 
 For Lambda-heavy workloads where cold start is the binding constraint, the **Go or TypeScript** port gives compiled /
 fast-start runtimes within the same framework ecosystem — same architecture, same patterns, different runtime. This is
-the recommended answer for cold-start-sensitive deployments, rather than a language feature that has not materialized.
+the recommended answer for cold-start-sensitive deployments.
 
 ---
 
@@ -423,7 +400,6 @@ The framework reads the metadata from each method during bootstrap (no cache pat
 
 ```python
 import inspect
-
 
 def scan_controller_for_handlers(controller_class: type) -> list[dict]:
     """
@@ -538,18 +514,3 @@ string.Template → generate AppHttpRoutingData etc.
         ↓
 deploy with generated files
 ```
-
----
-
-## Priority Order
-
-1. Container component
-2. String constants per component + `class_()` helper
-3. Throwable hierarchy — ABC abstract, three branches, ValueError root for InvalidArgument
-4. Closure-based bindings
-5. Provider contracts with proper type hints
-6. The handler on the route contract — get_handler / with_handler
-7. `@handler` and `@parameter` decorators
-8. Route and listener data classes
-9. CGI and ASGI entry points
-10. sindri Python implementation

@@ -9,24 +9,18 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 **Python 3.14+ required** for modern typing and language features.
 
-> **Cold-start note — the lazy-import plan changed.** PEP 690 (implicit lazy
-> imports) was **withdrawn** and never shipped; Python 3.14 does **not** lazy-load
-> imports by default. Its successor, **PEP 810 (explicit lazy imports)**, is still
-> under discussion and unshipped — treat lazy imports as a _possible future
-> optimization_, not a guarantee. The container design does **not** depend on it:
-> correctness rests on string-constant binding keys + lambda-wrapped values (see
-> Layout & naming), which avoid eager imports in any Python version. If explicit
-> lazy imports land, they would only further defer provider-module loading in the
-> generated cache. Until then, eager-import cold start is a known Python weakness —
-> the Go/TS ports are the escape valve for Lambda-heavy workloads.
+> **Cold-start note.** An import runs its module at once, and no contract relies
+> on a lazy import. Correctness rests on string-constant binding keys +
+> lambda-wrapped values (see Layout & naming), which avoid eager imports in any
+> Python version. Eager-import cold start is a known Python weakness — the Go/TS
+> ports are the escape valve for Lambda-heavy workloads.
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from the language's `template` repo
-  (`project-template-python`, in progress) — the source of truth for
-  repo/file/class structure (canonical rule: §3.9).
+- **New repos** are scaffolded from **`project-template-python`** — the source
+  of truth for repo/file/class structure (canonical rule: §3.9).
 - **Package root:** `valkyrja` (lowercase). Components map to snake_case
   subpackages (`valkyrja.container`, `valkyrja.http`, `valkyrja.event`,
   `valkyrja.cli`).
@@ -72,11 +66,11 @@ The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) ap
 
 Python nuances:
 
-- **No hard-keyword collisions**, but segment and identifier names can shadow the
-  stdlib and builtins — `enum` and `type` shadow the stdlib module / builtin (Go
-  hit the same `type` collision), and `type` / `id` are builtins to avoid as
-  identifiers. Safe only under absolute imports; keep aware. `class` is reserved →
-  use the `class_()` helper for class-reference strings.
+- **No hard-keyword collisions**, but segment and identifier names can shadow
+  the stdlib and builtins — `enum` and `type` shadow the stdlib module /
+  builtin, and `type` / `id` are builtins to avoid as identifiers. Safe only
+  under absolute imports; keep aware. `class` is reserved → use the `class_()`
+  helper for class-reference strings.
 - **`interface` → `ABC`**, **abstract class → `ABC` + `@abstractmethod`**, **enum
   → `enum.Enum`**. **No traits** — use mixins/multiple inheritance; no `trait`
   segment.
@@ -137,30 +131,28 @@ full gate: `ruff format` + `ruff check` → `mypy` → the check on `ast` → `i
 - **Source shipping is free.** Unlike Java (`-sources.jar`) and TypeScript (ship
   `.ts`), Python ships `.py` by default, so the cache-optional runtime always has
   source available for provider-tree traversal.
-- **Entry adapters / deployment** are the Python analog of Java's `entry/*`
-  (jetty/netty/tomcat): each `entry/*` wraps an **ASGI** server — **Uvicorn /
-  Hypercorn / Granian** (Rust-based) — as the worker deployment model. Python
-  additionally supports a **CGI / Lambda** mode (cache optional in dev, required in
-  prod). One app, two entry points: `valkyrja.worker.run(app)` (ASGI) and
-  `valkyrja.cgi.run(app)` (CGI). The GIL limits true thread parallelism — async
-  ASGI is the idiomatic concurrency model.
+- **Entry adapters / deployment:** each `entry/*` wraps an **ASGI** server —
+  **Uvicorn / Hypercorn / Granian** (Rust-based) — as the worker deployment
+  model. Python additionally supports a **CGI / Lambda** mode (cache optional in
+  dev, required in prod). One app, two entry points: `valkyrja.worker.run(app)`
+  (ASGI) and `valkyrja.cgi.run(app)` (CGI). The GIL limits true thread
+  parallelism — async ASGI is the idiomatic concurrency model.
 - **`sindri` (build tool)** resolves classes to source with `inspect.getfile()`,
   parses via stdlib `ast`, and emits the cache data class of each major component through
   `string.Template`. Dev-only; the framework has zero AST/build deps.
 - **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, matched with
-  `fullmatch`.** Decided ahead of the port so it is built right the first time.
-  Python's `re` **cannot** use the `(?<name>…)` named-group spelling Java and
-  TypeScript emit — it raises `error: unknown extension ?<i` (verified on CPython
-  3.9 and 3.14). Named groups must be written `(?P<name>…)`, so
-  `Regex.START_CAPTURE_GROUP_NAME` is `?P<`, not `?<`; the rest of the group
-  syntax (`(`, `(?:`, `)`, `)?`, `>`) is identical. Anchors are `^` / `$` with
-  **no** delimiters — `re.compile` takes a bare pattern, and PHP's `/^…$/` would be
-  read as literal slashes (PHP needs them because `preg_match` requires them; see
-  [`php/AGENTS.md`](../php/AGENTS.md)). `\/` is a valid escape for a literal
-  `/`, so `Regex.PATH` carries over unchanged. Match with **`re.fullmatch()`**, not
-  `re.match()`: `$` also matches just before a trailing newline, so `re.match` lets
-  `/users/42\n` satisfy a `^…$` route — `fullmatch` (or ending with `\Z`) closes
-  that. Read captured parameters with `m.group('name')` / `m.groupdict()`.
+  `fullmatch`.** Python's `re` **cannot** use the `(?<name>…)` named-group
+  spelling — it raises `error: unknown extension ?<i`. Named groups must be
+  written `(?P<name>…)`, so `Regex.START_CAPTURE_GROUP_NAME` is `?P<`, not `?<`;
+  the rest of the group syntax (`(`, `(?:`, `)`, `)?`, `>`) is identical.
+  Anchors are `^` / `$` with **no** delimiters — `re.compile` takes a bare
+  pattern, and PHP's `/^…$/` would be read as literal slashes (PHP needs them
+  because `preg_match` requires them; see [`php/AGENTS.md`](../php/AGENTS.md)).
+  `\/` is a valid escape for a literal `/`, so `Regex.PATH` carries over
+  unchanged. Match with **`re.fullmatch()`**, not `re.match()`: `$` also matches
+  just before a trailing newline, so `re.match` lets `/users/42\n` satisfy a
+  `^…$` route — `fullmatch` (or ending with `\Z`) closes that. Read captured
+  parameters with `m.group('name')` / `m.groupdict()`.
 
 ---
 
