@@ -762,25 +762,17 @@ uses.
 
 ### Current working branch
 
-New work goes to `master`, and the next year's `??.x` branch is cut from it. A
-`??.x` branch takes only bug fixes to existing code. A correction to an existing
-document counts as a bug fix.
+[`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md#the-target-branch) holds these rules with their reasons.
 
-Fix a bug on the lowest affected `??.x` branch that the port supports, and open one
-pull request for it. The cherry-pick workflow copies the merged fix to every higher
-supported branch and to `master`. A pick that conflicts opens a pull request of its
-own, and a person resolves it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
-
-Fix a bug on `master` when the port supports no affected `??.x` branch.
-[`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each
-port supports. A repository that is not a port, such as this one, uses the version
-lines that at least one port supports.
-
-The `.github` repository and the shared `ci-*` repositories are the exceptions,
-because the other repositories pin their stable releases, and a stable release is
-cut only from a `??.x` branch. The latest `??.x` branch of `.github` takes every
-change. A bug fix in a `ci-*` repository targets the lowest affected `??.x` branch
-that a repository still pins.
+- **New work goes to `master`.** A `??.x` branch takes only bug fixes to existing code. A correction to an existing
+  document counts as a bug fix.
+- **Fix a bug on the lowest affected `??.x` branch that the port supports**, and on `master` when the port supports none.
+  A repository that is not a port, such as this one, uses the version lines that at least one port supports. Open one
+  pull request for the bug. The cherry-pick workflow copies the merged fix to every higher supported branch and to
+  `master`.
+- **The `.github` repository is an exception.** Its latest `??.x` branch takes every change.
+- **The shared `ci-*` repositories are the other exception.** A bug fix there targets the lowest affected `??.x` branch
+  that a repository still pins.
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
@@ -800,8 +792,7 @@ they frequently do.
 
 `prefix/descriptive-name`, kebab-case. When an issue tracks the work, include it:
 `prefix/ISSUE-{number}-descriptive-name` (e.g. `fix/ISSUE-123-header-normalization`).
-The change type sets both the `prefix` and the PR's base branch. The `.github` and
-`ci-*` repositories take their base branch from the exception above:
+The `.github` and `ci-*` repositories take their base branch from the exceptions above:
 
 | Change type     | Target (base) branch                                              | Branch prefix  |
 | --------------- | ----------------------------------------------------------------- | -------------- |
@@ -814,90 +805,27 @@ The change type sets both the `prefix` and the PR's base branch. The `.github` a
 
 ### Contracts land first
 
-A component lands as two pull requests or more, and the contracts land first:
+[`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md#contracts-land-first) holds the whole rule, with an example of a stack.
 
-1. A **contracts pull request** adds the contracts for a component, or for one
-   sub-component, and nothing else.
-2. An **implementation pull request** stacks on that contracts pull request, and
-   it adds the classes that satisfy the contracts.
-
-A port that carries a whole component in one pull request is too large to
-review. A reviewer cannot read the full diff with care, so the review reports
-style and misses the design. A contracts pull request is small, and it decides
-the shape. A reviewer reads the contracts with no implementation in the diff,
-and reviews the design on its own. The same reviewer then reads each
-implementation against a contract that the project agreed already.
-
-**Split further, per sub-component, when a component is large.** Each
-sub-component then gets a contracts pull request and an implementation pull
-request. A contracts pull request bases on the target branch, unless it needs a
-contract that another contracts pull request adds. The stack for the Queue
-component reads:
-
-| Pull request                     | Branch                                       | Base                                         |
-| -------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| Message contracts                | `feature/queue-message-contracts`            | `master`                                     |
-| Message implementation           | `feature/queue-message`                      | `feature/queue-message-contracts`            |
-| Middleware and routing contracts | `feature/queue-middleware-routing-contracts` | `feature/queue-message-contracts`            |
-| Middleware implementation        | `feature/queue-middleware`                   | `feature/queue-middleware-routing-contracts` |
-| Routing implementation           | `feature/queue-routing`                      | `feature/queue-middleware-routing-contracts` |
-
-Warning: an implementation pull request bases on the contracts branch, not on
-the target branch. GitHub moves the base to the target branch when the contracts
-pull request merges.
-
-```bash
-# Right — the implementation pull request bases on the contracts branch.
-gh pr create --base feature/queue-message-contracts \
-  --title "[Queue] feat: Add the queue message implementation"
-```
-
-**What belongs in a contracts pull request.** The test is whether the file
-declares the shape that a caller programs against, or whether the file does the
-work:
-
-- **A contract** — the contracts pull request. The contract is what the pull
-  request is for.
-- **An enum** — the contracts pull request. The cases are shared vocabulary, and
-  an implementation depends on them.
-- **A constant holder** — the contracts pull request. A binding key names a
-  contract, so the key lands with the contract. See §4, _Binding-key constants_.
-- **A throwable contract** — the contracts pull request. A caller catches the
-  throwable contract, so the throwable contract is part of the shape.
-- **A concrete exception** — the implementation pull request that throws it. The
-  exception names a failure of one implementation.
-
-**One contracts pull request carries two sets of mutually dependent contracts.**
-Two sub-components can reference each other's contracts. The Queue middleware
-contracts take a routing `RouteContract`, and HTTP has the same shape. Neither
-set of contracts stands on its own, so one contracts pull request adds both. The
-two implementations still land as two pull requests.
-
-**A contracts pull request does not move coverage.** A contract declares no
-executable line, so a contracts pull request adds no test. The 100% rule in §3
-does not block a contracts pull request, and coverage does not drop.
-
-Warning: an enum case that holds a method is executable code. The same pull
-request adds the test for that method.
-
-**The rule governs a pull request that adds a contract.** A pull request that
-adds no contract is one pull request, as before. A new adapter behind an
-existing contract is one pull request, and a bug fix is one pull request.
+- **A component lands as two pull requests or more.** The contracts pull request lands first, and it adds nothing else.
+  An implementation pull request stacks on it, and its base is the contracts branch.
+- **Split a large component further**, with both pull requests for each sub-component. Two sets of contracts that
+  reference each other land in one contracts pull request.
+- **A contract, an enum, a constant holder and a throwable contract** belong in the contracts pull request. A concrete
+  exception belongs in the implementation pull request that throws it.
+- **A contracts pull request adds no test**, because a contract has no executable line. An enum case that holds a method
+  is the exception, and the same pull request adds its test.
+- **A pull request that adds no contract is one pull request**, such as a new adapter behind an existing contract or a
+  bug fix.
 
 ### Cross-language changes
 
-If a change affects more than one language port, make it in **every affected
-language in the same batch** — never a deferred follow-up. A bug fixed in
-one port that also exists in the others is fixed in those
-at the same time, code and tests together. Open one PR per language repo.
+If a change affects more than one language port, make it in **every affected language in the same batch**, code and tests
+together, and never as a deferred follow-up. Open one PR per language repo.
 
-**Warning: never cross-link the sibling PRs.** The cost of a cross-link is a
-wrong merge. GitHub expands a PR reference inline, next to the commits and the
-threads of the PR that holds it. A reader then reads a sibling's commit as a
-commit on this PR. The same reader reads a linked issue as closed while it is
-open. This project merged a PR early for that reason. Keep each PR standalone.
-Report the sibling list to the person who asked for the batch, and keep the list
-out of the Description.
+**Warning: never cross-link the sibling PRs**, because a reader then takes a commit or an issue of one PR for part of the
+other. Report the sibling list to the person who asked for the batch, and keep the list out of the Description.
+[`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md#cross-language-changes) has the detail.
 
 Full detail:
 [CONTRIBUTING.md](https://github.com/valkyrjaio/.github/blob/26.x/CONTRIBUTING.md).
@@ -974,11 +902,12 @@ Read these in order when starting or extending a port:
 17. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
 18. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
 19. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
-20. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-21. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-22. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
-23. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
-24. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
+20. [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md) — the target branch, the branch names, and how a change splits
+21. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
+22. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
+23. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
+24. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
+25. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
 
 Then the component the work touches:
 
