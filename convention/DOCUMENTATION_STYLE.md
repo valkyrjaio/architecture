@@ -58,7 +58,7 @@ It does not govern:
 11. **Write a full sentence. Do not splice clauses with an em dash.** Give a
     dash-joined afterthought its own sentence.
 
-Rules 1, 2, and 7 carry the most weight. This paragraph breaks all three:
+Rules 1, 2, and 7 carry the most weight. This paragraph breaks each of them:
 
 > Because the generated cache must mirror what reflection produces exactly, and
 > because a duplicate registration is considered to be the developer's error
@@ -269,7 +269,7 @@ says what the thing is, or what the other document holds. That document holds a
 shape, a list, or a procedure this document does not.
 
 The test is where the pointer sits, not whether one exists. A pointer stays only
-where the answer to both questions is yes:
+where the answer to each question is yes:
 
 1. Does the clause the pointer sits on say what the thing is, rather than why the
    claim holds? A clause that says why defends the claim, whatever words it uses:
