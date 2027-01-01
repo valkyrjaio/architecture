@@ -1,0 +1,22 @@
+# Testing in the Go port
+
+[`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md) holds the rules that
+every port shares: what coverage means, which shapes a test covers, and how the tests are
+organized. This document says how the Go port writes and runs its tests.
+
+---
+
+## The test tree
+
+- **A test lives beside its source**, in a file `*_test.go`, as the convention of Go is. The package
+  of the test is `<name>_test`, which sees the exported names only. A test that needs an unexported
+  name uses the package of the source instead.
+- **The doubles live in a `fixtures` package** that mirrors the source tree. Each one is named
+  `*Fixture`.
+
+## Coverage
+
+`go test` runs the tests, and `make coverage` fails below 100%.
+
+- **Every code branch has a test.** Go reports the coverage of statements, and not of branches.
+  Read the code for a branch without a test, because no report names it.

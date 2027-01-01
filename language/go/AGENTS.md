@@ -9,6 +9,15 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 
 ---
 
+## Read before you start
+
+| Before you                            | Read                                             |
+| ------------------------------------- | ------------------------------------------------ |
+| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+
+---
+
 ## Layout & naming
 
 - **New repos** are scaffolded from **`project-template-go`** — the source of
@@ -136,14 +145,11 @@ Go nuances:
 
 ## Tests
 
-- **Layout:** Go convention — `*_test.go` files co-located with source, in a
-  `package <name>_test` (external) or same-package (internal) test package.
-  Reusable doubles live in a `fixtures` package mirroring the source tree, named
-  with the `Fixture` suffix.
-- **Framework:** built-in `go test`.
-- **Coverage:** `go test -coverprofile` — **100% (statement and branch), never
-  dropping**; every code branch has a test. (Go reports statement coverage
-  natively; treat untested branches as gaps.)
+- **Location:** `*_test.go` beside the source. Go has no separate test root.
+- **Naming:** a double is named `*Fixture`, in a `fixtures` package that mirrors the source tree.
+- **Coverage: 100%, never dropping.** Every code branch has a test. Go reports statements only, so
+  a green gate does not show a branch without a test.
+- **Detail:** [`TESTING.md`](TESTING.md).
 
 ---
 

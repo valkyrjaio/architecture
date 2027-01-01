@@ -108,9 +108,12 @@ canon. Create the folder with:
 - **`PROVIDER_CONTRACTS.md`** — the provider contract interfaces with real code
   examples (component/service/route/listener providers, handler markers, data
   classes).
-- **`AGENTS.md`** — the Layer-2 agent guide. Follow the sibling structure exactly:
+- **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port
+  measures the coverage.
+- **`AGENTS.md`** — the Layer-2 agent guide. It holds a summary, and it names the
+  document to read for each task. Follow the sibling structure exactly:
   _Layout & naming_ → _Exceptions_ → _Structure taxonomy_ (segment spelling +
-  nuances) → _Tests_ (framework + PHPUnit→target mapping) → _Build & CI tools_
+  nuances) → _Tests_ (a summary of `TESTING.md`) → _Build & CI tools_
   (tool list, isolation, run commands) → _CI gate_ → _language-specific notes_.
 - **`PORT_PARITY.md`** — the baseline the port reaches, in `convention/`.
 
@@ -451,7 +454,7 @@ fixtures.
 
 **Phase 1 — architecture docs**
 
-- [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
+- [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,TESTING,AGENTS}.md`
 - [ ] Add the language to each table in `convention/` that compares the languages, and its names to `PACKAGE_NAMING.md`
 - [ ] Add the doc link to the language lists in `README.md` and `AGENTS.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement

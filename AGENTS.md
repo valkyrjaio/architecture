@@ -7,7 +7,7 @@ This is **Layer 1** of a three-layer guide:
 
 1. **This file** — cross-language rules that apply everywhere.
 2. **`language/<name>/AGENTS.md`** (in this repo, under `language/`) — the per-language
-   deltas: exact CI commands, package roots, tool lists, test mapping, and the
+   deltas: exact CI commands, package roots, tool lists, and the
    per-language spelling of the structure taxonomy ([`STRUCTURE.md`](convention/STRUCTURE.md)).
    → [`php`](language/php/AGENTS.md) · [`java`](language/java/AGENTS.md) · [`go`](language/go/AGENTS.md) ·
    [`python`](language/python/AGENTS.md) · [`typescript`](language/typescript/AGENTS.md) ·
@@ -518,11 +518,11 @@ siblings of the framework's own namespaces: PHP `Valkyrja\Tests\`, TypeScript
 namespace is a global identifier — without it, `io.valkyrja.fixtures.http.routing`
 reads exactly like a framework package.
 
-**Go is the only permitted deviation.** Go requires a test to live in the package
-it tests (`*_test.go` beside the source, in the same package or its `_test`
-sibling), so it has no separate test root; its reusable doubles still live in a
-`fixtures` package mirroring the source tree, with the `*Fixture` suffix. No other
-port may drop the test root.
+**Go is the only permitted deviation.** The convention of Go puts a test beside its
+source (`*_test.go`, in the same package or its `_test` sibling), and only a test
+there can use an unexported name. So Go has no separate test root. Its reusable
+doubles still live in a `fixtures` package mirroring the source tree, with the
+`*Fixture` suffix. No other port may drop the test root.
 
 One narrow carve-out applies to languages with package-private access: a test that
 genuinely needs it sits in the source package instead, and only that test. PHP has
@@ -536,8 +536,8 @@ file, for every file added or touched — and never drops** — see the Definiti
 done in §3, which also states that a green gate is not proof of coverage, and
 says how an unreachable line may be excluded. Per-code-shape recipes and
 coverage gotchas:
-[`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md). Exact directory paths, test
-framework, and the PHPUnit→target mapping live in your Layer-2 guide.
+[`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md). `language/<name>/TESTING.md`
+gives the directory paths, the test framework and the form of each PHPUnit call.
 
 ---
 
@@ -993,4 +993,5 @@ Then the port:
 
 - `language/{name}/AGENTS.md` — the Layer-2 agent guide for that language
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
-- `language/{name}/README.md` — port notes
+- `language/{name}/README.md` — port notes, and the index of the documents of that language
+- `language/{name}/TESTING.md` — the test tree, the recipes and the coverage
