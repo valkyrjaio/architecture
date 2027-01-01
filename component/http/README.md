@@ -434,6 +434,10 @@ A JSON request parses its body into a collection of its own, which
 `getParsedJson` returns. An entry point chooses which kind it builds, so an
 application that serves JSON builds the JSON kind.
 
+Warning: a JSON request throws `HttpRequestInvalidJsonBodyException` for a body that is not
+valid JSON, and for JSON that is not an object or an array. An entry point of your own that
+builds the request catches it, and answers with the status code 400.
+
 ### Headers, files and the uri
 
 A header is a `HeaderContract` with a parsed value, and `getHeaderLine` returns

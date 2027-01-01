@@ -411,6 +411,17 @@ order matters.
 value.** A JSON body is a tree, so parsed JSON keeps the nesting, and its `get`
 returns a nested collection for an object or an array.
 
+A JSON request parses its body when the media type of the `Content-Type` header is
+`application/json`, in any case and with any parameter. It throws
+`HttpRequestInvalidJsonBodyException` for a body that it cannot parse into a collection.
+It does not parse an empty body, or a body with another media type, such as
+`application/json-patch+json`.
+
+| Body                                              | Message                                       |
+| ------------------------------------------------- | --------------------------------------------- |
+| a text that is not valid JSON                     | `The body is not valid JSON`                  |
+| valid JSON that is not an object and not an array | `The JSON body must be an object or an array` |
+
 Each method answers for both kinds:
 
 | Method                    | A name with a list                                     | A name with one value                                         |
