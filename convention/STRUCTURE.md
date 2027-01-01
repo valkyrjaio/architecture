@@ -140,9 +140,10 @@ visibility in Java.
 In Go, the `New…` function takes the place of the constructor, and each other function
 that returns the type follows it. An embedded interface is the first line of the
 contract that extends it. A step of a service is a method of the steps contract, and it
-takes the place of a `protected` method ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#go)).
-Each other exported method is `public`, a step of an entry point too, and each
-unexported method is `private`.
+takes the place of a `protected` method ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#go)). A
+step of an entry point is `public`
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)). Each other exported method is
+`public` too, and each unexported method is `private`.
 
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
 sets the order of the properties of a config.
