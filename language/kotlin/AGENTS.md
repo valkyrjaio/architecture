@@ -6,7 +6,7 @@ canonical first: [`AGENTS.md`](../../AGENTS.md). This file records the Kotlin
 build from those, adapting to
 Kotlin idiom.
 
-> **`project-template-kotlin`** mirrors
+> **`project-template-kotlin`** must mirror
 > [`project-template-java`](https://github.com/valkyrjaio/project-template-java)
 > very closely — same layout, packages, and provider contracts — swapping in
 > Kotlin idiom only where it clearly wins (`data class`, `object`,
