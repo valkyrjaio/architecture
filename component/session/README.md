@@ -234,8 +234,9 @@ session.clear()
 
 You can store a value again after `destroy`. The session then uses a new identifier by
 itself, so you make no call for one. A cookie session keeps its identifier, because that is
-the name of the cookie. A session that stores nothing under its identifier keeps it too. If your application carries the identifier, read the new one with
-`getId` after you store the value. Start the session first, but only when it is not active:
+the name of the cookie. A session that stores nothing under its identifier keeps it too. If
+your application carries the identifier, read the new one with `getId` after you store the
+value. Start the session first, but only when it is not active:
 
 ```text
 session.destroy()
