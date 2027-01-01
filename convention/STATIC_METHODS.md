@@ -184,8 +184,9 @@ TypeContract type = container.getService(cast.getType(), Map.of(VALUE, raw));
 PHP pattern:
 
 ```php
-$table = MyEntity::getTable();
-$key   = MyEntity::getPrimaryKey();
+// $class holds a class name.
+$table = $class::getTable();
+$key   = $class::getPrimaryKey();
 ```
 
 These return read-only metadata that describes the type — table names, primary
