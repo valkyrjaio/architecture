@@ -961,16 +961,33 @@ to one visitor out of the cache. Each rule is one protected method:
   neither is one whose `Cache-Control` holds `no-store`, `no-cache` or
   `private`.
 
-Warning: a site where every visitor has a cookie caches almost nothing. Override
-`isCacheableRequest` there, and name the cookie that changes the page:
+A request with a `Range` or an `If-None-Match` header gets the whole stored
+answer, which is a valid answer to both.
+
+Warning: a site where every visitor has a cookie caches almost nothing, and so
+does a site that sends `Vary` with every answer. Override the rules there. Name
+the cookie that changes the page, and add each header that `Vary` names to the
+key:
 
 ```text
 class AppCacheResponseMiddleware extends CacheResponseMiddleware {
+
+    getCacheKey(request) {
+        return super.getCacheKey(request)
+            + request.getHeaders().getHeaderLine("Accept-Language")
+    }
 
     isCacheableRequest(request) {
         return request.getMethod() == GET
             && !request.getHeaders().has("Authorization")
             && !request.getCookieParams().has("session")
+    }
+
+    isCacheableResponse(response) {
+        // The key holds Accept-Language, the one header that Vary names here.
+        headers = response.getHeaders().withoutHeader("Vary")
+
+        return super.isCacheableResponse(response.withHeaders(headers))
     }
 }
 ```

@@ -296,8 +296,10 @@ and the write half does not store its answer.
   the application again, so it treats `no-cache` as `no-store`.
 - **A 206 or a 304 is never stored**, because it answers the `Range` or the
   `If-None-Match` of one request.
+- **A request with `Range` or `If-None-Match` gets the whole stored answer**,
+  because a full 200 is a valid answer to both.
 - **An answer with `Vary` is never stored**, because the key holds no request
-  header.
+  header. An application that stores one adds the header to the key.
 
 Two rules hold for each override. An answer that the cache replayed is never
 stored again: the read half adds the `Age` header, and the write half skips an
