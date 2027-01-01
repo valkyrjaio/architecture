@@ -36,6 +36,68 @@ with its reason. A rule gets a test vector where
 [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) allows one. A port spells the
 code its own way only where a document leaves the spelling to it.
 
+## Start here
+
+[`AGENTS.md`](AGENTS.md) is the operating guide. It holds the golden rules for every
+change, and it gives most other rules in a short form. The documents below have the full
+rules, the reasons and the examples.
+
+### Read before you start
+
+Find your work in the table, and read the documents of that row first:
+
+| Before you                            | Read                                                                                               |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| look around for the first time        | [Principles], [Ports], [Port parity], [Lifecycle]                                                  |
+| start or extend a port                | [the reading order](#the-reading-order-for-a-port)                                                 |
+| add a language                        | [Adding a language], [Package naming], [CI tools]                                                  |
+| add a repository                      | [Repository shape], [Repository naming], [Package naming], [Copyright header]                      |
+| add a component or a protocol         | [Adding a component], [Component config], [Providers], [Contracts first], the component's document |
+| change a component                    | the component's document, and [Upgrade guides] for a breaking change                               |
+| add a class, a contract or a method   | [Structure], [Contracts], [Method naming], [Extensibility], [Static methods]                       |
+| add an exception                      | [Throwables]                                                                                       |
+| add a provider, a binding or a config | [Providers], [Container bindings], [Component config]                                              |
+| add a handler or an attribute         | [Handlers], [Attributes]                                                                           |
+| add a middleware, a stage or an entry | [Lifecycle], [Entry points]                                                                        |
+| change the build tool or the cache    | [Sindri], [Data cache]                                                                             |
+| write a test, or close a coverage gap | [Testing], [Test vectors], [Vector harness]                                                        |
+| write a document or a comment         | [Documentation style], [Comments]                                                                  |
+| write a shell script                  | [Shell scripts]                                                                                    |
+| add or change a CI tool               | [CI tools]                                                                                         |
+| add or change a workflow              | [Workflow rules]                                                                                   |
+| commit, or open a pull request        | [Pull requests], [Commits], [Descriptions]                                                         |
+| push a change, or answer a review     | [Reviews]                                                                                          |
+| choose a version, or cut a release    | [Versioning], [Version support], [Branch promotion]                                                |
+
+[Components](#components) lists the document of each component. Then open the guide of the
+language, `language/<name>/AGENTS.md`, which has the same kind of table.
+
+### The reading order for a port
+
+When you start or extend a port, read these in order. [Conventions](#conventions) says what
+each one covers:
+
+1. [Principles]
+2. [Ports]
+3. [Port parity]
+4. [Lifecycle]
+5. [Structure]
+6. [Throwables]
+7. [Container bindings]
+8. [Providers]
+9. [Handlers]
+10. [Data cache]
+11. [Component config]
+12. [Sindri]
+13. [Method naming]
+14. [Attributes]
+15. [Extensibility]
+16. [Testing]
+17. [Test vectors]
+18. [Vector harness]
+
+Then read the document of the component, and the guide of the language.
+
 ## How it is organized
 
 | Directory     | Holds                                                   |
@@ -81,14 +143,6 @@ definition every later port inherits. Take these steps in order:
 1. Change the contract.
 2. Change the template, when the sections move.
 3. Open one pull request per port, in one batch.
-
-## Start here
-
-- [`AGENTS.md`](AGENTS.md) — the operating guide, and the golden rules
-- [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order
-  and what each one guarantees
-- [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port
-  reaches, and what parity means
 
 ## The ports
 
@@ -170,16 +224,16 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 
 | Document                                                      | Covers                                                       |
 | ------------------------------------------------------------- | ------------------------------------------------------------ |
-| [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages and their guarantees                     |
+| [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages, their order and their guarantees        |
 | [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                                       |
 | [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, and how languages vary                   |
 | [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts                     |
 | [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming                       |
 | [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration                          |
-| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys, per language                                   |
+| [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys and closures, per language                      |
 | [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split                            |
 | [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                                   |
-| [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, and its output                                     |
+| [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, the build tool, and its output                     |
 | [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises                                |
 | [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits                      |
 | [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name                     |
@@ -190,7 +244,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                                   |
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes                            |
 | [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors                            |
-| [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches                              |
+| [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches, and what parity means       |
 | [`PRINCIPLES.md`](convention/PRINCIPLES.md)                   | what holds in every language, and why                        |
 | [`PORTS.md`](convention/PORTS.md)                             | the list of the ports, and how they differ                   |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                                           |
@@ -229,3 +283,44 @@ holds them in full:
   claim. Open the file and read the code the sentence describes.
 
 [valkyrja url]: https://valkyrja.io
+[Adding a component]: convention/ADDING_A_MODULE.md
+[Adding a language]: convention/ADDING_NEW_LANGUAGE.md
+[Attributes]: convention/ATTRIBUTES.md
+[Branch promotion]: convention/BRANCH_PROMOTION.md
+[CI tools]: convention/CI_TOOLS.md
+[Comments]: convention/COMMENTS.md
+[Commits]: convention/COMMIT_CONVENTION.md
+[Component config]: convention/COMPONENT_CONFIG.md
+[Container bindings]: convention/CONTAINER_BINDINGS.md
+[Contracts]: convention/CONTRACTS.md
+[Contracts first]: convention/PULL_REQUESTS.md#contracts-land-first
+[Copyright header]: https://github.com/valkyrjaio/.github/blob/26.x/COPYRIGHT_HEADER.md
+[Data cache]: convention/DATA_CACHE.md
+[Descriptions]: convention/PR_DESCRIPTION.md
+[Documentation style]: convention/DOCUMENTATION_STYLE.md
+[Entry points]: component/application/APPLICATION.md#entry-points
+[Extensibility]: convention/EXTENSIBILITY.md
+[Handlers]: convention/HANDLERS.md
+[Lifecycle]: convention/LIFECYCLE.md
+[Method naming]: convention/METHOD_NAMING.md
+[Package naming]: convention/PACKAGE_NAMING.md
+[Port parity]: convention/PORT_PARITY.md
+[Ports]: convention/PORTS.md
+[Principles]: convention/PRINCIPLES.md
+[Providers]: convention/PROVIDERS.md
+[Pull requests]: convention/PULL_REQUESTS.md
+[Repository naming]: https://github.com/valkyrjaio/.github/blob/26.x/REPOSITORY_NAMING.md
+[Repository shape]: convention/ADDING_NEW_LANGUAGE.md#3-phase-2--the-template-repo-project-template-lang
+[Reviews]: convention/REVIEWS.md
+[Shell scripts]: convention/SHELL_SCRIPTS.md
+[Sindri]: convention/SINDRI.md
+[Static methods]: convention/STATIC_METHODS.md
+[Structure]: convention/STRUCTURE.md
+[Test vectors]: convention/TEST_VECTORS.md
+[Testing]: convention/TESTING_METHODOLOGY.md
+[Throwables]: convention/THROWABLES.md
+[Upgrade guides]: convention/UPGRADE_GUIDES.md
+[Vector harness]: convention/TEST_VECTOR_HARNESS.md
+[Version support]: convention/VERSION_SUPPORT.md
+[Versioning]: convention/VERSIONING.md
+[Workflow rules]: https://github.com/valkyrjaio/.github/blob/26.x/AGENTS.md
