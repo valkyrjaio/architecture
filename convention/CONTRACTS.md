@@ -37,20 +37,21 @@ Most languages check a contract by its name: a class states which contracts it i
   contract, and a container key cannot be a contract. A type guard tests for a member of the contract instead.
 - **Go has no abstract class.** A struct embeds another struct to share an implementation.
 
-|                | Contract                  | Checked by | A missing method fails                                        | Shared implementation | Test at run time | Reflection                                   |
-| -------------- | ------------------------- | ---------- | ------------------------------------------------------------- | --------------------- | ---------------- | -------------------------------------------- |
-| **PHP**        | `interface`               | name       | when the class loads                                          | `abstract class`      | `instanceof`     | `ReflectionClass`                            |
-| **Java**       | `interface`               | name       | at compile time                                               | `abstract class`      | `instanceof`     | `java.lang.reflect`                          |
-| **Kotlin**     | `interface`               | name       | at compile time                                               | `abstract class`      | `is`             | as in Java, because both run on the JVM      |
-| **Go**         | `interface`               | shape      | at compile time, where the code uses the type as the contract | embedded struct       | a type assertion | the `reflect` package, on a value            |
-| **Python**     | `ABC` + `@abstractmethod` | name       | at construction                                               | `ABC`                 | `isinstance()`   | `__mro__` and `inspect`                      |
-| **TypeScript** | `interface`               | shape      | at compile time                                               | `abstract class`      | a type guard     | none, because no contract exists at run time |
+|                | Contract                  | Checked by | A missing method fails                                        | Shared implementation | Test at run time | Reflection                                                  |
+| -------------- | ------------------------- | ---------- | ------------------------------------------------------------- | --------------------- | ---------------- | ----------------------------------------------------------- |
+| **PHP**        | `interface`               | name       | when the class loads                                          | `abstract class`      | `instanceof`     | `ReflectionClass`                                           |
+| **Java**       | `interface`               | name       | at compile time                                               | `abstract class`      | `instanceof`     | `java.lang.reflect`                                         |
+| **Kotlin**     | `interface`               | name       | at compile time                                               | `abstract class`      | `is`             | as in Java, because both run on the JVM                     |
+| **Go**         | `interface`               | shape      | at compile time, where the code uses the type as the contract | embedded struct       | a type assertion | the `reflect` package, with no lookup of a type by its name |
+| **Python**     | `ABC` + `@abstractmethod` | name       | at construction, except in an exception class                 | `ABC`                 | `isinstance()`   | `__mro__` and `inspect`                                     |
+| **TypeScript** | `interface`               | shape      | at compile time                                               | `abstract class`      | a type guard     | none, because no contract exists at run time                |
 
 A type can satisfy more than one contract in every language.
 
 The section "Contracts" of each language document has the form and an example: [PHP](../language/php/README.md),
 [Java](../language/java/README.md), [Go](../language/go/README.md), [Python](../language/python/README.md) and
-[TypeScript](../language/typescript/README.md).
+[TypeScript](../language/typescript/README.md). A contract of Kotlin has the form of Java, and
+[the Kotlin guide](../language/kotlin/AGENTS.md) states the differences.
 
 ---
 
