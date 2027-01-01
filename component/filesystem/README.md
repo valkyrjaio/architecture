@@ -509,29 +509,27 @@ class SftpFilesystem implements FilesystemContract {
     construct(client: SftpClient, config: FilesystemSftpConfigContract) { }
 
     exists(path) {
-        return this.client.has(this.rooted(path))
-    }
-
-    read(path) {
-        return this.client.get(this.rooted(path))
-    }
-
-    write(path, contents) {
-        if (this.exists(path)) {
-            return false
-        }
-
-        return this.put(path, contents)
+        return this.named(path) != "" && this.client.hasFile(this.rooted(path))
     }
 
     put(path, contents) {
+        if (this.named(path) == "") {
+            return false
+        }
+
+        // The client makes each missing directory, and returns whether the file went
         return this.client.send(this.rooted(path), contents)
     }
 
     // ...one method per operation
 
     rooted(path) {
-        return this.config.sftpRoot + "/" + path
+        return this.config.sftpRoot + "/" + this.named(path)
+    }
+
+    // The path with no slash at its start, and empty for the root
+    named(path) {
+        return path.trimStart("/")
     }
 }
 ```
