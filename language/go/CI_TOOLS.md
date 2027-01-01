@@ -14,6 +14,11 @@ port has each one, how to run it, and how to configure it.
   tree, and it generates the cache data struct of each major component. The command is
   `go tool sindri generate`, and an application runs it through `go generate`. The tool is for
   development only, and the framework has no AST dependency.
+- **Each tool module is isolated.** The lint tools share `.github/ci/lint/`, and the analyzer of the
+  architecture has `.github/ci/architecture/`. Each module has a committed `go.sum`, and a `tool` directive
+  pins each tool. The module cache of Go is global, so Go installs nothing in the repository and
+  `.gitignore` names no directory of a tool.
+- **A `Makefile` at the root holds the tasks**, because Go has no scripts block.
 
 ## Why these tools
 
@@ -31,6 +36,15 @@ port has each one, how to run it, and how to configure it.
 
 The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
 that it disables. So a new linter of an upgrade runs at once.
+
+**Disable a lint rule that rejects a name of the framework, and never rename.** The names are the same in every
+port. So the configuration disables these rules of `revive`:
+
+- `get-return`, because an accessor keeps its `Get` prefix
+- `exported`, because `contract.ContainerContract` repeats the name of its package
+
+Warning: list a formatter, such as `gofmt`, in the `formatters` section. `golangci-lint` reports an error for a
+formatter under `linters`.
 
 ## Limits on a method
 

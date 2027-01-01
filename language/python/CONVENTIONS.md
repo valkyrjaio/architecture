@@ -24,7 +24,7 @@ Scaffold each new repository from it.
 The `valkyrja` root is an _implicit namespace package_ (PEP 420). **No repository has an
 `__init__.py` at `src/valkyrja/`**, so the framework, the template and each `ci-*` package add to one
 shared `valkyrja` namespace. The `Valkyrja\` namespace of PHP spreads over several repositories in
-the same way.
+the same way. Check that the built wheel resolves the namespace.
 
 A sub-package such as `valkyrja/container/` is a regular package with an `__init__.py`. `src/sindri/`
 and `src/app/` are regular packages too, because neither one is a part of the `valkyrja` namespace.

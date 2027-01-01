@@ -16,6 +16,7 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
 | change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
+| release the module, or start a major version | [`RELEASING.md`](RELEASING.md)                   |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---

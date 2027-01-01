@@ -13,6 +13,8 @@ Scaffold each new repository from it.
 
 - **The module path is `github.com/valkyrjaio/valkyrja-go/vN`**, where `vN` is the current year major
   ([`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md)).
+- **No `src/` directory.** Each component package sits at the root of the repository, because an import path then
+  holds no `src` segment.
 - **A component is a lowercase package** (`container`, `http`, `cli`, `event`, `application`). Its
   `contract` sub-package holds the interfaces, and its `data` sub-package holds the data structs.
 - **A provider is an exported struct** whose methods implement the provider contract. The bootstrap
