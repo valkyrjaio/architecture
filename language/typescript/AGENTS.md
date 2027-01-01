@@ -91,7 +91,7 @@ exact names.
 | ------------------------ | ------------------------------------------ | ------------------------------------- |
 | Type checking            | `tsc --noEmit`                             | `npm run typescript` / `build`        |
 | Static analysis          | ESLint + typescript-eslint                 | `npm run eslint` / `eslint-check`     |
-| Architecture enforcement | typescript-eslint rules                    | (as configured)                       |
+| Architecture enforcement | typescript-eslint rules                    | `npm run eslint` / `eslint-check`     |
 | Security analysis        | Semgrep                                    | (as configured)                       |
 | Formatting               | Prettier (Biome is the arch-preferred alt) | `npm run prettier` / `prettier-check` |
 | Dead code                | Knip                                       | (as configured)                       |
@@ -105,8 +105,9 @@ commas `all`.
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
 full gate, not a subset:
 
-`npm run typescript` → `npm run eslint` (then `eslint-check`) → `npm run prettier`
-(then `prettier-check`) → `npm run vitest-coverage`.
+`npm run typescript` → `npm run eslint` (then `eslint-check`), which also runs the
+taxonomy rules → `npm run prettier` (then `prettier-check`) → Semgrep → Knip →
+`npm run vitest-coverage`.
 
 ### A package publishes by hand until its trusted publisher is configured
 

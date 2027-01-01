@@ -3,8 +3,11 @@
 CI toolchain for all five Valkyrja language ports. Tools are grouped by role so equivalents across languages are easy to
 identify.
 
-**Every port has a check in its gate for each role**, except automated migration. A role with no ready tool takes a check
-that this project writes.
+**The gate of each port below has a check for each role**, except automated migration. A role with no ready tool takes a
+check that this project writes.
+
+**A dead-code check reads the tests too, and a whitelist names the public API that only an application calls.** Without
+both, the check reports the public API of a framework as unused.
 
 ---
 
@@ -72,22 +75,22 @@ and the linter setting for each one.
 | Rector          | Automated migration        | PHP version upgrades, deprecation removal, automated refactoring |
 | PHPUnit         | Testing                    | Standard PHP test runner                                         |
 
-PHPStan and Psalm overlap but complement — PHPStan is
-stronger on type inference, Psalm is stronger on security taint analysis.
+PHPStan and Psalm overlap but complement — PHPStan is stronger on type inference, Psalm is stronger on security taint
+analysis.
 
 ---
 
 ## Java
 
-| Tool                          | Role                       | Notes                                                                                                                                                                                       |
-| ----------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ArchUnit                      | Architecture enforcement   | Enforces package dependencies, layer rules, naming conventions as JUnit tests                                                                                                               |
-| ErrorProne + NullAway         | Static analysis            | Google's compiler plugin — 400+ bug patterns caught at compile time. NullAway adds null safety. It also reports dead private code: `UnusedMethod`, `UnusedVariable` and `UnusedNestedClass` |
-| Checkstyle                    | Static analysis            | The limits on a method: `MethodLength` and `CyclomaticComplexity`                                                                                                                           |
-| SpotBugs + FindSecBugs        | Static analysis + security | Bytecode analysis post-compilation. FindSecBugs adds OWASP/CWE security checks                                                                                                              |
-| Spotless (Google Java Format) | Formatting                 | Enforces Google Java Format via Gradle/Maven plugin                                                                                                                                         |
-| OpenRewrite                   | Automated migration        | Java version upgrades, framework migrations, automated refactoring. Rector equivalent                                                                                                       |
-| JUnit 5                       | Testing                    | Standard Java test runner                                                                                                                                                                   |
+| Tool                          | Role                       | Notes                                                                                                                                                                                                                                           |
+| ----------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ArchUnit                      | Architecture enforcement   | Enforces package dependencies, layer rules, naming conventions as JUnit tests                                                                                                                                                                   |
+| ErrorProne + NullAway         | Static analysis            | Google's compiler plugin — 400+ bug patterns caught at compile time. NullAway adds null safety. It also reports dead private code: `UnusedMethod`, `UnusedVariable` and `UnusedNestedClass`. Each is a warning by default, so set it to `ERROR` |
+| Checkstyle                    | Static analysis            | The limits on a method: `MethodLength` and `CyclomaticComplexity`                                                                                                                                                                               |
+| SpotBugs + FindSecBugs        | Static analysis + security | Bytecode analysis post-compilation. FindSecBugs adds OWASP/CWE security checks                                                                                                                                                                  |
+| Spotless (Google Java Format) | Formatting                 | Enforces Google Java Format via Gradle/Maven plugin                                                                                                                                                                                             |
+| OpenRewrite                   | Automated migration        | Java version upgrades, framework migrations, automated refactoring. Rector equivalent                                                                                                                                                           |
+| JUnit 5                       | Testing                    | Standard Java test runner                                                                                                                                                                                                                       |
 
 **ErrorProne vs SpotBugs:** <br>ErrorProne runs during compilation (catches errors before bytecode exists). SpotBugs
 runs on compiled bytecode (finds different patterns, particularly concurrency and null dereference). The overlap is
@@ -102,7 +105,7 @@ upgrades, dependency updates, and automated refactoring with a recipe-based syst
 
 | Tool              | Role                                       | Notes                                                                                                                                |
 | ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `go/analysis`     | Architecture enforcement                   | An analyzer that this project writes. It checks the name, the package and the kind of each type                                      |
+| `go/analysis`     | Architecture enforcement                   | An analyzer that this project writes. It checks the name, the package and the kind of each type, and the direction of the imports    |
 | golangci-lint     | Everything except architecture and testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
 | go test           | Testing                                    | Built into the language — no separate tool needed                                                                                    |
 | gofmt / goimports | Formatting                                 | Built into the language — gofmt is the standard, goimports adds import management                                                    |
@@ -197,15 +200,15 @@ testpaths = ["tests"]
 
 ## TypeScript
 
-| Tool                       | Role                     | Notes                                                                                                                                 |
-| -------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `tsc --noEmit`             | Type checking            | The TypeScript compiler itself — full type-aware analysis across all files                                                            |
-| typescript-eslint rules    | Architecture enforcement | Rules that this project writes. They check the name, the directory and the kind of each type                                          |
-| Semgrep                    | Security analysis        | Scans the source for insecure patterns, one function at a time in the Community Edition                                               |
-| ESLint + typescript-eslint | Static analysis          | Type-aware linting rules: no-floating-promises, no-unsafe-*, exhaustive checks. The backbone of production-grade TypeScript CI        |
-| Biome                      | Formatting               | Prettier replacement written in Rust — significantly faster, single binary for format + basic lint                                    |
-| Knip                       | Dead code detection      | Finds unused exports, files, dependencies. Helps Vercel delete ~300k lines of unused code. No equivalent in other language toolchains |
-| Vitest                     | Testing                  | Modern Vite-native test runner. Jest is the alternative for non-Vite projects                                                         |
+| Tool                       | Role                     | Notes                                                                                                                          |
+| -------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `tsc --noEmit`             | Type checking            | The TypeScript compiler itself — full type-aware analysis across all files                                                     |
+| typescript-eslint rules    | Architecture enforcement | Rules that this project writes. They check the name, the directory and the kind of each type, and the direction of the imports |
+| Semgrep                    | Security analysis        | Scans the source for insecure patterns, one function at a time in the Community Edition                                        |
+| ESLint + typescript-eslint | Static analysis          | Type-aware linting rules: no-floating-promises, no-unsafe-*, exhaustive checks. The backbone of production-grade TypeScript CI |
+| Biome                      | Formatting               | Prettier replacement written in Rust — significantly faster, single binary for format + basic lint                             |
+| Knip                       | Dead code detection      | Finds unused exports, files, dependencies. Helps Vercel delete ~300k lines of unused code.                                     |
+| Vitest                     | Testing                  | Modern Vite-native test runner. Jest is the alternative for non-Vite projects                                                  |
 
 **ESLint vs Biome:** These are complementary. Biome handles formatting and basic lint rules with superior speed.
 ESLint + typescript-eslint handles type-aware rules that Biome cannot yet replicate (type information is required). Both
