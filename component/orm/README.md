@@ -22,7 +22,7 @@ An **entity** is the application's own record class. The component reads the
 metadata about an entity from the `Registry`, keyed by the entity class, and the
 entity declares none of that metadata itself.
 
-A caller works through four layers, and each layer hides the one below it.
+A caller works through these layers, and each layer hides the one below it.
 
 | Layer         | Reach for it when                                          |
 | ------------- | ---------------------------------------------------------- |
@@ -206,7 +206,7 @@ properties alone. Each property converts through the cast the entity declares
 ([Type](../type/README.md)), so the store holds a flat value where the
 application holds a type.
 
-Two further contracts add behavior an entity opts into. Each one declares no
+Further contracts add behavior an entity opts into. Each one declares no
 method, and the registry names the fields the component reads and writes.
 
 | Contract                   | Adds                                                     |
@@ -521,7 +521,7 @@ type, so the class name is the only place a condition states how it joins.
 | `AndNotWhere` | `AND NOT`  |
 | `OrNotWhere`  | `OR NOT`   |
 
-A group carries the same six words, and each class wraps its conditions in
+A group carries the same words, and each class wraps its conditions in
 parentheses: `WhereGroup`, `NotWhereGroup`, `AndWhereGroup`, `OrWhereGroup`,
 `AndNotWhereGroup` and `OrNotWhereGroup`.
 
@@ -780,11 +780,11 @@ creates, changes and drops a column, an index and a constraint. Each operation
 returns the thing it names, so a description reads as one chain.
 
 A migration implements `MigrationContract`, which declares `run` and `rollback`.
-Two bases cover the common shapes.
+These bases cover the common shapes.
 
 | Base                     | Gives                                                           |
 | ------------------------ | --------------------------------------------------------------- |
-| `Migration`              | the manager, and the two directions to write                    |
+| `Migration`              | the manager, and leaves `run` and `rollback` to write           |
 | `TransactionalMigration` | each direction in a transaction, with a rollback on a throwable |
 
 ```text
@@ -895,8 +895,8 @@ class Config implements ConfigContract, OrmConfigContract, OrmMysqlConfigContrac
 | `sqliteOptions`  | the settings the driver itself takes | the port's own  |
 
 Warning: SQLite reads a file rather than a server, so the host, the port, the
-user and the password reach nothing. Name the file in `sqliteDb`, and leave the
-other four alone.
+user and the password reach nothing. Name the file in `sqliteDb`, and leave those
+settings alone.
 
 ### The null manager
 
@@ -1062,6 +1062,6 @@ the store needs to reach it. A port assembles those settings the way its own
 driver takes them.
 
 The connection and the repository are services rather than singletons
-([Container](../container/README.md) covers the three kinds of registration).
+([Container](../container/README.md) covers the kinds of registration).
 Each manager asks for a connection built from its own config, and each repository
 is built for one entity, so neither one comes back from a cache.
