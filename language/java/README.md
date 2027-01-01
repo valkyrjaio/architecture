@@ -122,7 +122,7 @@ it returns routes.
 
 The application contract of a protocol is an interface that extends the shared
 `ApplicationContract`. The class extends the shared class in the `abstract_`
-segment, and it implements the protocol contract. An abstract class holds the
+segment, and the class implements the protocol contract. An abstract class holds the
 fields of the shared logic, and a Java interface holds no instance field.
 
 The application finds the components of its protocol with the pattern form of

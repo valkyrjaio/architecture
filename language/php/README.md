@@ -305,7 +305,7 @@ class HttpComponentProvider implements ComponentProviderContract
 
 The application contract of a protocol is an interface that extends the shared
 `ApplicationContract`. The class extends the shared class in the `Abstract`
-segment, and it implements the protocol contract. An abstract class can hold the
+segment, and the class implements the protocol contract. An abstract class can hold the
 shared logic, and an interface cannot.
 
 The application finds the components of its protocol with `instanceof`. A PHP
