@@ -636,6 +636,9 @@ posts.update(post)
 An `update` of a dated entity always writes the modified date, also when nothing else
 changed.
 
+An `update` of an entity with no identifier fails, also when it has nothing to write. Use
+`create` for a new record.
+
 ## Wrapping a multi-record change in a transaction
 
 | Operation           | Does                           |
