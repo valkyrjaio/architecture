@@ -18,17 +18,17 @@ $entity = $class::fromValue($raw);
 
 No other Valkyrja target language supports this:
 
-| Language       | Static interface methods | Notes                                                     |
-| -------------- | ------------------------ | --------------------------------------------------------- |
-| **PHP**        | Yes                      | Permitted by the language — being changed for consistency |
-| **Java**       | No                       | Static interface methods exist but cannot be overridden   |
-| **TypeScript** | No                       | Same limitation as Java                                   |
-| **Go**         | No                       | No static methods at all; interfaces are instance-only    |
-| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check  |
+| Language       | Static interface methods | Notes                                                      |
+| -------------- | ------------------------ | ---------------------------------------------------------- |
+| **PHP**        | Yes                      | Permitted by the language, and the framework never uses it |
+| **Java**       | No                       | Static interface methods exist but cannot be overridden    |
+| **TypeScript** | No                       | Same limitation as Java                                    |
+| **Go**         | No                       | No static methods at all; interfaces are instance-only     |
+| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check   |
 
 No other language can enforce or dynamically dispatch a static interface method.
-**PHP therefore removes the static method that the framework calls on a variable
-class.** This document covers that call, and it covers nothing else.
+**No port calls a static method on a variable class, PHP included.** This
+document covers that call, and it covers nothing else.
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
@@ -95,8 +95,8 @@ the replacement: a metadata registry that the developer fills in a service
 provider, keyed by class token.
 
 Warning: a call on a _variable_ class does not port, whatever the method
-returns. PHP writes `$type::fromValue($value)`, and no other Valkyrja language
-can. The exemption above covers the declaration, not that call. The
+returns. Only PHP can express `$type::fromValue($value)`, so PHP does not use it
+either. The exemption above covers the declaration, not that call. The
 Construction Through a Variable Class section below owns the replacement for
 it.
 
@@ -239,8 +239,8 @@ registry.
 | `$class::getTable()`        | Entity metadata registry keyed by class token       |
 | `$class::getX()` generally  | Registry lookup via container, keyed by class token |
 
-The rule: **if PHP would call it statically on a variable class, every other
-language needs an explicit registration**. The developer declares how the
+The rule: **where PHP could make a static call on a variable class, every port
+uses an explicit registration**. The developer declares how the
 framework finds or creates the value; the framework never guesses.
 
 Each row holds `$class`, not a class name. `StringT::fromValue($value)` names the
