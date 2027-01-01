@@ -101,9 +101,8 @@ provider, keyed by class token.
 
 Warning: a call on a _variable_ class does not port, whatever the method
 returns. Java, Kotlin and Go cannot express `$type::fromValue($value)`, so no port
-uses it. The exemption above covers the declaration, not that call. The
-Construction Through a Variable Class section below owns the replacement for
-it.
+uses it. The exemption above covers the declaration, not that call. Each
+category below gives the replacement for one kind of that call.
 
 ---
 
