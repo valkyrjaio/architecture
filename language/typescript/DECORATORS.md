@@ -60,8 +60,9 @@ binding that has not finished initializing.
 definition, so a compiled production build carries the identical hazard. What it
 does _not_ do is duplicate work: decorators only write to a per-class
 `Symbol.metadata` object, and the only reader — `AttributeRouteCollector` — runs
-only in debug mode, when the application boots without the cache. In cached mode the generated
-data stays authoritative and the metadata is simply never read.
+only when the application boots without the cache: in debug mode, or when the
+application binds no generated data. In cached mode the generated data stays
+authoritative and the metadata is simply never read.
 
 That residual cost (a few object writes per decorated class at import) is
 **unavoidable** for decorators in any runtime-evaluated language. Eliminating it
