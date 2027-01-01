@@ -506,8 +506,8 @@ apply. Append a section when you finish a port.
 
 ### Python
 
-- **The unshipped-feature trap (§1's warning).** PEP 690, implicit lazy imports,
-  was rejected, so no design relies on it. The container/cold-start design uses
+- **The unshipped-feature trap (§1's warning).** Python has no implicit lazy
+  import, so no design relies on one. The container/cold-start design uses
   string-constant keys + lambda-wrapped values, which are correct in any Python
   version.
 - **PEP 420 namespace package:** **no `__init__.py`** at the namespace root
