@@ -1,7 +1,7 @@
 # PRINCIPLES.md — what holds in every language
 
-These principles hold in every language, and a port does not violate them. Each section gives the rule and its reason,
-and links to the document with the detail.
+These principles hold in every language. Do not violate them in a port. Each section gives the rule, and the reason where
+the rule needs one. Each section also links to the document with the detail.
 
 ---
 
@@ -52,10 +52,10 @@ type from it. A class of constants that holds provider references hides that exp
 **keys** is a different thing, and it is fine where the language needs it. See
 [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md).
 
-## A design is expressible in every language
+## A design must be expressible in every language
 
 A solution that depends on a feature only one language has is not a design. Before a shape is settled, state how each port
-expresses it. See [`PORTS.md`](PORTS.md#a-design-must-be-expressible-in-every-language), which has a worked example.
+expresses it. See [`PORTS.md`](PORTS.md#a-design-must-be-expressible-in-every-language), which names a worked example.
 
 ## Route middleware is appended, never deduplicated
 
@@ -63,5 +63,5 @@ In every protocol, the runtime collector and the code that `sindri` generates ap
 Neither of them removes a repeat. The same middleware scheduled twice at a stage runs twice, also when one registration
 spells the qualified name of the class and the other one the simple name.
 
-A duplicate is the bug of the developer, and the framework does not fix it silently. The generated cache must mirror
-reflection exactly. See [`LIFECYCLE.md`](LIFECYCLE.md#middleware-is-appended-never-deduplicated).
+A duplicate is the bug of the developer, and the framework does not fix it silently. The generated cache must
+mirror exactly what the run-time walk produces. See [`LIFECYCLE.md`](LIFECYCLE.md#middleware-is-appended-never-deduplicated).

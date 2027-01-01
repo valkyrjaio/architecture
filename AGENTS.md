@@ -70,8 +70,8 @@ Use the shared vocabulary (app, module, component, tool) consistently — see
 
 ## 2. Core architectural principles
 
-These hold in **every** language. Do not violate them in a port. [`PRINCIPLES.md`](convention/PRINCIPLES.md) gives the
-reason of each one.
+These hold in **every** language. Do not violate them in a port. [`PRINCIPLES.md`](convention/PRINCIPLES.md) gives each
+one in full, with its reasons.
 
 - **Every language works without cache.** A provider list holds constructed providers. Cache is a cold-start
   optimization, not a correctness requirement.
@@ -80,7 +80,8 @@ reason of each one.
 - **One data class per major component.** `sindri` aggregates every provider into one generated class for each.
 - **Handler signatures are typed.** HTTP → `ResponseContract`, CLI → `OutputContract`, Queue → `JobResult`, gRPC →
   `ServiceResponseContract`, Listener → `any`. A route handler takes `(ContainerContract, RouteContract)`, and a listener
-  handler takes `(ContainerContract, map<string, mixed>)`. The request is reachable from the container only. A handler
+  handler takes `(ContainerContract, map<string, mixed>)`. The route is also set on the container before the handler runs. The request is
+  reachable from the container only. A handler
   attribute is a **metadata marker only**, never an active registrar. See [`HANDLERS.md`](convention/HANDLERS.md).
 - **`AppConfig` is the build tool entry point.** No `valkyrja.yaml`.
 - **A component config holds only component-wide settings.** Each adapter gets its own config contract, which prefixes
@@ -805,32 +806,32 @@ live in that component's `README.md` in each port, copied from the master.
 Read these in order when starting or extending a port:
 
 1. [`PRINCIPLES.md`](convention/PRINCIPLES.md) — what holds in every language, and why
-1. [`PORTS.md`](convention/PORTS.md) — the list of the ports, and how the languages differ
-1. [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order and guarantees
-1. [`STRUCTURE.md`](convention/STRUCTURE.md) — the structure taxonomy
-1. [`THROWABLES.md`](convention/THROWABLES.md) — exception hierarchy
-1. [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md) — binding keys & closures
-1. [`HANDLERS.md`](convention/HANDLERS.md) — handler contracts
-1. [`DATA_CACHE.md`](convention/DATA_CACHE.md) — provider contracts & cache generation
-1. [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md) — the component config shape
-1. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
-1. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
-1. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
-1. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors, the same in every language
-1. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
-1. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
-1. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
-1. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
-1. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
-1. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
-1. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
-1. [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md) — the target branch, the branch names, and how a change splits
-1. [`REVIEWS.md`](convention/REVIEWS.md) — how to review your own diff, and how to answer a finding
-1. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-1. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-1. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
-1. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
-1. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
+2. [`PORTS.md`](convention/PORTS.md) — the list of the ports, and how the languages differ
+3. [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order and guarantees
+4. [`STRUCTURE.md`](convention/STRUCTURE.md) — the structure taxonomy
+5. [`THROWABLES.md`](convention/THROWABLES.md) — exception hierarchy
+6. [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md) — binding keys & closures
+7. [`HANDLERS.md`](convention/HANDLERS.md) — handler contracts
+8. [`DATA_CACHE.md`](convention/DATA_CACHE.md) — provider contracts & cache generation
+9. [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md) — the component config shape
+10. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
+11. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
+12. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
+13. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors, the same in every language
+14. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
+15. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
+16. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
+17. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
+18. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
+19. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
+20. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
+21. [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md) — the target branch, the branch names, and how a change splits
+22. [`REVIEWS.md`](convention/REVIEWS.md) — how to review your own diff, and how to answer a finding
+23. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
+24. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
+25. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
+26. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
+27. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
 
 Then the component the work touches:
 
