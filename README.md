@@ -193,7 +193,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | [`PORTS.md`](convention/PORTS.md)                             | per-language characteristics and priorities |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                          |
 | [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md) | adding a port                               |
-| [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the gate each language runs                 |
+| [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the roles of the gate, and how to install   |
 | [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md)             | the rules for shell                         |
 | [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md)     | commit and pull request title format        |
 | [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)           | what a pull request description holds       |

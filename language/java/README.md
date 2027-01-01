@@ -16,7 +16,7 @@
   **`Consumer<ContainerContract>`** method references for the publishers
 - **JavaParser** reads the source, and `sindri` writes each cache data class as text
 - **Java's built-in `HttpServer`** as zero-dependency default, in the entry `App`
-- **Build toolchain:** [`CI_TOOLS.md`](../../convention/CI_TOOLS.md#java)
+- **Build toolchain:** [`AGENTS.md`](AGENTS.md#build--ci-tools-gradle)
 - **Project Loom virtual threads** for concurrency
 - All Valkyrja exceptions extend `RuntimeException` (unchecked), so a method declares
   no `throws` for them

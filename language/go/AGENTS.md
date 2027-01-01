@@ -123,10 +123,25 @@ Go nuances:
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
   walk the provider tree and generate the cache data struct of each major component. The command
   is `go tool sindri generate`, and an application triggers the command via `go generate`. Dev-only; the framework has zero AST deps.
-- **CI:** an analyzer on `go/analysis` checks the architecture. `golangci-lint` covers
-  static analysis, limits on a method, security, dead code and formatting. It bundles
-  staticcheck, `go vet`, errcheck, gosec (security), revive, unused (dead code),
-  gofmt/goimports (formatting).
+- **CI:** an analyzer on `go/analysis` checks the architecture, and `golangci-lint` fills the other static roles.
+
+### Why these tools
+
+- **`golangci-lint`** runs many linters with one binary and one configuration file, so it fills several roles:
+  - static analysis: `staticcheck`, `govet`, `errcheck` and `revive`
+  - limits on a method: `funlen` for the length, and `cyclop` for the complexity
+  - security: `gosec`
+  - dead code: `unused`, which passes over an exported name, so no tool of the port finds an unused public name
+  - format: `gofmt` and `goimports`
+- **The analyzer on `go/analysis`** is a check that this project writes, because no ready linter reads the structure
+  taxonomy. It checks the name, the package and the kind of each type, and the direction of the imports.
+- **No tool does an automated migration.** The language and the standard library stay compatible with older code, so the
+  port has little to migrate.
+- **Gremlins** does the mutation testing.
+
+The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
+that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
 
 ### CI gate (run before done)
 
@@ -243,5 +258,5 @@ make.
 ---
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
-[`PORT_PARITY.md`](../../convention/PORT_PARITY.md), and the Go section of
+[`PORT_PARITY.md`](../../convention/PORT_PARITY.md), and
 [`CI_TOOLS.md`](../../convention/CI_TOOLS.md).

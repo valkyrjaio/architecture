@@ -138,6 +138,10 @@ of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
     it cannot write an existing data class again. The
     [Java notes](../java/README.md) give the full comparison.
 
+- **detekt finds dead private code only**, so no tool of the port finds unused public code.
+- **OpenRewrite and JUnit** are the tools of the Java port. OpenRewrite reads Kotlin source, and JUnit runs the compiled
+  tests.
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the

@@ -163,6 +163,19 @@ as a precondition of running them, so an untyped test cannot exist. Do not port
 the TypeScript framing here — that gap exists because Vitest strips types without
 checking them.
 
+### Why these tools
+
+- **Error Prone and SpotBugs** overlap in part, and the port needs both. Error Prone runs in the compiler, so it finds an
+  error before a class file exists. SpotBugs reads the class files, and it finds other patterns, such as an error of
+  concurrency.
+- **NullAway** is a check of Error Prone, and **FindSecBugs** is a plugin of SpotBugs. FindSecBugs adds the security
+  checks. Neither one is a separate tool.
+- **Error Prone finds dead private code only**, with `UnusedMethod`, `UnusedVariable` and `UnusedNestedClass`. Each one is a
+  warning by default, so set it to `ERROR`. No tool of the port finds unused public code.
+- **Checkstyle** has the limits on a method: `MethodLength` and `CyclomaticComplexity`.
+- **OpenRewrite** is the equivalent of Rector. It applies a recipe for an upgrade of the Java version or of a library.
+- **PIT** changes the class files, and not the source.
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).**
