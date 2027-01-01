@@ -207,8 +207,8 @@ The application contract of a protocol is an interface that extends the shared
 `ApplicationContract`. The class extends the shared abstract class, which holds the
 shared logic.
 
-The application finds the components of its protocol with a type guard on the
-protocol getter, because TypeScript removes each interface when it compiles. A
+The application finds the components of its protocol with the guard of the protocol
+contract, because TypeScript removes each interface when it compiles. A
 provider implements a protocol contract by declaring the getter. An import alias
 tells two classes of the same name apart.
 

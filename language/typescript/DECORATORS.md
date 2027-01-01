@@ -176,11 +176,11 @@ they keep the plain `::class` / `.class` form.
    body.
 2. Keep handlers on the route provider; keep `@Route` on the controller action.
    Keep the handler of a listener on the listener provider in the same way.
-3. `getControllerClasses()` and `getListenerClasses()` return plain class references.
-   Each one is a method body, so it is already deferred and needs no thunk. A provider whose controllers
-   declare every route returns an empty list from `getRoutes()`, and a listener provider
-   does the same with `getListeners()`. A provider can
-   also use both lists.
+3. `getControllerClasses()` and `getListenerClasses()` return plain class
+   references. Each one is a method body, so it is already deferred and needs no
+   thunk. A provider whose controllers declare every route returns an empty list
+   from `getRoutes()`, and a listener provider does the same with
+   `getListeners()`. A provider can also use both lists.
 4. Decorated source cannot run under `node --experimental-strip-types`. A
    decorator-capable loader (`tsx`, or `node --import` with an esbuild/swc hook),
    or a bundler that lowers decorators, is required in development and in

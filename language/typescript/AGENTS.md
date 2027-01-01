@@ -235,10 +235,11 @@ so a failed run still reports a signed statement.
   Full rationale, rejected alternatives, and the
   Python implications: [`DECORATORS.md`](DECORATORS.md).
 
-- **A decorator that builds a route or a listener takes one options object.** Each
-  key is the name of a field of that route or listener. An absent optional key leaves the field to its convenience
-  decorator, or to the default of the route. For example, a route with no request method
-  answers HEAD and GET. A decorator that declares one field takes that value alone:
+- **A decorator that builds a route or a listener takes one options object.**
+  Each key is the name of a field of that route or listener. An absent optional
+  key leaves the field to its convenience decorator, or to the default of the
+  route. For example, a route with no request method answers HEAD and GET. A
+  decorator that declares one field takes that value alone:
 
   ```ts
   @Route({ path: '/version', name: 'version', requestMethods: [RequestMethod.GET] })
