@@ -1,7 +1,9 @@
 # Test Vectors
 
 A **test vector** states one behavior of a contract as data: an input, and the
-result every port must produce. The vectors live in this repository. The unit
+result every port must produce. The vectors live in
+[Forseti](https://github.com/valkyrjaio/forseti), a repository of their own, and
+only a file in Forseti is a vector. The unit
 tests of each port load the vectors as data, so every port checks the same
 behavior with its own tests.
 
@@ -16,7 +18,7 @@ against both.
 Warning: a fix that lands in one port and not in the others is drift. A port
 test cannot catch it, because each port tests only itself.
 
-A vector catches it. A fix starts as a new vector in this repository. Every port
+A vector catches it. A fix starts as a new vector in Forseti. Every port
 that declares the component then fails that vector until the port has the fix.
 A forgotten fix becomes a failing check.
 
@@ -45,12 +47,12 @@ such as the order of the middleware.
 
 ## Where a vector lives
 
-Each component keeps its vectors beside its contract document:
+Forseti has one directory for each component that has vectors, with the same name as the
+directory of its contract document in this repository:
 
 ```text
 component/http/
-├── HTTP.md
-├── README.md
+├── VECTORS.md
 ├── fixtures/
 │   └── uploaded-file/
 │       └── file-content.txt
@@ -67,7 +69,7 @@ without the component segment.
 Every vector file and every manifest is JSON. Most languages parse JSON with no
 library, so a harness adds the fewest dependencies to a port.
 
-Warning: a rule that lives outside this repository is a rule that a port author
+Warning: a rule that neither this repository nor Forseti holds is a rule that a port author
 cannot read. A consumer then guesses the rule, and two ports test different
 behaviors under one case id.
 
@@ -172,10 +174,9 @@ The rules:
   in any order or as a set.** Each element counts in both cases, so two equal elements
   are two elements.
 - **`throws` names the throwable that the ports share.** A port matches the
-  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). A shared
-  name that breaks the naming rules there stays in
-  the vector, and the name goes to the audit of the component's contracts. The
-  rename then changes the vector and every port together.
+  name after the suffix rule of [`THROWABLES.md`](THROWABLES.md). The
+  vector holds the correct name under the naming rules there, and every port uses
+  that name.
 - **`message` beside `throws` gives the exact message of the throwable.** The
   message comes from the component document, as [`THROWABLES.md`](THROWABLES.md#messages)
   requires. The vector holds the final text, with each value in its place. The test
@@ -200,9 +201,14 @@ Three shapes extend the basic case:
 - **`"compare": "subset"` compares only the fields that a case lists.** The key
   sits at the top level of the file, beside `returns`, and it applies to every
   case in the file. Use it
-  when the full projection holds a value that no document defines. Warning: a
-  full projection copied from one port puts that port's behavior into the
-  vector. The subset keeps the expected value independent of every port.
+  when a case is about some of the fields, or when the full projection holds a value
+  that no case can state in advance. The language, the runtime, the clock or a random
+  source sets such a value, and the path of a source file is one. Another case, in the
+  same file or in another one, then checks each field that a case leaves out and that
+  a document defines. Never leave out a value only because no document defines it.
+  When the ports agree, the vector holds the agreed
+  value. When they differ, the component document defines the value first. Warning: a
+  full projection copied from one port puts that port's behavior into the vector.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
   object, in order. `expect` holds one result for each step, and a call with no
   result gives `null`. When `returns` is a map of fields, `expect` holds those
@@ -321,9 +327,9 @@ system is the first segment after the component:
 takes no `adapter` key when every port runs the system in its own test process, with or
 without an adapter that it ships.
 
-### This repository describes every input
+### Forseti describes every input
 
-Warning: an input that no file here describes drifts like any other copy. Two
+Warning: an input that no file in Forseti describes drifts like any other copy. Two
 ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
@@ -344,7 +350,7 @@ ports then test different inputs and report the same case id.
 
 ### An input that each port writes
 
-Some inputs are source text in one language, such as a template. This repository
+Some inputs are source text in one language, such as a template. Forseti
 cannot hold one file that every port reads. The vector then describes the input as
 neutral data, and each port writes the input in its own test tree:
 
@@ -367,11 +373,10 @@ neutral data, and each port writes the input in its own test tree:
 }
 ```
 
-### An outcome, when the ports represent a result differently
+### An outcome, when no document names the throwable
 
-A port can report one failure in its own way. PHP and TypeScript each throw a
-different throwable for one upload error. When the ports throw different
-throwables and no document names one, the case states only the outcome:
+When no document names the throwable of a failure, the case states only the
+outcome:
 
 ```json
 {
@@ -385,10 +390,8 @@ A case with `"fails": true` passes when the operation throws, or, in a language
 that returns an error instead, when the operation returns one. A test does not
 read a returned value as a failure.
 
-When a port reports a condition as a value, not as a failure, the projection
-exposes the condition as a boolean field, such as `"failed": true`. Each use of
-an outcome records a difference between the ports, and the record goes to the
-audit of the component's contracts.
+When an operation reports a condition as a value, and not as a failure, the
+projection exposes the condition as a boolean field, such as `"failed": true`.
 
 ---
 
@@ -451,7 +454,7 @@ the components and the adapters that the port implements:
 
 ```json
 {
-  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
   "components": ["container", "event", "http"],
   "adapters": { "filesystem": ["s3"] }
 }
@@ -500,23 +503,23 @@ A port that is not finished names each missing component provider in
 
 The key applies only to the provider table. The test fails when a component provider
 in the list exists, so the port removes the name in the pull request that adds the
-provider. [`VECTORS.md`](../component/application/VECTORS.md) of the Application
+provider. [`VECTORS.md`](https://github.com/valkyrjaio/forseti/blob/master/component/application/VECTORS.md) of the Application
 component gives the full rule.
 
 ---
 
 ## Which revision a port tests against
 
-Warning: a port that reads this repository at the tip of the branch fails on
+Warning: a port that reads Forseti at the tip of the branch fails on
 every pull request as soon as a new vector lands. Unrelated work then stops in
 every port at once.
 
-Each port pins, in its manifest, the revision of this repository that its
+Each port pins, in its manifest, the revision of Forseti that its
 harness reads:
 
 ```json
 {
-  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
   "components": ["container"]
 }
 ```
@@ -551,7 +554,7 @@ difference between the two is a failure in both.
 A vector is a contract, so a change to a vector follows the rules for a
 cross-language change in [`AGENTS.md`](../AGENTS.md) §7:
 
-- **A new case** states a behavior that every port must have. Add it here first.
+- **A new case** states a behavior that every port must have. Add it in Forseti first.
 - **A changed `expect`** changes the behavior of every port. The change is a
   fix or a break, and the commit type says which.
 - **A removed case** drops a guarantee. A port can keep its own test for it.

@@ -936,11 +936,10 @@ The repository holds four document directories:
 | `language/`   | the per-port deltas, one directory per language         |
 | `upgrade/`    | one upgrade guide per major version                     |
 
-A component's directory holds two files. `<NAME>.md` is the contract. `README.md`
-is the master copy of that component's README, which every port carries. A
-component with test vectors also holds `vectors/` and `fixtures/`, and a
-`VECTORS.md` when those vectors need a rule of their own.
-[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) defines each one. A protocol
+A component's directory holds its contract, `<NAME>.md`, and `README.md`, the
+master copy of that component's README, which every port carries. The test
+vectors live in [Forseti](https://github.com/valkyrjaio/forseti), as
+[`TEST_VECTORS.md`](convention/TEST_VECTORS.md) says. A protocol
 component also holds one directory for each subcomponent, with the master copy of
 that subcomponent's README. "How it is organized" in the repository
 [`README.md`](README.md) covers each entry.
