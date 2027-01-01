@@ -83,8 +83,8 @@ Each finding gets one of three answers:
   is how a round ends up reporting the fix's own defect.
 
 - **The finding is wrong, or you disagree.** Leave the thread open and reply with
-  the evidence. A maintainer decides. A coding agent never decides, and leaves the
-  decision to its user.
+  the evidence. When a person made the change, a maintainer decides.
+  When a coding agent made the change, its user decides, not the agent.
 - **The finding is right and out of scope.** Leave the thread open, open an
   issue, and reply with the number.
 
