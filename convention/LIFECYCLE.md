@@ -45,6 +45,10 @@ that ends the work.
 Stages 2 to 5 are the same four names in every protocol. Only stage 1, stage 6
 and stage 7 carry a protocol-specific name.
 
+**A cancelled Grpc call skips every remaining stage before stage 6.** The framework checks
+for a cancellation between two steps, and it answers the call with a response
+([`GRPC.md`](../component/grpc/GRPC.md#cancellation-is-cooperative)).
+
 **Cli has no stage 6.** A command writes output at any point in the pipeline, so
 there is no single moment before the write for a stage to occupy. Every other
 protocol produces its outcome once, at one place, so stage 6 has a moment to
