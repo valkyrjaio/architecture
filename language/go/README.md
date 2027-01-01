@@ -587,4 +587,4 @@ type MailChannel struct {
 ```
 
 Warning: a method of the embedded struct never calls a method that the outer struct declares. A base struct that has
-overridable steps uses a steps contract ([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go)).
+overridable steps uses a steps contract ([`AGENTS.md`](AGENTS.md#overridable-steps)).
