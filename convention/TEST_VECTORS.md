@@ -526,12 +526,12 @@ harness reads:
 
 **A pin on `master` names a commit of Forseti's `master`.** A pull request can pin the
 head commit of an open Forseti pull request while it is a draft
-([Changing a vector](#changing-a-vector)).
+([The order of a change of behavior](#the-order-of-a-change-of-behavior)).
 
 A port moves its pin in the pull request that changes the behavior, or in a pull request
 of its own when its code does not change. The pull request fails until the port passes the
-new vectors. The failing pull request is the visible record of the drift, and other work
-in the port continues.
+new vectors of each component that its manifest declares. The failing pull request is the
+visible record of the drift, and other work in the port continues.
 
 ---
 
@@ -576,7 +576,7 @@ the vectors before the vectors are final.
 3. Wait until every pull request is green and its review has no finding.
 4. Merge the rule, and then the vectors.
 5. Move the pin of each language pull request to the merged commit on Forseti's `master`.
-   Mark the pull request ready, and merge it when it is green again.
+   Mark the pull request ready. Merge it when it is green again and its review has no finding.
 
 The pin is the only link between the pull requests. No description names another pull
 request ([`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes)).
