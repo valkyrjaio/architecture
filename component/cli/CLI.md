@@ -172,12 +172,12 @@ An argument is positional. An option is named, with one long name and any number
 of short names. Each declares whether it is required and the type its value casts
 to, and an option also declares whether it takes a value or takes none.
 
+Give each one a description, because the help output prints it.
+
 **An option of a command must not take a short name of an option that every command
 has.** One letter must mean the same thing on every command. The version command
 therefore gives its `--short` option no short name, because `-s` means `--silent`.
 A short name is case-sensitive, so `-n` and `-N` are two names.
-
-Give each one a description, because the help output prints it.
 
 **A declared type is validated before the handler runs, and cast when it is
 read.** The router checks every value against its declaration first, so an
