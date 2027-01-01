@@ -157,6 +157,44 @@ rule forbids compressing a needed sentence into a dense one. This rule forbids
 writing a sentence nobody needs. Write every needed sentence plainly, and no
 others.
 
+## State what must be, never what exists
+
+This rule governs each document in the architecture repository.
+
+**A document states what a port must do. It never states what a port has, lacks or
+plans.** A port changes without an edit to this repository, so a status goes false, and
+a reader plans against it. The source of each port shows what that port implements.
+
+Do not write any of these:
+
+- which port has a component, a protocol, an adapter or a tool
+- a word for the progress of a port, such as "not yet", "currently" or "in progress"
+- a count that changes with the work, such as the number of files or of ports
+- the history of a port, such as a defect that is fixed
+
+Keep the rule when a sentence mixes a rule with a status, and remove the status. Do
+not put a softer sentence in place of the status.
+
+```markdown
+<!-- Wrong — the second sentence goes false when a port adds the adapter. -->
+
+Every port must have an adapter for an in-memory store. Two ports do not have it yet.
+```
+
+```markdown
+<!-- Right — the rule alone, and no later work makes it false. -->
+
+Every port must have an adapter for an in-memory store.
+```
+
+These are not a status, so a document can hold them:
+
+- the tool, the adapter or the spelling that a document assigns to a port
+- a limitation of a language, its runtime or its ecosystem, and a permitted variation
+- a count that a definition fixes, such as the operations of a contract
+- a decision about support, with its versions and its dates
+- an upgrade guide and the changelog
+
 ## Never attach a pointer to the clause that says why
 
 Warning: a pointer on a reason clause reads as the authority for the claim. State
@@ -316,8 +354,8 @@ A document names the real API. A document never reproduces the implementation.
 | An enum's cases                          | A real class that implements a contract |
 
 A contract declares what a caller programs against, so a document quotes the
-contract. A body is how the framework satisfies the contract today, so a
-document states what the body guarantees.
+contract. A body is how the framework satisfies the contract, so a document
+states what the body guarantees.
 
 ### Name the class, do not reproduce it
 
@@ -347,11 +385,11 @@ is false.
 - Confirm a real name in the source tree before you write the name.
 - Invent a name only for the caller's own code, such as an application class or
   an application contract.
-- Reuse the invented names that this project established already.
-  The PHP port's container `README.md` holds `NotifierContract`,
-  `SlackNotifier`, and `TeamsNotifier`. A second document uses those names, and
-  it does not redefine them. A `component/` document establishes no such name,
-  because it carries no example.
+- Reuse the invented names that this project established: `NotifierContract`,
+  `SlackNotifier`, and `TeamsNotifier`, in
+  [`language/php/README.md`](../language/php/README.md). A second document uses
+  those names, and it does not redefine them. A `component/` document
+  establishes no such name, because it carries no example.
 - Never write `Foo` or `Bar`.
 
 ## When you edit an existing document
