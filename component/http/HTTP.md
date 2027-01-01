@@ -274,6 +274,35 @@ stage-1 side reads the cache and short-circuits, and the stage-7 side writes it.
 Registering only one half silently does nothing useful — the read with no write
 never hits, and the write with no read never serves.
 
+One entry answers every visitor, so the defaults keep an answer that can belong
+to one visitor out of the cache. Three rules decide, and each rule is one
+protected method that an application overrides:
+
+| Method                | Default                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getCacheKey`         | the method, the scheme, the host with its port, the path, and the query                                                                                 |
+| `isCacheableRequest`  | `GET` or `HEAD`, with no `Authorization` header and no cookie                                                                                           |
+| `isCacheableResponse` | a status below 400 that is not 206 or 304, with no `Set-Cookie` header, no `Vary` header, and no `no-store`, `no-cache` or `private` in `Cache-Control` |
+
+Both halves ask `isCacheableRequest`. The read half passes another request on,
+and the write half does not store its answer.
+
+- **`HEAD` and `GET` have an entry each**, because a handler can answer `HEAD`
+  with no body, and a `GET` must not receive that answer.
+- **The key holds the query as the request sent it**, because an application can
+  read the order of the parameters.
+- **The `Cache-Control` of the answer decides too**, because the application has
+  said there that the answer is not for a shared cache. This cache cannot ask
+  the application again, so it treats `no-cache` as `no-store`.
+- **A 206 or a 304 is never stored**, because it answers the `Range` or the
+  `If-None-Match` of one request.
+- **An answer with `Vary` is never stored**, because the key holds no request
+  header.
+
+Two rules hold for each override. An answer that the cache replayed is never
+stored again: the read half adds the `Age` header, and the write half skips an
+answer that has one. The write half also skips a key that holds an entry.
+
 The cache directory and the debug flag come from a config contract. An
 application that sets them implements that contract on its own config class,
 which is why a component's config is split per concern rather than held in one

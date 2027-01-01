@@ -949,16 +949,44 @@ class Config implements ConfigContract, HttpConfigContract {
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
 
-The cache key is the request's path and its method. The key covers no query
-string, no header and no identity, so the cache replays one entry to every later
-caller of that path and method. Keep a response that varies per caller out of
-this cache.
+One entry answers every visitor, so the defaults keep an answer that can belong
+to one visitor out of the cache. Each rule is one protected method:
 
-List the cache after each `RequestReceived` middleware that changes the path or
-the method. The read half must see the path that the router gets, because the
+- **`getCacheKey`** — the method, the scheme, the host with its port, the path,
+  and the query as the request sent it. `GET` and `HEAD` have an entry each.
+- **`isCacheableRequest`** — `GET` or `HEAD`, with no `Authorization` header and
+  no cookie. Another request goes to its handler, and its answer is not stored.
+- **`isCacheableResponse`** — a status below 400 that is not 206 or 304. An
+  answer with a `Set-Cookie` header or a `Vary` header is not stored, and
+  neither is one whose `Cache-Control` holds `no-store`, `no-cache` or
+  `private`.
+
+Warning: a site where every visitor has a cookie caches almost nothing. Override
+`isCacheableRequest` there, and name the cookie that changes the page:
+
+```text
+class AppCacheResponseMiddleware extends CacheResponseMiddleware {
+
+    isCacheableRequest(request) {
+        return request.getMethod() == GET
+            && !request.getHeaders().has("Authorization")
+            && !request.getCookieParams().has("session")
+    }
+}
+```
+
+Bind the subclass in a service provider, and list it in both halves in place of
+the parent.
+
+Warning: each query has an entry of its own, and only a read removes an expired
+one. A caller who changes the query on each request fills the cache directory.
+Override `getCacheKey` to keep only the parameters that the application reads.
+
+List the cache after each `RequestReceived` middleware that changes a part of
+the key. The read half must see the request that the router gets, because the
 write half stores under that one.
 
-These conditions decide what the cache does:
+These conditions hold for each override:
 
 - **With debug mode on, the read half never serves.** The write half still
   writes, so the cache fills once per key and never hits.
@@ -966,18 +994,14 @@ These conditions decide what the cache does:
   already holds an entry.
 - **An entry expires, and the lifetime is fixed.** The read deletes an expired
   entry and lets the request run. No config property changes the lifetime.
-- **A server-error response is never cached**, so a failure does not replay.
-- **A response that sets a cookie is never cached**, because the cookie and the
-  body can belong to one visitor.
-- **A replayed response is never stored again.** The read half adds the `Age`
-  header, with the seconds since the response was stored, and the write half
-  skips a response that has one. A replay answers before the dispatch, so the
-  write half receives the request that arrived. Its path can belong to another
+- **A replayed answer is never stored again.** The read half adds the `Age`
+  header, with the seconds since the answer was stored, and the write half
+  skips an answer that has one. A replay comes before the dispatch, so the
+  write half receives the request that arrived. Its key can belong to another
   entry.
 
-`NoCacheResponseMiddleware` serves a different purpose. It sets the headers that
-tell the **client** not to store a response. It does not change what this cache
-holds.
+`NoCacheResponseMiddleware` tells the **client** not to store an answer. It sets
+`Cache-Control` to `no-store`, so this cache does not store the answer either:
 
 ```text
 @Route(
