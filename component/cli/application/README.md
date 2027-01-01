@@ -34,12 +34,12 @@ name and the middleware at each CLI stage.
 | Property                    | Holds                                            | Default                                      |
 | --------------------------- | ------------------------------------------------ | -------------------------------------------- |
 | `defaultCommandName`        | the command that runs where the input names none | `list`                                       |
-| `inputReceivedMiddleware`   | the middleware scheduled at stage 1              | the help, version and interaction middleware |
-| `routeMatchedMiddleware`    | the middleware scheduled at stage 2              | none                                         |
-| `routeNotMatchedMiddleware` | the middleware scheduled at stage 3              | the typo middleware                          |
-| `routeDispatchedMiddleware` | the middleware scheduled at stage 4              | none                                         |
-| `throwableCaughtMiddleware` | the middleware scheduled at stage 5              | the log and output middleware                |
-| `processExitingMiddleware`  | the middleware scheduled at stage 7              | none                                         |
+| `inputReceivedMiddleware`   | the middleware scheduled at `InputReceived`      | the help, version and interaction middleware |
+| `routeMatchedMiddleware`    | the middleware scheduled at `RouteMatched`       | none                                         |
+| `routeNotMatchedMiddleware` | the middleware scheduled at `RouteNotMatched`    | the typo middleware                          |
+| `routeDispatchedMiddleware` | the middleware scheduled at `RouteDispatched`    | none                                         |
+| `throwableCaughtMiddleware` | the middleware scheduled at `ThrowableCaught`    | the log and output middleware                |
+| `processExitingMiddleware`  | the middleware scheduled at `ProcessExiting`     | none                                         |
 
 A list you pass replaces the default, so name the defaults you keep.
 
