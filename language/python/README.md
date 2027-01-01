@@ -479,6 +479,7 @@ two have different results: a publisher registers a service, and a factory retur
 Writes each method reference as a function that holds the import of its provider (loads only when the binding resolves).
 The name of each function holds the module path of the provider and the name of the publisher. Providers in different
 modules can declare a publisher of the same name, and a second `def` of one name replaces the first without an error.
+The function of a route handler or a listener handler takes its name the same way.
 Cache matches the container's internal format exactly:
 
 ```python
