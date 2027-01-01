@@ -1,6 +1,7 @@
 # Components
 
-One directory per component, lowercase, holding two files. A protocol component
+One directory per component, lowercase, holding its contract and the master copy
+of its README. A protocol component
 also holds one lowercase directory per subcomponent. The test vectors live in
 [Forseti](https://github.com/valkyrjaio/forseti), as
 [`TEST_VECTORS.md`](../convention/TEST_VECTORS.md) says.

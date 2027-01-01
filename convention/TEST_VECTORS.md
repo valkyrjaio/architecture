@@ -47,7 +47,7 @@ such as the order of the middleware.
 
 ## Where a vector lives
 
-Forseti has one directory for each component, with the same name as the
+Forseti has one directory for each component that has vectors, with the same name as the
 directory of its contract document in this repository:
 
 ```text
@@ -202,7 +202,8 @@ Three shapes extend the basic case:
   sits at the top level of the file, beside `returns`, and it applies to every
   case in the file. Use it
   when a case is about some of the fields, or when the full projection holds a value
-  that no case can fix. The language, the runtime, the clock or a random source sets
+  that no case can state in advance. Another file then checks each field that a case
+  leaves out and that a document defines. The language, the runtime, the clock or a random source sets
   such a value, and the path of a source file is one. Never leave out a value only
   because no document defines it. When the ports agree, the vector holds the agreed
   value. When they differ, the component document defines the value first. Warning: a
@@ -371,11 +372,10 @@ neutral data, and each port writes the input in its own test tree:
 }
 ```
 
-### An outcome, when the ports represent a result differently
+### An outcome, when no document names the throwable
 
-A port can report one failure in its own way. PHP and TypeScript each throw a
-different throwable for one upload error. When the ports throw different
-throwables and no document names one, the case states only the outcome:
+When no document names the throwable of a failure, the case states only the
+outcome:
 
 ```json
 {
@@ -389,10 +389,8 @@ A case with `"fails": true` passes when the operation throws, or, in a language
 that returns an error instead, when the operation returns one. A test does not
 read a returned value as a failure.
 
-When a port reports a condition as a value, not as a failure, the projection
-exposes the condition as a boolean field, such as `"failed": true`. Each use of
-an outcome records a difference between the ports, and the record goes to the
-audit of the component's contracts.
+When an operation reports a condition as a value, and not as a failure, the
+projection exposes the condition as a boolean field, such as `"failed": true`.
 
 ---
 
@@ -455,7 +453,7 @@ the components and the adapters that the port implements:
 
 ```json
 {
-  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
   "components": ["container", "event", "http"],
   "adapters": { "filesystem": ["s3"] }
 }
@@ -520,7 +518,7 @@ harness reads:
 
 ```json
 {
-  "vectors": "09746159fafd9b3e55fa927723db1b6eac61a6e6",
+  "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
   "components": ["container"]
 }
 ```

@@ -45,8 +45,8 @@ code its own way only where a document leaves the spelling to it.
 | `upgrade/`    | one upgrade guide per major version                     |
 
 The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti). Each
-component's directory here holds two files. A protocol component also holds one
-directory for each subcomponent:
+component's directory here holds its contract and the master copy of its README.
+A protocol component also holds one directory for each subcomponent:
 
 | Entry       | Is                                                                            |
 | ----------- | ----------------------------------------------------------------------------- |
