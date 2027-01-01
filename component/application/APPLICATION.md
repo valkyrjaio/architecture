@@ -25,7 +25,7 @@ subcomponent of the protocol's own component
 installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
-Three places construct or boot an application: this component, the protocol
+These places construct or boot an application: this component, the protocol
 `Application` subcomponents, and a bridge that reads another protocol for Cli.
 That bridge boots the other protocol's application through its entry
 point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
@@ -52,25 +52,25 @@ resolves: the shared `ApplicationContract`, or its own protocol's contract.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                              | Is                                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                          |
-| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                          |
-| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                           |
-| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                  |
-| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none               |
-| `Directory/Directory`                                              | resolves a path inside the project                                       |
-| `Constant/<Framework>Info`                                         | the framework's own version and identity                                 |
-| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the protocol's three steps |
-| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                         |
-| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components     |
-| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                       |
-| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                                |
-| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                                |
-| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                          |
-| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                       |
+| Class                                                              | Is                                                                      |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `Kernel/Contract/ApplicationContract`                              | the shared application contract                                         |
+| `Kernel/Abstract/<Framework>`                                      | the shared application, named for the framework                         |
+| `Kernel/Abstract/ChildApplication`                                 | the shared forwarding of a child to its parent                          |
+| `Data/Contract/ConfigContract`                                     | the config contract every application config implements                 |
+| `Data/<Framework>Config`                                           | the config a port ships, where the application writes none              |
+| `Directory/Directory`                                              | resolves a path inside the project                                      |
+| `Constant/<Framework>Info`                                         | the framework's own version and identity                                |
+| `Entry/Abstract/App`                                               | the boot every entry point shares, apart from the steps of the protocol |
+| `Provider/Contract/ComponentProviderContract`                      | the contract every component provider implements                        |
+| `Provider/ApplicationComponentProvider`                            | the light component provider: the Container and the Event components    |
+| `Throwable/Contract/ApplicationThrowable`                          | the component's throwable contract                                      |
+| `Throwable/Exception/Abstract/ApplicationInvalidArgumentException` | the caller's-failure base                                               |
+| `Throwable/Exception/Abstract/ApplicationRuntimeException`         | the run-time-failure base                                               |
+| `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                         |
+| `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                      |
 
-The two concrete exceptions have these messages:
+The concrete exceptions have these messages:
 
 | Exception                               | Message                                                                            |
 | --------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -92,10 +92,10 @@ protocol, so it lives in that protocol's `Application` subcomponent.
 
 ### Order
 
-| In                          | The order is                                        |
-| --------------------------- | --------------------------------------------------- |
-| a provider's component list | the components it depends on, in dependency order   |
-| the throwables              | the contract, the two bases, then the concrete ones |
+| In                          | The order is                                      |
+| --------------------------- | ------------------------------------------------- |
+| a provider's component list | the components it depends on, in dependency order |
+| the throwables              | the contract, the bases, then the concrete ones   |
 
 ---
 
@@ -244,8 +244,8 @@ Each list is a literal with no conditional logic, for that same reason
 
 ### The shared component provider contract
 
-The shared `ComponentProviderContract` declares the three operations that every
-component has:
+The shared `ComponentProviderContract` declares the operations that every component
+has:
 
 | Operation               | Returns                                           |
 | ----------------------- | ------------------------------------------------- |
@@ -282,8 +282,8 @@ list as a literal.
 
 ## The application surface
 
-The application has two layers: the thin shared contract in this component, and
-one contract per protocol in that protocol's `Application` subcomponent.
+The application has the thin shared contract in this component, and one contract per
+protocol in that protocol's `Application` subcomponent.
 
 Every port declares these on the shared `ApplicationContract`, with no addition
 and no omission:
@@ -369,13 +369,13 @@ application runs one protocol, and Cli reads another protocol by booting it
 
 ### Each entry builds its own protocol's application
 
-The boot in `Entry/Abstract/App` stays shared. **Three steps belong to the
+The boot in `Entry/Abstract/App` stays shared. **Some steps belong to the
 protocol.** They construct the protocol's own application, bind that application
-under the protocol's application contract, and bind the config under the
-protocol's config contract. The shared boot does every other step, and it binds
-the application under the shared contract.
+under the protocol's application contract, and bind the config under the protocol's
+config contract. The shared boot does every other step, and it binds the application
+under the shared contract.
 
-**One class in each protocol holds the three steps.** Http, Grpc and Queue each
+**One class in each protocol holds these steps.** Http, Grpc and Queue each
 have a worker base beside the default entry. Their `Entry/Abstract/App` extends
 the shared `Entry/Abstract/App` and holds the steps, and each default entry and the
 worker base extend it. A runtime entry extends a worker base, so it inherits
@@ -383,7 +383,7 @@ the protocol's application with no code of its own.
 
 Cli has one entry and no worker base, because a Cli process runs one command and
 exits. So it has no `Entry/Abstract/App` of its own.
-Its `Entry/App` extends the shared one and holds the three steps.
+Its `Entry/App` extends the shared one and holds the steps.
 
 Queue has more than one default, because a queue entry is told apart by who
 starts a delivery:
@@ -436,7 +436,7 @@ persistent runtime does.
 
 ## Booting
 
-`Entry/Abstract/App` declares two operations that boot an application.
+`Entry/Abstract/App` declares the operations that boot an application.
 
 **`start` runs the process-wide steps, and then calls `app`.** It installs a
 default throwable handler, records the start time, sets the base path and sets
@@ -511,10 +511,10 @@ the bridge on purpose. The bridges, their config contracts and their commands ar
 ## How each port expresses it
 
 [`PORTS.md`](../../convention/PORTS.md) requires every port to express a shape
-before it is settled. This shape needs three things: a contract that extends a
-contract, a check of whether a value implements a contract, and a way to name
-two classes that share a name. `language/<name>/README.md` says how each language
-expresses each one, and why. Two languages are exceptions.
+before it is settled. This shape needs a contract that extends a contract, a check
+of whether a value implements a contract, and a way to name two classes that share a
+name. `language/<name>/README.md` says how each language expresses each one, and
+why. These languages are exceptions.
 
 **Go composes**, because it has no inheritance. The application struct of a
 protocol embeds the one shared application struct.
