@@ -202,8 +202,9 @@ Three shapes extend the basic case:
   when a case is about some of the fields, or when the full projection holds a value
   that no case can fix. The language, the runtime, the clock or a random source sets
   such a value, and the path of a source file is one. Never leave out a value only
-  because no document defines it. That value gets a definition first. Warning: a full
-  projection copied from one port puts that port's behavior into the vector.
+  because no document defines it. When the ports agree, the vector holds the agreed
+  value. When they differ, the component document defines the value first. Warning: a
+  full projection copied from one port puts that port's behavior into the vector.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
   object, in order. `expect` holds one result for each step, and a call with no
   result gives `null`. When `returns` is a map of fields, `expect` holds those
