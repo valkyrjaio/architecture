@@ -11,9 +11,8 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 
 ## Layout & naming
 
-- **New repos** are scaffolded from the language's `template` repo
-  (`project-template-go`, in progress) — the source of truth for repo/file/class
-  structure (canonical rule: §3.9).
+- **New repos** are scaffolded from **`project-template-go`** — the source of
+  truth for repo/file/class structure (canonical rule: §3.9).
 - **Module path:** `github.com/valkyrjaio/valkyrja-go/vN`, where `vN` is the
   current year major (see [`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md)).
   Components map to lowercase packages (`container`, `http`, `cli`, `event`,
@@ -49,7 +48,8 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
   contracts; the cache-optional design calls those interface methods directly on
   the provider structs at bootstrap.
 - **Binding keys:** string constants (no `::class` equivalent), in `const`
-  blocks. A component package sits directly under the module path, so no Go
+  blocks in the `constant` package. Each constant is the type name with the suffix
+  `ServiceID` (`ContainerContractServiceID`). A component package sits directly under the module path, so no Go
   directory carries the framework name. The key replaces the module prefix with
   `valkyrja`, writes a dot between each segment, and drops the `Contract`
   segment because the type name ends in `Contract` already
@@ -63,19 +63,29 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 ### Errors (not exceptions)
 
 Go has no exceptions — errors are values, and Go uses the **`*Error` suffix**
-throughout (not `*Exception`, which is foreign to Go). The error types are
-exported structs — `ValkyrjaRuntimeError`, `ValkyrjaInvalidArgumentError`,
-`ContainerNotFoundError`, etc. — with an unexported marker interface
-(`valkyrjaThrowable` embedding `error`) standing in for the abstract base and
-unexported categoricals like `containerRuntimeError`. Return errors; do not
-`panic` for normal control flow. Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+throughout (not `*Exception`, which is foreign to Go).
+
+- **The root is the exported interface `ThrowableContract`**, which embeds `error`. Each
+  component has its own contract that embeds the root, such as `ContainerThrowable`.
+- **The error types are exported structs.** `ValkyrjaRuntimeError` and
+  `ValkyrjaInvalidArgumentError` are the framework bases. `ContainerInvalidArgumentError`
+  embeds a framework base, and `ContainerInvalidReferenceError` embeds the component base.
+- **Return only a concrete error.** Go has no abstract type, so the compiler does not
+  enforce this rule.
+- **Never use a base as the target of `errors.As`.** The function does not match an
+  embedded struct. Test for the root, for a component contract, or for the concrete error.
+- **Return an error.** Do not `panic` for normal control flow. A service factory, a
+  publisher and a handler each return an `error` as the last value.
+
+[`README.md`](README.md#1-throwables--errors) holds the form of each type. Detail:
+[`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
 
 ## Structure taxonomy
 
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies
-loosely — Go's model diverges most of the five. Segments are **lowercase**
+loosely — Go's model diverges the most. Segments are **lowercase**
 packages: `contract`, `provider`, `data`, `factory`, `constant`, `security`,
 `command`.
 
@@ -83,8 +93,7 @@ Go nuances:
 
 - **Reserved words can't be package names.** `type`, `const`, `func`, `map`,
   `range`, `interface`, `return` are Go keywords — never use them as a package
-  segment (so the `Type\` segment is spelled differently; confirm the port's
-  choice in [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md)).
+  segment. The `Type\` segment is the package `type_`.
 - **No abstract classes, enums, or traits.** Enums are `const` blocks; shared
   behavior is struct embedding; there are no `abstract`/`enum`/`trait` segments.
 - **Overridable steps** use a steps contract, which
@@ -112,8 +121,8 @@ Go nuances:
 ## Build & CI tools
 
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
-  walk the provider tree and generate the cache data struct of each major component; triggered via
-  `go generate`. Dev-only; the framework has zero AST deps.
+  walk the provider tree and generate the cache data struct of each major component. The command
+  is `go tool sindri generate`, and an application triggers the command via `go generate`. Dev-only; the framework has zero AST deps.
 - **CI:** an analyzer on `go/analysis` checks the architecture. `golangci-lint` covers
   static analysis, limits on a method, security, dead code and formatting. It bundles
   staticcheck, `go vet`, errcheck, gosec (security), revive, unused (dead code),
@@ -121,14 +130,33 @@ Go nuances:
 
 ### CI gate (run before done)
 
-**Every check green, all tests pass, coverage 100%.** Run the full gate:
-`gofmt`/`goimports` (clean) → the analyzer on `go/analysis` → `golangci-lint run` → `go test -cover ./...`.
+**Every check green, all tests pass, coverage 100%.** Run the full gate with `make ci`,
+from the root `Makefile`:
+
+| Step           | Does                                                             |
+| -------------- | ---------------------------------------------------------------- |
+| `tidy-check`   | fails when `go.mod` or `go.sum` is not tidy                      |
+| `config-check` | fails when `.golangci.yml` differs from the shared configuration |
+| `header-check` | fails when a Go file has no license header, or the wrong one     |
+| `fmt-check`    | fails when `gofmt` or `goimports` finds a difference             |
+| the analyzer   | checks the architecture, on `go/analysis`                        |
+| `lint`         | runs `golangci-lint`                                             |
+| `coverage`     | runs the tests, and fails below 100% statement coverage          |
+
+- **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
+  passes at any value.
+- **Never edit `.golangci.yml` by hand.** `valkyrjalint` writes the file from the package
+  `ci-golangcilint-go`. Change the rule in that package and release the package. Upgrade the
+  pin with `go get tool`, then run `make config-write`.
+- **Run `make header-fix` to write the license header.** The target takes the name of the
+  package from `.github/ci/copyright-header/config`.
 
 ### Pinned tool modules: upgrade with `go get tool`, never `go get -u tool`
 
-golangci-lint is pinned in an isolated tool module (`.github/ci/lint/go.mod`, the
-analog of PHP's per-tool `.github/ci/<tool>/composer.json`) and run via
-`go tool -modfile=…`, so its dependency graph never mixes with the framework's.
+An isolated tool module, `.github/ci/lint/go.mod`, pins golangci-lint and
+`valkyrjalint`. It is the analog of PHP's per-tool `.github/ci/<tool>/composer.json`. Run
+both via `go tool -modfile=…`, so that their dependency graph never mixes with the
+framework's.
 That module is upgraded with **`go get tool`** — the `tool` meta-pattern with no
 `-u`.
 
@@ -165,9 +193,36 @@ make.
 
 ## Go-specific notes
 
+- **The query, the form, the cookies and the uploaded files: lists, in an order that a map
+  cannot hold.** `url.Values` is a `map[string][]string`, so it holds the list of each name.
+  A Go map promises no order, and the collection must keep the names in the order each name
+  first appears. [`HTTP.md`](../../component/http/HTTP.md) lists the methods of the
+  collection. A Go collection needs these:
+  - **A slice of the names beside the map.** The collection appends a name to the slice when
+    the name first appears. The slice gives the order, and the map gives the lookup.
+  - **An ordered form for every method that takes or returns several names.** `GetAll`,
+    `GetOnly`, `GetAllExcept`, `With` and `WithAdded` lose the order with a bare map. An
+    `iter.Seq2[string, []string]` and a slice of name and value pairs both keep the order.
+  - **Its own pass over the raw source.** `url.ParseQuery`, `Request.Form` and
+    `multipart.Form` each return maps, so the order of the names is lost already. Read the
+    raw query, the raw form body and the raw `Cookie` header. Read a multipart body part
+    by part, with `multipart.Reader`.
+
+  ```go
+  // Wrong: the range over a map gives the names in a random order.
+  for name, values := range url.Values(params) {
+  	write(name, values)
+  }
+
+  // Right: the slice holds the order, and the map holds the values.
+  for _, name := range c.names {
+  	write(name, c.values[name])
+  }
+  ```
+
 - **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, and RE2's
-  limits.** Decided ahead of the HTTP routing port so it is built right the first
-  time. Go's `regexp` is **RE2**, not PCRE, which constrains the shape three ways:
+  limits.** Go's `regexp` is **RE2**, not PCRE, which constrains the
+  shape:
   - **Named groups are `(?P<name>…)`.** Go 1.22+ also accepts the `(?<name>…)`
     spelling Java and TypeScript emit, but `(?P<name>…)` is the portable form,
     compiles on every toolchain, and matches Python's only option (see
