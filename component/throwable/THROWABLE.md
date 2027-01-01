@@ -106,7 +106,7 @@ cannot extend it, so the contract stands alone and the abstract bases carry the
 inheritance instead. Python is an exception: its `except` accepts only a class that
 extends `BaseException`, so the root extends `Exception`.
 
-Beneath the root sit **the abstract bases**, and the split is the one every
+Beneath the root sit **these abstract bases**, and the split is the one every
 language already makes:
 
 | Base                     | Means                                                |
