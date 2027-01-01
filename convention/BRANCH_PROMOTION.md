@@ -10,7 +10,7 @@ the work.
 ## 1. The problem
 
 A fix merges to the lowest affected `??.x` branch that the port supports (see
-[`AGENTS.md`](../AGENTS.md) §7). Every higher branch and `master` need the same
+[`PULL_REQUESTS.md`](PULL_REQUESTS.md#the-target-branch)). Every higher branch and `master` need the same
 fix. A fix that merges to `master` needs no pick. A person who must remember each pick forgets one sooner or later, and a
 higher branch then falls behind. The risk grows with each open version branch.
 

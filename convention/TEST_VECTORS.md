@@ -552,7 +552,7 @@ difference between the two is a failure in both.
 ## Changing a vector
 
 A vector is a contract, so a change to a vector follows the rules for a
-cross-language change in [`AGENTS.md`](../AGENTS.md) §7:
+cross-language change in [`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes):
 
 - **A new case** states a behavior that every port must have. Add it in Forseti first.
 - **A changed `expect`** changes the behavior of every port. The change is a
