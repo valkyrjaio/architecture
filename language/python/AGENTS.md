@@ -174,6 +174,9 @@ Each tool has a `pyproject.toml` of its own. Ruff must have these rules and limi
 
 ```toml
 # .github/ci/ruff/pyproject.toml
+[tool.ruff]
+line-length = 120
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF", "CPY001", "PLR0915", "C901"]
 ignore = ["N818"]
