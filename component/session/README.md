@@ -394,8 +394,9 @@ through [Cache](../cache/README.md).
 
 A cookie adapter adds its cookie to the
 [response cookie collection](../http/README.md#set-a-cookie-without-the-response) when the
-container holds one, and otherwise sends it through the runtime. Write to the session before
-the `ResponseSent` stage, because the client has the response already when that stage runs.
+container holds one. Otherwise it sends the cookie through the runtime, where the runtime
+can send one. Write to the session before the `ResponseSent` stage, because the client has
+the response already when that stage runs.
 
 ### Configuring the runtime adapter
 
