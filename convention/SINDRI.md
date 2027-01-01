@@ -168,6 +168,11 @@ run reports every failure. The run then returns the general error of
 [`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
 wrote or skipped every class.
 
+**A failure before the first class stops the run.** An unreadable config and a
+provider cycle are such failures. The tool generates no class, writes the reason as
+an error, and returns the general error. For a cycle, the reason names each provider
+on the cycle.
+
 ---
 
 ## Permitted variation
