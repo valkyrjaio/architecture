@@ -16,15 +16,17 @@ $table = $class::getTable();
 $entity = $class::fromValue($raw);
 ```
 
-Not every Valkyrja language supports this:
+Not every Valkyrja language lets an interface require a static method. The table covers
+that declaration, and not the call:
 
-| Language       | Static interface methods | Notes                                                    |
-| -------------- | ------------------------ | -------------------------------------------------------- |
-| **PHP**        | Yes                      | Permitted by the language                                |
-| **Java**       | No                       | Static interface methods exist but cannot be overridden  |
-| **TypeScript** | No                       | Same limitation as Java                                  |
-| **Go**         | No                       | No static methods at all; interfaces are instance-only   |
-| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check |
+| Language       | Static interface methods | Notes                                                      |
+| -------------- | ------------------------ | ---------------------------------------------------------- |
+| **PHP**        | Yes                      | Permitted by the language                                  |
+| **Java**       | No                       | Static interface methods exist but cannot be overridden    |
+| **Kotlin**     | No                       | An interface cannot require a method of a companion object |
+| **TypeScript** | No                       | Same limitation as Java                                    |
+| **Go**         | No                       | No static methods at all; interfaces are instance-only     |
+| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check   |
 
 Not every language can enforce or dynamically dispatch a static interface method.
 **No port calls a static method on a variable class, PHP included.** This
@@ -32,8 +34,8 @@ document covers that call, and it covers nothing else.
 
 A call that a class makes on itself is not that call. PHP writes it `static::`,
 Python writes it `cls`, and TypeScript writes it `this` in a static method or
-`this.constructor` in an instance method
-([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)).
+`this.constructor` in an instance method. [`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)
+uses it for the steps of an entry point.
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
@@ -219,9 +221,24 @@ convention.
 
 ### 3. A Behavior
 
+PHP pattern:
+
+```php
+// $class holds a class name.
+$class::validate($request);
+```
+
 The framework holds a class in a variable and calls an operation on it. The framework
 resolves an instance from the container instead, and calls the operation through its
-contract.
+contract:
+
+```php
+$container->getSingleton($class)->validate($request);
+```
+
+```java
+container.getSingleton(validatorClass).validate(request);
+```
 
 ---
 
