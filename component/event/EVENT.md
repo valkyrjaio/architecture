@@ -241,9 +241,9 @@ collections in [`HTTP.md`](../http/HTTP.md) and the other protocols hold their r
 same way, for the same reason.
 
 An operation has two forms when it asks after, replaces or removes listeners, or reads
-the listeners of an event. The bare form takes the listener or the event itself, and
-the form with a `ById` suffix takes its id. An add takes the listener, which holds its
-own ids.
+the listeners of an event. The bare form takes the listener or the event itself. The
+form with a `ById` suffix takes the name of the listener or the id of the event. An add
+takes the listener, which holds both.
 
 The collection answers whether a listener is registered, adds and removes one, reports
 every listener for an event, replaces the whole set for an event, and exports and
