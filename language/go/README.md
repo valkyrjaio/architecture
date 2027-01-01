@@ -571,7 +571,6 @@ type channelState struct {
 
 func (s *channelState) IsReady() bool { return s.ready }
 
-// MailChannel has IsReady from the embedded struct.
 type MailChannel struct {
 	channelState
 
