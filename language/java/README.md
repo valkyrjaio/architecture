@@ -44,6 +44,19 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
         └── ComponentSpecificInvalidArgumentException (concrete)
 ```
 
+Each base declares the method of the root:
+
+```java
+public abstract class ValkyrjaInvalidArgumentException
+        extends IllegalArgumentException
+        implements ThrowableContract {
+    @Override
+    public String getTraceCode() {
+        return ThrowableFactory.getTraceCode(this);
+    }
+}
+```
+
 ### Rules
 
 - `ValkyrjaInvalidArgumentException` extends
@@ -62,6 +75,7 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
 - Unique subcomponents: `UploadedFileRuntimeException` etc. A name that reads as a
   component of its own takes the prefix even so, so the Request subcomponent gives
   `HttpRequestRuntimeException`
+- The suffix is `*Exception`, because Java and its major frameworks, such as Spring, use it
 - One file cannot import two exceptions with the same simple name. The
   `ComponentName*` prefix prevents that
 

@@ -46,6 +46,15 @@ extends it. The bases are abstract, and each one implements the root:
 - `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name, native
   root)
 
+```kotlin
+abstract class ValkyrjaInvalidArgumentException(message: String? = null, cause: Throwable? = null) :
+    IllegalArgumentException(message, cause), ThrowableContract {
+    override fun getTraceCode(): String = ThrowableFactory.getTraceCode(this)
+}
+```
+
+The suffix is `*Exception`, as in Java, because both ports share their native roots.
+
 Then abstract `Component*` → concrete `Component<Specific>Exception`. Only a concrete
 exception is thrown. `Throwable` is a class in Kotlin, so the root cannot extend it, and
 a `catch` cannot name the root. Catch `RuntimeException`, and test for the root:

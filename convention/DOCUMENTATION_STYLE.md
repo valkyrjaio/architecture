@@ -229,7 +229,9 @@ This rule governs the architecture repository.
 **The root documents, `convention/` and `component/` apply to every language.** They
 state what each port must do. They name a language only for an exception, and they give
 the reason for the exception with it. The lists of the ports, of their package names,
-and of their version support also name each language. An upgrade guide does too.
+and of their version support also name each language. A table can also compare the
+languages, where it shows how a rule or an exception applies in each one. An upgrade
+guide names a language too.
 
 **`language/<name>/` says how that language implements what the architecture requires,
 and why that way.** It applies to every repository of that language. It holds the tools,

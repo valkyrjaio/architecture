@@ -19,7 +19,8 @@ Every exception and throwable across every component must follow the convention:
 - Root → the interface `ThrowableContract`, with no framework prefix. Every throwable of the framework carries it, the
   bases included, so one `catch (ThrowableContract $e)` catches them all
 - Component contract → `<Component>Throwable` (e.g. `ContainerThrowable`), which extends `ThrowableContract`
-- Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`)
+- Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`). Each base extends the
+  PHP exception of the same name without the prefix, so `catch (\InvalidArgumentException $e)` also catches it
 - Component → `ComponentName*` (e.g. `ContainerRuntimeException`, `HttpRuntimeException`)
 - Shared subcomponent → `ParentComponentSubComponent*` (e.g. `HttpRoutingRuntimeException`,
   `CliRoutingRuntimeException`)
@@ -27,6 +28,7 @@ Every exception and throwable across every component must follow the convention:
   component of its own takes the prefix even so (e.g. `HttpRequestRuntimeException`)
 - Sub-subcomponent → prepend only as many parent names as the name needs to collide with nothing a
   caller sees beside it
+- Suffix → `*Exception`, because PHP and its major frameworks, such as Laravel and Symfony, use it
 
 ### All base and categorical exceptions are abstract
 
@@ -34,6 +36,19 @@ Every exception and throwable across every component must follow the convention:
 - `ValkyrjaInvalidArgumentException`
 - Every `Component*RuntimeException`
 - Every `Component*InvalidArgumentException`
+
+```php
+abstract class ValkyrjaInvalidArgumentException extends InvalidArgumentException implements ThrowableContract
+{
+    #[Override]
+    public function getTraceCode(): string
+    {
+        return ThrowableFactory::getTraceCode($this);
+    }
+}
+```
+
+PHP enforces the rule. `new ValkyrjaRuntimeException()` raises an `Error`, because the class is an `abstract class`.
 
 ### Every component has categorical abstracts
 

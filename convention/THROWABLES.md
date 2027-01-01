@@ -11,37 +11,30 @@ This rule is recursive and applies at every level of the hierarchy.
 
 ### The Suffix Convention
 
-The `*` in `ComponentName*` represents a language-native suffix. The suffix is chosen per language to match what major
-frameworks in that ecosystem use:
+The `*` in `ComponentName*` is a suffix. A port uses the suffix that the major frameworks of its language use, which is
+`*Exception`. **Go is the exception, and it uses `*Error`**, because `*Exception` is foreign to Go.
 
-| Language   | Suffix       | Major frameworks                                 |
-| ---------- | ------------ | ------------------------------------------------ |
-| PHP        | `*Exception` | Laravel, Symfony                                 |
-| Java       | `*Exception` | Spring                                           |
-| Kotlin     | `*Exception` | same roots as Java                               |
-| Scala      | `*Exception` | same roots as Java                               |
-| Python     | `*Exception` | FastAPI, Django, NestJS-equivalent               |
-| TypeScript | `*Exception` | NestJS                                           |
-| Go         | `*Error`     | idiomatic Go — `*Exception` does not exist in Go |
+| Language       | Suffix       | The choice rests on                                                                                                                                        |
+| -------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PHP**        | `*Exception` | the built-in classes, Laravel and Symfony                                                                                                                  |
+| **Java**       | `*Exception` | the built-in classes and Spring                                                                                                                            |
+| **Kotlin**     | `*Exception` | the same native classes as Java                                                                                                                            |
+| **Scala**      | `*Exception` | the same native classes as Java                                                                                                                            |
+| **Python**     | `*Exception` | FastAPI, as in `HTTPException`. The built-in classes mostly use `*Error`                                                                                   |
+| **TypeScript** | `*Exception` | NestJS, as in `HttpException`. The built-in classes use `*Error`                                                                                           |
+| **Go**         | `*Error`     | the common name of an error type. The standard library names an error value with no suffix or with the `Err` prefix, such as `io.EOF` and `os.ErrNotExist` |
 
-Go is the only port that uses `*Error`. The Go standard library itself uses no suffix at all (`io.EOF`,
-`os.ErrNotExist`) but `*Error` is more conventional for custom framework error types than `*Exception` which is entirely
-foreign to Go.
+The **stem** is the same in every port, such as `ContainerInvalidReference`, `HttpRoutingNotFound` and
+`HttpRequestInvalidMethod`. A reader of one port therefore recognizes the throwable of another port.
 
-The **stem** is always identical across all ports — `ContainerInvalidReference`, `HttpRoutingNotFound`,
-`HttpRequestInvalidMethod`.
-Only the suffix differs for Go. Cross-port legibility is preserved at the stem level which is the meaningful part.
-
-**Examples across ports:**
-
-| PHP / Java / Python / TypeScript     | Go                               |
+| `*Exception`                         | `*Error`, in Go                  |
 | ------------------------------------ | -------------------------------- |
 | `ContainerInvalidReferenceException` | `ContainerInvalidReferenceError` |
 | `HttpRoutingNotFoundException`       | `HttpRoutingNotFoundError`       |
 | `HttpRequestInvalidMethodException`  | `HttpRequestInvalidMethodError`  |
 | `ValkyrjaRuntimeException`           | `ValkyrjaRuntimeError`           |
 
-### The Four Levels
+### The Levels
 
 | Level                 | Convention                     | Notes                                                      |
 | --------------------- | ------------------------------ | ---------------------------------------------------------- |
@@ -67,7 +60,7 @@ flattens a package into one namespace puts those names in one place. A bare name
 that reads as a component of its own therefore takes the parent prefix, even where
 the framework holds that name once.
 
-**Sub-subcomponent examples** (using PHP/Java/Python/TypeScript suffix):
+**Sub-subcomponent examples:**
 
 - `Http\Message` — `Message` is shared with gRPC → `HttpMessageRuntimeException`
 - `Http\Message\Request` — `Request` reads as a component of its own →
@@ -83,23 +76,23 @@ the framework holds that name once.
 - `Cli\Routing` — shared, different parent → `CliRoutingRuntimeException`
 - `Bifrost\Cli\Http` — a bridge takes the names of both of its components → `CliHttpRuntimeException`
 
-Go uses `*Error` suffix throughout: `HttpMessageRuntimeError`, `HttpRequestRuntimeError`,
-`HttpStreamRuntimeError` etc.
-
 ---
 
 ## Abstract Enforcement
 
-Every base and categorical exception is **abstract**. The language enforces this where it can.
+Every base and categorical exception is **abstract**. The language enforces this where it can. Python and Go do not:
 
-- **PHP** — `abstract class` prevents `new ValkyrjaRuntimeException()`
-- **Java** — `abstract class` is a compile-time error if instantiated directly
-- **Python** — an abstract base does not prevent it, because an exception class skips the check of `ABC`. The constructor of
-  each base can raise an error
-- **TypeScript** — `abstract class` is a compile-time TypeScript error
-- **Go** — a struct can always be created, so the rule holds by review
+| Language       | The construction of an abstract exception                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------- |
+| **PHP**        | fails at run time                                                                                              |
+| **Java**       | does not compile                                                                                               |
+| **Kotlin**     | does not compile                                                                                               |
+| **Scala**      | does not compile                                                                                               |
+| **TypeScript** | does not compile                                                                                               |
+| **Python**     | succeeds, because an exception class skips the check of `ABC`. The constructor of each base can raise an error |
+| **Go**         | succeeds, because Go has no abstract type. Review enforces the rule                                            |
 
-No abstract exception should ever appear in a `throw` / `raise` statement. Only concrete specific exceptions are thrown.
+No abstract exception appears in a statement that throws. Only a concrete, specific exception is thrown.
 
 ---
 
@@ -127,8 +120,6 @@ base directly, and it implements the contract of its component.
 
 ## The Full Hierarchy
 
-The `*Exception` suffix applies to PHP, Java, Python, and TypeScript. Go uses `*Error` throughout.
-
 ```
 ThrowableContract                                  (contract)
 └── ComponentThrowable                             (contract · always present)
@@ -145,14 +136,38 @@ Language root (e.g. \InvalidArgumentException)
             Exception / Error
 ```
 
-Every throwable carries the root, the two bases included. So one test for
-`ThrowableContract` finds everything that the framework raises. Two languages
-cannot name a contract in a catch. Java catches a class only, so a caller catches
-`RuntimeException` and tests it with `instanceof ThrowableContract`. TypeScript has
-no contract at run time, so a caller tests with the guard
-`ThrowableContract.instanceOf(error)`. The root is a contract
-and not a class
+Every throwable carries the root, the bases included. So one test for `ThrowableContract` finds everything that the
+framework raises. The root is a contract and not a class
 ([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
+
+Java, Kotlin and TypeScript cannot name a contract in a catch. Java and Kotlin catch a class only, and TypeScript has no
+contract at run time. A caller there catches a wider type and tests it for the root:
+
+| Language       | How a caller finds the root                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| **PHP**        | names `ThrowableContract` in the `catch`                                                    |
+| **Java**       | catches `RuntimeException`, and tests `instanceof ThrowableContract`                        |
+| **Kotlin**     | catches `RuntimeException`, and tests `is ThrowableContract`                                |
+| **Scala**      | names `ThrowableContract` in a pattern of the `catch`                                       |
+| **Python**     | names `ThrowableContract` in the `except`. The contract is a class that extends `Exception` |
+| **TypeScript** | catches every error, and tests it with the guard `ThrowableContract.instanceOf(error)`      |
+| **Go**         | calls `errors.As` with a target of the type `ThrowableContract`                             |
+
+**Each framework base extends the native exception of its language that has the same meaning.** So a caller that catches the
+native exception also catches the throwable of Valkyrja. The stem of the base is the same in every port, also where the
+native exception has another name. A language with no such native exception uses its general one.
+
+| Language       | `ThrowableContract` extends                     | `ValkyrjaRuntimeException` extends         | `ValkyrjaInvalidArgumentException` extends |
+| -------------- | ----------------------------------------------- | ------------------------------------------ | ------------------------------------------ |
+| **PHP**        | `\Throwable`                                    | `\RuntimeException`                        | `\InvalidArgumentException`                |
+| **Java**       | nothing, because `Throwable` is a class         | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Kotlin**     | nothing, because `Throwable` is a class         | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Scala**      | `Throwable`, because a trait can extend a class | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Python**     | `Exception`                                     | `RuntimeError`                             | `ValueError`                               |
+| **TypeScript** | `Error`                                         | `Error`                                    | `Error`                                    |
+| **Go**         | `error`                                         | nothing, because Go has no exception class | nothing, because Go has no exception class |
+
+The section on throwables of each language document shows the declaration and the catch.
 
 ---
 
@@ -174,8 +189,7 @@ component document must list each message beside the failure that gives it, and 
   never write its content.
 - **Text from outside Valkyrja is not part of a message.** A library, a database and an operating system each write their
   own text, and that text differs between languages, versions and hosts. The message states in Valkyrja's words what
-  failed. The throwable keeps the original failure as its cause, so a reader still finds the original text there. In Go,
-  `Error()` returns the message alone, and `Unwrap()` returns the cause.
+  failed. The throwable keeps the original failure as its cause, so a reader still finds the original text there.
 
 ```php
 // Wrong. The text of the driver becomes the message.
@@ -230,8 +244,6 @@ ValkyrjaInvalidArgumentException (abstract)
     └── ContainerInvalidReferenceException (concrete)
     └── ContainerCyclicAliasException (concrete)
 ```
-
-Go equivalents: `ContainerInvalidPublishCallbackError`, `ContainerInvalidReferenceError`, `ContainerCyclicAliasError`.
 
 ### Http — Shared Subcomponent (Routing)
 
@@ -294,190 +306,6 @@ ValkyrjaRuntimeException (abstract)
    - Always yes → concrete, named for the problem, never throw an abstract
 
 ---
-
-## Language Root Mapping
-
-| Concept                  | PHP                         | Java                       | Go                  | Python          | TypeScript |
-| ------------------------ | --------------------------- | -------------------------- | ------------------- | --------------- | ---------- |
-| Throwable                | `\Throwable`                | `Throwable`                | `error` (interface) | `BaseException` | `Error`    |
-| RuntimeException         | `\RuntimeException`         | `RuntimeException`         | `error` (struct)    | `RuntimeError`  | `Error`    |
-| InvalidArgumentException | `\InvalidArgumentException` | `IllegalArgumentException` | `error` (struct)    | `ValueError`    | `Error`    |
-
-### Java / Kotlin / Scala Note
-
-Java has no `InvalidArgumentException` — the idiomatic root is `IllegalArgumentException`. Valkyrja names the framework
-base `ValkyrjaInvalidArgumentException` for cross-port parity while extending `IllegalArgumentException` under the hood:
-
-```java
-// extends java.lang.IllegalArgumentException for language-level catchability
-// named ValkyrjaInvalidArgumentException for cross-port parity
-public abstract class ValkyrjaInvalidArgumentException
-        extends IllegalArgumentException
-        implements ThrowableContract {
-    @Override
-    public String getTraceCode() {
-        return ThrowableFactory.getTraceCode(this);
-    }
-}
-```
-
-Kotlin and Scala map 1:1 with Java. All exceptions are unchecked by default in Kotlin — no `throws` declarations needed.
-
-### Go Note
-
-Go has no class hierarchy. The root contract and the two bases are maintained for parity. Go uses `*Error` suffix throughout — `*Exception`
-is foreign to the Go ecosystem. The Go standard library uses no suffix (`io.EOF`, `os.ErrNotExist`) but `*Error` is the
-most conventional choice for custom framework error types.
-
-```go
-// ThrowableContract — exported interface, so a caller can catch the root
-type ThrowableContract interface {
-	error
-	GetTraceCode() string
-}
-
-// ValkyrjaRuntimeError — exported struct (*Error suffix in Go)
-type ValkyrjaRuntimeError struct {
-	valkyrjaError // unexported struct that implements ThrowableContract
-}
-
-// ValkyrjaInvalidArgumentError — exported struct
-type ValkyrjaInvalidArgumentError struct {
-	valkyrjaError
-}
-```
-
-Component categoricals follow the same `*Error` suffix:
-
-```go
-// always present per component — the contract, and a struct for each base
-type ContainerThrowable interface {
-	ThrowableContract
-
-	// The mark separates this contract from the contract of another component,
-	// because Go compares two interfaces by their methods only.
-	IsContainerThrowable() bool
-}
-
-type ContainerRuntimeError struct {
-	ValkyrjaRuntimeError
-}
-
-func (e *ContainerRuntimeError) IsContainerThrowable() bool { return true }
-
-type ContainerInvalidArgumentError struct {
-	ValkyrjaInvalidArgumentError
-}
-
-func (e *ContainerInvalidArgumentError) IsContainerThrowable() bool { return true }
-
-// concrete — exported struct
-type ContainerInvalidReferenceError struct {
-	ContainerInvalidArgumentError
-}
-```
-
-Callers use `errors.As` / `errors.Is` as the catch boundary:
-
-```go
-var target *ContainerInvalidReferenceError
-if errors.As(err, &target) {
-	// handle specifically
-}
-```
-
-Warning: `errors.As` does not match a struct that the error embeds. A target of `*ContainerInvalidArgumentError` never
-matches a `*ContainerInvalidReferenceError`. In Go, a caller tests for the concrete error, for the contract of a
-component, or for the root.
-
-### Python Note
-
-Each base extends the exception of the language and the root:
-
-```python
-# Python catches only a class that extends BaseException, so the root extends Exception.
-class ThrowableContract(Exception):
-    def get_trace_code(self) -> str:
-        return ThrowableFactory.get_trace_code(self)
-
-
-class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
-    pass
-
-
-# parity name — extends ValueError for language-level catchability
-class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract):
-    pass
-```
-
-### TypeScript Note
-
-The two bases extend `Error` and implement the root — TypeScript has no distinct `RuntimeError` or `InvalidArgumentError` built-ins:
-
-```typescript
-export interface ThrowableContract extends Error {
-  getTraceCode(): string;
-}
-
-// The guard exists at run time, and the interface does not.
-export namespace ThrowableContract {
-  export function instanceOf(value: unknown): value is ThrowableContract {
-    return value instanceof Error && 'getTraceCode' in value;
-  }
-}
-
-export abstract class ValkyrjaRuntimeException
-  extends Error
-  implements ThrowableContract
-{
-  getTraceCode(): string {
-    return ThrowableFactory.getTraceCode(this);
-  }
-}
-
-export abstract class ValkyrjaInvalidArgumentException
-  extends Error
-  implements ThrowableContract
-{
-  getTraceCode(): string {
-    return ThrowableFactory.getTraceCode(this);
-  }
-}
-```
-
-No typed throws on function signatures — hierarchy is enforced structurally via `abstract class`, not by the compiler.
-Result pattern available as additive opt-in:
-
-```typescript
-type Result<T, E extends Error> =
-  { success: true; value: T } | { success: false; error: E };
-
-// opt-in alongside standard throw/catch
-function tryMake<T>(abstract: string): Result<T, ContainerThrowable> {}
-```
-
----
-
-## Suffix Decision — *Exception vs *Error
-
-The question of whether to use `*Exception` or `*Error` as the class suffix across ports was investigated by examining
-what major frameworks in each ecosystem actually use:
-
-- **Go** major frameworks (Gin, Echo, Fiber) — mixed conventions, no `*Exception` anywhere. Go's standard library itself
-  uses no suffix or `Err*` prefix for sentinels. `*Error` is the most idiomatic choice for custom framework error types.
-- **Python** major frameworks (FastAPI, Django) — predominantly `*Exception`. FastAPI uses `HTTPException`,
-  `RequestValidationError`. Python's own library convention (requests, SQLAlchemy) uses `*Error` suffix, creating a
-  community split.
-- **TypeScript / NestJS** — `*Exception` throughout. NestJS uses `HttpException`, `NotFoundException`,
-  `BadRequestException` as its core naming.
-- **PHP / Java** — `*Exception` is the universal convention in both ecosystems.
-
-**Decision:** Language-native suffix per port. The major frameworks of PHP, Java, Python and TypeScript use `*Exception`
-as their dominant convention. Go is the exception — `*Exception` is entirely foreign there, and `*Error` is the
-idiomatic Go choice.
-
-The stem is always identical across all ports (`ContainerInvalidReference`, `HttpRoutingNotFound`) — only the suffix differs for
-Go. Cross-port legibility is preserved at the stem level which is the meaningful part.
 
 ## Discussion Summary
 

@@ -103,7 +103,16 @@ These forms do not work:
 - Unique subcomponents: `UploadedFileRuntimeError`. A name that reads as a
   component of its own takes the prefix even so, so the Request subcomponent gives
   `HttpRequestRuntimeError`
-- The `*Error` suffix, and never `*Exception`, which is foreign to Go
+- The `*Error` suffix, and never `*Exception`, which is foreign to Go. The standard
+  library names an error value with no suffix or with the `Err` prefix, such as `io.EOF`
+  and `os.ErrNotExist`. For an error type, `*Error` is the usual form, as in
+  `os.PathError`
+
+### The message and the cause
+
+`Error()` returns the message alone, and `Unwrap()` returns the cause. The message is the
+same in every port, and the text of the cause is not. A caller reads the cause with
+`errors.Unwrap`, and `errors.Is` and `errors.As` also find it.
 
 ### Error checking
 
