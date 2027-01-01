@@ -26,11 +26,11 @@ installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
 Only these places construct or boot an application: this component, the protocol
-`Application` subcomponents, and a bridge that reads another protocol for Cli.
-That bridge boots the other protocol's application through its entry
-point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
-component reads an application only through a contract that the container
-resolves: the shared `ApplicationContract`, or its own protocol's contract.
+`Application` subcomponents, a bridge that reads another protocol for Cli, and an
+in-process client of Queue. The bridge boots the other protocol's application through
+its entry point ([Cli reads another protocol](#cli-reads-another-protocol)). The
+client boots the queue application through the entry that its config names. Every other
+component reads an application only through a contract that the container resolves: the shared `ApplicationContract`, or its own protocol's contract.
 
 ---
 
@@ -369,11 +369,11 @@ application runs one protocol, and Cli reads another protocol by booting it
 
 ### Each entry builds its own protocol's application
 
-The boot in `Entry/Abstract/App` stays shared. **These steps belong to
-the protocol:** construct the protocol's own application, bind that application under
-the protocol's application contract, and bind the config under the protocol's config
-contract. The shared boot does every other step, and it binds the application
-under the shared contract.
+The boot in `Entry/Abstract/App` stays shared. **These steps belong to the protocol:**
+construct the protocol's own application, bind that application under the protocol's
+application contract, and bind the config under the protocol's config contract. The
+shared boot does every other step, and it binds the application under the shared
+contract.
 
 **One class in each protocol holds these steps.** Http, Grpc and Queue each
 have a worker base beside the default entry. Their `Entry/Abstract/App` extends
