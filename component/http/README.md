@@ -149,9 +149,6 @@ own route with its own name.
 home() { }
 ```
 
-The default request methods are `HEAD` and `GET`. Name `requestMethods` to serve
-anything else.
-
 ### As data, in the provider
 
 Every port can declare a route as a data object that the provider constructs. In a port
@@ -189,7 +186,8 @@ path and the parameters, so a declaration states the path and leaves the pattern
 to the framework.
 
 A `Route` and a `DynamicRoute` also take `requestMethods`, the per-route middleware
-lists, `requestStruct` and `responseStruct`.
+lists, `requestStruct` and `responseStruct`. The default request methods are `HEAD` and
+`GET`. Name `requestMethods` to serve anything else, in a marker too.
 
 ### Listing the providers
 
