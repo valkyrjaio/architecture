@@ -322,6 +322,12 @@ language, for example, puts it in an attribute, and the key holds no attribute.
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
 
+**`NoCacheResponseMiddleware` sets `Cache-Control` to `no-store, no-cache,
+must-revalidate, post-check=0, pre-check=0`.** It also sets `Pragma` to `no-cache`
+and `Expires` to `Sun, 01 Jan 2014 00:00:00 GMT`. It runs in the `SendingResponse`
+stage, which comes before the write half, so the cache does not store the
+response of a route that lists it.
+
 The cache directory and the debug flag come from a config contract. An
 application that sets them implements that contract on its own config class,
 which is why a component's config is split per concern rather than held in one
