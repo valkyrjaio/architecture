@@ -54,6 +54,7 @@ would write into two sessions, and one would lose.
 | `start`               | begins the session, reading whatever was stored |
 | `isActive`            | reports whether it has started                  |
 | `getId` / `setId`     | reads and replaces the session identifier       |
+| `regenerateId`        | replaces the identifier with a new random one   |
 | `getName` / `setName` | reads and replaces the session's name           |
 | `has`                 | reports whether a key holds a value             |
 | `get`                 | reads one value                                 |
@@ -90,14 +91,17 @@ These operations change the stored entry:
 - **`setId` must open the session that the store holds under the new id.** The
   stored values replace the current ones, and the old entry stays. The stored
   session can belong to a visitor, so the current values must never overwrite it.
+- **`regenerateId` must make a random id, move the values to it and remove the old
+  entry.** The application never has to make an id.
 - **`destroy` must remove the entry.** The session keeps its id.
 
 The adapter must take an optional lifetime. Without one, an entry stays until
-something removes it, so an application that uses random ids needs a lifetime. Each
-use of the session renews it.
+something removes it, so an application that uses random ids needs a lifetime.
+Opening a session that holds values renews it, and so does each write.
 
 The application chooses how the id travels. A browser can carry the id in a cookie,
-but a command, a queue job and a gRPC call carry it another way.
+but a command, a queue job and a gRPC call carry it another way. An application that
+carries the id reads it with `getId`.
 
 ### The forgery token
 
@@ -183,8 +187,8 @@ cost paid on every request.
 
 ### Regenerate the identifier when the trust level changes
 
-Replace the identifier on sign-in, so a token captured before it cannot be used
-after. The setter has one other use: it opens the stored session of a visitor.
+A sign-in must call `regenerateId` by itself, so a token captured before it cannot be
+used after. `setId` has another use: it opens the stored session of a visitor.
 
 ### Destroy on sign-out
 

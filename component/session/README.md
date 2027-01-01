@@ -106,21 +106,22 @@ bindings. A test that wants neither binds both to the null adapter.
 
 ## Reading and writing
 
-| Method     | Does                                       | Takes                | Returns         |
-| ---------- | ------------------------------------------ | -------------------- | --------------- |
-| `start`    | reads what was stored, and begins          | nothing              | nothing         |
-| `isActive` | answers whether the session has started    | nothing              | a boolean       |
-| `getId`    | reads the session identifier               | nothing              | the identifier  |
-| `setId`    | replaces the session identifier            | an identifier        | nothing         |
-| `getName`  | reads the session name                     | nothing              | the name        |
-| `setName`  | replaces the session name                  | a name               | nothing         |
-| `has`      | answers whether a key holds a value        | a key                | a boolean       |
-| `get`      | reads the value under a key                | a key, and a default | the value       |
-| `set`      | writes one value                           | a key, and a value   | nothing         |
-| `remove`   | removes one key                            | a key                | whether it went |
-| `all`      | reads everything the session holds         | nothing              | the values      |
-| `clear`    | removes every value, and keeps the session | nothing              | nothing         |
-| `destroy`  | ends the session, and discards it          | nothing              | nothing         |
+| Method         | Does                                          | Takes                | Returns         |
+| -------------- | --------------------------------------------- | -------------------- | --------------- |
+| `start`        | reads what was stored, and begins             | nothing              | nothing         |
+| `isActive`     | answers whether the session has started       | nothing              | a boolean       |
+| `getId`        | reads the session identifier                  | nothing              | the identifier  |
+| `setId`        | replaces the session identifier               | an identifier        | nothing         |
+| `regenerateId` | replaces the identifier with a new random one | nothing              | nothing         |
+| `getName`      | reads the session name                        | nothing              | the name        |
+| `setName`      | replaces the session name                     | a name               | nothing         |
+| `has`          | answers whether a key holds a value           | a key                | a boolean       |
+| `get`          | reads the value under a key                   | a key, and a default | the value       |
+| `set`          | writes one value                              | a key, and a value   | nothing         |
+| `remove`       | removes one key                               | a key                | whether it went |
+| `all`          | reads everything the session holds            | nothing              | the values      |
+| `clear`        | removes every value, and keeps the session    | nothing              | nothing         |
+| `destroy`      | ends the session, and discards it             | nothing              | nothing         |
 
 The default on `get` is optional. Pass one where a missing key has an answer,
 and check `has` first where a missing key is a branch of its own.
@@ -191,30 +192,30 @@ session.set("cart.id", cart.id)
 
 ### Replace the identifier when the trust level changes
 
-An identifier captured before a sign-in names the session after it. Replace the
-identifier on sign-in, so the captured one stops naming anything.
+An identifier captured before a sign-in must not name the session after it. A sign-in
+through [Auth](../auth/README.md) replaces the identifier by itself. Replace it yourself
+at any other change of the trust level:
 
 ```text
-session.setId(randomIdentifier())
-
-session.set("user.id", user.id)
+session.regenerateId()
 ```
 
-An adapter that keeps the sessions of all visitors in one store, such as the cache
-adapter, moves the values to the new id and removes the old entry. Read the new id with
-`getId`, and give it to the visitor.
+The session makes the new identifier, so your application never has to. It keeps the
+values. The cache adapter also removes the entry under the old identifier.
 
-When the store already holds a session under the new id, `setId` opens that session. Its
-values replace the current ones.
+`setId` is for an identifier that you have already. When the cache adapter holds a session
+under that identifier, `setId` opens it, and its values replace the current ones.
+Otherwise the current values move to the identifier.
 
 ### `clear` keeps the session, `destroy` ends it
 
 Clearing empties a session the visitor still holds. Destroying ends it, so the
 identifier the visitor holds stops naming a session. The cache adapter also removes the
-stored entry. A sign-out destroys.
+stored entry. Another request that has the session open can store the entry again. A
+sign-out destroys.
 
-A session keeps its identifier after `destroy`. Set a new one before you store a value in
-that session again.
+A session keeps its identifier after `destroy`, and the visitor still holds it. Call
+`regenerateId` before you store a value in that session again.
 
 ```text
 // A sign-out ends the session.
@@ -285,7 +286,7 @@ override, and implementing nothing leaves every default in place.
 | `sessionName`    | the name every adapter starts with                                | none                         |
 
 `sessionId` and `sessionName` sit on the component config rather than on an
-adapter config, because every adapter takes both.
+adapter config, because they do not belong to one adapter.
 
 Warning: one fixed `sessionId` shares one session between all visitors on an adapter that
 keeps the sessions of all visitors in one store. The cache adapter is one. Leave
@@ -297,8 +298,9 @@ The cache adapter uses the id that it gets. It makes a random id when it gets no
 empty id counts as none. Your application chooses how the id travels: in a cookie, in a
 request header, on a command-line option, or in the metadata of a message.
 
-This publisher takes the id from a header. Register it for `CacheSession` in place of the
-publisher of the component:
+This publisher takes the id from a header. Register it for `CacheSession` in a provider that you
+list after the session component, because the later binding replaces the earlier one. Name
+`CacheSession` in `defaultSession`:
 
 ```text
 static publishCacheSession(container) {
@@ -314,15 +316,17 @@ static publishCacheSession(container) {
 }
 ```
 
-Read the id with `getId`, and give it to the visitor, who sends it with the next request.
+Read the id with `getId` when you build the response, because a sign-in replaces it. Give
+it to the visitor, who sends it with the next request. In a cookie, set the secure and the
+HTTP-only attributes.
 
 - **Set a lifetime, in seconds.** Without one, an entry stays in the cache until something
   removes it. Each visitor who stores a value and returns without an id leaves one more
-  entry behind.
-- **Replace the id at each sign-in**, because an attacker can choose the id that a request
-  carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
-- **Make an id of your own from a secure random source, with at least 128 bits.** A UUID has
-  fewer.
+  entry behind. Each request that opens the session starts the lifetime again.
+- **Replace the id when the trust level changes**, because an attacker can choose the id that
+  a request carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
+- **Resolve the session from the container of the request, never at boot.** In a worker, a
+  session that the parent container holds serves every visitor.
 
 ### Changing the default adapter
 
@@ -454,7 +458,7 @@ the carrier.
 ```text
 class MemcachedSession extends Session {
 
-    construct(client: MemcachedClient, config: SessionMemcachedConfigContract, sessionId, sessionName) {
+    construct(client: MemcachedClient, config: SessionMemcachedConfigContract, sessionId, sessionName, lifetime) {
         super(sessionId, sessionName)
     }
 
@@ -475,19 +479,23 @@ class MemcachedSession extends Session {
         super.setId(id == "" ? randomIdentifier() : id)
 
         // The store can hold a session under the new id. Open it, and never overwrite it.
-        if (this.load() || this.all() is empty) {
+        if (this.load()) {
             return
         }
 
         this.client.delete(previousKey)
-        this.client.store(this.storeKey(), encode(this.data))
+
+        // A session without values needs no entry.
+        if (this.all() is not empty) {
+            this.client.store(this.storeKey(), encode(this.data), this.lifetime)
+        }
     }
 
     // One override per write, so the carrier takes the change.
     set(key, value) {
         super.set(key, value)
 
-        this.client.store(this.storeKey(), encode(this.data))
+        this.client.store(this.storeKey(), encode(this.data), this.lifetime)
     }
 
     destroy() {
@@ -496,7 +504,7 @@ class MemcachedSession extends Session {
         this.client.delete(this.storeKey())
     }
 
-    // ...remove and clear also write
+    // ...remove and clear also write, but only when they removed a value
 
     // Answers whether the store holds the session.
     load() {
@@ -507,6 +515,11 @@ class MemcachedSession extends Session {
         }
 
         this.data = decode(stored)
+
+        // Opening the session starts the lifetime again.
+        if (this.all() is not empty) {
+            this.client.store(this.storeKey(), stored, this.lifetime)
+        }
 
         return true
     }
@@ -550,6 +563,7 @@ class AppSessionServiceProvider implements ServiceProviderContract {
             container.getSingleton(SessionMemcachedConfigContract),
             sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
             sessionName: config.sessionName,
+            lifetime: 86400,
         ))
     }
 }
@@ -557,7 +571,7 @@ class AppSessionServiceProvider implements ServiceProviderContract {
 
 This adapter keeps the sessions of all visitors in one store, so it takes the id of the
 visitor ([Passing the id of a visitor](#passing-the-id-of-a-visitor-to-the-cache-adapter)).
-Every other adapter takes the id from the component config.
+An adapter without such a store can take the id from the component config.
 
 ## Service registration
 
