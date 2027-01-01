@@ -97,21 +97,23 @@ class OrdersNotifier extends SlackNotifier
 
 ## A method does one thing
 
-Write a method that does one unit of work. An application then replaces that
-unit, and it copies nothing else. When one method does two units, an override of
-the first unit must also hold a copy of the second. That copy does not get a
-later fix of the framework.
+Write a method that does one thing. An application then replaces that one thing,
+and it copies nothing else. When one method does two things, an override of the
+first must also hold a copy of the second. That copy does not get a later fix of
+the framework.
 
 A method that calls the steps in order does one thing too: it states the order.
 
 **Never put a loop inside a loop.** A method that loops passes each item to
-another overridable method, and that method does the work on the item. When an
-item holds a list of its own, the method for the item calls a method that loops
-over that list. An application can then change the work on one item and keep each
-loop.
+another method, and that method does the work on the item. That method is a step,
+so it is overridable wherever the language and the class permit it. When an item
+holds a list of its own, the method for the item calls a method that loops over
+that list. An application can then change the work on one item and keep each loop.
 
 **A branch inside a loop follows the same rule.** A branch that does its own work
-becomes a method. A branch that only skips an item or ends the loop can stay.
+becomes a method. A branch that only skips an item or ends the loop can stay. When
+its condition is a decision that an application may want to change, the condition
+is a call to a step.
 
 ```php
 // Wrong — to change one send, a subclass must copy both loops and the branch.
@@ -169,8 +171,8 @@ protected function sendToRecipients(Message $message): void
 protected function sendToRecipient(string $recipient, Message $message): void { /* … */ }
 ```
 
-The review checks this rule, because the linters check only the
-[length and the complexity](#length-and-complexity).
+A method can break this rule and stay under both [limits](#length-and-complexity),
+so the review checks the rule.
 
 ## When `private` is right
 
