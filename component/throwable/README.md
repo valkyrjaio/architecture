@@ -65,8 +65,8 @@ where it was raised. A caller catches a name that says what went wrong.
 ## The trace code
 
 The component derives a **trace code** from a throwable. The code is a hash of the
-type, the place of the throw, and the frames of the trace, as lowercase hex. The
-message and the arguments of the calls are not part of the hash.
+type and the code path to the throw, as lowercase hex. The message and the
+arguments of the calls are not part of the hash.
 
 ```text
 // The code of a throwable of the framework.
