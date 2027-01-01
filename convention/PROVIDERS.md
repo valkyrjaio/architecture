@@ -342,7 +342,8 @@ All provider list methods must satisfy the build tool contract — simple litera
 ❌ Loops or variable accumulation
 ❌ Inline closures or lambdas in place of a named method
 ❌ A method call on an object constructed in place
-❌ A static factory call (the tool resolves a class reference or an object constructed in place, nothing else)
+❌ A static factory call, and a named constructor is one (the tool resolves a class reference or an object
+   constructed in place, nothing else)
 ```
 
 If any provider method violates this contract, Sindri stops and names the provider, the file and the entry
