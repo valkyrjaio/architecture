@@ -254,7 +254,7 @@ public class UserServiceProvider implements ServiceProviderContract {
 
 ## HttpRouteProviderContract
 
-HTTP route provider. Two sources of routes: annotated controller classes (scanned for `@Route` and `@DynamicRoute`) and
+HTTP route provider. The sources of routes: annotated controller classes (scanned for `@Route` and `@DynamicRoute`) and
 explicit route object definitions. Routes are data structures. They carry the path, the name, the request methods, the
 middleware, and the handler together. They cannot be expressed as a publisher-style map.
 

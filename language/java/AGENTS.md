@@ -46,7 +46,7 @@ All Valkyrja exceptions are **unchecked**: each one extends `RuntimeException`, 
 method declares no `throws` for it. An entry point can still declare the checked
 exception that its server raises.
 
-The root is the contract `ThrowableContract`. The two bases are abstract, and each one
+The root is the contract `ThrowableContract`. The bases are abstract, and each one
 implements the root:
 
 - `ValkyrjaRuntimeException` extends `java.lang.RuntimeException`.
@@ -147,7 +147,7 @@ exact task names.
 
 **Scope:** Spotless, ArchUnit, Error Prone, Checkstyle, and SpotBugs all cover
 **both** `src` and the JUnit test tree — each CI build compiles the tests as well as `src`, and
-the `source-paths` input of the `tools` job in `.github/workflows/ci.yml` names both paths. Two deliberate exceptions:
+the `source-paths` input of the `tools` job in `.github/workflows/ci.yml` names both paths. The deliberate exceptions:
 
 - **NullAway is `src`-only.** The tests pass `null` on purpose to reach the
   defensive guards the framework exists to provide (§3 requires synthetic inputs
@@ -208,21 +208,21 @@ checking them.
   blocking, non-daemon server. A test cannot reach full branch coverage there without
   a test JVM that never ends. The tests cover the logic that the entries share
   directly: each protocol's `WorkerApp`, and `GrpcBridge`.
-- **Dynamic route regexes: native anchors, and two test guards.** Java stores the match
+- **Dynamic route regexes: native anchors, and the test guards.** Java stores the match
   regex of a dynamic route as a Java-native anchored pattern (`^…$`), and not as a
   PCRE-delimited one (`/^…$/`). `java.util.regex.Pattern` takes no delimiters, so it
   would read the slashes as literal characters.
 
   Java computes that regex in `HttpRouteAttributeReader`, a layer **above** the
   generator. A golden snapshot of the generator therefore cannot reach the production
-  path. So Java carries **two** guards:
+  path. So Java carries these guards:
   - The golden test gives the dynamic route a regex that the framework `Processor`
     computes.
   - `GenerateDataFromConfigCommandTest` pins the full escaped regex from end to end.
 
-  Keep both guards, also when you line up the test suite with the suite of another
+  Keep every guard, also when you line up the test suite with the suite of another
   port. One guard is enough only where the generator computes the regex itself. An
-  assertion on a fragment, such as `(?<id>…)` alone, replaces neither guard. The
+  assertion on a fragment, such as `(?<id>…)` alone, replaces no guard. The
   delimiters on both sides of the fragment can change, and that assertion still
   passes. A dependency update can bring in such a change.
 

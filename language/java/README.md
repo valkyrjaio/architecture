@@ -52,7 +52,7 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
 - The root is an interface. `java.lang.Throwable` is a class, so an interface cannot
   extend it, and a root class would take the one parent that each base needs for its
   native root
-- Every exception carries the root, the two bases included
+- Every exception carries the root, the bases included
 - All base and categorical exceptions are `abstract`, so the compiler rejects `new` on
   them. Only a concrete exception is thrown
 - Every component ships `ComponentRuntimeException` and
@@ -258,7 +258,7 @@ early failure. The container then holds no route, and it throws. Call `has(Route
 
 ## 5. Records for Data Classes
 
-Two distinct record styles are used depending on context:
+The style of a record depends on its context:
 
 ### Framework records — Option A (components + compact constructor)
 
