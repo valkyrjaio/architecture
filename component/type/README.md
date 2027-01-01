@@ -12,7 +12,7 @@ downstream re-checks it.
 Use it where a value has rules. A value with no rules stays what the language
 calls it.
 
-Every type implements one contract, so code that takes any type knows three
+Every type implements one contract, so code that takes any type knows these
 operations whatever the type is.
 
 ## The one contract
