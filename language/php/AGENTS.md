@@ -95,6 +95,8 @@ full gate, not a subset:
 `phparkitect` → `phpstan` → `psalm` → `phpcodesniffer` → `phpcsfixer` then
 `phpcsfixer-check` → `rector-check` → `phpunit-coverage`.
 
+Psalm must infer a type for every expression, and its check must fail when one has none.
+
 In the starter app, run `composer sindri-generate` and then `composer sindri-phpunit-coverage` also.
 
 If a `composer.json` changed: `composer validate --strict` (root) or
