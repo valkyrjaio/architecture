@@ -451,7 +451,7 @@ fixtures.
 **Phase 1 — architecture docs**
 
 - [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
-- [ ] Update the table in `PORTS.md`, and the names in `PACKAGE_NAMING.md`
+- [ ] Add the language to each table of `PORTS.md` that lists the ports, and its names to `PACKAGE_NAMING.md`
 - [ ] Add the doc link to the language lists in `README.md` and `AGENTS.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement
 
