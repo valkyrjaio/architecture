@@ -86,6 +86,11 @@ the store generated, are what a later write compares with, the same as after a r
 value that the application sets for the first time after the `create` is therefore a
 change. So is the date that a soft deletion stamps.
 
+**An `update` with nothing to write does nothing.** When the changed-only form is empty,
+the repository sends no statement and reports no failure. An application can therefore
+save a record without a check for a change. On a dated entity, the modified date can be
+the only change, and the `update` then writes that date alone.
+
 The component also reads metadata about an entity:
 
 | Metadata          | Names                                         |
