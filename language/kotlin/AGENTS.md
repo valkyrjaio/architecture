@@ -99,9 +99,18 @@ Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs fro
 | Automated migration      | OpenRewrite           | shared with Java                                                       |
 | Testing + coverage       | JUnit 5 + Kover       | 100% line and branch                                                   |
 
-- **Build tool (`sindri-kotlin`):** KSP (Kotlin Symbol Processing) — or the shared
-  Java annotation processor — reads `@Handler`/`@Provides` and generates the
-  cache data classes. Dev-only; the framework has zero AST/build deps.
+- **Build tool (`sindri-kotlin`):** a Cli application, as in Java. It parses Kotlin
+  source, reads the config, the provider tree and the route annotations, and writes the
+  cache data classes. Dev-only; the framework has zero AST/build deps. The Java
+  `sindri` cannot do this work, because its parser reads Java source only.
+
+  These alternatives are rejected:
+  - **KSP (Kotlin Symbol Processing).** KSP gives the tool each declaration with its
+    types resolved, in the same build step as the compiler. It gives no function body,
+    so the tool cannot read the list that a provider method returns.
+  - **An annotation processor.** It cannot read the source of a framework provider, and
+    it cannot write an existing data class again. The
+    [Java notes](../java/README.md) give the full comparison.
 
 ### CI gate (run before done)
 

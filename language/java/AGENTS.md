@@ -13,28 +13,51 @@ any port; build from those.
   source of truth for repo/file/class structure (canonical rule: §3.9).
 - **Package root:** `io.valkyrja` (the `sindri` build tool uses `io.sindri`).
   Components map to `io.valkyrja.<component>` (`container`, `http`, `cli`,
-  `dispatch`, `event`, `application`, `throwable`, …), with sub-packages by
+  `grpc`, `event`, `application`, `throwable`, …), with sub-packages by
   concern: `.contract` (interfaces), `.manager`/`.dispatcher`/… (impls),
-  `.provider`, `.data`, `.annotation`.
+  `.provider`, `.data`, `.attribute`.
 - **Source:** `src/main/java/io/valkyrja/<component>/…`. Contracts named
   `*Contract`; the concrete implementation takes the bare name (`Router`,
   `Container`).
-- **Java version:** 21 (Project Loom virtual threads). Every file starts with the
-  license header; UTF-8 enforced; JSpecify nullness annotations (`@Nullable` /
-  `@NonNull`) for static analysis.
+- **Java version:** the minimum that
+  [`VERSION_SUPPORT.md`](../../convention/VERSION_SUPPORT.md) gives for the version
+  line. The port uses the virtual threads of Project Loom for concurrency.
+- **Source files:** every file starts with the license header, and the encoding is
+  UTF-8.
+- **Nullness:** JSpecify `@Nullable` marks each type that can be null. An
+  unannotated type is non-null, and NullAway enforces it.
 - **Open classes and overridable steps** follow
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#java).
-- **Style:** overrides `@Override`; framework data
-  classes are **records** (compact constructors for defensive copying); deferred
-  bindings are `Function<ContainerContract, ?>` lambdas — no reflection;
-  `@Provides(Contract.class)` marks provider methods (runtime retention).
+- **Style:** mark each override `@Override`.
+- **Records:** the registration data of a component (`ContainerData`, `EventData`,
+  `HttpRoutingData`) and the application configs are **records**. A compact
+  constructor copies each collection, so a caller cannot change the record later. A
+  route, a parameter and a listener are open classes instead. An application can
+  extend them, and Java does not let a class extend a record.
+- **Bindings:** a binding takes a
+  `BiFunction<ContainerContract, Map<String, Object>, T>` factory. The factory
+  receives the container and the arguments of the caller. A provider's `publishers()`
+  maps each `.class` token to a `Consumer<ContainerContract>` method reference, and
+  that callback runs on the first resolution. Neither form uses reflection.
 
 ### Exceptions
 
-All Valkyrja exceptions are **unchecked** (extend `RuntimeException`), no `throws`
-declarations. Framework base `ValkyrjaInvalidArgumentException extends
-java.lang.IllegalArgumentException` (keeps the parity name, extends the native
-root). Then abstract `Component*` → concrete `Component<Specific>Exception`.
+All Valkyrja exceptions are **unchecked**: each one extends `RuntimeException`, so a
+method declares no `throws` for it. An entry point can still declare the checked
+exception that its server raises.
+
+The root is the contract `ThrowableContract`. The bases are abstract, and each one
+implements the root:
+
+- `ValkyrjaRuntimeException` extends `java.lang.RuntimeException`.
+- `ValkyrjaInvalidArgumentException` extends `java.lang.IllegalArgumentException`. It
+  keeps the parity name, and it extends the native root.
+
+Each component then has its own contract, such as `ContainerThrowable`, which extends
+the root, and its abstract `Component*` exceptions. Only a concrete
+`Component<Specific>Exception` is thrown. The root cannot extend
+`java.lang.Throwable`, because that type is a class.
+[`README.md`](README.md#catch-the-root) shows how to catch the root.
 Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
@@ -44,7 +67,8 @@ Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is enforced by
 **ArchUnit** (the PHPArkitect analog, run in the `archunit` CI build). Segments
 are **lowercase** packages: `contract`, `provider`, `factory`, `constant`,
-`exception`, `throwable`, `type`, `model`, `entity`, `security`, `command`.
+`exception`, `throwable`, `type`, `model`, `entity`, `security`, `command`,
+`attribute`.
 
 Java nuances:
 
@@ -55,7 +79,7 @@ Java nuances:
 - **No traits.** Java has no trait construct, so there is no `trait` segment —
   share behavior via abstract classes or interface `default` methods.
 - **Attributes → annotations.** The attribute marker is a Java annotation
-  (`@interface`); annotation types live in an `annotation` package.
+  (`@interface`). An annotation type lives in the `attribute` package.
 - **A route attribute's handler element is the class and the method name**
   ([`ATTRIBUTES.md`](../../convention/ATTRIBUTES.md)). An annotation element
   takes a constant only, so it holds no callable. The element is named for the
@@ -70,7 +94,9 @@ Java nuances:
 ## Tests
 
 - **Location:** tests live in the **JUnit CI build**, not the main source tree:
-  `.github/ci/junit/src/test/java/io/valkyrja/`.
+  `.github/ci/junit/src/test/java/io/valkyrja/`. The starter application has a second
+  build, `.github/ci/sindri-junit/`. Its tests run against the data classes that
+  `sindri` generates.
 - **Packages mirror the PHP taxonomy** under the `tests` root (§6), in a
   **parallel** package (prefer testing through the public API):
   - `io.valkyrja.tests.unit.<ns>` — unit tests, `<Class>Test`
@@ -83,13 +109,13 @@ Java nuances:
 - If a test genuinely needs package-private access, place just that test in the
   source package instead — it stays outside `io.valkyrja.tests.*` by necessity,
   and it is the only thing that may.
-- **Framework:** JUnit 5 (`junit-jupiter`) + **Mockito** for stubbing _contracts_;
+- **Framework:** JUnit (`junit-jupiter`) + **Mockito** for stubbing _contracts_;
   port concrete PHP `Fixtures` doubles to real Java classes under
   `io.valkyrja.tests.fixtures.*`.
 - **Naming:** concrete test classes are `final` and named `*Test`; everything
-  under `fixtures` is `final` and suffixed `*Fixture` (enums, interfaces, and
-  records keep their own type naming, which supersedes the fixture marker). A
-  type suffix is kept and `Fixture` appended — `PassThroughMiddlewareFixture`,
+  under `fixtures` is `final` and suffixed `*Fixture` (an enum and an interface
+  keep their own type naming, which supersedes the fixture marker). A record takes
+  the suffix. A type suffix is kept and `Fixture` appended — `PassThroughMiddlewareFixture`,
   matching PHP's `RouteMatchedMiddlewareFixture`.
 - **Enforcement:** ArchUnit, in `TestArchitectureTest` — a rule set distinct from
   the `src` rules, which do not apply to the test tree and produce only false
@@ -112,15 +138,16 @@ exact task names.
 | --------------------------- | ----------------------------- | --------------------------------- |
 | Formatting                  | Spotless (Google Java Format) | `spotlessApply` / `spotlessCheck` |
 | Architecture enforcement    | ArchUnit                      | `archunit`                        |
-| Static analysis + dead code | ErrorProne + NullAway         | (compile-time)                    |
+| Static analysis + dead code | ErrorProne + NullAway         | `errorprone`                      |
 | Limits on a method          | Checkstyle                    | `checkstyle`                      |
-| Static analysis + security  | SpotBugs + FindSecBugs        | (bytecode)                        |
+| Static analysis + security  | SpotBugs + FindSecBugs        | `spotbugs`                        |
 | Automated migration         | OpenRewrite                   | (recipe-based)                    |
-| Testing + coverage          | JUnit 5 + JaCoCo              | `junit`                           |
+| Testing + coverage          | JUnit + JaCoCo                | `junit`                           |
+| Mutation testing            | PIT                           | (on a schedule, outside the gate) |
 
 **Scope:** Spotless, ArchUnit, Error Prone, Checkstyle, and SpotBugs all cover
 **both** `src` and the JUnit test tree — each CI build compiles the tests as well as `src`, and
-each job's `files:` filter watches both paths. Two deliberate exceptions:
+the `source-paths` input of the `tools` job in `.github/workflows/ci.yml` names both paths. The deliberate exceptions:
 
 - **NullAway is `src`-only.** The tests pass `null` on purpose to reach the
   defensive guards the framework exists to provide (§3 requires synthetic inputs
@@ -139,51 +166,65 @@ checking them.
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).**
-`./gradlew ci` runs the full gate: `spotlessCheck` → `archunit` → ErrorProne →
-`checkstyle` → SpotBugs → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
+`./gradlew ci` runs the full gate: `spotlessCheck` → `archunit` → `errorprone` →
+`checkstyle` → `spotbugs` → `junit` (JaCoCo 100%). Use `./gradlew spotlessApply` to auto-format.
 
 ---
 
 ## Java-specific notes
 
-- **Framework source shipping:** Java must publish a `-sources.jar` as a required
-  build dependency (the cache-optional runtime needs source available).
-- **`sindri` (build tool)** uses the Trees API + JavaPoet as an annotation
-  processor to read `@Handler`/`@Provides` and generate the cache data
-  classes. Dev-only; the framework has zero AST/build deps.
-- **Runtime entry adapters.** The worker entries for the servlet / embedded
+- **Framework source shipping:** Java must publish a `-sources.jar`, because `sindri`
+  reads the source of each framework provider. The compiled jar holds no source, so
+  the consumer adds the sources jar to the classpath of `sindri`. The framework
+  itself never reads source, with or without the cache.
+- **`sindri` (build tool)** is a Cli application that reads source with JavaParser. It
+  reads the config, the provider tree and the route annotations, and it writes the
+  cache data classes. It is a development tool only, and the framework has no
+  dependency on a parser or a code generator. [`README.md`](README.md#why-sindri-is-not-an-annotation-processor)
+  says why it is not an annotation processor.
+- **Runtime entry adapters.** The worker entries for the servlet and embedded
   runtimes live in `io.valkyrja.http.application.entry.<runtime>` and
-  `io.valkyrja.grpc.application.entry.<runtime>` (`jetty`, `netty`, `tomcat`,
-  plus the built-in JDK `exchange`), each a thin subclass of that protocol's
-  `WorkerApp`. Their runtime SDKs (jetty-server, netty-codec-http,
-  tomcat-embed-core, the grpc-servlet / grpc-netty transports) are declared
-  **`compileOnly`** — the **"optional adapter" philosophy** (the Gradle analog of
-  PHP's Composer `suggest`): non-transitive, absent from the published POM, so a
-  consumer pulls only the runtime it actually uses and adds that SDK's
-  `implementation` in its own build. Core still builds and is consumable with none
-  of them on the runtime classpath; the JDK `HttpServer` (`exchange`) needs no extra
-  dependency and is the zero-dependency default. Every CI build that compiles `src`
-  therefore also declares these `compileOnly`. Adapters whose `run()` starts a
-  blocking, non-daemon server are excluded from JaCoCo (they can't reach full branch
-  coverage without hanging the test JVM); the reusable logic they build on
-  (each protocol's `WorkerApp`, and `GrpcBridge`) is covered directly.
-- **Dynamic route regexes: native anchors, and two test guards.** Java stores a
-  dynamic route's match regex as a Java-native anchored pattern (`^…$`), not the PHP
-  reference's PCRE-delimited `/^…$/` — `java.util.regex.Pattern` takes no delimiters
-  and would read those slashes as literal characters. TypeScript made the same move;
-  PHP keeps its delimiters. The consequence for `sindri` is structural: Java
-  precomputes that regex in `HttpRouteAttributeReader`, a layer **above** the
-  generator, whereas PHP and TypeScript compute it inside
-  `AstHttpDataFileGenerator` by calling the framework `Processor`. A
-  generator-level golden snapshot therefore sits on the production path in those
-  ports but cannot reach it in Java. Java consequently carries **two** guards where
-  the others carry one — its golden feeds the dynamic route a `Processor`-computed
-  regex, and `GenerateDataFromConfigCommandTest` additionally pins the full escaped
-  regex end-to-end. **This asymmetry is deliberate**; do not collapse it into
-  parity when lining the ports' test suites up side by side. A fragment assertion
-  (matching only `(?<id>…)`) is not a substitute for either: it survives the
-  framing changing on both sides of it, which is exactly how a delimiter change
-  once rode through a dependency bump unnoticed.
+  `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty`
+  and `tomcat`. Each entry is a thin subclass of that protocol's `WorkerApp`.
+- **The default HTTP entry.** `io.valkyrja.http.application.entry.App` serves HTTP on
+  the JDK `HttpServer`. That server is part of the JDK, so the entry needs no extra
+  dependency. It is therefore the default, and not one more runtime with a directory
+  of its own.
+- **The query, the form, the cookies and the uploaded files.** The value lists of
+  [`HTTP.md`](../../component/http/HTTP.md) match the parameter map of the servlet API,
+  which also maps a name to all its values. Do not build a collection from that map,
+  because it merges the query and the form. The `Map` contract promises no order, and
+  the collection must keep the names in the order each name first appears. So use a
+  `LinkedHashMap`, and never `Map.of`, `Map.copyOf` or a `HashMap`.
+- **Optional adapters.** Each runtime SDK is declared **`compileOnly`**: `jetty-server`,
+  `jetty-ee10-servlet`, `netty-codec-http`, `tomcat-embed-core`, `grpc-api`, and the
+  gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's
+  `suggest`. A `compileOnly` dependency is not transitive, and the published POM does
+  not name it. So a consumer pulls only the runtime that it uses, and adds that SDK as
+  `implementation` in its own build. Core builds, and a consumer can use it, with no
+  runtime on the runtime classpath. Every CI build that compiles `src` must declare
+  the same `compileOnly` dependencies.
+- **Coverage of the entries.** JaCoCo excludes an entry whose `run()` starts a
+  blocking, non-daemon server. A test cannot reach full branch coverage there without
+  a test JVM that never ends. The tests cover the logic that the entries share
+  directly: each protocol's `WorkerApp`, and `GrpcBridge`.
+- **Dynamic route regexes: native anchors, and the test guards.** Java stores the match
+  regex of a dynamic route as a Java-native anchored pattern (`^…$`), and not as a
+  PCRE-delimited one (`/^…$/`). `java.util.regex.Pattern` takes no delimiters, so it
+  would read the slashes as literal characters.
+
+  Java computes that regex in `HttpRouteAttributeReader`, a layer **above** the
+  generator. A golden snapshot of the generator therefore cannot reach the production
+  path. So Java carries these guards:
+  - The golden test gives the dynamic route a regex that the framework `Processor`
+    computes.
+  - `GenerateDataFromConfigCommandTest` pins the full escaped regex from end to end.
+
+  Keep every guard, also when you line up the test suite with the suite of another
+  port. One guard is enough only where the generator computes the regex itself. An
+  assertion on a fragment, such as `(?<id>…)` alone, replaces no guard. The
+  delimiters on both sides of the fragment can change, and that assertion still
+  passes. A dependency update can bring in such a change.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).

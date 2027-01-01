@@ -76,18 +76,17 @@ Every port shares the same architectural identity:
 **Key characteristics:**
 
 - `.class` provides compile-time verified type tokens (`Class<T>`)
-- Annotations (`@...`) native, processed at compile time via annotation processor
+- Annotations (`@...`) native, read from the source by the build tool
 - Compiled — JVM, Project Loom virtual threads for concurrency
 - Lambda/serverless cold start is a known pain point — cache data files critical
-- JavaPoet used for code generation in annotation processor
+- JavaParser reads the source in the build tool, which writes each data class as text
 
 **Language-specific notes:**
 
 - `IllegalArgumentException` replaces `InvalidArgumentException` as the language root — Valkyrja names
   `ValkyrjaInvalidArgumentException` for cross-port parity, extending `IllegalArgumentException` under the hood
-- All Valkyrja exceptions extend `RuntimeException` (unchecked) — no `throws` declarations needed
-- Trees API in annotation processor can extract lambda source text from AST at compile time
-- Spotless flags same-named exceptions across packages — `ComponentName*` prefix resolves this
+- All Valkyrja exceptions extend `RuntimeException` (unchecked), so they need no `throws` declarations
+- One file cannot import two exceptions with the same simple name. The `ComponentName*` prefix resolves this
 - Kotlin maps 1:1 — identical roots, all exceptions unchecked by default
 
 **Worker mode:** JVM stays warm, Project Loom virtual threads, no FrankenPHP equivalent needed
@@ -255,7 +254,7 @@ encounter. Every architectural decision must hold for the hardest cases that eac
 **PHP** — dynamic, interpreted, autoloaded. The origin. Establishes the baseline patterns
 everything else maps from. If a decision works cleanly in PHP it is a valid framework pattern.
 
-**Java** — strictly compiled, JVM, annotation processor, generics, checked exceptions. The enterprise end of the
+**Java** — strictly compiled, JVM, annotations, generics, checked exceptions. The enterprise end of the
 spectrum. Forces the framework to work in a fully static type system with no runtime dynamism. If a decision works in
 Java it works in any compiled statically-typed language.
 
@@ -293,12 +292,12 @@ The five ports cover every paradigm combination, so any other language maps onto
 
 | Language   | Maps onto                                                                                                                     |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Kotlin** | Java — identical JVM, all exceptions unchecked by default, annotation processor available                                     |
+| **Kotlin** | Java — identical JVM, all exceptions unchecked by default, the same annotations                                               |
 | **C#**     | Java + TypeScript hybrid — compiled, static types, attributes like Java, nullable reference types like TypeScript strict mode |
 | **Swift**  | Go + TypeScript — compiled binary, no JVM, protocol-oriented (like Go interfaces), type erasure in generics                   |
 | **Rust**   | Go — compiled binary, no classes, trait-based (like Go interfaces), explicit over implicit. Add ownership semantics on top    |
 | **Ruby**   | Python — dynamic, interpreted, open classes. Module system differs but provider/handler patterns map directly                 |
-| **Scala**  | Java — JVM, same annotation processor, functional additions are additive not structural                                       |
+| **Scala**  | Java — JVM, same annotations, functional additions are additive not structural                                                |
 | **Dart**   | TypeScript — compiled, type erasure optional, async/await, null safety                                                        |
 
 No port requires a new architectural discovery. Implementation is a mapping exercise, not a design exercise.
