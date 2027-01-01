@@ -18,7 +18,7 @@ constant, and an application does not rename it.
 
 ## Adding the commands
 
-Do two things in your CLI config:
+Do this in your CLI config:
 
 1. Add `CliHttpComponentProvider` to `providers`.
 2. Implement `CliHttpConfigContract`, and set `httpConfig` to the config that
@@ -74,7 +74,7 @@ myapp http:list                // every HTTP route: its path, its name, and the 
 
 | Provider                   | Registers                                                              |
 | -------------------------- | ---------------------------------------------------------------------- |
-| `CliHttpComponentProvider` | the two providers below                                                |
+| `CliHttpComponentProvider` | the providers below                                                    |
 | `CliHttpServiceProvider`   | `CliHttpConfigContract`, from your config, and the `http:list` command |
 | `CliHttpCliRouteProvider`  | the `http:list` route                                                  |
 

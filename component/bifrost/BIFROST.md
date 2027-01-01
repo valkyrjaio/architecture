@@ -24,7 +24,7 @@ bridge by default. So an application that uses Cli alone needs nothing from Http
 
 Code that uses a second component is not always a bridge. The table in
 [The bridges](#the-bridges) names every bridge, and all other code stays in its
-component. Three kinds of code are not a bridge:
+component. This code is not a bridge:
 
 - **Code that the component's own purpose needs.** The component depends on the second
   component, such as Auth on Session.
