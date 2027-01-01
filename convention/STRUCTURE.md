@@ -64,8 +64,7 @@ abstract class Logger implements LoggerContract {}
 
 The `Order` table of the component document sets the order of the methods of a contract,
 and every port follows it. Where that table does not name them, the table of the
-operations in the same document sets the order. A definition of the contract in Forseti
-([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md)) sets the order where one exists.
+operations in the same document sets the order.
 
 A contract that extends another lists only its own methods. The inherited methods come
 first in an implementation.
@@ -81,8 +80,8 @@ A class holds its methods in this order:
 6. The `private` methods.
 
 An abstract method comes after each other method of the same visibility. The static
-methods count apart from the instance methods. So an abstract `public` method comes after
-group 4, also when the contract declares it.
+methods count apart from the instance methods. So an abstract `public` instance method
+comes after group 4, also when the contract declares it.
 
 These rules do not cover a test class.
 
