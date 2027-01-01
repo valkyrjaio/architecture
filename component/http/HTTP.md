@@ -456,7 +456,7 @@ declares the fields it accepts, the rules each one satisfies, and whether extra
 data is a failure. A response struct declares what the application returns.
 
 A struct is how an application gets a validated, typed value out of an untyped
-request. A port that has no struct subcomponent has a gap.
+request. Every port must have the struct subcomponent.
 
 ---
 
