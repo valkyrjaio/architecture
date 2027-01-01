@@ -36,8 +36,7 @@ A call that a class makes on itself is not that call, so this document permits i
 writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
 it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)).
 
-An instance method can make the same call on its own class. TypeScript writes it
-`this.constructor` there.
+An instance method can make the same call on its own class.
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
