@@ -23,9 +23,9 @@ The component is seven areas:
 | Area          | Holds                                                                          |
 | ------------- | ------------------------------------------------------------------------------ |
 | `Message`     | the value types a request and a response are made of                           |
-| `Routing`     | the routes, and everything that turns a request into one                       |
+| `Routing`     | the routes, what turns a request into one, and the three route stages          |
 | `Server`      | the handler that runs a unit of work end to end                                |
-| `Middleware`  | one contract per pipeline stage, and the handlers                              |
+| `Middleware`  | the contracts and the handlers of the other four stages                        |
 | `Struct`      | the declared shape of a request's input and a response's output                |
 | `Client`      | the outbound side, for a request this application sends                        |
 | `Application` | the Http application, its config, its component provider, and its entry points |
@@ -1207,13 +1207,13 @@ sets a different logger per component.
 The component has one provider per area, and each one binds what that area
 offers.
 
-| Provider's area | Binds                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Message`       | the response factory                                                                                                                       |
-| `Routing`       | the router, the collection, the matcher, the collector, the processor, the url builder, the routing response factory, and the routing data |
-| `Middleware`    | one stage handler per stage, each holding the config's middleware for that stage                                                           |
-| `Server`        | the server config, the request handler, the default response sender where one exists, and each middleware the component ships              |
-| `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                         |
+| Provider's area | Binds                                                                                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Message`       | the response factory                                                                                                                                                                                                |
+| `Routing`       | the router, the collection, the matcher, the collector, the processor, the url builder, the routing response factory, the routing data, and the handlers of `RouteMatched`, `RouteNotMatched` and `RouteDispatched` |
+| `Middleware`    | the handler of each other stage                                                                                                                                                                                     |
+| `Server`        | the server config, the request handler, the default response sender where one exists, and each middleware the component ships                                                                                       |
+| `Client`        | the client config, the log adapter's config, `ClientContract`, and each adapter under its own name                                                                                                                  |
 
 ```text
 class HttpServerServiceProvider implements ServiceProviderContract {

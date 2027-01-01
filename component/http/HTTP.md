@@ -30,7 +30,7 @@ component a request; the component never binds a port or reads a socket.
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `Message`     | the request, the response, and every value type they carry                                |
 | `Routing`     | route data, collection, matching, dispatch, and the route stages                          |
-| `Middleware`  | the contracts and the handlers of the stages that take no route                           |
+| `Middleware`  | the contracts and the handlers of the other four stages                                   |
 | `Server`      | the request handler that runs the pipeline                                                |
 | `Client`      | the outbound client, for a request this application sends                                 |
 | `Struct`      | typed request and response data, validated at the boundary                                |
@@ -114,12 +114,11 @@ the two subcomponents depend on each other.
 
 ### `Middleware/`
 
-This area holds the stages that take no route: `RequestReceived`,
-`ThrowableCaught`, `SendingResponse` and `ResponseSent`. `Contract/` holds
+This area holds the other four stages: `RequestReceived`, `ThrowableCaught`,
+`SendingResponse` and `ResponseSent`. `Contract/` holds
 **exactly one contract per stage**, named for the stage, and `Handler/` holds one
-handler per stage that runs the middleware attached to it.
-The stages and their names are in
-[`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
+handler per stage that runs the middleware attached to it. The stages and their
+names are in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 
 ### `Server/`
 
