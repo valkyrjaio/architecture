@@ -95,7 +95,7 @@ changed-only form is empty, the repository sends no statement and reports no fai
 application can therefore save a record without a check for a change.
 
 **An `update` of an entity with no identifier fails.** It also fails when it has nothing
-to write, because the application would otherwise lose a record that it never created.
+to write, because the application would otherwise take a new record for a stored one.
 
 The component also reads metadata about an entity:
 
