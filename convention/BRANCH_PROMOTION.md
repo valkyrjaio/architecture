@@ -54,8 +54,9 @@ without a conflict. The run therefore pushes each clean pick to
 commit in the same job. The push to the destination never uses force, so the
 destination takes only the commit that CI tested. When another merge moved the
 destination first, the run picks again onto the new tip and tests the new pick.
-All the picks of one run share 45 minutes. The run deletes the test branch when
-it is done.
+All the picks of one run share 45 minutes. When the destination keeps moving
+until the time ends, the run opens a pull request (§5). The run deletes the test
+branch when it is done.
 
 The `ci.yml` of a repository starts the test, so its push branches name the test
 branches:
