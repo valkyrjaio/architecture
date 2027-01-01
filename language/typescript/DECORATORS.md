@@ -60,7 +60,7 @@ binding that has not finished initializing.
 definition, so a compiled production build carries the identical hazard. What it
 does _not_ do is duplicate work: decorators only write to a per-class
 `Symbol.metadata` object, and the only reader — `AttributeRouteCollector` — runs
-only when the application boots without the cache. In cached mode the generated
+only in debug mode, when the application boots without the cache. In cached mode the generated
 data stays authoritative and the metadata is simply never read.
 
 That residual cost (a few object writes per decorated class at import) is
@@ -117,7 +117,9 @@ types.** The type safety comes from a mapped type that is equally valid with or
 without a thunk:
 
 ```ts
-type HttpHandlerKeys<T> = { [K in keyof T]: T[K] extends HttpHandler ? K : never }[keyof T];
+type HttpHandlerKeys<T> = {
+  [K in keyof T]: T[K] extends HttpHandler ? K : never;
+}[keyof T];
 export type HttpHandlerReference<T> = [() => T, HttpHandlerKeys<T> & string];
 ```
 
@@ -204,7 +206,7 @@ they keep the plain `::class` / `.class` form.
 | Http     | `@RequestMethod`, and one per method, such as `@Get` | the request methods                                       |
 | Http     | `@RequestStruct`, `@ResponseStruct`                  | the struct of the request or of the response              |
 | Cli      | `@Route`                                             | a command, on a command method                            |
-| Cli      | `@Name`                                              | a part of the name                                        |
+| Cli      | `@Name`                                              | a part of the name, on a class or a method                |
 | Cli      | `@ArgumentParameter`, `@OptionParameter`             | one argument or one option                                |
 | Both     | `@Handler`                                           | the handler                                               |
 | Both     | `@Middleware`                                        | one middleware class                                      |
@@ -220,9 +222,10 @@ would apply to it too.
 
 **An explicit route goes into the generated file as it is.** Sindri copies the
 `new Route(...)` expression from `getRoutes()`. It then derives the `paths`, the
-`dynamicPaths` and the `regexes` from the arguments, the same way the runtime
-`RouteCollection` does. A cached run and an uncached run therefore match the same
-routes.
+`dynamicPaths` and the `regexes` from the arguments. A cached run and an uncached
+run must match the same routes, so the derivation must follow the same rules as the
+runtime `Processor`: the leading `/`, no trailing `/`, and a computed regex for a
+dynamic route that gives none.
 
 **A decorated route becomes a constructor call.** The arguments must follow the
 order of the constructor:
@@ -236,10 +239,11 @@ parameters then take the place of the regex, and every later argument moves one
 place.
 
 **The data from a decorator must equal the data from the same route in
-`getRoutes()`**, with the same names, paths, request methods and regexes. Two tests
-guard this rule. The golden files of the Sindri generators hold the exact output,
-and the `sindri-vitest` check of the application reads the generated classes. Change
-a golden file only when the change of the output is the purpose of the work.
+`getRoutes()`**, with the same names, paths, request methods and regexes. The golden
+files of the Sindri generators pin the exact output, and the `sindri-vitest` check of
+the application reads the generated classes. Neither one compares the two sources, so
+test a decorator with both forms of the same route. Change a golden file only when
+the change of the output is the purpose of the work.
 
 To check a change of Sindri before its release, build it and run it on an
 application:
