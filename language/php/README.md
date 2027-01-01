@@ -8,6 +8,21 @@ component's own document before you act on a rule below.
 
 ---
 
+## Key Language Decisions
+
+- **PHP is interpreted**, so the port has no build step, and a cache is optional.
+- **A cache made before the deployment is the primary model.** Under FPM and CGI each request boots the application again,
+  and the cache shortens that boot.
+- **FrankenPHP, OpenSwoole and RoadRunner keep the application in memory.** FrankenPHP runs on a Go runtime, OpenSwoole is a
+  C extension with coroutines, and RoadRunner is a server in Go that passes each request to a PHP worker.
+- **`::class` is the binding key.** PHP resolves the name when it compiles the file, so a key is never a string that someone
+  types. Static analysis reports a class that does not exist.
+- **Attributes declare a route and a listener.** They are native since PHP 8.0.
+- **A handler is a closure or a method reference.** The framework calls no method through reflection.
+- **`nikic/php-parser`** reads the source for `sindri`. `ReflectionClass::getFileName()` gives the file of a class.
+
+---
+
 ## 1. Throwables
 
 **Reference:** `THROWABLES.md`
