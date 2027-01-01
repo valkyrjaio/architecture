@@ -393,9 +393,9 @@ read a signed token through [Jwt](../jwt/README.md), and `CacheSession` stores
 through [Cache](../cache/README.md).
 
 A cookie adapter adds its cookie to the
-[response cookie collection](../http/README.md#set-a-cookie-without-the-response). Write to
-the session before the `ResponseSent` stage, because the client has the response already
-when that stage runs.
+[response cookie collection](../http/README.md#set-a-cookie-without-the-response) when the
+container holds one, and otherwise sends it through the runtime. Write to the session before
+the `ResponseSent` stage, because the client has the response already when that stage runs.
 
 ### Configuring the runtime adapter
 
@@ -487,8 +487,10 @@ the carrier. Some adapters override more operations:
 - An adapter that keeps the sessions of all visitors in one store overrides `setId` and
   `destroy`, as the example does.
 - An adapter whose identifier names its carrier, such as a cookie, overrides
-  `setGeneratedId` to do nothing. It adds its cookie to the
-  [response cookie collection](../http/README.md#set-a-cookie-without-the-response).
+  `setGeneratedId` to do nothing.
+- An adapter that lives in a cookie adds the cookie to the
+  [response cookie collection](../http/README.md#set-a-cookie-without-the-response) after
+  each change of its values. It looks for the collection at that time.
 
 ```text
 class MemcachedSession extends Session {
