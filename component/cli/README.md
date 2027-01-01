@@ -596,6 +596,10 @@ response leaves the answer as it was, so the default stands. A response outside
 the allowed list asks the question again, unless the validation callable
 accepts it.
 
+**A question reads one line of the standard input, and it leaves the rest for
+the next question.** So one piped input can answer several questions. A question
+that is asked again reads the next line too.
+
 **Write a question as though the run is unattended.** The framework supplies
 the default answer at every level that reads no answer, and a closed or empty
 standard input behaves the same way. So a command written this way also runs in
