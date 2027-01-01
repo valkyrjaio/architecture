@@ -330,6 +330,10 @@ after. So the session authenticator replaces the identifier of the session with 
 when a user signs in. The session keeps its values, and your application adds no call.
 A cookie session keeps its identifier, because that is the name of the cookie.
 
+Warning: sign the user in before the response headers are sent. The session of a runtime
+cannot change its identifier after that. The sign-in then goes on with the old identifier,
+and anyone who knew it can act as the user.
+
 A sign-in that you write without this authenticator replaces the identifier itself
 ([Session](../session/README.md#replace-the-identifier-when-the-trust-level-changes)).
 

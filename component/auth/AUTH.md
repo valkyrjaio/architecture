@@ -436,6 +436,10 @@ session keeps its values. An application that signs its users in through this au
 A cookie session keeps its identifier, because the identifier is the name of the cookie and
 identifies no visitor.
 
+A session can refuse a new identifier, such as the session of a runtime after the response
+headers are sent. The authenticator then skips the replacement, and the sign-in goes on with
+the old identifier.
+
 The replacement is an overridable step, because an application with one user can need to
 keep its identifier.
 
