@@ -522,6 +522,10 @@ response body as bytes. An uploaded file moves to its target as bytes. A client
 adapter sends and receives a body as bytes. The response cache reads the body as bytes,
 and stores the response only when they are valid UTF-8.
 
+**A JSON response reads its whole body.** `getBodyAsJson` and `withCallback` must give
+the same result from any position of the stream, so code that reads the body first does
+not change what the client receives.
+
 ---
 
 ## Routing
