@@ -117,8 +117,10 @@ and an instance method in Java sits in the static group in PHP, and in the group
 visibility in Java.
 
 In Go, the `New…` function takes the place of the constructor, and an embedded interface
-is the first line of the contract that extends it. An exported method takes the place of a
-`public` one, and an unexported method the place of a `private` one.
+is the first line of the contract that extends it. A method of the
+steps contract takes the place of a `protected` one
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)). Each other exported method
+is `public`, and each unexported method is `private`.
 
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
 sets the order of the properties of a config.
