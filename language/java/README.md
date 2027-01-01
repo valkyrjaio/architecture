@@ -127,8 +127,9 @@ fields of the shared logic, and a Java interface holds no instance field.
 
 The application finds the components of its protocol with the pattern form of
 `instanceof`. A Java class implements an interface only when the class, or a parent,
-names that interface. The pattern gives the value its protocol type without a cast. Java has no import alias, so the fully qualified name tells two
-classes of the same name apart.
+names that interface. The pattern gives the value its protocol type without a cast.
+Java has no import alias, so the fully qualified name tells two classes of the same
+name apart.
 
 ### ServiceProviderContract
 
