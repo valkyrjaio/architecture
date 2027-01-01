@@ -122,14 +122,14 @@ the same in every repository and in every port:
 - **Go has no test root**, because Go requires a test in the package that it tests. Its fixtures still live in a `fixtures`
   package that mirrors the source tree.
 
-| Language       | Test root                       | Name of a test | Framework | Doubles          | Coverage                                 |
-| -------------- | ------------------------------- | -------------- | --------- | ---------------- | ---------------------------------------- |
-| **PHP**        | `tests/Tests/`                  | `*Test.php`    | PHPUnit   | stubs of PHPUnit | PHPUnit with Xdebug                      |
-| **Java**       | the package `io.valkyrja.tests` | `*Test`        | JUnit     | Mockito          | JaCoCo                                   |
-| **Kotlin**     | the package `io.valkyrja.tests` | `*Test`        | JUnit     | MockK            | Kover                                    |
-| **Go**         | none                            | `*_test.go`    | `go test` | fixtures         | `go test`, which reports statements only |
-| **Python**     | `tests/`                        | `test_*.py`    | pytest    | fixtures         | `coverage.py`                            |
-| **TypeScript** | `tests/Tests/`                  | `*.test.ts`    | Vitest    | fixtures         | Vitest                                   |
+| Language       | Test root                                               | Name of a test | Framework | Doubles                      | Coverage                                 |
+| -------------- | ------------------------------------------------------- | -------------- | --------- | ---------------------------- | ---------------------------------------- |
+| **PHP**        | `tests/Tests/`                                          | `*Test.php`    | PHPUnit   | stubs and mocks of PHPUnit   | PHPUnit with Xdebug                      |
+| **Java**       | the package `<root>.tests`, such as `io.valkyrja.tests` | `*Test`        | JUnit     | Mockito                      | JaCoCo                                   |
+| **Kotlin**     | the package `<root>.tests`, such as `io.valkyrja.tests` | `*Test`        | JUnit     | MockK                        | Kover                                    |
+| **Go**         | none                                                    | `*_test.go`    | `go test` | fixtures                     | `go test`, which reports statements only |
+| **Python**     | `tests/`                                                | `test_*.py`    | pytest    | fixtures                     | `coverage.py`                            |
+| **TypeScript** | `tests/Tests/`                                          | `*.test.ts`    | Vitest    | fixtures, and `vi` of Vitest | Vitest                                   |
 
 ---
 
@@ -179,20 +179,20 @@ from globals, or one that never writes the response back to the runtime.
 
 ## 4. Coverage gotchas & their fixes
 
-| Situation                                                                     | Effect on coverage                                      | Fix                                                                              |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| A type that holds constants only                                              | no executable line, so the report counts it as covered  | No test is needed.                                                               |
-| An example or a template file that duplicates a real class                    | never loaded, so never covered                          | Exclude it in the configuration of the coverage tool.                            |
-| A default value that the coverage tool cannot attribute to a line             | the line stays uncovered, also when the default applies | Extract the value into a named constant.                                         |
-| A defensive guard that static analysis needs and that real input cannot reach | uncovered with normal input                             | Build the degenerate state directly in a unit test. Do **not** delete the guard. |
+| Situation                                                                     | Effect on coverage                                             | Fix                                                                              |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A type that holds constants only                                              | PHP counts no line. Python and TypeScript count each constant. | Where the report counts it, test the constants.                                  |
+| An example or a template file that duplicates a real class                    | never loaded, so never covered                                 | Exclude it in the configuration of the coverage tool.                            |
+| A default value that the coverage tool cannot attribute to a line             | the line stays uncovered, also when the default applies        | Extract the value into a named constant.                                         |
+| A defensive guard that static analysis needs and that real input cannot reach | uncovered with normal input                                    | Build the degenerate state directly in a unit test. Do **not** delete the guard. |
 
 ---
 
 ## 5. CI gate to run on every change
 
 Run the full gate of the port from the root of the repository. [`CI_TOOLS.md`](CI_TOOLS.md) gives the roles, and "CI gate" in
-`language/<name>/AGENTS.md` gives the commands. Write the format before the check of the format, because the formatter also
-changes what another tool reports.
+`language/<name>/AGENTS.md` gives the commands. Run the formatter, and then the check of the
+format. When the formatter changes a file, run the other checks again.
 
 ---
 

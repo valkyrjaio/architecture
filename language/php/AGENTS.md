@@ -137,7 +137,8 @@ PHP nuances:
   mirror `src/`.
 - **Naming:** test classes end in `Test.php`, are `final`, methods `testX()`.
 - **Base cases:** `Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase`; providers via
-  `ServiceProviderTestCase` (set `protected static string $provider`, assert each
+  `ServiceProviderTestCase`, which supplies a container with an
+  application stub and a config (set `protected static string $provider`, assert each
   `publishers()` entry registers the expected singleton). Each repo also defines
   `tests/Tests/Abstract/<Repo>TestCase.php`. The framework names its own
   `TestCase`, because `valkyrja/ci-phpunit` holds `ValkyrjaTestCase`.
@@ -164,6 +165,7 @@ tests/
     Functional/…
     Fixtures/…
 .github/ci/phpunit/
+  bootstrap.php                  # loads the autoloader of the tool, and then tests/bootstrap.php
   phpunit.xml.dist               # the bootstrap, the test suite, and what counts as source
 ```
 
@@ -195,10 +197,10 @@ The `<testsuite>` matches `suffix="Test.php"`, and the `<source>` block defines 
   array into a constant of a collection class, as `OrkaReplacementCollection::CORE` does.
 - **An example file**, `*.example.php`, duplicates a class that the application owns. Exclude it in `<source>`:
   `<exclude><directory suffix=".example.php">…/src</directory></exclude>`.
-- **A guard that static analysis needs**, such as `!isset($x[0])` after a count of one, gets a unit test with a synthetic
-  state.
+- **A guard that static analysis needs**, such as `!isset($x[0])` after a count of one, gets a unit test that passes a
+  synthetic argument to the public method. Delete a guard that no analysis needs.
 - **A `mixed` value of `getAttribute()`** makes Psalm report `MixedAssignment`. Put the call behind a helper with a declared
-  return type, such as `getOriginalName(Node $node): ?Name`.
+  return type, such as `getOriginalName(Node $node): ?Name`, or behind an interface that declares the `mixed` return.
 
 ---
 
@@ -226,6 +228,7 @@ root `composer.json` script shortcuts** — check that file first for exact name
   Psalm also does the taint analysis, and it finds dead code (`findUnusedCode`).
 - **Psalm reports the public API of the framework as unused.** Mark the API with `@psalm-api`, and let Psalm read the tests
   too.
+- **Psalm must infer 100% of the types.**
 - **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
 - **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
 
