@@ -671,5 +671,5 @@ class SessionServiceProvider implements ServiceProviderContract {
 ```
 
 Every adapter publisher of the component reads the name from the component config. Every one
-except the publisher of the runtime adapter uses its identifier too. Leave `sessionId`
-unset for the cache adapter, and register a publisher of your own for it.
+except the publisher of the runtime adapter uses the `sessionId` of that config too. Leave
+`sessionId` unset for the cache adapter, and register a publisher of your own for it.
