@@ -7,6 +7,16 @@ reference; build from those.
 
 ---
 
+## Read before you start
+
+| Before you                            | Read                                             |
+| ------------------------------------- | ------------------------------------------------ |
+| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| write or change a decorator           | [`DECORATORS.md`](DECORATORS.md)                 |
+
+---
+
 ## Layout & naming
 
 - **New repos** are scaffolded from the **`project-template-ts`** repo — the
@@ -81,25 +91,10 @@ TypeScript nuances:
 
 ## Tests
 
-- **Location:** separate `tests/Tests/{Unit,Functional,Fixtures}` parallel to
-  `src/`; unit paths mirror `src/`.
-- **Naming:** `*.test.ts` (not `.spec.ts`). Runner is **Vitest** (v8 coverage,
-  `include: ['src/**/*.ts']`).
-- **PHPUnit → Vitest mapping:**
-
-  | PHPUnit              | Vitest                      |
-  | -------------------- | --------------------------- |
-  | `assertSame`         | `expect().toBe`             |
-  | `assertTrue/False`   | `expect().toBe(true/false)` |
-  | `assertInstanceOf`   | `expect().toBeInstanceOf`   |
-  | `expectException`    | `expect(() => …).toThrow`   |
-  | `@dataProvider`      | `it.each([...])`            |
-  | `setUp` / `tearDown` | `beforeEach` / `afterEach`  |
-
-- **Fixtures:** reusable doubles in `tests/Tests/Fixtures/…`, named `*Fixture`
-  (e.g. a `ServiceFixture` with a static `make(container, args)` factory).
-- **Coverage: 100% (line and branch), never dropping** — every code branch has a
-  test.
+- **Location:** `tests/Tests/{Unit,Functional,Fixtures}`. Unit paths mirror `src/`.
+- **Naming:** files are named `*.test.ts`, and never `*.spec.ts`. A double is named `*Fixture`.
+- **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
+- **Detail:** [`TESTING.md`](TESTING.md).
 
 ---
 

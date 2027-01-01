@@ -108,9 +108,12 @@ canon. Create the folder with:
 - **`PROVIDER_CONTRACTS.md`** — the provider contract interfaces with real code
   examples (component/service/route/listener providers, handler markers, data
   classes).
-- **`AGENTS.md`** — the Layer-2 agent guide. Follow the sibling structure exactly:
+- **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port
+  measures the coverage.
+- **`AGENTS.md`** — the Layer-2 agent guide. It holds a summary, and it names the
+  document to read for each task. Follow the sibling structure exactly:
   _Layout & naming_ → _Exceptions_ → _Structure taxonomy_ (segment spelling +
-  nuances) → _Tests_ (framework + PHPUnit→target mapping) → _Build & CI tools_
+  nuances) → _Tests_ (a summary of `TESTING.md`) → _Build & CI tools_
   (tool list, isolation, run commands) → _CI gate_ → _language-specific notes_.
 - **`PORT_PARITY.md`** — the baseline the port reaches, in `convention/`.
 

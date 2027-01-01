@@ -19,6 +19,14 @@ Kotlin idiom.
 
 ---
 
+## Read before you start
+
+| Before you                            | Read                       |
+| ------------------------------------- | -------------------------- |
+| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md) |
+
+---
+
 ## Layout & naming
 
 - **New repos** are scaffolded from **`project-template-kotlin`** — the source
@@ -108,14 +116,10 @@ Kotlin nuances:
 
 ## Tests
 
-- **Layout:** mirror the Java port — tests in the JUnit CI build under
-  `io.valkyrja.tests.{unit,functional,fixtures}`, parallel packages, class names
-  `<Class>Test`; reusable doubles in `io.valkyrja.tests.fixtures.*`, suffixed
-  `*Fixture`.
-- **Framework:** JUnit; **MockK** for idiomatic Kotlin mocking (Mockito also
-  interops).
-- **Coverage:** **Kover** (or JaCoCo) — **100% (line and branch), never
-  dropping**; every code branch has a test.
+- **Location:** the JUnit build, in `io.valkyrja.tests.{unit,functional,fixtures}`, as in Java.
+- **Naming:** a test class is named `*Test`, and a double `*Fixture`.
+- **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
+- **Detail:** [`TESTING.md`](TESTING.md).
 
 ---
 

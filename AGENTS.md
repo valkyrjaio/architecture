@@ -536,8 +536,8 @@ file, for every file added or touched — and never drops** — see the Definiti
 done in §3, which also states that a green gate is not proof of coverage, and
 says how an unreachable line may be excluded. Per-code-shape recipes and
 coverage gotchas:
-[`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md). Exact directory paths, test
-framework, and the PHPUnit→target mapping live in your Layer-2 guide.
+[`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md). `language/<name>/TESTING.md`
+gives the directory paths, the test framework and the form of each PHPUnit call.
 
 ---
 
@@ -993,4 +993,5 @@ Then the port:
 
 - `language/{name}/AGENTS.md` — the Layer-2 agent guide for that language
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
-- `language/{name}/README.md` — port notes
+- `language/{name}/README.md` — port notes, and the index of the documents of that language
+- `language/{name}/TESTING.md` — the test tree, the recipes and the coverage

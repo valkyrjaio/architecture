@@ -1,7 +1,7 @@
 # Testing & Coverage Methodology
 
-How every Valkyrja repository is tested, and how to reach **100% code coverage (line and branch)**. The tests section of
-`language/<name>/AGENTS.md` gives the paths, the base classes and the tools of each port.
+How every Valkyrja repository is tested, and how to reach **100% code coverage (line and branch)**. `language/<name>/TESTING.md`
+gives the paths, the base classes and the tools of each port.
 
 > **Porting rule:** port code **and its tests together**, not as a later pass. Mirror the test directory layout, and map the
 > test framework.

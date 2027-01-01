@@ -4,6 +4,14 @@
 > `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
+## Documents
+
+| Document                                         | Holds                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the base cases, the fixtures and the coverage |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                   |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                        |
+
 ---
 
 ## Key Language Decisions

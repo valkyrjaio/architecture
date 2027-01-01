@@ -7,6 +7,15 @@ any port; build from those.
 
 ---
 
+## Read before you start
+
+| Before you                            | Read                                             |
+| ------------------------------------- | ------------------------------------------------ |
+| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+
+---
+
 ## Layout & naming
 
 - **New repos** are scaffolded from the **`project-template-java`** repo — the
@@ -112,40 +121,12 @@ Java nuances:
 
 ## Tests
 
-- **Location:** tests live in the **JUnit CI build**, not the main source tree:
-  `.github/ci/junit/src/test/java/io/valkyrja/`. The starter application has a second
-  build, `.github/ci/sindri-junit/`. Its tests run against the data classes that
-  `sindri` generates.
-- **Packages mirror the PHP taxonomy** under the `tests` root (§6), in a
-  **parallel** package (prefer testing through the public API):
-  - `io.valkyrja.tests.unit.<ns>` — unit tests, `<Class>Test`
-  - `io.valkyrja.tests.functional.<ns>` — functional tests
-  - `io.valkyrja.tests.fixtures.<ns>` — reusable concrete doubles / marker types,
-    named `*Fixture`
-  - (use the repo's own root where applicable, e.g. `io.sindri.tests.unit.*`)
-- The `tests` segment is not optional. A Java package is a global identifier, so
-  without it a fixture package is indistinguishable by name from a framework one.
-- If a test genuinely needs package-private access, place just that test in the
-  source package instead — it stays outside `io.valkyrja.tests.*` by necessity,
-  and it is the only thing that may.
-- **Framework:** JUnit (`junit-jupiter`) + **Mockito** for stubbing _contracts_;
-  port concrete PHP `Fixtures` doubles to real Java classes under
-  `io.valkyrja.tests.fixtures.*`.
-- **Naming:** concrete test classes are `final` and named `*Test`; everything
-  under `fixtures` is `final` and suffixed `*Fixture` (an enum and an interface
-  keep their own type naming, which supersedes the fixture marker). A record takes
-  the suffix. A type suffix is kept and `Fixture` appended — `PassThroughMiddlewareFixture`,
-  matching PHP's `RouteMatchedMiddlewareFixture`.
-- **Enforcement:** ArchUnit, in `TestArchitectureTest` — a rule set distinct from
-  the `src` rules, which do not apply to the test tree and produce only false
-  positives if pointed at it (tests legitimately depend on `io.grpc`, unit paths
-  mirror `src` into `contract` packages, and a test of the `enum_` package is
-  named for it).
-- **Coverage:** **JaCoCo — 100% (line and branch), never dropping** — every code
-  branch has a test. Exclude only Java-only, non-unit-testable infra (e.g.
-  `**/benchmark/**`, some `entry/*` adapters). The list
-  `coverageExclusions` in the JUnit build names each one, so the report and the gate
-  measure the same classes.
+- **Location:** the JUnit build, `.github/ci/junit/src/test/java/`, and not the main source tree.
+- **Packages:** `io.valkyrja.tests.{unit,functional,fixtures}.<ns>`. Never leave out `tests`.
+- **Naming:** a test class is `final` and named `*Test`. A double is `final` and named
+  `*Fixture`, and it keeps its type suffix (`PassThroughMiddlewareFixture`).
+- **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
+- **Detail:** [`TESTING.md`](TESTING.md).
 
 ---
 
@@ -238,10 +219,6 @@ checking them.
   `implementation` in its own build. Core builds, and a consumer can use it, with no
   runtime on the runtime classpath. Every CI build that compiles `src` must declare
   the same `compileOnly` dependencies.
-- **Coverage of the entries.** JaCoCo excludes an entry whose `run()` starts a
-  blocking, non-daemon server. A test cannot reach full branch coverage there without
-  a test JVM that never ends. The tests cover the logic that the entries share
-  directly: each protocol's `WorkerApp`, and `GrpcBridge`.
 - **Dynamic route regexes: native anchors, and the test guards.** Java stores the match
   regex of a dynamic route as a Java-native anchored pattern (`^…$`), and not as a
   PCRE-delimited one (`/^…$/`). `java.util.regex.Pattern` takes no delimiters, so it

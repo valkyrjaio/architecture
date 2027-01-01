@@ -20,6 +20,15 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 ---
 
+## Read before you start
+
+| Before you                            | Read                                             |
+| ------------------------------------- | ------------------------------------------------ |
+| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+
+---
+
 ## Layout & naming
 
 - **New repos** are scaffolded from **`project-template-python`** — the source
@@ -121,25 +130,11 @@ Python nuances:
 
 ## Tests
 
-- **Location:** `tests/{unit,functional,fixtures,abstract}` parallel to `src/`
-  (snake_case spelling of the cross-language §6 taxonomy); unit paths mirror
-  `src/`.
-- **Naming:** files `test_*.py`; test classes/functions per pytest convention;
-  reusable doubles live in `tests/fixtures/` — production-shaped, named with the
-  `Fixture` suffix, never named like tests.
-- **Framework:** `pytest`. PHPUnit → pytest mapping:
-
-  | PHPUnit              | pytest                              |
-  | -------------------- | ----------------------------------- |
-  | `assertSame`         | `assert a == b` (`is` for identity) |
-  | `assertTrue/False`   | `assert x` / `assert not x`         |
-  | `assertInstanceOf`   | `assert isinstance(...)`            |
-  | `expectException`    | `with pytest.raises(...)`           |
-  | `@dataProvider`      | `@pytest.mark.parametrize`          |
-  | `setUp` / `tearDown` | fixtures / `yield` fixtures         |
-
-- **Coverage:** `coverage.py` / `pytest-cov` — **100% (line and branch), never
-  dropping**; every code branch has a test.
+- **Location:** `tests/{unit,functional,fixtures,abstract}`. Unit paths mirror `src/`.
+- **Naming:** files are named `test_*.py`. A double is named with the suffix `Fixture`, and never
+  like a test.
+- **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
+- **Detail:** [`TESTING.md`](TESTING.md).
 
 ---
 
