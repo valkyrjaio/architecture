@@ -519,7 +519,8 @@ methods out.
 **The framework passes a body as bytes.** The entry point reads the request body as
 bytes, the parser splits a multipart body as bytes, and the sender writes the
 response body as bytes. An uploaded file moves to its target as bytes. A client
-adapter sends and receives a body as bytes.
+adapter sends and receives a body as bytes. The response cache reads the body as bytes,
+and stores the response only when they are valid UTF-8.
 
 ---
 
