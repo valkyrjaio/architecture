@@ -490,9 +490,10 @@ path sends the client to another site.
 
 **`fromString` reads a text with no scheme as a host.** `example.com/get` has the host
 `example.com` and the path `/get`. A text that starts with a single `/` is a path, and a
-text that starts with `//` has a host. The factory knows only the schemes `http` and
-`https`, and a host can start with the same letters: `httpbin.org/get` has the host
-`httpbin.org`, and `httpd:8080/get` has the host `httpd` and the port 8080. RFC 3986 reads `example.com/get` as a relative path, and it reads `httpd` in
+text that starts with `//` has a host. A text that starts with `http:` or `https:` has a
+scheme. A host can start with the same letters: `httpbin.org/get` has the host
+`httpbin.org`, and `httpd:8080/get` has the host `httpd` and the port 8080.
+RFC 3986 reads `example.com/get` as a relative path, and it reads `httpd` in
 `httpd:8080/get` as a scheme, but a person who writes such a text means a host.
 
 **`back` never redirects to another host.** The target is the `Referer`. It is `/` when
