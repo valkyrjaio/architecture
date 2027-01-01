@@ -946,18 +946,21 @@ class Config implements ConfigContract, HttpConfigContract {
 }
 ```
 
-Warning: list the cache after each `RequestReceived` middleware that changes the
-request, such as one that reads the host from a proxy. The cache sees only what the
-earlier middleware did, and in the wrong order it stores nothing:
+Warning: list the cache after each `RequestReceived` middleware that changes or
+refuses a request, such as one that reads the host from a proxy or one that blocks
+an address. A replay answers at once, so no later middleware of the stage runs, and
+no stage of the route runs. A check there refuses nobody. Override
+`isCacheableRequest` where a stage of the route checks the request:
 
 ```text
 // AppProxyHostMiddleware is a middleware of the application.
 requestReceivedMiddleware = [AppProxyHostMiddleware, CacheResponseMiddleware]
 ```
 
-Warning: the key holds no attribute. A middleware that picks a language and puts it
-in an attribute makes the cache serve one language to everybody. List the cache
-after that middleware, and add the attribute to the key in `getCacheKey`.
+Warning: the key holds no attribute and no request header. A response that depends
+on one goes to everybody, such as a page in the language of the first visitor. Add
+the value to the key in `getCacheKey`, or name the header in `Vary`, which keeps the
+response out of the cache.
 
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
@@ -975,8 +978,8 @@ stay out of the cache. Each rule is one protected method:
   neither is one whose `Cache-Control` holds the directive `no-store`,
   `no-cache` or `private`.
 
-A response with bytes that are not valid UTF-8, such as an image, is sent as it is
-and not stored, because an entry is JSON.
+A response with bytes that are not valid UTF-8, such as an image or a compressed
+page, is sent as it is and not stored, because an entry is JSON.
 
 A request with a `Range` or an `If-None-Match` header gets the whole stored
 response, which is a valid response to both.
@@ -988,8 +991,8 @@ response of one visitor goes to every other one.
 
 Warning: a site where every visitor has a cookie caches almost nothing, and so
 does a site that sends `Vary` with every response. Override the rules there.
-Name the cookie that changes the page, and add each header that `Vary` names to
-the key:
+Refuse each cookie that changes the page, or add its value to the key. Add each
+header that `Vary` names to the key:
 
 ```text
 class AppCacheResponseMiddleware extends CacheResponseMiddleware {

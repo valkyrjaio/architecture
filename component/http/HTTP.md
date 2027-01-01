@@ -315,20 +315,24 @@ attribute holds the same key. No override changes this rule.
 - A `RequestReceived` middleware listed after the cache can change the host or
   the path. The two keys then differ, and the cache stores nothing.
 
-**The cache comes after each `RequestReceived` middleware that changes the
-request.** The cache reads the request that the earlier middleware returned.
+**The cache comes after each `RequestReceived` middleware that changes or refuses a
+request.** The cache reads the request that the earlier middleware returned, and a
+replay answers at once. No later middleware of the stage runs then, and no stage of
+the route runs. A check there refuses nobody. An application that checks a request
+in a stage of the route keeps that request out of the cache with
+`isCacheableRequest`.
 
-**The key holds no attribute.** A middleware that picks a language, for example,
-puts it in an attribute, and the cache then serves one language to every visitor.
-An application with such a middleware lists the cache after it, and adds the
-attribute to the key in `getCacheKey`.
+**The key holds no attribute and no request header.** A response that depends on one
+goes to every visitor, such as a page in the language that a middleware put in an
+attribute. The application adds the value to the key in `getCacheKey`, or the
+response names the header in `Vary`, which keeps it out of the cache.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
 
 **An entry is JSON, so a response that JSON cannot hold is never stored.** That is
 a response with bytes in its body or in a header that are not valid UTF-8, such as
-an image. The write half never replaces such a byte. The client receives the
+an image or a compressed page. The write half never replaces such a byte. The client receives the
 response unchanged, no part of an entry stays behind, and a failed write reports no
 error.
 
