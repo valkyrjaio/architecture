@@ -296,7 +296,7 @@ return an outcome, blind to how the job arrived.
 
 ## The outcome
 
-What the pipeline hands back is a closed set of four.
+What the pipeline hands back is a closed set.
 
 | Outcome       | Means                                                  |
 | ------------- | ------------------------------------------------------ |
@@ -357,7 +357,7 @@ catch of it also catches an application throwable that carries the marker.
 
 ## Middleware
 
-Seven stages run around a job, and each one has its own contract. An
+These stages run around a job, and each one has its own contract. An
 application implements the contract for the stage it wants, and one class may
 implement several.
 
@@ -443,8 +443,8 @@ wants. `ClientContract` itself resolves to the client the config names.
 | `DeferredClient`    | nothing; it holds the job for the end of this unit of work |
 | `InMemoryClient`    | nothing; it records the job for a test                     |
 
-Every port ships the three in-process clients. Which processors ship is the
-port's own choice, because the component bridges none itself.
+Every port ships `SyncClient`, `DeferredClient` and `InMemoryClient`. Which
+processors ship is the port's own choice, because the component bridges none itself.
 
 The in-process clients are interchangeable with a durable one, so a test and a
 local run need no broker. `SyncClient` runs the whole retry chain inline, with
@@ -576,7 +576,7 @@ class Config implements ConfigContract, QueueClientConfigContract, QueueRedisCli
 
 Each names an entry of your own application, so the framework has no default to
 fall back to. The provider throws where your config implements neither contract
-and something resolves one of the two clients.
+and something resolves one of these clients.
 
 The in-memory client has no config contract. It records each job and publishes
 nowhere, so there is nothing to set. Name it as the default in a test that

@@ -18,7 +18,7 @@ Queue takes a job and produces a job result. It is a **protocol component**, so
 it runs the pipeline in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md) and shares
 that pipeline's shape with Http, Cli and Grpc.
 
-Queue differs from the other three in one way: nobody waits for the outcome. A
+Queue differs from the other protocols in one way: nobody waits for the outcome. A
 request has a caller to answer. A job is acknowledged, retried or dead-lettered
 instead.
 
@@ -49,7 +49,7 @@ attributes are its headers.
 
 ## Structure
 
-The component is the five areas every protocol has, plus the producing side.
+The component is the areas that every protocol has, plus the producing side.
 
 | Area           | Holds                                                                                    |
 | -------------- | ---------------------------------------------------------------------------------------- |
@@ -229,7 +229,7 @@ to a class, a type or a function in the publishing language.
 
 ## The outcome
 
-What the pipeline hands back is a closed set of four:
+What the pipeline hands back is a closed set:
 
 | Outcome       | Means                                                  |
 | ------------- | ------------------------------------------------------ |
@@ -301,7 +301,7 @@ A port ships this on the language's built-in HTTP handling, so no external serve
 is required, and a persistent runtime gets its own entry.
 
 **Per-processor logic is never duplicated per runtime.** A runtime entry is thin
-plumbing that composes two reusable pieces: one that maps an arrival into a job,
+plumbing that composes reusable pieces: one that maps an arrival into a job,
 and one that settles an outcome back. The second one implements
 `ResultSettlerContract`, and the job handler calls it
 ([`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-delivery-contract)). So the
