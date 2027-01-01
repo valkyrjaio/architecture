@@ -665,6 +665,6 @@ class SessionServiceProvider implements ServiceProviderContract {
 }
 ```
 
-Every adapter publisher of the component reads the identifier and the name from the
-component config. Leave `sessionId` unset for the cache adapter, and register a publisher
-of your own for it.
+Every adapter publisher of the component reads the name from the component config, and every
+one except the publisher of the runtime adapter uses its identifier too. Leave `sessionId`
+unset for the cache adapter, and register a publisher of your own for it.
