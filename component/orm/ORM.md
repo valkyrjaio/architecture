@@ -190,8 +190,8 @@ Asking to be _in_ one rather than to _start_ one is the operation that composes.
 
 ## Structure
 
-The component is nine layers. A caller uses the top one and may drop to any
-below it, which is the whole reason the layers are separate.
+The component has nine main subcomponents. Four of them are the layers: `Repository/`,
+`QueryBuilder/`, `Statement/` and `Manager/`.
 
 | Subcomponent    | Holds                                                       |
 | --------------- | ----------------------------------------------------------- |
@@ -208,13 +208,10 @@ below it, which is the whole reason the layers are separate.
 `Constant/`, `Enum/`, `Factory/`, `Provider/` and `Throwable/` hold what their
 names say, as in every component.
 
-### The layers are ordered, and a caller may stop at any of them
+### A caller may stop at any layer
 
-| Layer           | A caller reaches for it when                                 |
-| --------------- | ------------------------------------------------------------ |
-| `Repository/`   | the operation is about one entity, which is most of the time |
-| `QueryBuilder/` | the query is shaped in a way a repository method is not      |
-| `Statement/`    | the statement is written out, and nothing above fits         |
+[Four layers, each hiding the next](#four-layers-each-hiding-the-next) lists the layers
+and says when a caller reaches for each one.
 
 Each layer is built from the one below, so dropping a layer is giving up
 convenience rather than leaving the component.
@@ -240,7 +237,7 @@ the entity class. An entity carries none of that itself.
 
 | In                        | The order is                                            |
 | ------------------------- | ------------------------------------------------------- |
-| the layers                | the manager, the repository, the builder, the statement |
+| the layers                | the repository, the builder, the statement, the manager |
 | a repository's operations | the reads, then the writes, then the deletes            |
 | the query parts           | the conditions, the groups, then the joins              |
 | the throwables            | the contract, the two bases, then the concrete ones     |
