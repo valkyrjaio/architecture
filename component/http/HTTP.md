@@ -502,12 +502,13 @@ a response, keeps each byte on its way through the stream.
 
 `read`, `getContents` and `write` take or give text. The text of some languages holds
 characters and not bytes, so a byte that is not valid UTF-8 is lost. A port in such a
-language adds these methods to the contract:
+language adds these methods to the contract. The comment on each method is the text in this
+table:
 
-| Method       | Does                                                                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `getBytes`   | returns a copy of the bytes from the position to the end, and moves the position to the end                                                       |
-| `writeBytes` | writes a copy of the bytes to the place where `write` writes, moves the position to the end of the written bytes, and returns the number of bytes |
+| Method       | Comment                                                                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `getBytes`   | Get a copy of the bytes from the position to the end, and move the position to the end.                                           |
+| `writeBytes` | Write a copy of the bytes to the place where `write` writes, move the position to their end, and get the number of bytes written. |
 
 `getBytes` fails where `getContents` fails, and `writeBytes` fails where `write`
 fails. Each text method reads or writes the same bytes as UTF-8.
