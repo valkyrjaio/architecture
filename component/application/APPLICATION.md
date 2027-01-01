@@ -381,7 +381,8 @@ the shared `Entry/Abstract/App` and holds the steps, and each default entry and 
 worker base extend it. A runtime entry extends a worker base, so it inherits
 the protocol's application with no code of its own.
 
-Cli has one entry and no worker base, so it has no `Entry/Abstract/App` of its own.
+Cli has one entry and no worker base, because a Cli process runs one command and
+exits. So it has no `Entry/Abstract/App` of its own.
 Its `Entry/App` extends the shared one and holds the three steps.
 
 Queue has more than one default, because a queue entry is told apart by who
@@ -420,7 +421,11 @@ own.
 
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
 several entries named `App` inside one protocol, and a reader cannot tell them
-apart by name.
+apart by name. A runtime is also not always what tells two entries apart. Queue
+tells its entries apart by who starts a delivery, so `PushApp` needs a name of its
+own beside `App`.
+
+`language/<name>/README.md` shows the names of the entries as the language writes them.
 
 The shared abstract base holds what every entry does. A protocol's abstract base
 holds what each entry of that protocol does, and its worker base holds what a

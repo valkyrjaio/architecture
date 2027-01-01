@@ -525,3 +525,25 @@ use them.
 **`PsrLogger` does not replace the file adapter.** `Psr\Log\LoggerInterface` writes nothing itself. `PsrLogger` writes a
 file only because the service provider gives it a Monolog logger with a `StreamHandler`, and Monolog is an optional package.
 The file adapter must work without a package. [`LOG.md`](../../component/log/LOG.md) defines that adapter.
+
+---
+
+## 11. Entries
+
+**In the framework, each runtime that needs its own server must have a directory of its own.** The class inside it carries
+the name of the runtime. HTTP has this tree:
+
+```text
+Http/Application/Entry/
+├── App                         ← default, in-core
+├── Abstract/
+│   ├── App                     ← what every entry of the protocol shares
+│   └── WorkerApp               ← what a persistent runtime shares
+├── OpenSwoole/OpenSwooleApp
+├── RoadRunner/RoadRunnerApp
+└── FrankenPhp/FrankenPhpApp
+```
+
+**In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the protocol. The
+default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
+`App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
