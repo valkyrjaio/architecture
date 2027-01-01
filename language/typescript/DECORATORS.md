@@ -11,7 +11,7 @@ This is the **design record**.
 ## 1. The core insight
 
 The difficulty with decorators in TypeScript is **not** that decorators are a
-weaker feature than PHP attributes or Java annotations. It is that the four
+weaker feature than PHP attributes or Java annotations. It is that the
 languages _encode a class reference differently_:
 
 | Language       | Reference inside the attribute / decorator                                                 | Evaluated eagerly? | Safe in a cycle |
@@ -256,7 +256,7 @@ cd <application>
 node <sindri>/dist/bin/sindri.cjs generate src/App/Http/Config.ts
 ```
 
-Then compare the four maps of `AppHttpRoutingData` with the earlier ones: `routes`,
+Then compare the maps of `AppHttpRoutingData` with the earlier ones: `routes`,
 `paths`, `dynamicPaths` and `regexes`.
 
 **Release a new decorator in this order: the framework, then Sindri, then the

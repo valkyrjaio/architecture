@@ -34,7 +34,7 @@ reference; build from those.
 ### Exceptions
 
 The root is the contract `ThrowableContract`, an `interface` that extends the native
-`Error`. Two abstract bases implement the root, and each base extends `Error`:
+`Error`. The abstract bases implement the root, and each base extends `Error`:
 `ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`. The abstract
 `Component*` categoricals extend the bases. A concrete
 `Component<Specific>Exception` extends a categorical, and sets `this.name` in its

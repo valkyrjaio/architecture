@@ -42,7 +42,7 @@ export interface ThrowableContract extends Error {
     getTraceCode(): string
 }
 
-// The two bases
+// The bases
 export abstract class ValkyrjaRuntimeException extends Error implements ThrowableContract {
     // …
 }
@@ -54,7 +54,7 @@ export abstract class ValkyrjaInvalidArgumentException extends Error implements 
 // The contract of a component, which is always present
 export interface ContainerThrowable extends ThrowableContract {}
 
-// The two categoricals of a component, which are always present
+// The categoricals of a component, which are always present
 export abstract class ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable {}
 
 export abstract class ContainerInvalidArgumentException
@@ -70,7 +70,7 @@ export class ContainerInvalidReferenceException extends ContainerInvalidArgument
 }
 ```
 
-Both bases extend `Error`. TypeScript has no distinct `RuntimeError` or
+Each base extends `Error`. TypeScript has no distinct `RuntimeError` or
 `InvalidArgumentError` built-ins.
 
 ### Test for the root
@@ -94,13 +94,13 @@ try {
 ```
 
 The contract of a component adds no member, so no guard can tell one component from
-another. To find the failures of one component, test for its two categoricals with
+another. To find the failures of one component, test for its categoricals with
 `instanceof`. The categoricals are classes, so they exist at run time.
 
 ### Rules
 
 - `abstract class` prevents instantiation at compile time
-- Every component ships both categoricals even if unused
+- Every component ships each categorical even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
 - A concrete exception sets `this.name` in its constructor. The native `Error`
   does not read the name of the class, so the exception otherwise reports `Error`
