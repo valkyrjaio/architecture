@@ -151,8 +151,7 @@ are a contract.**
 **each tool gets its own dependency manifest and committed lockfile, with any
 installed dependencies gitignored** — so tools never share dependency versions.
 Some ecosystems have no per-repo installed-deps directory (a global cache
-instead), and some collapse _all_ tooling into a single binary so the whole
-`.github/ci/` reduces to one directory — see Findings.
+instead), and one tool can cover several roles from one directory — see Findings.
 
 **Choose the tool set** to cover the roles of
 [`CI_TOOLS.md`](CI_TOOLS.md#role-categories), mapping from the closest existing
