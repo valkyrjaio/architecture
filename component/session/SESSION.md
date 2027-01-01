@@ -91,7 +91,7 @@ documentation ([`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md)).
 | `Provider/`  | the component aggregator, and the component's bindings             |
 | `Throwable/` | the component's throwable contract and its exceptions              |
 
-`Manager/` holds three areas of its own, because a session is carried as well as
+`Manager/` holds areas of its own, because a session is carried as well as
 stored.
 
 | Directory           | Holds                                           |
