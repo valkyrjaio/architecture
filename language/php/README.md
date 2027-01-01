@@ -169,7 +169,9 @@ or method calls other than constructors.
 ### The typed handler signatures
 
 A route handler takes the container and the **route**; only a listener takes a map. The handler reads the route from its
-argument. Anything that runs later takes the route from the container, under `RouteContract`. See
+argument. Later code that does not receive the route as an argument takes it from the container, under `RouteContract`.
+Warning: the last two stages also run when no route matched, and the container then throws. Call
+`has(RouteContract::class)` first. See
 [`HANDLERS.md`](../../convention/HANDLERS.md).
 
 ```php

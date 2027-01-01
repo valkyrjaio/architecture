@@ -280,10 +280,11 @@ excused:
   such a port by necessity, not by neglect. Working across
   ports, do not strip PHP's delimiters to match the others, and do not carry
   PHP's delimiters into a port that cannot use them.
-- **The Log component needs no file adapter of its own.**
-  [`LOG.md`](../../component/log/LOG.md) requires an adapter that writes to a file.
-  `PsrLogger` satisfies it, because it wraps a `Psr\Log\LoggerInterface`, and the
-  service provider gives it a Monolog logger with a `StreamHandler`.
+- **`PsrLogger` does not replace the file adapter.** `Psr\Log\LoggerInterface` writes
+  nothing itself. `PsrLogger` writes a file only because the service provider gives it a
+  Monolog logger with a `StreamHandler`, and Monolog is an optional package. The file
+  adapter must work without a package.
+  [`LOG.md`](../../component/log/LOG.md) defines that adapter.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).
