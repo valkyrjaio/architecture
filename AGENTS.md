@@ -365,6 +365,11 @@ The prefixes, and how the languages differ: [`METHOD_NAMING.md`](convention/METH
 
 ### Route attributes
 
+Reading attributes is optional for a port. Every port must let an application declare each
+route, command and listener in a provider
+([`PORT_PARITY.md`](convention/PORT_PARITY.md#attributes-are-not-part-of-the-baseline)). The
+rules below hold in a port that reads attributes.
+
 A route attribute declares one argument for each field of the route it builds. The route
 data class is the one statement of what a route holds, so the attribute adds no argument
 the route cannot hold. A field the framework derives takes no argument, and a composed

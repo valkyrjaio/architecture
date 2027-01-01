@@ -153,8 +153,8 @@ container inside the method, not through a constructor.
 
 ### Register the service
 
-A **route provider** returns the controller classes to scan and any prebuilt
-route, and the application lists that provider in its config
+A **route provider** returns its routes. In a port that reads attributes, it can also
+return the controller classes to scan. The application lists that provider in its config
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). The component discovers nothing
 on its own.
 

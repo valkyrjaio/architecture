@@ -109,14 +109,14 @@ the sibling modules' `*/throwable/` trees.
 
 Each language uses its idiomatic discovery mechanism to populate `Map<key, Route>`:
 
-- An attribute/annotation/decorator marking controllers and their handler methods, plus a
+- A **route-provider contract** (`getRoutes()`) that components supply, so the collection is
+  built at boot from the aggregated providers. Every port has this way.
+- In a port that reads attributes, an attribute marking controllers and their handler methods, plus a
   repeatable middleware attribute dispatched to its stage by the contract type it
-  implements. A route attribute takes the name of the data class it builds, and a
+  implements. The route-provider contract then declares `getControllerClasses()` too, and a
+  **collector** turns each attribute into a `Route`. A route attribute takes the name of the data class it builds, and a
   convenience attribute takes the name of the field it declares
   ([`ATTRIBUTES.md`](ATTRIBUTES.md)).
-- A **collector** that reflects (or, where preferred, code-generates) those into `Route`s.
-- A **route-provider contract** (`getControllerClasses()` + `getRoutes()`) that components supply, so
-  the collection is built at boot from the aggregated providers.
 
 ## Application wiring
 
@@ -214,7 +214,7 @@ framework with a build-tool composite build, then release the framework, then bu
 - [ ] Stage contracts + handler contracts + result records + abstract `Handler` + concrete handlers.
 - [ ] Kernel handler (+ contract) with try/catch → status mapping; adapter contract.
 - [ ] Throwable contract + base + specific exceptions.
-- [ ] Registration: attributes + collector + route-provider contract.
+- [ ] Registration: route-provider contract, and attributes + collector in a port that reads attributes.
 - [ ] Config + contract; published by the module's service provider.
 - [ ] Service + component provider pairs; stage handlers published as shared singletons.
 - [ ] The module's `Application` subcomponent: the application contract, the component provider contract,

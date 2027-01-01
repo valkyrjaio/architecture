@@ -256,9 +256,9 @@ decorator. Go does not have it.
 ```markdown
 <!-- Right — the requirement, then the exception with its reason. -->
 
-A port lets an application declare a route with a marker on the method that handles it.
-Go has no marker, because a Go program cannot read metadata on a method at run time. A
-Go application declares each route in a provider.
+An application declares each route in a provider. A port can also read a marker on the
+method that handles the route. Go has no marker, because a Go program cannot read metadata
+on a method at run time.
 ```
 
 ## Never attach a pointer to the clause that says why

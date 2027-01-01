@@ -36,8 +36,8 @@ stage to run middleware at. The pipeline belongs to the protocol components
 | `Provider`   | the listener provider contract                                                                |
 | `Throwable`  | the component's throwable contract and its exceptions                                         |
 
-A port adds `Attribute` when the language declares a listener with an attribute
-or an annotation, and `Constant` when it needs string binding keys.
+A port adds `Attribute` when it reads attributes, and `Constant` when it needs string
+binding keys.
 
 ---
 
@@ -275,25 +275,24 @@ for this uses the standard one rather than declaring its own.
 
 A **listener provider** declares its listeners, the same way a service provider
 declares its bindings ([`PROVIDERS.md`](../../convention/PROVIDERS.md)). It declares
-them in these ways, and a port supports each way:
+them in these ways:
 
 - a literal list of listeners, which the build tool reads statically
-- a list of classes to scan, for a port whose language declares a listener on the
-  class itself
+- a list of classes to scan, in a port that reads attributes
 
-A port whose language has no attribute or decorator supports only the literal
-list, and that is a language limit rather than a gap.
+Every port must support the literal list. No port has to read attributes
+([`PORT_PARITY.md`](../../convention/PORT_PARITY.md#attributes-are-not-part-of-the-baseline)).
 
 ---
 
 ## Permitted variation
 
-| Variation                        | Reason                                                          |
-| -------------------------------- | --------------------------------------------------------------- |
-| whether an event declares its id | the language can or cannot name a type cheaply                  |
-| the event id's type              | a type reference where the language has one, else a string      |
-| a `Collector` subcomponent       | only a language that declares a listener on the class needs one |
-| an `Attribute` subcomponent      | only a language with attributes declares that way               |
-| a standard stoppable interface   | a port uses its language's standard where one exists            |
+| Variation                        | Reason                                                     |
+| -------------------------------- | ---------------------------------------------------------- |
+| whether an event declares its id | the language can or cannot name a type cheaply             |
+| the event id's type              | a type reference where the language has one, else a string |
+| a `Collector` subcomponent       | only a port that reads attributes needs one                |
+| an `Attribute` subcomponent      | only a language with attributes declares that way          |
+| a standard stoppable interface   | a port uses its language's standard where one exists       |
 
 Nothing else varies. The dispatcher surface is the same in every port.
