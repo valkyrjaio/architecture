@@ -206,7 +206,8 @@ values. The cache adapter and the runtime adapter also remove the stored session
 the old identifier. A cookie adapter keeps its identifier, because that is the name of the
 cookie.
 
-To make the identifiers in another way, override `generateId` in your own adapter.
+To make the identifiers in another way, override `generateId` in your own adapter. It must
+return an identifier that nobody can predict, with at least 128 bits.
 
 `setId` is for an identifier that you have already. When the cache adapter holds a session
 under that identifier, `setId` opens it, and its values replace the current ones.
@@ -223,8 +224,8 @@ identifier the visitor holds stops naming a session. The cache adapter also remo
 stored entry. Another request that has the session open can store the entry again. A
 sign-out destroys.
 
-A session keeps its identifier after `destroy`, and the visitor still holds it. Call
-`setGeneratedId` before you store a value in that session again.
+The visitor still holds the old identifier after `destroy`. To store a value in that
+session again, call `setGeneratedId` and then `start`.
 
 ```text
 // A sign-out ends the session.
@@ -462,12 +463,18 @@ no state between units of work.
 An adapter implements `SessionContract`. Where this port ships a base the
 adapters share, extend that instead and implement `start`. The base holds the
 values, the forgery token and the operations over both, so an adapter supplies
-the carrier.
+the carrier. Some adapters override one more operation:
+
+- An adapter that keeps the sessions of all visitors in one store overrides `setId`, as the
+  example does.
+- An adapter whose identifier names its carrier, such as a cookie, overrides
+  `setGeneratedId` to do nothing.
 
 ```text
 class MemcachedSession extends Session {
 
     construct(client: MemcachedClient, config: SessionMemcachedConfigContract, sessionId, sessionName, lifetime) {
+        // The base opens the session, so set the client, the config and the lifetime before this call.
         super(sessionId, sessionName)
     }
 

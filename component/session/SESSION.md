@@ -110,13 +110,15 @@ The framework makes each random id, so an application never has to.
 - **`generateId` must return an id from a source that nobody can predict, with at
   least 128 bits.** A visitor who guesses an id reads the session of somebody else.
   The operation only returns the id, and the session does not change.
-- **`setGeneratedId` must use `generateId`.** An application that overrides
-  `generateId` then changes every id that the framework makes.
+- **`setGeneratedId` must use `generateId`**, except in a cookie adapter. An
+  application that overrides `generateId` then changes every random id that its
+  adapter makes.
 - **The adapter over the session of a runtime must move the values and remove the
   earlier session too**, when `setGeneratedId` replaces its id.
 - **`setGeneratedId` must do nothing in a cookie adapter.** The id is the name of the
   cookie and identifies no visitor, and the next request looks for the values under
   that name.
+- **`setGeneratedId` changes only the id** in an adapter that stores nothing under it.
 
 ### The forgery token
 
@@ -202,8 +204,9 @@ cost paid on every request.
 
 ### Regenerate the identifier when the trust level changes
 
-A sign-in must call `setGeneratedId` by itself, so a token captured before it cannot be
-used after. `setId` has another use: it opens the stored session of a visitor.
+A sign-in must call `setGeneratedId` by itself, before it stores the user in the session.
+A token captured before the sign-in then cannot be used after it. An application calls
+`setGeneratedId` at any other change of the trust level. `setId` has another use: it opens the stored session of a visitor.
 
 ### Destroy on sign-out
 
