@@ -191,6 +191,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes                            |
 | [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors                            |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches                              |
+| [`PRINCIPLES.md`](convention/PRINCIPLES.md)                   | what holds in every language, and why                        |
 | [`PORTS.md`](convention/PORTS.md)                             | the list of the ports, and how they differ                   |
 | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md)         | adding a component                                           |
 | [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md) | adding a port                                                |
