@@ -38,8 +38,8 @@ references. The leaf providers are the ones that register things.
 
 ## ComponentProviderContract
 
-The top-level aggregator. One per component, or one for each subcomponent that has its own. The shared contract declares the three operations that every component
-has.
+The aggregator of a component or of a subcomponent. The shared contract declares the three operations that every
+component has.
 
 | Operation                 | Takes           | Returns                                                |
 | ------------------------- | --------------- | ------------------------------------------------------ |
@@ -71,8 +71,9 @@ lists from AST.
 listed components are fully registered before this component's providers are registered. This removes the burden of
 manually ordering providers in the app config.
 
-**One component provider for each component, or for each subcomponent that has its own.** The application config lists only the ComponentProviders it directly uses —
-transitive dependencies are resolved automatically via `getComponentProviders()`.
+**One component provider for each component, or for each subcomponent that has its own.** The application config lists
+only the ComponentProviders it directly uses — transitive dependencies are resolved automatically via
+`getComponentProviders()`.
 
 ---
 
@@ -238,9 +239,11 @@ EventServiceProvider                its container bindings
 ```
 
 Where a subcomponent has bindings or routes of its own, it has its own component provider, and the names hold both
-parts:
+parts. The `Application` subcomponent of a protocol also has one, which names the components that the protocol needs.
 
 ```
+HttpApplicationComponentProvider    the Application subcomponent of Http
+
 HttpServerComponentProvider         the Server subcomponent of Http
 HttpServerServiceProvider           its container bindings
 
