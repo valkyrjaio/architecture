@@ -23,8 +23,8 @@ These points shape the Python provider contracts:
 
 By default, an import runs its module at once: a top-level
 `from valkyrja.http.routing.provider.http_routing_service_provider import HttpRoutingServiceProvider`
-**executes that module's body eagerly** at import time. No contract relies on a lazy import. The contracts rely on two
-things that hold in every Python version:
+**executes that module's body eagerly** at import time. No contract relies on a lazy import. The contracts rely on
+these facts, which hold in every Python version:
 
 - **Cache means the provider tree is never walked at runtime.** When Sindri's cache is active,
   `get_container_providers()` / `get_controller_classes()` / etc. are never called, so the provider modules they would
@@ -38,7 +38,7 @@ The contracts do not avoid the imports of a provider module itself: once a provi
 because a binding or a route of it resolves), its top-level imports load eagerly. For cold-start-sensitive (e.g. Lambda)
 workloads, the Go or TypeScript port is the escape valve.
 
-The two provider methods that must return live class objects — `get_controller_classes()` and `get_listener_classes()`
+The provider methods that must return live class objects — `get_controller_classes()` and `get_listener_classes()`
 (returning `[MyController]` / `[MyListener]`) — need those classes, so the provider module imports them eagerly. Where a
 string key is sufficient downstream, `publishers()` string keys keep those bindings free of forced class imports.
 [`README.md`](README.md) §5 gives the reason that no contract uses a lazy import.
@@ -240,7 +240,7 @@ class UserServiceProvider(ServiceProviderContract):
 
 ## HttpRouteProviderContract
 
-HTTP route provider. Two sources: annotated controller classes (scanned for `@route` decorated methods) and
+HTTP route provider. The sources: annotated controller classes (scanned for `@route` decorated methods) and
 explicit route object definitions. Routes are complete data structures — they cannot be expressed as a publisher-style map
 without losing the metadata the router requires.
 
@@ -358,7 +358,7 @@ Python evaluates a decorator argument when it defines the class, which is when i
 the controller to list it, and the controller names the provider for its handler. So the two modules import each other. The
 one that loads second finds a module that is not complete, and Python raises `ImportError` or `AttributeError`.
 
-**Two things together prevent this, and neither one is enough alone:**
+**These rules together prevent this, and no rule is enough alone:**
 
 - **Import the module, not the class**, in both files. An import of the class reads it from the module at once, and the
   class does not exist yet.

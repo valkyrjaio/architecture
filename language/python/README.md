@@ -36,7 +36,7 @@ class ThrowableContract(Exception, ABC):
         return ThrowableFactory.get_trace_code(self)
 
 
-# The two bases — parity names, native roots
+# The bases — parity names, native roots
 class ValkyrjaRuntimeException(RuntimeError, ThrowableContract): pass
 
 
@@ -47,7 +47,7 @@ class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract): pass
 class ComponentThrowable(ThrowableContract, ABC): pass
 
 
-# The two bases of the component — always present
+# The bases of the component — always present
 class ComponentRuntimeException(ValkyrjaRuntimeException, ComponentThrowable): pass
 
 
@@ -72,7 +72,7 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
   framework, and `except RuntimeError` still works.
 - `ValkyrjaInvalidArgumentException` extends `ValueError` for language-level catchability
 - All base and categorical exceptions are abstract by rule. Python does not enforce it (see the next section).
-- Every component ships both categoricals even if unused
+- Every component ships each categorical even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
 - `except ContainerInvalidReferenceException as e:` — Python resolves top-to-bottom, specific first
 
@@ -101,7 +101,7 @@ class ComponentRuntimeException(ValkyrjaRuntimeException, ComponentThrowable):
     _valkyrja_abstract = True
 ```
 
-- **Put the check in each of the two bases, and not in `ThrowableContract`.** The native exception is first in the base
+- **Put the check in each of the bases, and not in `ThrowableContract`.** The native exception is first in the base
   list. `RuntimeError` has a `__new__` of its own, so a `__new__` on the contract never runs for a class that extends a
   native exception.
 - **Put the check in `__new__` and not in `__init__`.** A subclass that declares its own `__init__` without a call to the
@@ -331,7 +331,7 @@ holds no route, and it raises. Call `has()` with the key first.
 
 Eager imports are a well-known Python cold-start cost. FastAPI, Django, and Flask all pay it; large applications on AWS
 Lambda have reported multi-second cold starts. By default, an import runs its module at once, and no contract relies on
-a lazy import. The container design holds two rules for correctness:
+a lazy import. The container design holds these rules for correctness:
 
 - **String-constant binding keys** avoid importing the bound class at key-definition time. This is plain Python, true in
   every version: a string literal loads nothing, whereas a class-object key forces the import.
@@ -431,7 +431,7 @@ The container's internal map of publishers always stores a function that takes n
 populated from a service provider at runtime or loaded from a cache data file. This makes the internal format identical in
 both paths, and resolution always calls the function with no conditional logic.
 
-### Three Parties, One Job Each
+### One Job for Each Party
 
 **Service provider** — uses string constant key, plain method reference value. No wrapper:
 

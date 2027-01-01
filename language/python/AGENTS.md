@@ -68,15 +68,15 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 ### Exceptions
 
 Keep the **`*Exception` name parity** even though the native bases differ. The
-root is the contract `ThrowableContract(Exception, ABC)`. The two bases carry
+root is the contract `ThrowableContract(Exception, ABC)`. The bases carry
 the root: `ValkyrjaRuntimeException(RuntimeError, ThrowableContract)` and
 `ValkyrjaInvalidArgumentException(ValueError, ThrowableContract)`. Each component
-adds `<Component>Throwable(ThrowableContract)`, its two abstract bases, and its
+adds `<Component>Throwable(ThrowableContract)`, its abstract bases, and its
 concrete `Component<Specific>Exception` classes. Detail:
 [`README.md`](README.md) §1 and [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 - **Only a concrete exception is raised, and Python does not enforce it.** `ABC`
-  does not stop the instantiation of an exception class. Each of the two bases can
+  does not stop the instantiation of an exception class. Each of the bases can
   raise `TypeError` in its constructor instead ([`README.md`](README.md) §1).
 - **The Ruff configuration ignores `N818`.** That rule demands the `Error` suffix
   on an exception, and the name parity above requires `*Exception`.
