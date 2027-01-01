@@ -70,9 +70,10 @@ A repository with no CI job for a push has nothing to test, and it does not need
 the line. The run reads the line from the pick itself:
 
 - When the line is missing, the run does not wait. The pick lands without a test.
-- When the line is there, the run waits for CI to start and to finish. A slow
-  start counts toward the 45 minutes. When CI never starts, the time runs out,
-  and the run opens a pull request (§5).
+- When the line is there, the run waits up to 5 minutes for CI to start. GitHub
+  starts a run within seconds, also when its jobs wait for a runner. When no CI
+  starts, the run opens a pull request (§5), and the next destination keeps the
+  rest of the time.
 - When CI starts and skips every job, the pick lands without a test.
 
 The result says when a pick landed without a test.
@@ -159,9 +160,10 @@ A pick that conflicts opens a pull request against the destination:
 - The pull request carries the `cherry-pick-conflict` label, and the run
   assigns it to the origin author.
 
-A clean pick opens the same pull request when its CI fails, or when its CI does
-not finish in time. The commit then holds the clean pick, and the comment names
-the jobs that failed or says that the time ran out.
+A clean pick opens the same pull request when its CI fails, does not start, or
+does not finish in time. The commit then holds the clean pick, unless an earlier
+run made the branch. The comment names the jobs that failed, or says that no CI
+started or that the time ran out.
 
 Resolve the markers or fix the checks on that branch, then merge the pull
 request. To drop the change from that destination, close the pull request and
