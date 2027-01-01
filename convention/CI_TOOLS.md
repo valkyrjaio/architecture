@@ -57,6 +57,7 @@ and the linter setting for each one.
 | ---------------------------- | ------------------------------------------------------------------------------ |
 | **Architecture enforcement** | Validates the structure taxonomy and the dependency direction between packages |
 | **Static analysis**          | Bug detection, type inference, code correctness without execution              |
+| **Limits on a method**       | The length and the cyclomatic complexity of a method                           |
 | **Security analysis**        | Vulnerability scanning, OWASP patterns, taint analysis                         |
 | **Formatting**               | Code style and formatting — automated, enforced in CI                          |
 | **Automated migration**      | Automated refactoring, version upgrades, deprecation removal                   |
