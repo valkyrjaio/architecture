@@ -1,7 +1,7 @@
 # PHP Port — Implementation Notes
 
 > Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
-> `SINDRI.md`
+> `SINDRI.md`, `CONTRACTS.md`
 
 The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
 component's own document before you act on a rule below.
