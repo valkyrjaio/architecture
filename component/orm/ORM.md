@@ -173,13 +173,13 @@ The manager is the component contract. It owns what is not about one entity:
 | `inTransaction`      | reports whether one is open                  |
 | `ensureTransaction`  | opens one only if none is open               |
 | `commit`             | commits                                      |
+| `rollback`           | abandons                                     |
+| `lastInsertId`       | reports the identifier the store generated   |
 
 **`createQueryBuilder` reads as one expression with the kind beside it.**
 `createQueryBuilder().insert()` is the call: the operation returns the builders,
 and the kind chosen from it is the builder. A caller never holds the thing in
 between.
-| `rollback` | abandons |
-| `lastInsertId` | reports the identifier the store generated |
 
 **`ensureTransaction` exists because transactions do not nest.** A method that
 needs a transaction cannot know whether its caller already opened one, and
