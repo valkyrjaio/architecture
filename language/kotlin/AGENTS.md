@@ -129,6 +129,13 @@ of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
     it cannot write an existing data class again. The
     [Java notes](../java/README.md) give the full comparison.
 
+### Why these tools
+
+- **Semgrep, OpenRewrite and JUnit** read Kotlin. The port shares OpenRewrite and JUnit with Java.
+- **Konsist, and not ArchUnit.** Konsist reads the Kotlin source, and ArchUnit reads the class files. A class file does not
+  hold each construct of Kotlin, such as a top-level function or a type alias, in the form of the source.
+- **detekt finds dead private code only**, so no tool of the port finds unused public code.
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the

@@ -8,8 +8,9 @@ ready tool takes a check that this project writes.
 **Mutation testing runs on a schedule, about once a week, and never on a pull request.** It reports each mutant that no
 test detects, and it blocks no change.
 
-**A tool that finds dead code reports the public API of a framework as unused.** The port must declare the API to the
-tool, and the tool must read the tests too. Some tools pass over public code, so they find unused private code only.
+**A tool that finds dead code can report the public API of a framework as unused.** Psalm, Vulture and Knip do, so the
+port must declare the API to the tool, and the tool must read the tests too. The tools of Java, Kotlin and Go pass over
+public code, so no tool of these ports finds unused public code.
 
 ---
 
@@ -70,14 +71,14 @@ tools of the port, and the reason for each choice.
 
 ## Summary by Role
 
-| Role                     | PHP                  | Java                      | Go                                 | Python                        | TypeScript              | Kotlin                |
-| ------------------------ | -------------------- | ------------------------- | ---------------------------------- | ----------------------------- | ----------------------- | --------------------- |
-| Architecture enforcement | PHPArkitect          | ArchUnit                  | check on `go/analysis`             | check on `ast`, import-linter | typescript-eslint rules | Konsist               |
-| Static analysis          | PHPStan, Psalm       | ErrorProne, SpotBugs      | golangci-lint                      | mypy, Ruff                    | tsc, typescript-eslint  | detekt                |
-| Limits on a method       | PHP CodeSniffer      | Checkstyle                | golangci-lint (`funlen`, `cyclop`) | Ruff                          | ESLint                  | detekt                |
-| Security analysis        | Psalm taint analysis | FindSecBugs               | gosec                              | Bandit                        | Semgrep                 | Semgrep               |
-| Formatting               | PHP-CS-Fixer         | Spotless                  | gofmt                              | Ruff                          | Prettier                | ktlint, Spotless      |
-| Dead code detection      | Psalm                | ErrorProne (private code) | `unused`                           | Vulture                       | Knip                    | detekt (private code) |
-| Testing                  | PHPUnit              | JUnit                     | go test                            | pytest                        | Vitest                  | JUnit                 |
-| Automated migration      | Rector               | OpenRewrite               | —                                  | —                             | —                       | OpenRewrite           |
-| Mutation testing         | Infection            | PIT                       | Gremlins                           | mutmut or Cosmic Ray          | StrykerJS               | —                     |
+| Role                     | PHP                  | Java                           | Go                                 | Python                        | TypeScript              | Kotlin                |
+| ------------------------ | -------------------- | ------------------------------ | ---------------------------------- | ----------------------------- | ----------------------- | --------------------- |
+| Architecture enforcement | PHPArkitect          | ArchUnit                       | check on `go/analysis`             | check on `ast`, import-linter | typescript-eslint rules | Konsist               |
+| Static analysis          | PHPStan, Psalm       | ErrorProne, NullAway, SpotBugs | golangci-lint                      | mypy, Ruff                    | tsc, typescript-eslint  | detekt                |
+| Limits on a method       | PHP CodeSniffer      | Checkstyle                     | golangci-lint (`funlen`, `cyclop`) | Ruff                          | ESLint                  | detekt                |
+| Security analysis        | Psalm taint analysis | FindSecBugs                    | gosec                              | Bandit                        | Semgrep                 | Semgrep               |
+| Formatting               | PHP-CS-Fixer         | Spotless                       | gofmt                              | Ruff                          | Prettier                | ktlint, Spotless      |
+| Dead code detection      | Psalm                | ErrorProne (private code)      | `unused` (unexported names)        | Vulture                       | Knip                    | detekt (private code) |
+| Testing                  | PHPUnit              | JUnit                          | go test                            | pytest                        | Vitest                  | JUnit                 |
+| Automated migration      | Rector               | OpenRewrite                    | —                                  | —                             | —                       | OpenRewrite           |
+| Mutation testing         | Infection            | PIT                            | Gremlins                           | mutmut or Cosmic Ray          | StrykerJS               | —                     |
