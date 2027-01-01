@@ -74,7 +74,8 @@ package does not install on an earlier 8.4 release.
 
 Each framework repository repeats the schedule in its own `README.md`, because a
 consumer reads the repository, not this document. A port can also repeat it in a
-`VERSIONING_AND_RELEASE_PROCESS.md` in its source tree.
+`VERSIONING_AND_RELEASE_PROCESS.md` in its source tree. Search each framework
+repository for that file name.
 
 Warning: a date that changes here must change in every one of those files in the
 same batch of pull requests. A stale copy tells a consumer that a version still receives

@@ -506,8 +506,8 @@ apply. Append a section when you finish a port.
 
 ### Python
 
-- **The withdrawn-feature trap (§1's warning).** PEP 690, implicit lazy imports,
-  was withdrawn, so no design relies on it. The container/cold-start design uses
+- **The unshipped-feature trap (§1's warning).** PEP 690, implicit lazy imports,
+  was rejected, so no design relies on it. The container/cold-start design uses
   string-constant keys + lambda-wrapped values, which are correct in any Python
   version.
 - **PEP 420 namespace package:** **no `__init__.py`** at the namespace root
@@ -520,16 +520,16 @@ apply. Append a section when you finish a port.
   facade. `uv run -q` silences the nested-venv warning.
 - **Empty-suite coverage:** pytest can't pass under `--cov-fail-under=100` with no
   tests → add a smoke test to keep a fresh template green.
-- **Segment collisions:** `enum`/`type`/`id` shadow stdlib/builtins. Stay
-  on absolute imports; be aware.
+- **Segment collisions:** `enum`/`type`/`id` shadow stdlib/builtins. Stay on
+  absolute imports; be aware.
 
 ### Go
 
-- **Semantic Import Versioning (SIV) is the dominant Go-only concern.** Any major
-  ≥ 2 must live in the module path (`.../valkyrja-go/vN`), so the annual `NN.0.0`
-  scheme forces a `/vN` suffix in `go.mod` and every internal import; a major bump
-  rewrites the path, not a manifest field. (A `v26` tag on a
-  `go.mod` without the suffix is invalid.)
+- **Semantic Import Versioning (SIV) is the dominant Go-only concern.** Any
+  major ≥ 2 must live in the module path (`.../valkyrja-go/vN`), so the annual
+  `NN.0.0` scheme forces a `/vN` suffix in `go.mod` and every internal import; a
+  major bump rewrites the path, not a manifest field. (A `v26` tag on a `go.mod`
+  without the suffix is invalid.)
 - **No publish workflow.** The module proxy serves from the git tag — releasing is
   tag-only, so there is no publish reusable, no registry credential/OIDC, and no
   `publish` job in the framework repo's `release-new-version.yml`.
