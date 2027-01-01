@@ -10,7 +10,7 @@ a method on it, the component routes that name to a handler, and the handler
 answers with a **service response**.
 
 A **service** is a class, and each remote method is a method of that class. The
-routing key is the two names together, in the protocol's own form,
+routing key is the service name and the method name, in the protocol's own form,
 `/package.Service/Method`, and the match is exact.
 
 The component owns no transport. An **adapter** runs a gRPC library, takes a
@@ -186,7 +186,8 @@ Warning: `send` fails for a second send that starts while the first one runs. A
 streaming handler emits from one thread.
 
 Warning: the inbound sequence ends on a half-close, and it ends on a
-cancellation too. Read the cancellation after the loop to tell the two apart.
+cancellation too. Read the cancellation after the loop to learn
+which one ended the sequence.
 
 **Middleware runs once per call, not once per message.** A stage is about the
 call, so a streaming call does not multiply the pipeline.
@@ -314,9 +315,9 @@ as one could not tell a slow call from an abandoned one.
 checks for an empty value. The sentinel deadline is a finite far-future instant
 rather than an unbounded one, so arithmetic on it cannot overflow.
 
-The reason is where the two meet. A cancellation reports either that the caller
-cancelled or that the deadline passed, so code tests the cancellation and reads
-the reason where the difference matters.
+The reason connects the cancellation and the deadline. A cancellation reports
+either that the caller cancelled or that the deadline passed, so code tests the
+cancellation and reads the reason where the difference matters.
 
 ### Cancellation is cooperative
 
@@ -446,7 +447,7 @@ own, because this protocol's server is the transport rather than the language's
 own.
 
 The write happens **between** `SendingResponse` and `ResponseSent`, which is
-what makes those two stages meaningful. The first can still change the response,
+what makes those stages meaningful. The first can still change the response,
 and the second runs once the response is on the wire.
 
 Warning: no provider binds the adapter contract. The entry point of the runtime
