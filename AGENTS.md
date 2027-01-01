@@ -47,9 +47,10 @@ Every port is built from those definitions, which is what keeps the ports from
 drifting apart: there is one description of the framework, and one
 implementation of it per port.
 
-So **no port is the reference**, however complete it is. When a port and a document disagree, the port is
-the defect: fix the port. When the document is the one that is wrong, change the
-document first, then every port together in one batch (see §7).
+So **no port is the reference**, however complete it is. When a port and a
+document disagree, the port is the defect: fix the port. When the document is the
+one that is wrong, change the document first, then every port together in one
+batch (see §7).
 
 [`PORTS.md`](convention/PORTS.md) lists the ports, in the order of their
 priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
