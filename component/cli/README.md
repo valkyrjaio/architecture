@@ -895,24 +895,26 @@ application and its config.
 
 ### Routing
 
-| Binding                   | Is                                                     |
-| ------------------------- | ------------------------------------------------------ |
-| `RouteCollectionContract` | the commands, and the lookup the dispatcher uses       |
-| `RouteCollectorContract`  | the collector for the way this port declares a command |
-| `CasterContract`          | the caster                                             |
-| `RouterContract`          | the dispatcher                                         |
-| the routing data          | the collected commands, as data                        |
+| Binding                   | Is                                                                      |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `RouteCollectionContract` | the commands, and the lookup the dispatcher uses                        |
+| `RouteCollectorContract`  | the collector for the way this port declares a command                  |
+| `CasterContract`          | the caster                                                              |
+| `RouterContract`          | the dispatcher                                                          |
+| the routing data          | the collected commands, as data                                         |
+| route stage handlers      | the handlers of `RouteMatched`, `RouteNotMatched` and `RouteDispatched` |
 
 The collection and the collector are separate. A cached run loads the
 collection from data and runs no collector.
 
 ### Middleware
 
-| Binding               | Is                             |
-| --------------------- | ------------------------------ |
-| one handler per stage | the chain the config scheduled |
+| Binding                          | Is                             |
+| -------------------------------- | ------------------------------ |
+| one handler for each other stage | the chain the config scheduled |
 
-Each handler is built, then the config's list for that stage is added to it.
+Both providers build each stage handler, then add the config's list for that stage to
+it.
 
 ### Server
 

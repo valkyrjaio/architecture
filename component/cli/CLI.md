@@ -29,8 +29,8 @@ collection and the same dispatch.
 | Subcomponent  | Holds                                                                                   |
 | ------------- | --------------------------------------------------------------------------------------- |
 | `Interaction` | the input, the output, and everything a person reads or types                           |
-| `Routing`     | route data, collection, matching, and dispatch                                          |
-| `Middleware`  | the stage contracts and the stage handlers                                              |
+| `Routing`     | route data, collection, matching, dispatch, and the route stages                        |
+| `Middleware`  | the contracts and the handlers of the other stages                                      |
 | `Server`      | the input handler, and the built-in commands                                            |
 | `Throwable`   | the component's throwable contract and its exceptions                                   |
 | `Application` | the CLI application, its entry point, its component provider and its application config |
@@ -49,7 +49,7 @@ The component is five areas.
 | `Interaction/` | the value types an invocation and its output are made of                    |
 | `Routing/`     | the commands, and everything that turns an invocation into one              |
 | `Server/`      | the handler that runs an invocation, and the built-in commands              |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                           |
+| `Middleware/`  | one contract per stage that `Routing/` does not hold, and the handlers      |
 | `Application/` | the CLI application, its entry point, its component provider and its config |
 
 `Application` takes the shape that every protocol's application takes
@@ -84,6 +84,7 @@ joined them could not write unstyled text to something that is not a terminal.
 | `Collector/`  | one per way a port declares a command                      |
 | `Caster/`     | resolves an argument's or an option's declared cast        |
 | `Dispatcher/` | calls the command's handler                                |
+| `Middleware/` | the contracts and the handlers of the route stages         |
 | `Controller/` | the base a port's controllers extend, where it has one     |
 | `Marker/`     | the marker a port declares a command with, and its handler |
 
@@ -91,6 +92,21 @@ joined them could not write unstyled text to something that is not a terminal.
 takes the declaration and returns the values cast. The rule for where a
 container lives is in
 [`STATIC_METHODS.md`](../../convention/STATIC_METHODS.md).
+
+**The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
+`Routing/Middleware/` holds their contracts and their handlers, in the same
+`Contract/` and `Handler/` directories as the `Middleware/` area. The service
+provider of `Routing` binds their handlers. A route lists its middleware, and
+`RouteMatched` and `RouteDispatched` receive the route, so the stages in
+`Middleware/` would make the subcomponents depend on each other.
+
+### `Middleware/`
+
+This area holds the other stages: `InputReceived`, `ThrowableCaught`
+and `ProcessExiting`. `Contract/` holds
+**exactly one contract per stage**, named for the stage, and `Handler/` holds one
+handler per stage that runs the middleware attached to it. The stages and their
+names are in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 
 ### `Server/`
 
