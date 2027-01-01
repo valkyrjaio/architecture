@@ -182,6 +182,8 @@ has.** One letter must mean the same thing on every command.
   because `-s` is the default short name of `--silent`.
 - **A command of an application** must not take a short name that the config of the
   application gives to those options.
+- **The config of an application** must not give those options a short name that a
+  command has already.
 
 A short name is case-sensitive, so `-n` and `-N` are two names.
 
