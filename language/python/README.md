@@ -354,13 +354,13 @@ a lazy import. The container design holds these rules for correctness:
 
 
   # Right — the provider module loads at the first call
-  def _publish_user_repository() -> Callable[[ContainerContract], None]:
+  def _app_provider_user_service_provider_publish_user_repository() -> Callable[[ContainerContract], None]:
       from app.provider.user_service_provider import UserServiceProvider
 
       return UserServiceProvider.publish_user_repository
 
 
-  {AppServiceId.USER_REPOSITORY: _publish_user_repository}
+  {AppServiceId.USER_REPOSITORY: _app_provider_user_service_provider_publish_user_repository}
   ```
 
   The function is required wherever the language has **no compile-time reference to a type**, which is the permitted
@@ -477,13 +477,15 @@ two have different results: a publisher registers a service, and a factory retur
 
 **sindri** (the build tool) — reads `publishers()` from AST. Writes constant keys as module-level imports (load at boot).
 Writes each method reference as a function that holds the import of its provider (loads only when the binding resolves).
+The name of each function holds the module path of the provider and the name of the publisher. Providers in different
+modules can declare a publisher of the same name, and a second `def` of one name replaces the first without an error.
 Cache matches the container's internal format exactly:
 
 ```python
 from app.constant.app_service_id import AppServiceId  # loads at boot
 
 
-def _publish_user_repository() -> Callable[[ContainerContract], None]:
+def _app_provider_user_service_provider_publish_user_repository() -> Callable[[ContainerContract], None]:
     from app.provider.user_service_provider import UserServiceProvider  # loads at the first resolution
 
     return UserServiceProvider.publish_user_repository
@@ -493,7 +495,7 @@ class AppContainerData(ContainerData):
     def __init__(self) -> None:
         super().__init__(
             callbacks={
-                AppServiceId.USER_REPOSITORY: _publish_user_repository,
+                AppServiceId.USER_REPOSITORY: _app_provider_user_service_provider_publish_user_repository,
             },
         )
 ```
