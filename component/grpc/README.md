@@ -359,15 +359,15 @@ Seven stages run around a call, and each one has its own contract. An
 application implements the contract for the stage it wants, and one class may
 implement several.
 
-| Stage             | Runs                   | May change                 |
-| ----------------- | ---------------------- | -------------------------- |
-| `CallReceived`    | always                 | the call, or the response  |
-| `RouteMatched`    | a route was found      | the route, or the response |
-| `RouteNotMatched` | no route was found     | the response               |
-| `RouteDispatched` | a route was found      | the response               |
-| `ThrowableCaught` | a throwable was caught | the response               |
-| `SendingResponse` | always                 | the response               |
-| `ResponseSent`    | always                 | nothing                    |
+| Stage             | Runs                                  | May change                 |
+| ----------------- | ------------------------------------- | -------------------------- |
+| `CallReceived`    | always                                | the call, or the response  |
+| `RouteMatched`    | a route was found                     | the route, or the response |
+| `RouteNotMatched` | no route was found                    | the response               |
+| `RouteDispatched` | the route handler returned a response | the response               |
+| `ThrowableCaught` | a throwable was caught                | the response               |
+| `SendingResponse` | always                                | the response               |
+| `ResponseSent`    | always                                | nothing                    |
 
 Each stage's contract declares one method, named for the stage, and that method
 takes the stage's own handler as its last parameter. Calling the handler passes
