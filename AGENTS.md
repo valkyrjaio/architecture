@@ -914,12 +914,14 @@ thing, and a repeated noun instead of an ambiguous pronoun. Write a full
 sentence, and give a dash-joined afterthought its own sentence. Include a
 sentence only when it changes what the reader does or decides. In the
 architecture repository, state what a port must do, never what a port has, lacks
-or plans. Every rule that has a code shape gets a generic code example, and the
+or plans. A shared document names a language only for an exception, with its
+reason. Every rule that has a code shape gets a generic code example, and the
 example shows PHP first. Write an example, never a copy of the source. When you
 edit an existing document, rewrite the paragraph you touch, not the whole file.
 
-The scope, the eleven writing rules, the selection rule, the rule on the state of
-a port, the rule for a pointer, and the rules for code examples:
+The scope, the eleven writing rules, the selection rule, the rule on the state
+of a port, the rule on where a statement belongs, the rule for a pointer, and
+the rules for code examples:
 [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md).
 
 ---
@@ -932,7 +934,7 @@ The repository holds four document directories:
 | ------------- | ------------------------------------------------------- |
 | `component/`  | one lowercase directory per component                   |
 | `convention/` | a rule that holds across every component and every port |
-| `language/`   | the per-port deltas, one directory per language         |
+| `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |
 
 A component's directory holds its contract, `<NAME>.md`, and `README.md`, the
@@ -989,4 +991,4 @@ Then the port:
 
 - `language/{name}/AGENTS.md` — the Layer-2 agent guide for that language
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
-- `language/{name}/README.md` — port notes & priority order
+- `language/{name}/README.md` — port notes

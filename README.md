@@ -41,7 +41,7 @@ code its own way only where a document leaves the spelling to it.
 | ------------- | ------------------------------------------------------- |
 | `component/`  | one lowercase directory per component                   |
 | `convention/` | a rule that holds across every component and every port |
-| `language/`   | the per-port deltas, one directory per language         |
+| `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |
 
 The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti). Each

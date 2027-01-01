@@ -189,11 +189,46 @@ Every port must have an adapter for an in-memory store.
 
 These are not a status, so a document can hold them:
 
-- the tool, the adapter or the spelling that a document assigns to a port
+- the tool, the adapter or the spelling that a document in `language/` assigns to that
+  language, or that another document names in an exception with its reason
 - a limitation of a language, its runtime or its ecosystem, and a permitted variation
 - a count that a definition fixes, such as the operations of a contract
 - a decision about support, with its versions and its dates
 - an upgrade guide and the changelog
+
+## Put each statement where it belongs
+
+**The root documents, `convention/` and `component/` apply to every language.** They
+state what each port must do. They name a language only for an exception, and they give
+the reason for the exception with it.
+
+**`language/<name>/` says how that language implements what the architecture requires,
+and why that way.** It applies to every repository of that language. It holds the tools,
+the spellings, the idioms, and each rejected alternative with its reason. It never
+contradicts a document that applies to every language.
+
+A reader who ports a feature reads the requirement once, and then the way that one
+language meets it. A detail of one language in a shared document hides the requirement
+from the readers of the other languages. An exception without its reason reads as an
+omission, and the next reader corrects it.
+
+A code example in a shared document still shows one language, because the example shows
+the rule and not the language ([Code examples](#code-examples)).
+
+```markdown
+<!-- Wrong — a list of languages and their spellings, in a document for every language. -->
+
+PHP declares a route with an attribute, Java with an annotation, and TypeScript with a
+decorator. Go does not have it.
+```
+
+```markdown
+<!-- Right — the requirement, then the exception with its reason. -->
+
+A port lets an application declare a route with a marker on the method that handles it.
+Go has no marker, because the language has no construct that attaches metadata to a
+method.
+```
 
 ## Never attach a pointer to the clause that says why
 
