@@ -162,33 +162,29 @@ uv run poe copyright-header # write the license header
   this project writes reads the source with `ast`, and it enforces the structure taxonomy.
 - **Ruff and mypy** do different work, and the port needs both. Ruff does the format and the lint rules, and it takes the
   place of flake8, black and isort. mypy checks the types.
+- **Bandit** does the security analysis. It finds hardcoded credentials, injection risks and insecure calls. So Ruff does
+  not select its own security rules (`S`).
 - **Vulture reports the public API of the framework as unused.** Name the API in a whitelist, and let Vulture read the tests
   too.
 - **No tool does an automated migration.** The port requires a recent Python version, so it has no old code to migrate.
   Write a script for a migration.
 - **mutmut or Cosmic Ray** does the mutation testing.
 
-The baseline of `pyproject.toml`:
+Each tool has a `pyproject.toml` of its own. Ruff must have these rules and limits. mypy runs with `strict = true`.
 
 ```toml
-[tool.ruff]
-line-length = 120
-
+# .github/ci/ruff/pyproject.toml
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "B", "S", "UP", "RUF", "PLR0915", "C901"]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF", "CPY001", "PLR0915", "C901"]
+ignore = ["N818"]
+preview = true
+explicit-preview-rules = true # a preview rule runs only when its own code selects it
 
 [tool.ruff.lint.pylint]
 max-statements = 25
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
-
-[tool.mypy]
-strict = true
-python_version = "3.14"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
 ```
 
 ### CI gate (run before done)

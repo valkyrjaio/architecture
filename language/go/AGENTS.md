@@ -123,10 +123,7 @@ Go nuances:
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
   walk the provider tree and generate the cache data struct of each major component. The command
   is `go tool sindri generate`, and an application triggers the command via `go generate`. Dev-only; the framework has zero AST deps.
-- **CI:** an analyzer on `go/analysis` checks the architecture. `golangci-lint` covers
-  static analysis, limits on a method, security, dead code and formatting. It bundles
-  staticcheck, `go vet`, errcheck, gosec (security), revive, unused (dead code),
-  gofmt/goimports (formatting).
+- **CI:** an analyzer on `go/analysis` checks the architecture, and `golangci-lint` fills the other static roles.
 
 ### Why these tools
 
@@ -142,35 +139,9 @@ Go nuances:
   port has little to migrate.
 - **Gremlins** does the mutation testing.
 
-The baseline of `.golangci.yml`:
-
-```yaml
-version: "2"
-
-linters:
-  enable:
-    - staticcheck
-    - govet
-    - errcheck
-    - gosec
-    - revive
-    - unused
-    - misspell
-    - funlen
-    - cyclop
-  settings:
-    funlen:
-      lines: 25
-      statements: -1
-      ignore-comments: true
-    cyclop:
-      max-complexity: 10
-
-formatters:
-  enable:
-    - gofmt
-    - goimports
-```
+The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
+that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
 
 ### CI gate (run before done)
 
