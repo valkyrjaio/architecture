@@ -65,8 +65,8 @@ registered, so no job is taken off the queue and discarded unhandled.
 **The name is a plain string.** It is the key a consumer matches, so renaming a
 handler class does not strand a job already in the queue.
 
-A `@Name` on the class prefixes every route the class declares, so one class
-holds the jobs of one area.
+In a port that reads markers, a `@Name` on the class prefixes every route the class
+declares, so one class holds the jobs of one area.
 
 ### Declaring routes in a provider
 

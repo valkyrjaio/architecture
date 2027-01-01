@@ -295,11 +295,11 @@ it.
 show() { }
 ```
 
-A port may place the marker on a method parameter instead. Both places collect
-the same way.
+A port that reads markers may place the marker on a method parameter instead. Both
+places collect the same way.
 
-Warning: the parameter marker does not repeat on a method. A path that captures
-more than one segment places one marker per method parameter.
+Warning: in such a port, the parameter marker does not repeat on a method. A path that
+captures more than one segment places one marker per method parameter.
 
 ```text
 @Route(path: "/{year}/{month}", name: "archive.show")
