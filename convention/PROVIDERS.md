@@ -174,15 +174,14 @@ wider question, because a caller catches one beside throwables of other componen
 ### The Forcing Function
 
 The generated data class of each major component references providers from multiple components in a single generated
-file. In most languages, two classes with the same simple name collide in one file, and the file does not compile or one
-class replaces the other. Unique names are a hard requirement, not a style preference.
+file. Where that file imports each class by its simple name, two classes with the same simple name collide. The file
+does not compile, or one class replaces the other. Unique names are a hard requirement, not a style preference.
 
-**PHP is the exception**, because the full name of a class at each use is normal in PHP. PHP uses the same unique names,
-because a provider has the same name in every port. The `CONVENTIONS.md` of each other language says how the
-collision shows there.
+**PHP and Java are the exceptions**, because their generated files write the full name of each class. They use the same
+unique names, because a provider has the same name in every port. The `CONVENTIONS.md` of each other language gives the
+reason there.
 
-Unique class names across the framework eliminate the collision. No class needs an alias or its full name at each
-use. In Go, a package still needs an alias, because each component has a package `provider`.
+Unique class names across the framework eliminate the collision, so no class needs an alias. In Go, a package still needs an alias, because each component has a package `provider`.
 
 **Cross-application and package collisions:** The naming convention solves collisions within the framework but does not
 prevent collisions between the framework and application code, or between third-party packages. If a developer's

@@ -272,8 +272,9 @@ Detail: [`THROWABLES.md`](convention/THROWABLES.md).
 
 The same recursive shape, and the test stays framework-wide uniqueness, which a
 throwable's does not — the forcing function is the single generated data-cache
-file that references providers from many components at once, so identical names
-collide and break compilation.
+file that references providers from many components at once. Identical names
+collide where that file imports each class by its simple name. Every port uses
+the same unique names, also one whose generated file writes full names.
 
 Pattern: `ComponentName[SubComponent]TypeProvider`, where `Type` is one of
 `Component` (the aggregator of a component or of a subcomponent), `Service`

@@ -29,9 +29,9 @@ Scaffold each new repository from it.
 
 ### Unique provider names
 
-Two classes with the same simple name cannot both be imported in one file, and the generated cache names the
-providers of many components. A full name at each use avoids the collision, and it is not idiomatic Java. So a
-provider has a name that is unique in the framework.
+A provider has the same name in every port, and the name is unique in the framework. The generated cache of Java does not
+need that, because it writes the full name of each class. A hand-written file does, because one file cannot import two
+classes with the same simple name.
 [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
 
 ### Records
