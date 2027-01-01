@@ -767,9 +767,10 @@ uses.
 - **New work goes to `master`.** A `??.x` branch takes only bug fixes to existing code. A correction to an existing
   document counts as a bug fix.
 - **Fix a bug on the lowest affected `??.x` branch that the port supports**, and on `master` when the port supports none.
-  A repository that is not a port, such as this one, uses the version lines that at least one port supports. Open one
-  pull request for the bug. The cherry-pick workflow copies the merged fix to every higher supported branch and to
-  `master`.
+  A repository that is not a port, such as this one, uses the version lines that at least one port supports.
+  [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each port supports. Open one pull
+  request for the bug. The cherry-pick workflow copies the merged fix to every higher supported branch and to `master`. A
+  pick that conflicts opens a pull request of its own, and a person resolves it.
 - **The `.github` repository is an exception.** Its latest `??.x` branch takes every change.
 - **The shared `ci-*` repositories are the other exception.** A bug fix there targets the lowest affected `??.x` branch
   that a repository still pins.
@@ -792,7 +793,8 @@ they frequently do.
 
 `prefix/descriptive-name`, kebab-case. When an issue tracks the work, include it:
 `prefix/ISSUE-{number}-descriptive-name` (e.g. `fix/ISSUE-123-header-normalization`).
-The `.github` and `ci-*` repositories take their base branch from the exceptions above:
+The change type sets the prefix and the base branch. The `.github` and `ci-*` repositories take their base branch from
+the exceptions above:
 
 | Change type     | Target (base) branch                                              | Branch prefix  |
 | --------------- | ----------------------------------------------------------------- | -------------- |
@@ -809,10 +811,12 @@ The `.github` and `ci-*` repositories take their base branch from the exceptions
 
 - **A component lands as two pull requests or more.** The contracts pull request lands first, and it adds nothing else.
   An implementation pull request stacks on it, and its base is the contracts branch.
-- **Split a large component further**, with both pull requests for each sub-component. Two sets of contracts that
-  reference each other land in one contracts pull request.
+- **Split a large component further**, with both pull requests for each sub-component. A contracts pull request bases on
+  the target branch, unless it needs a contract that another contracts pull request adds. Two sets of contracts that
+  reference each other land in one contracts pull request, and their implementations still land as two.
 - **A contract, an enum, a constant holder and a throwable contract** belong in the contracts pull request. A concrete
-  exception belongs in the implementation pull request that throws it.
+  exception belongs in the implementation pull request that throws it. For any other file, ask whether it declares the
+  shape that a caller programs against, or does the work.
 - **A contracts pull request adds no test**, because a contract has no executable line. An enum case that holds a method
   is the exception, and the same pull request adds its test.
 - **A pull request that adds no contract is one pull request**, such as a new adapter behind an existing contract or a

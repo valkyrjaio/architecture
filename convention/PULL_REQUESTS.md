@@ -15,8 +15,8 @@ how the branch is named, and how a large change splits. These documents hold the
 Keep each branch and each pull request small and atomic, with one focused change. For each change:
 
 1. Create a branch from the target branch, with the name that [Branch names](#branch-names) gives.
-2. Commit in the `[Root] type:` format, on one line and with no body. The squash merge takes the body of its commit from
-   the description of the pull request.
+2. Commit in the `[Root] type:` format, on one line. A commit needs no body, because the squash merge takes the body of
+   its commit from the description of the pull request.
 3. Push the branch, after you review your own diff.
 4. Open the pull request. Its base is the same target branch, and its description follows the
    [template](https://github.com/valkyrjaio/.github/blob/26.x/.github/PULL_REQUEST_TEMPLATE.md).
@@ -45,8 +45,8 @@ cut only from a `??.x` branch. The latest `??.x` branch of `.github` takes every
 change. A bug fix in a `ci-*` repository targets the lowest affected `??.x` branch
 that a repository still pins.
 
-The `.github` and `ci-*` repositories take their base branch from the exception above. For every other repository, the
-change type sets the target branch and the prefix of the branch name:
+The change type sets the prefix of the branch name in every repository. It also sets the target branch, except in the
+`.github` and `ci-*` repositories, which take their target branch from the exception above:
 
 | Change type     | Target (base) branch                                              | Branch prefix  |
 | --------------- | ----------------------------------------------------------------- | -------------- |
@@ -142,8 +142,9 @@ existing contract is one pull request, and a bug fix is one pull request.
 ## Cross-language changes
 
 If a change affects more than one language port, make it in **every affected
-language in the same batch** — never a deferred follow-up. A bug fixed in
-one port that also exists in the others is fixed in those at the same time, code and tests together. Open one pull request for each language repository.
+language in the same batch** — never a deferred follow-up. A bug fixed in one
+port that also exists in the others is fixed in those at the same time, code and
+tests together. Open one pull request for each language repository.
 
 **Warning: never cross-link the sibling pull requests.** The cost of a cross-link is a
 wrong merge. GitHub expands a pull request reference inline, next to the commits and the
