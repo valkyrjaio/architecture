@@ -920,7 +920,7 @@ example in a shared document shows PHP. Write an example, never a copy of the
 source. When you edit an existing document, rewrite the paragraph you touch, not
 the whole file.
 
-The scope, the eleven writing rules, the selection rule, the rule on the state
+The scope, the writing rules, the selection rule, the rule on the state
 of a port, the rule on where a statement belongs, the rule for a pointer, and
 the rules for code examples:
 [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md).

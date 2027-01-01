@@ -4,12 +4,12 @@ The **cross-language** convention for documentation prose. It applies in every
 Valkyrja repository, and to every contributor, human or agent.
 
 Write documentation prose in **ASD-STE100 Simplified Technical English (STE)**,
-the controlled English of aerospace maintenance manuals. Two groups read these
-documents: contributors whose first language is not English, and coding agents.
-Both groups fail on the same input — long sentences, passive voice, ambiguous
+the controlled English of aerospace maintenance manuals. Contributors whose first
+language is not English read these documents, and so do coding agents. Each group
+fails on the same input — long sentences, passive voice, ambiguous
 pronouns, and one idea written two ways. STE removes that input.
 
-STE has two parts: a set of writing rules, and a dictionary of approved words.
+STE has a set of writing rules, and a dictionary of approved words.
 The dictionary is a licensed ASD document, so this project does not certify
 against it. Apply the writing rules in this document, and apply the dictionary's
 core discipline: **one word has one meaning, and one meaning has one word.**
@@ -133,7 +133,7 @@ evidence sends a reader to check the evidence, and the document then states
 something that is no longer true. State the rule, and keep the case that
 produced it in the pull request description.
 
-**Add context only when all three of these are true:**
+**Add context only when all of these are true:**
 
 - A reader needs the context.
 - The context is relevant to the rule.
@@ -192,9 +192,33 @@ These are not a status, so a document can hold them:
 - the tool, the adapter or the spelling that a document in `language/` assigns to that
   language, or that another document names in an exception with its reason
 - a limitation of a language, its runtime or its ecosystem, and a permitted variation
-- a count that a definition fixes, such as the operations of a contract
+- a number that is the rule itself ([Leave out the count](#leave-out-the-count))
 - a decision about support, with its versions and its dates
 - an upgrade guide and the changelog
+
+## Leave out the count
+
+**Do not count the things that a document lists.** Write "the other stages", and not "the
+other four stages". The sentence says the same without the number. With the number, a
+later change to the list makes the sentence false in every document that repeats it.
+
+A number stays when it is the rule itself:
+
+- a length or a limit, such as an instruction of 20 words or fewer
+- a quantity that a reader must obey, such as exactly one contract for each stage
+- a value that code compares, such as a status code or an exit code
+
+```markdown
+<!-- Wrong — a new stage makes the sentence false. -->
+
+The router runs the matched stage first, and the other four stages follow.
+```
+
+```markdown
+<!-- Right — the sentence stays true when the list changes. -->
+
+The router runs the matched stage first, and the other stages follow.
+```
 
 ## Put each statement where it belongs
 
@@ -202,8 +226,8 @@ This rule governs the architecture repository.
 
 **The root documents, `convention/` and `component/` apply to every language.** They
 state what each port must do. They name a language only for an exception, and they give
-the reason for the exception with it. Three lists also name each language: the ports,
-their package names, and their version support. An upgrade guide does too.
+the reason for the exception with it. The lists of the ports, of their package names,
+and of their version support also name each language. An upgrade guide does too.
 
 **`language/<name>/` says how that language implements what the architecture requires,
 and why that way.** It applies to every repository of that language. It holds the tools,
@@ -409,8 +433,7 @@ Warning: a removal that drops information is worse than the copy. State what the
 block conveys before you remove the block. The replacement carries the same
 information.
 
-A copied body usually conveys two things. It shows a shape that a caller
-reuses, and it shows which real class holds that shape. A caller-facing example
+A copied body usually shows a shape that a caller reuses, and it shows which real class holds that shape. A caller-facing example
 carries the first. Prose that names the class carries the second.
 
 ### Verify every name
