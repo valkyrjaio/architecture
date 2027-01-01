@@ -202,10 +202,11 @@ Three shapes extend the basic case:
   sits at the top level of the file, beside `returns`, and it applies to every
   case in the file. Use it
   when a case is about some of the fields, or when the full projection holds a value
-  that no case can state in advance. Another file then checks each field that a case
-  leaves out and that a document defines. The language, the runtime, the clock or a random source sets
-  such a value, and the path of a source file is one. Never leave out a value only
-  because no document defines it. When the ports agree, the vector holds the agreed
+  that no case can state in advance. The language, the runtime, the clock or a random
+  source sets such a value, and the path of a source file is one. Another case, in the
+  same file or in another one, then checks each field that a case leaves out and that
+  a document defines. Never leave out a value only because no document defines it.
+  When the ports agree, the vector holds the agreed
   value. When they differ, the component document defines the value first. Warning: a
   full projection copied from one port puts that port's behavior into the vector.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
