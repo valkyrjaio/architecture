@@ -241,8 +241,9 @@ loads it with `setFromData` rather than reading providers again. The data holds
 each reference in the shape the provider declared it, which is what makes a
 cached run and an uncached run resolve alike.
 
-`setFromData` adds to what the container holds. For an id that both hold, it replaces the
-registration of the same kind. It never replaces an object that is already built.
+`setFromData` adds to what the container holds. An imported alias, publisher or factory
+replaces the one that the container holds for the same id. An object that is already built
+stays.
 
 ```text
 // What the build tool writes.

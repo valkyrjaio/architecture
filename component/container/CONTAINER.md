@@ -173,12 +173,20 @@ is how a generated data class replaces the provider walk
 ([`DATA_CACHE.md`](../../convention/DATA_CACHE.md)), and how a child container
 receives its parent's registrations.
 
-**An import adds to what the container holds.** For an id that both hold, the import
-replaces the registration of the same kind. A registration of another kind stays. The
-container then holds both, and `get` tries the kinds in its usual order.
+**An import adds to what the container holds.** The data has four parts: the aliases, the
+publishers, the factories and the singleton bindings. When the container and the import
+hold the same id in the same part, the imported entry replaces the held one. The container
+keeps every other entry. An alias therefore stays when the import has a factory for the
+same id.
 
-The data holds no built object. So an object that the container built, or that
-`setSingleton` gave it, stays, and the container goes on returning it.
+A singleton and a service both have their factory in the one part for factories. An
+imported factory therefore replaces the factory of a singleton that is not built yet, and
+the id stays a singleton. An imported singleton binding makes a held service of the same id
+a singleton.
+
+The data holds no built object, and it does not tell which publishers ran. An object that
+is built therefore stays, and `get` and `getSingleton` go on returning it. An imported
+publisher never runs for an id that is published already.
 
 ---
 
