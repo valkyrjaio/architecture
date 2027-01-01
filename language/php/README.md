@@ -301,6 +301,17 @@ class HttpComponentProvider implements ComponentProviderContract
 }
 ```
 
+### The protocol application
+
+The application contract of a protocol is an interface that extends the shared
+`ApplicationContract`. The class extends the shared class in the `Abstract`
+segment, and it implements the protocol contract. An abstract class can hold the
+shared boot, and an interface cannot.
+
+The application finds the components of its protocol with `instanceof`, because a
+PHP class names each interface that it implements. A `use` alias tells two classes
+of the same name apart in one file.
+
 ### Implement HttpRouteProviderContract and CliRouteProviderContract
 
 ```php

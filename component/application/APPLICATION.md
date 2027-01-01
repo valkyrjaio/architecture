@@ -495,32 +495,20 @@ the bridge on purpose. The bridges, their config contracts and their commands ar
 [`PORTS.md`](../../convention/PORTS.md) requires every port to express a shape
 before it is settled. This shape needs three things: a contract that extends a
 contract, a check of whether a value implements a contract, and a way to name
-two classes that share a name. The table states how each port expresses each
-one.
+two classes that share a name. `language/<name>/README.md` says how each language
+expresses each one, and why. Two languages are exceptions.
 
-| Port       | Protocol application                                                                                    | Protocol check                      | Shared class of the same name |
-| ---------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------- |
-| PHP        | an interface extends the shared `ApplicationContract`; the class extends `Abstract\<Framework>`         | `instanceof`                        | a `use` alias                 |
-| Java       | an interface extends the shared `ApplicationContract`; the class extends `abstract_.<Framework>`        | `instanceof` with a pattern         | the fully qualified name      |
-| TypeScript | an interface extends the shared `ApplicationContract`; the class extends the abstract class             | a type guard on the protocol getter | an import alias               |
-| Go         | an interface embeds the shared `ApplicationContract`; the struct embeds the shared struct               | a type assertion                    | an import alias               |
-| Python     | an abstract base class subclasses the shared `ApplicationContract`; the class subclasses the shared one | `isinstance`                        | a module alias                |
+**Go composes**, because it has no inheritance. One shared application struct is
+embedded in every protocol application. The construction step of each protocol
+wraps the shared struct in its own protocol struct before the boot binds it. The
+shared boot is typed by the shared contract, and the protocol reader sits on the
+protocol contract only.
 
-**Go composes.** Go has one shared application struct, which every protocol
-application embeds. The construction step of each protocol wraps the shared struct
-in its own protocol struct before the boot binds it. The shared boot is typed by
-the shared contract, and the protocol reader sits on the protocol contract only.
+**TypeScript and Go check the protocol getter.** TypeScript has no interface at run
+time, and a Go type does not name the interfaces that it satisfies. In both, a
+provider implements a protocol contract by declaring the getter.
 
-**Go has no abstract segment.** So the default entry and the protocol's
-`Entry/Abstract/App` are in one Go package, and they cannot both be `App`. Go
-spells the abstract one as the unexported struct `app`, and each default entry and
-`WorkerApp` embed it. An application in another package cannot embed `app`, so it
-embeds `App` or `WorkerApp`.
-
-**TypeScript has no interface at run time.** A TypeScript type guard checks the
-protocol getter on the provider, so a provider implements a protocol contract by
-declaring the getter. Go's type assertion reads the method set the same way.
-The build tool makes the same test as each port's run time
+The build tool makes the same test as the run time of its port
 ([`SINDRI.md`](../../convention/SINDRI.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
 
 ---

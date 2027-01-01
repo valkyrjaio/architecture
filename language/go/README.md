@@ -160,6 +160,25 @@ of Cli, Grpc and Queue embeds the shared contract the same way, and each adds th
 protocol contracts for which it returns routes. The framework checks each
 component with a type assertion.
 
+### The protocol application
+
+The application contract of a protocol is an interface that embeds the shared
+`ApplicationContract`. The struct of the protocol embeds the one shared application
+struct, because Go has no inheritance. The construction step of the protocol wraps
+the shared struct in the protocol struct before the boot binds it. The shared boot
+is typed by the shared contract, and the protocol reader sits on the protocol
+contract only.
+
+The application finds the components of its protocol with a type assertion. Go reads
+the method set of the value, so a provider implements a protocol contract by
+declaring the getter. An import alias tells two types of the same name apart.
+
+Go has no abstract segment, so the default entry and the protocol's
+`Entry/Abstract/App` are in one package, and they cannot both be `App`. The abstract
+one is the unexported struct `app`, and each default entry and `WorkerApp` embed it.
+An application in another package cannot embed `app`, so it embeds `App` or
+`WorkerApp`.
+
 ### ServiceProviderContract
 
 ```go

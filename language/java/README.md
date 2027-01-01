@@ -118,6 +118,18 @@ Cli, Grpc and Queue has the same shape, and each adds the getter for its
 protocol. The fully qualified name tells the shared contract apart. A component implements only the protocol contracts for which
 it returns routes.
 
+### The protocol application
+
+The application contract of a protocol is an interface that extends the shared
+`ApplicationContract`. The class extends the shared class in the `abstract_`
+segment, and it implements the protocol contract. An abstract class holds the
+fields of the shared boot, and a Java interface holds no instance field.
+
+The application finds the components of its protocol with the pattern form of
+`instanceof`, because a Java class names each interface that it implements. The
+pattern gives the value its protocol type without a cast. Java has no import alias,
+so the fully qualified name tells two classes of the same name apart.
+
 ### ServiceProviderContract
 
 ```java

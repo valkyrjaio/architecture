@@ -150,6 +150,16 @@ of Cli, Grpc and Queue subclasses the shared contract the same way, through a
 module alias, and each adds the getter for its protocol. A component implements only the
 protocol contracts for which it returns routes.
 
+### The protocol application
+
+The application contract of a protocol is an abstract base class that subclasses the
+shared `ApplicationContract`. The class of the protocol subclasses the shared class,
+which holds the boot.
+
+The application finds the components of its protocol with `isinstance`, because a
+Python class names each base that it has. A module alias tells two classes of the
+same name apart.
+
 ### ServiceProviderContract
 
 ```python
