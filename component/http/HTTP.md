@@ -283,13 +283,13 @@ object. Each contract's shape is in
 ### Redirect a trailing slash
 
 A middleware of the component redirects a path that ends with a slash, other than `/`, to
-the same path without its trailing slashes. **The client stays on the same host.** Three
+the path without its trailing slashes. **The client stays on the same host.** Three
 rules for the target keep it there:
 
 - The target holds only the path, the query and the fragment. It names no scheme and no
   host.
-- The target starts with exactly one slash. A client reads two slashes at the start as
-  the start of a host.
+- The target starts with exactly one slash, so several slashes at the start of the path
+  become one. A client reads two slashes at the start as the start of a host.
 - The path is percent-encoded, so a backslash becomes `%5C`. A browser reads a backslash
   as a slash.
 
