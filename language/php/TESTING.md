@@ -95,8 +95,8 @@ the serial `phpunit-path-coverage`.
 
 ### Read the numbers from the right report
 
-**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds a different branch
-map for a function when the function ran. The merge combines two incompatible maps, so it invents
+**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds
+one branch map for a function that ran, and another for a function that did not. The merge combines two incompatible maps, so it invents
 branches that nothing can execute. A file at 100% in its own shard then reads as a file with gaps.
 
 The report of `phpunit-path-coverage-parallel` does not use the merged branches. It computes each
@@ -122,10 +122,10 @@ So `GAPS=1` never lists a guard that is always true. A file that is not in the l
 code that nothing reaches. A dead part of a condition does appear, because it forms a block that
 nothing enters. One invariant can produce both shapes:
 
-| Dead code                                       | Branches                   | Paths |
-| ----------------------------------------------- | -------------------------- | ----- |
-| A clause of a condition that no input reaches   | 8/9, and `GAPS=1` lists it |       |
-| An `if` whose condition is true for every input | 3/3, and `GAPS=1` does not | 1/2   |
+| Dead code                                       | Branches                           | Paths |
+| ----------------------------------------------- | ---------------------------------- | ----- |
+| A clause of a condition that no input reaches   | 8/9, and `GAPS=1` lists it         | —     |
+| An `if` whose condition is true for every input | 3/3, and `GAPS=1` does not list it | 1/2   |
 
 No script reports the branches and the paths of one function. Read them from a `--coverage-php`
 dump:
@@ -145,24 +145,26 @@ the branch:
 - Wrap a system call that a test cannot make in an overridable seam.
 - Delete a condition that is provably dead.
 
-**Do not reach such a state through a subclass that changes `protected` state.** That test locks in
+**Do not use a subclass that changes `protected` state to reach a state that the public API cannot
+produce.** That test locks in
 behavior that the public API cannot produce. It fails when someone deletes the dead condition, so it
 protects code that no caller can reach.
 
-**Import each builtin function with `use function`.** An unqualified call inside a namespace compiles
+**A false gap is usually a builtin function without an import.** Import each builtin function with
+`use function`. An unqualified call inside a namespace compiles
 to a lookup at run time: PHP looks for `Ns\strpos` first, and then for `\strpos`. Xdebug reports the
 edge to `Ns\strpos` as uncovered, and the lookup also multiplies the number of paths. The import
 resolves the function when PHP compiles the file, so the false gap disappears. The rules of
 `valkyrja/ci-phpcsfixer` do this, through `native_function_invocation` and
 `global_namespace_import`.
 
-Some code is unreachable for a reason in PHP or in Xdebug. Handle each case as follows:
+Some code is unreachable, or Xdebug loses its hits. Handle each case, and do not excuse it:
 
 - **An exhaustive `match` over an enum without a `default`.** PHP compiles in a throw of
   `UnhandledMatchError` that no input reaches. Fold the last arm into `default`.
-- **A call that a test cannot make.** One example is a system call that a test replaces with a
-  function of the same name in the namespace, where a qualified name breaks the replacement. Another
-  is a call that ends the process.
+- **A call that a test cannot make.** One example is a system call that a test
+  replaces with a function of the same name in the namespace. The coverage needs a qualified name,
+  and a qualified name breaks the replacement. Another example is a call that ends the process.
   - Wrap the call in a `protected` seam. Override the seam in a fixture of `Tests\Fixtures` for the
     assertions on the behavior, as `ResponseSendRecorderFixture` does.
   - Add one test that makes the real call, so that it covers the body of the seam.
