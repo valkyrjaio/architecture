@@ -340,14 +340,14 @@ The build tool is the **dev-only cache generator** that keeps the framework AST-
 statically analyzes an application and emits pre-computed data classes the framework loads
 at boot, so dispatch needs **zero reflection**. It is **itself a Valkyrja application** —
 it uses the framework's own container and CLI — so it is built from the `template` like any
-other repo and depends on the _published_ framework (it reads the framework's provider contracts,
-and the attributes in a port that has them).
+other repo and depends on the _published_ framework. It reads the framework's provider
+contracts, and the attributes in a port that has them.
 
 - **Pipeline shape** (mirror the module layout the component's document defines): `Ast/` — readers that
   parse (never execute) the app's `Config`, walk the provider tree
   (component/service/route/listener providers), and read the routes of each protocol,
   returning immutable result/data types. A port that reads attributes also has a reader for
-  the route/param/middleware attributes; `Generate/` — the
+  the route/param/middleware attributes. `Generate/` — the
   orchestrator that drives read → generate; `Generator/` — one generator per output cache
   file; plus its own `Cli/Command`, `Provider`, `Constant`, and `Throwable` trees.
 - **What `sindri generate <config-path>` does:** read the app `Config` → walk its providers

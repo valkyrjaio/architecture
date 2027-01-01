@@ -55,8 +55,8 @@ also run without a match ([`LIFECYCLE.md`](LIFECYCLE.md#the-stages)).
 
 ## The marker is metadata only
 
-A port can let an application declare a route on the method that handles it, when its
-language has attributes, annotations or decorators. That declaration is
+In a port that reads attributes, annotations or decorators, an application can declare a
+route on the method that handles it. That declaration is
 **metadata and nothing else**. It records what to register. It never registers
 anything itself, and nothing reads it at run time on the hot path.
 
