@@ -51,9 +51,9 @@ rules for `src`. Those rules report only false positives in the test tree, for t
 JaCoCo measures the coverage. It must be 100% (line and branch), and it never drops. Every code
 branch has a test.
 
-- **Exclude only infrastructure that Java alone has, and that no unit test can reach**, such as `**/benchmark/**` and some
-  `entry/*` adapters. The list `coverageExclusions` in the JUnit build names each one, so the report
-  and the gate measure the same classes.
+- **Exclude only infrastructure that Java alone has, and that no unit test can reach**, such as
+  `**/benchmark/**` and some `entry/*` adapters. The list `coverageExclusions` in the JUnit build
+  names each one, so the report and the gate measure the same classes.
 - **The list excludes an entry whose `run()` starts a blocking, non-daemon server.** A test reaches
   full branch coverage there only in a test JVM that never ends. Test the logic that the entries
   share directly: the `WorkerApp` of each protocol, and `GrpcBridge`.

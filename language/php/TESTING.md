@@ -95,9 +95,10 @@ the serial `phpunit-path-coverage`.
 
 ### Read the numbers from the right report
 
-**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds
-one branch map for a function that ran, and another for a function that did not. The merge combines two incompatible maps, so it invents
-branches that nothing can execute. A file at 100% in its own shard then reads as a file with gaps.
+**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds one branch map for
+a function that ran, and another for a function that did not. The merge combines two incompatible
+maps, so it invents branches that nothing can execute. A file at 100% in its own shard then reads as
+a file with gaps.
 
 The report of `phpunit-path-coverage-parallel` does not use the merged branches. It computes each
 branch again from the shard files, and it identifies a branch by its line range. The line range is
@@ -146,25 +147,23 @@ the branch:
 - Delete a condition that is provably dead.
 
 **Do not use a subclass that changes `protected` state to reach a state that the public API cannot
-produce.** That test locks in
-behavior that the public API cannot produce. It fails when someone deletes the dead condition, so it
-protects code that no caller can reach.
+produce.** That test locks in behavior that the public API cannot produce. It fails when someone
+deletes the dead condition, so it protects code that no caller can reach.
 
 **A false gap is usually a builtin function without an import.** Import each builtin function with
-`use function`. An unqualified call inside a namespace compiles
-to a lookup at run time: PHP looks for `Ns\strpos` first, and then for `\strpos`. Xdebug reports the
-edge to `Ns\strpos` as uncovered, and the lookup also multiplies the number of paths. The import
-resolves the function when PHP compiles the file, so the false gap disappears. The rules of
-`valkyrja/ci-phpcsfixer` do this, through `native_function_invocation` and
-`global_namespace_import`.
+`use function`. An unqualified call inside a namespace compiles to a lookup at run time: PHP looks
+for `Ns\strpos` first, and then for `\strpos`. Xdebug reports the edge to `Ns\strpos` as uncovered,
+and the lookup also multiplies the number of paths. The import resolves the function when PHP
+compiles the file, so the false gap disappears. The rules of `valkyrja/ci-phpcsfixer` do this,
+through `native_function_invocation` and `global_namespace_import`.
 
 Some code is unreachable, or Xdebug loses its hits. Handle each case, and do not excuse it:
 
 - **An exhaustive `match` over an enum without a `default`.** PHP compiles in a throw of
   `UnhandledMatchError` that no input reaches. Fold the last arm into `default`.
-- **A call that a test cannot make.** One example is a system call that a test
-  replaces with a function of the same name in the namespace. The coverage needs a qualified name,
-  and a qualified name breaks the replacement. Another example is a call that ends the process.
+- **A call that a test cannot make.** One example is a system call that a test replaces with a
+  function of the same name in the namespace. The coverage needs a qualified name, and a qualified
+  name breaks the replacement. Another example is a call that ends the process.
   - Wrap the call in a `protected` seam. Override the seam in a fixture of `Tests\Fixtures` for the
     assertions on the behavior, as `ResponseSendRecorderFixture` does.
   - Add one test that makes the real call, so that it covers the body of the seam.
