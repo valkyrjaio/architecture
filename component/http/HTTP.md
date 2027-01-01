@@ -280,6 +280,19 @@ which is why a component's config is split per concern rather than held in one
 object. Each contract's shape is in
 [`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md).
 
+### Redirect a trailing slash
+
+A middleware of the component redirects a path that ends with a slash, other than `/`, to
+the path without its trailing slashes. **The client stays on the same host.** Three
+rules for the target keep it there:
+
+- The target names no scheme and no host. It takes only the path, the query and the
+  fragment from the uri of the request, where the uri has them.
+- The target starts with exactly one slash, so several slashes at the start of the path
+  become one. A client reads two slashes at the start as the start of a host.
+- The path is percent-encoded, so a backslash becomes `%5C`. A browser reads a backslash
+  as a slash. An escape in the path, such as `%20`, is not encoded again.
+
 ---
 
 ## The message value types
