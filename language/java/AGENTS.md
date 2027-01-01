@@ -56,8 +56,8 @@ implements the root:
 Each component then has its own contract, such as `ContainerThrowable`, which extends
 the root, and its abstract `Component*` exceptions. Only a concrete
 `Component<Specific>Exception` is thrown. The root cannot extend
-`java.lang.Throwable`, because that type is a class
-([how to catch the root](README.md#catch-the-root)).
+`java.lang.Throwable`, because that type is a class.
+[`README.md`](README.md#catch-the-root) shows how to catch the root.
 Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
@@ -190,6 +190,11 @@ checking them.
   the JDK `HttpServer`. That server is part of the JDK, so the entry needs no extra
   dependency. It is therefore the default, and not one more runtime with a directory
   of its own.
+- **The query, the form, the cookies and the uploaded files.** The value lists of
+  [`HTTP.md`](../../component/http/HTTP.md) match the parameter map of the servlet API,
+  which also maps a name to all its values. The `Map` contract promises no order, and the
+  collection must keep the names in the order each name first appears. So use a
+  `LinkedHashMap`, and never `Map.of` or a `HashMap`.
 - **Optional adapters.** Each runtime SDK is declared **`compileOnly`**: `jetty-server`,
   `jetty-ee10-servlet`, `netty-codec-http`, `tomcat-embed-core`, `grpc-api`, and the
   gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's

@@ -246,8 +246,9 @@ public static ResponseContract showHandler(ContainerContract c, RouteContract ro
 `@Route` declares the route. `@Handler` names the static method that the router calls.
 
 The **route is a parameter**, and it is also set on the container before the
-handler runs, so it is reachable both ways. `ServerRequestContract` is
-container-only — it is never a handler parameter.
+handler runs. The handler reads the route from its argument. Anything that runs later
+takes the route from the container, under `RouteContract.class`. The container alone
+holds `ServerRequestContract`, and it is never a handler parameter.
 
 ---
 
@@ -397,14 +398,15 @@ The command wins for these reasons:
 - **The processor cannot write a data class again.** The compiler rejects a generated
   file for a type that the compilation holds already. The data classes sit in the source
   tree, and a service provider of the application constructs them.
-- **The config is the one argument** ([`SINDRI.md`](../../convention/SINDRI.md)). One
-  application has a config for each protocol, and each config gives its own data
-  classes. A processor can take the path as an option, such as `-Aconfig`, but it runs
+- **The config is the one argument.** One application has a config for each protocol, and
+  each config gives its own data classes. A processor can take the path as an option, such as `-Aconfig`, but it runs
   only inside `javac`. So the compiler must load the application source and its
   classpath to generate the data of one config. A command parses only the files that
   the config leads to.
 - **The command is a Valkyrja Cli application.** Its output and its exit codes follow the
   rules of every other Cli application.
+
+[`SINDRI.md`](../../convention/SINDRI.md) holds the contract of the command.
 
 ---
 

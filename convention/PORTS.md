@@ -85,8 +85,8 @@ Every port shares the same architectural identity:
 
 - `IllegalArgumentException` replaces `InvalidArgumentException` as the language root — Valkyrja names
   `ValkyrjaInvalidArgumentException` for cross-port parity, extending `IllegalArgumentException` under the hood
-- All Valkyrja exceptions extend `RuntimeException` (unchecked) — no `throws` declarations needed for them
-- One file cannot import two exceptions with the same simple name — the `ComponentName*` prefix resolves this
+- All Valkyrja exceptions extend `RuntimeException` (unchecked), so they need no `throws` declarations
+- One file cannot import two exceptions with the same simple name. The `ComponentName*` prefix resolves this
 - Kotlin maps 1:1 — identical roots, all exceptions unchecked by default
 
 **Worker mode:** JVM stays warm, Project Loom virtual threads, no FrankenPHP equivalent needed

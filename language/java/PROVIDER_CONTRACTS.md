@@ -4,13 +4,13 @@
 
 The Java provider contracts take this shape:
 
-- No annotations needed on `ComponentProviderContract` methods — the build tool reads the return value of each method from
+- No annotations needed on `ComponentProviderContract` methods. The build tool reads the return value of each method from
   the AST
 - `new X()` used in list literals — `ObjectCreationExpr` nodes carry the class name directly; no reflection needed
 - `List.of(...)` for immutable list returns
 - `Map.of(...)` for immutable map returns
 - All Valkyrja exceptions extend `RuntimeException` (unchecked)
-- Publisher methods are static — the build tool reads each `ClassName::methodName` reference and writes that reference into
+- Publisher methods are static. The build tool reads each `ClassName::methodName` reference and writes that reference into
   the generated class
 - Instance methods throughout — the framework instantiates providers and calls methods directly
 
@@ -239,7 +239,7 @@ public class UserServiceProvider implements ServiceProviderContract {
 
     /**
      * The generated class calls this method by reference.
-     * No annotation is needed — the publishers() map names the method.
+     * No annotation is needed, because the publishers() map names the method.
      */
     public static void publishUserRepository(ContainerContract container) {
         container.setSingleton(
@@ -278,7 +278,7 @@ public interface HttpRouteProviderContract {
 
     /**
      * Get a list of explicit route definitions.
-     * Routes are complete data structures — they carry path, name,
+     * Routes are complete data structures. They carry path, name,
      * request methods, middleware, and handler together.
      * Must be a simple List.of() literal — no conditional logic.
      */
@@ -451,7 +451,7 @@ public interface ListenerProviderContract {
 
     /**
      * Get a list of explicit listener definitions.
-     * Listeners are complete data structures — they carry the event id,
+     * Listeners are complete data structures. They carry the event id,
      * a name, and the handler together.
      * Must be a simple List.of() literal — no conditional logic.
      */
