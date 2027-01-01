@@ -361,15 +361,15 @@ Seven stages run around a job, and each one has its own contract. An
 application implements the contract for the stage it wants, and one class may
 implement several.
 
-| Stage             | Runs                   | May change                |
-| ----------------- | ---------------------- | ------------------------- |
-| `JobReceived`     | always                 | the job, or the outcome   |
-| `RouteMatched`    | a route was found      | the route, or the outcome |
-| `RouteNotMatched` | no route was found     | the outcome               |
-| `RouteDispatched` | a route was found      | the outcome               |
-| `ThrowableCaught` | a throwable was caught | the outcome               |
-| `SettlingResult`  | always                 | the outcome               |
-| `ResultSettled`   | always                 | nothing                   |
+| Stage             | Runs                                  | May change                |
+| ----------------- | ------------------------------------- | ------------------------- |
+| `JobReceived`     | always                                | the job, or the outcome   |
+| `RouteMatched`    | a route was found                     | the route, or the outcome |
+| `RouteNotMatched` | no route was found                    | the outcome               |
+| `RouteDispatched` | the route handler returned an outcome | the outcome               |
+| `ThrowableCaught` | a throwable was caught                | the outcome               |
+| `SettlingResult`  | always                                | the outcome               |
+| `ResultSettled`   | always                                | nothing                   |
 
 Each stage's contract declares one method, named for the stage, and that method
 takes the stage's own handler as its last parameter. Calling the handler passes

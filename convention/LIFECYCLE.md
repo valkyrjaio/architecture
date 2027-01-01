@@ -32,18 +32,22 @@ that ends the work.
 
 ## The stages
 
-| #   | Http              | Grpc              | Queue             | Cli               | Runs                   |
-| --- | ----------------- | ----------------- | ----------------- | ----------------- | ---------------------- |
-| 1   | `RequestReceived` | `CallReceived`    | `JobReceived`     | `InputReceived`   | always                 |
-| 2   | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | a route was found      |
-| 3   | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | no route was found     |
-| 4   | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | a route was found      |
-| 5   | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | a throwable was caught |
-| 6   | `SendingResponse` | `SendingResponse` | `SettlingResult`  | —                 | always                 |
-| 7   | `ResponseSent`    | `ResponseSent`    | `ResultSettled`   | `ProcessExiting`  | always                 |
+| #   | Http              | Grpc              | Queue             | Cli               | Runs                                  |
+| --- | ----------------- | ----------------- | ----------------- | ----------------- | ------------------------------------- |
+| 1   | `RequestReceived` | `CallReceived`    | `JobReceived`     | `InputReceived`   | always                                |
+| 2   | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | a route was found                     |
+| 3   | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | no route was found                    |
+| 4   | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | the route handler returned an outcome |
+| 5   | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | a throwable was caught                |
+| 6   | `SendingResponse` | `SendingResponse` | `SettlingResult`  | —                 | always                                |
+| 7   | `ResponseSent`    | `ResponseSent`    | `ResultSettled`   | `ProcessExiting`  | always                                |
 
 Stages 2 to 5 are the same four names in every protocol. Only stage 1, stage 6
 and stage 7 carry a protocol-specific name.
+
+**A cancelled Grpc call skips every remaining stage before stage 6.** The framework checks
+for a cancellation between two steps, and it answers the call with a response
+([`GRPC.md`](../component/grpc/GRPC.md#cancellation-is-cooperative)).
 
 **Cli has no stage 6.** A command writes output at any point in the pipeline, so
 there is no single moment before the write for a stage to occupy. Every other
