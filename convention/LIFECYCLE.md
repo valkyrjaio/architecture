@@ -236,8 +236,10 @@ in stage 7 misses the `no-store` that stage 6 added, and it stores a page that
 belongs to one visitor. When stage 6 itself threw, `terminate` gets the outcome
 that `handle` returned.
 
-The container holds the right outcome in both cases. `handle` binds its outcome
-there, and the deliver step binds the outcome of stage 6 before it delivers.
+The deliver step throws and returns nothing, so the handler keeps the outcome of
+stage 6 as state of its unit, and `run` passes that one on. An open Grpc stream
+runs stage 6 before the outcome exists. Its `terminate` gets the final response,
+with which `send` closes the stream.
 
 Cli is different, because it can still report the failure. It runs
 `ThrowableCaught`, writes the report, and passes the report to `exit`.
