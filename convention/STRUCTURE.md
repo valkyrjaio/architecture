@@ -60,6 +60,94 @@ namespace Valkyrja\Log\Logger\Abstract;
 abstract class Logger implements LoggerContract {}
 ```
 
+## The order of the methods
+
+The `Order` table of the component document sets the order of the methods of a contract,
+and every port follows it. Where that table does not name them, the table of the
+operations in the same document sets the order.
+
+A contract that extends another lists only its own methods. The inherited methods come
+first in an implementation.
+
+A class holds its methods in this order:
+
+1. The constructor, then the destructor.
+2. The static methods: `public`, then `protected`, then `private`.
+3. The instance methods of the contract, in the order of the contract. A class with
+   several contracts follows the order in which it names them.
+4. The other `public` methods.
+5. The `protected` methods.
+6. The `private` methods.
+
+An abstract method comes after each other method of the same visibility. The static
+methods count apart from the instance methods. So an abstract `public` instance method
+comes after group 4, also when the contract declares it.
+
+These rules do not cover a test class.
+
+```php
+interface ReaderContract
+{
+    public function open(string $path): void;
+
+    public function read(): string;
+}
+
+interface SeekableReaderContract extends ReaderContract
+{
+    public function seek(int $offset): void;
+}
+```
+
+```php
+// Wrong — the step comes before the methods of the contract, and read comes before open.
+class SeekableReader implements SeekableReaderContract
+{
+    public function __construct(protected StreamContract $stream) {}
+
+    protected function getLength(): int {}
+
+    public function read(): string {}
+
+    public function open(string $path): void {}
+
+    public function seek(int $offset): void {}
+}
+```
+
+```php
+// Right — the constructor, the static method, the methods of the contract, the step.
+class SeekableReader implements SeekableReaderContract
+{
+    public function __construct(protected StreamContract $stream) {}
+
+    public static function fromPath(string $path): static {}
+
+    public function open(string $path): void {}
+
+    public function read(): string {}
+
+    public function seek(int $offset): void {}
+
+    protected function getLength(): int {}
+}
+```
+
+**Each port applies the groups to its own kinds of method.** A step that is static in PHP
+and an instance method in Java sits in the static group in PHP, and in the group of its
+visibility in Java.
+
+In Go, the `New…` function takes the place of the constructor, and each other function
+that returns the type follows it. An embedded interface is the first line of the
+contract that extends it. A step of a service is a method of the steps contract, and it
+takes the place of a `protected` method ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#go)). A
+step of an entry point is `public`
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)). Each other exported method is
+`public` too, and each unexported method is `private`.
+
+[`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
+sets the order of the properties of a config.
+
 ## Tests
 
 Concrete test classes are `final`, live in `Unit\`/`Functional\`, and are named

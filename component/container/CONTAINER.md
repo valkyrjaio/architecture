@@ -73,12 +73,14 @@ in something both include rather than in a base one extends.
 
 ### Order
 
-| In                        | The order is                                                |
-| ------------------------- | ----------------------------------------------------------- |
-| the contract's operations | register, then resolve, then inspect                        |
-| within register           | the singleton, the service, the alias                       |
-| within resolve            | the one for each kind, then the any-kind one                |
-| the throwables            | the contract, the two bases, then the concrete ones by name |
+| In                          | The order is                                                |
+| --------------------------- | ----------------------------------------------------------- |
+| the contract's operations   | register, resolve, inspect, then the registration set       |
+| within register             | the singleton, the service, the alias                       |
+| within resolve              | the one for each kind, then the any-kind one                |
+| within inspect              | `has`, the singleton, the service, the alias                |
+| within the registration set | `getData`, then `setFromData`                               |
+| the throwables              | the contract, the two bases, then the concrete ones by name |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -182,20 +184,20 @@ changes nothing else.
 
 | Operation             | Answers                                      |
 | --------------------- | -------------------------------------------- |
-| `has`                 | is this id registered in any form            |
-| `bind`                | register a service                           |
 | `bindSingleton`       | register a singleton                         |
-| `bindAlias`           | register an alias to another id              |
 | `setSingleton`        | register an object that is already built     |
-| `isService`           | is this id a service                         |
+| `bind`                | register a service                           |
+| `bindAlias`           | register an alias to another id              |
+| `getSingleton`        | resolve a singleton                          |
+| `getService`          | resolve a service                            |
+| `getAliased`          | resolve what an alias names                  |
+| `get`                 | resolve an id of any kind                    |
+| `has`                 | is this id registered in any form            |
 | `isSingleton`         | is this id a singleton, built or not         |
 | `isSingletonBinding`  | is this id a singleton that is not built yet |
 | `isSingletonInstance` | is this id a singleton that is built         |
+| `isService`           | is this id a service                         |
 | `isAlias`             | is this id an alias                          |
-| `get`                 | resolve an id of any kind                    |
-| `getService`          | resolve a service                            |
-| `getSingleton`        | resolve a singleton                          |
-| `getAliased`          | resolve what an alias names                  |
 | `getAliasedId`        | report the id an alias names                 |
 | `getData`             | export the registration set                  |
 | `setFromData`         | import a registration set                    |
