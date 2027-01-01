@@ -228,7 +228,7 @@ Go equivalents: `ContainerNotFoundError`, `ContainerBindingError`, `ContainerInv
 
 ### Http — Shared Subcomponent (Routing)
 
-`Routing` exists in Http, Cli, and Queue — prefix required.
+`Routing` exists in each protocol component — prefix required.
 
 ```
 ValkyrjaRuntimeException (abstract)
@@ -426,18 +426,18 @@ what major frameworks in each ecosystem actually use:
   `BadRequestException` as its core naming.
 - **PHP / Java** — `*Exception` is the universal convention in both ecosystems.
 
-**Decision:** Language-native suffix per port. Four of five language ecosystems (PHP, Java, Python, TypeScript) use
-`*Exception` as their dominant convention in major frameworks. Go is the exception — `*Exception` is entirely foreign
-there, and `*Error` is the idiomatic Go choice.
+**Decision:** Language-native suffix per port. The major frameworks of PHP, Java, Python and TypeScript use `*Exception`
+as their dominant convention. Go is the exception — `*Exception` is entirely foreign there, and `*Error` is the
+idiomatic Go choice.
 
 The stem is always identical across all ports (`ContainerNotFound`, `HttpRoutingNotFound`) — only the suffix differs for
 Go. Cross-port legibility is preserved at the stem level which is the meaningful part.
 
 ## Discussion Summary
 
-Two exceptions with the same name in different packages are ambiguous. Exception class names like
-`InvalidArgumentException` and `RuntimeException` mirror language root names, making it impossible to know which
-component an exception originated from by name alone — you had to check the namespace.
+Two exceptions with the same name in different packages are ambiguous. A class name such as `InvalidArgumentException`
+or `RuntimeException` mirrors a language root name. The name alone then does not say which component the exception comes
+from.
 
 The first decision was to prefix framework base exceptions with `Valkyrja*` and component exceptions with
 `ComponentName*`. This immediately resolved the ambiguity — a `ContainerNotFoundException` is unambiguous in any
@@ -452,8 +452,8 @@ The third decision — always present component categoricals — came from think
 A package extending the Container component should always have `ContainerRuntimeException` available to extend, even if
 the core framework hasn't needed it yet. Pre-building the scaffold prevents breaking changes later.
 
-The shared subcomponent naming problem arose from Routing, Middleware, and Server being shared across Http, Cli, and
-Queue. `RoutingRuntimeException` alone doesn't tell you if you're in HTTP or CLI routing context. The solution —
+The shared subcomponent naming problem arose because the protocol components share the names Routing, Middleware, and
+Server. `RoutingRuntimeException` alone doesn't tell you if you're in HTTP or CLI routing context. The solution —
 `HttpRoutingRuntimeException` / `CliRoutingRuntimeException` — was reached by applying the same collision rule
 recursively: prepend parent names until the name collides with nothing a caller sees beside it.
 

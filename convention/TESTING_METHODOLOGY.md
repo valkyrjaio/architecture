@@ -224,10 +224,10 @@ follows this pattern:
 4. **Prove it end to end once.** A smoke test boots a real application and drives the whole per-request path —
    convert the native request → dispatch → emit through the native response — with only the irreducible runtime call
    doubled. A starter application also starts the real server, makes a live HTTP request, and asserts the rendered
-   response. Each such test runs only where that runtime is available.
+   response. Each such test skips where that runtime is not available.
 
-This catches the defects that the shape hides, such as a worker that ignores the runtime's request and rebuilds it from
-globals, or one that never writes the response back to the runtime.
+These tests catch the defects that the shape hides, such as a worker that ignores the runtime's request and rebuilds it
+from globals, or one that never writes the response back to the runtime.
 
 ---
 
