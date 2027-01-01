@@ -104,10 +104,9 @@ Grouped as a reading order. The order a port **builds** them in is the tier
 table in [`PORT_PARITY.md`](convention/PORT_PARITY.md), and that is the one to
 follow when porting.
 
-Two components have no document, and deliberately: a marker facility and a
-reflection facility are shaped by what one language offers, so there is no
-cross-port contract for either to state. Neither has a template. A port writes
-those two READMEs in its own shape.
+A marker facility and a reflection facility have no document, because each one is
+shaped by what one language offers. There is no cross-port contract for either to
+state. Neither has a template. A port writes those two READMEs in its own shape.
 
 **Foundation** — everything depends on these.
 

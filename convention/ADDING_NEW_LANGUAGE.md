@@ -92,11 +92,9 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
   CGI/serverless mode exists.
 
 > ⚠️ **Verify any "load-bearing" language feature actually exists and is stable
-> today.** A port was once designed around an _assumed-upcoming_ language feature
-> that was later withdrawn and never shipped, forcing a rewrite of multiple docs
-> and the whole cold-start design. Before you lean on a feature, confirm it's real
-> and shipped; prefer designs that stay correct _without_ the optimistic feature.
-> (See Findings for the specific case.)
+> today.** Before you lean on a feature, confirm it's real and shipped; prefer
+> designs that stay correct _without_ the optimistic feature. (See Findings for
+> the specific case.)
 
 ---
 
@@ -184,10 +182,10 @@ test** so a freshly-cloned template is green.
 **Workflows** (`.github/workflows/`): `ci.yml` (calls the `_*-<lang>.yml`
 reusables), `update-dependencies.yml`, `release-new-version.yml`,
 `create-version-branch.yml`, `rebase-from-master.yml`, `rebase-to-master.yml`,
-`cherry-pick-commits.yml`, `restore-branch-from-backup.yml`. The
-language-agnostic reusables already exist and are pinned to a SHA; the
-language-specific `_*-<lang>.yml` may not exist yet — reference them and let
-pinning follow (see Phase 3 ordering note, and §8 on automatic ref-pinning).
+`cherry-pick-commits.yml`, `restore-branch-from-backup.yml`. The callers
+reference the language-agnostic reusables and the language-specific
+`_*-<lang>.yml`. Let pinning follow (see Phase 3 ordering note, and §8 on
+automatic ref-pinning).
 
 **VALIDATE THE GATE LOCALLY before committing.** Run the full CI gate through the
 root facade on the actual template. This is the one part you _can_ verify without
@@ -287,11 +285,11 @@ sibling. Key fields:
    concurrency rule from §4.
 
 **Document the checks for contributors.** `.github/CONTRIBUTING.md` has a
-_Running CI Locally_ section with a per-language subsection — fill in your
-language's (they start as _Coming soon._) with a table of each CI check and the
-local command that runs it via the root facade. This is the human-facing twin of
-the ruleset's required status checks; **the two lists must stay in sync** (same
-checks, one for machines, one for humans).
+_Running CI Locally_ section with a per-language subsection. Fill in the
+subsection of your language with a table of each CI check and the local command
+that runs it via the root facade. This is the human-facing twin of the ruleset's
+required status checks; **the two lists must stay in sync** (same checks, one
+for machines, one for humans).
 
 The repo-name **suffix** (e.g. `-python`, `-go`) is load-bearing for both
 detection points — pick it in Phase 0 and use it consistently in every repo name.
@@ -374,8 +372,7 @@ working app that demonstrates the framework end-to-end. Build it **after** the f
 and build tool (it depends on **both**, published), cloning the sibling `application` and
 translating it.
 
-**Per-protocol sub-app anatomy.** The app is organized into one sub-app per protocol
-(`Http/`, `Cli/` today; a new one lands here whenever a protocol module is added — see
+**Per-protocol sub-app anatomy.** The app is organized into one sub-app per protocol (see
 [`ADDING_A_MODULE.md`](ADDING_A_MODULE.md)). Each sub-app mirrors the same shape:
 
 - **`App`** — the entry class, extending the framework's protocol entry (HTTP/CLI/…).
@@ -463,7 +460,7 @@ fixtures.
 - [ ] Root facade with per-tool shortcut tasks
 - [ ] `.github/ci/<tool>/` isolation (manifest + committed lockfile, deps ignored)
 - [ ] Placeholder source + info file; test skeleton (+ smoke test if needed)
-- [ ] All 8 workflows
+- [ ] Every workflow that §3 lists
 - [ ] **Run the full gate locally and make it green**
 
 **Phase 3 — .github reusables** _(branch off `NN.x`; worktree if shared)_
@@ -509,11 +506,10 @@ apply. Append a section when you finish a port.
 
 ### Python
 
-- **The withdrawn-feature trap (origin of §1's warning).** The port was designed
-  around **PEP 690 implicit lazy imports**, which was **withdrawn and never
-  shipped**. The container/cold-start design was reframed around string-constant
-  keys + lambda-wrapped values (correct in any Python version); PEP 810 is the
-  unshipped successor. Rewrote `README.md`, `PROVIDER_CONTRACTS.md`, `AGENTS.md`.
+- **The withdrawn-feature trap (§1's warning).** PEP 690, implicit lazy imports,
+  was withdrawn, so no design relies on it. The container/cold-start design uses
+  string-constant keys + lambda-wrapped values, which are correct in any Python
+  version.
 - **PEP 420 namespace package:** **no `__init__.py`** at the namespace root
   (`src/valkyrja/`), so every repo shares the `valkyrja` namespace. Verify the
   built wheel resolves it.
@@ -524,22 +520,16 @@ apply. Append a section when you finish a port.
   facade. `uv run -q` silences the nested-venv warning.
 - **Empty-suite coverage:** pytest can't pass under `--cov-fail-under=100` with no
   tests → add a smoke test to keep a fresh template green.
-- **Segment collisions:** `enum`/`type`/`id` shadow stdlib/builtins (Go hit `type`
-  too). Stay on absolute imports; be aware.
-- **Enforcement gap:** `rulesets/python/` needed a `-python$` block in
-  `_enforce-repo-settings.yml`, shipped as a **separate follow-up PR** because the
-  concurrent Go work was still live on shared files at the time.
-- **Template refs left at `@master`** initially (the reusables didn't exist yet);
-  the other ports instead pin the current `.github` SHA. Either way
-  `_update-workflow-refs.yml` repins on release.
+- **Segment collisions:** `enum`/`type`/`id` shadow stdlib/builtins. Stay
+  on absolute imports; be aware.
 
 ### Go
 
 - **Semantic Import Versioning (SIV) is the dominant Go-only concern.** Any major
   ≥ 2 must live in the module path (`.../valkyrja-go/vN`), so the annual `NN.0.0`
   scheme forces a `/vN` suffix in `go.mod` and every internal import; a major bump
-  rewrites the path, not a manifest field. (The PoC `go.mod` lacked the suffix — a
-  `v26` tag on it is invalid; catch this early.)
+  rewrites the path, not a manifest field. (A `v26` tag on a
+  `go.mod` without the suffix is invalid.)
 - **No publish workflow.** The module proxy serves from the git tag — releasing is
   tag-only, so there is no publish reusable, no registry credential/OIDC, and no
   `publish` job in the framework repo's `release-new-version.yml`.
@@ -548,8 +538,8 @@ apply. Append a section when you finish a port.
   and dead-code (unused); `go test` does
   tests+coverage. The architecture check is the one addition, an analyzer on
   `go/analysis` in its own module. So `.github/ci/` holds `lint/` and
-  `architecture/`, and CI is 3 jobs (`golangci-lint`, `Architecture`, `Test`) —
-  hence 3 ruleset contexts.
+  `architecture/`. Each of the jobs `golangci-lint`, `Architecture` and `Test` gets
+  one ruleset context.
 - **Tool pinned via a `tool` directive (Go 1.24+), not a vendored dir.**
   golangci-lint lives in `.github/ci/lint/go.mod` + committed `go.sum`, run from the
   repo root as `go tool -modfile=.github/ci/lint/go.mod golangci-lint`. Root facade
@@ -564,18 +554,9 @@ apply. Append a section when you finish a port.
 - **No `src/`, co-located tests.** Packages sit at the repo root (lowercase, like
   Python but flatter); tests are `*_test.go` beside the source, not a parallel
   `tests/` tree; reusable doubles are `*Fixture` in a `fixtures` package.
-- **`*Error`, not `*Exception`.** Go is the only port using the `*Error` suffix
-  (`THROWABLES.md`); the first-draft Go docs used `*Exception` and had to be swept.
+- **`*Error`, not `*Exception`.** Go uses the `*Error` suffix
+  (`THROWABLES.md`).
 - **Coverage is statement-level, not branch**, and `go test -cover` passes an
   all-covered/empty package fine (no `--cov-fail-under` equivalent) — treat untested
   branches as manual-review gaps.
 - **Segment `type` is a Go keyword** → `type_`, mirroring Java's `abstract_`/`enum_`.
-- **`-go` suffix worked identically** in `_create-repo.yml` and
-  `_enforce-repo-settings.yml`, and the `-go$` enforce block shipped in the **same**
-  PR as the reusables/ruleset — safe because the concurrent Python work had already
-  merged and never touched that shared file (this is the origin of §4's refined
-  concurrency rule).
-
-### <next language>
-
-- _(to be added)_

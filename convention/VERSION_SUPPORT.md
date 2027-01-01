@@ -67,21 +67,14 @@ version 26.
 (**) PHP 8.4.27 fixes CVE-2026-109618 and CVE-2026-109619. A Valkyrja 26 PHP
 package does not install on an earlier 8.4 release.
 
-(***) The port has not declared a runtime range for this version yet. Version
-26 is the first line for TypeScript, Go, and Python, so a later version gets its
-range when the port declares one. Do not read the empty cell as "unsupported" —
-read it as "not yet decided".
-
-Kotlin has no row. The Kotlin port is planned and it has no repository, so it
-has no release and no declared runtime. See [`PORTS.md`](PORTS.md) for the
-port list.
+(***) This document sets no runtime range for the version. The mark does not mean
+"unsupported".
 
 ## Where each port publishes this
 
 Each framework repository repeats the schedule in its own `README.md`, because a
-consumer reads the repository, not this document. PHP also carries it in
-`src/Valkyrja/VERSIONING_AND_RELEASE_PROCESS.md`, and Java carries it in
-`src/main/java/io/valkyrja/VERSIONING_AND_RELEASE_PROCESS.md`.
+consumer reads the repository, not this document. A port can also repeat it in a
+`VERSIONING_AND_RELEASE_PROCESS.md` in its source tree.
 
 Warning: a date that changes here must change in every one of those files in the
 same batch of pull requests. A stale copy tells a consumer that a version still receives
