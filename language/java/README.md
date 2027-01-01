@@ -555,11 +555,12 @@ dependency, so it is the default, and not one more runtime with a directory of i
 
 **A worker entry must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
 `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry must be a thin
-subclass of the `WorkerApp` of its protocol. Jetty has `entry.jetty.JettyApp`, and Netty has `entry.netty.NettyApp`. Each one
-extends `entry.abstract_.WorkerApp`, which extends `entry.abstract_.App`.
+subclass of the `WorkerApp` of its protocol. The classes are `entry.jetty.JettyApp`,
+`entry.netty.NettyApp` and `entry.tomcat.TomcatApp`. Each one extends the `entry.abstract_.WorkerApp` of its protocol,
+which extends `entry.abstract_.App`.
 
-**In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the protocol. The default
-HTTP entry is `app.http.App`, and the entry for Jetty is `app.http.JettyApp`.
+**In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the
+protocol. The default HTTP entry is `app.http.App`, and the entry for Jetty is `app.http.JettyApp`.
 [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
 
 ### The SDK of a runtime is optional

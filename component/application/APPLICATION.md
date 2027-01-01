@@ -425,7 +425,8 @@ apart by name. A runtime is also not always what tells two entries apart. Queue
 tells its entries apart by who starts a delivery, so `PushApp` needs a name of its
 own beside `App`.
 
-`language/<name>/README.md` shows the names of the entries as the language writes them.
+Where a language needs its own spelling of these names, `language/<name>/README.md`
+gives it.
 
 The shared abstract base holds what every entry does. A protocol's abstract base
 holds what each entry of that protocol does, and its worker base holds what a

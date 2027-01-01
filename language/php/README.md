@@ -530,8 +530,8 @@ The file adapter must work without a package. [`LOG.md`](../../component/log/LOG
 
 ## 11. Entries
 
-**In the framework, each runtime that needs its own server must have a directory of its own.** The class inside it carries
-the name of the runtime. HTTP has this tree:
+**In the framework, each runtime that needs its own server must have a directory of its own.** The class inside it
+carries the name of the runtime. HTTP has this tree:
 
 ```text
 Http/Application/Entry/
@@ -544,6 +544,6 @@ Http/Application/Entry/
 └── FrankenPhp/FrankenPhpApp
 ```
 
-**In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the protocol. The
-default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
+**In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the
+protocol. The default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
 `App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.

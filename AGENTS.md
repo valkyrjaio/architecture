@@ -272,19 +272,19 @@ takes the bare name (`Container`, `Router`); shared behavior goes in an
 Entry points are grouped by **protocol**, and the runtime goes in the **class name**, in the framework and in the starter
 apps. The default entry keeps the bare name `App`, and a runtime entry is `<Runtime>App`:
 
-- **Framework** — `<Protocol>/Application/Entry/App`, and `<Protocol>/Application/Entry/<Runtime>/<Runtime>App` for a runtime
-  that needs its own server. What the entries share is in `Entry/Abstract/App` and `Entry/Abstract/WorkerApp`. Cli has only
+- **Framework** — `<Protocol>/Application/Entry/App`, and `<Protocol>/Application/Entry/<Runtime>/<Runtime>App` for a
+  runtime that needs its own server. What the entries share is in `Entry/Abstract/App` and `Entry/Abstract/WorkerApp`. Cli has only
   `Entry/App`.
 - **Starter app and `template`** — the runtime entry sits beside `App` in the protocol module, with no directory of its own:
-  `App\Http\App` and `App\Http\OpenSwooleApp`.
+  in PHP, `App\Http\App` and `App\Http\OpenSwooleApp`.
 
-**Never name a runtime entry `App` inside a runtime directory** (`App\Http\OpenSwoole\App`). Queue tells its entries apart by
-**who initiates a delivery**: the entry for a sent job is `PushApp`, and each processor that a runtime polls gets a
+**Never name a runtime entry `App` inside a runtime directory** (`App\Http\OpenSwoole\App`). Queue tells its entries
+apart by **who initiates a delivery**: the entry for a sent job is `PushApp`, and each processor that a runtime polls gets a
 `<Runtime>App` over the abstract `PullApp`.
 
 [`APPLICATION.md`](component/application/APPLICATION.md#entry-points) gives the reasons, and
 [what each entry holds](component/application/APPLICATION.md#each-entry-builds-its-own-protocols-application).
-`language/<name>/README.md` shows the names as each language writes them.
+Where a language needs its own spelling, `language/<name>/README.md` gives it.
 
 ### Structure taxonomy (enforced)
 
