@@ -73,14 +73,14 @@ in something both include rather than in a base one extends.
 
 ### Order
 
-| In                          | The order is                                                |
-| --------------------------- | ----------------------------------------------------------- |
-| the contract's operations   | register, resolve, inspect, then the registration set       |
-| within register             | the singleton, the service, the alias                       |
-| within resolve              | the one for each kind, then the any-kind one                |
-| within inspect              | `has`, the singleton, the service, the alias                |
-| within the registration set | `getData`, then `setFromData`                               |
-| the throwables              | the contract, the two bases, then the concrete ones by name |
+| In                          | The order is                                            |
+| --------------------------- | ------------------------------------------------------- |
+| the contract's operations   | register, resolve, inspect, then the registration set   |
+| within register             | the singleton, the service, the alias                   |
+| within resolve              | the one for each kind, then the any-kind one            |
+| within inspect              | `has`, the singleton, the service, the alias            |
+| within the registration set | `getData`, then `setFromData`                           |
+| the throwables              | the contract, the bases, then the concrete ones by name |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -88,9 +88,9 @@ in that order.
 
 ---
 
-## The three service types
+## The service types
 
-A registration is one of three kinds, and the kind decides the lifetime.
+A registration is one of these kinds, and the kind decides the lifetime.
 
 | Kind      | Lifetime                                    | Registered with                 |
 | --------- | ------------------------------------------- | ------------------------------- |
@@ -237,7 +237,7 @@ The container tracks this through a second canonical surface, separate from the
 operations above because it is about providers rather than about resolving an id:
 `register` records a provider's publishers, `isDeferred` answers whether an id is
 registered and not yet published, `isPublished` answers whether its callback has
-run, and `publish` runs it. Every port declares these four.
+run, and `publish` runs it. Every port declares each of these operations.
 
 **A binding made outside a provider is invisible to the build tool.** The tool
 reads the provider tree, so a direct registration cannot reach the generated
@@ -271,7 +271,7 @@ the child registers reaches the parent.
 The target of that alias is the first id in the alias chain that the parent can
 answer, or the last id when the parent can answer none. The parent can answer an
 id when it holds a singleton binding, an instance, a service, or a publisher it
-has not run for that id. The child resolves that target itself in two cases:
+has not run for that id. The child resolves that target itself only in these cases:
 
 - The parent has a singleton binding for the target and has not built it, and
   the child also has a singleton binding for the target.
@@ -288,7 +288,7 @@ The kind of child decides when the child has such a binding or publisher:
 - A native variant, which shares the maps of the parent, always has the binding
   or the publisher that the parent has.
 
-The two cases keep one unit of work from building the target two times, one time
+These cases keep one unit of work from building the target two times, one time
 in the parent and one time in the child. Every other target resolves in the
 parent. When the child shadows such a target with its own instance or binding,
 the alias and the target give different objects in the child.
