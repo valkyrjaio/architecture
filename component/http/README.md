@@ -946,6 +946,15 @@ class Config implements ConfigContract, HttpConfigContract {
 }
 ```
 
+Warning: list the cache after each `RequestReceived` middleware that changes the
+request, such as one that reads the host from a proxy or picks a language. The
+cache sees only what the earlier middleware did. In the wrong order it stores
+nothing, or it serves one language to everybody:
+
+```text
+requestReceivedMiddleware = [TrustedProxyMiddleware, CacheResponseMiddleware]
+```
+
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
 
@@ -1014,8 +1023,8 @@ These conditions hold for each override:
 
 - **The write half stores only the response to a request that the read half
   passed on.** The read half adds the key to the attributes of the request, and
-  the write half stores under that key. A replay, and a response of another
-  `RequestReceived` middleware, are therefore never stored.
+  the write half stores when its own request still has that key. A replay, and a
+  response of another `RequestReceived` middleware, are therefore never stored.
 - **With debug mode on, the read half never serves.** The write half still
   writes, so the cache fills once per key and never hits.
 - **An existing entry is never rewritten.** The write half skips a key that

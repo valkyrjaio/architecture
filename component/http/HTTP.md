@@ -304,11 +304,20 @@ that an application overrides:
   header. An application that stores one adds the header to the key.
 
 **The write half stores only the response to a request that the read half passed
-on.** For a cacheable request, the read half adds the key to the attributes of
-the request. The write half stores under that key, and it stores nothing for a
-request without one. A response of the first stage, a replay included, comes
-before the dispatch, so the write half then receives the request that arrived,
-which holds no key. No override changes this rule.
+on.** When the read half does not serve a cacheable request, it adds the key to
+the attributes of the request, as `valkyrja.http.responseCacheKey`, and it keeps
+every other attribute. It does so in debug mode too. The write half makes the key
+of the request that it receives, and it stores the response only when the
+attribute holds the same key. No override changes this rule.
+
+- A response of the first stage, a replay included, comes before the dispatch.
+  The write half then receives the request that arrived, which holds no key.
+- A `RequestReceived` middleware listed after the cache can change the host or
+  the path. The two keys then differ, and the cache stores nothing.
+
+**The cache comes after each `RequestReceived` middleware that changes the
+request.** The key cannot show every change. A later middleware that picks a
+language, for example, puts it in an attribute, and the key holds no attribute.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
