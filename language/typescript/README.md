@@ -22,8 +22,6 @@
 - **Result pattern** available as additive opt-in (`tryMake<T>` style) — not
   required
 - Types erased at runtime — no `instanceof` checks on type-erased generics
-- `getControllerClasses()` and `getListenerClasses()` **absent** — no reliable
-  annotations
 
 ---
 
@@ -194,7 +192,7 @@ void {
 
 ```typescript
 export interface HttpRouteProviderContract {
-    // getControllerClasses() intentionally absent — no reliable annotations in TypeScript
+    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
     getRoutes(): RouteContract[]
 }
 ```
@@ -203,7 +201,7 @@ export interface HttpRouteProviderContract {
 
 ```typescript
 export interface ListenerProviderContract {
-    // getListenerClasses() intentionally absent — no reliable annotations in TypeScript
+    getListenerClasses(): Array<new (...args: unknown[]) => unknown>
     getListeners(): ListenerContract[]
 }
 ```
@@ -352,20 +350,3 @@ tsc compiles with generated files
 - Cache required for production cold start optimization
 - `sindri` generates cache data files pre-`tsc`
 - Single compile pass — no two-pass needed
-
----
-
-## Priority Order
-
-1. Container component
-2. String constants per component
-3. Throwable hierarchy — abstract classes, all extend Error, three branches
-4. Result pattern as additive opt-in
-5. Closure-based bindings
-6. Provider contracts — ComponentProvider, ServiceProvider, RouteProvider,
-   ListenerProvider
-7. The handler on the route contract — getHandler / withHandler
-8. Route and listener data classes
-9. `@valkyrjaio/sindri` npm package — TypeScript compiler API implementation
-10. AppContainerData, AppHttpRoutingData, AppCliRoutingData, AppEventData
-    generation

@@ -165,12 +165,6 @@ re-run against a version that already published returns
 the authorization state is. Read that error as "this version exists", and never
 as "the identity is now authorized".
 
-This was measured on `ci-eslint-ts`. The v26.0.0 publish failed with `E404`, a
-person published the tag by hand, and the re-run then returned the duplicate
-version error. That reads as authorization, and it is not: v26.1.0 failed with
-`E404` again, from the same workflow and the same identity, against a package
-that by then existed.
-
 Note that provenance is not the signal either. npm signs the provenance statement
 and writes it to the transparency log **before** the registry rejects the publish,
 so a failed run still reports a signed statement.
@@ -190,15 +184,13 @@ so a failed run still reports a signed statement.
   cache data classes. Dev-only; the framework has zero AST/build deps.
 - **Discriminate contracts with reusable type guards, not inline `in` checks.**
   TS has no `instanceof` for interface contracts, so runtime discrimination
-  (request vs response vs route, etc.) is structural. Put the check in one place —
-  a `Contract.instanceOf(value)` (or `isX(value): value is X`) guard co-located
-  with the contract — and reuse it, instead of scattering ad-hoc `'prop' in x`
-  checks across dispatchers. One canonical guard per contract keeps the
-  discriminating property in a single spot, so a shape change updates one guard
-  rather than N call sites, and a wrong property can't silently misclassify at one
-  site (e.g. `RequestHandler.dispatchRouter` once used `'getPath' in x` to detect a
-  response, but requests have no `getPath`, so every request was treated as a
-  response).
+  (request vs response vs route, etc.) is structural. Put the check in one place
+  — a `Contract.instanceOf(value)` (or `isX(value): value is X`) guard
+  co-located with the contract — and reuse it, instead of scattering ad-hoc
+  `'prop' in x` checks across dispatchers. One canonical guard per contract
+  keeps the discriminating property in a single spot, so a shape change updates
+  one guard rather than N call sites, and a wrong property can't silently
+  misclassify at one site.
 
 - **Never name a class in a decorator argument — thunk it.** A decorator argument
   is evaluated at class-definition time, so `[Provider, 'method']` dereferences a
@@ -208,20 +200,15 @@ so a failed run still reports a signed statement.
   binding without reading it. Full rationale, rejected alternatives, and the
   Python implications: [`DECORATORS.md`](DECORATORS.md).
 
-- **Dynamic route regexes are stored as native anchored patterns.** TypeScript
-  sets `Regex.START` / `Regex.END` to `^` / `$`, not the PHP port's
-  PCRE-delimited `/^` / `$/`. `Matcher` compiles the stored regex with
-  `new RegExp(regex)`, and a `RegExp` built from a string takes no delimiters — it
-  would match the leading and trailing `/` as literal characters, so a
-  delimiter-framed regex never matches. Java made the same move for
-  `java.util.regex.Pattern`; PHP keeps its delimiters. Unlike Java, TypeScript
-  needs only **one** test guard for this: `sindri` computes a dynamic route's
-  regex inside `AstHttpDataFileGenerator` by calling the framework `Processor`, so
-  the generator's golden snapshot already sits on the production path and pins the
-  framework's exact output. (Java precomputes it a layer above the generator and
-  therefore carries a second, end-to-end guard — see
-  [`java/AGENTS.md`](../java/AGENTS.md). That asymmetry is deliberate; do not
-  collapse it into parity.)
+- **Dynamic route regexes are stored as native anchored patterns.** Set
+  `Regex.START` / `Regex.END` to `^` / `$`, with no PCRE delimiters. `Matcher`
+  compiles the stored regex with `new RegExp(regex)`, and a `RegExp` built from
+  a string takes no delimiters — it would match the leading and trailing `/` as
+  literal characters, so a delimiter-framed regex never matches. One test guard
+  covers this: `sindri` computes a dynamic route's regex inside
+  `AstHttpDataFileGenerator` by calling the framework `Processor`, so the
+  generator's golden snapshot already sits on the production path and pins the
+  framework's exact output.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`DECORATORS.md`](DECORATORS.md).

@@ -61,13 +61,11 @@ TypeScript has full generic type support for all return types:
 | `getEventProviders()`     | `ListenerProviderContract[]`                     | Provider instances returned directly                  |
 | `getCliProviders()`       | `CliRouteProviderContract[]`                     | Provider instances returned directly                  |
 | `getHttpProviders()`      | `HttpRouteProviderContract[]`                    | Provider instances returned directly                  |
+| `getControllerClasses()`  | `Array<new (...args: unknown[]) => unknown>`     | Controller classes to scan for routing decorators     |
+| `getListenerClasses()`    | `Array<new (...args: unknown[]) => unknown>`     | Listener classes to scan for listener decorators      |
 | `getRoutes()`             | `RouteContract[]`                                | Concrete route data objects — fully typed             |
 | `getListeners()`          | `ListenerContract[]`                             | Concrete listener data objects — fully typed          |
 | `publishers()`            | `Record<string, (c: ContainerContract) => void>` | Maps binding key string to publisher method reference |
-
-`getControllerClasses()` and `getListenerClasses()` are **not present** in the TypeScript contracts. TypeScript has no
-reliable decorator/annotation support, so annotated class scanning is not possible. Including these methods would imply
-capability that does not exist. Go has the same omission for the same reason.
 
 `getRoutes()` and `getListeners()` are fully typed as `RouteContract[]` and `ListenerContract[]` — the TypeScript
 compiler validates that all returned objects implement the correct contract at compile time.
@@ -258,6 +256,12 @@ import type {RouteContract} from '@valkyrja/http/routing/data/contract'
  */
 export interface HttpRouteProviderContract {
     /**
+     * Get the controller classes to scan for routing decorators.
+     * Must return a simple array literal — no conditional logic permitted.
+     */
+    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
+
+    /**
      * Get a list of explicit HTTP route definitions.
      * Fully typed as RouteContract[] — compiler validates all returned objects.
      * Routes are complete data structures — they carry HTTP method, path pattern,
@@ -265,10 +269,6 @@ export interface HttpRouteProviderContract {
      * They cannot be expressed as a publisher-style map without losing
      * the metadata the router needs to build its dispatcher index.
      * Must return a simple array literal — no conditional logic permitted.
-     *
-     * Note: getControllerClasses() is intentionally absent. TypeScript has no
-     * reliable decorator/annotation support so annotated class scanning is not
-     * possible. Including the method would imply capability that does not exist.
      */
     getRoutes(): RouteContract[]
 }
@@ -287,6 +287,10 @@ import type {UserController} from '../controllers/UserController'
 import type {OrderController} from '../controllers/OrderController'
 
 export class UserHttpRouteProvider implements HttpRouteProviderContract {
+
+    getControllerClasses(): Array<new (...args: unknown[]) => unknown> {
+        return []
+    }
 
     /**
      * Handler is a method reference on this same class.
@@ -328,6 +332,12 @@ import type {RouteContract} from '@valkyrja/cli/routing/data/contract'
  */
 export interface CliRouteProviderContract {
     /**
+     * Get the command controller classes to scan for routing decorators.
+     * Must return a simple array literal — no conditional logic permitted.
+     */
+    getControllerClasses(): Array<new (...args: unknown[]) => unknown>
+
+    /**
      * Get a list of explicit CLI route definitions.
      * Must return a simple array literal — no conditional logic permitted.
      */
@@ -348,16 +358,18 @@ import type {ListenerContract} from '@valkyrja/event/data/contract'
  */
 export interface ListenerProviderContract {
     /**
+     * Get the listener classes to scan for listener decorators.
+     * Must return a simple array literal — no conditional logic permitted.
+     */
+    getListenerClasses(): Array<new (...args: unknown[]) => unknown>
+
+    /**
      * Get a list of explicit listener definitions.
      * Fully typed as ListenerContract[] — compiler validates all returned objects.
      * Listeners carry event type, priority, and handler together.
      * Cannot be expressed as a key/body map without losing
      * the metadata the event dispatcher requires.
      * Must return a simple array literal — no conditional logic permitted.
-     *
-     * Note: getListenerClasses() is intentionally absent. TypeScript has no
-     * reliable decorator/annotation support so annotated class scanning is not
-     * possible. Including the method would imply capability that does not exist.
      */
     getListeners(): ListenerContract[]
 }
@@ -434,17 +446,3 @@ requires.
 
 Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.
-
-## Note on TypeScript Decorators and Missing Methods
-
-TypeScript decorators are currently at stage 3 of the TC39 proposal process and are considered experimental. Valkyrja's
-TypeScript port does not rely on decorators for any core functionality to avoid coupling to an unstable language
-feature.
-
-As a direct consequence, `getControllerClasses()` and `getListenerClasses()` are intentionally absent from all
-TypeScript provider contracts. Including them would imply that annotated class scanning works in TypeScript, which it
-does not. A method that always returns an empty array or is never called adds noise and invites confusion.
-
-If decorators stabilize and become part of the TypeScript standard, `getControllerClasses()` and `getListenerClasses()`
-can be added to the contracts at that point as a non-breaking addition. Until then, TypeScript providers define routes
-and listeners exclusively via `getRoutes()` and `getListeners()`.
