@@ -173,21 +173,20 @@ Every port shares the same architectural identity:
 **Key characteristics:**
 
 - Compiled via `tsc` but type information is erased at runtime
-- Routing decorators are supported, alongside explicit registration
+- Route and listener decorators are supported, alongside explicit registration
 - `Function.prototype.toString()` unreliable after any build step
 - TypeScript compiler API provides full AST and type information pre-compile
 - Node.js worker model — single bootstrap, routes in memory
 
 **Language-specific notes:**
 
-- Single root: `Error` — all three exception branches (Throwable, RuntimeException, InvalidArgumentException) extend
-  `Error`
+- Single root: `Error`. The root contract extends `Error`, and so does each of the two bases
 - `abstract class` prevents instantiation at compile time — same guarantee as other ports, different mechanism
 - No typed throws on function signatures — hierarchy is enforced structurally, not by the compiler
 - Result pattern available as additive opt-in layer (`tryMake<T>` style) — not required
 - String constants required for container bindings — no `.class` / `::class` equivalent
 - TypeScript compiler API used by build tool for pre-compile AST extraction and cache data file generation
-- Both explicit route registration and decorator scanning, through `getControllerClasses()`
+- Both explicit registration and decorator scanning, through `getControllerClasses()` and `getListenerClasses()`
 
 **Worker mode:** Node.js stays running, single bootstrap, routes in memory permanently
 

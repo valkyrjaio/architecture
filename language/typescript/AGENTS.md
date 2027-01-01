@@ -21,7 +21,8 @@ reference; build from those.
   enums `Enum/*.ts`.
 - Every file starts with the license header. `tsconfig` is **strict** (target
   ES2023, NodeNext) with `noUncheckedIndexedAccess`, `noImplicitOverride`,
-  `exactOptionalPropertyTypes`.
+  `exactOptionalPropertyTypes`. `lib` names `ESNext.Decorators`, which the
+  decorators need. `experimentalDecorators` stays off.
 - **Style:** contracts are `interface` (never `type` aliases); shared behavior in
   an `abstract class` implementing the contract; concrete classes extend it.
   Overridable steps follow
@@ -32,10 +33,18 @@ reference; build from those.
 
 ### Exceptions
 
-Three abstract branches, all extending native `Error`:
-`ValkyrjaThrowable` / `ValkyrjaRuntimeException` / `ValkyrjaInvalidArgumentException`
-→ abstract `Component*` → concrete `Component<Specific>Exception`, which sets
-`this.name` in its constructor. Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+The root is the contract `ThrowableContract`, an `interface` that extends the native
+`Error`. The abstract bases implement the root, and each base extends `Error`:
+`ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`. The abstract
+`Component*` categoricals extend the bases. A concrete
+`Component<Specific>Exception` extends a categorical, and sets `this.name` in its
+constructor. Each component also has its own contract, `<Component>Throwable`, which
+extends the root.
+
+`instanceof` cannot test for an interface, so a caller tests for the root with the
+guard `ThrowableContract.instanceOf(error)`. The code shapes are in
+[`README.md`](README.md#1-throwables), and the naming rules are in
+[`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
 
@@ -43,8 +52,9 @@ Three abstract branches, all extending native `Error`:
 
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies, with
 **PascalCase directory** segments mirroring PHP: `Contract/`, `Provider/`,
-`Factory/`, `Constant/`, `Exception/`, `Throwable/`, `Abstract/`, `Enum/`,
-`Type/`, `Model/`, `Entity/`, `Security/`.
+`Factory/`, `Constant/`, `Attribute/`, `Exception/`, `Throwable/`, `Abstract/`,
+`Enum/`, `Type/`, `Model/`, `Entity/`, `Security/`. `Attribute/` holds the
+decorators.
 
 TypeScript nuances:
 
@@ -87,15 +97,21 @@ Each tool runs from its own `.github/ci/<tool>/`; the root `package.json` expose
 script shortcuts (`cd .github/ci/<tool> && npm run …`). Check `package.json` for
 exact names.
 
-| Role                     | Tool                                       | Command(s)                            |
-| ------------------------ | ------------------------------------------ | ------------------------------------- |
-| Type checking            | `tsc --noEmit`                             | `npm run typescript` / `build`        |
-| Static analysis          | ESLint + typescript-eslint                 | `npm run eslint` / `eslint-check`     |
-| Architecture enforcement | typescript-eslint rules                    | `npm run eslint` / `eslint-check`     |
-| Security analysis        | Semgrep                                    | (as configured)                       |
-| Formatting               | Prettier (Biome is the arch-preferred alt) | `npm run prettier` / `prettier-check` |
-| Dead code                | Knip                                       | (as configured)                       |
-| Testing                  | Vitest                                     | `npm run vitest` / `vitest-coverage`  |
+| Role                          | Tool                                          | Command(s)                            |
+| ----------------------------- | --------------------------------------------- | ------------------------------------- |
+| Type checking                 | `tsc --noEmit`                                | `npm run typescript`                  |
+| Static analysis               | ESLint + typescript-eslint                    | `npm run eslint` / `eslint-check`     |
+| Architecture enforcement      | typescript-eslint rules                       | `npm run eslint` / `eslint-check`     |
+| Limits on a method            | ESLint `max-lines-per-function`, `complexity` | `npm run eslint` / `eslint-check`     |
+| Security analysis             | Semgrep                                       | (as configured)                       |
+| Formatting                    | Prettier, and not Biome                       | `npm run prettier` / `prettier-check` |
+| Dead code                     | Knip                                          | (as configured)                       |
+| Testing                       | Vitest                                        | `npm run vitest` / `vitest-coverage`  |
+| Generated cache (application) | `sindri` + Vitest                             | `npm run sindri` / `sindri-vitest`    |
+| Mutation testing              | StrykerJS                                     | on a schedule, outside the gate       |
+
+`npm run build` is not a type check. In `sindri`, the command writes the bundle of
+the tool. In a `ci-*` package, the command writes the compiled output.
 
 Prettier config: 4-space indent, single quotes, `printWidth: 120`, trailing
 commas `all`.
@@ -136,22 +152,28 @@ Then publish the tag by hand:
 
 1. Check the tag out on its own, so the publish carries the released commit and
    not a branch that has moved.
-2. Install the TypeScript CI dependencies **first**. `prepublishOnly` runs
-   `npm run build`, and `tsconfig.json` resolves `@types/node` through
-   `typeRoots`, which points into `.github/ci/typescript/node_modules`. Without
-   that install, `tsc` stops with error `TS2688`, and it reports that it cannot
-   find the type definition file for `node`.
+2. Install the dependencies **first**, in the root and in
+   `.github/ci/typescript`. The step that needs them differs by package:
+   - **A `ci-*` package** compiles with `tsc` in `prepublishOnly`. `tsconfig.json`
+     resolves `@types/node` through `typeRoots`, which points into
+     `.github/ci/typescript/node_modules`. Without that install, `tsc` stops with
+     error `TS2688`, because the type definition file for `node` is missing.
+   - **`sindri`** bundles with esbuild in `prepublishOnly`, and esbuild is a root
+     dependency.
+   - **The framework** ships its source, so it has no `prepublishOnly`.
 3. Publish. npm asks for a one-time password and opens a browser.
 
 ```bash
 git worktree add .worktrees/publish --detach v26.1.0
 cd .worktrees/publish
+npm ci
 (cd .github/ci/typescript && npm ci)
-npm publish --access public
+npm publish --access public --provenance=false
 ```
 
 Note that a version published this way carries **no provenance**. `--provenance`
-needs the OIDC token that only CI holds.
+needs the OIDC token that only CI holds. The command turns provenance off, because
+`publishConfig` in `package.json` can turn provenance on.
 
 Configure the trusted publisher on npmjs, and name this repository, to stop the
 failure recurring. Until a person does that, every release repeats the manual
@@ -164,12 +186,6 @@ re-run against a version that already published returns
 `You cannot publish over the previously published versions: <version>` whatever
 the authorization state is. Read that error as "this version exists", and never
 as "the identity is now authorized".
-
-This was measured on `ci-eslint-ts`. The v26.0.0 publish failed with `E404`, a
-person published the tag by hand, and the re-run then returned the duplicate
-version error. That reads as authorization, and it is not: v26.1.0 failed with
-`E404` again, from the same workflow and the same identity, against a package
-that by then existed.
 
 Note that provenance is not the signal either. npm signs the provenance statement
 and writes it to the transparency log **before** the registry rejects the publish,
@@ -190,38 +206,56 @@ so a failed run still reports a signed statement.
   cache data classes. Dev-only; the framework has zero AST/build deps.
 - **Discriminate contracts with reusable type guards, not inline `in` checks.**
   TS has no `instanceof` for interface contracts, so runtime discrimination
-  (request vs response vs route, etc.) is structural. Put the check in one place —
-  a `Contract.instanceOf(value)` (or `isX(value): value is X`) guard co-located
-  with the contract — and reuse it, instead of scattering ad-hoc `'prop' in x`
-  checks across dispatchers. One canonical guard per contract keeps the
-  discriminating property in a single spot, so a shape change updates one guard
-  rather than N call sites, and a wrong property can't silently misclassify at one
-  site (e.g. `RequestHandler.dispatchRouter` once used `'getPath' in x` to detect a
-  response, but requests have no `getPath`, so every request was treated as a
-  response).
+  (request vs response vs route, etc.) is structural. Put the check in one guard
+  beside the contract: `Contract.instanceOf(value)`, or `isX(value): value is X`.
+  Reuse the guard, and do not scatter `'prop' in x` checks across the dispatchers.
+  One guard for each contract keeps the property in one place. A change of shape then
+  updates one guard, and no call site can test a wrong property.
+
+  Warning: the compiler accepts `in` with a property that neither contract has. A
+  request has no `getPath`, so a check for `getPath` puts every request on the
+  other branch. Check a property that exactly one of the two contracts declares:
+
+  ```ts
+  // Wrong: neither a request nor a response has getPath.
+  if (!('getPath' in value)) return value as ResponseContract;
+  ```
+
+  ```ts
+  // Right: the guard beside the contract checks what only a response has.
+  if (ResponseContract.instanceOf(value)) return value;
+  ```
 
 - **Never name a class in a decorator argument — thunk it.** A decorator argument
   is evaluated at class-definition time, so `[Provider, 'method']` dereferences a
   binding that may still be initializing (circular imports, or a class naming
   itself) and throws `ReferenceError: Cannot access 'X' before initialization`.
-  Always write `[() => Provider, 'method']`; creating a closure captures the
-  binding without reading it. Full rationale, rejected alternatives, and the
+  Always write `[() => Provider, 'method']` for a handler, and `() => Middleware`
+  for a middleware. A closure captures the binding without reading the binding.
+  Full rationale, rejected alternatives, and the
   Python implications: [`DECORATORS.md`](DECORATORS.md).
 
-- **Dynamic route regexes are stored as native anchored patterns.** TypeScript
-  sets `Regex.START` / `Regex.END` to `^` / `$`, not the PHP port's
-  PCRE-delimited `/^` / `$/`. `Matcher` compiles the stored regex with
-  `new RegExp(regex)`, and a `RegExp` built from a string takes no delimiters — it
-  would match the leading and trailing `/` as literal characters, so a
-  delimiter-framed regex never matches. Java made the same move for
-  `java.util.regex.Pattern`; PHP keeps its delimiters. Unlike Java, TypeScript
-  needs only **one** test guard for this: `sindri` computes a dynamic route's
-  regex inside `AstHttpDataFileGenerator` by calling the framework `Processor`, so
-  the generator's golden snapshot already sits on the production path and pins the
-  framework's exact output. (Java precomputes it a layer above the generator and
-  therefore carries a second, end-to-end guard — see
-  [`java/AGENTS.md`](../java/AGENTS.md). That asymmetry is deliberate; do not
-  collapse it into parity.)
+- **A decorator that builds a route or a listener takes one options object.**
+  Each key is the name of a field of that route or listener. An absent optional
+  key leaves the field to its convenience decorator, or to the default of the
+  route. For example, a route with no request method answers HEAD and GET. A
+  decorator that declares one field takes that value alone:
+
+  ```ts
+  @Route({ path: '/version', name: 'version', requestMethods: [RequestMethod.GET] })
+  @Handler([() => HttpRouteProvider, 'versionHandler'])
+  ```
+
+- **Dynamic route regexes are stored as native anchored patterns.** Set
+  `Regex.START` / `Regex.END` to `^` / `$`, with no PCRE delimiters. `Matcher`
+  compiles the stored regex with `new RegExp(regex)`. A `RegExp` from a string takes no
+  delimiters. The expression reads a leading or trailing `/` as a literal character, so
+  a regex with delimiters never matches. One test guard covers this. `sindri` computes
+  the regex of a dynamic route inside `AstHttpDataFileGenerator`, with the framework
+  `Processor`. The golden snapshot of the generator therefore sits on the production
+  path, and it pins the exact output of the framework. Do not add a second, end-to-end
+  guard to match a port that computes the regex in a layer above its generator. Such a
+  port needs the second guard, because its snapshot never sees the computation.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`DECORATORS.md`](DECORATORS.md).
