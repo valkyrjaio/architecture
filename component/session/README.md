@@ -106,22 +106,23 @@ bindings. A test that wants neither binds both to the null adapter.
 
 ## Reading and writing
 
-| Method         | Does                                          | Takes                | Returns         |
-| -------------- | --------------------------------------------- | -------------------- | --------------- |
-| `start`        | reads what was stored, and begins             | nothing              | nothing         |
-| `isActive`     | answers whether the session has started       | nothing              | a boolean       |
-| `getId`        | reads the session identifier                  | nothing              | the identifier  |
-| `setId`        | replaces the session identifier               | an identifier        | nothing         |
-| `regenerateId` | replaces the identifier with a new random one | nothing              | nothing         |
-| `getName`      | reads the session name                        | nothing              | the name        |
-| `setName`      | replaces the session name                     | a name               | nothing         |
-| `has`          | answers whether a key holds a value           | a key                | a boolean       |
-| `get`          | reads the value under a key                   | a key, and a default | the value       |
-| `set`          | writes one value                              | a key, and a value   | nothing         |
-| `remove`       | removes one key                               | a key                | whether it went |
-| `all`          | reads everything the session holds            | nothing              | the values      |
-| `clear`        | removes every value, and keeps the session    | nothing              | nothing         |
-| `destroy`      | ends the session, and discards it             | nothing              | nothing         |
+| Method           | Does                                           | Takes                | Returns         |
+| ---------------- | ---------------------------------------------- | -------------------- | --------------- |
+| `start`          | reads what was stored, and begins              | nothing              | nothing         |
+| `isActive`       | answers whether the session has started        | nothing              | a boolean       |
+| `getId`          | reads the session identifier                   | nothing              | the identifier  |
+| `setId`          | replaces the session identifier                | an identifier        | nothing         |
+| `generateId`     | makes a random identifier, and changes nothing | nothing              | the identifier  |
+| `setGeneratedId` | replaces the identifier with a random one      | nothing              | nothing         |
+| `getName`        | reads the session name                         | nothing              | the name        |
+| `setName`        | replaces the session name                      | a name               | nothing         |
+| `has`            | answers whether a key holds a value            | a key                | a boolean       |
+| `get`            | reads the value under a key                    | a key, and a default | the value       |
+| `set`            | writes one value                               | a key, and a value   | nothing         |
+| `remove`         | removes one key                                | a key                | whether it went |
+| `all`            | reads everything the session holds             | nothing              | the values      |
+| `clear`          | removes every value, and keeps the session     | nothing              | nothing         |
+| `destroy`        | ends the session, and discards it              | nothing              | nothing         |
 
 The default on `get` is optional. Pass one where a missing key has an answer,
 and check `has` first where a missing key is a branch of its own.
@@ -197,15 +198,23 @@ through [Auth](../auth/README.md) replaces the identifier by itself. Replace it 
 at any other change of the trust level:
 
 ```text
-session.regenerateId()
+session.setGeneratedId()
 ```
 
 The session makes the new identifier, so your application never has to. It keeps the
-values. The cache adapter also removes the entry under the old identifier.
+values. The cache adapter and the runtime adapter also remove the stored session under
+the old identifier. A cookie adapter keeps its identifier, because that is the name of the
+cookie.
+
+To make the identifiers in another way, override `generateId` in your own adapter.
 
 `setId` is for an identifier that you have already. When the cache adapter holds a session
 under that identifier, `setId` opens it, and its values replace the current ones.
 Otherwise the current values move to the identifier.
+
+Warning: never pass an identifier from a request to `setId` of the runtime adapter. The
+runtime reads the identifier of the visitor itself. With an identifier that an attacker
+chose, the attacker can open the session of the visitor.
 
 ### `clear` keeps the session, `destroy` ends it
 
@@ -215,7 +224,7 @@ stored entry. Another request that has the session open can store the entry agai
 sign-out destroys.
 
 A session keeps its identifier after `destroy`, and the visitor still holds it. Call
-`regenerateId` before you store a value in that session again.
+`setGeneratedId` before you store a value in that session again.
 
 ```text
 // A sign-out ends the session.
@@ -476,7 +485,7 @@ class MemcachedSession extends Session {
     setId(id) {
         previousKey = this.storeKey()
 
-        super.setId(id == "" ? randomIdentifier() : id)
+        super.setId(id == "" ? this.generateId() : id)
 
         // The store can hold a session under the new id. Open it, and never overwrite it.
         if (this.load()) {

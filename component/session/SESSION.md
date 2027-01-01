@@ -54,7 +54,8 @@ would write into two sessions, and one would lose.
 | `start`               | begins the session, reading whatever was stored |
 | `isActive`            | reports whether it has started                  |
 | `getId` / `setId`     | reads and replaces the session identifier       |
-| `regenerateId`        | replaces the identifier with a new random one   |
+| `generateId`          | makes a random identifier, and returns it       |
+| `setGeneratedId`      | replaces the identifier with a random one       |
 | `getName` / `setName` | reads and replaces the session's name           |
 | `has`                 | reports whether a key holds a value             |
 | `get`                 | reads one value                                 |
@@ -73,13 +74,12 @@ identifier the visitor holds stops naming anything.
 An adapter can keep the sessions of all visitors in one store, each under its id.
 The cache adapter does. Such an adapter must follow the rules below. They do not
 apply to a cookie adapter, whose id names the cookie, or to the adapter over the
-session of a runtime, because the runtime makes those ids.
+session of a runtime, because the runtime gives each visitor an id.
 
 - **The adapter must use the id that it gets.** The configured `sessionId` is such
   an id.
-- **It must make a random id when it gets none**, and an empty id counts as none.
-  The id must come from a source that nobody can predict, with at least 128 bits. A
-  visitor who guesses an id reads the session of somebody else.
+- **It must make a random id with `generateId` when it gets none**, and an empty id
+  counts as none.
 - **It must never fall back to a shared key**, because all visitors would then share
   one session.
 - **It must store no entry until the session holds a value.**
@@ -91,8 +91,8 @@ These operations change the stored entry:
 - **`setId` must open the session that the store holds under the new id.** The
   stored values replace the current ones, and the old entry stays. The stored
   session can belong to a visitor, so the current values must never overwrite it.
-- **`regenerateId` must make a random id, move the values to it and remove the old
-  entry.** The application never has to make an id.
+- **`setGeneratedId` must give the session an id from `generateId`, move the values
+  to it and remove the old entry.**
 - **`destroy` must remove the entry.** The session keeps its id.
 
 The adapter must take an optional lifetime. Without one, an entry stays until
@@ -102,6 +102,21 @@ Opening a session that holds values renews it, and so does each write.
 The application chooses how the id travels. A browser can carry the id in a cookie,
 but a command, a queue job and a gRPC call carry it another way. An application that
 carries the id reads it with `getId`.
+
+### A random id
+
+The framework makes each random id, so an application never has to.
+
+- **`generateId` must return an id from a source that nobody can predict, with at
+  least 128 bits.** A visitor who guesses an id reads the session of somebody else.
+  The operation only returns the id, and the session does not change.
+- **`setGeneratedId` must use `generateId`.** An application that overrides
+  `generateId` then changes every id that the framework makes.
+- **The adapter over the session of a runtime must move the values and remove the
+  earlier session too**, when `setGeneratedId` replaces its id.
+- **`setGeneratedId` must do nothing in a cookie adapter.** The id is the name of the
+  cookie and identifies no visitor, and the next request looks for the values under
+  that name.
 
 ### The forgery token
 
@@ -157,12 +172,12 @@ the dependency runs from this component to that one.
 
 ### Order
 
-| In                   | The order is                                        |
-| -------------------- | --------------------------------------------------- |
-| the adapters         | each integration, then the shared kinds, then null  |
-| the config contracts | the component's own, then one per adapter           |
-| the provider's map   | the configs, the component contract, the adapters   |
-| the throwables       | the contract, the two bases, then the concrete ones |
+| In                   | The order is                                       |
+| -------------------- | -------------------------------------------------- |
+| the adapters         | each integration, then the shared kinds, then null |
+| the config contracts | the component's own, then one per adapter          |
+| the provider's map   | the configs, the component contract, the adapters  |
+| the throwables       | the contract, the bases, then the concrete ones    |
 
 ---
 
@@ -187,7 +202,7 @@ cost paid on every request.
 
 ### Regenerate the identifier when the trust level changes
 
-A sign-in must call `regenerateId` by itself, so a token captured before it cannot be
+A sign-in must call `setGeneratedId` by itself, so a token captured before it cannot be
 used after. `setId` has another use: it opens the stored session of a visitor.
 
 ### Destroy on sign-out
