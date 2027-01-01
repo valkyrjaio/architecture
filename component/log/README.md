@@ -336,8 +336,9 @@ registered first, which [Adding an adapter](#adding-an-adapter) covers.
 | in-memory writer | a list of records that a test reads   |
 | null writer      | nowhere; every record is discarded    |
 
-Every port ships the last three. A port whose standard writer already writes files
-uses it as the file writer. A port adds a row for each further integration it ships.
+Every port ships the file writer, the in-memory writer and the null writer. A port
+whose standard writer already writes files uses it as the file writer. A port adds
+a row for each further integration it ships.
 
 Each writer that writes text writes the same text for the same record, in every
 language.
