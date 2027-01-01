@@ -102,8 +102,9 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
 These are **Layer-2** guides — the per-language deltas from the cross-language
 canon. Create the folder with:
 
-- **`README.md`** — port implementation notes: key language decisions, the
-  component port order, deployment models.
+- **`README.md`** — the implementation notes of the port: the key language decisions,
+  the throwables, the deployment models, and each place where the language needs its own
+  answer.
 - **`PROVIDER_CONTRACTS.md`** — the provider contract interfaces with real code
   examples (component/service/route/listener providers, handler markers, data
   classes).
@@ -116,9 +117,9 @@ canon. Create the folder with:
   the port adds something.
 - **`AGENTS.md`** — the Layer-2 agent guide. It holds a summary, and it names the
   document to read for each task. Follow the sibling structure exactly:
-  _Layout & naming_ → _Exceptions_ → _Structure taxonomy_ (a summary of
+  _Layout & naming_ → _Exceptions_ (a summary of `README.md`) → _Structure taxonomy_ (a summary of
   `CONVENTIONS.md`) → _Tests_ (a summary of `TESTING.md`) → _CI tools_
-  (a summary of `CI_TOOLS.md`) → _CI gate_ → _language-specific notes_.
+  (a summary of `CI_TOOLS.md`) → _CI gate_ → _language-specific notes_ (a summary of `README.md`).
 - **`PORT_PARITY.md`** — the baseline the port reaches, in `convention/`.
 
 Then **update the shared docs** so the language is discoverable:

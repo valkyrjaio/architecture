@@ -41,38 +41,11 @@ Kotlin idiom.
 
 ### Exceptions
 
-All exceptions are **unchecked** (Kotlin has no checked exceptions). The root is the
-interface `ThrowableContract`, and a component contract such as `ContainerThrowable`
-extends it. The bases are abstract, and each one implements the root:
+Every exception is **unchecked**. The root is the interface `ThrowableContract`, and each component has its own contract, such as
+`ContainerThrowable`. Every base and every `Component*` exception is abstract. Throw a concrete `Component<Specific>Exception`
+only.
 
-- `ValkyrjaRuntimeException : RuntimeException`
-- `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name, native
-  root)
-
-```kotlin
-abstract class ValkyrjaInvalidArgumentException(message: String? = null, cause: Throwable? = null) :
-    IllegalArgumentException(message, cause), ThrowableContract {
-    override fun getTraceCode(): String = ThrowableFactory.getTraceCode(this)
-}
-```
-
-The suffix is `*Exception`, as in Java, because both ports share their native roots.
-
-Then abstract `Component*` → concrete `Component<Specific>Exception`. Only a concrete
-exception is thrown. `Throwable` is a class in Kotlin, so the root cannot extend it, and
-a `catch` cannot name the root. Catch `RuntimeException`, and test for the root:
-
-```kotlin
-try {
-    notifier.send(message)
-} catch (exception: RuntimeException) {
-    if (exception !is ThrowableContract) {
-        throw exception // not a Valkyrja exception
-    }
-}
-```
-
-Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+A `catch` cannot name the root. [`README.md`](README.md#1-throwables) has the detail, and it shows how to catch the root.
 
 ### Method names
 
@@ -121,5 +94,5 @@ full gate: ktlint/Spotless → detekt → Konsist → Semgrep → JUnit + Kover 
 
 ---
 
-See also [`java/AGENTS.md`](../java/AGENTS.md),
+More: [`README.md`](README.md), [`java/AGENTS.md`](../java/AGENTS.md),
 [`java/PROVIDER_CONTRACTS.md`](../java/PROVIDER_CONTRACTS.md).

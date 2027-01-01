@@ -421,6 +421,17 @@ The port supports both, for routes and for listeners:
 reads the decorators only when the application boots without the cache. That is the
 case in debug mode, and when the application binds no generated data.
 
+**A decorator that builds a route or a listener takes one options object.** Each key is
+the name of a field of that route or listener. An absent optional key leaves the field to
+its convenience decorator, or to the default of the route. For example, a route with no
+request method answers HEAD and GET. A decorator that declares one field takes that value
+alone:
+
+```ts
+@Route({ path: '/version', name: 'version', requestMethods: [RequestMethod.GET] })
+@Handler([() => HttpRouteProvider, 'versionHandler'])
+```
+
 Explicit registration remains the portable form, because a port whose language
 has no decorator supports only that one. See
 [`DECORATORS.md`](DECORATORS.md) for the decorator rules, including why a
@@ -441,7 +452,10 @@ decorator argument never names a class directly.
   the `tsconfig.json` of the application, so a `paths` alias does not resolve
 - Needs the `.ts` source of each package that registers a provider, because a
   `.d.ts` file has no method body to read. So the framework ships `.ts` source and
-  no compiled `.js`. Consumers compile the framework together with their own app
+  no compiled `.js`. Consumers compile the framework together with their own app,
+  with a loader such as `tsx` or with their bundler. Compiled `.js` beside the source
+  would make two module graphs, so the runtime could load a different copy of a
+  class than the one that the generated cache names
 - Ships as an esbuild bundle, `dist/bin/sindri.cjs`
 
 ### Build tool flow
@@ -553,3 +567,30 @@ namespace ChannelContract {
     }
 }
 ```
+
+**Reuse the guard, and do not repeat an `in` check at each call site.** One guard keeps the member in one place, so a change of
+the contract updates one guard.
+
+Warning: the compiler accepts `in` with a member that neither contract has. A request has no `getPath`, so a check for
+`getPath` puts every request on the other branch. Check a member that exactly one of the two contracts declares:
+
+```ts
+// Wrong: neither a request nor a response has getPath.
+if (!('getPath' in value)) return value as ResponseContract;
+
+// Right: the guard beside the contract checks what only a response has.
+if (ResponseContract.instanceOf(value)) return value;
+```
+
+---
+
+## 10. Route Regexes
+
+**The regex of a dynamic route must be a native anchored pattern.** `Regex.START` and `Regex.END` are `^` and `$`, with no PCRE
+delimiters. The `Matcher` compiles the stored regex with `new RegExp(regex)`. A `RegExp` from a string takes no delimiters, and
+it reads a slash at the start or the end as a literal character. So a regex with delimiters never matches.
+
+**One test guard is enough.** `sindri` computes the regex inside `AstHttpDataFileGenerator`, with the `Processor` of the
+framework. So the golden snapshot of the generator is on the production path, and it pins the exact output of the framework.
+Do not add a second guard from end to end to match a port that computes the regex in a layer above its generator. Such a port
+needs the second guard, because its snapshot never sees the computation.

@@ -404,7 +404,8 @@ read is a named method reference, never a lambda body
 ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
 `sindri` finds the source of a framework provider in the `-sources.jar` on its
-classpath.
+classpath. The compiled jar holds no source. The framework itself never reads source, with
+or without the cache.
 
 ### Code generation as text
 
@@ -543,3 +544,55 @@ public interface RepositoryContract<T> {
     void save(T entity);
 }
 ```
+
+---
+
+## 10. Entries
+
+**The default HTTP entry is `io.valkyrja.http.application.entry.App`.** It serves HTTP on the `HttpServer` of the JDK, so it
+needs no extra dependency. It is therefore the default, and not one more runtime with a directory of its own.
+
+**A worker entry lives in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
+`io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry is a thin subclass
+of the `WorkerApp` of its protocol.
+
+### The SDK of a runtime is optional
+
+**Each SDK must be a `compileOnly` dependency**: `jetty-server`, `jetty-ee10-servlet`, `netty-codec-http`,
+`tomcat-embed-core`, `grpc-api`, and the gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the form that
+Gradle has for the `suggest` of Composer.
+
+- A `compileOnly` dependency is not transitive, and the published POM does not name it. So the framework brings no runtime
+  into an application.
+- An application adds the SDK of the runtime that it uses, as `implementation` in its own build.
+- Every CI build that compiles `src` must declare the same `compileOnly` dependencies.
+
+---
+
+## 11. Request Data
+
+The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name
+([`HTTP.md`](../../component/http/HTTP.md)). The parameter map of the servlet API also maps a name to all its values.
+
+- **Do not build a collection from that map**, because it merges the query and the form.
+- **Use a `LinkedHashMap`**, and never `Map.of`, `Map.copyOf` or a `HashMap`. The collection must keep the names in the order
+  each name first appears, and the `Map` contract promises no order.
+
+---
+
+## 12. Route Regexes
+
+**The regex of a dynamic route must be a native anchored pattern (`^…$`)**, with no PCRE delimiters (`/^…$/`).
+`java.util.regex.Pattern` takes no delimiters, so it reads the slashes as literal characters.
+
+`HttpRouteAttributeReader` computes that regex, in a layer **above** the generator. So a golden snapshot of the generator
+cannot reach the production path, and the port must have both of these guards:
+
+- The golden test gives the dynamic route a regex that the `Processor` of the framework computes.
+- `GenerateDataFromConfigCommandTest` pins the full escaped regex from end to end.
+
+Keep both guards, also when you line up the tests with those of another port. One guard is enough only where the generator
+computes the regex itself.
+
+Warning: an assertion on a fragment, such as `(?<id>…)` alone, replaces no guard. A dependency update can change the
+delimiters on both sides of the fragment, and that assertion still passes.
