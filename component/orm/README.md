@@ -623,9 +623,21 @@ post.title = "The first title"
 posts.update(post)
 ```
 
-Warning: an entity that has no property to write renders a write with nothing to
-set, and no store accepts that statement. After a read or a `create`, call
-`update` only when a property changed.
+An application can call `update` without a check for a change. On an entity that is not
+dated, an `update` with no property to write sends no statement and reports no failure:
+
+```text
+post = posts.find(1)
+
+// Sends nothing, because no property changed.
+posts.update(post)
+```
+
+An `update` of a dated entity always writes the modified date, also when nothing else
+changed.
+
+An `update` of an entity with no identifier fails, also when it has nothing to write. Use
+`create` for a new record.
 
 ## Wrapping a multi-record change in a transaction
 
