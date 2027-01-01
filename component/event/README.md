@@ -208,10 +208,10 @@ forms reach the same listeners.
 | `getData`     | returns the listeners as data |
 | `setFromData` | loads listeners from data     |
 
-The build tool reads the providers and the markers, writes the result as data,
-and a cached run loads it rather than collecting again. The collection and the
-collector are separate for this reason: a cached run loads the collection and
-runs no collector.
+The build tool reads the providers, and the markers in a port that reads them. It writes
+the result as data, and a cached run loads it rather than collecting again. In such a
+port, the collection and the collector are separate for this reason: a cached run loads
+the collection and runs no collector.
 
 ## Service registration
 

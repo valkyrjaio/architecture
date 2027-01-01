@@ -100,8 +100,8 @@ application declares its routes in a **route provider**, which implements
 | `getControllerClasses` | the classes a collector reads a marker from, in a port that reads markers |
 | `getRoutes`            | the routes the provider built itself as data                              |
 
-Every port declares `getRoutes`. In a port that reads markers, a provider returns both lists.
-Return an empty list for the way the provider does not use.
+Every port declares `getRoutes`. In a port that reads markers, a provider returns both
+lists, and an empty list for the way it does not use.
 
 ### On a controller method, with a marker
 
@@ -154,8 +154,9 @@ anything else.
 
 ### As data, in the provider
 
-A route is also a data object the provider constructs. Use this where the route
-has no controller class, or where another system generates the routes.
+Every port can declare a route as a data object that the provider constructs. In a port
+that reads markers, use this where the route has no controller class, or where another
+system generates the routes.
 
 ```text
 class UserRouteProvider implements HttpRouteProviderContract {
@@ -187,9 +188,8 @@ Pass an empty `regex`. The **processor** builds the full match pattern from the
 path and the parameters, so a declaration states the path and leaves the pattern
 to the framework.
 
-A `Route` and a `DynamicRoute` take the same arguments the marker takes:
-`requestMethods`, the per-route middleware lists, `requestStruct` and
-`responseStruct`.
+A `Route` and a `DynamicRoute` also take `requestMethods`, the per-route middleware
+lists, `requestStruct` and `responseStruct`.
 
 ### Listing the providers
 
@@ -904,8 +904,8 @@ Every stage is also scheduled on the route itself, except the global-only stages
 `RequestReceived`, which runs before a route exists, and `RouteNotMatched`, which
 runs when no route matched.
 
-A port with a marker for it names the class once, and the collector reads which
-stage contracts the class implements.
+In a port that reads markers, the middleware marker names the class once. The collector
+reads which stage contracts the class implements.
 
 ```text
 @Route(path: "/admin", name: "admin.dashboard")
@@ -915,8 +915,7 @@ stage contracts the class implements.
 dashboard() { }
 ```
 
-The stage-named arguments do the same with the stage spelled out, which is also
-what a route built as data uses.
+A route also takes one list for each stage, with the stage spelled out.
 
 ```text
 @Route(
@@ -1088,8 +1087,8 @@ The middleware that renders a view reaches the View component
 
 ## Refining a declared route
 
-A declaration is refined rather than repeated. **Which modifier reaches the
-whole class is part of the contract.**
+In a port that reads markers, a declaration is refined rather than repeated. **Which
+modifier reaches the whole class is part of the contract.**
 
 | Modifier   | Declared on                        | Applies to                                        |
 | ---------- | ---------------------------------- | ------------------------------------------------- |

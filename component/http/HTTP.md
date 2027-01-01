@@ -225,8 +225,8 @@ than the framework's to hide.
 
 ### Refine a declared route
 
-A declaration may be refined rather than repeated, and **which modifiers reach
-the whole class is part of the contract**:
+In a port that reads attributes, a declaration may be refined rather than repeated, and
+**which modifiers reach the whole class is part of the contract**:
 
 | Modifier   | Declared on                        | Applies to                                        |
 | ---------- | ---------------------------------- | ------------------------------------------------- |

@@ -428,9 +428,9 @@ static chargeCard(container, route) {
 }
 ```
 
-A route carries a list per stage, and the stage a class lands in follows from
-the contracts the class implements. `RouteNotMatched` takes no route-level
-middleware, because no route matched.
+A route carries a list per stage. In a port that reads markers, the middleware marker
+names no stage, and the stage follows from the contracts the class implements.
+`RouteNotMatched` takes no route-level middleware, because no route matched.
 
 ## Clients
 

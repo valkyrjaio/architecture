@@ -40,8 +40,8 @@ operations.
 A command states its name, its description, its handler, and the arguments and
 options it accepts.
 
-A **route provider** is where an application declares its commands. The
-provider declares them in these ways, and one provider can use both:
+A **route provider** is where an application declares its commands. Every port declares
+`getRoutes`. In a port that reads markers, a provider can also list classes to scan:
 
 | Method                 | Returns                                                                 |
 | ---------------------- | ----------------------------------------------------------------------- |
@@ -921,8 +921,8 @@ service provider, because the Cli entry binds the application and its config.
 | the routing data          | the collected commands, as data                                         |
 | route stage handlers      | the handlers of `RouteMatched`, `RouteNotMatched` and `RouteDispatched` |
 
-The collection and the collector are separate. A cached run loads the
-collection from data and runs no collector.
+In a port that reads markers, the collection and the collector are separate. A cached
+run loads the collection from data and runs no collector.
 
 ### Middleware
 

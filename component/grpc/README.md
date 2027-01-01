@@ -420,9 +420,9 @@ one through the container ([Container](../container/README.md) covers bindings).
 
 ### Middleware on one method
 
-Declare it on the method, and the router appends it to the stage handlers for
-that call alone. A method's route carries a list per stage, and the stage a class
-lands in follows from the contracts the class implements.
+Declare it on the route, and the router appends it to the stage handlers for that call
+alone. A route carries a list per stage. In a port that reads markers, the middleware
+marker names no stage, and the stage follows from the contracts the class implements.
 
 `RouteNotMatched` takes no method-level middleware, because no route matched. An
 unknown method answers `UNIMPLEMENTED`, and that stage is where an application

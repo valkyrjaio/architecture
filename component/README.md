@@ -37,9 +37,10 @@ A port copies the file and makes these changes:
 4. Repoints the contract link at the branch this port targets.
 5. Repoints each link between a component README and a subcomponent README at
    the way this port spells the subcomponent's directory.
-6. In a port that reads no markers, leaves out each section and each example that only
-   shows a marker. Such a port also leaves `getControllerClasses` and `getListenerClasses`
-   out of every other example.
+6. In a port that reads no markers, writes each example that declares with a marker as
+   the same declaration in a provider's list. Such a port leaves out a section or a
+   sentence that is only about markers. It also leaves `getControllerClasses` and
+   `getListenerClasses` out of every example.
 
 A port changes nothing else. The prose is the same in every port, so an edit to
 it belongs in the master rather than in one port's copy. A port that needs the
