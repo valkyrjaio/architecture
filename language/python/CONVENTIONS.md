@@ -29,6 +29,13 @@ the same way. Check that the built wheel resolves the namespace.
 A sub-package such as `valkyrja/container/` is a regular package with an `__init__.py`. `src/sindri/`
 and `src/app/` are regular packages too, because neither one is a part of the `valkyrja` namespace.
 
+### Unique provider names
+
+A provider has the same name in every port, and the name is unique in the framework. The generated cache of Python does
+not need that, because each function in it holds its own import. Another file does, because a second `import` of the same
+simple name replaces the first one, with no error.
+[`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
+
 ### Classes
 
 - **A contract is an `ABC` with `@abstractmethod`**, because Python has no `interface`. The name keeps

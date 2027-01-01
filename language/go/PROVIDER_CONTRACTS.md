@@ -55,8 +55,8 @@ less critical here than in other languages, but it is fully supported via `sindr
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns slices of sub-provider interface values. Build tool reads return values directly from
-AST — must be simple slice literals with no conditional logic.
+The aggregator of a component or of a subcomponent. Returns slices of sub-provider interface values. Build tool reads
+return values directly from AST — must be simple slice literals with no conditional logic.
 
 ```go
 // package: github.com/valkyrjaio/valkyrja-go/vN/application/provider/contract
@@ -165,7 +165,8 @@ build tool reads the map from AST, and does not read the body of a publisher. A 
 package-level function.
 
 The generated file has no receiver `p`. The build tool therefore writes a method reference on a new provider value, such as
-`(&provider.UserServiceProvider{}).PublishUserRepository`. The tool qualifies a package-level function with its package.
+`(&userProvider.UserServiceProvider{}).PublishUserRepository`, where `userProvider` is the import alias of
+the package. The tool qualifies a package-level function with its package.
 
 ```go
 // package: github.com/valkyrjaio/valkyrja-go/vN/container/provider/contract

@@ -27,6 +27,13 @@ Scaffold each new repository from it.
 | a data object        | `Data/*.ts`             |
 | an enum              | `Enum/*.ts`             |
 
+### Unique provider names
+
+The generated cache imports the providers of many components by their simple names at the top of one file. Two named
+imports of the same simple name do not compile there, and a tool that keeps one of them calls the wrong provider. So a
+provider has a name that is unique in the framework.
+[`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
+
 ### The compiler
 
 `tsconfig` is **strict**. Its target is ES2023, and its module setting is NodeNext. It also sets

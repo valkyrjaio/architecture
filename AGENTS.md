@@ -272,16 +272,18 @@ Detail: [`THROWABLES.md`](convention/THROWABLES.md).
 
 The same recursive shape, and the test stays framework-wide uniqueness, which a
 throwable's does not — the forcing function is the single generated data-cache
-file that references providers from many components at once, so identical names
-collide and break compilation.
+file that references providers from many components at once. Identical names
+collide where that file imports the classes by their simple names at the top.
+Every port uses the same unique names, also one whose generated file avoids the
+collision.
 
 Pattern: `ComponentName[SubComponent]TypeProvider`, where `Type` is one of
-`Component` (top-level aggregator), `Service` (container bindings), `HttpRoute`,
-`CliRoute`, `GrpcRoute`, `QueueRoute`, `Listener`. Examples:
-`HttpComponentProvider`, `HttpServiceProvider`, `HttpRoutingHttpRouteProvider`,
-`CliRouteProvider`. App-defined overrides
-prepend `App`/`User` (e.g. `AppHttpServiceProvider`), never bare
-`HttpServiceProvider` or `ServiceProvider`.
+`Component` (the aggregator of a component or of a subcomponent), `Service`
+(container bindings), `HttpRoute`, `CliRoute`, `GrpcRoute`, `QueueRoute`,
+`Listener`. Examples: `HttpServerComponentProvider`,
+`HttpServerServiceProvider`, `CliServerCliRouteProvider`. App-defined overrides
+prepend `App`/`User` (e.g. `AppHttpServerServiceProvider`), never bare
+`HttpServerServiceProvider` or `ServiceProvider`.
 
 ### Contracts
 

@@ -76,9 +76,10 @@ compiler validates that all returned objects implement the correct contract at c
 
 ## ComponentProviderContract
 
-Top-level aggregator. Returns arrays of sub-provider **instances** by category. Build tool reads return values directly
-from AST via TypeScript compiler API — must be simple array literals with no conditional logic. Each array element must
-be a `new X()` expression — Sindri reads `NewExpression.expression` to extract the provider class name.
+The aggregator of a component or of a subcomponent. Returns arrays of sub-provider **instances** by category. Build
+tool reads return values directly from AST via TypeScript compiler API — must be simple array literals with no
+conditional logic. Each array element must be a `new X()` expression — Sindri reads `NewExpression.expression` to
+extract the provider class name.
 
 ```typescript
 // @valkyrjaio/valkyrja/Application/Provider/Contract/ComponentProviderContract.ts

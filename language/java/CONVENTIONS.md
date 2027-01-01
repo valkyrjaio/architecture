@@ -27,6 +27,13 @@ Scaffold each new repository from it.
   NullAway enforces this.
 - **`@Override` marks each override.**
 
+### Unique provider names
+
+A provider has the same name in every port, and the name is unique in the framework. The generated cache of Java does not
+need that, because it writes the full name of each provider. A hand-written file does, because one file cannot import two
+classes with the same simple name.
+[`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
+
 ### Records
 
 The registration data of a component (`ContainerData`, `EventData`, `HttpRoutingData`) and the

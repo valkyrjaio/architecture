@@ -13,6 +13,8 @@ Scaffold each new repository from it.
 
 - **The package root is `io.valkyrja`**, which the port shares with Java, because both run on the JVM.
   A component is a lowercase package, exactly as in Java.
+- **A provider has the name that it has in Java**, because the two ports share their packages. The name
+  is unique in the framework ([`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function)).
 - **Every file starts with the license header.**
 
 | Kind                                  | Form in Kotlin                                         |
