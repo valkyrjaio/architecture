@@ -1,6 +1,15 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.2...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.3...26.x)
+
+## [v26.2.3](https://github.com/valkyrjaio/architecture/compare/v26.2.2...v26.2.3) - 2027-01-01
+
+* [Workflow] ci: Update .github workflow refs to v26.31.0 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/288
+* [Version] docs: State that version 26 is supported in PHP only by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/291
+* [Git] docs: Send new work to master, and only bug fixes to a version branch by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/287
+* [Port] docs: Keep the status of each port in one document by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/293
+* [Throwable] docs: Prefix a subcomponent throwable that reads as a component by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/254
+* [Orm] docs: State what a later update writes, and which identifier a create keeps by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/314
 
 ## [v26.2.2](https://github.com/valkyrjaio/architecture/compare/v26.2.1...v26.2.2) - 2026-12-31
 
