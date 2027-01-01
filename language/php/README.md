@@ -168,7 +168,8 @@ or method calls other than constructors.
 
 ### The typed handler signatures
 
-A route handler takes the container and the **route**; only a listener takes a map. See
+A route handler takes the container and the **route**; only a listener takes a map. The handler reads the route from its
+argument. Anything that runs later takes the route from the container, under `RouteContract`. See
 [`HANDLERS.md`](../../convention/HANDLERS.md).
 
 ```php
