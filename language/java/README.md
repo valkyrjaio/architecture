@@ -300,7 +300,10 @@ public record AppHttpRoutingData() implements HttpRoutingDataContract {
 
     @Override
     public Map<String, Map<String, String>> paths() {
-        return Map.of();
+        return Map.of(
+                "HEAD", Map.of("/", "home", "/about", "about"),
+                "GET", Map.of("/", "home", "/about", "about")
+        );
     }
 
     @Override
@@ -395,9 +398,10 @@ The command wins for these reasons:
   file for a type that the compilation holds already. The data classes sit in the source
   tree, and a service provider of the application constructs them.
 - **The config is the one argument** ([`SINDRI.md`](../../convention/SINDRI.md)). One
-  application has a config for each protocol, and a command generates the data of the
-  config that it gets. A compilation has no such argument, and it starts from
-  annotations.
+  application has a config for each protocol, and each config gives its own data
+  classes. A processor can take an option, such as `-Aconfig`, but one compilation has
+  one value for it. So each config needs a compilation of its own. A command runs once
+  for each config, and it compiles nothing.
 - **The command is a Valkyrja Cli application.** Its output and its exit codes follow the
   rules of every other Cli application.
 

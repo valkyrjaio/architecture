@@ -17,8 +17,8 @@ The Java provider contracts take this shape:
 ### Java Works Without Cache
 
 Provider methods return instances directly. The framework traverses the provider tree by direct method calls, with no
-string lookup and no registry. Only an annotated controller class needs reflection, because the collector reads its
-annotations. The HTTP application collects HTTP route providers only from the
+string lookup and no registry. Only an annotated controller or listener class needs reflection, because a collector
+reads its annotations. The HTTP application collects HTTP route providers only from the
 component providers that implement `io.valkyrja.http.application.provider.contract.ComponentProviderContract`:
 
 ```java
@@ -516,8 +516,8 @@ constructor call `new Route("/orders", "orders.index", UserHttpRouteProvider::in
 fields together. Decomposing a route into a key and a handler would lose the metadata that the router needs to match a
 path and to compile the route regexes.
 
-The same reasoning applies to listeners. They carry the event id and a name alongside the handler. The listener holds
-its own event id, so that key is not available until the listener is built.
+The same reasoning applies to listeners. They carry the event id and a name alongside the handler. A map from the event
+id to a handler has no place for the name, and it holds only one listener for each event.
 
 Container bindings by contrast are simple key→factory pairs. The binding key IS the complete identity. This is why
 `publishers()` works as a map but `getRoutes()` must return complete route objects.

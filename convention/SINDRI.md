@@ -137,7 +137,7 @@ Each language has its own facility, and the choice is the port's:
 | ---------------------- | -------------------------------------------- |
 | the standard library   | a syntax-tree module ships with the language |
 | the compiler's own API | the compiler exposes its tree                |
-| a parser library       | neither of the above exists                  |
+| a parser library       | a library parses the language                |
 
 **The tool needs the framework's own source available.** A language that
 distributes compiled artifacts has to obtain the sources explicitly, where a

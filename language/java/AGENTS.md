@@ -191,8 +191,8 @@ checking them.
   dependency. It is therefore the default, and not one more runtime with a directory
   of its own.
 - **Optional adapters.** Each runtime SDK is declared **`compileOnly`**: `jetty-server`,
-  `netty-codec-http`, `tomcat-embed-core`, and the gRPC transports
-  `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's
+  `jetty-ee10-servlet`, `netty-codec-http`, `tomcat-embed-core`, `grpc-api`, and the
+  gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's
   `suggest`. A `compileOnly` dependency is not transitive, and the published POM does
   not name it. So a consumer pulls only the runtime that it uses, and adds that SDK as
   `implementation` in its own build. Core builds, and a consumer can use it, with no
