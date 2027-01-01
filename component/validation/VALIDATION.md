@@ -83,6 +83,10 @@ failure rather than an answer.
 person filling a form wants every problem at once, not one per submission. That is
 the whole reason a validator exists rather than callers running rules themselves.
 
+**Every `isValid` call starts with no failures.** The answer and the messages
+describe that call only, so a failure of an earlier call never stays. A caller can
+give a validator new rules and run it again.
+
 The failures are keyed by subject, so one subject reports one message: a later
 failing rule for the same subject replaces the earlier one. A caller that needs
 every rule's complaint for one subject reads them as the rules run.

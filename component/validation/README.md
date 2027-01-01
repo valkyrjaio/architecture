@@ -240,9 +240,27 @@ if (! validator.isValid()) {
 You construct a validator where the values are, because it holds the rules for
 one unit of work. `setRules` replaces the set on a validator you already hold.
 
+Every `isValid` call starts with no failures, so a failure of an earlier call never
+stays:
+
+```text
+// The name is empty, so the answer is false, and the map holds one message.
+validator = new Validator({
+    "fullName": [new Required("", ErrorMessage.REQUIRED)],
+})
+validator.isValid()
+
+// The new name passes, so the answer is true, and the map is empty.
+validator.setRules({
+    "fullName": [new Required("Ada Lovelace", ErrorMessage.REQUIRED)],
+})
+validator.isValid()
+```
+
 Warning: `getErrorMessages`, `hasFirstErrorMessage` and `getFirstErrorMessage`
-report nothing until `isValid` runs. A caller that reads the map first finds it
-empty, and reads that as valid data. Run `isValid`, then read.
+report the last `isValid` call, and nothing before the first one. A caller that reads
+the map before the first call finds it empty, and reads that as valid data. Run
+`isValid` after each change of the rules, then read.
 
 Each entry in the map names its subject, then carries the failing rule's
 message. An entry under `fullName` reads as that subject, a colon, a space, and
