@@ -20,9 +20,11 @@ organized. This document says how the Go port writes and runs its tests.
 
 - **Every code branch has a test.** Go reports the coverage of statements, and not of branches.
   Read the code for a branch without a test, because no report names it.
-- **The gate must pass when no package has a statement**, as in the template, which holds constants only.
+- **The gate of the template must pass without a statement**, because the template holds constants only.
   `go tool cover` reports 0.0% there, so `make coverage` counts the functions before it compares the
   number.
+- **The gate of the framework must fail in that case**, because a profile without a function measured
+  nothing.
 - **The gate must leave the `fixtures` packages out of the coverage.** Go counts the coverage of a package
   from its own tests, so a double that every component uses still reports 0%.
 - **The framework must measure the harness of the test vectors in a second profile**, and that profile
