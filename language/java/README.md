@@ -347,4 +347,3 @@ source file via Trees API.
 - Generates the cache data classes
 - The annotation processor handles cache generation at compile time for
   application code
-- The framework must ship pre-generated cache files alongside compiled artifacts
