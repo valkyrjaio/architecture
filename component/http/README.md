@@ -949,45 +949,56 @@ class Config implements ConfigContract, HttpConfigContract {
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
 
-One entry answers every visitor, so the defaults keep an answer that can belong
-to one visitor out of the cache. Each rule is one protected method:
+One entry answers every visitor, so a response that belongs to one visitor must
+stay out of the cache. Each rule is one protected method:
 
 - **`getCacheKey`** — the method, the scheme, the host with its port, the path,
   and the query as the request sent it. `GET` and `HEAD` have an entry each.
 - **`isCacheableRequest`** — `GET` or `HEAD`, with no `Authorization` header and
-  no cookie. Another request goes to its handler, and its answer is not stored.
-- **`isCacheableResponse`** — a status below 400 that is not 206 or 304. An
-  answer with a `Set-Cookie` header or a `Vary` header is not stored, and
-  neither is one whose `Cache-Control` holds `no-store`, `no-cache` or
-  `private`.
+  no cookie. Another request goes to its handler, and its response is not
+  stored.
+- **`isCacheableResponse`** — a status below 400 that is not 206 or 304. A
+  response with a `Set-Cookie` header or a `Vary` header is not stored, and
+  neither is one whose `Cache-Control` holds the directive `no-store`,
+  `no-cache` or `private`.
 
 A request with a `Range` or an `If-None-Match` header gets the whole stored
-answer, which is a valid answer to both.
+response, which is a valid response to both.
+
+Warning: the defaults know a visitor only by the `Authorization` header and by a
+cookie. Override `isCacheableRequest` in an application that uses something
+else, such as an `X-Api-Key` header or the address of the client. Otherwise the
+response of one visitor goes to every other one.
 
 Warning: a site where every visitor has a cookie caches almost nothing, and so
-does a site that sends `Vary` with every answer. Override the rules there. Name
-the cookie that changes the page, and add each header that `Vary` names to the
-key:
+does a site that sends `Vary` with every response. Override the rules there.
+Name the cookie that changes the page, and add each header that `Vary` names to
+the key:
 
 ```text
 class AppCacheResponseMiddleware extends CacheResponseMiddleware {
 
     getCacheKey(request) {
+        // Each part of the key has a line of its own.
         return super.getCacheKey(request)
-            + request.getHeaders().getHeaderLine("Accept-Language")
+            + "\n" + request.getHeaders().getHeaderLine("Accept-Language")
     }
 
     isCacheableRequest(request) {
-        return request.getMethod() == GET
+        return request.getMethod() in [GET, HEAD]
             && !request.getHeaders().has("Authorization")
             && !request.getCookieParams().has("session")
     }
 
     isCacheableResponse(response) {
-        // The key holds Accept-Language, the one header that Vary names here.
-        headers = response.getHeaders().withoutHeader("Vary")
+        headers = response.getHeaders()
 
-        return super.isCacheableResponse(response.withHeaders(headers))
+        // The key holds Accept-Language and no other header.
+        if (headers.getHeaderLine("Vary") == "Accept-Language") {
+            response = response.withHeaders(headers.withoutHeader("Vary"))
+        }
+
+        return super.isCacheableResponse(response)
     }
 }
 ```
@@ -999,26 +1010,24 @@ Warning: each query has an entry of its own, and only a read removes an expired
 one. A caller who changes the query on each request fills the cache directory.
 Override `getCacheKey` to keep only the parameters that the application reads.
 
-List the cache after each `RequestReceived` middleware that changes a part of
-the key. The read half must see the request that the router gets, because the
-write half stores under that one.
-
 These conditions hold for each override:
 
+- **The write half stores only the response to a request that the read half
+  passed on.** The read half adds the key to the attributes of the request, and
+  the write half stores under that key. A replay, and a response of another
+  `RequestReceived` middleware, are therefore never stored.
 - **With debug mode on, the read half never serves.** The write half still
   writes, so the cache fills once per key and never hits.
 - **An existing entry is never rewritten.** The write half skips a key that
   already holds an entry.
 - **An entry expires, and the lifetime is fixed.** The read deletes an expired
   entry and lets the request run. No config property changes the lifetime.
-- **A replayed answer is never stored again.** The read half adds the `Age`
-  header, with the seconds since the answer was stored, and the write half
-  skips an answer that has one. A replay comes before the dispatch, so the
-  write half receives the request that arrived. Its key can belong to another
-  entry.
+- **A replay has the `Age` header**, with the seconds since the cache stored the
+  response.
 
-`NoCacheResponseMiddleware` tells the **client** not to store an answer. It sets
-`Cache-Control` to `no-store`, so this cache does not store the answer either:
+`NoCacheResponseMiddleware` tells the **client** not to store a response. It sets
+a `Cache-Control` that holds `no-store`, so this cache does not store the
+response either:
 
 ```text
 @Route(

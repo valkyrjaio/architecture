@@ -274,36 +274,44 @@ stage-1 side reads the cache and short-circuits, and the stage-7 side writes it.
 Registering only one half silently does nothing useful — the read with no write
 never hits, and the write with no read never serves.
 
-One entry answers every visitor, so the defaults keep an answer that can belong
-to one visitor out of the cache. Three rules decide, and each rule is one
-protected method that an application overrides:
+One entry answers every visitor, so a response that belongs to one visitor must
+stay out of the cache. Three rules decide, and each rule is one protected method
+that an application overrides:
 
-| Method                | Default                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `getCacheKey`         | the method, the scheme, the host with its port, the path, and the query                                                                                 |
-| `isCacheableRequest`  | `GET` or `HEAD`, with no `Authorization` header and no cookie                                                                                           |
-| `isCacheableResponse` | a status below 400 that is not 206 or 304, with no `Set-Cookie` header, no `Vary` header, and no `no-store`, `no-cache` or `private` in `Cache-Control` |
+| Method                | Default                                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getCacheKey`         | the method, the scheme, the host with its port, the path, and the query                                                                                           |
+| `isCacheableRequest`  | `GET` or `HEAD`, with no `Authorization` header and with empty cookie parameters                                                                                  |
+| `isCacheableResponse` | a status below 400 that is not 206 or 304, with no `Set-Cookie` header, no `Vary` header, and no `no-store`, `no-cache` or `private` directive in `Cache-Control` |
 
-Both halves ask `isCacheableRequest`. The read half passes another request on,
-and the write half does not store its answer.
-
+- **`getCacheKey` returns a text with each part on a line of its own**, so two
+  parts cannot run together and name the entry of another request. The
+  middleware hashes the text for the name of the entry.
 - **`HEAD` and `GET` have an entry each**, because a handler can answer `HEAD`
-  with no body, and a `GET` must not receive that answer.
+  with no body, and a `GET` must not receive that response.
 - **The key holds the query as the request sent it**, because an application can
   read the order of the parameters.
-- **The `Cache-Control` of the answer decides too**, because the application has
-  said there that the answer is not for a shared cache. This cache cannot ask
-  the application again, so it treats `no-cache` as `no-store`.
+- **The `Cache-Control` of the response decides too**, because the application
+  has said there that the response is not for a shared cache. This cache cannot
+  ask the application again, so it treats `no-cache` as `no-store`. It compares
+  the name of each directive without regard to case, and `private="X-Name"` is
+  a `private` directive.
 - **A 206 or a 304 is never stored**, because it answers the `Range` or the
   `If-None-Match` of one request.
-- **A request with `Range` or `If-None-Match` gets the whole stored answer**,
-  because a full 200 is a valid answer to both.
-- **An answer with `Vary` is never stored**, because the key holds no request
+- **A request with `Range` or `If-None-Match` gets the whole stored response**,
+  because a full 200 is a valid response to both.
+- **A response with `Vary` is never stored**, because the key holds no request
   header. An application that stores one adds the header to the key.
 
-Two rules hold for each override. An answer that the cache replayed is never
-stored again: the read half adds the `Age` header, and the write half skips an
-answer that has one. The write half also skips a key that holds an entry.
+**The write half stores only the response to a request that the read half passed
+on.** For a cacheable request, the read half adds the key to the attributes of
+the request. The write half stores under that key, and it stores nothing for a
+request without one. A response of the first stage, a replay included, comes
+before the dispatch, so the write half then receives the request that arrived,
+which holds no key. No override changes this rule.
+
+A replayed response has the `Age` header, with the seconds since the cache
+stored it, because HTTP requires that header from a cache.
 
 The cache directory and the debug flag come from a config contract. An
 application that sets them implements that contract on its own config class,
