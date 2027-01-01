@@ -201,8 +201,13 @@ ported. Translation happens at the adapter and nowhere else.
 ## The call
 
 A call carries the method it names, its metadata, its deadline, its cancellation
-token, its peer, and its messages. It reports whether it is streaming, and it
-carries the route once the router resolves one.
+token, its peer, and its messages. It reports whether it is streaming.
+
+**A call never carries the route.** A handler and the stages that receive the route
+take it as an argument. Any later code takes it from the container, under
+`RouteContract`. The router binds the matched route before the `RouteMatched`
+middleware runs, and it binds the route again when that middleware returns another
+one.
 
 | Value type          | Holds                                          |
 | ------------------- | ---------------------------------------------- |
