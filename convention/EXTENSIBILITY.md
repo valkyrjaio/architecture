@@ -11,7 +11,7 @@ possible:
 1. A concrete class is open to extension.
 2. Each step that an application may want to change is its own overridable
    method.
-3. A method does one step, so it is short and simple.
+3. A method [does one thing](#a-method-does-one-thing), so it is short and simple.
 
 This document uses the keywords of PHP. [The form in each port](#the-form-in-each-port)
 gives the spelling for every other language.
@@ -44,6 +44,8 @@ method. Give a step its own method when it does one of these:
   payload.
 - **It calls the runtime or another system.** The step holds that one call and
   nothing else.
+- **It handles one item of a loop.** The method that loops calls the step for
+  each item.
 
 Name a step with the prefixes in [`METHOD_NAMING.md`](METHOD_NAMING.md). Do not
 add a step to the contract of the class. The contract holds what a caller needs,
@@ -92,6 +94,85 @@ class OrdersNotifier extends SlackNotifier
     }
 }
 ```
+
+## A method does one thing
+
+Write a method that does one thing. An application then replaces that one thing,
+and it copies nothing else. When one method does two things, an override of the
+first must also hold a copy of the second. That copy does not get a later fix of
+the framework.
+
+A method that calls the steps in order does one thing too: it states the order.
+
+**Never put a loop inside a loop.** A method that loops passes each item to
+another method, and that method does the work on the item. That method is a step,
+so it is overridable wherever the language and the class permit it. When an item
+holds a list of its own, the method for the item calls a method that loops over
+that list. An application can then change the work on one item and keep each loop.
+
+**A branch inside a loop follows the same rule.** A branch that does its own work
+becomes a method. A branch that only skips an item or ends the loop can stay. When
+its condition is a decision that an application may want to change, the condition
+is a call to a step.
+
+```php
+// Wrong — to change one send, a subclass must copy both loops and the branch.
+public function sendAll(array $messages): void
+{
+    foreach ($messages as $message) {
+        if ($message->isUrgent()) {
+            $this->client->call($message->getPhone(), $message->getText());
+
+            continue;
+        }
+
+        foreach ($message->getRecipients() as $recipient) {
+            $this->client->send($recipient, $message->getText());
+        }
+    }
+}
+```
+
+```php
+// Right — sendAll() loops, and send() handles one message.
+public function sendAll(array $messages): void
+{
+    foreach ($messages as $message) {
+        $this->send($message);
+    }
+}
+
+protected function send(Message $message): void
+{
+    if ($message->isUrgent()) {
+        $this->sendUrgent($message);
+
+        return;
+    }
+
+    $this->sendToRecipients($message);
+}
+```
+
+```php
+// Right — the special case, the inner loop and its item each have a method.
+protected function sendUrgent(Message $message): void
+{
+    $this->client->call($message->getPhone(), $message->getText());
+}
+
+protected function sendToRecipients(Message $message): void
+{
+    foreach ($message->getRecipients() as $recipient) {
+        $this->sendToRecipient($recipient, $message);
+    }
+}
+
+protected function sendToRecipient(string $recipient, Message $message): void { /* … */ }
+```
+
+A method can break this rule and stay under both [limits](#length-and-complexity),
+so the review checks the rule.
 
 ## When `private` is right
 
@@ -197,6 +278,9 @@ method.
 
 The linter of the port decides what counts as a branch, because each linter
 counts a different set of operators.
+
+Each limit is a ceiling, and not the goal. Divide a method that is under both
+limits too, when it does more than [one thing](#a-method-does-one-thing).
 
 Divide a method that is over a limit into steps. Do not join two statements on
 one line to pass the check.

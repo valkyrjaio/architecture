@@ -452,7 +452,8 @@ created, because each port is a translation of the same work. `LICENSE.md`
 states the same year.
 
 Other cross-language style: override methods are marked (`#[Override]` /
-`@Override` / `noImplicitOverride`), and contracts are interfaces. Open classes,
+`@Override` / `noImplicitOverride`), and contracts are interfaces. A method does
+one thing, and no method holds a loop inside a loop. Open classes,
 overridable steps, and the limits on a method:
 [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md).
 
