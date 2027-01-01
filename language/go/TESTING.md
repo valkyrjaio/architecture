@@ -8,9 +8,9 @@ organized. This document says how the Go port writes and runs its tests.
 
 ## The test tree
 
-- **A test lives beside its source**, in a file `*_test.go`, because Go requires a test in the
-  package that it tests. The package of the test is `<name>_test`, which sees the exported names
-  only. It is the package itself when a test needs an unexported name.
+- **A test lives beside its source**, in a file `*_test.go`, as the convention of Go is. The package
+  of the test is `<name>_test`, which sees the exported names only. A test that needs an unexported
+  name uses the package of the source instead.
 - **The doubles live in a `fixtures` package** that mirrors the source tree. Each one is named
   `*Fixture`.
 
