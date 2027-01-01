@@ -130,8 +130,8 @@ A method's own middleware is declared on the method, and the declaration is
 repeatable, so a method may carry several.
 
 A collector reads each class that declares a service and each method of it that
-declares a remote method. It builds the routing key from the
-service name and the method name, and wires the method as the handler.
+declares a remote method. It builds the routing key from the service name and the
+method name, and wires the method as the handler.
 
 **A route carries an optional request message type and an optional response
 message type.** Each one names the generated message class. A `with` form sets

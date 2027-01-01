@@ -136,7 +136,8 @@ immutable too, with a `with` form for each part of it.
 
 ## The shapes and the models
 
-A method declares which side streams, and the flags give each shape of the protocol.
+A method declares which side streams, with the flags `clientStreaming` and
+`serverStreaming`. The flags decide the shape of the method.
 
 | Shape            | Declares                                | Runs under |
 | ---------------- | --------------------------------------- | ---------- |
@@ -305,7 +306,7 @@ as one could not tell a slow call from an abandoned one.
 | Asks on the cancellation | Does                                  |
 | ------------------------ | ------------------------------------- |
 | `isCancelled`            | answers whether the caller gave up    |
-| `getReason`              | reads the cause                       |
+| `getReason`              | reads why the call was cancelled      |
 | `throwIfCancelled`       | throws instead of answering           |
 | `onCancelled`            | runs a listener when the call cancels |
 
