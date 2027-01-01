@@ -477,7 +477,7 @@ forms, and `isSecure` answers whether the scheme is secure.
 
 A message body is a stream in every port, and every port has these operations:
 
-- `read` and `write` move text, and they count it in bytes.
+- `read` and `write` move the content, and they count it in bytes.
 - `seek`, `tell` and `rewind` move the position and report it.
 - `close` and `detach` end the stream.
 - `getSize`, `getMetadata`, `isReadable`, `isWritable` and `isSeekable` report
@@ -494,9 +494,9 @@ body.rewind()
 contents = body.getContents()
 ```
 
-`getContents` returns text. Where the text of the language holds characters and not bytes,
-the contract also has `getBytes` and `writeBytes`. Call them for a body that is not
-text, such as an image:
+Where `getContents` returns text that holds characters and not bytes, the contract also
+has `getBytes` and `writeBytes`, which use the byte type of the language. Call them for a
+body that is not text, such as an image:
 
 ```text
 body = new Stream()
@@ -506,7 +506,7 @@ body.rewind()
 bytes = body.getBytes()
 ```
 
-Warning: in such a language, `getContents`, `read` and the string form of the stream
+Warning: in such a port, `getContents`, `read` and the string form of the stream
 damage a body that is not text. `read` can also split a character, because it counts
 bytes.
 
