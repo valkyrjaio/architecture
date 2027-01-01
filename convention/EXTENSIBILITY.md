@@ -216,8 +216,9 @@ Configure the linter of the port to fail at each limit:
 | TypeScript | ESLint, `max-lines-per-function`                                   | ESLint, `complexity`                                    |
 | Kotlin     | detekt, `LongMethod`                                               | detekt, `CyclomaticComplexMethod`                       |
 
-The limit is the same in every port, and the setting is not, because each linter counts
-in its own way. "Limits on a method" in `language/<name>/AGENTS.md` gives the setting.
+Two linters cannot count the length in this way. Ruff counts statements, so the limit in
+Python is 25 statements. `funlen` counts blank lines too, so Go is stricter. The other
+linters reach the limit with a setting of their own. "Limits on a method" in `language/<name>/AGENTS.md` gives the setting.
 
 ---
 

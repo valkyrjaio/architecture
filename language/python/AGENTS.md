@@ -223,8 +223,7 @@ max-complexity = 10
 
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
 
-**Ruff** counts statements, not lines. Set `max-statements` to 25, and
-`max-complexity` to 10.
+**Ruff** counts statements, not lines. The sample above sets both limits.
 
 ### CI gate (run before done)
 

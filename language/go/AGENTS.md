@@ -192,8 +192,7 @@ Go nuances:
   segment. The `Type\` segment is the package `type_`.
 - **No abstract classes, enums, or traits.** Enums are `const` blocks; shared
   behavior is struct embedding; there are no `abstract`/`enum`/`trait` segments.
-- **Overridable steps** use a steps contract, which
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) defines.
+- **Overridable steps** use a steps contract ([Overridable steps](#overridable-steps)).
 - **Contracts by structure, not suffix-in-namespace** — interfaces live in
   `contract` packages and keep the `*Contract` name.
 - **An analyzer on `go/analysis` enforces the taxonomy.** This project writes it,
@@ -233,15 +232,14 @@ Go nuances:
 - **Gremlins** does the mutation testing.
 
 The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
-that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
+that it disables. So a new linter of an upgrade runs at once.
 
 ### Limits on a method
 
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity) states the limits.
 
-**`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set
-`ignore-comments`.
+**`funlen`** counts blank lines, so Go is stricter. Set `lines` to 25, and set `ignore-comments`. Set `max-complexity` of
+`cyclop` to 10. The package `ci-golangcilint-go` must hold both settings.
 
 ### CI gate (run before done)
 
