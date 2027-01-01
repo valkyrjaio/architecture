@@ -13,6 +13,7 @@ any port; build from those.
 | -------------------------------------------- | ------------------------------------------------ |
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
@@ -88,53 +89,11 @@ segments are `abstract_` and `enum_`. Java has no `trait` segment, and a contrac
 
 ---
 
-## Build & CI tools (Gradle)
+## CI tools
 
-Build system is **Gradle (Kotlin DSL)**. Each tool runs from its own
-`.github/ci/<tool>/` via delegated tasks. Check the root `build.gradle.kts` for
-exact task names.
-
-| Role                        | Tool                          | Task                              |
-| --------------------------- | ----------------------------- | --------------------------------- |
-| Formatting                  | Spotless (Google Java Format) | `spotlessApply` / `spotlessCheck` |
-| Architecture enforcement    | ArchUnit                      | `archunit`                        |
-| Static analysis + dead code | ErrorProne + NullAway         | `errorprone`                      |
-| Limits on a method          | Checkstyle                    | `checkstyle`                      |
-| Static analysis + security  | SpotBugs + FindSecBugs        | `spotbugs`                        |
-| Automated migration         | OpenRewrite                   | (recipe-based)                    |
-| Testing + coverage          | JUnit + JaCoCo                | `junit`                           |
-| Mutation testing            | PIT                           | (on a schedule, outside the gate) |
-
-**Scope:** Spotless, ArchUnit, Error Prone, Checkstyle, and SpotBugs all cover
-**both** `src` and the JUnit test tree — each CI build compiles the tests as well as `src`, and
-the `source-paths` input of the `tools` job in `.github/workflows/ci.yml` names both paths. The deliberate exceptions:
-
-- **NullAway is `src`-only.** The tests pass `null` on purpose to reach the
-  defensive guards the framework exists to provide (§3 requires synthetic inputs
-  for guards normal input cannot reach), so enforcing it would mean deleting the
-  tests that hold branch coverage at 100%. Every other Error Prone check applies
-  to the tests.
-- **SpotBugs uses a separate filter for the tests**
-  (`spotbugs-exclude-test.xml`), so a JUnit or fixture idiom excluded there can
-  never loosen the framework's own analysis.
-
-Note that Java has **no** type-checking gap to close: `javac` compiles the tests
-as a precondition of running them, so an untyped test cannot exist. Do not port
-the TypeScript framing here — that gap exists because Vitest strips types without
-checking them.
-
-### Why these tools
-
-- **Error Prone and SpotBugs** overlap in part, and the port needs both. Error Prone runs in the compiler, so it finds an
-  error before a class file exists. SpotBugs reads the class files, and it finds other patterns, such as an error of
-  concurrency.
-- **NullAway** is a check of Error Prone, and **FindSecBugs** is a plugin of SpotBugs. FindSecBugs adds the security
-  checks. Neither one is a separate tool.
-- **Error Prone finds dead private code only**, with `UnusedMethod`, `UnusedVariable` and `UnusedNestedClass`. Each one is a
-  warning by default, so set it to `ERROR`. No tool of the port finds unused public code.
-- **Checkstyle** has the limits on a method: `MethodLength` and `CyclomaticComplexity`.
-- **OpenRewrite** is the equivalent of Rector. It applies a recipe for an upgrade of the Java version or of a library.
-- **PIT** changes the class files, and not the source.
+Each tool is a Gradle task. The root `build.gradle.kts` has the names. A method has at most 25 lines
+and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why the port has
+it.
 
 ### CI gate (run before done)
 

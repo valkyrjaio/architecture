@@ -12,6 +12,7 @@ component's own document before you act on a rule below.
 | ------------------------------------------------ | -------------------------------------------------------------------- |
 | [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
 | [`TESTING.md`](TESTING.md)                       | the test tree, the base cases, the recipes and the coverage          |
+| [`CI_TOOLS.md`](CI_TOOLS.md)                     | the tools, the reason for each one, the settings and the gate        |
 | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
 | [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
 

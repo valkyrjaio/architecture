@@ -20,3 +20,7 @@ organized. This document says how the Go port writes and runs its tests.
 
 - **Every code branch has a test.** Go reports the coverage of statements, and not of branches.
   Read the code for a branch without a test, because no report names it.
+- **The gate must leave the `fixtures` packages out of the coverage.** Go counts the coverage of a package
+  from its own tests, so a double that every component uses still reports 0%.
+- **The framework must measure the harness of the test vectors in a second profile**, and that profile
+  must also reach 100%. The harness is in a `fixtures` package, and it has logic of its own.

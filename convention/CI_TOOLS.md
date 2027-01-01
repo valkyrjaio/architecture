@@ -50,7 +50,7 @@ every alternative below is measured against.
 ## Role Categories
 
 [`EXTENSIBILITY.md`](EXTENSIBILITY.md#length-and-complexity) states the limits on the length and the complexity of a method,
-and the linter setting for each one.
+and the linter rule for each one. `language/<name>/CI_TOOLS.md` gives the setting.
 
 | Role                         | Description                                                                    |
 | ---------------------------- | ------------------------------------------------------------------------------ |
@@ -64,7 +64,7 @@ and the linter setting for each one.
 | **Testing**                  | Unit and integration test runner                                               |
 | **Mutation testing**         | Changes the code in small steps, and reports each change that no test detects  |
 
-Two tools can share a role, and one tool can fill several. The CI section of `language/<name>/AGENTS.md` names the tools of
+Two tools can share a role, and one tool can fill several. `language/<name>/CI_TOOLS.md` names the tools of
 the port, and says what each one does there.
 
 ---

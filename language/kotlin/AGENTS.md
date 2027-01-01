@@ -25,6 +25,7 @@ Kotlin idiom.
 | -------------------------------------------- | ---------------------------------- |
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md) |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)         |
+| change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)       |
 
 ---
 
@@ -107,38 +108,11 @@ parity with Java. Kotlin has no `trait` segment, and a contract never has a meth
 
 ---
 
-## Build & CI tools (Gradle)
+## CI tools
 
-Build system is **Gradle (Kotlin DSL)** on the JVM, with the minimum Java version
-of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
-
-| Role                     | Tool                  | Notes                                                                  |
-| ------------------------ | --------------------- | ---------------------------------------------------------------------- |
-| Formatting               | ktlint (via Spotless) | Kotlin official style                                                  |
-| Static analysis / style  | detekt                | Kotlin static analysis                                                 |
-| Limits on a method       | detekt                | `LongMethod`, `CyclomaticComplexMethod`                                |
-| Dead code                | detekt                | `UnusedPrivateClass`, `UnusedPrivateFunction`, `UnusedPrivateProperty` |
-| Security analysis        | Semgrep               | scans the source for insecure patterns                                 |
-| Architecture enforcement | Konsist               | ArchUnit analog                                                        |
-| Automated migration      | OpenRewrite           | shared with Java                                                       |
-| Testing + coverage       | JUnit + Kover         | 100% line and branch                                                   |
-
-- **Build tool (`sindri-kotlin`):** a Cli application, as in Java. It parses Kotlin
-  source, reads the config, the provider tree and the route annotations, and writes the
-  cache data classes. Dev-only; the framework has zero AST/build deps. The Java
-  `sindri` cannot do this work, because its parser reads Java source only.
-
-  These alternatives are rejected:
-  - **KSP (Kotlin Symbol Processing).** KSP gives the tool each declaration with its
-    types resolved, in the same build step as the compiler. It gives no function body,
-    so the tool cannot read the list that a provider method returns.
-  - **An annotation processor.** It cannot read the source of a framework provider, and
-    it cannot write an existing data class again. The
-    [Java notes](../java/README.md) give the full comparison.
-
-- **detekt finds dead private code only**, so no tool of the port finds unused public code.
-- **OpenRewrite and JUnit** are the tools of the Java port. OpenRewrite reads Kotlin source, and JUnit runs the compiled
-  tests.
+Gradle builds the port, and each tool runs from its own `.github/ci/<tool>/`. The limits on a method
+are 25 lines and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why
+the port has it.
 
 ### CI gate (run before done)
 

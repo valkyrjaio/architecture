@@ -10,6 +10,7 @@
 | ------------------------------------------------ | -------------------------------------------------------------------- |
 | [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
 | [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
+| [`CI_TOOLS.md`](CI_TOOLS.md)                     | the tools, the reason for each one, the settings and the gate        |
 | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
 | [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
 
@@ -25,7 +26,7 @@
   **`Consumer<ContainerContract>`** method references for the publishers
 - **JavaParser** reads the source, and `sindri` writes each cache data class as text
 - **Java's built-in `HttpServer`** as zero-dependency default, in the entry `App`
-- **Build toolchain:** [`AGENTS.md`](AGENTS.md#build--ci-tools-gradle)
+- **Build toolchain:** [`CI_TOOLS.md`](CI_TOOLS.md)
 - **Project Loom virtual threads** for concurrency, so a blocking call needs no async code
 - **The JVM process stays running**, so the port needs no runtime such as FrankenPHP to keep the application in memory
 - **A cold start of the JVM is slow**, so the cache data files matter most in a

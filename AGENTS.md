@@ -7,8 +7,8 @@ This is **Layer 1** of a three-layer guide:
 
 1. **This file** — cross-language rules that apply everywhere.
 2. **`language/<name>/AGENTS.md`** (in this repo, under `language/`) — the per-language
-   deltas: exact CI commands, package roots, tool lists, a summary of the conventions and
-   the tests, and the document to read for each task.
+   deltas: exact CI commands, package roots, a summary of the conventions, the tests and
+   the tools, and the document to read for each task.
    → [`php`](language/php/AGENTS.md) · [`java`](language/java/AGENTS.md) · [`go`](language/go/AGENTS.md) ·
    [`python`](language/python/AGENTS.md) · [`typescript`](language/typescript/AGENTS.md) ·
    [`kotlin`](language/kotlin/AGENTS.md)
@@ -995,4 +995,5 @@ Then the port:
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
 - `language/{name}/README.md` — port notes, and the index of the documents of that language
 - `language/{name}/CONVENTIONS.md` — the layout, the method names, the overridable steps and the segments
+- `language/{name}/CI_TOOLS.md` — the tools, the reason for each one, the settings and the gate
 - `language/{name}/TESTING.md` — the test tree, the recipes and the coverage

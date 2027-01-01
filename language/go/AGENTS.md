@@ -15,6 +15,7 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 | -------------------------------------------- | ------------------------------------------------ |
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
@@ -91,91 +92,28 @@ An analyzer of this project enforces the taxonomy. Segments are lowercase packag
 
 ---
 
-## Build & CI tools
+## CI tools
 
-- **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
-  walk the provider tree and generate the cache data struct of each major component. The command
-  is `go tool sindri generate`, and an application triggers the command via `go generate`. Dev-only; the framework has zero AST deps.
-- **CI:** an analyzer on `go/analysis` checks the architecture, and `golangci-lint` fills the other static roles.
-
-### Why these tools
-
-- **`golangci-lint`** runs many linters with one binary and one configuration file, so it fills several roles:
-  - static analysis: `staticcheck`, `govet`, `errcheck` and `revive`
-  - limits on a method: `funlen` for the length, and `cyclop` for the complexity
-  - security: `gosec`
-  - dead code: `unused`, which passes over an exported name, so no tool of the port finds an unused public name
-  - format: `gofmt` and `goimports`
-- **The analyzer on `go/analysis`** is a check that this project writes, because no ready linter reads the structure
-  taxonomy. It checks the name, the package and the kind of each type, and the direction of the imports.
-- **No tool does an automated migration.** The language and the standard library stay compatible with older code, so the
-  port has little to migrate.
-- **Gremlins** does the mutation testing.
-
-The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
-that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
-[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
+Run each tool through the root `Makefile`. The limits on a method are 25 lines and a complexity of 10,
+and `funlen` counts blank lines too. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why the
+port has it.
 
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100%.** Run the full gate with `make ci`,
-from the root `Makefile`:
+from the root `Makefile`: `tidy-check` → `config-check` → `header-check` → `fmt-check` → the
+analyzer → `lint` → `coverage` (100% of the statements).
 
-| Step           | Does                                                             |
-| -------------- | ---------------------------------------------------------------- |
-| `tidy-check`   | fails when `go.mod` or `go.sum` is not tidy                      |
-| `config-check` | fails when `.golangci.yml` differs from the shared configuration |
-| `header-check` | fails when a Go file has no license header, or the wrong one     |
-| `fmt-check`    | fails when `gofmt` or `goimports` finds a difference             |
-| the analyzer   | checks the architecture, on `go/analysis`                        |
-| `lint`         | runs `golangci-lint`                                             |
-| `coverage`     | runs the tests, and fails below 100% statement coverage          |
+- Use `make coverage`, and not `go test -cover`, which passes at any value.
+- The coverage must leave out the `fixtures` packages. The framework must measure the harness of the test
+  vectors in a second profile, also at 100%.
+- Never edit `.golangci.yml` by hand. Change the rule in the package `ci-golangcilint-go`, and release
+  the package. Then upgrade the pin with `go get tool`, and run `make config-write`.
+- `make header-fix` writes the license header.
 
-- **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
-  passes at any value.
-- **Never edit `.golangci.yml` by hand.** `valkyrjalint` writes the file from the package
-  `ci-golangcilint-go`. Change the rule in that package and release the package. Upgrade the
-  pin with `go get tool`, then run `make config-write`.
-- **Run `make header-fix` to write the license header.** The target takes the name of the
-  package from `.github/ci/copyright-header/config`.
-
-### Pinned tool modules: upgrade with `go get tool`, never `go get -u tool`
-
-An isolated tool module, `.github/ci/lint/go.mod`, pins golangci-lint and
-`valkyrjalint`. It is the analog of PHP's per-tool `.github/ci/<tool>/composer.json`. Run
-both via `go tool -modfile=…`, so that their dependency graph never mixes with the
-framework's.
-That module is upgraded with **`go get tool`** — the `tool` meta-pattern with no
-`-u`.
-
-- **`-u` upgrades the tool's whole transitive graph, not just the tool.** MVS is
-  then free to select a dependency the tool's authors never built against, and
-  the pinned tool stops compiling. Without `-u`, each declared tool still moves
-  to its latest release, but its dependencies are resolved from _that release's_
-  own `go.mod` — which is exactly what pinning a tool means.
-- **A same-path breaking release is invisible to the toolchain.** Go's import
-  compatibility rule is a convention, not an enforced constraint: `go-header`
-  v1.0.0 rewrote its API (`Configuration`, `WithTemplate`, `WithValues`, `Target`
-  removed; `New` takes `*Settings`) while keeping the same module path, with no
-  `/v2` to signal it. Nothing stopped `-u` from pulling it into a golangci-lint
-  v2.12.2 that requires v0.5.0, and the lint job died with compile errors before
-  running a single linter.
-- **The tell: compile errors inside `$GOMODCACHE`, not lint findings.** Errors
-  pointing at `…/golangci-lint/v2@vX/pkg/golinters/<name>/…` mean an indirect
-  dependency outran the tool. That is not a problem with our code, and there is
-  no local lever to fix it — we import no linter's packages, so there is no call
-  site of ours to port. Pin the offending dependency back to what the tool
-  requires and wait for an upstream release that adopts the new API;
-  `go get tool` then picks it up on its own.
-- **Non-tool modules keep `go get -u ./...`** — there the module being upgraded
-  _is_ the code under test, so upgrading its graph is the point.
-
-The reusable workflows enforce this
-([`_go-update-dependencies.yml`](https://github.com/valkyrjaio/.github/blob/26.x/.github/workflows/_go-update-dependencies.yml)).
-`_go-check-outdated-dependencies.yml` deliberately performs the very same upgrade
-so the two can never disagree — change them in lockstep, or the check reports
-every tool module as perpetually outdated for an upgrade the updater will not
-make.
+**Upgrade a pinned tool with `go get tool`, and never with `go get -u tool`.** `-u` also upgrades the
+dependencies of the tool, and the tool can then stop compiling
+([`CI_TOOLS.md`](CI_TOOLS.md#upgrade-a-pinned-tool)).
 
 ---
 
