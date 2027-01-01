@@ -15,7 +15,7 @@ framework's cross-language consistency goals.
 | 5   | **TypeScript / Node.js** | Backend framework, explicit registration model               |
 | 6   | **Kotlin**               | Maps 1:1 from the Java port                                  |
 
-The rest of this document compares the first five ports. Kotlin builds on the Java port.
+The tables below leave out Kotlin where it has the same answer as Java, because Kotlin builds on the Java port.
 
 ---
 
@@ -49,161 +49,19 @@ Every port shares the same architectural identity:
 
 ---
 
-## PHP
-
-**Key characteristics:**
-
-- `::class` provides compile-time verified FQN string constants
-- Attributes (`#[...]`) supported since PHP 8.0
-- Interpreted — no compile step, cache is optional
-- FrankenPHP and OpenSwoole/Swoole enable true worker mode
-- CGI mode with a pre-built cache is the primary deployment model
-
-**Language-specific notes:**
-
-- All exception roots available natively (`\Throwable`, `\RuntimeException`, `\InvalidArgumentException`)
-- Reflection via `ReflectionClass::getFileName()` resolves class name to source file
-- nikic/php-parser provides full AST for the build tool
-- `::class` used for container bindings — compiler-verified, not a raw string
-- Closure-based handlers only — the framework calls no method through reflection
-
-**Worker mode:** FrankenPHP (Go runtime underneath), OpenSwoole/Swoole (coroutine-based C extension), RoadRunner
-
----
-
-## Java
-
-**Key characteristics:**
-
-- `.class` provides compile-time verified type tokens (`Class<T>`)
-- Annotations (`@...`) native, read from the source by the build tool
-- Compiled — JVM, Project Loom virtual threads for concurrency
-- Lambda/serverless cold start is a known pain point — cache data files critical
-- JavaParser reads the source in the build tool, which writes each data class as text
-
-**Language-specific notes:**
-
-- `IllegalArgumentException` replaces `InvalidArgumentException` as the language root — Valkyrja names
-  `ValkyrjaInvalidArgumentException` for cross-port parity, extending `IllegalArgumentException` under the hood
-- All Valkyrja exceptions extend `RuntimeException` (unchecked), so they need no `throws` declarations
-- One file cannot import two exceptions with the same simple name. The `ComponentName*` prefix resolves this
-- Kotlin maps 1:1 — identical roots, all exceptions unchecked by default
-
-**Worker mode:** JVM stays warm, Project Loom virtual threads, no FrankenPHP equivalent needed
-
-**Build toolchain:** [`java/AGENTS.md`](../language/java/AGENTS.md#build--ci-tools-gradle)
-
-**Package namespace:** `io.valkyrja`
-
-**Build tool:** Gradle for internal tooling
-
----
-
-## Go
-
-**Key characteristics:**
-
-- No class hierarchy — errors implement the `error` interface
-- No annotations or decorators of any kind
-- Compiled to a single static binary — startup is near-instant
-- Goroutines provide native concurrency — no worker mode complexity
-- Explicit over implicit is a core Go philosophy
-
-**Language-specific notes:**
-
-- `ThrowableContract` is an exported interface that embeds `error`
-- `ValkyrjaRuntimeError` and `ValkyrjaInvalidArgumentError` are exported structs implementing `error`
-- A struct can always be created, so the rule against raising an abstract error holds by review
-- No `.class` / `::class` equivalent — string constants used for container bindings
-- No annotations — explicit route registration only, no annotated class scanning
-- `errors.As` / `errors.Is` are the idiomatic catch boundaries
-- Result pattern native — `(T, error)` return is idiomatic Go
-- `go/analysis` AST tooling used by the build tool for cache data file generation
-
-**Worker mode:** Go binary stays running, goroutines handle concurrency natively — single bootstrap always
-
-**Port order:** see the dependency tiers in [`PORT_PARITY.md`](PORT_PARITY.md)
-
----
-
-## Python
-
-**Key characteristics:**
-
-- Interpreted — no compile step, cache optional exactly like PHP
-- Decorators are executable at import time, so a decorator must be metadata only and never self-register
-- **Minimum version: Python 3.14**
-- GIL limits true thread parallelism — ASGI async is the idiomatic concurrency model
-- By default, an import runs its module at once, and no contract relies on a lazy import
-- String constants for binding keys — same as Go and TypeScript, sindri generates constants files
-- For Lambda workloads where cold starts remain a concern, switch to the Go or TypeScript port
-- `inspect.getfile()` resolves class to source file — equivalent of PHP's `ReflectionClass::getFileName()`
-
-**Language-specific notes:**
-
-- `BaseException` is the Throwable equivalent, and the root throwable extends `Exception`, so that `except Exception`
-  catches it
-- `RuntimeError` is the RuntimeException equivalent
-- `ValueError` is the closest to `InvalidArgumentException` — `ValkyrjaInvalidArgumentException` extends `ValueError`
-  for language-level catchability while preserving cross-port parity name
-- Abstract classes via ABC — a class with an abstract method raises `TypeError` on direct instantiation
-- No checked exceptions — an exception class skips the check of `ABC`, so the hierarchy holds by convention
-- `class_(cls)` helper (note: `class` is a reserved word) constructs FQN from `__module__.__qualname__`
-- A decorator attaches metadata at import time; registration stays with the provider, never the decorator
-- `ast` module provides full AST for the build tool
-
-**Deployment models:**
-
-- CGI mode: cache optional, works without it, build tool generates cache for production
-- ASGI worker (Uvicorn/Hypercorn): bootstrapped once per process, cache largely irrelevant
-- Gunicorn + Uvicorn workers: multi-process, each bootstrapped once
-- Granian (Rust-based): newer option, true multi-threaded workers via Rust runtime
-
-**Valkyrja differentiation from FastAPI:**
-
-- FastAPI re-resolves dependencies per request by default — Valkyrja pre-resolves at bootstrap
-- FastAPI has no disk cache of compiled routes — Valkyrja caches to disk, skipping bootstrap on cache hit
-- FastAPI assumes long-lived workers — Valkyrja supports both CGI and worker equally
-- Serverless/lambda cold start is where Valkyrja's cache approach has the clearest edge
-
----
-
-## TypeScript / Node.js
-
-**Key characteristics:**
-
-- Compiled via `tsc` but type information is erased at runtime
-- Route and listener decorators are supported, alongside explicit registration
-- `Function.prototype.toString()` unreliable after any build step
-- TypeScript compiler API provides full AST and type information pre-compile
-- Node.js worker model — single bootstrap, routes in memory
-
-**Language-specific notes:**
-
-- Single root: `Error`. The root contract extends `Error`, and so does each of the two bases
-- `abstract class` prevents instantiation at compile time — same guarantee as other ports, different mechanism
-- No typed throws on function signatures — hierarchy is enforced structurally, not by the compiler
-- Result pattern available as additive opt-in layer (`tryMake<T>` style) — not required
-- String constants required for container bindings — no `.class` / `::class` equivalent
-- TypeScript compiler API used by build tool for pre-compile AST extraction and cache data file generation
-- Both explicit registration and decorator scanning, through `getControllerClasses()` and `getListenerClasses()`
-
-**Worker mode:** Node.js stays running, single bootstrap, routes in memory permanently
-
-**Frontend note:** Core container and DI designed to be isomorphic (runnable in both Node and browser) — opens door to
-frontend use without requiring it. Positioning stays: backend framework that happens to work anywhere TypeScript runs.
-
----
-
 ## Language Comparison Summary
 
-|              | Concurrency               | Annotations              | `class` ref     | Works without cache | Worker mode |
-| ------------ | ------------------------- | ------------------------ | --------------- | ------------------- | ----------- |
-| PHP          | FPM / FrankenPHP / Swoole | ✅ Attributes            | ✅ `::class`    | ✅ always           | ✅ yes      |
-| Java         | Virtual threads (Loom)    | ✅ Annotations           | ✅ `.class`     | ✅ always           | ✅ yes      |
-| Go           | Goroutines (native)       | ❌ none                  | ❌ string const | ✅ always           | ✅ always   |
-| Python 3.14+ | asyncio / ASGI            | ✅ Decorators (metadata) | string const    | ✅ always           | ✅ yes      |
-| TypeScript   | Node.js event loop        | ✅ decorators            | ✅ instances    | ✅ always           | ✅ yes      |
+Every port works without a cache, and every port can run on a persistent runtime. The languages differ here:
+
+| Language       | Execution                           | Concurrency                                                                | Annotations | Binding key     | Persistent runtime                 |
+| -------------- | ----------------------------------- | -------------------------------------------------------------------------- | ----------- | --------------- | ---------------------------------- |
+| **PHP**        | interpreted                         | one request at a time in each FPM process, or the coroutines of OpenSwoole | attributes  | `::class`       | FrankenPHP, OpenSwoole, RoadRunner |
+| **Java**       | compiled for the JVM                | virtual threads                                                            | annotations | `.class`        | the JVM process                    |
+| **Go**         | compiled to one binary              | goroutines                                                                 | none        | string constant | the process of the binary          |
+| **Python**     | interpreted                         | `asyncio`. The GIL limits the threads                                      | decorators  | string constant | an ASGI server                     |
+| **TypeScript** | the types are erased before it runs | the event loop of Node.js                                                  | decorators  | string constant | the Node.js process                |
+
+The `README.md` of each language directory gives the decisions of that port, with the reason for each one.
 
 ---
 
@@ -245,9 +103,9 @@ Rules that follow from this:
 
 ---
 
-## Why These Five Languages Are the Right Architectural Foundation
+## Why These Languages Are the Right Architectural Foundation
 
-The five chosen languages are not arbitrary. Together they represent the full spectrum of paradigms any port can
+The chosen languages are not arbitrary. Together they represent the full spectrum of paradigms any port can
 encounter. Every architectural decision must hold for the hardest cases that each paradigm presents.
 
 **PHP** — dynamic, interpreted, autoloaded. The origin. Establishes the baseline patterns
@@ -258,7 +116,7 @@ spectrum. Forces the framework to work in a fully static type system with no run
 Java it works in any compiled statically-typed language.
 
 **Go** — compiled but opinionated, no classes, no annotations, no inheritance, interface-implicit. Forces the framework
-to work without any of the OOP assumptions PHP and Java share. The most structurally different of the five — if a
+to work without any of the OOP assumptions PHP and Java share. The most structurally different of them — if a
 decision survives Go it survives anything.
 
 **Python** — dynamic like PHP but with completely different import semantics, no native interfaces, decorators instead
@@ -285,9 +143,9 @@ disappears at execution. Forces the framework to work where static types are a d
 | Native concurrency primitives         | Go (goroutines)                        |
 | Async / event loop                    | Python (asyncio), TypeScript (Node.js) |
 
-### How Another Language Maps onto the Five
+### How Another Language Maps onto Them
 
-The five ports cover every paradigm combination, so any other language maps onto one or more of them:
+These ports cover every paradigm combination, so any other language maps onto one or more of them:
 
 | Language   | Maps onto                                                                                                                     |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |

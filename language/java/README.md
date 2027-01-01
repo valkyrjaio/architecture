@@ -17,7 +17,10 @@
 - **JavaParser** reads the source, and `sindri` writes each cache data class as text
 - **Java's built-in `HttpServer`** as zero-dependency default, in the entry `App`
 - **Build toolchain:** [`AGENTS.md`](AGENTS.md#build--ci-tools-gradle)
-- **Project Loom virtual threads** for concurrency
+- **Project Loom virtual threads** for concurrency, so a blocking call needs no async code
+- **The JVM process stays running**, so the port needs no runtime such as FrankenPHP to keep the application in memory
+- **A cold start of the JVM is slow**, so the cache data files matter most in a
+  serverless application
 - All Valkyrja exceptions extend `RuntimeException` (unchecked), so a method declares
   no `throws` for them
 

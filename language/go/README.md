@@ -16,6 +16,8 @@
 - **Named function types** for typed handler closures
 - **`go/analysis` + `go/ast`** for build tool
 - **`go generate`** triggers build tool
+- **One static binary** holds the application, so the startup is near-instant, and
+  a cache matters less than in the other ports
 - **`(T, error)` return pattern** — idiomatic Go, used throughout. A service factory,
   a publisher and a handler each return an `error` too
 - **`errors.As` / `errors.Is`** for typed error checking
@@ -510,8 +512,6 @@ go build compiles with generated files
   would build the collection again. The collection stays in memory for the life of the
   process
 - A cache data file shortens the cold start of a CGI or Lambda application
-- Go binary startup is near-instant — cache less critical here than other
-  languages
 
 ---
 

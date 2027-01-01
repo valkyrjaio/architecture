@@ -644,7 +644,7 @@ anywhere the function is accessible.
 
 ### Worker (ASGI)
 
-- Uvicorn / Hypercorn / Gunicorn+Uvicorn
+- Uvicorn, Hypercorn or Granian. Gunicorn can also start several Uvicorn processes, and each process boots once
 - Single bootstrap per process — cache optional
 - ASGI entrypoint:
 
@@ -674,6 +674,18 @@ UvicornApp.run(Config())
 `valkyrja.http.application.entry.uvicorn.uvicorn_app.UvicornApp`. The boot steps are class methods, because a
 `@staticmethod` receives no class and an override of a step then never runs
 ([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python)).
+
+### How the port differs from FastAPI
+
+FastAPI is the framework that a Python developer compares with the port:
+
+- FastAPI resolves the dependencies of a handler for each request. In Valkyrja, a request of a
+  worker reuses each singleton that the parent container holds as a built instance. The child container of the
+  request builds any other singleton once, for that request only. An alias that only the parent declares is the exception
+  ([The child container](../../component/container/CONTAINER.md#the-child-container)).
+- FastAPI has no cache of its routes on disk. Valkyrja writes one, and it skips the walk of the providers.
+- FastAPI assumes a worker that lives long. Valkyrja supports CGI and a worker equally, so the cache helps most in a
+  serverless application, where each cold start pays for the boot.
 
 ---
 
