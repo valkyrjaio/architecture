@@ -222,8 +222,8 @@ nothing under the id keeps its id too.
 
 After `destroy`, an adapter that needs `start` before it can store a value again must
 answer false from `isActive`. The adapter over the session of a runtime is one. Every
-other adapter stays active. An adapter that reads the request in `start` would otherwise bring
-the ended session back.
+other adapter stays active. An adapter that reads the request in `start` would otherwise
+bring the ended session back.
 
 ---
 

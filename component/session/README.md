@@ -195,8 +195,7 @@ session.set("cart.id", cart.id)
 
 An identifier captured before a sign-in must not name the session after it. A sign-in
 through [Auth](../auth/README.md) replaces the identifier by itself, and Auth says which
-sessions keep it. Replace it yourself
-at any other change of the trust level:
+sessions keep it. Replace it yourself at any other change of the trust level:
 
 ```text
 session.setGeneratedId()
