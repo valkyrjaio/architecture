@@ -600,6 +600,14 @@ with the route name as the key.** The method `ANY` asks for the routes of every
 method. Two routes can share one path and answer different methods, and the result
 for `ANY` holds both of them.
 
+`getPaths` takes a request method too, and it gives each declared path with the name of
+its route.
+
+**`getAll` and `getPaths` filter by the method alone.** Each one covers the static and
+the dynamic routes of the method. Only an operation that asks for one kind leaves the
+other kind out. `getRegexes` is one: it gives each compiled pattern with the name of its
+route, and only a dynamic route with a placeholder has a pattern.
+
 ---
 
 ## Parameters
