@@ -86,13 +86,16 @@ public function getRoutes(): array
 }
 ```
 
-**Assert the exclusion when a shape stays unsupported.** An exclusion no test
-pins reads as a defect to the next reader, and a later change that starts
-supporting the shape passes silently.
+**Assert the failure when a shape stays unsupported.** The tool stops on a shape that
+it cannot read, and the error names the entry. A failure no test pins reads as a
+defect to the next reader, and a later change that drops the shape silently passes.
 
 ```php
-// Right — the test pins the exclusion, so including the shape later fails.
-self::assertStringNotContainsString('/chained', $generatedFile);
+// Right — the test pins the failure and the entry that it names.
+$this->expectException(UnreadableEntryException::class);
+$this->expectExceptionMessage('/computed');
+
+$reader->read($fileWithComputedRoute);
 ```
 
 The rule governs every reader and every generator in `sindri`, in every port, and

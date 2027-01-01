@@ -75,19 +75,23 @@ a literal and cannot evaluate an expression.
 **A declaration the tool cannot read stops the run.** The tool cannot read:
 
 - a config, a provider, a controller or a listener whose file it cannot find or parse
+- a list method that does not return a plain literal
 - an entry whose key or value is not in the readable shape
 
-A provider cycle stops the run too. The tool writes an error that names the provider,
-its file and the entry. For a cycle, the error names each provider on the cycle. The
-run then returns the general error of [`CLI.md`](../component/cli/CLI.md#exit-codes).
+So a package that registers a provider ships its source.
+
+A provider cycle stops the run too. The tool writes an error that names the file,
+and the provider and the entry where they exist. For a cycle, the error names each
+provider on the cycle. The run then returns the general error of
+[`CLI.md`](../component/cli/CLI.md#exit-codes).
 
 Warning: a tool that passes over an entry hides a defect. The binding is absent from
 the generated class, so the application runs correctly without the cache and is
 missing a service with it, and the failure surfaces far from its cause.
 
-**The tool reads every declaration before it writes the first class.** So a run that
-stops on a declaration writes nothing, and the classes of an earlier run stay as they
-are.
+**The tool reads every declaration that feeds a class of the run before it writes the
+first class.** So a run that stops on a declaration writes nothing, and the classes of
+an earlier run stay as they are.
 
 **Imperative code inside a provider method is invisible to the tool.** A binding
 registered there reaches the uncached run only. See
