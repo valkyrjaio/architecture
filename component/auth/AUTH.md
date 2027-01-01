@@ -113,8 +113,8 @@ an application that fakes it loses the audit trail.
 | `hashPassword`    | turns a password into the value that is stored   |
 | `confirmPassword` | checks a supplied password against a stored hash |
 
-Two operations, and **no operation that returns a password.** The component
-cannot read one back, and that is the property being protected.
+**No operation returns a password.** The component cannot read one back, and that is
+the property being protected.
 
 ### The store
 
@@ -186,7 +186,7 @@ back in an authentication attempt.
 7. It returns the raw code.
 
 `storeOneTimeCode` writes the hash, the expiration and 0 attempts in one write. It
-always writes all three. It throws when the store holds no such user.
+always writes each of them. It throws when the store holds no such user.
 
 Do not use `update` for this step, because `update` writes only the values that
 changed. For a user that was read with 0 attempts, `update` omits the number. The
@@ -364,7 +364,7 @@ by accident.
 | `Provider/`      | the component aggregator, and the component's bindings         |
 | `Throwable/`     | the component's throwable contract and its exceptions          |
 
-### Four surfaces, each swappable on its own
+### The surfaces, each swappable on its own
 
 | Surface          | Decides                                      |
 | ---------------- | -------------------------------------------- |
