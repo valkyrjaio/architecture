@@ -71,6 +71,9 @@ the port, and says what each one does there.
 
 ## Summary by Role
 
+A `—` means that the guide of the language names no tool for the role. The gate requires no tool for automated migration
+and for mutation testing.
+
 | Role                     | PHP                  | Java                           | Go                                 | Python                        | TypeScript              | Kotlin                |
 | ------------------------ | -------------------- | ------------------------------ | ---------------------------------- | ----------------------------- | ----------------------- | --------------------- |
 | Architecture enforcement | PHPArkitect          | ArchUnit                       | check on `go/analysis`             | check on `ast`, import-linter | typescript-eslint rules | Konsist               |
