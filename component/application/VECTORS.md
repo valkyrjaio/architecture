@@ -1,6 +1,6 @@
 # Application test vectors
 
-This document defines the inputs that the Application vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md). The `application.*` vectors of the Http, Cli, Grpc and Queue components use the same inputs.
+This document defines the inputs that the Application vectors use in addition to [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md). The `application.*` vectors of a protocol component use the same inputs.
 
 ---
 
@@ -59,7 +59,7 @@ An id in any list but `components` names a provider that does nothing. The test 
 
 **A provider implements the contract of a protocol only when its entry has the key of that protocol.** An empty list is a provider that implements the contract and returns nothing. `shared-contract-component` has no protocol key, so it implements the shared contract alone and declares no protocol getter.
 
-Warning: this component, Http, Cli, Grpc and Queue each hold a copy of the fixture, because a case names a fixture in its own component. The five copies are the same file. Change all five together.
+Warning: each component with a case that names the fixture holds its own copy, because a case names a fixture in its own component. The copies are the same file. Change all of them together.
 
 ---
 
