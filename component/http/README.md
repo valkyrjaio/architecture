@@ -548,7 +548,7 @@ store() { }
 
 `RequestStructMiddleware` runs at the stage that follows the match. It answers a
 request that fails validation with `StatusCode.BAD_REQUEST`, and it answers a
-request that carries an undeclared field with `StatusCode.PAYLOAD_TOO_LARGE`. The
+request that carries an undeclared field with `StatusCode.CONTENT_TOO_LARGE`. The
 handler then reads only the declared fields.
 
 ```text
