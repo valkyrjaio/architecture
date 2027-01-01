@@ -144,9 +144,9 @@ started or inside the machinery that runs it.
 ## The trace code
 
 The component derives a **trace code** from a throwable: a short, stable value
-computed from the throwable's type and its trace. The root contract declares
-`getTraceCode`, which returns the code of that throwable. The factory derives the
-code of any throwable.
+computed from the throwable's type and the code path to the throw. The root
+contract declares `getTraceCode`, which returns the code of that throwable. The
+factory derives the code of any throwable.
 
 It exists so the same failure gets the same code every time it happens, and two
 different failures get different codes. That makes a code safe to show a person
@@ -158,17 +158,23 @@ occurrence, only a shape, so two reports with one code are the same bug. It is
 not a secret, so the component hashes for a short stable value rather than for
 secrecy.
 
-The code is a hash of the throwable's type and its trace, rendered as lowercase
-hex. The hash is **MD5**, so every port produces a code of 32 characters and one
-alphabet.
+The code is a hash of the throwable's type, the place of the throw, and the
+frames of the trace, rendered as lowercase hex. Where the frames hold the place of
+the throw, the port adds nothing for it. The hash is **MD5**, so every port
+produces a code of 32 characters and one alphabet.
 
 **The message is never part of the hash.** Some languages print the message in
-the trace. A port in such a language hashes the frames of the trace only. It
+the trace. A port in such a language takes only the frames from the trace. It
 finds the frames by their position, and never by a search for the message,
 because a message can hold a line break or the text of a frame.
 
-**A code is comparable within a port, not across ports.** A trace renders as the
-language prints it, so the same logical failure hashes differently in two ports.
+**The arguments of a call are never part of the hash.** They differ per
+occurrence, as a message does, so one failure would get many codes. A port in a
+language that prints the arguments in the trace builds the text of each frame
+without them.
+
+**A code is comparable within a port, not across ports.** Each port writes a
+frame in its own way, so the same logical failure hashes differently in two ports.
 A reader searches one port's records for a code; a reader comparing two ports
 compares the throwable's type and message instead.
 

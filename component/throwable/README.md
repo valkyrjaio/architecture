@@ -64,8 +64,9 @@ where it was raised. A caller catches a name that says what went wrong.
 
 ## The trace code
 
-The component derives a **trace code** from a throwable: a hash of its type and
-its trace, rendered as lowercase hex. The message is not part of the hash.
+The component derives a **trace code** from a throwable. The code is a hash of the
+type and the code path to the throw, as lowercase hex. The message and the
+arguments of the calls are not part of the hash.
 
 ```text
 // The code of a throwable of the framework.
@@ -80,8 +81,8 @@ failures get different codes. That makes a code safe to show a person and safe t
 search a log for, which a message is not, because a message carries values that
 differ per occurrence.
 
-**A code is comparable within a port, not across ports.** A trace renders as the
-language prints it, so the same logical failure hashes differently in two ports.
+**A code is comparable within a port, not across ports.** Each port writes a
+frame in its own way, so the same logical failure hashes differently in two ports.
 
 ## The handler
 
