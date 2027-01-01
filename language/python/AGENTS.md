@@ -131,6 +131,7 @@ Python nuances:
 ## Tests
 
 - **Location:** `tests/{unit,functional,fixtures,abstract}`. Unit paths mirror `src/`.
+- **Framework:** pytest.
 - **Naming:** files are named `test_*.py`. A double is named with the suffix `Fixture`, and never
   like a test.
 - **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.

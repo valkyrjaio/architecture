@@ -10,8 +10,8 @@ organized. This document says how the Python port writes and runs its tests.
 
 - **The tests live in `tests/{unit,functional,fixtures,abstract}`**, parallel to `src/`. The path
   of a unit test mirrors `src/`.
-- **A file is named `test_*.py`**, and the test classes and functions follow the convention of
-  pytest.
+- **pytest runs the tests.** A file is named `test_*.py`, and the test classes and functions follow
+  the convention of pytest.
 - **The reusable doubles live in `tests/fixtures/`.** Each one is production-shaped. Its name has
   the suffix `Fixture`, and it is never named like a test.
 
