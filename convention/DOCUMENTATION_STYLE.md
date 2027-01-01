@@ -458,6 +458,29 @@ is false.
   section "Contracts" of each language document does.
 - Never write `Foo` or `Bar`.
 
+## Keep a document true
+
+**Update the document in the same pull request as the change.** A change to behavior, to configuration, or to a public API
+also updates every document that describes it. The component's `README.md` is the usual one, because each component
+documents its configuration and its container bindings there. Never leave the documents for a later sweep.
+
+A document that describes the old behavior is worse than no document, because the reader trusts it. The file then asserts
+something that is false. [`COMMENTS.md`](COMMENTS.md#a-comment-never-states-a-transient-condition) describes the same
+failure for a comment. A later sweep also loses the reason for each edit, because the sweep is one large commit that no
+longer sits next to the change it explains.
+
+**The documentation is part of the definition of done.** A pull request that changes an env constant, a config property, a
+container binding, or a contract is not complete while a `README.md` still lists the old one. A breaking change on `master`
+also adds its entry to the upgrade guide, as [`UPGRADE_GUIDES.md`](UPGRADE_GUIDES.md) says.
+
+**Verify a claim before you write it.** A sentence about another file is a claim, and you check a claim rather than assert
+it. Open the file, and read the code the sentence describes. This governs a comment, a `README.md`, a pull request
+description, and a review reply.
+
+Warning: a wrong claim outlives wrong code, because the next reader trusts prose and does not check it.
+
+---
+
 ## When you edit an existing document
 
 Rewrite the paragraph you touch, not the whole file. A large style-only rewrite

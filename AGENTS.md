@@ -32,6 +32,60 @@ This is **Layer 1** of a three-layer guide:
 
 ---
 
+## Read before you start
+
+This guide gives each rule in a short form. Read the document before the work, because it has the full rule, the reasons
+and the examples:
+
+| Before you                            | Read                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| start or extend a port                | the documents in the order below this table                                                                                                                                                                                                                                                                                                                                              |
+| add a language                        | [`ADDING_NEW_LANGUAGE.md`](convention/ADDING_NEW_LANGUAGE.md), [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md), [`CI_TOOLS.md`](convention/CI_TOOLS.md)                                                                                                                                                                                                                              |
+| add a repository                      | [the shape of a repository](convention/ADDING_NEW_LANGUAGE.md#3-phase-2--the-template-repo-project-template-lang), [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md), and [`REPOSITORY_NAMING.md`](https://github.com/valkyrjaio/.github/blob/26.x/REPOSITORY_NAMING.md) and [`COPYRIGHT_HEADER.md`](https://github.com/valkyrjaio/.github/blob/26.x/COPYRIGHT_HEADER.md) in `.github` |
+| add a component or a protocol         | [`ADDING_A_MODULE.md`](convention/ADDING_A_MODULE.md), [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md), [`PROVIDERS.md`](convention/PROVIDERS.md), [contracts land first](convention/PULL_REQUESTS.md#contracts-land-first), and the document of the component                                                                                                                   |
+| change a component                    | the document of the component, and [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) for a breaking change                                                                                                                                                                                                                                                                             |
+| add a class, a contract or a method   | [`STRUCTURE.md`](convention/STRUCTURE.md), [`CONTRACTS.md`](convention/CONTRACTS.md), [`METHOD_NAMING.md`](convention/METHOD_NAMING.md), [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md), [`STATIC_METHODS.md`](convention/STATIC_METHODS.md)                                                                                                                                          |
+| add an exception                      | [`THROWABLES.md`](convention/THROWABLES.md)                                                                                                                                                                                                                                                                                                                                              |
+| add a provider, a binding or a config | [`PROVIDERS.md`](convention/PROVIDERS.md), [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md), [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)                                                                                                                                                                                                                          |
+| add a handler or an attribute         | [`HANDLERS.md`](convention/HANDLERS.md), [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                                                                                                                                                                                                                                                                                                     |
+| add a middleware, a stage or an entry | [`LIFECYCLE.md`](convention/LIFECYCLE.md), [`APPLICATION.md`](component/application/APPLICATION.md#entry-points)                                                                                                                                                                                                                                                                         |
+| change the build tool or the cache    | [`SINDRI.md`](convention/SINDRI.md), [`DATA_CACHE.md`](convention/DATA_CACHE.md)                                                                                                                                                                                                                                                                                                         |
+| write a test, or close a coverage gap | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md), [`TEST_VECTORS.md`](convention/TEST_VECTORS.md), [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md)                                                                                                                                                                                                            |
+| write a document or a comment         | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md), [`COMMENTS.md`](convention/COMMENTS.md)                                                                                                                                                                                                                                                                                   |
+| write a shell script                  | [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md)                                                                                                                                                                                                                                                                                                                                        |
+| add or change a CI tool               | [`CI_TOOLS.md`](convention/CI_TOOLS.md)                                                                                                                                                                                                                                                                                                                                                  |
+| add or change a workflow              | [`AGENTS.md` of `.github`](https://github.com/valkyrjaio/.github/blob/26.x/AGENTS.md)                                                                                                                                                                                                                                                                                                    |
+| commit, or open a pull request        | [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md), [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md), [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)                                                                                                                                                                                                                        |
+| push a change, or answer a review     | [`REVIEWS.md`](convention/REVIEWS.md)                                                                                                                                                                                                                                                                                                                                                    |
+| choose a version, or cut a release    | [`VERSIONING.md`](convention/VERSIONING.md), [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md), [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md)                                                                                                                                                                                                                              |
+
+Then read the guide of the language, `language/<name>/AGENTS.md`, which has the same kind of table.
+
+When you start or extend a port, read these in order:
+
+1. [`PRINCIPLES.md`](convention/PRINCIPLES.md) — what holds in every language, and why
+2. [`PORTS.md`](convention/PORTS.md) — the list of the ports, and how the languages differ
+3. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
+4. [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order and guarantees
+5. [`STRUCTURE.md`](convention/STRUCTURE.md) — the structure taxonomy
+6. [`THROWABLES.md`](convention/THROWABLES.md) — the exception hierarchy
+7. [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md) — binding keys and closures
+8. [`PROVIDERS.md`](convention/PROVIDERS.md) — the provider hierarchy and its contracts
+9. [`HANDLERS.md`](convention/HANDLERS.md) — handler contracts
+10. [`DATA_CACHE.md`](convention/DATA_CACHE.md) — the generated data classes
+11. [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md) — the component config shape
+12. [`SINDRI.md`](convention/SINDRI.md) — the build tool
+13. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
+14. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
+15. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
+16. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing and 100% coverage
+17. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results
+18. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors
+
+Then read the document of the component, and the guide of the language.
+
+---
+
 ## 1. What Valkyrja is
 
 Valkyrja is a single framework that is ported to several languages.
@@ -166,18 +220,14 @@ Then:
     [`COMMENTS.md`](convention/COMMENTS.md).
 11. **Update the documentation in the same pull request.** A change to behavior,
     to configuration, or to a public API also updates every document that
-    describes it. The component's `README.md` is the usual one, because each
-    component documents its configuration and its container bindings there.
+    describes it. The component's `README.md` is the usual one.
     Never leave the documents for a later sweep.
-    A document that describes the old behavior is worse than no document,
-    because the reader trusts it. This is the same failure that rule 10
-    describes for a comment: the file now asserts something that is false. A
-    later sweep also loses the reason for each edit, because the sweep is one
-    large commit that no longer sits next to the change it explains.
     **The documentation is part of the definition of done.** A pull request that
     changes an env constant, a config property, a container binding, or a
     contract is not complete while a `README.md` still lists the old one.
-    A breaking change on `master` also adds its entry to the upgrade guide. See [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md).
+    A breaking change on `master` also adds its entry to the upgrade guide. See
+    [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md). The reasons:
+    [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md#keep-a-document-true).
 12. **A workflow caller in GitHub Actions obeys the organization's rule on
     secrets.** The rule forbids `secrets: inherit` and states what a caller
     passes instead. The rule governs every repo, because each repo has its own
@@ -209,9 +259,8 @@ Then:
 16. **Verify a claim before you write it.** A sentence about another file is a
     claim, and you check a claim rather than assert it. Open the file, and read
     the code the sentence describes. This governs a comment, a `README.md`, a
-    pull request description, and a review reply. Warning: a wrong claim
-    outlives wrong code, because the next reader trusts prose and does not
-    check it.
+    pull request description, and a review reply. The reason:
+    [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md#keep-a-document-true).
 17. **Know how a call fails before you wrap it.** Name each way the call fails
     before you write the guard. A call reports a failure through a return
     value, through a warning, and through a throwable. A call can also do part
@@ -775,37 +824,10 @@ A contract carries no code example, because an example in one language becomes
 the spelling a port copies instead of the contract it must satisfy. The examples
 live in that component's `README.md` in each port, copied from the master.
 
-Read these in order when starting or extending a port:
+[Read before you start](#read-before-you-start) names the documents of `convention/` for each kind of work, and the
+repository [`README.md`](README.md#conventions) lists every one of them.
 
-1. [`PRINCIPLES.md`](convention/PRINCIPLES.md) — what holds in every language, and why
-2. [`PORTS.md`](convention/PORTS.md) — the list of the ports, and how the languages differ
-3. [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order and guarantees
-4. [`STRUCTURE.md`](convention/STRUCTURE.md) — the structure taxonomy
-5. [`THROWABLES.md`](convention/THROWABLES.md) — exception hierarchy
-6. [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md) — binding keys & closures
-7. [`HANDLERS.md`](convention/HANDLERS.md) — handler contracts
-8. [`DATA_CACHE.md`](convention/DATA_CACHE.md) — provider contracts & cache generation
-9. [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md) — the component config shape
-10. [`SINDRI.md`](convention/SINDRI.md) — `sindri` implementation
-11. [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) — testing & 100% coverage
-12. [`TEST_VECTORS.md`](convention/TEST_VECTORS.md) — the shared test inputs and expected results every port consumes
-13. [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) — the package that runs the vectors, the same in every language
-14. [`PORT_PARITY.md`](convention/PORT_PARITY.md) — the baseline every port reaches
-15. [`METHOD_NAMING.md`](convention/METHOD_NAMING.md) — method name prefixes
-16. [`ATTRIBUTES.md`](convention/ATTRIBUTES.md) — what a route attribute declares, and what it is named
-17. [`COMMENTS.md`](convention/COMMENTS.md) — what a comment may state
-18. [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) — the writing rules for documentation prose
-19. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
-20. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
-21. [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md) — the target branch, the branch names, and how a change splits
-22. [`REVIEWS.md`](convention/REVIEWS.md) — how to review your own diff, and how to answer a finding
-23. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-24. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-25. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
-26. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
-27. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
-
-Then the component the work touches:
+The component that the work touches has its own document:
 
 - [`APPLICATION.md`](component/application/APPLICATION.md) — boot, entry points and config
 - [`CONTAINER.md`](component/container/CONTAINER.md) — registration and resolution
@@ -816,7 +838,7 @@ Then the component the work touches:
 - Every other component has a document too, grouped as a reading order in
   [`README.md`](README.md)
 
-Then the port:
+The language has these documents:
 
 - `language/{name}/AGENTS.md` — the Layer-2 agent guide for that language
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
