@@ -4,7 +4,7 @@
 
 TypeScript provider contracts differ from PHP/Java in several important ways:
 
-- Decorators are supported for routing, alongside explicit registration
+- Decorators are supported for routes and listeners, alongside explicit registration
 - `new X()` used in array literals — `NewExpression` nodes carry the class name directly
 - The methods of a provider contract are instance methods. The framework calls them on the provider instances
 - Each publisher and each handler is a static method, because the generated cache calls them on the class
@@ -114,7 +114,17 @@ import type {HttpRouteProviderContract} from '@valkyrjaio/valkyrja/Http/Routing/
 export interface ComponentProviderContract extends ParentComponentProviderContract {
     getHttpProviders(app: ApplicationContract): HttpRouteProviderContract[]
 }
+
+// The guard exists at run time, and the interface does not.
+export namespace ComponentProviderContract {
+    export function instanceOf(value: object): value is ComponentProviderContract {
+        return 'getHttpProviders' in value
+    }
+}
 ```
+
+**Each protocol contract must declare its own guard**, which tests for the getter of that protocol. The HTTP application
+calls the guard to find the components that serve HTTP routes.
 
 A component implements only the protocol contracts for which it returns routes. A component with no routes implements
 `ComponentProviderContract` alone.

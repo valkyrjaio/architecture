@@ -384,10 +384,14 @@ is never a handler parameter.
 
 ## 6. Decorators and Explicit Registration
 
-The port supports both. A provider declares routes explicitly through
-`getRoutes()`, and it declares the controller classes to scan through
-`getControllerClasses()`. `sindri` reads the routing decorators of those classes
-statically. The runtime collector reads the decorators only when the application
+The port supports both, for routes and for listeners:
+
+- A route provider declares routes explicitly through `getRoutes()`. It declares the
+  controller classes to scan through `getControllerClasses()`.
+- A listener provider declares listeners explicitly through `getListeners()`. It
+  declares the listener classes to scan through `getListenerClasses()`.
+
+`sindri` reads the decorators of those classes statically. The runtime collector reads the decorators only when the application
 boots without the cache. That is the case in debug mode, and when the application
 binds no generated data.
 
