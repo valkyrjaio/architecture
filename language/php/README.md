@@ -510,8 +510,9 @@ the doc comment, and only the static analysis checks it.
 
 **The regex of a dynamic route must keep its PCRE delimiters.** `Regex::START` and `Regex::END` are `/^` and `$/`, so the
 cache holds a regex such as `/^\/users\/(?<id>[0-9]+)$/`. The `Matcher` calls `preg_match($regex, $path)`, and PCRE takes a
-pattern with delimiters. Without them `preg_match` fails with "Delimiter must not be alphanumeric, backslash, or NUL", and
-it does not only report that nothing matched.
+pattern with delimiters. For a bare `^…$`, `preg_match` reads `^` as the
+delimiter. It fails with "No ending delimiter '^' found" and returns `false`, and not the `0` of a pattern that matches
+nothing.
 
 [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits a port whose engine takes no delimiters to store the
 bare pattern. So do not remove the delimiters of PHP to match another port, and do not carry them into a port that cannot

@@ -15,7 +15,8 @@ Kotlin idiom.
 >
 > Kotlin is "nearly free from Java" and shares the JVM runtime, package root, and
 > provider contracts. Read [`java/AGENTS.md`](../java/AGENTS.md) alongside this
-> file; Kotlin follows it except where noted. Record a Kotlin-only decision here.
+> file; Kotlin follows it except where noted. Record a Kotlin-only
+> decision in [`README.md`](README.md), and add a summary here.
 
 ---
 
@@ -42,8 +43,9 @@ Kotlin idiom.
 ### Exceptions
 
 Every exception is **unchecked**. The root is the interface `ThrowableContract`, and each component has its own contract, such as
-`ContainerThrowable`. Every base and every `Component*` exception is abstract. Throw a concrete `Component<Specific>Exception`
-only.
+`ContainerThrowable`. The framework bases are abstract, and so are the two bases of each
+component, such as `ContainerRuntimeException` and `ContainerInvalidArgumentException`. Throw a concrete
+`Component<Specific>Exception` only, which extends one of the two.
 
 A `catch` cannot name the root. [`README.md`](README.md#1-throwables) has the detail, and it shows how to catch the root.
 

@@ -38,8 +38,9 @@ first is not right for that reason.
 
 ### Exceptions
 
-The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. Every base and every
-`Component*` exception is abstract. Throw a concrete `Component<Specific>Exception` only.
+The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. The framework bases are abstract, and so are the two bases of each
+component, such as `ContainerRuntimeException` and `ContainerInvalidArgumentException`. Throw a concrete
+`Component<Specific>Exception` only, which extends one of the two.
 
 [`README.md`](README.md#1-throwables) has the detail.
 

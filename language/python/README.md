@@ -663,8 +663,8 @@ async def __call__(self, scope, receive, send):
     await self.dispatch(scope, receive, send)
 ```
 
-The entry of each server lives in `valkyrja.<protocol>.application.entry.<runtime>`, and its class is `<Runtime>App`, such as
-`UvicornApp`.
+The entry of each server must live in `valkyrja.<protocol>.application.entry.<runtime>`, and its class must be named
+`<Runtime>App`, such as `UvicornApp`.
 
 ### CGI and Worker mode
 

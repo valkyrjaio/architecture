@@ -444,7 +444,8 @@ decorator argument never names a class directly.
 **Reference:** `SINDRI.md`
 
 - Separate npm package: `@valkyrjaio/sindri`
-- Dev dependency only — never in production
+- Dev dependency only — never in production. The framework has no
+  dependency on a parser or a code generator
 - Reads source with `ts-morph`, which wraps the TypeScript compiler API. The tool
   parses one file at a time, as syntax only, with no type checker
 - Resolves an import to its file with `ts.resolveModuleName` and NodeNext

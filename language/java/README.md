@@ -463,7 +463,8 @@ The command wins for these reasons:
 
 - Separate Maven/Gradle artifact: `io.valkyrja:sindri`
 - Dev/test scope only, and never in production. Give it a Gradle configuration of its
-  own, so it reaches neither the compile classpath nor the runtime classpath
+  own, so it reaches neither the compile classpath nor the runtime classpath. The framework has no
+  dependency on a parser or a code generator
 - The framework must publish a `-sources.jar`, so the build tool can read the source of
   each framework provider
 - Generates the cache data classes
@@ -549,12 +550,12 @@ public interface RepositoryContract<T> {
 
 ## 10. Entries
 
-**The default HTTP entry is `io.valkyrja.http.application.entry.App`.** It serves HTTP on the `HttpServer` of the JDK, so it
-needs no extra dependency. It is therefore the default, and not one more runtime with a directory of its own.
+**The default HTTP entry must be `io.valkyrja.http.application.entry.App`**, on the `HttpServer` of the JDK. It needs no extra
+dependency, so it is the default, and not one more runtime with a directory of its own.
 
-**A worker entry lives in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
-`io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry is a thin subclass
-of the `WorkerApp` of its protocol.
+**A worker entry must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
+`io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry must be a thin
+subclass of the `WorkerApp` of its protocol.
 
 ### The SDK of a runtime is optional
 
