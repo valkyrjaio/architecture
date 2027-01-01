@@ -4,6 +4,8 @@ Providers are the mechanism by which Valkyrja's framework and application code i
 container bindings, routes, CLI commands, and event listeners. This document covers the provider type hierarchy, the
 naming convention, and the contracts each provider type must satisfy.
 
+This document holds no code example. The `PROVIDER_CONTRACTS.md` of each port holds them.
+
 ---
 
 ## Provider Type Hierarchy
@@ -45,6 +47,8 @@ has.
 | `getContainerProviders()` | the application | the service providers of this component                |
 | `getEventProviders()`     | the application | the listener providers of this component               |
 
+Each list holds constructed providers, not references to their types.
+
 Each protocol has its own contract. The protocol contract extends the shared contract and adds one getter for the
 protocol's route providers. The protocol contract has the shared contract's name, so the port qualifies the shared one.
 
@@ -75,6 +79,8 @@ transitive dependencies are resolved automatically via `getComponentProviders()`
 ## ServiceProviderContract
 
 Registers container bindings. Returns a map of binding key to publisher method reference.
+`publishers()` takes no argument. A publisher takes the container and returns nothing. It registers its service on the
+container itself.
 
 **The `publishers()` map** — keys are binding identifiers, values are method references on the same class. Sindri reads
 this from AST and writes each value into the generated `AppContainerData` in the same shape the provider declared it — a
@@ -90,7 +96,7 @@ is the sole source of truth for what a service provider registers.
 
 **The static `make()` factory** — an optional companion pattern for service classes. A publisher normally constructs the
 service inline, and the service class carries no registration code. A service class may instead define a static `make()`
-factory that receives the container and returns an instance. The publisher then delegates to it.
+factory that receives the container and an optional list of arguments, and returns an instance of its own class. The publisher then delegates to it.
 
 This moves ownership of instantiation into the class. Use it when more than one caller must reuse the construction step.
 Otherwise construct the service in the publisher, which is the usual form. Neither form uses
@@ -115,7 +121,7 @@ Registers HTTP routes, either explicitly via `getRoutes()` or via annotated cont
 
 **Handler method pointer convention** — route handlers must be static methods on the same provider class, or named by
 the handler attribute on an annotated controller ([`ATTRIBUTES.md`](ATTRIBUTES.md)). No inline closures or lambdas in
-route definitions.
+route definitions. [`HANDLERS.md`](HANDLERS.md) states what each handler takes and returns.
 
 **Why handlers live on the route, not in a separate list** — an alternative design would have the provider expose a
 separate `getHandlers()` method (or similar), leaving each route without a handler at definition time, and rely on the
@@ -325,8 +331,8 @@ All provider list methods must satisfy the build tool contract — simple litera
 
 ```
 ✅ Simple list/array literal
-✅ Class references (::class / .class / ClassName / string constants)
-✅ Method pointer references ([self::class, 'method'])
+✅ Class references, in the form that the language has
+✅ References to a named method
 ✅ Route/Listener constructor calls with literal arguments
 
 ❌ Conditional logic (if / switch / ternary)
