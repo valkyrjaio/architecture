@@ -328,6 +328,7 @@ authenticator.unauthenticate(user.getIdValue())
 An identifier that survives the sign-in lets anyone who knew it before act as the user
 after. So the session authenticator replaces the identifier of the session with a random one
 when a user signs in. The session keeps its values, and your application adds no call.
+A cookie session keeps its identifier, because that is the name of the cookie.
 
 An application that carries the identifier itself, as with the cache session, reads the
 new one with `getId` after `authenticate` returns, and gives it to the visitor

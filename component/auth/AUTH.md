@@ -433,6 +433,8 @@ Authentication changes the trust level, so the session identifier changes with i
 a user signs in, the session authenticator must replace the identifier with a random one by
 itself ([`SESSION.md`](../session/SESSION.md)). It does so before it stores the user, and the
 session keeps its values. An application adds no call of its own.
+A cookie session keeps its identifier, because the identifier is the name of the cookie and
+identifies no visitor.
 
 The replacement is an overridable step, because an application with one user can need to
 keep its identifier.
