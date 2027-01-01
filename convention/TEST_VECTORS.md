@@ -569,14 +569,23 @@ Write every pull request of the change before the first one merges: the rule in
 architecture, the vectors in Forseti, and one for each language. The languages then test
 the vectors before the vectors are final.
 
-1. Open the pull request with the rule and the pull request with the vectors.
-2. Open each language pull request as a draft, and pin the head commit of the vector pull
+1. Open the pull request with the rule.
+2. Open the pull request with the vectors as a draft, and leave the `claude-review` label
+   off. The automated review reads only the merged rules, so it reports that no document
+   gives the new one.
+3. Open each language pull request as a draft, and pin the head commit of the vector pull
    request in its `parity.json`. Its tests then run the new cases. Move the pin when that
    head commit changes.
-3. Wait until every pull request is green and its review has no finding.
-4. Merge the rule, and then the vectors.
-5. Move the pin of each language pull request to the merged commit on Forseti's `master`.
-   Mark the pull request ready. Merge it when it is green again and its review has no finding.
+4. Wait until the checks of every pull request are green, every language passes the new
+   cases, and the pull request with the rule has no open finding. Merge the rule.
+5. Mark the vector pull request ready. To give it the label, add the label before you mark
+   it ready. Merge it when it has no open finding.
+6. Move the pin of each language pull request to the merged commit on Forseti's `master`.
+   Mark the pull request ready. Merge it when it is green again and has no open finding.
+
+When the rule is merged already, leave out step 1, and the parts of steps 2 and 4 about the
+label and the rule. The vector pull request can then get the label as soon as it opens. It
+still stays a draft until every language passes the new cases.
 
 The pin is the only link between the pull requests. No description names another pull
 request ([`PULL_REQUESTS.md`](PULL_REQUESTS.md#cross-language-changes)).
