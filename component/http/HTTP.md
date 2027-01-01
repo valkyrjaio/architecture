@@ -431,10 +431,14 @@ A JSON request parses its body when the media type of the `Content-Type` header 
 It does not parse an empty body, or a body with another media type, such as
 `application/json-patch+json`.
 
-| Body                                              | Message                                       |
-| ------------------------------------------------- | --------------------------------------------- |
-| a text that is not valid JSON                     | `The body is not valid JSON`                  |
-| valid JSON that is not an object and not an array | `The JSON body must be an object or an array` |
+| Body                                              | Message                                            |
+| ------------------------------------------------- | -------------------------------------------------- |
+| a text that is not valid JSON                     | `The body is not valid JSON`                       |
+| valid JSON that is not an object and not an array | `The JSON body must be an object or an array`      |
+| JSON that nests more than 512 levels              | `The JSON body must not nest more than 512 levels` |
+
+Each object and each array is one level, and the outermost one is the first. A body of 512
+levels is valid.
 
 Each method answers for both kinds:
 
