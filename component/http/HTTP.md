@@ -14,10 +14,9 @@ and the spelling then travels further than the rule.
 
 ## What the component owns
 
-Http takes a request and produces a response. It is a **protocol component**, so
-it runs the seven-stage pipeline in
-[`LIFECYCLE.md`](../../convention/LIFECYCLE.md) and shares that pipeline's shape
-with Cli, Grpc and Queue.
+Http takes a request and produces a response. It is a **protocol component**, so it
+runs the pipeline in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md) and shares that
+pipeline's shape with Cli, Grpc and Queue.
 
 The component owns no server. A runtime receives the bytes and hands the
 component a request; the component never binds a port or reads a socket.
@@ -49,8 +48,8 @@ component a request; the component never binds a port or reads a socket.
 
 ## Structure
 
-The component is seven areas. Each holds one concern, and the shape inside each
-repeats.
+The component is divided into areas. Each holds one concern, and the shape inside
+each repeats.
 
 | Area           | Holds                                                                         |
 | -------------- | ----------------------------------------------------------------------------- |
@@ -270,12 +269,12 @@ the collection actually holds.
 ### Cache a whole response
 
 A response cache is middleware, and it needs **both** halves registered: the
-stage-1 side reads the cache and short-circuits, and the stage-7 side writes it.
-Registering only one half silently does nothing useful — the read with no write
-never hits, and the write with no read never serves.
+`RequestReceived` side reads the cache and short-circuits, and the `ResponseSent`
+side writes it. Registering only one half silently does nothing useful — the read
+with no write never hits, and the write with no read never serves.
 
 One entry answers every visitor, so a response that belongs to one visitor must
-stay out of the cache. Three rules decide, and each rule is one protected method
+stay out of the cache. These rules decide, and each rule is one protected method
 that an application overrides:
 
 | Method                | Default                                                                                                                                                           |
@@ -310,7 +309,7 @@ every other attribute. It does so in debug mode too. The write half makes the ke
 of the request that it receives, and it stores the response only when the
 attribute holds the same key. No override changes this rule.
 
-- A response of the first stage, a replay included, comes before the dispatch.
+- A response of `RequestReceived`, a replay included, comes before the dispatch.
   The write half then receives the request that arrived, which holds no key.
 - A `RequestReceived` middleware listed after the cache can change the host or
   the path. The two keys then differ, and the cache stores nothing.
@@ -358,9 +357,9 @@ object. Each contract's shape is in
 
 ### Redirect a trailing slash
 
-A middleware of the component redirects a path that ends with a slash, other than `/`, to
-the path without its trailing slashes. **The client stays on the same host.** Three
-rules for the target keep it there:
+A middleware of the component redirects a path that ends with a slash, other than
+`/`, to the path without its trailing slashes. **The client stays on the same
+host.** These rules for the target keep it there:
 
 - The target names no scheme and no host. It takes only the path, the query and the
   fragment from the uri of the request, where the uri has them.
@@ -404,10 +403,10 @@ several parts of a `multipart/form-data` body share one name, and RFC 6265 lets
 a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
 names one parameter and is never a path into a tree.
 
-Each of the four list collections maps a name to the list of its values, in the
-order the request sent them. The collection keeps the names in the order each
-name first appears. A value that is empty stays in its list. The name order is
-this contract's own rule, because the map of a language can promise no order.
+Each of these list collections maps a name to the list of its values, in the order the
+request sent them. The collection keeps the names in the order each name first
+appears. A value that is empty stays in its list. The name order is this contract's
+own rule, because the map of a language can promise no order.
 
 Grouping by name drops the order between two names, so `a=1&b=2&a=3` cannot be
 rebuilt from the collection. Read the query string from the uri when the exact
@@ -486,7 +485,7 @@ The body is a stream in every port, and the contract is the same: read, write,
 seek, tell, close, detach, report its size, report whether it is readable,
 writable and seekable, and report its metadata.
 
-Two backings satisfy it, and which one a port uses is a language fact:
+Each of these backings satisfies it, and which one a port uses is a language fact:
 
 | Backing             | Used where                                              |
 | ------------------- | ------------------------------------------------------- |
@@ -574,8 +573,8 @@ parses a string.
 ## The server
 
 The **request handler** owns the pipeline. It declares `run` as the entry point a
-runtime calls, and `handle` as the method that produces the response from the
-first five stages. The other steps, and the contract that a server adapter
+runtime calls, and `handle` as the method that produces the response from the stages
+before `SendingResponse`. The other steps, and the contract that a server adapter
 implements to send the response, are in
 [`LIFECYCLE.md`](../../convention/LIFECYCLE.md#the-server-handler).
 
@@ -584,7 +583,8 @@ handler, so a route is reachable from the container as well as from the handler'
 own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
 The handler also sets the response on the container when `handle` has produced it.
-`send` sets the response again after stage 6, because stage 6 can replace it.
+`send` sets the response again after `SendingResponse`, because that stage can
+replace it.
 
 ---
 

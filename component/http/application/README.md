@@ -49,8 +49,8 @@ or the list you pass takes that built-in away.
 
 The Http entry point binds your config class under `HttpConfigContract`.
 `HttpConfig` implements the contract, and the defaults above are that class's
-own. A class that implements the contract from nothing supplies all seven
-properties itself.
+own. A class that implements the contract from nothing supplies every
+property itself.
 
 Warning: nothing falls back. The boot binds the contract only where the
 application's own config implements it. An application that implements nothing
