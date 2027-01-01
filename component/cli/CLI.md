@@ -175,8 +175,14 @@ to, and an option also declares whether it takes a value or takes none.
 Give each one a description, because the help output prints it.
 
 **An option of a command must not take a short name of an option that every command
-has.** One letter must mean the same thing on every command. The version command
-therefore gives its `--short` option no short name, because `-s` means `--silent`.
+has.** One letter must mean the same thing on every command.
+
+- **A command that the component ships** must not take a default short name of those
+  options. The version command therefore gives its `--short` option no short name,
+  because `-s` is the default short name of `--silent`.
+- **A command of an application** must not take a short name that the config of the
+  application gives to those options.
+
 A short name is case-sensitive, so `-n` and `-N` are two names.
 
 **A declared type is validated before the handler runs, and cast when it is

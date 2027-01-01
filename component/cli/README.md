@@ -682,6 +682,9 @@ myapp version --short          // the version number only
 myapp list:bash myapp          // the command names, for shell completion
 ```
 
+On the `version` command, `--short` prints the version number only, and
+`--plain` prints the version information without the banner.
+
 The help page prints the command's name, its description and its usage line,
 then each declared parameter with its description, its mode, its value
 placeholder, its valid values and its default value. The command's own help
@@ -706,8 +709,9 @@ The first two rewrite the invocation. An input that carries `--help` becomes a
 `help` invocation for the command that was named, so the help page and the
 `help` command print the same thing. The other three set the run's flags.
 
-Warning: an option of your own command must not take a short name from this table, or a
-short name that your config gives to a global option. One letter must mean the same thing
+The table gives the default short names, and your config can change each one. Warning: an
+option of your own command must not take a short name that a global option has in your
+config. One letter must mean the same thing
 on every command. A short name is case-sensitive, so your command can use `-n`, but not
 `-N`.
 
