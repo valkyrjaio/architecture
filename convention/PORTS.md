@@ -142,7 +142,8 @@ Every port shares the same architectural identity:
 
 **Language-specific notes:**
 
-- `BaseException` is the Throwable equivalent
+- `BaseException` is the Throwable equivalent, and the root throwable extends `Exception`, so that `except Exception`
+  catches it
 - `RuntimeError` is the RuntimeException equivalent
 - `ValueError` is the closest to `InvalidArgumentException` — `ValkyrjaInvalidArgumentException` extends `ValueError`
   for language-level catchability while preserving cross-port parity name
