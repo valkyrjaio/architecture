@@ -60,10 +60,12 @@ namespace Valkyrja\Log\Logger\Abstract;
 abstract class Logger implements LoggerContract {}
 ```
 
-## The order of the members
+## The order of the methods
 
-The component document sets the order of the methods of a contract, and every port
-follows it. A definition of the same contract in Forseti sets the order where one exists.
+The `Order` table of the component document sets the order of the methods of a contract,
+and every port follows it. Where that table does not name them, the table of the
+operations in the same document sets the order. A definition of the contract in Forseti
+([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md)) sets the order where one exists.
 
 A contract that extends another lists only its own methods. The inherited methods come
 first in an implementation.
@@ -78,7 +80,11 @@ A class holds its methods in this order:
 5. The `protected` methods.
 6. The `private` methods.
 
-An abstract method comes last in its group.
+An abstract method comes after each other method of the same visibility. The static
+methods count apart from the instance methods. So an abstract `public` method comes after
+group 4, also when the contract declares it.
+
+These rules do not cover a test class.
 
 ```php
 interface ReaderContract
@@ -116,11 +122,11 @@ class SeekableReader implements SeekableReaderContract
 and an instance method in Java sits in the static group in PHP, and in the group of its
 visibility in Java.
 
-In Go, the `New…` function takes the place of the constructor, and an embedded interface
-is the first line of the contract that extends it. A method of the
-steps contract takes the place of a `protected` one
-([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)). Each other exported method
-is `public`, and each unexported method is `private`.
+In Go, the `New…` function takes the place of the constructor, and each other function
+that returns the type follows it. An embedded interface is the first line of the
+contract that extends it. A method of the steps contract takes the place of a
+`protected` one ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)). Each
+other exported method is `public`, and each unexported method is `private`.
 
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
 sets the order of the properties of a config.
