@@ -58,7 +58,8 @@ over a network turns that into one request.
 
 **`increment` and `decrement` are atomic.** A read, an addition and a write are
 separate operations, and two callers interleave between them, so a counter built that
-way loses increments. That is the reason the component declares them at all.
+way loses increments. That is the reason the component declares `increment` and
+`decrement` at all.
 
 **`forever` is a separate operation, not a lifetime value.** A caller that means
 "no expiry" says so, rather than passing a number that happens to be large.
