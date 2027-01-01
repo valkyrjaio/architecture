@@ -85,8 +85,8 @@ config implements that contract.
 | ---------- | ---------------------------------------------- |
 | `Cli/Http` | Cli the commands that read an HTTP application |
 
-When a command that reads a gRPC or a queue application is added, its bridge takes the
-same shape, in `Bifrost/Cli/Grpc` or `Bifrost/Cli/Queue`.
+The bridge of a command that reads a gRPC or a queue application takes the same
+shape, in `Bifrost/Cli/Grpc` or `Bifrost/Cli/Queue`.
 
 ### Cli/Http
 
