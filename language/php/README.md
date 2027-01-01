@@ -1,33 +1,25 @@
 # PHP Port — Implementation Notes
 
-> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`
+> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
+> `SINDRI.md`
 
-The documents in `component/` and `convention/` are what every port is measured against, PHP included.
-
-> **Warning: this document is a plan, and parts of it predate the current contracts.** It was written before the
-> component and convention documents existed, so an item here may describe a shape those documents have since settled
-> differently. **They govern.** Read the component's own document before you act on an item below, and treat a
-> disagreement as this plan being out of date.
+The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
+component's own document before you act on a rule below.
 
 ---
 
-## Status
-
-**Existing implementation requires the following changes.** Nothing here is net-new architecture — it is alignment work
-to make PHP consistent with the cross-port decisions.
-
----
-
-## 1. Throwables — Rename and Abstract
+## 1. Throwables
 
 **Reference:** `THROWABLES.md`
 
-### Rename all exceptions and throwables
+### Name every exception and throwable by the convention
 
-Every exception and throwable across every component must be renamed to follow the convention:
+Every exception and throwable across every component must follow the convention:
 
-- Framework base → `Valkyrja*` (e.g. `ValkyrjaThrowable`, `ValkyrjaRuntimeException`,
-  `ValkyrjaInvalidArgumentException`)
+- Root → the interface `ThrowableContract`, with no framework prefix. Every throwable of the framework carries it, the
+  bases included, so one `catch (ThrowableContract $e)` catches them all
+- Component contract → `<Component>Throwable` (e.g. `ContainerThrowable`), which extends `ThrowableContract`
+- Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`)
 - Component → `ComponentName*` (e.g. `ContainerRuntimeException`, `HttpRuntimeException`)
 - Shared subcomponent → `ParentComponentSubComponent*` (e.g. `HttpRoutingRuntimeException`,
   `CliRoutingRuntimeException`)
@@ -36,23 +28,20 @@ Every exception and throwable across every component must be renamed to follow t
 - Sub-subcomponent → prepend only as many parent names as the name needs to collide with nothing a
   caller sees beside it
 
-### Make all base and categorical exceptions abstract
+### All base and categorical exceptions are abstract
 
-- `ValkyrjaThrowable` → abstract
-- `ValkyrjaRuntimeException` → abstract
-- `ValkyrjaInvalidArgumentException` → abstract
-- Every `Component*RuntimeException` → abstract
-- Every `Component*InvalidArgumentException` → abstract
+- `ValkyrjaRuntimeException`
+- `ValkyrjaInvalidArgumentException`
+- Every `Component*RuntimeException`
+- Every `Component*InvalidArgumentException`
 
-### Ensure every component has categorical abstracts
+### Every component has categorical abstracts
 
 Every component must ship `ComponentRuntimeException` and `ComponentInvalidArgumentException` even if currently unused.
-Add where missing.
 
-### Create specific concrete exceptions per throw site
+### Throw a specific concrete exception per throw site
 
-Audit every `throw` statement in the codebase. Every throw must use a specific concrete exception named for the problem.
-No throwing abstract base exceptions.
+Every throw must use a specific concrete exception named for the problem. No throwing abstract base exceptions.
 
 ---
 
@@ -62,16 +51,14 @@ No throwing abstract base exceptions.
 
 ### No per-component constants files
 
-**Retired.** PHP names a class natively and the compiler checks it, so a constants file of FQN strings adds a second
-place to get the name wrong. Only a port whose binding keys are strings holds one. See
+PHP names a class natively and the compiler checks it, so a constants file of FQN strings adds a second place to get the
+name wrong. Only a port whose binding keys are strings holds one. See
 [`CONTAINER_BINDINGS.md`](../../convention/CONTAINER_BINDINGS.md).
-
-Binding-key constants that a port genuinely needs are a different thing, and this does not retire those.
 
 ### Container bindings declare their factory
 
 A provider's `publishers()` map holds a reference to a named method, because the build tool reads that map statically. A
-binding registered directly takes any callable. Either way, remove dynamic reflection-based instantiation:
+binding registered directly takes any callable. Neither form uses dynamic reflection-based instantiation:
 
 ```php
 // Right — in a provider's publishers() map, a reference to a named method.
@@ -103,8 +90,8 @@ A binding made outside a provider cannot reach the generated cache, whichever fo
 
 ### publishers() map — the sole registration mechanism
 
-Service providers must return a `publishers()` map of service IDs to static method references. The `provides()` method
-from earlier versions is removed — the publishers map is the sole source of truth. Sindri reads this map via AST:
+Service providers must return a `publishers()` map of service IDs to static method references. The publishers map is the
+sole source of truth. Sindri reads this map via AST:
 
 ```php
 public function publishers(): array
@@ -129,7 +116,7 @@ by its contract.
 
 ### Static `make()` factory — an optional alternative
 
-The publisher constructs the service inline. This is what the framework does everywhere. A service class implements its
+The publisher constructs the service inline, and the framework uses this form everywhere. A service class implements its
 contract and carries no registration code.
 
 A service class may instead expose a static `make()` factory that the publisher delegates to:
@@ -141,7 +128,7 @@ class SlackNotifier implements NotifierContract
 
     public static function make(ContainerContract $container, array $arguments = []): static
     {
-        return new static($container->getSingleton(HttpConfig::class)->key);
+        return new static($container->getSingleton(SlackConfigContract::class)->slackWebhookUrl);
     }
 }
 
@@ -169,8 +156,9 @@ Publisher callbacks have access to the full container binding API:
 ### Provider list methods must return simple list literals
 
 All `getComponentProviders()`, `getContainerProviders()`, `getEventProviders()`, `getCliProviders()`,
-`getHttpProviders()`, `getControllerClasses()`, `getRoutes()`, `getListeners()` methods must return simple array
-literals with no conditional logic, variables, or method calls other than constructors.
+`getHttpProviders()`, `getGrpcProviders()`, `getQueueProviders()`, `getControllerClasses()`, `getRoutes()`,
+`getListenerClasses()`, `getListeners()` methods must return simple array literals with no conditional logic, variables,
+or method calls other than constructors.
 
 ---
 
@@ -180,8 +168,11 @@ literals with no conditional logic, variables, or method calls other than constr
 
 ### The typed handler signatures
 
-These are settled and already implemented. A route handler takes the container and the **route**; only a listener takes
-a map. See [`HANDLERS.md`](../../convention/HANDLERS.md).
+A route handler takes the container and the **route**; only a listener takes a map. The handler reads the route from its
+argument. Later code that does not receive the route as an argument takes it from the container, under `RouteContract`.
+Warning: a stage can run without a matched route, such as `ThrowableCaught` after an early failure. The container then
+holds no route, and it throws. Call `has(RouteContract::class)` first. See
+[`HANDLERS.md`](../../convention/HANDLERS.md).
 
 ```php
 // HTTP routes
@@ -190,26 +181,45 @@ a map. See [`HANDLERS.md`](../../convention/HANDLERS.md).
 // CLI routes
 /** callable(ContainerContract, RouteContract): OutputContract */
 
+// gRPC routes
+/** callable(ContainerContract, RouteContract): ServiceResponseContract */
+
+// Queue routes
+/** callable(ContainerContract, RouteContract): JobResult */
+
 // Event listeners
 /** callable(ContainerContract, array<string, mixed>): mixed */
 ```
 
-### Add the handler attributes to route/listener data classes
+### The handler attributes
 
-Routes need `#[Handler]` attribute support on controller/action methods, and listeners need `#[ListenerHandler]`.
-Each attribute carries a reference to the handler method, not an inline closure — an attribute argument has to be a
-constant expression, so a closure does not compile there:
+A controller/action method takes the `#[Handler]` attribute, and a listener method takes the `#[Handler]` attribute of
+the Event component. Each attribute carries a reference to the handler method, not an inline closure, because the build
+tool reads the attribute and cannot carry a function body. PHP 8.4 also rejects a closure there at compile time, because
+an attribute argument has to be a constant expression. PHP 8.5 accepts a static closure, and the rule stays for the first
+reason:
 
 ```php
 #[Handler([UserController::class, 'showHandler'])]
-#[Parameter('id', pattern: '[0-9]+')]
-public function show(int $id): ResponseContract {}
+#[Parameter('id', regex: '[0-9]+')]
+public function show(string $id): ResponseContract {}
 ```
 
-### Add #[Parameter] attribute
+### The #[Parameter] attribute
 
-Routes with dynamic segments need `#[Parameter]` attribute support on controller/action methods carrying the parameter
-name and pattern.
+A controller/action method of a route with dynamic segments takes a `#[Parameter]` attribute that carries the parameter
+name and regex. The attribute goes on the method, or on the method parameter that receives the value. The attribute does
+not repeat, so a route with two dynamic segments puts one on each method parameter:
+
+```php
+#[Handler([PostController::class, 'showHandler'])]
+public function show(
+    #[Parameter('user', regex: '[0-9]+')]
+    string $user,
+    #[Parameter('post', regex: '[0-9]+')]
+    string $post,
+): ResponseContract {}
+```
 
 ---
 
@@ -217,24 +227,24 @@ name and pattern.
 
 **Reference:** `SINDRI.md`
 
-### Move the file generation and the `make:*` commands to sindri
+### `sindri` holds the file generation and the `make:*` commands
 
-- Move all file generation, scaffolding, and `make:*` commands to `sindri`
-- The framework must have zero AST or build tooling dependencies after this change
+- All file generation, scaffolding, and `make:*` commands belong in `sindri`
+- The framework must have zero AST or build tooling dependencies
 - `sindri` is a `require-dev` dependency only — never in production
 
-### Cache generation in sindri — complete
+### Cache generation in sindri
 
-`sindri` walks the provider tree with nikic/php-parser and generates `AppContainerData`, `AppEventData`,
-`AppHttpRoutingData`, and `AppCliRoutingData`. The framework holds no cache generation command.
+`sindri` must walk the provider tree with nikic/php-parser and generate one data class for each major component. The
+framework must hold no cache generation command.
 
 ---
 
 ## 6. Provider Contracts
 
-**Reference:** `DATA_CACHE.md`
+**Reference:** `PROVIDERS.md`, `DATA_CACHE.md`
 
-### Implement ComponentProviderContract and the protocol contracts
+### ComponentProviderContract and the protocol contracts
 
 ```php
 interface ComponentProviderContract
@@ -243,8 +253,8 @@ interface ComponentProviderContract
      * Get the component providers this component depends on.
      * The framework ensures all listed components are fully registered
      * before this component's providers are registered.
-     * Sindri reads this list during the dependency resolution pass (Step 1a), in
-     * the order it is declared, and reads a provider each time a list names it.
+     * Sindri reads this list when it walks the provider tree, in the order it
+     * is declared, and reads a provider each time a list names it.
      */
     public function getComponentProviders(ApplicationContract $app): array;
     public function getContainerProviders(ApplicationContract $app): array;
@@ -269,34 +279,37 @@ implements only the protocol contracts for which it returns routes.
 Example implementation:
 
 ```php
+use App\Provider\UserServiceProvider;
 use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
+use Valkyrja\Http\Application\Provider\HttpApplicationComponentProvider;
+use Valkyrja\Session\Provider\SessionComponentProvider;
 
-class HttpComponentProvider implements ComponentProviderContract
+class AppHttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
         return [
-            new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),       // HTTP depends on Event
+            new HttpApplicationComponentProvider(),  // the components that HTTP needs
+            new SessionComponentProvider(),          // the application uses Session
         ];
     }
 
     public function getContainerProviders(ApplicationContract $app): array
     {
         return [
-            new HttpServiceProvider(),
-            new HttpMiddlewareProvider(),
+            new AppHttpServiceProvider(),
+            new UserServiceProvider(),
         ];
     }
 
     public function getEventProviders(ApplicationContract $app): array
     {
-        return [new HttpListenerProvider()];
+        return [new AppHttpListenerProvider()];
     }
 
     public function getHttpProviders(ApplicationContract $app): array
     {
-        return [new HttpRouteProvider()];
+        return [new AppHttpRouteProvider()];
     }
 }
 ```
@@ -312,7 +325,9 @@ The application finds the components of its protocol with `instanceof`. A PHP
 class implements an interface only when the class, or a parent, names that
 interface. A `use` alias tells two classes of the same name apart in one file.
 
-### Implement HttpRouteProviderContract and CliRouteProviderContract
+### The route provider contracts
+
+`CliRouteProviderContract`, `GrpcRouteProviderContract` and `QueueRouteProviderContract` have the same shape.
 
 ```php
 interface HttpRouteProviderContract
@@ -322,7 +337,7 @@ interface HttpRouteProviderContract
 }
 ```
 
-### Implement ListenerProviderContract
+### ListenerProviderContract
 
 ```php
 interface ListenerProviderContract
@@ -341,45 +356,46 @@ interface ListenerProviderContract
 ### No valkyrja.yaml needed
 
 The application config class is the build tool entry point — it already lists all component providers. No separate yaml
-file required.
+file required. Each protocol that the application serves has its own config class:
 
 ```php
-// AppConfig — this IS the build tool entry point
-new AppConfig(
-    providers: [
-        new HttpComponentProvider(),
-        new ContainerComponentProvider(),
-        new EventComponentProvider(),
-        new CliComponentProvider(),
-        new App\Providers\AppProvider(),
-    ]
-)
+namespace App\Http;
+
+use App\Http\Provider\AppHttpComponentProvider;
+use Valkyrja\Http\Application\Data\HttpConfig;
+
+// The HTTP config — this IS the build tool entry point
+final class Config extends HttpConfig
+{
+    public function __construct()
+    {
+        parent::__construct(
+            namespace: 'App',
+            dir: __DIR__ . '/../../..',
+            dataPath: 'src/App/Http/Data',
+            dataNamespace: 'App\\Http\\Data',
+            providers: [
+                new AppHttpComponentProvider(),
+            ],
+        );
+    }
+}
 ```
 
-### Drop the component provider constants class
+Sindri reads the class and does not run it. It reads `namespace`, `dir`, `dataPath`, `dataNamespace` and `providers` from
+the `parent::__construct()` call. So pass each one there by name, as a literal. `dir` can also join `__DIR__` to a
+literal.
 
-A constants class that provides string aliases for component provider class references must not be created. If it
-exists, remove it. It would allow developers to write `HttpConstants::HTTP_COMPONENT_PROVIDER` in the config which the
-build tool cannot resolve from AST.
+### No component provider constants class
+
+A constants class that provides string aliases for component provider class references must not be created. It would
+allow developers to write `HttpConstants::HTTP_COMPONENT_PROVIDER` in the config which the build tool cannot resolve
+from AST.
 
 A binding-key constants file that a port genuinely needs is a different thing, and is unaffected. PHP needs none.
 
-### Ensure all provider list methods return constructed providers
+### All provider list methods return constructed providers
 
-Audit all provider list methods (`getComponentProviders`, `getContainerProviders`, `getHttpProviders` etc.) to ensure
-they return a literal list of constructed providers — never a constant reference, and never a `::class` string, which
-the declared provider-contract array type does not accept. A publish callback is the separate case that takes a
-method reference.
-
----
-
-## Priority Order
-
-1. **Throwable renaming and abstraction** — foundational, everything else builds on stable exception types
-2. **Provider contract interfaces**
-3. **publishers() map migration**
-4. **Handler contracts and #[Handler] attribute**
-5. **#[Parameter] attribute**
-6. **File generation and `make:*` commands to sindri**
-7. **Retired** — per-component container constants files are not built; see §2
-8. **Explicit binding factories** — additive, can happen incrementally per component
+Every provider list method (`getComponentProviders`, `getContainerProviders`, `getHttpProviders` etc.) returns a literal
+list of constructed providers — never a constant reference, and never a `::class` string, which the declared
+provider-contract array type does not accept. A publish callback is the separate case that takes a method reference.
