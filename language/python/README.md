@@ -88,6 +88,9 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
 a class with an abstract method, and `BaseException` has a `__new__` of its own. So an abstract exception constructs, and
 an unimplemented `@abstractmethod` on it changes nothing.
 
+Warning: a throwable that extends a contract without one of the bases must declare `get_trace_code`. Python reports nothing
+when the method is missing, and the method then returns `None`.
+
 A base can raise an error in its constructor instead. Each abstract class then marks itself, and the constructor reads the
 mark from the class that the caller named:
 
