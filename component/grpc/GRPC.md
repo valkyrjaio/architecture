@@ -32,8 +32,8 @@ the only place a library is named.
 | Subcomponent  | Holds                                                                                     |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `Message`     | the call, the response, and every value type they carry                                   |
-| `Routing`     | route data, collection, matching, and dispatch                                            |
-| `Middleware`  | the stage contracts and the stage handlers                                                |
+| `Routing`     | route data, collection, matching, dispatch, and the route stages                          |
+| `Middleware`  | the contracts and the handlers of the other stages                                        |
 | `Server`      | the service handler, and the transport adapter                                            |
 | `Support`     | helpers shared across the component                                                       |
 | `Throwable`   | the component's throwable contract and its exceptions                                     |
@@ -53,7 +53,7 @@ The component is the five areas every protocol has.
 | `Message/`     | the call, and everything that travels with it                                 |
 | `Routing/`     | the methods, and what turns a call into one                                   |
 | `Server/`      | the handler that runs a call end to end, and the adapters                     |
-| `Middleware/`  | one contract per pipeline stage, and the handlers                             |
+| `Middleware/`  | one contract per stage that `Routing/` does not hold, and the handlers        |
 | `Application/` | the gRPC application, its entry points, its component provider and its config |
 
 `Application` takes the shape that every protocol's application takes
@@ -75,6 +75,23 @@ The component is the five areas every protocol has.
 **The deadline and the cancellation are separate.** A deadline passes on its
 own; a cancellation is something the caller did. A port that treated them as one
 could not tell a slow call from an abandoned one.
+
+### `Routing/`
+
+**The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
+`Routing/Middleware/` holds their contracts and their handlers, in the same
+`Contract/` and `Handler/` directories as the `Middleware/` area. The service
+provider of `Routing` binds their handlers. A route lists its middleware, and
+`RouteMatched` and `RouteDispatched` receive the route, so the stages in
+`Middleware/` would make the subcomponents depend on each other.
+
+### `Middleware/`
+
+This area holds the other stages: `CallReceived`, `ThrowableCaught`,
+`SendingResponse` and `ResponseSent`. `Contract/` holds
+**exactly one contract per stage**, named for the stage, and `Handler/` holds one
+handler per stage that runs the middleware attached to it. The stages and their
+names are in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 
 ### `Server/`
 
