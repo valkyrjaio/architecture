@@ -30,7 +30,7 @@ component a request; the component never binds a port or reads a socket.
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `Message`     | the request, the response, and every value type they carry                                |
 | `Routing`     | route data, collection, matching, dispatch, and the route stages                          |
-| `Middleware`  | the contracts and the handlers of the other four stages                                   |
+| `Middleware`  | the contracts and the handlers of the other stages                                        |
 | `Server`      | the request handler that runs the pipeline                                                |
 | `Client`      | the outbound client, for a request this application sends                                 |
 | `Struct`      | typed request and response data, validated at the boundary                                |
@@ -108,13 +108,13 @@ both.
 **The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
 `Routing/Middleware/` holds their contracts and their handlers, in the same
 `Contract/` and `Handler/` directories as the `Middleware/` area. The service
-provider of `Routing` binds the three handlers. A route lists its middleware, and
-two of these stages receive the route, so the stages in `Middleware/` would make
-the two subcomponents depend on each other.
+provider of `Routing` binds their handlers. A route lists its middleware, and
+`RouteMatched` and `RouteDispatched` receive the route, so the stages in
+`Middleware/` would make the subcomponents depend on each other.
 
 ### `Middleware/`
 
-This area holds the other four stages: `RequestReceived`, `ThrowableCaught`,
+This area holds the other stages: `RequestReceived`, `ThrowableCaught`,
 `SendingResponse` and `ResponseSent`. `Contract/` holds
 **exactly one contract per stage**, named for the stage, and `Handler/` holds one
 handler per stage that runs the middleware attached to it. The stages and their
