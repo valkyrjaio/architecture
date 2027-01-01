@@ -18,8 +18,7 @@ Orm reads and writes an application's own records in a relational store. It is a
 **service component** on the shape in [`LOG.md`](../log/LOG.md), with the adapters named
 for the stores they speak to.
 
-Every port must have the [four layers](#four-layers-each-hiding-the-next), in the order
-of that table, because each layer hides the one beneath it.
+Every port must have the [layers](#layers-each-hiding-the-next), in the order of that table, because each layer hides the one beneath it.
 
 ---
 
@@ -44,7 +43,7 @@ of that table, because each layer hides the one beneath it.
 
 ---
 
-## Four layers, each hiding the next
+## Layers, each hiding the next
 
 | Layer         | A caller reaches for it when                               |
 | ------------- | ---------------------------------------------------------- |
@@ -119,15 +118,15 @@ needs reflection, and the cached path must not require reflection.
 A component that defines its own entity contract registers its own metadata in
 the same `Registry`.
 
-Two further contracts add behavior an entity opts into:
+Further contracts add behavior an entity opts into:
 
 | Contract      | Adds                                                     |
 | ------------- | -------------------------------------------------------- |
 | dated         | the times the record was created and last changed        |
 | soft deletion | a deletion that marks the record rather than removing it |
 
-An entity that implements neither is a plain record, and the component does not
-assume either. A contract states that the behavior applies. The `Registry` names
+An entity that implements none of them is a plain record, and the component does not
+assume any. A contract states that the behavior applies. The `Registry` names
 the fields the component reads and writes, so an entity carries none of those
 field names.
 
@@ -199,8 +198,8 @@ Asking to be _in_ one rather than to _start_ one is the operation that composes.
 
 ## Structure
 
-The component has nine main subcomponents. Four of them are the layers: `Repository/`,
-`QueryBuilder/`, `Statement/` and `Manager/`.
+These are the main subcomponents. `Repository/`, `QueryBuilder/`, `Statement/` and
+`Manager/` are the layers.
 
 | Subcomponent    | Holds                                                       |
 | --------------- | ----------------------------------------------------------- |
@@ -219,7 +218,7 @@ names say, as in every component.
 
 ### A caller may stop at any layer
 
-[Four layers, each hiding the next](#four-layers-each-hiding-the-next) lists the layers
+[Layers, each hiding the next](#layers-each-hiding-the-next) lists the layers
 and says when a caller reaches for each one.
 
 Each layer is built from the one below, so dropping a layer is giving up
@@ -249,7 +248,7 @@ the entity class. An entity carries none of that itself.
 | the layers                | the repository, the builder, the statement, the manager |
 | a repository's operations | the reads, then the writes, then the deletes            |
 | the query parts           | the conditions, the groups, then the joins              |
-| the throwables            | the contract, the two bases, then the concrete ones     |
+| the throwables            | the contract, the bases, then the concrete ones         |
 
 ---
 
