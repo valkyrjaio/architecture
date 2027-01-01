@@ -13,6 +13,7 @@ reference; build from those.
 | -------------------------------------------- | ------------------------------------------------ |
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 | write or change a decorator                  | [`DECORATORS.md`](DECORATORS.md)                 |
 
@@ -82,57 +83,11 @@ Rules of this project for typescript-eslint enforce the taxonomy. Segments are P
 
 ---
 
-## Build & CI tools (npm)
+## CI tools
 
-Each tool runs from its own `.github/ci/<tool>/`; the root `package.json` exposes
-script shortcuts (`cd .github/ci/<tool> && npm run …`). Check `package.json` for
-exact names.
-
-| Role                          | Tool                                          | Command(s)                            |
-| ----------------------------- | --------------------------------------------- | ------------------------------------- |
-| Type checking                 | `tsc --noEmit`                                | `npm run typescript`                  |
-| Static analysis               | ESLint + typescript-eslint                    | `npm run eslint` / `eslint-check`     |
-| Architecture enforcement      | typescript-eslint rules                       | `npm run eslint` / `eslint-check`     |
-| Limits on a method            | ESLint `max-lines-per-function`, `complexity` | `npm run eslint` / `eslint-check`     |
-| Security analysis             | Semgrep                                       | (as configured)                       |
-| Formatting                    | Prettier, and not Biome                       | `npm run prettier` / `prettier-check` |
-| Dead code                     | Knip                                          | (as configured)                       |
-| Testing                       | Vitest                                        | `npm run vitest` / `vitest-coverage`  |
-| Generated cache (application) | `sindri` + Vitest                             | `npm run sindri` / `sindri-vitest`    |
-| Mutation testing              | StrykerJS                                     | on a schedule, outside the gate       |
-
-`npm run build` is not a type check. In `sindri`, the command writes the bundle of
-the tool. In a `ci-*` package, the command writes the compiled output.
-
-Prettier config: 4-space indent, single quotes, `printWidth: 120`, trailing
-commas `all`.
-
-### Why these tools
-
-- **ESLint and Prettier** do different work, and the port needs both. Prettier does the format. ESLint with
-  typescript-eslint does the lint rules, which include the rules that need type information, such as
-  `no-floating-promises`.
-- **Prettier, and not Biome.** Biome is faster, and one binary does the format and the basic lint rules. Biome cannot
-  replicate the rules that need type information. ESLint therefore stays in either case, and Biome would only take the
-  place of Prettier.
-- **The architecture rules** are typescript-eslint rules that this project writes. They check the name, the directory and
-  the kind of each type, and the direction of the imports.
-- **Semgrep** reads one function at a time in the Community Edition.
-- **Knip reports the public API of the framework as unused.** List the entry files, and let Knip read the tests too.
-- **Vitest, and not Jest.** Jest is the alternative for a project that does not use Vite.
-
-The baseline of `tsconfig.json`:
-
-```json
-{
-  "compilerOptions": {
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
-    "exactOptionalPropertyTypes": true
-  }
-}
-```
+Run each tool through its script in the root `package.json`. `npm run build` is not a type check. A
+method has at most 25 lines and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool,
+and it says why the port has it.
 
 ### CI gate (run before done)
 

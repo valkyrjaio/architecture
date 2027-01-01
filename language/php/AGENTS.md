@@ -17,6 +17,7 @@ first is not right for that reason.
 | add a class, a method or an overridable step  | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap         | [`TESTING.md`](TESTING.md)                       |
 | write an entry worker, or a rule of a CI tool | [`TESTING.md`](TESTING.md#recipes)               |
+| change a CI tool, or read one of its errors   | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
 | add a provider, a route or a listener         | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
@@ -80,33 +81,11 @@ the tests a trait is named `*Trait`, and in the source its name must not contain
 
 ---
 
-## CI tools & how to run them
+## CI tools
 
-Every tool is isolated under `.github/ci/<tool>/` with its own `composer.json`;
-binaries live at `.github/ci/<tool>/vendor/bin/`. **Always drive them through the
-root `composer.json` script shortcuts** — check that file first for exact names.
-
-| Role                                | Tool            | Command(s)                                         |
-| ----------------------------------- | --------------- | -------------------------------------------------- |
-| Architecture enforcement            | PHPArkitect     | `composer phparkitect`                             |
-| Static analysis                     | PHPStan         | `composer phpstan`                                 |
-| Static analysis + taint + dead code | Psalm           | `composer psalm` (`psalm-no-cache`, `psalm-stats`) |
-| Code standards + limits on a method | PHP CodeSniffer | `composer phpcodesniffer`                          |
-| Formatting                          | PHP-CS-Fixer    | `composer phpcsfixer` then `phpcsfixer-check`      |
-| Automated migration                 | Rector          | `composer rector` / `rector-check`                 |
-| Testing                             | PHPUnit         | `composer phpunit` / `phpunit-coverage`            |
-| Branch coverage (`valkyrja`)        | PHPUnit         | `composer phpunit-path-coverage-parallel`          |
-| Mutation testing                    | Infection       | `composer infection`, on a schedule, not the gate  |
-
-### Why these tools
-
-- **PHPStan and Psalm** do the same work in part, and the port needs both. PHPStan is stronger on the inference of types.
-  Psalm also does the taint analysis, and it finds dead code (`findUnusedCode`).
-- **Psalm reports the public API of the framework as unused.** Mark the API with `@psalm-api`, and let Psalm read the tests
-  too.
-- **Psalm must infer 100% of the types.**
-- **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
-- **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
+Run each tool through its script in the root `composer.json`, and never through its binary. A method
+has at most 25 lines and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it
+says why the port has it.
 
 ### CI gate (run before done)
 

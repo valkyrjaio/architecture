@@ -995,4 +995,5 @@ Then the port:
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
 - `language/{name}/README.md` — port notes, and the index of the documents of that language
 - `language/{name}/CONVENTIONS.md` — the layout, the method names, the overridable steps and the segments
+- `language/{name}/CI_TOOLS.md` — the tools, the reason for each one, the settings and the gate
 - `language/{name}/TESTING.md` — the test tree, the recipes and the coverage

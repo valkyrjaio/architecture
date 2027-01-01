@@ -10,6 +10,7 @@
 | ------------------------------------------------ | -------------------------------------------------------------------- |
 | [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
 | [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
+| [`CI_TOOLS.md`](CI_TOOLS.md)                     | the tools, the reason for each one, the settings and the gate        |
 | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
 | [`DECORATORS.md`](DECORATORS.md)                 | the decorator rules, and the options that the port rejected          |
 | [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |

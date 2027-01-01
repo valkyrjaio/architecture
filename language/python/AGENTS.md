@@ -26,6 +26,7 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 | -------------------------------------------- | ------------------------------------------------ |
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
@@ -97,65 +98,12 @@ not use `type` or `id` as an identifier, because both are builtins.
 
 ---
 
-## Build & CI tools
+## CI tools
 
-- **Build tool (`sindri-python`):** stdlib only, with `ast` for the source (no external AST
-  lib); reads the `@route`/`@handler`/`@parameter` calls and the provider tree, generates
-  the cache data file of each major component. Dev-only; the framework has zero AST deps.
-- **CI:** a check on `ast` (structure taxonomy) · `import-linter` (module boundaries) · **Ruff** (lint + format) ·
-  **mypy** (`strict`) · **Bandit** (security) · **Vulture** (dead code) · **pytest** (+ coverage).
-- **Isolation & how to run:** each tool lives under its own `.github/ci/<tool>/`
-  with its own `pyproject.toml` + `uv.lock` — the **uv** analog of PHP's per-tool
-  `composer.json`/`vendor` and TS's `package.json`/`node_modules` (uv maps to those
-  toolchains 1:1). The directory of `import-linter` is `.github/ci/importlinter`,
-  and its task sets `PYTHONPATH=src`.
-- **Root tasks:** `uv` has no scripts block, so **poethepoet** supplies one. Each
-  task is in `[tool.poe.tasks]` in the root `pyproject.toml`. Run a tool from the
-  repository root through its task, such as `uv run poe ruff`. The task runs
-  `uv run -q --project .github/ci/<tool> …`. Use `--project` and not
-  `--directory`, because `--directory` changes the working directory, and the
-  paths `src` and `tests` then do not resolve. `-q` hides the messages of `uv`
-  and keeps the output of the tool.
-
-```bash
-uv run poe ci               # the full gate
-uv run poe ruff-format      # write the format
-uv run poe copyright-header # write the license header
-```
-
-### Why these tools
-
-- **The check on `ast` and `import-linter` divide the work.** `import-linter` reads the import graph only. So a check that
-  this project writes reads the source with `ast`, and it enforces the structure taxonomy.
-- **Ruff and mypy** do different work, and the port needs both. Ruff does the format and the lint rules, and it takes the
-  place of flake8, black and isort. mypy checks the types.
-- **Bandit** does the security analysis. It finds hardcoded credentials, injection risks and insecure calls. So Ruff does
-  not select its own security rules (`S`).
-- **Vulture reports the public API of the framework as unused.** Name the API in a whitelist, and let Vulture read the tests
-  too.
-- **No tool does an automated migration.** The port requires a recent Python version, so it has no old code to migrate.
-  Write a script for a migration.
-- **mutmut or Cosmic Ray** does the mutation testing.
-
-Each tool has a `pyproject.toml` of its own. Ruff must have these rules and limits. mypy runs with `strict = true`.
-
-```toml
-# .github/ci/ruff/pyproject.toml
-[tool.ruff]
-line-length = 120
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF", "CPY001", "PLR0915", "C901"]
-ignore = ["N818"]
-preview = true
-explicit-preview-rules = true # a preview rule runs only when its own code selects it
-
-[tool.ruff.lint.pylint]
-max-statements = 25
-
-[tool.ruff.lint.mccabe]
-max-complexity = 10
-```
+Run each tool from the root of the repository through its task, such as `uv run poe ruff`. `uv run
+poe ruff-format` writes the format, and `uv run poe copyright-header` writes the license header. A
+method has at most 25 statements and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each
+tool, and it says why the port has it.
 
 ### CI gate (run before done)
 
