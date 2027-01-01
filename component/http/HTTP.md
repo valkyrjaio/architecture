@@ -656,11 +656,15 @@ another one. No service provider binds the collection. A service that needs the 
 then fails to build in the container that the requests share. Code that runs before
 `handle` finds no collection.
 
-**`send` adds the cookies to the response after `SendingResponse`, and before it delivers
-the response.** It adds each one once, as `withCookie` does, and it keeps every `Set-Cookie`
-header that the response has. The container, the client and `terminate` then all receive
-the response with the cookies. `send` adds nothing when the container holds no collection,
-which happens when a caller calls `send` without `handle`.
+**`send` adds the cookies to the response after `SendingResponse`, and before it
+delivers the response.** It adds each one once, as `withCookie` does, and it keeps every
+`Set-Cookie` header that the response has. The collected cookies come after those
+headers. A client keeps the later one of two cookies with the same name, domain and
+path, so the collected cookie wins.
+
+The container, the client and `terminate` then all receive the response with the
+cookies. `send` adds nothing when the container holds no collection, which happens when
+a caller calls `send` without `handle`.
 
 **`terminate` receives the cookies after a failed delivery too.** The handler keeps the
 response to which `send` added them. When the `SendingResponse` stage itself failed,
