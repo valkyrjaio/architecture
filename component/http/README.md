@@ -952,7 +952,8 @@ cache sees only what the earlier middleware did. In the wrong order it stores
 nothing, or it serves one language to everybody:
 
 ```text
-requestReceivedMiddleware = [TrustedProxyMiddleware, CacheResponseMiddleware]
+// AppProxyHostMiddleware is a middleware of the application.
+requestReceivedMiddleware = [AppProxyHostMiddleware, CacheResponseMiddleware]
 ```
 
 Warning: one half alone does nothing useful. A read with no write never hits,
@@ -990,12 +991,12 @@ class AppCacheResponseMiddleware extends CacheResponseMiddleware {
     getCacheKey(request) {
         // Each part of the key has a line of its own.
         return super.getCacheKey(request)
-            + "\n" + request.getHeaders().getHeaderLine("Accept-Language")
+            + "\n" + request.getHeaders().getHeaderLine(HeaderName.ACCEPT_LANGUAGE)
     }
 
     isCacheableRequest(request) {
         return request.getMethod() in [GET, HEAD]
-            && !request.getHeaders().has("Authorization")
+            && !request.getHeaders().has(HeaderName.AUTHORIZATION)
             && !request.getCookieParams().has("session")
     }
 
@@ -1003,8 +1004,8 @@ class AppCacheResponseMiddleware extends CacheResponseMiddleware {
         headers = response.getHeaders()
 
         // The key holds Accept-Language and no other header.
-        if (headers.getHeaderLine("Vary") == "Accept-Language") {
-            response = response.withHeaders(headers.withoutHeader("Vary"))
+        if (headers.getHeaderLine(HeaderName.VARY) == HeaderName.ACCEPT_LANGUAGE) {
+            response = response.withHeaders(headers.withoutHeader(HeaderName.VARY))
         }
 
         return super.isCacheableResponse(response)
