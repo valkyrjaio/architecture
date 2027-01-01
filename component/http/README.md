@@ -715,6 +715,35 @@ Pass the same cookie to `withoutCookie` to expire a cookie the client holds. The
 framework names the common headers as classes of their own, which parse their
 own value: a content type, a location, a referrer and a set-cookie.
 
+### Set a cookie without the response
+
+A service that runs during a request often has no access to the response. Add its cookie
+to the response cookie collection, and the framework puts the cookie on the response
+before it sends the response.
+
+```text
+class ThemeService {
+
+    construct(cookies: ResponseCookieCollectionContract) { }
+
+    remember(theme) {
+        this.cookies.add(new Cookie(name: "theme", value: theme))
+    }
+}
+```
+
+Each request has a collection of its own. A second cookie with the same name, domain and
+path replaces the first one. `getAll` returns every cookie in the collection.
+
+Bind such a service as a singleton of the request, and never build it in the container
+that the requests share. It would then add the cookies of every visitor to one collection.
+
+Warning: never send a cookie through a function of the runtime. The cookie is then not on
+the response, so the response cache stores the page and serves it to other visitors.
+
+Warning: add the cookie before the `ResponseSent` stage. The client has the response
+already when that stage runs.
+
 ### Build a response through the factory
 
 `ResponseFactoryContract` builds these kinds behind one resolvable contract:

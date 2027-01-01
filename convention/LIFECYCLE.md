@@ -287,6 +287,7 @@ class RequestHandler implements RequestHandlerContract {
     send(request, response) {
         dispatched = this.getDispatchedRequest(request)
         response = this.sendingResponseHandler.sendingResponse(dispatched, response)
+        response = this.withCollectedCookies(response)
 
         this.container.setSingleton(ResponseContract, response)
         this.responseSender.send(request, response)
