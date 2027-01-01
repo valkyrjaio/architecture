@@ -24,7 +24,7 @@ that declaration, and not the call:
 | **PHP**        | Yes                      | Permitted by the language                                  |
 | **Java**       | No                       | Static interface methods exist but cannot be overridden    |
 | **Kotlin**     | No                       | An interface cannot require a method of a companion object |
-| **TypeScript** | No                       | Same limitation as Java                                    |
+| **TypeScript** | No                       | An interface cannot declare a static method                |
 | **Go**         | No                       | No static methods at all; interfaces are instance-only     |
 | **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check   |
 
@@ -230,7 +230,8 @@ $class::validate($request);
 
 The framework holds a class in a variable and calls an operation on it. The framework
 resolves an instance from the container instead, and calls the operation through its
-contract:
+contract. The developer registers the class in a service provider, and the container
+throws for a class with no binding:
 
 ```php
 $container->getSingleton($class)->validate($request);
