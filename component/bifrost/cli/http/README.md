@@ -64,7 +64,7 @@ myapp http:list                // every HTTP route: its path, its name, and the 
 
 ## Configuration
 
-`CliHttpConfigContract` declares one property.
+`CliHttpConfigContract` declares:
 
 | Property     | Holds                                  | Default |
 | ------------ | -------------------------------------- | ------- |
