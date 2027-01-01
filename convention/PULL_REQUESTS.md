@@ -146,6 +146,10 @@ language in the same batch** — never a deferred follow-up. A bug fixed in one
 port that also exists in the others is fixed in those at the same time, code and
 tests together. Open one pull request for each language repository.
 
+A change of behavior also changes the rule and the test vectors.
+[`TEST_VECTORS.md`](TEST_VECTORS.md#the-order-of-a-change-of-behavior) gives the order in
+which those pull requests open and merge.
+
 **Warning: never cross-link the sibling pull requests.** The cost of a cross-link is a
 wrong merge. GitHub expands a pull request reference inline, next to the commits and the
 threads of the pull request that holds it. A reader then reads a sibling's commit as a
