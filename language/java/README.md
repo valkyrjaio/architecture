@@ -10,15 +10,16 @@
 
 - **Package namespace:** `io.valkyrja`
 - **Build tool:** Gradle
-- **Records** for data classes (cache data, route data, etc.)
-- **`Function<Container, ?>`** lambdas for deferred bindings
-- **`@Provides` annotation** with `RetentionPolicy.RUNTIME`
-- **Annotation processor + JavaPoet** for cache data class generation
-- **Java's built-in `HttpServer`** as zero-dependency default
+- **Records** for the registration data and the configs. A route, a parameter and a
+  listener are open classes, because an application can extend them
+- **`BiFunction<ContainerContract, Map<String, Object>, T>`** factories for bindings, and
+  **`Consumer<ContainerContract>`** method references for the publishers
+- **JavaParser** reads the source, and `sindri` writes each cache data class as text
+- **Java's built-in `HttpServer`** as zero-dependency default, in the entry `App`
 - **Build toolchain:** [`CI_TOOLS.md`](../../convention/CI_TOOLS.md#java)
 - **Project Loom virtual threads** for concurrency
-- All Valkyrja exceptions extend `RuntimeException` (unchecked) — no `throws`
-  declarations
+- All Valkyrja exceptions extend `RuntimeException` (unchecked), so a method declares
+  no `throws` for them
 
 ---
 
@@ -29,19 +30,17 @@
 ### Hierarchy
 
 ```
-java.lang.Throwable
-└── ValkyrjaThrowable (abstract)
-    └── ComponentThrowable (abstract · always present)
-        └── ComponentSpecificThrowable (concrete)
+ThrowableContract (interface · the root)
+└── ComponentThrowable (interface · always present)
 
 java.lang.RuntimeException
-└── ValkyrjaRuntimeException (abstract)
-    └── ComponentRuntimeException (abstract · always present)
+└── ValkyrjaRuntimeException (abstract · implements ThrowableContract)
+    └── ComponentRuntimeException (abstract · always present · implements ComponentThrowable)
         └── ComponentSpecificException (concrete)
 
 java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
-└── ValkyrjaInvalidArgumentException  ← parity name, extends IllegalArgumentException
-    └── ComponentInvalidArgumentException (abstract · always present)
+└── ValkyrjaInvalidArgumentException (abstract · implements ThrowableContract)  ← parity name
+    └── ComponentInvalidArgumentException (abstract · always present · implements ComponentThrowable)
         └── ComponentSpecificInvalidArgumentException (concrete)
 ```
 
@@ -50,7 +49,12 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
 - `ValkyrjaInvalidArgumentException` extends
   `java.lang.IllegalArgumentException` for language-level catchability while
   preserving cross-port naming parity
-- All base and categorical exceptions are `abstract`
+- The root is an interface. `java.lang.Throwable` is a class, so an interface cannot
+  extend it, and a root class would take the one parent that each base needs for its
+  native root
+- Every exception carries the root, the two bases included
+- All base and categorical exceptions are `abstract`, so the compiler rejects `new` on
+  them. Only a concrete exception is thrown
 - Every component ships `ComponentRuntimeException` and
   `ComponentInvalidArgumentException` even if unused
 - Shared subcomponents: `HttpRoutingRuntimeException`,
@@ -58,8 +62,26 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
 - Unique subcomponents: `UploadedFileRuntimeException` etc. A name that reads as a
   component of its own takes the prefix even so, so the Request subcomponent gives
   `HttpRequestRuntimeException`
-- Spotless will flag same-named exceptions across packages — `ComponentName*`
-  prefix resolves this
+- One file cannot import two exceptions with the same simple name. The
+  `ComponentName*` prefix prevents that
+
+### Catch the root
+
+A `catch` clause accepts a subtype of `java.lang.Throwable` only, so the compiler
+rejects `catch (ThrowableContract e)`. Catch `RuntimeException`, which every Valkyrja
+exception extends, and test for the root:
+
+```java
+try {
+    notifier.send(message);
+} catch (RuntimeException exception) {
+    if (!(exception instanceof ThrowableContract)) {
+        throw exception; // not a Valkyrja exception
+    }
+
+    logger.error("The notification failed.", Map.of());
+}
+```
 
 ---
 
@@ -77,17 +99,18 @@ that do need one, and why.
 
 ### Closure-based bindings
 
-All bindings use lambda factories — no reflection-based instantiation:
+All bindings use lambda factories, and no binding uses reflection to construct a
+service. A factory receives the container and the arguments of the caller:
 
 ```java
 container.bind(
     RouterContract.class,
-    c -> new Router(c.getSingleton(MatcherContract.class))
+    (c, arguments) -> new Router(c.getSingleton(MatcherContract.class))
 );
 
-container.singleton(
+container.bindSingleton(
     RouterContract.class,
-    c -> new Router(c.getSingleton(MatcherContract.class))
+    (c, arguments) -> new Router(c.getSingleton(MatcherContract.class))
 );
 ```
 
@@ -101,6 +124,8 @@ container.singleton(
 
 ```java
 public interface ComponentProviderContract {
+    List<ComponentProviderContract> getComponentProviders(ApplicationContract app);
+
     List<ServiceProviderContract> getContainerProviders(ApplicationContract app);
 
     List<ListenerProviderContract> getEventProviders(ApplicationContract app);
@@ -139,9 +164,10 @@ public interface ServiceProviderContract {
 }
 ```
 
-`publishers()` returns a map of `.class` token to static method reference. No
-`@Handler` annotation on publisher methods — build tool reads method bodies
-directly from AST via Trees API.
+`publishers()` returns a map of `.class` token to static method reference. A
+publisher carries no annotation, because the map is the declaration. The build tool
+reads the map, and writes each method reference into `AppContainerData`. It does not
+read the body of a publisher.
 
 ### HttpRouteProviderContract / CliRouteProviderContract
 
@@ -188,6 +214,9 @@ BiFunction<ContainerContract, RouteContract, OutputContract>
 // gRPC route
 BiFunction<ContainerContract, RouteContract, ServiceResponseContract>
 
+// Queue route
+BiFunction<ContainerContract, RouteContract, JobResult>
+
 // Event listener
 BiFunction<ContainerContract, Map<String, Object>, Object>
 ```
@@ -202,12 +231,19 @@ modifying the route, per
 ### @Handler annotation on controller methods
 
 ```java
+@Route(path = "/users/{id}", name = "users.show", requestMethods = {RequestMethod.GET})
+@Parameter(name = "id", regex = "[0-9]+")
 @Handler(handlerClass = UserController.class, handlerMethod = "showHandler")
+public ResponseContract show(RouteContract route) {
+    // the work of the action
+}
 
-@Parameter(name = "id", pattern = "[0-9]+")
-public ResponseContract show(String id) {
+public static ResponseContract showHandler(ContainerContract c, RouteContract route) {
+    return c.getSingleton(UserController.class).show(route);
 }
 ```
+
+`@Route` declares the route. `@Handler` names the static method that the router calls.
 
 The **route is a parameter**, and it is also set on the container before the
 handler runs, so it is reachable both ways. `ServerRequestContract` is
@@ -221,7 +257,7 @@ Two distinct record styles are used depending on context:
 
 ### Framework records — Option A (components + compact constructor)
 
-Framework data records carry runtime state and may be instantiated with varying
+Framework registration-data records carry runtime state and may be instantiated with varying
 values. Each record component takes the name of the interface method it
 satisfies, so the compiler generates the accessor. A compact constructor copies
 each collection, so a caller cannot mutate the record through the reference it
@@ -257,8 +293,8 @@ public record AppHttpRoutingData() implements HttpRoutingDataContract {
     @Override
     public Map<String, Supplier<RouteContract>> routes() {
         return Map.of(
-                "GET/",    RouteProvider::home,
-                "GET/about", RouteProvider::about
+                "home",  () -> new Route("/", "home", HttpRouteProvider::homeHandler),
+                "about", () -> new Route("/about", "about", HttpRouteProvider::aboutHandler)
         );
     }
 
@@ -279,59 +315,104 @@ public record AppHttpRoutingData() implements HttpRoutingDataContract {
 }
 ```
 
-The starter app versions of these files use `Map.of()` for all methods; Sindri
-replaces the method bodies with populated maps during cache generation.
+The name of the route keys `routes()`, and each value constructs its route on demand.
+`paths()`, `dynamicPaths()` and `regexes()` map a request method to its paths, and each
+path to the name of a route.
+
+The starter app versions of these files use `Map.of()` for all methods. Sindri writes
+each file again with populated maps during cache generation.
 
 ---
 
-## 6. Annotation Processor — Cache Generation
+## 6. Sindri — Cache Generation
 
 **Reference:** `SINDRI.md`
 
-The annotation processor runs during `javac` — no separate build step needed.
+`sindri` is a Valkyrja Cli application. Its command `generate` takes one argument, the
+path of the application config class.
 
 ### Setup
 
-```java
+Give `sindri` and the sources jar of the framework a configuration of their own, and
+run the command as a task:
 
-@SupportedAnnotationTypes("io.valkyrja.http.routing.Handler")
-@SupportedSourceVersion(SourceVersion.RELEASE_21)
-public class ValkyrjaAnnotationProcessor extends AbstractProcessor {
-    private Trees trees;
+```kotlin
+val sindri by configurations.creating
 
-    @Override
-    public synchronized void init(ProcessingEnvironment env) {
-        super.init(env);
-        this.trees = Trees.instance(env);
-    }
+dependencies {
+    sindri("io.valkyrja:sindri:$sindriVersion")
+    sindri("io.valkyrja:valkyrja:$valkyrjaVersion:sources")
+}
+
+tasks.register<JavaExec>("sindriHttp") {
+    classpath = sindri
+    mainClass.set("io.sindri.Sindri")
+    args("generate", "src/main/java/app/http/Config.java")
 }
 ```
 
-### Declaration extraction via Trees API
-
-The Trees API gives access to the declaration's source text from the AST at
-compile time, and FQN resolution is automatic via the compilation unit's import
-list. What is read is a named method reference, never a lambda body
-([`HANDLERS.md`](../../convention/HANDLERS.md)).
-
-### Code generation via JavaPoet
-
-Generated cache data records are written via JavaPoet during annotation
-processing — compiled in the same `javac` pass as application source.
+The starter application has one task for each config, and the task `sindri` runs all of
+them.
 
 ### The config class is the entry point
 
-There is no configuration file. The annotation processor reads the application
-config class to discover the full provider tree, then walks each provider's
-source file via Trees API.
+There is no configuration file. `sindri` reads the application config class to discover
+the full provider tree, then walks the source file of each provider.
+
+### Declaration extraction via JavaParser
+
+JavaParser parses each file into a syntax tree. `sindri` resolves each class name from
+the import list of the file. So import each class by its own name in a config and in a
+provider, because a wildcard import does not say which package holds a class. What is
+read is a named method reference, never a lambda body
+([`HANDLERS.md`](../../convention/HANDLERS.md)).
+
+`sindri` finds the source of a framework provider in the `-sources.jar` on its
+classpath.
+
+### Code generation as text
+
+`sindri` writes each data class from a text block. A data class is one record with
+literal maps, so its text has a fixed shape, and a library for code generation adds only
+a dependency.
+
+### Why `sindri` is not an annotation processor
+
+An annotation processor that uses the Trees API and JavaPoet is the alternative. It has
+real advantages:
+
+- It runs during `javac`, so a build needs no separate step.
+- The compiler resolves each class name, so the tool needs no import map.
+- JavaPoet writes the records, and the same `javac` pass compiles them with the
+  application source.
+
+The command wins for these reasons:
+
+- **The processor cannot read a framework provider.** The Trees API gives a tree only for
+  a class that the same compilation parses from source. For a class from a jar it gives
+  `null`. The provider tree of each application holds framework providers.
+- **The processor cannot write a data class again.** The compiler rejects a generated
+  file for a type that the compilation holds already. The data classes sit in the source
+  tree, and a service provider of the application constructs them.
+- **The config is the one argument** ([`SINDRI.md`](../../convention/SINDRI.md)). One
+  application has a config for each protocol, and a command generates the data of the
+  config that it gets. A compilation has no such argument, and it starts from
+  annotations.
+- **The command is a Valkyrja Cli application.** Its output and its exit codes follow the
+  rules of every other Cli application.
 
 ---
 
 ## 7. Exception Handling Notes
 
-- No `catch (Exception e)` — always catch specific Valkyrja exceptions
-- Never declare `throws` on methods — all exceptions extend `RuntimeException`
-- `errors.As` equivalent is `instanceof` in catch blocks
+- Catch a specific Valkyrja exception, and never `Exception`. The one exception is a
+  boundary that turns every failure into an answer. The `ThrowableCaught` stage is such
+  a boundary, so it catches `Throwable`
+- Never declare `throws` for a Valkyrja exception, because each one extends
+  `RuntimeException`. An entry point can declare the checked exception that its server
+  raises
+- Use `instanceof` in a catch block to test for a contract
+  ([Catch the root](#catch-the-root))
 - `ValkyrjaInvalidArgumentException` catches at `IllegalArgumentException` level
 
 ---
@@ -341,9 +422,8 @@ source file via Trees API.
 **Reference:** `SINDRI.md`
 
 - Separate Maven/Gradle artifact: `io.valkyrja:sindri`
-- Dev/test scope only — never in production
-- Must publish `-sources.jar` as required build dependency for the build tool to
-  read framework provider source files
+- Dev/test scope only, and never in production. Give it a Gradle configuration of its
+  own, so it reaches neither the compile classpath nor the runtime classpath
+- The framework must publish a `-sources.jar`, so the build tool can read the source of
+  each framework provider
 - Generates the cache data classes
-- The annotation processor handles cache generation at compile time for
-  application code
