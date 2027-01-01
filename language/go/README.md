@@ -336,23 +336,6 @@ go build compiles with generated files
 - Goroutines handle concurrency natively — no worker mode complexity
 - Single binary compiled — routes registered once at startup, in memory
   permanently
-- Cache data files still supported for CGI/lambda cold start optimization
+- Cache data files are supported for CGI/lambda cold start optimization
 - Go binary startup is near-instant — cache less critical here than other
   languages
-
----
-
-## Priority Order
-
-1. Container component
-2. String constants per component
-3. Throwable / error hierarchy — three branches, unexported interfaces as
-   abstract
-4. Closure-based bindings
-5. Provider contracts — ComponentProvider, ServiceProvider, RouteProvider,
-   ListenerProvider
-6. The handler on the route contract — GetHandler / WithHandler
-7. Route and listener data classes
-8. go generate + go/analysis build tool
-9. AppContainerData, AppHttpRoutingData, AppCliRoutingData, AppEventData
-   generation
