@@ -392,6 +392,12 @@ also encrypts what it writes ([Crypt](../crypt/README.md)). The jwt adapters
 read a signed token through [Jwt](../jwt/README.md), and `CacheSession` stores
 through [Cache](../cache/README.md).
 
+A cookie adapter adds its cookie to the
+[response cookie collection](../http/README.md#set-a-cookie-without-the-response) when the
+container holds one. Otherwise it sends the cookie through the runtime, where the runtime
+can send one. Write to the session before the `ResponseSent` stage, because the client has
+the response already when that stage runs.
+
 ### Configuring the runtime adapter
 
 The runtime adapter uses the session the runtime owns, and it configures the
@@ -483,6 +489,9 @@ the carrier. Some adapters override more operations:
   `destroy`, as the example does.
 - An adapter whose identifier names its carrier, such as a cookie, overrides
   `setGeneratedId` to do nothing.
+- An adapter that lives in a cookie adds the cookie to the
+  [response cookie collection](../http/README.md#set-a-cookie-without-the-response) after
+  each change of its values. It looks for the collection at that time.
 
 ```text
 class MemcachedSession extends Session {
