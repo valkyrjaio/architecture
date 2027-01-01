@@ -4,8 +4,7 @@ Providers are the mechanism by which Valkyrja's framework and application code i
 container bindings, routes, CLI commands, and event listeners. This document covers the provider type hierarchy, the
 naming convention, and the contracts each provider type must satisfy.
 
-This document holds no code example. Each port that has a `PROVIDER_CONTRACTS.md` holds the
-examples there.
+This document holds no code example. The examples live in the documents of each port under `language/`.
 
 ---
 
@@ -97,8 +96,8 @@ is the sole source of truth for what a service provider registers.
 
 **The static `make()` factory** — an optional companion pattern for service classes. A publisher normally constructs the
 service inline, and the service class carries no registration code. A service class may instead define a static `make()`
-factory that receives the container and an optional list of arguments, and returns an instance of its own class. The
-publisher then delegates to it.
+factory that receives the container and returns an instance of its own class. The publisher then
+delegates to it.
 
 This moves ownership of instantiation into the class. Use it when more than one caller must reuse the construction step.
 Otherwise construct the service in the publisher, which is the usual form. Neither form uses

@@ -207,7 +207,8 @@ the parity baseline.
 The reason is that an example has to pick one language. A reader then copies the
 syntax instead of satisfying the contract, and the port that reads it last
 inherits the first port's spelling as though it were the rule. The examples live
-in each port's own `README.md`, next to the code they describe.
+in each port's own `README.md`, next to the code they describe. The examples for the
+providers live in the documents of each port under `language/`.
 
 A `convention/` document whose subject **is** a code shape still carries examples,
 because the shape is the rule: the structure taxonomy, the comment rules, the
