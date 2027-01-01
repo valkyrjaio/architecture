@@ -1,10 +1,8 @@
 # Adding a Protocol Module
 
 This document describes, independent of any specific protocol, how to add a new **entry/protocol
-module** to Valkyrja — the way HTTP, CLI, and gRPC are structured, and the way Queues (and future
-protocols) will be. It is the generalization of those ports: follow it and a new module drops into the
-existing container, middleware, dispatch, error-handling, and observability machinery without
-reinventing any of it.
+module** to Valkyrja. Follow it, and a new module uses the container, middleware, dispatch,
+error-handling, and observability machinery without reinventing any of it.
 
 If you are building a concrete module, read this alongside the design doc for that module (e.g.
 [`GRPC.md`](../component/grpc/GRPC.md)) and the component document for the closest existing one.

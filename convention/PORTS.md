@@ -15,8 +15,7 @@ framework's cross-language consistency goals.
 | 5   | **TypeScript / Node.js** | Backend framework, explicit registration model               |
 | 6   | **Kotlin**               | Maps 1:1 from the Java port                                  |
 
-The first five ports shaped the architecture, and the rest of this document compares those five.
-Kotlin builds on the Java port.
+The rest of this document compares the first five ports. Kotlin builds on the Java port.
 
 ---
 
@@ -58,7 +57,7 @@ Every port shares the same architectural identity:
 - Attributes (`#[...]`) supported since PHP 8.0
 - Interpreted — no compile step, cache is optional
 - FrankenPHP and OpenSwoole/Swoole enable true worker mode
-- CGI mode with pre-built cache is the original and primary deployment model
+- CGI mode with a pre-built cache is the primary deployment model
 
 **Language-specific notes:**
 
@@ -135,11 +134,10 @@ Every port shares the same architectural identity:
 
 - Interpreted — no compile step, cache optional exactly like PHP
 - Decorators are executable at import time, so a decorator must be metadata only and never self-register
-- **Minimum version: Python 3.14** — lazy imports used natively, no older version support
+- **Minimum version: Python 3.14**
 - GIL limits true thread parallelism — ASGI async is the idiomatic concurrency model
-- Python 3.14 lazy imports resolve the eager import cold start problem at the language level
+- An import runs its module at once, so no contract relies on a lazy import
 - String constants for binding keys — same as Go and TypeScript, sindri generates constants files
-- No existing Python framework achieves lazy provider loading at the container level — Valkyrja is first
 - For Lambda workloads where cold starts remain a concern, switch to the Go or TypeScript port
 - `inspect.getfile()` resolves class to source file — equivalent of PHP's `ReflectionClass::getFileName()`
 
@@ -251,9 +249,8 @@ Rules that follow from this:
 
 ## Why These Five Languages Are the Right Architectural Foundation
 
-The five chosen languages are not arbitrary. Together they represent the full spectrum of paradigms any future port
-could encounter. Every architectural decision made for these five has already been stress-tested against the hardest
-cases each paradigm presents.
+The five chosen languages are not arbitrary. Together they represent the full spectrum of paradigms any port can
+encounter. Every architectural decision must hold for the hardest cases that each paradigm presents.
 
 **PHP** — dynamic, interpreted, autoloaded. The origin. Establishes the baseline patterns
 everything else maps from. If a decision works cleanly in PHP it is a valid framework pattern.
@@ -290,20 +287,18 @@ disappears at execution. Forces the framework to work where static types are a d
 | Native concurrency primitives         | Go (goroutines)                        |
 | Async / event loop                    | Python (asyncio), TypeScript (Node.js) |
 
-### Future Ports Are Already Solved
+### How Another Language Maps onto the Five
 
-Because the five ports cover every paradigm combination, any future language port maps onto patterns already designed
-and documented:
+The five ports cover every paradigm combination, so any other language maps onto one or more of them:
 
-| Future port | Maps onto                                                                                                                     |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **Kotlin**  | Java — identical JVM, all exceptions unchecked by default, annotation processor available                                     |
-| **C#**      | Java + TypeScript hybrid — compiled, static types, attributes like Java, nullable reference types like TypeScript strict mode |
-| **Swift**   | Go + TypeScript — compiled binary, no JVM, protocol-oriented (like Go interfaces), type erasure in generics                   |
-| **Rust**    | Go — compiled binary, no classes, trait-based (like Go interfaces), explicit over implicit. Add ownership semantics on top    |
-| **Ruby**    | Python — dynamic, interpreted, open classes. Module system differs but provider/handler patterns map directly                 |
-| **Scala**   | Java — JVM, same annotation processor, functional additions are additive not structural                                       |
-| **Dart**    | TypeScript — compiled, type erasure optional, async/await, null safety                                                        |
+| Language   | Maps onto                                                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Kotlin** | Java — identical JVM, all exceptions unchecked by default, annotation processor available                                     |
+| **C#**     | Java + TypeScript hybrid — compiled, static types, attributes like Java, nullable reference types like TypeScript strict mode |
+| **Swift**  | Go + TypeScript — compiled binary, no JVM, protocol-oriented (like Go interfaces), type erasure in generics                   |
+| **Rust**   | Go — compiled binary, no classes, trait-based (like Go interfaces), explicit over implicit. Add ownership semantics on top    |
+| **Ruby**   | Python — dynamic, interpreted, open classes. Module system differs but provider/handler patterns map directly                 |
+| **Scala**  | Java — JVM, same annotation processor, functional additions are additive not structural                                       |
+| **Dart**   | TypeScript — compiled, type erasure optional, async/await, null safety                                                        |
 
-No future port requires a new architectural discovery. The decisions are made. The patterns exist. Implementation is a
-mapping exercise, not a design exercise.
+No port requires a new architectural discovery. Implementation is a mapping exercise, not a design exercise.

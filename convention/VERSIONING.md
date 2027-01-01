@@ -96,9 +96,8 @@ read once by people deciding whether to upgrade. Grouping and prose belong here,
 in the ledger.
 
 So a release-notes improvement is never a reason to restructure `CHANGELOG.md`. And
-because the type now sits in every PR title, a hand-written release page — the kind
-that walks through what is new and why — is far easier to assemble from the ledger
-than it used to be.
+because the type sits in every PR title, a hand-written release page — the kind
+that walks through what is new and why — is easy to assemble from the ledger.
 
 ## Cutting a release
 
