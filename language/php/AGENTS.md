@@ -5,7 +5,8 @@ canonical first: [`AGENTS.md`](../../AGENTS.md). This file only records the PHP
 **deltas**.
 
 PHP is not the reference. The documents in `component/` and `convention/` are.
-When PHP and a document disagree, PHP is the defect.
+When PHP and a document disagree, PHP is the defect. A behavior that PHP had
+first is not right for that reason.
 
 ---
 
@@ -13,8 +14,20 @@ When PHP and a document disagree, PHP is the defect.
 
 - **New repos** are scaffolded from the **`project-template-php`** repo — the
   source of truth for repo/file/class structure (canonical rule: §3.9).
-- **Namespace:** `Valkyrja\` (PSR-4, `src/Valkyrja/` → `Valkyrja\`). Build tool
-  namespace is `Sindri\`. Tests: `Valkyrja\Tests\` → `tests/Tests/`.
+- **Namespace:** PSR-4, with one source root and one test root for each
+  repository:
+
+  | Repository     | Source                                 | Tests                                       |
+  | -------------- | -------------------------------------- | ------------------------------------------- |
+  | framework      | `Valkyrja\` → `src/Valkyrja/`          | `Valkyrja\Tests\` → `tests/Tests/`          |
+  | `sindri`       | `Sindri\` → `src/Sindri/`              | `Sindri\Tests\` → `tests/Tests/`            |
+  | starter app    | `App\` → `app/src/App/`                | `App\Tests\` → `app/tests/Tests/`           |
+  | template       | `Valkyrja\Template\` → `src/Template/` | `Valkyrja\Template\Tests\` → `tests/Tests/` |
+  | CI-tool config | `Valkyrja\<Tool>\` → `src/<Tool>/`     | `Valkyrja\<Tool>\Tests\` → `tests/Tests/`   |
+
+  `<Tool>` is `Arkitect`, `CodeSniffer`, `Fixer`, `PhpStan`, `PhpUnit`, `Psalm`
+  or `Rector`.
+
 - **Source:** `src/Valkyrja/<Module>/<SubComponent>/<Type>/<Class>.php`. Contracts
   in `Contract/` with the `Contract` suffix; shared behavior in `Abstract/`.
 - **PHP version:** `>=8.4.27`. Every file starts with the license header and
@@ -24,7 +37,8 @@ When PHP and a document disagree, PHP is the defect.
   implements its contract and carries no registration code — a service provider
   registers it. A static
   `make(ContainerContract $container, array $arguments = []): static` factory is
-  an optional alternative, not a house rule. See [`README.md`](README.md).
+  an optional alternative, not a house rule. The framework constructs each
+  service inline in the publisher. See [`README.md`](README.md).
 
 ### Class references
 
@@ -53,24 +67,27 @@ list, a test data provider, and an `@var` or `@param` annotation.
 A configuration format is the one exception, because NEON, YAML and JSON have no
 `::class`. Warning: a class name in a config file drifts from the code without a
 failure. Keep the authoritative list in PHP with `::class`, and assert that the
-config matches it. `valkyrja/ci-phpstan` does this — `Rules::getRules()` holds each
-rule as `::class`, `rules.neon` registers the same rules for PHPStan, and a test
-fails when the two disagree.
+config matches it. `valkyrja/ci-phpstan` must do this. `Rules::getRules()` holds
+each rule as `::class`, `rules.neon` registers the same rules for PHPStan, and a
+test fails when the two disagree.
 
 ### Exceptions
 
-`ValkyrjaThrowable` (interface) → abstract `ValkyrjaRuntimeException` /
+`ThrowableContract` (interface) → abstract `ValkyrjaRuntimeException` /
 `ValkyrjaInvalidArgumentException` → abstract `Component*` → concrete
-`Component<Specific>Exception`. Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+`Component<Specific>Exception`. Each component also has its own contract,
+`<Component>Throwable`, which extends `ThrowableContract`. Detail:
+[`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is
-**enforced here** by **PHPArkitect** (`composer phparkitect`; the rules live in
-the `valkyrja/ci-phparkitect` package's `Rules` class). Segments are PascalCase
-namespace parts exactly as in `STRUCTURE.md` — `Contract\`, `Provider\`,
+**PHPArkitect** must enforce the cross-language taxonomy
+([`STRUCTURE.md`](../../convention/STRUCTURE.md)). Run it with
+`composer phparkitect`. The rules live in the `valkyrja/ci-phparkitect` package's
+`Rules` class. Segments are PascalCase namespace parts exactly as in
+`STRUCTURE.md` — `Contract\`, `Provider\`,
 `Factory\`, `Constant\`, `Attribute\`, `Exception\`, `Throwable\`, `Abstract\`,
 `Enum\`, `Trait\`, `Type\`, `Model\`, `Entity\`, `Security\`, `Cli\Command\`.
 
@@ -88,21 +105,23 @@ PHP nuances:
 
 ## Tests
 
-- **Location:** `tests/Tests/{Unit,Functional,Fixtures,Abstract}` (plus a root
-  `EnvClass.php`). Unit paths mirror `src/`.
+- **Location:** `tests/Tests/{Unit,Functional,Fixtures,Abstract}`. Unit paths
+  mirror `src/`.
 - **Naming:** test classes end in `Test.php`, are `final`, methods `testX()`.
 - **Base cases:** `Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase`; providers via
   `ServiceProviderTestCase` (set `protected static string $provider`, assert each
   `publishers()` entry registers the expected singleton). Each repo also defines
-  `tests/Tests/Abstract/<Repo>TestCase.php`.
+  `tests/Tests/Abstract/<Repo>TestCase.php`. The framework names its own
+  `TestCase`, because `valkyrja/ci-phpunit` holds `ValkyrjaTestCase`.
 - **Fixtures:** reusable, production-shaped doubles in `tests/Tests/Fixtures/…`,
   named `*Fixture` — never `*Test`. A fixture that is itself an enum, trait, or
   contract keeps that type's naming (`*Enum` / `*Trait` / `*Contract`).
 - **Coverage: 100% (line and branch), never dropping** — every code branch has a
-  test — via `composer phpunit-coverage`. Where that script runs without
-  `--path-coverage`, it measures lines only, and
-  `composer phpunit-path-coverage-parallel` measures the branches. Check them
-  before calling work done (see the CI tools section). Recipes & gotchas:
+  test — via `composer phpunit-coverage`. `--path-coverage` is too slow for that
+  script in a large suite. Where the script runs without it, the script measures
+  lines only, and `composer phpunit-path-coverage-parallel` measures the
+  branches. Check them before calling work done (see the CI tools section).
+  Recipes & gotchas:
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md).
 
 ---
@@ -113,16 +132,17 @@ Every tool is isolated under `.github/ci/<tool>/` with its own `composer.json`;
 binaries live at `.github/ci/<tool>/vendor/bin/`. **Always drive them through the
 root `composer.json` script shortcuts** — check that file first for exact names.
 
-| Role                                | Tool            | Command(s)                                      |
-| ----------------------------------- | --------------- | ----------------------------------------------- |
-| Architecture enforcement            | PHPArkitect     | `composer phparkitect`                          |
-| Static analysis                     | PHPStan         | `composer phpstan`                              |
-| Static analysis + taint + dead code | Psalm           | `composer psalm` (`psalm-check`, `psalm-stats`) |
-| Code standards                      | PHP CodeSniffer | `composer phpcodesniffer`                       |
-| Formatting                          | PHP-CS-Fixer    | `composer phpcsfixer` then `phpcsfixer-check`   |
-| Automated migration                 | Rector          | `composer rector` / `rector-check`              |
-| Testing                             | PHPUnit         | `composer phpunit` / `phpunit-coverage`         |
-| Branch coverage (`valkyrja`)        | PHPUnit         | `composer phpunit-path-coverage-parallel`       |
+| Role                                | Tool            | Command(s)                                         |
+| ----------------------------------- | --------------- | -------------------------------------------------- |
+| Architecture enforcement            | PHPArkitect     | `composer phparkitect`                             |
+| Static analysis                     | PHPStan         | `composer phpstan`                                 |
+| Static analysis + taint + dead code | Psalm           | `composer psalm` (`psalm-no-cache`, `psalm-stats`) |
+| Code standards + limits on a method | PHP CodeSniffer | `composer phpcodesniffer`                          |
+| Formatting                          | PHP-CS-Fixer    | `composer phpcsfixer` then `phpcsfixer-check`      |
+| Automated migration                 | Rector          | `composer rector` / `rector-check`                 |
+| Testing                             | PHPUnit         | `composer phpunit` / `phpunit-coverage`            |
+| Branch coverage (`valkyrja`)        | PHPUnit         | `composer phpunit-path-coverage-parallel`          |
+| Mutation testing                    | Infection       | `composer infection`, on a schedule, not the gate  |
 
 ### CI gate (run before done)
 
@@ -131,6 +151,11 @@ full gate, not a subset:
 
 `phparkitect` → `phpstan` → `psalm` → `phpcodesniffer` → `phpcsfixer` then
 `phpcsfixer-check` → `rector-check` → `phpunit-coverage`.
+
+CI also checks the trailing newline, the Markdown and the copyright header of
+each file. In the starter app, run `composer sindri-generate` and then
+`composer sindri-phpunit-coverage` also. CI runs the end-to-end tests of each
+server runtime there.
 
 If a `composer.json` changed: `composer validate --strict` (root) or
 `composer validate --no-check-publish` (others).
@@ -150,11 +175,17 @@ missing. Compare against the same command on your base branch and account for
 any file your change added to the list. This runs the suite as parallel
 per-component shards, which is faster than the serial `phpunit-path-coverage`.
 
-**Read per-shard numbers, never the merged ones, when deciding what is
-missing.** Xdebug builds a different branch map for a function depending on
-whether it ran, so merging shard data unions two incompatible maps and invents
-branches nothing can execute. Confirm any suspected gap against the owning shard
-first:
+**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds
+a different branch map for a function depending on whether it ran. So that merge
+unions two incompatible maps, and it invents branches nothing can execute. A file
+at 100% in its own shard then reads as a file with gaps.
+
+The report of `phpunit-path-coverage-parallel` does not use the merged branches.
+It recomputes each branch from the shard files and keys the branch by its line
+range. The line range is the same in both maps, so the branch numbers are exact.
+A path is a sequence of block ids, and line ranges cannot replace those ids. Two
+different paths through the same lines would become one. So the report holds no
+paths. Read paths from the shard that owns the file:
 
 ```bash
 composer phpunit-path-coverage-shard Http
@@ -167,7 +198,13 @@ after-if, so every block is hit and the function reports full branch coverage;
 the never-taken edge is only visible in **path** coverage, which nothing gates.
 `GAPS=1` therefore never lists an always-true guard, and a file's absence from
 that list is not evidence its code is all reachable. A dead _sub-expression_
-does show up, because it forms a block nothing enters.
+does show up, because it forms a block nothing enters. One invariant can produce
+both shapes:
+
+| Dead code                                       | Branches                    | Paths |
+| ----------------------------------------------- | --------------------------- | ----- |
+| A clause of a condition that no input reaches   | 8/9 — listed by `GAPS=1`    | —     |
+| An `if` whose condition is true for every input | 3/3 — invisible to `GAPS=1` | 1/2   |
 
 Per-function branch and path counts, which no script reports, come from a
 `--coverage-php` dump:
@@ -183,15 +220,16 @@ A genuine gap is closed by a test. A branch that no test can reach is closed by
 arm into `default`, wrap an irreducible syscall in an overridable seam, delete a
 condition that is provably dead. Reaching an otherwise-unreachable state by
 subclassing to poke at `protected` state is _excusing_ it: it locks in semantics
-the public API cannot produce.
+the public API cannot produce. The test then fails when someone deletes the dead
+condition, so the test protects code that no caller can reach.
 
 **A phantom uncovered branch is usually namespace function resolution.** An
 unqualified builtin call inside a namespace compiles to a runtime lookup — does
 `Ns\strpos` exist, else fall back to `\strpos` — and Xdebug counts the
 never-taken namespace-local edge as uncovered, which also multiplies the path
 count. Importing the function with `use function` resolves it at compile time and
-the phantom disappears. The `@auto` php-cs-fixer ruleset does this already,
-through `native_function_invocation` and `global_namespace_import`.
+the phantom disappears. The rules of `valkyrja/ci-phpcsfixer` do this, through
+`native_function_invocation` and `global_namespace_import`.
 
 Three categories are genuinely unreachable, and each is handled rather than
 excused:
@@ -205,7 +243,8 @@ excused:
   `Tests\Fixtures` fixture for the behavior assertions, and add one real-call
   test to cover the seam body. `ResponseSendRecorderFixture` is the pattern.
   `@codeCoverageIgnore` goes on the seam body only where no real call is possible
-  at all, which is `exit()`.
+  at all. That is `exit()`, and a call to a server runtime or a broker that the
+  test process does not have.
 - **A conditional inside a trait.** Xdebug keys one function entry per trait
   method by the _trait_, so every using class shares it and class load order
   decides whose hits survive. Move the branch into a support class the trait
@@ -219,15 +258,17 @@ excused:
   `sindri` generates each cache file, and the framework must hold no cache
   generation command. `sindri` is a dev-only dependency; the framework has zero
   AST deps.
-- **CI-tool config repos** (`ci/*`) are tested by asserting the full rule set is
-  configured exactly as expected (`assertSame` lock on `getRules()`), plus branch
-  tests for any custom expressions/rules. See
+- **A CI-tool config repo** (`ci/*`) that holds a rule set must have a test that
+  asserts the full rule set is configured exactly as expected (`assertSame` lock
+  on `getRules()`), plus branch tests for any custom expressions/rules. See
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md) §3.
-- **Entry workers** (the per-runtime `Http\Application\Entry\<Runtime>` HTTP
-  workers) must reach **100% line + branch** coverage: each `run()` wraps its
-  irreducible runtime call in a small overridable seam marked
-  `@codeCoverageIgnore`, and a `Tests\Fixtures` subclass overrides the seams to
-  drive the loop, its branches, and failure paths.
+- **Entry workers** (each `<Protocol>\Application\Entry\<Runtime>` worker of
+  Http, Grpc and Queue) must reach **100% line + branch** coverage. Each `run()`
+  wraps its irreducible runtime call in a small overridable seam marked
+  `@codeCoverageIgnore`. Such a call is `frankenphp_handle_request()` for
+  FrankenPHP, `$server->start()` for OpenSwoole, and `Worker::create()` and
+  `waitRequest()` for RoadRunner. A `Tests\Fixtures` subclass overrides the seams
+  to drive the loop, its branches, and failure paths.
 - **Dynamic route regexes keep their PCRE delimiters — never "fix" them away.**
   `Regex::START` / `Regex::END` are `/^` and `$/`, so a cached route regex reads
   `/^\/users\/(?<id>[0-9]+)$/`. That framing is **required**: `Matcher` calls
@@ -235,7 +276,8 @@ excused:
   bare `^…$` and it errors ("Delimiter must not be alphanumeric, backslash, or
   NUL") rather than simply failing to match.
   [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits a port
-  whose engine takes no delimiters to store the bare pattern. Working across
+  whose engine takes no delimiters to store the bare pattern. PHP differs from
+  such a port by necessity, not by neglect. Working across
   ports, do not strip PHP's delimiters to match the others, and do not carry
   PHP's delimiters into a port that cannot use them.
 

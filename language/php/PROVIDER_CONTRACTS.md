@@ -7,8 +7,8 @@ The PHP provider contracts use instance methods that return provider instances d
 - `new X()` used in array literals — PHP-Parser's `Expr\New_` AST node carries the class name directly
 - Instance methods on `ComponentProviderContract` and each protocol's `ComponentProviderContract` that extends it — the framework instantiates providers and calls methods directly
 - `publishers()` is an instance method returning a map of binding key to static callable reference
-- `#[Handler]` on annotated controller methods, and `#[ListenerHandler]` on annotated listener methods — build
-  tool reads attribute argument from AST
+- `#[Handler]` on annotated controller methods, and the Event component's own `#[Handler]` on annotated listener
+  methods — build tool reads attribute argument from AST
 - All methods must return simple array literals with no conditional logic
 
 ### PHP Works Without Cache
@@ -23,20 +23,22 @@ use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract as Htt
 // framework bootstrap — direct method calls, no cache needed
 foreach ($app->getProviders() as $component) {
     foreach ($component->getContainerProviders($app) as $provider) {
-        foreach ($provider->publishers() as $key => $callback) {
-            $container->bind($key, $callback); // direct call ✅
-        }
+        $container->register($provider); // direct call ✅
     }
     if (! $component instanceof HttpComponentProviderContract) {
         continue; // the component serves no HTTP routes
     }
     foreach ($component->getHttpProviders($app) as $provider) {
         foreach ($provider->getRoutes() as $route) { // direct call ✅
-            $router->register($route);
+            $collection->add($processor->route($route));
         }
     }
 }
 ```
+
+`register()` stores each callback of the `publishers()` map, and the container runs a callback when something first
+resolves its id. Never pass a publisher to `bind()`. `bind()` takes a factory that returns the service, and a publisher
+returns nothing.
 
 Cache is a cold-start optimization for CGI and serverless deployments. Direct method calls are the
 runtime-correct path; the cache eliminates repeated traversal only.
@@ -115,46 +117,46 @@ interface ComponentProviderContract extends ParentComponentProviderContract
 A component implements only the protocol contracts for which it returns routes. A component with no routes implements
 `ComponentProviderContract` alone.
 
-### HttpComponentProvider Implementation
+### AppHttpComponentProvider Implementation
 
 ```php
-namespace Valkyrja\Http\Provider;
+namespace App\Http\Provider;
 
+use App\Provider\UserServiceProvider;
 use Valkyrja\Application\Kernel\Contract\ApplicationContract;
-use Valkyrja\Container\Provider\Contract\ServiceProviderContract;
-use Valkyrja\Event\Provider\Contract\ListenerProviderContract;
 use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract;
-use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
+use Valkyrja\Http\Application\Provider\HttpApplicationComponentProvider;
+use Valkyrja\Session\Provider\SessionComponentProvider;
 
-class HttpComponentProvider implements ComponentProviderContract
+class AppHttpComponentProvider implements ComponentProviderContract
 {
     public function getComponentProviders(ApplicationContract $app): array
     {
         return [
-            new ContainerComponentProvider(),  // HTTP depends on Container
-            new EventComponentProvider(),       // HTTP depends on Event
+            new HttpApplicationComponentProvider(),  // the components that HTTP needs
+            new SessionComponentProvider(),          // the application uses Session
         ];
     }
 
     public function getContainerProviders(ApplicationContract $app): array
     {
         return [
-            new HttpContainerProvider(),
-            new HttpMiddlewareProvider(),
+            new AppHttpServiceProvider(),
+            new UserServiceProvider(),
         ];
     }
 
     public function getEventProviders(ApplicationContract $app): array
     {
         return [
-            new HttpEventProvider(),
+            new AppHttpListenerProvider(),
         ];
     }
 
     public function getHttpProviders(ApplicationContract $app): array
     {
         return [
-            new HttpRouteProvider(),
+            new UserHttpRouteProvider(),
         ];
     }
 }
@@ -165,7 +167,8 @@ class HttpComponentProvider implements ComponentProviderContract
 ## ServiceProviderContract
 
 Container bindings provider. `publishers()` returns a map of binding key to publisher callable reference. The build tool
-reads the map from AST, resolves each callable reference, and reads that method body directly.
+reads the map from AST and writes each callable reference into the generated class. It never reads the body of the
+publisher.
 
 ```php
 namespace Valkyrja\Container\Provider\Contract;
@@ -179,8 +182,8 @@ interface ServiceProviderContract
      *
      * The map must be a simple array literal — no conditional logic.
      * Each value must be a static callable on the same class.
-     * The build tool reads the map from AST, resolves each callable,
-     * and reads that method body directly for cache generation.
+     * The build tool reads the map from AST and carries each callable
+     * reference into the cache.
      *
      * @return array<class-string, callable(ContainerContract): void>
      *
@@ -215,8 +218,8 @@ use App\Service\Contract\DatabaseContract;
 class UserServiceProvider implements ServiceProviderContract
 {
     /**
-     * Build tool reads this map from AST, resolves each callable,
-     * then reads each publisher method body for cache generation.
+     * Build tool reads this map from AST and carries each callable
+     * reference into the cache.
      */
     public function publishers(): array
     {
@@ -226,7 +229,6 @@ class UserServiceProvider implements ServiceProviderContract
     }
 
     /**
-     * Build tool reads this method body from AST for cache generation.
      * No annotation needed — method is discovered via publishers() map.
      */
     public static function publishUserRepository(ContainerContract $container): void
@@ -265,8 +267,8 @@ interface HttpRouteProviderContract
 
     /**
      * Get a list of explicit route definitions.
-     * Routes are complete data structures — they carry HTTP method, path pattern,
-     * dynamic segment constraints, middleware chain, and handler together.
+     * Routes are complete data structures — they carry request methods, path, name,
+     * dynamic segment constraints, middleware, and handler together.
      * Must return a simple array literal — no conditional logic.
      *
      * @return array<RouteContract>
@@ -282,8 +284,8 @@ namespace App\Http\Provider;
 
 use Valkyrja\Container\Manager\Contract\ContainerContract;
 use Valkyrja\Http\Message\Response\Contract\ResponseContract;
-use Valkyrja\Http\Routing\Data\HttpRoute;
 use Valkyrja\Http\Routing\Data\Contract\RouteContract;
+use Valkyrja\Http\Routing\Data\Route;
 use Valkyrja\Http\Routing\Provider\Contract\HttpRouteProviderContract;
 use App\Http\Controller\UserController;
 use App\Http\Controller\OrderController;
@@ -300,29 +302,43 @@ class UserHttpRouteProvider implements HttpRouteProviderContract
 
     /**
      * Handler is a callable on this same class.
-     * Sindri reads the handler method body from this file only — no cross-file imports.
+     * Sindri carries the callable reference into the cache, and never reads the handler method body.
      */
     public function getRoutes(): array
     {
         return [
-            HttpRoute::get('/orders', [self::class, 'indexOrders']),
+            new Route(path: '/orders', name: 'orders.index', handler: [self::class, 'indexOrders']),
         ];
     }
 
     /** Handler method lives on the same class — all imports self-contained. */
     public static function indexOrders(ContainerContract $c, RouteContract $route): ResponseContract
     {
-        return $c->getSingleton(OrderController::class)->index($route);
+        return $c->getSingleton(OrderController::class)->index();
     }
 }
+```
+
+A path with a dynamic segment takes a `DynamicRoute`, which adds the parameters. An empty `regex` is correct here,
+because the framework derives the regex of the whole path from the parameters:
+
+```php
+new DynamicRoute(
+    path: '/orders/{id}',
+    name: 'orders.show',
+    regex: '',
+    parameters: [new Parameter(name: 'id', regex: '[0-9]+')],
+    handler: [self::class, 'showOrder'],
+)
 ```
 
 ---
 
 ## Annotated Controller — PHP
 
-`#[Handler]` lives on the **implementation method** and carries a callable reference — class + method name. The
-handler may live on the controller, the route provider, or any other class.
+`#[Handler]` lives on the **implementation method** and carries a callable reference — class + method name. The handler
+may live on the controller, the route provider, or any other class. The attribute names the class, so the build tool
+needs no rule for where the handler is.
 
 **Handler on the same controller:**
 
@@ -330,37 +346,50 @@ handler may live on the controller, the route provider, or any other class.
 namespace App\Http\Controller;
 
 use Valkyrja\Container\Manager\Contract\ContainerContract;
+use Valkyrja\Http\Message\Enum\RequestMethod;
+use Valkyrja\Http\Message\Request\Contract\ServerRequestContract;
 use Valkyrja\Http\Message\Response\Contract\ResponseContract;
-use Valkyrja\Http\Routing\Attribute\Handler;
 use Valkyrja\Http\Routing\Attribute\Parameter;
 use Valkyrja\Http\Routing\Attribute\Route;
+use Valkyrja\Http\Routing\Attribute\Route\Handler;
+use Valkyrja\Http\Routing\Data\Contract\DynamicRouteContract;
+use Valkyrja\Http\Routing\Data\Contract\RouteContract;
+use App\Service\Contract\UserServiceContract;
 
 class UserController
 {
-    #[Route(method: 'GET', path: '/users/{id}')]
-    #[Parameter(name: 'id', pattern: '[0-9]+')]
-    #[Handler(class: UserController::class, method: 'showHandler')]
+    public function __construct(
+        protected UserServiceContract $userService,
+    ) {
+    }
+
+    #[Route(path: '/users/{id}', name: 'users.show', requestMethods: [RequestMethod::GET])]
+    #[Parameter(name: 'id', regex: '[0-9]+')]
+    #[Handler([UserController::class, 'showHandler'])]
     public function show(string $id): ResponseContract
     {
         return $this->userService->findById($id)->toResponse();
     }
 
-    #[Route(method: 'POST', path: '/users')]
-    #[Handler(class: UserController::class, method: 'storeHandler')]
-    public function store(array $data): ResponseContract
+    #[Route(path: '/users', name: 'users.store', requestMethods: [RequestMethod::POST])]
+    #[Handler([UserController::class, 'storeHandler'])]
+    public function store(ServerRequestContract $request): ResponseContract
     {
         // actual implementation
     }
 
-    // Sindri resolves Handler → this file, reads this method body using this file's imports
+    // Sindri carries the reference to this method into the cache, and never reads the body.
+    // A path with a dynamic segment gives the handler a DynamicRouteContract.
     public static function showHandler(ContainerContract $c, RouteContract $route): ResponseContract
     {
-        return $c->getSingleton(self::class)->show($route);
+        /** @var DynamicRouteContract $route */
+        return $c->getSingleton(self::class)->show($route->getParameter('id')->getValue());
     }
 
     public static function storeHandler(ContainerContract $c, RouteContract $route): ResponseContract
     {
-        return $c->getSingleton(self::class)->store($route);
+        // The request is in the container only.
+        return $c->getSingleton(self::class)->store($c->getSingleton(ServerRequestContract::class));
     }
 }
 ```
@@ -370,19 +399,23 @@ class UserController
 ```php
 class UserController
 {
-    // #[Handler] points to the route provider — Sindri follows the callable
-    #[Route(method: 'GET', path: '/users/{id}')]
-    #[Parameter(name: 'id', pattern: '[0-9]+')]
-    #[Handler(class: UserHttpRouteProvider::class, method: 'showUser')]
-    public function show(string $id): ResponseContract { ... }
+    // #[Handler] points to the route provider — Sindri carries the reference into the cache
+    #[Route(path: '/users/{id}', name: 'users.show', requestMethods: [RequestMethod::GET])]
+    #[Parameter(name: 'id', regex: '[0-9]+')]
+    #[Handler([UserHttpRouteProvider::class, 'showUser'])]
+    public function show(string $id): ResponseContract
+    {
+        // actual implementation
+    }
 }
 
 class UserHttpRouteProvider implements HttpRouteProviderContract
 {
-    // Sindri resolves callable → this file, reads this method using this file's imports
+    // The imports of this file serve this method. The controller needs none of them.
     public static function showUser(ContainerContract $c, RouteContract $route): ResponseContract
     {
-        return $c->getSingleton(UserController::class)->show($route);
+        /** @var DynamicRouteContract $route */
+        return $c->getSingleton(UserController::class)->show($route->getParameter('id')->getValue());
     }
 }
 ```
@@ -405,6 +438,15 @@ interface CliRouteProviderContract
     public function getRoutes(): array;
 }
 ```
+
+---
+
+## GrpcRouteProviderContract and QueueRouteProviderContract
+
+Both contracts have the shape of `CliRouteProviderContract`. Each one returns the `RouteContract` of its own protocol:
+
+- `Valkyrja\Grpc\Routing\Provider\Contract\GrpcRouteProviderContract`
+- `Valkyrja\Queue\Routing\Provider\Contract\QueueRouteProviderContract`
 
 ---
 
@@ -433,59 +475,70 @@ Any method the build tool reads must return a single flat literal with no logic:
 
 ```php
 // ✅ simple array of instances
-return [new HttpContainerProvider(), new HttpMiddlewareProvider()];
+return [new AppHttpServiceProvider(), new UserServiceProvider()];
 
 // ✅ simple map with callable reference
 return [UserRepositoryContract::class => [self::class, 'publishUserRepository']];
 
 // ✅ simple array of route objects
-return [HttpRoute::get('/users', [self::class, 'indexUsers'])];
+return [new Route(path: '/users', name: 'users.index', handler: [self::class, 'indexUsers'])];
 
 // ❌ conditional logic
-if ($condition) { return [...]; }
+if ($condition) { return [new UserServiceProvider()]; }
 
 // ❌ variable accumulation
-$routes = []; $routes[] = ...; return $routes;
+$routes = []; $routes[] = $route; return $routes;
 
 // ❌ inline closures as route handlers
-return [HttpRoute::get('/users', function (ContainerContract $c, RouteContract $route) { ... })];
+return [new Route(path: '/users', name: 'users.index', handler: static fn ($c, $route) => new Response())];
+
+// ❌ a static factory call in place of a constructor
+return [OrderRoutes::index()];
 ```
+
+The build tool does not run the method. It reads the class and the arguments of a `new` expression, so a static factory
+call gives it nothing to read.
 
 ---
 
 ## Handler Method Pointer Convention
 
-All handler methods must be **static methods on the same class** as the provider or controller that defines the route or
-listener. This is the same pattern used by `publishers()` in service providers.
+A handler is a static method, and its place depends on how the route or the listener is declared:
 
-**Why:** Sindri reads exactly one file per provider or controller. All imports for handler bodies are in that one file —
-no cross-file import aggregation, no conflict detection, no registry needed.
+- **In a provider list** — the handler is a **static method on the same class** as the provider. This is the same pattern
+  used by `publishers()` in service providers.
+- **On an annotated method** — the handler is the static method that the `#[Handler]` attribute names, on any class.
+
+**Why:** Sindri carries a reference to the handler into the generated class. The body of the handler stays in its own
+file, with the imports of that file. So Sindri needs no cross-file import aggregation, no conflict detection, and no
+registry. Two handlers that import different classes under one short name never meet in the generated class.
 
 ```
-✅ Callable on the same class: [self::class, 'methodName']
-✅ All type references imported in the same file
+✅ In a provider list, a callable on the same class: [self::class, 'methodName']
+✅ On an annotated method, a callable on any class: [UserHttpRouteProvider::class, 'showUser']
 
 ❌ Inline closures or lambdas in route/listener definitions
-❌ References to types not imported in the current file
-❌ Handler methods on a different class
+❌ In a provider list, a handler method on a different class
 ```
 
 ---
 
 ## Design Note — Why Routes Cannot Use a Publisher-Style Map
 
-An early consideration was expressing routes the same way as container bindings — a map of route key to handler callable,
-with the build tool reading method bodies directly. This was rejected because routes are multi-dimensional data
-structures, not simple key→factory pairs.
+An early consideration was expressing routes the same way as container bindings — a map of route key to handler callable.
+This was rejected because routes are multi-dimensional data structures, not simple key→factory pairs.
 
-A route carries: HTTP method, path pattern, dynamic segment constraints, regex compilation data, middleware chain,
-name/alias, parameter defaults, host constraints, and scheme constraints — all in addition to the handler. The
-`HttpRoute::get("/users/{id}", handler)` call populates all of these fields together. Decomposing this into a key/body
-map would lose all metadata the router needs to build its dispatcher index.
+A route carries its request methods, its path, its name, its parameters with their constraints and defaults, its regex,
+its middleware for each stage, and its request and response structs — all in addition to the handler. The
+`new DynamicRoute(...)` expression populates all of these fields together. Decomposing this into a key/handler map would
+lose all metadata the router needs to build its dispatcher index.
 
-The same reasoning applies to listeners — they carry event type binding, priority, and stop-propagation behavior
-alongside the handler. These cannot be expressed as a flat key/body map without losing data the event dispatcher
-requires.
+The same reasoning applies to listeners. A listener carries its event id and its name alongside the handler. A flat
+key/handler map would lose the data the event dispatcher requires.
+
+The key is a second problem. A binding is keyed by the id it produces. The path and the methods of a route are in the
+route itself, and the event id of a listener is in the listener itself. So the key is not available until the route or
+the listener is built.
 
 Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.
