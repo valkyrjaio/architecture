@@ -13,12 +13,12 @@ The component owns no server. A runtime receives the bytes and hands the
 component a request. The component never binds a port, and it never reads a
 socket.
 
-Http is a **protocol component**. It runs a seven-stage pipeline, and it shares
+Http is a **protocol component**. It runs a pipeline of stages, and it shares
 that pipeline's shape with Cli, Grpc and Queue. Every stage carries a name, and
 application code attaches middleware to a stage by that name
 ([`LIFECYCLE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/convention/LIFECYCLE.md)).
 
-The component is seven areas:
+The component is divided into these areas:
 
 | Area          | Holds                                                                          |
 | ------------- | ------------------------------------------------------------------------------ |
@@ -52,12 +52,12 @@ requestHandler = container.getSingleton(RequestHandlerContract)
 requestHandler.run(request)
 ```
 
-| Method      | Does                                                                |
-| ----------- | ------------------------------------------------------------------- |
-| `run`       | calls `handle`, `send` and `terminate` in order                     |
-| `handle`    | produces the response from the first five stages, and sends nothing |
-| `send`      | runs stage 6, and sends the response that stage 6 returned          |
-| `terminate` | runs stage 7                                                        |
+| Method      | Does                                                                              |
+| ----------- | --------------------------------------------------------------------------------- |
+| `run`       | calls `handle`, `send` and `terminate` in order                                   |
+| `handle`    | produces the response from the stages before `SendingResponse`, and sends nothing |
+| `send`      | runs `SendingResponse`, and sends the response that the stage returned            |
+| `terminate` | runs `ResponseSent`                                                               |
 
 An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
@@ -86,14 +86,14 @@ child.getSingleton(RequestHandlerContract).run(request)
 ```
 
 Warning: a caller that calls the steps itself **passes the response that `send`
-returns** to `terminate`. Stage 6 can replace the response that `handle` returned.
-Call `run` everywhere else.
+returns** to `terminate`. `SendingResponse` can replace the response that `handle`
+returned. Call `run` everywhere else.
 
 ## Declaring routes
 
 A route states its path, the methods it answers, its name, and its handler. An
 application declares its routes in a **route provider**, which implements
-`HttpRouteProviderContract` and returns two lists.
+`HttpRouteProviderContract` and returns these lists.
 
 | Method                 | Returns                                      |
 | ---------------------- | -------------------------------------------- |
@@ -189,7 +189,7 @@ path and the parameters, so a declaration states the path and leaves the pattern
 to the framework.
 
 A `Route` and a `DynamicRoute` take the same arguments the marker takes:
-`requestMethods`, the five per-route middleware lists, `requestStruct` and
+`requestMethods`, the per-route middleware lists, `requestStruct` and
 `responseStruct`.
 
 ### Listing the providers
@@ -228,7 +228,7 @@ handler is named in the declaration and nowhere else.
 ```text
 class UserRouteProvider implements HttpRouteProviderContract {
 
-    // ...the two list methods
+    // ...the list methods
 
     static indexHandler(container, route) {
         return container.getSingleton(UserController).index()
@@ -495,7 +495,7 @@ body.rewind()
 contents = body.getContents()
 ```
 
-Two backings satisfy the contract. A port whose language has seekable
+More than one backing satisfies the contract. A port whose language has seekable
 synchronous I/O wraps a native handle. A port whose streams are asynchronous
 holds an in-memory buffer instead. A buffer-backed stream cannot wrap a file
 descriptor, so a port on that backing delivers a large file through a response
@@ -649,7 +649,7 @@ redirect  = new RedirectResponse(new Uri(path: "/dashboard"))
 permanent = new RedirectResponse(new Uri(path: "/dashboard"), StatusCode.MOVED_PERMANENTLY)
 ```
 
-Two forms rewrite the target from the current request. `back` returns to the
+These forms rewrite the target from the current request. `back` returns to the
 referring address, or to the root where the referrer is missing or belongs to
 another host. `secure` targets the secure scheme on the current host.
 
@@ -699,7 +699,7 @@ own value: a content type, a location, a referrer and a set-cookie.
 
 ### Build a response through the factory
 
-`ResponseFactoryContract` builds four kinds behind one resolvable contract:
+`ResponseFactoryContract` builds these kinds behind one resolvable contract:
 the base, the text, the json and the redirect kind. A service that returns one
 of those does not name a response class. The empty, the html and the xml kind
 have no builder, so a caller constructs those directly.
@@ -736,10 +736,10 @@ there replaces the response.
 
 ## Attaching middleware
 
-The pipeline has seven stages. Each stage has one contract, and one class
-implements several contracts to run at several stages. A middleware receives the
-stage's handler as its last argument. It calls that handler to continue, or it
-returns a response to stop the work.
+Each stage of the pipeline has one contract, and one class implements several
+contracts to run at several stages. A middleware receives the stage's handler as its
+last argument. It calls that handler to continue, or it returns a response to stop
+the work.
 
 | Stage             | Contract                            | Receives                               | Returns                  |
 | ----------------- | ----------------------------------- | -------------------------------------- | ------------------------ |
@@ -901,9 +901,9 @@ publishes its own.
 
 ### Per route
 
-Five stages are also scheduled on the route itself. The two global-only stages
-are `RequestReceived`, which runs before a route exists, and
-`RouteNotMatched`, which runs when no route matched.
+Most stages are also scheduled on the route itself. The global-only stages are
+`RequestReceived`, which runs before a route exists, and `RouteNotMatched`, which
+runs when no route matched.
 
 A port with a marker for it names the class once, and the collector reads which
 stage contracts the class implements.
@@ -1083,9 +1083,8 @@ account() { }
 
 The redirect of a trailing slash always stays on the same host.
 
-The two that render a view reach the View component
-([View](../view/README.md)). The one that records a throwable reaches Log
-([Log](../log/README.md)).
+Those that render a view reach the View component ([View](../view/README.md)). The
+one that records a throwable reaches Log ([Log](../log/README.md)).
 
 ## Refining a declared route
 
