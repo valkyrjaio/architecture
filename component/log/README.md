@@ -333,7 +333,7 @@ registered first, which [Adding an adapter](#adding-an-adapter) covers.
 | ---------------- | ------------------------------------- |
 | standard writer  | the ecosystem's own logging interface |
 | file writer      | a file on disk                        |
-| in-memory writer | a list that a test reads back         |
+| in-memory writer | a list of records that a test reads   |
 | null writer      | nowhere; every record is discarded    |
 
 Every port ships the last three. A port whose standard writer already writes files
@@ -378,6 +378,9 @@ class Config implements ConfigContract, LogConfigContract, LogStandardConfigCont
 A port whose standard writer already writes files has no config for a file writer.
 
 ### Configuring the in-memory writer
+
+Each record in the list gives its severity, its message, its context and its text, so a
+test reads the part that it checks.
 
 | Property        | Holds                         | Default |
 | --------------- | ----------------------------- | ------- |

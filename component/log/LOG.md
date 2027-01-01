@@ -49,7 +49,7 @@ Every class a port builds, where it sits, and what it does.
 | `Logger/Abstract/Logger`                                   | a base the adapters share, where the port wants one                           |
 | `Logger/NullLogger`                                        | the adapter that discards every record                                        |
 | `Logger/FileLogger`                                        | writes each record to a file; a standard logger that writes files replaces it |
-| `Logger/InMemoryLogger`                                    | keeps the text of each record in a list                                       |
+| `Logger/InMemoryLogger`                                    | keeps each record in a list, with its text                                    |
 | `Logger/<Integration>Logger`                               | one class per integration the port ships                                      |
 | `Data/Contract/LogConfigContract`                          | the component config contract: the default adapter                            |
 | `Data/LogConfig`                                           | the component config a port ships, used where the application writes none     |
@@ -213,7 +213,8 @@ read.
 that `start` sets from the application config
 ([`APPLICATION.md`](../application/APPLICATION.md)). The logger reads the time from the
 millisecond clock of Support ([`SUPPORT.md`](../support/SUPPORT.md)) and converts it, so
-a test can freeze it. The logger cuts off a fraction of a millisecond. A logger over a logging library gives that time to the library.
+a test can freeze it. The logger cuts off a fraction of a millisecond. A logger over a
+logging library gives that time to the library.
 
 **The context is JSON**, not the way the language prints a map. The names stay in the
 order that the caller wrote them, where the map of the language keeps an order. The
@@ -281,11 +282,11 @@ contract chooses between, then anything an adapter needs built for it.
 
 Three, whatever else the port adds.
 
-| Adapter   | Records                                                         | Is for                            |
-| --------- | --------------------------------------------------------------- | --------------------------------- |
-| null      | nothing; every record is discarded                              | turning logging off               |
-| file      | each record as text, to a file on disk                          | a port with nothing else wired up |
-| in-memory | each record in a list, as the text that the file adapter writes | asserting on records in a test    |
+| Adapter   | Records                                                           | Is for                            |
+| --------- | ----------------------------------------------------------------- | --------------------------------- |
+| null      | nothing; every record is discarded                                | turning logging off               |
+| file      | each record as text, to a file on disk                            | a port with nothing else wired up |
+| in-memory | each record in a list, with the text that the file adapter writes | asserting on records in a test    |
 
 The **file** adapter takes no dependency outside the language, so a port is
 useful before an application chooses a logging library. A port whose standard
@@ -294,7 +295,8 @@ that interface.
 
 The **in-memory** adapter is what makes a record assertable. A test binds it,
 makes the call, and reads the list, rather than reading a file or trusting that
-nothing threw.
+nothing threw. Each record gives its severity, its message and its context as the
+caller passed them, and its text.
 
 A port whose ecosystem has a standard logging interface ships an adapter for it
 as well. Which further integrations ship is the port's own choice.
