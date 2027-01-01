@@ -369,6 +369,8 @@ implement several.
 | `SendingResponse` | always                                | the response               |
 | `ResponseSent`    | always                                | nothing                    |
 
+A cancelled call skips every remaining stage before `SendingResponse`.
+
 Each stage's contract declares one method, named for the stage, and that method
 takes the stage's own handler as its last parameter. Calling the handler passes
 the work to the next middleware; returning a response instead ends the pipeline
