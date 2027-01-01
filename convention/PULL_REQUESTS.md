@@ -17,7 +17,7 @@ Keep each branch and each pull request small and atomic, with one focused change
 1. Create a branch from the target branch, with the name that [Branch names](#branch-names) gives.
 2. Commit in the `[Root] type:` format, on one line. A commit needs no body, because the squash merge takes the body of
    its commit from the description of the pull request.
-3. Push the branch, after you review your own diff.
+3. Push the branch, after you review your own diff ([`REVIEWS.md`](REVIEWS.md)).
 4. Open the pull request. Its base is the same target branch, and its description follows the
    [template](https://github.com/valkyrjaio/.github/blob/26.x/.github/PULL_REQUEST_TEMPLATE.md).
 

@@ -243,7 +243,8 @@ Then:
     value, through a warning, and through a throwable. A call can also do part
     of the work and report the count instead of a failure. Handle each one. A
     guard written from memory handles the failure the author remembered. See
-    §7.
+    [`REVIEWS.md`](convention/REVIEWS.md#review-your-own-diff-before-you-push)
+    for an example.
 18. **Push work that is ready to review.** Review your own diff before you push
     it. See §7.
 
@@ -623,58 +624,24 @@ root kinds, and worked examples:
 
 ### Push work that is ready to review
 
-**A push says the change is ready to review.** Warning: each push to a labeled
-pull request spends one review round, and a change that still moves spends
-several. Each round reports the same kind of finding again. Review the diff
-yourself first, against these guides, the way the reviewer reads it.
+**A push says the change is ready to review.** Warning: each push to a labeled pull request spends one review round.
+Review the diff yourself first, and read the branch's commits too. Look for these:
 
-Read the diff for these, because a self-review finds them and a compiler does
-not. Read the branch's commits for the reversal below:
+- a claim you did not check (§3, rule 16)
+- a test that passes for a wrong implementation
+  ([`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md#a-test-cannot-take-its-expected-value-from-the-code-under-test))
+- a document that this change, or a later commit on the branch, made false (§3, rule 11)
+- a line that breaks a documentation rule
+- a fix that answers part of the finding it came from, because a finding that lists criteria is a checklist
+- a commit that reverses an earlier commit on the branch
+- a failure of the call you wrapped that no guard handles (§3, rule 17)
 
-- **A claim you did not check.** See §3, rule 16.
-- **A test that passes for a wrong implementation.** See
-  [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) §1.
-- **A document that this change made false.** A `README.md`, a design document,
-  or a doc comment describes behavior that the diff changed. A later commit on
-  the branch also moves the code under prose that an earlier commit wrote. See
-  §3, rule 11.
-- **A line that breaks a documentation rule.** The writing rules, the selection
-  rule, and the rules for code examples, in
-  [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md).
-- **A fix that answers part of the finding it came from.** A finding that lists
-  criteria is a checklist. Read the fix back against the list before you resolve
-  the thread.
-- **A commit that reverses an earlier commit on the branch.** The diff shows
-  the net text and not the reversal.
-- **A failure of the call you wrapped that no guard handles.** See §3, rule 17.
-  One call reports several failures, and each one takes a guard. This example
-  writes the guards for the two the return value reports:
+**Apply a fix in the context of the whole change.** Read the whole file, and read the earlier commits on the branch. Say
+in the commit message when a commit reverses an earlier one.
 
-  ```php
-  // fwrite returns false for a failed write, and a count below the length for
-  // a partial write.
-  $written = fwrite($stream, $data);
+**Write the prose last**, when the code stops moving, and read it again before the push that carries it.
 
-  if ($written === false) {
-      throw new ComponentStreamWriteException('The stream write failed');
-  }
-
-  if ($written < strlen($data)) {
-      throw new ComponentStreamWriteException('The stream wrote part of the data');
-  }
-  ```
-
-**Apply a fix in the context of the whole change.** A finding quotes a few
-lines. An author who reads only those lines lands a fix in a file that earlier
-fixes already changed. The fix then reverses an earlier decision, or it
-falsifies prose an earlier commit wrote. Read the whole file, and read the
-earlier commits on the branch. Say in the commit message when a commit
-reverses an earlier one.
-
-**Write the prose last.** A `README.md` paragraph, a doc comment, and the pull
-request description each describe code. Each one goes stale when the code
-moves, so write each one when the code stops moving. Read each one again before
-the push that carries it.
+[`REVIEWS.md`](convention/REVIEWS.md#review-your-own-diff-before-you-push) has the reasons and the examples.
 
 ### Asking for a review
 
@@ -713,42 +680,25 @@ on.
 
 ### Answering a review
 
-**A pull request that carries the `claude-review` label is not done when it
-opens. It is done when the review has reported and every finding has an
-answer.** The label is a request you made, so the findings are work you asked
-for.
+**A pull request that carries the `claude-review` label is not done when it opens. It is done when the review has reported
+and every finding has an answer.** The label is a request you made, so the findings are work you asked for. Wait for the
+review, which runs after the other checks and can take many minutes.
 
-Wait for the review. It runs after the other checks, and a busy organization can
-hold it for many minutes. A pull request left the moment it opens is a pull
-request whose findings nobody reads.
+Warning: a finding can be wrong. **Verify each one against the code and the documentation before you act on it.** Each
+finding gets one of three answers:
 
-Warning: a finding can be wrong. **Verify each one against the code and the
-documentation before you act on it.** A reviewer that states a fact you can check
-has given you something to check, not something to obey. A wrong finding that you
-"fix" makes the change worse, and it teaches the next reader that the wrong
-statement was right.
+- **The finding is right.** Read the fix back against the finding, in the context of the whole change. Review the fix and
+  run the checks, then push it and resolve the thread in the same turn. Do not wait for the reviewer to confirm.
 
-Each finding gets one of three answers:
+  A fix that answers a finding is a change, so **it gets the review**. The local review and the full check gate both still
+  apply. What the review answer removes is the confirmation prompt before the push, and the second cold draw — nothing
+  else.
 
-- **The finding is right.** Read the fix back against the finding, in the
-  context of the whole change. Review the fix and run the checks, then push it
-  and resolve the thread in the same turn. Do not wait for the reviewer to
-  confirm. See **Push work that is ready to review** above.
+- **The finding is wrong, or you disagree.** Leave the thread open and reply with the evidence. The user decides, not you.
+- **The finding is right and out of scope.** Leave the thread open, open an issue, and reply with the number.
 
-  A fix that answers a finding is a change, so **it gets the review**. The local
-  review and the full check gate both still apply. What the review answer removes
-  is the confirmation prompt before the push, and the second cold draw — nothing
-  else. A fix pushed straight from the editor is how a round ends up reporting
-  the fix's own defect.
-
-- **The finding is wrong, or you disagree.** Leave the thread open and reply with
-  the evidence. The user decides, not you.
-- **The finding is right and out of scope.** Leave the thread open, open an
-  issue, and reply with the number.
-
-Warning: never resolve a thread to clear the list. An open thread means open
-work, and resolving one that the code does not answer hides it. Resolve a thread
-only when the change answers it.
+Warning: never resolve a thread to clear the list. Resolve a thread only when the change answers it.
+[`REVIEWS.md`](convention/REVIEWS.md#answer-every-finding) has the reasons.
 
 The REST API cannot resolve a thread. Read the thread ids, then resolve each one
 the change answers:
@@ -901,11 +851,12 @@ Read these in order when starting or extending a port:
 18. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) — package, registry, and source namespace names
 19. [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md) — the rules for shell
 20. [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md) — the target branch, the branch names, and how a change splits
-21. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
-22. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
-23. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
-24. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
-25. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
+21. [`REVIEWS.md`](convention/REVIEWS.md) — how to review your own diff, and how to answer a finding
+22. [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md) — commit & PR title format
+23. [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md) — what a pull request description holds
+24. [`VERSIONING.md`](convention/VERSIONING.md) — version scheme & release automation
+25. [`UPGRADE_GUIDES.md`](convention/UPGRADE_GUIDES.md) — the entry a breaking change adds
+26. [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md) — open classes, overridable steps, and method limits
 
 Then the component the work touches:
 

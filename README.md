@@ -197,6 +197,7 @@ state. Neither has a template. A port writes those two READMEs in its own shape.
 | [`CI_TOOLS.md`](convention/CI_TOOLS.md)                       | the roles of the gate, and how to install                    |
 | [`SHELL_SCRIPTS.md`](convention/SHELL_SCRIPTS.md)             | the rules for shell                                          |
 | [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md)             | the target branch, the branch names, and how a change splits |
+| [`REVIEWS.md`](convention/REVIEWS.md)                         | how to review your own diff, and how to answer a finding     |
 | [`COMMIT_CONVENTION.md`](convention/COMMIT_CONVENTION.md)     | commit and pull request title format                         |
 | [`PR_DESCRIPTION.md`](convention/PR_DESCRIPTION.md)           | what a pull request description holds                        |
 | [`VERSIONING.md`](convention/VERSIONING.md)                   | the version scheme and release automation                    |
