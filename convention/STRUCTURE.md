@@ -62,13 +62,23 @@ abstract class Logger implements LoggerContract {}
 
 ## The order of the members
 
-The component document sets the order of the members, and every port follows it. A
-definition of the same members in Forseti sets the order where one exists.
+The component document sets the order of the methods of a contract, and every port
+follows it. A definition of the same contract in Forseti sets the order where one exists.
 
-- **A contract lists its methods in that order.** A contract that extends another
-  lists only its own methods, because the inherited methods come first.
-- **An implementation has the constructor first**, then the methods of the contract in
-  the order of the contract, then its own `protected` methods.
+A contract that extends another lists only its own methods. The inherited methods come
+first in an implementation.
+
+A class holds its methods in this order:
+
+1. The constructor, then the destructor.
+2. The static methods: `public`, then `protected`, then `private`.
+3. The instance methods of the contract, in the order of the contract. A class with
+   several contracts follows the order in which it names them.
+4. The other `public` methods.
+5. The `protected` methods.
+6. The `private` methods.
+
+An abstract method comes last in its group.
 
 ```php
 interface ReaderContract
@@ -85,10 +95,12 @@ interface SeekableReaderContract extends ReaderContract
 ```
 
 ```php
-// Right — the constructor, the inherited methods, the methods of the contract, the step.
+// Right — the constructor, the static method, the methods of the contract, the step.
 class SeekableReader implements SeekableReaderContract
 {
     public function __construct(protected StreamContract $stream) {}
+
+    public static function fromPath(string $path): static {}
 
     public function open(string $path): void {}
 
@@ -100,10 +112,13 @@ class SeekableReader implements SeekableReaderContract
 }
 ```
 
-In Go, the `New…` function takes the place of the constructor, and an embedded
-interface is the first line of the contract that extends it. A step of the steps
-contract takes the place of a `protected` method
-([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
+**Each port applies the groups to its own kinds of method.** A step that is static in PHP
+and an instance method in Java sits in the static group in PHP, and in the group of its
+visibility in Java.
+
+In Go, the `New…` function takes the place of the constructor, and an embedded interface
+is the first line of the contract that extends it. An exported method takes the place of a
+`public` one, and an unexported method the place of a `private` one.
 
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
 sets the order of the properties of a config.
