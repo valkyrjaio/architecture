@@ -5,7 +5,7 @@ canonical first: [`AGENTS.md`](../../AGENTS.md). This file only records the PHP
 **deltas**.
 
 PHP is not the reference. The documents in `component/` and `convention/` are.
-When PHP and a document disagree, PHP is the defect — the fact that PHP shipped it first does not make it right.
+When PHP and a document disagree, PHP is the defect.
 
 ---
 
@@ -19,13 +19,12 @@ When PHP and a document disagree, PHP is the defect — the fact that PHP shippe
   in `Contract/` with the `Contract` suffix; shared behavior in `Abstract/`.
 - **PHP version:** `>=8.4.27`. Every file starts with the license header and
   `declare(strict_types=1);`.
-- **Style:** overrides marked `#[Override]`. Which classes and methods stay open:
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md). A service
-  class implements its contract and carries no registration code — a service
-  provider registers it. A static
+- **Style:** overrides marked `#[Override]`. Which classes and methods stay
+  open: [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md). A service class
+  implements its contract and carries no registration code — a service provider
+  registers it. A static
   `make(ContainerContract $container, array $arguments = []): static` factory is
-  an optional alternative, not a house rule; the framework does not use one. See
-  [`README.md`](README.md).
+  an optional alternative, not a house rule. See [`README.md`](README.md).
 
 ### Class references
 
@@ -68,13 +67,12 @@ fails when the two disagree.
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is **enforced
-here** by **PHPArkitect** (`composer phparkitect`; the rules live in
+The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is
+**enforced here** by **PHPArkitect** (`composer phparkitect`; the rules live in
 the `valkyrja/ci-phparkitect` package's `Rules` class). Segments are PascalCase
 namespace parts exactly as in `STRUCTURE.md` — `Contract\`, `Provider\`,
-`Factory\`, `Constant\`, `Attribute\`, `Exception\`, `Throwable\`,
-`Abstract\`, `Enum\`, `Trait\`, `Type\`, `Model\`, `Entity\`, `Security\`,
-`Cli\Command\`. The other languages adapt to PHP, not the reverse.
+`Factory\`, `Constant\`, `Attribute\`, `Exception\`, `Throwable\`, `Abstract\`,
+`Enum\`, `Trait\`, `Type\`, `Model\`, `Entity\`, `Security\`, `Cli\Command\`.
 
 PHP nuances:
 
@@ -101,10 +99,10 @@ PHP nuances:
   named `*Fixture` — never `*Test`. A fixture that is itself an enum, trait, or
   contract keeps that type's naming (`*Enum` / `*Trait` / `*Contract`).
 - **Coverage: 100% (line and branch), never dropping** — every code branch has a
-  test — via `composer phpunit-coverage`. On **`valkyrja`** that script measures
-  lines only, because `--path-coverage` is too slow to bundle there; branches
-  need `composer phpunit-path-coverage-parallel` and are nobody's gate, so check
-  them before calling work done (see the CI tools section). Recipes & gotchas:
+  test — via `composer phpunit-coverage`. Where that script runs without
+  `--path-coverage`, it measures lines only, and
+  `composer phpunit-path-coverage-parallel` measures the branches. Check them
+  before calling work done (see the CI tools section). Recipes & gotchas:
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md).
 
 ---
@@ -139,26 +137,24 @@ If a `composer.json` changed: `composer validate --strict` (root) or
 
 ### Check branch coverage before done
 
-Every repo except `valkyrja` keeps `--path-coverage` inside its `coverage`
-script, so `phpunit-coverage` already reports branches there and the gate covers
-them. **On `valkyrja` it does not** — that script measures lines only, and
-nothing in CI gates branch coverage, so a new uncovered branch will not fail
-anything. **Check it yourself once the work is complete**, so nothing creeps in:
+A `phpunit-coverage` script with `--path-coverage` reports branches. A script
+without it measures lines only, and a green gate then says nothing about a new
+uncovered branch. **Check the branches yourself once the work is complete**:
 
 ```bash
 GAPS=1 composer phpunit-path-coverage-parallel
 ```
 
-`GAPS=1` lists every file below 100% branch coverage, ranked by branches missing.
-Compare against the same command on your base branch and account for any file
-your change added to the list. This runs the suite as parallel per-component
-shards (~3 min); the serial `phpunit-path-coverage` is 10x slower.
+`GAPS=1` lists every file below 100% branch coverage, ranked by branches
+missing. Compare against the same command on your base branch and account for
+any file your change added to the list. This runs the suite as parallel
+per-component shards, which is faster than the serial `phpunit-path-coverage`.
 
-**Read per-shard numbers, never the merged ones, when deciding what is missing.**
-Xdebug builds a different branch map for a function depending on whether it ran,
-so merging shard data unions two incompatible maps and invents branches nothing
-can execute — it has reported 9 missing branches for a file that is at 100% in
-its own shard. Confirm any suspected gap against the owning shard first:
+**Read per-shard numbers, never the merged ones, when deciding what is
+missing.** Xdebug builds a different branch map for a function depending on
+whether it ran, so merging shard data unions two incompatible maps and invents
+branches nothing can execute. Confirm any suspected gap against the owning shard
+first:
 
 ```bash
 composer phpunit-path-coverage-shard Http
@@ -171,13 +167,7 @@ after-if, so every block is hit and the function reports full branch coverage;
 the never-taken edge is only visible in **path** coverage, which nothing gates.
 `GAPS=1` therefore never lists an always-true guard, and a file's absence from
 that list is not evidence its code is all reachable. A dead _sub-expression_
-does show up, because it forms a block nothing enters. Both shapes came from the
-same invariant in `Cli\Interaction`:
-
-| Dead code                                              | branches                    | paths |
-| ------------------------------------------------------ | --------------------------- | ----- |
-| `Answer::isValidResponse()`'s unreachable first clause | 8/9 — listed by `GAPS=1`    | —     |
-| `QuestionWriter::writeQuestion()`'s always-true `if`   | 3/3 — invisible to `GAPS=1` | 1/2   |
+does show up, because it forms a block nothing enters.
 
 Per-function branch and path counts, which no script reports, come from a
 `--coverage-php` dump:
@@ -193,9 +183,7 @@ A genuine gap is closed by a test. A branch that no test can reach is closed by
 arm into `default`, wrap an irreducible syscall in an overridable seam, delete a
 condition that is provably dead. Reaching an otherwise-unreachable state by
 subclassing to poke at `protected` state is _excusing_ it: it locks in semantics
-the public API cannot produce, and the TypeScript port had exactly such a test
-pinning "empty allowed responses accepts anything" until the dead clause was
-removed.
+the public API cannot produce.
 
 **A phantom uncovered branch is usually namespace function resolution.** An
 unqualified builtin call inside a namespace compiles to a runtime lookup — does
@@ -228,34 +216,28 @@ excused:
 ## PHP-specific notes
 
 - **`sindri` (build tool)** holds `nikic/php-parser` and all code generation.
-  `sindri` generates each cache file, and the framework holds no cache
+  `sindri` generates each cache file, and the framework must hold no cache
   generation command. `sindri` is a dev-only dependency; the framework has zero
   AST deps.
 - **CI-tool config repos** (`ci/*`) are tested by asserting the full rule set is
   configured exactly as expected (`assertSame` lock on `getRules()`), plus branch
   tests for any custom expressions/rules. See
   [`TESTING_METHODOLOGY.md`](../../convention/TESTING_METHODOLOGY.md) §3.
-- **Entry workers** (the per-runtime `Http\Application\Entry\<Runtime>` HTTP workers —
-  FrankenPHP, OpenSwoole, RoadRunner) reach **100% line + branch** coverage: each
-  `run()` wraps its irreducible runtime call (`frankenphp_handle_request`,
-  `$server->start()`, `Worker::create()`/`waitRequest()`) in a small overridable
-  seam marked `@codeCoverageIgnore`, and a `Tests\Fixtures` subclass overrides the
-  seams to drive the loop, its branches, and failure paths.
+- **Entry workers** (the per-runtime `Http\Application\Entry\<Runtime>` HTTP
+  workers) must reach **100% line + branch** coverage: each `run()` wraps its
+  irreducible runtime call in a small overridable seam marked
+  `@codeCoverageIgnore`, and a `Tests\Fixtures` subclass overrides the seams to
+  drive the loop, its branches, and failure paths.
 - **Dynamic route regexes keep their PCRE delimiters — never "fix" them away.**
   `Regex::START` / `Regex::END` are `/^` and `$/`, so a cached route regex reads
   `/^\/users\/(?<id>[0-9]+)$/`. That framing is **required**: `Matcher` calls
-  `preg_match($regex, $path)`, and PCRE takes a delimited pattern — hand it a bare
-  `^…$` and it errors ("Delimiter must not be alphanumeric, backslash, or NUL")
-  rather than simply failing to match. Every other port strips the delimiters,
-  because none of their engines take any — `java.util.regex.Pattern`,
-  `new RegExp(string)`, Python `re.compile`, Go `regexp.Compile` — and
-  [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits each form
-  ([`java/AGENTS.md`](../java/AGENTS.md),
-  [`typescript/AGENTS.md`](../typescript/AGENTS.md),
-  [`python/AGENTS.md`](../python/AGENTS.md),
-  [`go/AGENTS.md`](../go/AGENTS.md)). PHP is the odd one out **by necessity, not
-  by neglect**. Working across ports, do not strip PHP's delimiters to match the
-  others, and do not carry PHP's delimiters into a port that cannot use them.
+  `preg_match($regex, $path)`, and PCRE takes a delimited pattern — hand it a
+  bare `^…$` and it errors ("Delimiter must not be alphanumeric, backslash, or
+  NUL") rather than simply failing to match.
+  [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits a port
+  whose engine takes no delimiters to store the bare pattern. Working across
+  ports, do not strip PHP's delimiters to match the others, and do not carry
+  PHP's delimiters into a port that cannot use them.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).

@@ -2,8 +2,7 @@
 
 ## Overview
 
-PHP provider contracts previously used static methods with `::class` string references. They now use instance methods
-returning provider instances directly, aligning with all other Valkyrja language ports:
+The PHP provider contracts use instance methods that return provider instances directly:
 
 - `new X()` used in array literals — PHP-Parser's `Expr\New_` AST node carries the class name directly
 - Instance methods on `ComponentProviderContract` and each protocol's `ComponentProviderContract` that extends it — the framework instantiates providers and calls methods directly
