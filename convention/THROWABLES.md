@@ -446,8 +446,8 @@ context: stack traces, catch blocks, IDE autocomplete, static analysis.
 
 The second decision was to make all base and categorical exceptions abstract. This was driven by the realization that
 `ContainerException` as a directly throwable class is too generic to be useful — if you're throwing it, you should be
-throwing something more specific that tells you what actually went wrong. Abstract enforcement at the language level
-prevents misuse without relying on convention.
+throwing something more specific that tells you what actually went wrong. A language that enforces an abstract
+class prevents the misuse.
 
 The third decision — always present component categoricals — came from thinking about third-party package contributors.
 A package extending the Container component should always have `ContainerRuntimeException` available to extend, even if
