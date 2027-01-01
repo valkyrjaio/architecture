@@ -69,29 +69,35 @@ identifier the visitor holds stops naming anything.
 
 ### The id of a stored session
 
-An adapter can store the session under its id. The cache adapter does. Such an
-adapter must follow these rules:
+An adapter can keep the sessions of all visitors in one store, each under its id.
+The cache adapter does. Such an adapter must follow the rules below. They do not
+apply to a cookie adapter, whose id names the cookie, or to the adapter over the
+session of a runtime, because the runtime makes those ids.
 
-- **It must use the id that it gets**, and the configured `sessionId` is such an id.
-- **It must make a random id when it gets none**, from a source that nobody can
-  predict, with at least 128 bits. A visitor who guesses an id reads the session of somebody else. An empty
-  id counts as none.
+- **The adapter must use the id that it gets.** The configured `sessionId` is such
+  an id.
+- **It must make a random id when it gets none**, and an empty id counts as none.
+  The id must come from a source that nobody can predict, with at least 128 bits. A
+  visitor who guesses an id reads the session of somebody else.
 - **It must never fall back to a shared key**, because all visitors would then share
   one session.
+- **It must store no entry until the session holds a value.**
 
-Two operations change the stored entry:
+These operations change the stored entry:
 
-- **`setId` must move the values to the new id and remove the old entry.** The old id
-  then names nothing. A session without values has nothing to move, so `setId` only
-  names the session, and `start` then reads what the store holds under that id.
-- **`destroy` must remove the entry.**
+- **`setId` must move the values to the new id and remove the old entry** when the
+  store holds no session under the new id. The old id then names nothing.
+- **`setId` must open the session that the store holds under the new id.** The
+  stored values replace the current ones, and the old entry stays. The stored
+  session can belong to a visitor, so the current values must never overwrite it.
+- **`destroy` must remove the entry.** The session keeps its id.
 
-The application chooses the lifetime of an entry. Without a lifetime, an entry stays
-until something removes it. Each visitor who returns without an id leaves one more
-entry behind, so random ids need a lifetime.
+The adapter must take an optional lifetime. Without one, an entry stays until
+something removes it, so an application that uses random ids needs a lifetime. Each
+use of the session renews it.
 
-The application also chooses how the id travels. A browser can carry the id in a
-cookie, but a command, a queue job and a gRPC call carry it another way.
+The application chooses how the id travels. A browser can carry the id in a cookie,
+but a command, a queue job and a gRPC call carry it another way.
 
 ### The forgery token
 
@@ -178,8 +184,7 @@ cost paid on every request.
 ### Regenerate the identifier when the trust level changes
 
 Replace the identifier on sign-in, so a token captured before it cannot be used
-after. This is the one reason the component exposes a setter for the identifier
-at all.
+after. The setter has one other use: it opens the stored session of a visitor.
 
 ### Destroy on sign-out
 

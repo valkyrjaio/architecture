@@ -200,21 +200,21 @@ session.setId(randomIdentifier())
 session.set("user.id", user.id)
 ```
 
-On an adapter that stores the session under its id, `setId` moves the values to the new
-id and removes the old entry. Give the new id to the visitor. A session without values
-has nothing to move, so `setId` only names it. Start the session then, and it reads what
-the store holds under that id.
+An adapter that keeps the sessions of all visitors in one store, such as the cache
+adapter, moves the values to the new id and removes the old entry. Read the new id with
+`getId`, and give it to the visitor.
 
-```text
-session.setId(visitorSessionId)
-session.start()
-```
+When the store already holds a session under the new id, `setId` opens that session. Its
+values replace the current ones.
 
 ### `clear` keeps the session, `destroy` ends it
 
 Clearing empties a session the visitor still holds. Destroying ends it, so the
-identifier the visitor holds stops naming a session. An adapter that stores the session
-under its id also removes the stored entry. A sign-out destroys.
+identifier the visitor holds stops naming a session. The cache adapter also removes the
+stored entry. A sign-out destroys.
+
+A session keeps its identifier after `destroy`. Set a new one before you store a value in
+that session again.
 
 ```text
 // A sign-out ends the session.
@@ -278,44 +278,51 @@ override, and implementing nothing leaves every default in place.
 
 ### The component config
 
-| Property         | Holds                                     | Default                      |
-| ---------------- | ----------------------------------------- | ---------------------------- |
-| `defaultSession` | the adapter `SessionContract` resolves to | the session the runtime owns |
-| `sessionId`      | the identifier every adapter starts with  | none                         |
-| `sessionName`    | the name every adapter starts with        | none                         |
+| Property         | Holds                                                             | Default                      |
+| ---------------- | ----------------------------------------------------------------- | ---------------------------- |
+| `defaultSession` | the adapter `SessionContract` resolves to                         | the session the runtime owns |
+| `sessionId`      | the identifier an adapter starts with, except the runtime adapter | none                         |
+| `sessionName`    | the name every adapter starts with                                | none                         |
 
 `sessionId` and `sessionName` sit on the component config rather than on an
 adapter config, because every adapter takes both.
 
-Warning: one fixed `sessionId` shares one session between all visitors on an
-adapter that stores the session under its id. The cache adapter is one. Leave
+Warning: one fixed `sessionId` shares one session between all visitors on an adapter that
+keeps the sessions of all visitors in one store. The cache adapter is one. Leave
 `sessionId` unset there, and pass the id of each visitor to the adapter.
 
-### Passing the id of a visitor to a stored session
+### Passing the id of a visitor to the cache adapter
 
-The cache adapter uses the id that it gets. Without one, it makes a random id, and
-the session starts empty. An empty id counts as none, so the header in the example below
-can be absent. Give that id to the visitor, and pass it to the adapter on
-the next unit of work.
+The cache adapter uses the id that it gets. It makes a random id when it gets none, and an
+empty id counts as none. Your application chooses how the id travels: in a cookie, in a
+request header, on a command-line option, or in the metadata of a message.
 
-Warning: a random id needs a lifetime. An entry without one stays in the cache until
-something removes it, and each visitor who returns without an id leaves one more entry
-behind. Your application chooses the lifetime.
-
-Your application also chooses how the id travels: in a cookie, in a request header, on a
-command-line option, or in the metadata of a message. This provider reads the id from
-a header:
+This publisher takes the id from a header. Register it for `CacheSession` in place of the
+publisher of the component:
 
 ```text
 static publishCacheSession(container) {
+    config = container.getSingleton(SessionConfigContract)
     request = container.getSingleton(ServerRequestContract)
 
     container.setSingleton(CacheSession, new CacheSession(
         container.getSingleton(CacheContract),
         sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
+        sessionName: config.sessionName,
+        lifetime: 86400,
     ))
 }
 ```
+
+Read the id with `getId`, and give it to the visitor, who sends it with the next request.
+
+- **Set a lifetime, in seconds.** Without one, an entry stays in the cache until something
+  removes it. Each visitor who stores a value and returns without an id leaves one more
+  entry behind.
+- **Replace the id at each sign-in**, because an attacker can choose the id that a request
+  carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
+- **Make an id of your own from a secure random source, with at least 128 bits.** A UUID has
+  fewer.
 
 ### Changing the default adapter
 
@@ -447,16 +454,33 @@ the carrier.
 ```text
 class MemcachedSession extends Session {
 
-    construct(client: MemcachedClient, config: SessionMemcachedConfigContract) { }
+    construct(client: MemcachedClient, config: SessionMemcachedConfigContract, sessionId, sessionName) {
+        super(sessionId, sessionName)
+    }
 
     start() {
-        stored = this.client.fetch(this.storeKey())
+        // An empty id would give every visitor the same key.
+        if (this.getId() == "") {
+            this.setId("")
 
-        if (stored == "") {
             return
         }
 
-        this.data = decode(stored)
+        this.load()
+    }
+
+    setId(id) {
+        previousKey = this.storeKey()
+
+        super.setId(id == "" ? randomIdentifier() : id)
+
+        // The store can hold a session under the new id. Open it, and never overwrite it.
+        if (this.load() || this.all() is empty) {
+            return
+        }
+
+        this.client.delete(previousKey)
+        this.client.store(this.storeKey(), encode(this.data))
     }
 
     // One override per write, so the carrier takes the change.
@@ -466,7 +490,26 @@ class MemcachedSession extends Session {
         this.client.store(this.storeKey(), encode(this.data))
     }
 
-    // ...remove, clear and destroy also write
+    destroy() {
+        super.destroy()
+
+        this.client.delete(this.storeKey())
+    }
+
+    // ...remove and clear also write
+
+    // Answers whether the store holds the session.
+    load() {
+        stored = this.client.fetch(this.storeKey())
+
+        if (stored == "") {
+            return false
+        }
+
+        this.data = decode(stored)
+
+        return true
+    }
 
     storeKey() {
         return this.config.memcachedPrefix + "." + this.getId()
@@ -512,10 +555,9 @@ class AppSessionServiceProvider implements ServiceProviderContract {
 }
 ```
 
-This adapter stores the session under its id, so it takes the id of the visitor
-([Passing the id of a visitor](#passing-the-id-of-a-visitor-to-a-stored-session)). An
-adapter that stores nothing under the id takes the id from the component config, and
-every adapter takes the name from there.
+This adapter keeps the sessions of all visitors in one store, so it takes the id of the
+visitor ([Passing the id of a visitor](#passing-the-id-of-a-visitor-to-the-cache-adapter)).
+Every other adapter takes the id from the component config.
 
 ## Service registration
 
@@ -581,5 +623,6 @@ class SessionServiceProvider implements ServiceProviderContract {
 }
 ```
 
-Every adapter publisher reads the identifier and the name from the component
-config, so one setting reaches whichever adapter the application names.
+Every adapter publisher of the component reads the identifier and the name from the
+component config. Leave `sessionId` unset for the cache adapter, and register a publisher
+of your own for it.
