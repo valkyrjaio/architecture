@@ -146,7 +146,7 @@ Every port shares the same architectural identity:
 - `RuntimeError` is the RuntimeException equivalent
 - `ValueError` is the closest to `InvalidArgumentException` — `ValkyrjaInvalidArgumentException` extends `ValueError`
   for language-level catchability while preserving cross-port parity name
-- Abstract classes via ABC — `abstract class` raises `TypeError` on direct instantiation
+- Abstract classes via ABC — a class with an abstract method raises `TypeError` on direct instantiation
 - No checked exceptions — an exception class skips the check of `ABC`, so the hierarchy holds by convention
 - `class_(cls)` helper (note: `class` is a reserved word) constructs FQN from `__module__.__qualname__`
 - A decorator attaches metadata at import time; registration stays with the provider, never the decorator

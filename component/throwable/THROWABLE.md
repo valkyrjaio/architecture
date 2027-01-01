@@ -82,7 +82,7 @@ There is no `Data` and no `Provider` subcomponent, and no `Enum`.
 ## The root is a contract, not a class
 
 **Every throwable the framework raises implements one root contract.** A caller
-catches that contract to mean "a failure from this framework", and catches the
+tests for that contract to mean "a failure from this framework", and catches the
 language's own type to mean "any failure at all".
 
 A root class instead of a contract would force every throwable to inherit from

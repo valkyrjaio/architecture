@@ -121,7 +121,7 @@ ComponentRuntimeException          (abstract)
 
 Component categorical exceptions are only concretely sub-classed when two or more specific exceptions of that category
 exist and a developer might reasonably want to catch them together. A single specific exception extends the framework
-base directly.
+base directly, and it implements the contract of its component.
 
 ---
 
@@ -145,9 +145,12 @@ Language root (e.g. \InvalidArgumentException)
             Exception / Error
 ```
 
-Every throwable carries the root, the two bases included. So one catch of
-`ThrowableContract` catches everything that the framework raises. The root is a
-contract and not a class
+Every throwable carries the root, the two bases included. So one test for
+`ThrowableContract` finds everything that the framework raises. Two languages
+cannot name a contract in a catch. Java catches a class only, so a caller catches
+`RuntimeException` and tests it with `instanceof ThrowableContract`. TypeScript has
+no contract at run time, so a caller tests for the two bases. The root is a contract
+and not a class
 ([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
 
 ---
@@ -284,7 +287,7 @@ ValkyrjaRuntimeException (abstract)
 
 2. **Does the subcomponent have 2+ exceptions of the same category?**
    - Yes → add abstract `*RuntimeException` / `*InvalidArgumentException`
-   - No → extend framework base directly
+   - No → extend framework base directly, and implement the contract of the component
 
 3. **Does each throw site need its own exception?**
    - Always yes → concrete, named for the problem, never throw an abstract
@@ -344,11 +347,23 @@ Component categoricals follow the same `*Error` suffix:
 // always present per component — the contract, and a struct for each base
 type ContainerThrowable interface {
 	ThrowableContract
+
+	// The mark separates this contract from the contract of another component,
+	// because Go compares two interfaces by their methods only.
+	IsContainerThrowable() bool
 }
 
 type ContainerRuntimeError struct {
 	ValkyrjaRuntimeError
 }
+
+func (e *ContainerRuntimeError) IsContainerThrowable() bool { return true }
+
+type ContainerInvalidArgumentError struct {
+	ValkyrjaInvalidArgumentError
+}
+
+func (e *ContainerInvalidArgumentError) IsContainerThrowable() bool { return true }
 
 // concrete — exported struct
 type ContainerInvalidReferenceError struct {
@@ -361,9 +376,13 @@ Callers use `errors.As` / `errors.Is` as the catch boundary:
 ```go
 var target *ContainerInvalidReferenceError
 if errors.As(err, &target) {
-// handle specifically
+	// handle specifically
 }
 ```
+
+Warning: `errors.As` does not match a struct that the error embeds. A target of `*ContainerInvalidArgumentError` never
+matches a `*ContainerInvalidReferenceError`. In Go, a caller tests for the concrete error, for the contract of a
+component, or for the root.
 
 ### Python Note
 
