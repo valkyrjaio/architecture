@@ -326,10 +326,16 @@ the route runs. A check there refuses nobody. An application that checks a reque
 in a stage of the route keeps that request out of the cache with
 `isCacheableRequest`.
 
-**The key holds no attribute and no request header.** A response that depends on one
-goes to every visitor, such as a page in the language that a middleware put in an
-attribute. The application adds the value to the key in `getCacheKey`, or the
-response names the header in `Vary`, which keeps it out of the cache.
+**The key holds no attribute, no request header and no body.** A response that depends
+on one goes to every visitor, such as a page in the language that a middleware put in an
+attribute, or a `GET` route that answers from the body of the request. The application
+adds the value to the key in `getCacheKey`. A response that names a request header in
+`Vary` stays out of the cache.
+
+**The cache sets no limit on the number of entries.** It deletes an expired entry only
+when a request with the same key arrives, and any visitor can send a new query each time.
+An application deletes the old entries on a schedule. It can also keep only the parameters
+that it reads in `getCacheKey`, which keeps the number of entries lower.
 
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
