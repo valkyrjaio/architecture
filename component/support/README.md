@@ -9,7 +9,7 @@ The Support component holds the clock. Reading the time through it rather than
 from the language is what makes a test over anything time-dependent possible: a
 test freezes the clock, runs the code, and gets the same answer every run.
 
-There are two clocks, one per resolution, and a renderer that turns an instant
+There are two clocks, one per unit, and a renderer that turns an instant
 into text.
 
 Nothing resolves these from the container. A clock is a value a caller reads, so
@@ -37,7 +37,7 @@ Each declares the same three operations.
 // What application code calls.
 now = Time.get()
 
-// The millisecond clock, for a value that needs the resolution.
+// The millisecond clock, for a value that needs milliseconds.
 startedAt = Microtime.get()
 ```
 
@@ -84,9 +84,9 @@ step unfreezes in the matching teardown.
 
 ## Rendering an instant
 
-The renderer turns a count of whole milliseconds into text, in **RFC 3339** — the one
-rendering a person reads and a machine parses. The text is always in UTC, with
-three fractional digits, such as `2026-01-16T13:19:58.007Z`.
+The renderer turns a count of whole milliseconds into text, in **RFC 3339**. A person
+reads that format, and a machine parses it. The text is always in UTC, with three
+fractional digits, such as `2026-01-16T13:19:58.007Z`.
 
 ```text
 text = Rfc3339.fromMilliseconds(Microtime.getMilliseconds())

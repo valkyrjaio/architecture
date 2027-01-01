@@ -75,13 +75,12 @@ The clock also answers in whole milliseconds, and it cuts off that fraction.
 ### `Rfc3339` renders, and reads nothing
 
 It takes an instant in whole milliseconds and returns text. It does not read a
-clock, so a caller renders a frozen instant in a test and gets the same text every
-run.
+clock. A test that renders a frozen instant therefore gets the same text every run.
 
-The format is **RFC 3339**, which is the one rendering a person reads and a
-machine parses, and the one every port writes alike. RFC 3339 allows more than
-one spelling, so the renderer writes one only: `YYYY-MM-DDTHH:mm:ss.sssZ`, always
-in UTC, with three fractional digits and the `Z` suffix.
+The format is **RFC 3339**. A person reads it, a machine parses it, and every port
+writes it alike. RFC 3339 allows more than one spelling. The renderer writes only
+`YYYY-MM-DDTHH:mm:ss.sssZ`. The text is always in UTC, with three fractional digits
+and the `Z` suffix.
 
 ### Order
 
@@ -113,8 +112,9 @@ compared with a stored instant, so a component that reads one cannot tell whethe
 a stored expiry has passed. `freeze` takes the value to freeze at, so a test can
 place the clock at a boundary rather than only stopping it where it is.
 
-Two resolutions are available, because the choice has consequences: whole seconds
-for a human-facing value, and milliseconds for anything that measures or orders.
+There are two clocks, because the choice of the unit has consequences. Use whole
+seconds for a human-facing value, and milliseconds for anything that measures or
+orders.
 The millisecond is also the unit the Queue envelope uses
 ([`QUEUE.md`](../queue/QUEUE.md)).
 
@@ -136,11 +136,11 @@ Freeze, assert the behavior at the boundary, then unfreeze. A frozen clock left
 frozen leaks into the next test, which is why the release operation exists rather
 than the freeze simply expiring.
 
-### Pick the resolution by what the value is for
+### Pick the unit by what the value is for
 
-Use whole seconds for something a person reads, and milliseconds for
-anything compared, ordered or measured. Two events in the same second are
-indistinguishable at the coarser resolution.
+Use whole seconds for something a person reads, and milliseconds for anything
+compared, ordered or measured. Whole seconds cannot tell two events in the same
+second apart.
 
 ### Store an instant as a number, render it for a person
 
