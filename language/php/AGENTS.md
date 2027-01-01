@@ -53,6 +53,7 @@ on a templated contract a description, because Rector deletes the plain tag.
 ### Overridable steps
 
 A step is a `protected` method, or a static method that the class calls with `static::`.
+A step of an entry point is `public`.
 
 [`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 

@@ -124,8 +124,8 @@ The document that defines a name or a shape lists each permitted variation of it
 with the reason. The reason is a limit of the language, its runtime or its
 ecosystem. A difference that no document permits is a defect.
 
-A port never permits its own variation in `language/<name>/AGENTS.md`. That guide
-states how the port spells a shape where the defining document leaves the
+A port never permits its own variation in a document of `language/<name>/`. Those
+documents state how the port spells a shape where the defining document leaves the
 spelling to it.
 
 Warning: "the language cannot do this" is a claim, and it is checked before it is

@@ -113,7 +113,8 @@ An analyzer of this project enforces the taxonomy. Segments are lowercase packag
 - **Gremlins** does the mutation testing.
 
 The package `ci-golangcilint-go` holds the configuration. It enables every linter, and it gives the reason for each linter
-that it disables. So a new linter of an upgrade runs at once.
+that it disables. So a new linter of an upgrade runs at once. The package must set `funlen` and `cyclop` to the limits in
+[`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#length-and-complexity).
 
 ### CI gate (run before done)
 

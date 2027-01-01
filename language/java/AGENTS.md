@@ -27,7 +27,7 @@ any port; build from those.
 - **Overrides:** `@Override`.
 - **Records:** the registration data and the configs are records, and their constructor copies each
   collection. A route, a parameter and a listener are open classes.
-- **Bindings:** a factory takes the container and the arguments of the caller. Never use reflection.
+- **Bindings:** a factory takes the container and the arguments of the caller. It uses no reflection.
 - **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
@@ -60,7 +60,7 @@ The in-place form is for a mutable object only, so use the `get` form for a `Str
 ### Overridable steps
 
 A step is a `protected` instance method, and never a static one. A static method in a subclass only
-hides the method of the base, so the base never calls it.
+hides the method of the base, so the base never calls it. A step of an entry point is `public`.
 
 [`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 

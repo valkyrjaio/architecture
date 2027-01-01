@@ -57,7 +57,8 @@ The in-place form is for a mutable object only, so use the `get` form for a `str
 ### Overridable steps
 
 A step is `protected`, and one step calls another through `this`, in a static method too. A static
-method that a caller passes as a bare reference loses `this`, so pass a closure.
+method that a caller passes as a bare reference loses `this`, so pass a closure. A step of an entry
+point is `public`.
 
 [`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 

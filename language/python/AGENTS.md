@@ -71,7 +71,7 @@ Names are snake_case. The in-place form is for a mutable object only, so use the
 ### Overridable steps
 
 A step has one leading underscore. A method with two leading underscores cannot be replaced. A static
-step is a `@classmethod`.
+step is a `@classmethod`. A step of an entry point is public.
 
 [`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 

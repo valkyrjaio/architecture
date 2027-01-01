@@ -114,7 +114,7 @@ the handler as the class and the method name instead.
 Java annotation element takes no null, so an optional element carries a default
 that means absent. A default therefore differs per port, although the argument
 names do not. The Java spelling is in
-[`language/java/AGENTS.md`](../language/java/AGENTS.md).
+[`language/java/CONVENTIONS.md`](../language/java/CONVENTIONS.md#structure-taxonomy).
 
 ---
 

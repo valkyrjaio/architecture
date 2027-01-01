@@ -42,8 +42,9 @@ A binding key must be a **string constant**. A class object as the key forces an
 defeats the lazy loading. Each component has its own constants file, such as
 `container/constant/container_service_id.py` with `ContainerServiceId.CONTRACT`.
 
-The `class_()` helper builds a string with the full name of a class. It has this name because `class`
-is reserved. The string names the module file too, so it is not a binding key.
+Use the `class_()` helper for a string that names a class. The helper builds the full name, and its
+own name has an underscore because `class` is reserved. The string names the module file too, so it
+is not a binding key.
 
 ### Decorators
 

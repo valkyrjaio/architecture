@@ -29,7 +29,7 @@ Scaffold each new repository from it.
 
 ### The compiler
 
-`tsconfig` is **strict**, with the target ES2023 and NodeNext. It also sets
+`tsconfig` is **strict**. Its target is ES2023, and its module setting is NodeNext. It also sets
 `noUncheckedIndexedAccess`, `noImplicitOverride` and `exactOptionalPropertyTypes`. `lib` names
 `ESNext.Decorators`, which the decorators need. `experimentalDecorators` stays off.
 
