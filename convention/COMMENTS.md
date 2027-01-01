@@ -244,8 +244,8 @@ instead.
 
 Keep the inherited block as it is. Change only what the new signature requires —
 the parameter and return annotations. Never add a paragraph that says what this
-implementation does. Every language inherits a doc comment, and
-`language/<name>/CONVENTIONS.md` gives the form.
+implementation does. The doc comment of the contract also covers each override.
+`language/<name>/CONVENTIONS.md` gives the form that an override takes.
 
 ```php
 // Wrong — the paragraph describes this one override of get(). The next
