@@ -740,7 +740,7 @@ Resolve such a service from the container of the request. The container that the
 share holds no collection, so the service cannot be built there.
 
 Warning: never send a cookie through a function of the runtime. The cookie is then not on
-the response, so the response cache stores the page and serves it to other visitors.
+the response, and an entry that sends only the response object loses the cookie.
 
 Warning: add the cookie before the `ResponseSent` stage. The client has the response
 already when that stage runs.
@@ -1031,6 +1031,10 @@ stay out of the cache. Each rule is one protected method:
   response with a `Set-Cookie` header or a `Vary` header is not stored, and
   neither is one whose `Cache-Control` holds the directive `no-store`,
   `no-cache` or `private`.
+
+The cache also stores no response when the runtime sends a cookie that the response does
+not hold, such as the cookie of a session that the runtime owns. This rule applies only in
+a port whose runtime can do that.
 
 A response with bytes that are not valid UTF-8, such as an image or a compressed
 page, is sent as it is and not stored, because an entry is JSON.
