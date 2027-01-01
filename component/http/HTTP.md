@@ -370,12 +370,12 @@ or `HTTP/3`.
 
 **A request takes only a version that exists.** The versions are 1.0, 1.1, 2 and 3. This
 is a rule of the framework, because a handler reads the version as one of a fixed set.
-Any other version, such as `HTTP/2.1`, throws
-`HttpMessageInvalidProtocolVersionException`, which extends the invalid argument base of
-Http Message.
+Each factory method that reads a request from a server throws
+`HttpMessageInvalidProtocolVersionException` for any other version, such as `HTTP/2.1`.
+The exception extends the invalid argument base of Http Message.
 
 **A client cannot send the method `ANY`.** `ANY` is a word for the routes, and it stands
-for every method there. The factory that reads the request of the server throws
+for every method there. Each factory method that reads a request from a server throws
 `HttpRequestInvalidMethodException` for `ANY`, as it does for an unknown method.
 
 **A response type exists per body kind**: empty, text, html, json and redirect.
