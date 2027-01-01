@@ -26,8 +26,10 @@ Kotlin idiom.
 - **Package root:** `io.valkyrja` (shared with Java; JVM interop). Components map
   to lowercase packages exactly as Java.
 - **Contracts:** `interface` named `*Contract`. **Abstract** → `abstract class`;
-  **enums** → `enum class`; immutable data objects → `data class` (the
-  Java-record equivalent).
+  **enums** → `enum class`. The registration data and the configs →
+  `data class` (the Java-record equivalent). A route, a parameter and a listener →
+  `open class`, because an application can extend them and a data class is always
+  closed.
 - **Open classes and overridable steps** follow
   [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
 - **No traits.** Share behavior via `abstract class` or interface default
@@ -36,10 +38,29 @@ Kotlin idiom.
 
 ### Exceptions
 
-All exceptions are **unchecked** (Kotlin has no checked exceptions). Framework
-base `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name,
-native root), then abstract `Component*` → concrete
-`Component<Specific>Exception`. Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+All exceptions are **unchecked** (Kotlin has no checked exceptions). The root is the
+interface `ThrowableContract`, and a component contract such as `ContainerThrowable`
+extends it. The two bases are abstract, and each one implements the root:
+
+- `ValkyrjaRuntimeException : RuntimeException`
+- `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name, native
+  root)
+
+Then abstract `Component*` → concrete `Component<Specific>Exception`. Only a concrete
+exception is thrown. `Throwable` is a class in Kotlin, so the root cannot extend it, and
+a `catch` cannot name the root. Catch `RuntimeException`, and test for the root:
+
+```kotlin
+try {
+    notifier.send(message)
+} catch (exception: RuntimeException) {
+    if (exception !is ThrowableContract) {
+        throw exception // not a Valkyrja exception
+    }
+}
+```
+
+Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ---
 
@@ -48,18 +69,19 @@ native root), then abstract `Component*` → concrete
 The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is enforced by
 **Konsist** (Kotlin's ArchUnit analog). Segments are **lowercase** packages, same
 as Java: `contract`, `provider`, `factory`, `constant`, `exception`, `throwable`,
-`type`, `model`, `entity`, `security`, `command`.
+`type`, `model`, `entity`, `security`, `command`, `attribute`.
 
 Kotlin nuances:
 
 - **Reserved words → trailing underscore, for JVM/Java parity.** Use
   **`abstract_`** and **`enum_`** as package segments (matching Java, since the two
-  share packages). `abstract`/`enum` are Kotlin soft-keywords and could be
-  backtick-escaped, but `_` keeps parity with the Java port. The
+  share packages). `abstract` and `enum` are modifier keywords in Kotlin, so each one
+  is a valid package name there. Java reserves both, so `_` keeps parity with the Java
+  port. The
   `STRUCTURE.md` _name_ rules still hold (no `Abstract`/`Enum` in the class
   name).
 - **No traits** — no `trait` segment.
-- **Attributes → annotations** in an `annotation` package.
+- **Attributes → annotations** in an `attribute` package, as in Java.
 - Name suffixes match `STRUCTURE.md` (`*Contract`, `*ServiceProvider`,
   `*Exception`, …).
 
@@ -71,7 +93,7 @@ Kotlin nuances:
   `io.valkyrja.tests.{unit,functional,fixtures}`, parallel packages, class names
   `<Class>Test`; reusable doubles in `io.valkyrja.tests.fixtures.*`, suffixed
   `*Fixture`.
-- **Framework:** JUnit 5; **MockK** for idiomatic Kotlin mocking (Mockito also
+- **Framework:** JUnit; **MockK** for idiomatic Kotlin mocking (Mockito also
   interops).
 - **Coverage:** **Kover** (or JaCoCo) — **100% (line and branch), never
   dropping**; every code branch has a test.
@@ -80,8 +102,8 @@ Kotlin nuances:
 
 ## Build & CI tools (Gradle)
 
-Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs from
-`.github/ci/<tool>/` as in the Java port.
+Build system is **Gradle (Kotlin DSL)** on the JVM, with the minimum Java version
+of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
 
 | Role                     | Tool                  | Notes                                                                  |
 | ------------------------ | --------------------- | ---------------------------------------------------------------------- |
@@ -92,14 +114,14 @@ Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs fro
 | Security analysis        | Semgrep               | scans the source for insecure patterns                                 |
 | Architecture enforcement | Konsist               | ArchUnit analog                                                        |
 | Automated migration      | OpenRewrite           | shared with Java                                                       |
-| Testing + coverage       | JUnit 5 + Kover       | 100% line and branch                                                   |
+| Testing + coverage       | JUnit + Kover         | 100% line and branch                                                   |
 
 - **Build tool (`sindri-kotlin`):** a Cli application, as in Java. It parses Kotlin
   source, reads the config, the provider tree and the route annotations, and writes the
   cache data classes. Dev-only; the framework has zero AST/build deps. The Java
   `sindri` cannot do this work, because its parser reads Java source only.
 
-  These alternatives are rejected:
+  Two alternatives are rejected:
   - **KSP (Kotlin Symbol Processing).** KSP gives the tool each declaration with its
     types resolved, in the same build step as the compiler. It gives no function body,
     so the tool cannot read the list that a provider method returns.
