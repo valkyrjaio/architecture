@@ -314,6 +314,10 @@ base `ValkyrjaInvalidArgumentException` for cross-port parity while extending `I
 public abstract class ValkyrjaInvalidArgumentException
         extends IllegalArgumentException
         implements ThrowableContract {
+    @Override
+    public String getTraceCode() {
+        return ThrowableFactory.getTraceCode(this);
+    }
 }
 ```
 
@@ -413,6 +417,13 @@ The two bases extend `Error` and implement the root — TypeScript has no distin
 ```typescript
 export interface ThrowableContract extends Error {
   getTraceCode(): string;
+}
+
+// The guard exists at run time, and the interface does not.
+export namespace ThrowableContract {
+  export function instanceOf(value: unknown): value is ThrowableContract {
+    return value instanceof Error && 'getTraceCode' in value;
+  }
 }
 
 export abstract class ValkyrjaRuntimeException
