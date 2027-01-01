@@ -234,8 +234,10 @@ throwable then leaves `run`. `terminate` gets the outcome that stage 6 returned,
 because a later stage sees what the earlier ones did. Otherwise a response cache
 in stage 7 misses the `no-store` that stage 6 added, and it stores a page that
 belongs to one visitor. When stage 6 itself threw, `terminate` gets the outcome
-that `handle` returned. In Http, `run` first adds the
-[collected cookies](../component/http/HTTP.md#the-response-cookie-collection) to it.
+that `handle` returned. In Http, the response has the
+[collected cookies](../component/http/HTTP.md#the-response-cookie-collection) in both
+cases. The handler keeps the response to which `send` added them. When stage 6 itself
+threw, `run` adds them to the response that `handle` returned.
 
 The deliver step throws and returns nothing, so the handler keeps the outcome of
 stage 6 as state of its unit, and `run` passes that one on. An open Grpc stream

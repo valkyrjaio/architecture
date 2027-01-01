@@ -654,7 +654,8 @@ header that the response has. The container, the client and `terminate` then all
 the response with the cookies. `send` adds nothing when the container holds no collection,
 which happens when a caller calls `send` without `handle`.
 
-**`terminate` receives the cookies after a failed `SendingResponse` stage too.** `run`
+**`terminate` receives the cookies after a failed delivery too.** The handler keeps the
+response to which `send` added them. When the `SendingResponse` stage itself failed, `run`
 adds them to the response that `handle` returned. An entry that calls the steps itself does
 the same. The response cache refuses a response with a `Set-Cookie` header, so it never
 stores a response with a collected cookie.
@@ -665,6 +666,10 @@ stage reads the cookies with `getAll`.
 Warning: never send a cookie through a function of the runtime. The cookie is then not on
 the response, so the response cache stores the page. An entry that sends only the response
 object also loses the cookie.
+
+A runtime can also send a cookie by itself, such as the cookie of a session that the
+runtime owns. The response cache does not see that cookie. A port must put such a cookie on
+the response through the collection, or keep the response out of the cache.
 
 Warning: a cookie that code adds in the `ResponseSent` stage reaches nobody, because the
 client has the response already.
@@ -702,7 +707,6 @@ fresh HTTP application to read the route collection
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
 | an `Attribute` routing subcomponent                                     | reading attributes is optional                                                                                |
 | a `Collector` routing directory                                         | only a port that reads attributes needs one                                                                   |
-| the response cookie collection                                          | only a port with code that sets a cookie without the response needs one                                       |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 
