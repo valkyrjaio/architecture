@@ -425,14 +425,14 @@ A class lists each contract after `implements`. PHP checks the class when the cl
 error. The static analysis finds the same failure before the code runs.
 
 ```php
-interface NotifierContract
+interface ChannelContract
 {
     public function send(string $message): int;
 
     public function close(): void;
 }
 
-class MailNotifier implements NotifierContract
+class MailChannel implements ChannelContract
 {
     public function send(string $message): int
     {
@@ -449,7 +449,7 @@ An interface is the contract, and an abstract class is not, because a class can 
 only one class:
 
 ```php
-class MailNotifier implements NotifierContract, Stringable
+class MailChannel implements ChannelContract, Stringable
 ```
 
 ### An abstract class shares an implementation
@@ -459,9 +459,9 @@ because the contract declares the method already. The name of the base has no pr
 `Abstract` segment.
 
 ```php
-namespace App\Notifier\Abstract;
+namespace App\Channel\Abstract;
 
-abstract class Notifier implements NotifierContract
+abstract class Channel implements ChannelContract
 {
     /** @param list<string> $messages */
     public function sendAll(array $messages): int
@@ -473,6 +473,6 @@ abstract class Notifier implements NotifierContract
 
 ### The types of a contract
 
-A contract can declare a union type (`int|string`), an intersection type (`NotifierContract&Stringable`) and a nullable
+A contract can declare a union type (`int|string`), an intersection type (`ChannelContract&Stringable`) and a nullable
 type (`?string`). PHP checks each one when the method runs. A type that PHP cannot declare, such as `list<string>`, goes in
 the doc comment, and only the static analysis checks it.

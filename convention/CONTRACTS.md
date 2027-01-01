@@ -27,8 +27,8 @@ Most languages check a contract by its name: a class states which contracts it i
 
 - **Go and TypeScript check a contract by its shape.** A type satisfies a contract when it has each member of the
   contract, and it does not have to name the contract.
-- **TypeScript has no contract at run time.** The compiler removes each interface, so code cannot test an object for a
-  contract, and a container key cannot be a contract.
+- **TypeScript has no contract at run time.** The compiler removes each interface, so `instanceof` cannot name a
+  contract, and a container key cannot be a contract. A type guard tests for a member of the contract instead.
 - **Go has no abstract class.** A struct embeds another struct to share an implementation.
 
 |                | Contract                  | Checked by | A missing method fails | Shared implementation | Test at run time |
@@ -37,7 +37,7 @@ Most languages check a contract by its name: a class states which contracts it i
 | **Java**       | `interface`               | name       | at compile time        | `abstract class`      | `instanceof`     |
 | **Go**         | `interface`               | shape      | at compile time        | embedded struct       | a type assertion |
 | **Python**     | `ABC` + `@abstractmethod` | name       | at construction        | `ABC`                 | `isinstance()`   |
-| **TypeScript** | `interface`               | shape      | at compile time        | `abstract class`      | none             |
+| **TypeScript** | `interface`               | shape      | at compile time        | `abstract class`      | a type guard     |
 
 A type can satisfy more than one contract in every language.
 

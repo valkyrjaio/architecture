@@ -730,7 +730,7 @@ class when code constructs it, and a missing method raises `TypeError`.
 from abc import ABC, abstractmethod
 
 
-class NotifierContract(ABC):
+class ChannelContract(ABC):
     @abstractmethod
     def send(self, message: str) -> int:
         """Send a message, and return the number of receivers."""
@@ -740,7 +740,7 @@ class NotifierContract(ABC):
         """Close the connection."""
 
 
-class MailNotifier(NotifierContract):
+class MailChannel(ChannelContract):
     def send(self, message: str) -> int:
         return 1
 
@@ -748,36 +748,38 @@ class MailNotifier(NotifierContract):
         pass
 
 
-class BadNotifier(NotifierContract):
+class BadChannel(ChannelContract):
     pass
 
 
-BadNotifier()  # TypeError — the class does not implement close and send
+BadChannel()  # TypeError — the class does not implement close and send
 ```
 
 Warning: Python does not do this check for an exception. Section 1 has the reason.
 
-Write `class NotifierContract(ABC)`, and not `class NotifierContract(metaclass=ABCMeta)`. The result is the same, and the
+Write `class ChannelContract(ABC)`, and not `class ChannelContract(metaclass=ABCMeta)`. The result is the same, and the
 first form reads as what it is.
 
 A class can extend many contracts, and it must implement the methods of each one:
 
 ```python
-class MailNotifier(NotifierContract, ClosableContract): ...
+class MailChannel(ChannelContract, ClosableContract): ...
 ```
 
-### An abstract method can hold a body
+### A base shares an implementation
 
-A subclass must still declare the method, and it can call the body with `super()`:
+A base extends the contract and `ABC`, and it holds the code that its subclasses share. Its name has no `Abstract`, because
+its package has the `abstract` segment. A subclass must still declare each abstract method, and it can call the body with
+`super()`:
 
 ```python
-class Notifier(NotifierContract, ABC):
+class Channel(ChannelContract, ABC):
     @abstractmethod
     def describe(self) -> dict[str, str]:
-        return {'kind': 'notifier'}
+        return {'kind': 'channel'}
 
 
-class MailNotifier(Notifier):
+class MailChannel(Channel):
     def describe(self) -> dict[str, str]:
         return super().describe() | {'transport': 'mail'}
 

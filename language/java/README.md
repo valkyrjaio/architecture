@@ -462,13 +462,13 @@ The command wins for these reasons:
 A class lists each contract after `implements`. The compiler checks the class, and a missing method is a compile error.
 
 ```java
-public interface NotifierContract {
+public interface ChannelContract {
     int send(String message);
 
     void close();
 }
 
-public class MailNotifier implements NotifierContract {
+public class MailChannel implements ChannelContract {
     @Override
     public int send(String message) {
         return 1;
@@ -483,7 +483,7 @@ An interface is the contract, and an abstract class is not, because a class can 
 only one class. A record can also implement an interface, and it cannot extend a class.
 
 ```java
-public class MailNotifier implements NotifierContract, AutoCloseable
+public class MailChannel implements ChannelContract, AutoCloseable
 ```
 
 ### An abstract class shares an implementation
@@ -492,9 +492,9 @@ A base implements the contract and holds the code that its subclasses share. The
 its package has the `abstract_` segment.
 
 ```java
-package app.notifier.abstract_;
+package app.channel.abstract_;
 
-public abstract class Notifier implements NotifierContract {
+public abstract class Channel implements ChannelContract {
     public int sendAll(List<String> messages) {
         return messages.stream().mapToInt(this::send).sum();
     }
@@ -507,7 +507,7 @@ An interface can hold a `default` method. A class that implements the contract i
 So a contract can get a new method, and each class that implements the contract still compiles.
 
 ```java
-public interface NotifierContract {
+public interface ChannelContract {
     int send(String message);
 
     default boolean isReady() {
