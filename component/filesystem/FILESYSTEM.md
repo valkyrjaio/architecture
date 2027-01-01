@@ -69,6 +69,19 @@ succeeds. Every other store gives the same result.
 No rule under "Canonical operations" about the result of an operation covers the null
 adapter, because it holds nothing.
 
+### A path is relative to the root of the storage
+
+**A path means the same with and without a `/` at its start.** `/dir/a.txt` and
+`dir/a.txt` name one file, in every operation and on every adapter. A path in a result
+has no `/` at its start.
+
+**Every operation except `listContents` refuses an empty path.** An empty path names the
+root itself, and so does `/`. For an empty path, an operation that reports whether it went
+reports that it did not go, and nothing changes. An operation that gives a fact or a
+content fails for an empty path, and `exists` answers no.
+
+**A `listContents` of an empty path lists the root.** No other operation takes the root.
+
 ### Reading and writing
 
 | Operation      | Does                                      |
@@ -152,8 +165,9 @@ a `rename`, a `copy` or a `createDir` that breaks this rule reports that it did 
 and it changes nothing. So where `a.txt` is a file, `a.txt/b.txt` is no path. S3 allows
 both, so its adapter checks the path first.
 
-**A `createDir` of a directory that exists goes.** It changes no file and no visibility.
-The directory then stays while it holds no file, as a new one does.
+**A `createDir` of a directory that exists, other than the root, goes.** The `createDir`
+changes no file and no visibility. The directory then stays while the directory holds no
+file, as a new directory does. A `createDir` of the root does not go.
 
 **A `copy` gives the new file the time of the copy, and a `rename` keeps the time.** A
 store that moves a file as a copy, such as S3, cannot keep the time, so a `rename` there
@@ -184,6 +198,11 @@ directory.
 Neither rule covers the null adapter, because it holds no file at all. Neither
 rule covers `listContents`, because it takes a directory.
 
+**A `visibility` also takes a directory other than the root, and gives the visibility of
+the directory itself.** Such a directory is the one exception to the rule that a
+single-fact operation fails for a path that holds no file. A `visibility` of a directory
+fails in a store that holds no visibility for a directory, such as S3.
+
 **A `listContents` of a missing directory gives an empty list.** The command fails, but a
 list cannot say that the operation failed.
 
@@ -210,8 +229,8 @@ removes the chance of passing the wrong value.
 
 **A visibility change of a directory changes the directory itself, and never the
 files under it.** So a directory that becomes public never makes a private file
-public. A store that holds no visibility for a directory, such as S3, reports that
-it did not go.
+public. A visibility change of the root does not go, and neither does a visibility change
+of a directory in a store that holds no visibility for a directory, such as S3.
 
 ---
 

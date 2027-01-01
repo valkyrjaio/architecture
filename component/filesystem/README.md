@@ -21,13 +21,18 @@ A path is a string, and a caller writes the same path for every adapter. The
 adapter decides what the path reaches: a location on a disk, a key in a bucket,
 or an entry in a map.
 
+**A path is relative to the root of the storage, with or without a `/` at its start.**
+`/dir/a.txt` and `dir/a.txt` name one file. A `listContents` of an empty path lists the
+root. Every other operation refuses an empty path: a change and `exists` return false, and
+each other operation raises. The null adapter refuses no path.
+
 **An operation gives the result of its shell command, in every store.** `rename` is
 `mv`, `copy` is `cp`, `delete` is `rm`, and `deleteDir` is `rm -r`. `createDir` is
 `mkdir -p`, and `listContents` is `ls`. Where the command fails, a call that
 returns whether it went returns false. Where `FILESYSTEM.md` states another rule,
 that rule wins: for example, a write, a `rename` and a `copy` create each missing
-directory of the new path. The null adapter follows none of them, because it holds
-nothing.
+directory of the new path. The null adapter follows none of these rules, because it
+holds nothing.
 
 This document assumes the framework, where the container resolves an adapter and
 a provider builds it. Used standalone, the component needs none of that:
@@ -217,8 +222,8 @@ A `rename` keeps the time of a file, except in a store that moves a file as a co
 as S3. There the file gets the time of the move. A `copy` gives the new file the time of
 the copy. A directory cannot move to a path under itself.
 
-A `createDir` of a directory that exists returns true, and it changes no file and no
-visibility.
+A `createDir` of a directory that exists, other than the root, returns true. The call
+changes no file and no visibility. A `createDir` of the root returns false.
 
 A `copy` takes a file only. A `delete` of a missing path or of a directory returns
 false, and so does a `deleteDir` of a missing path, of a file or of the root.
@@ -256,8 +261,9 @@ type = filesystem.mimetype("uploads/4821.pdf")
 ```
 
 Warning: `read`, `metadata`, `mimetype`, `size`, `timestamp` and `visibility`
-raise for a path that holds no file. This rule does not cover the null adapter.
-Call `exists` first where the file can be missing.
+raise for a path that holds no file. `visibility` also takes a directory other than the
+root, except in a store that holds no visibility for a directory, such as S3. The null
+adapter raises for no path. Call `exists` first where the file can be missing.
 
 A `listContents` of a missing directory or of a file returns an empty list. The list
 holds the names that start with a dot.
@@ -321,8 +327,9 @@ if (filesystem.visibility("invoices/4821.pdf") == Visibility.PUBLIC) {
 ### A directory has a visibility of its own
 
 A visibility change of a directory changes the directory itself, and never the
-files under it. Set the visibility of each file that must change. A store that
-holds no visibility for a directory, such as S3, returns false.
+files under it. Set the visibility of each file that must change. A visibility change of
+the root returns false, and so does a visibility change of a directory in a store that
+holds no visibility for a directory, such as S3.
 
 ### Set the visibility on every write
 
@@ -503,29 +510,27 @@ class SftpFilesystem implements FilesystemContract {
     construct(client: SftpClient, config: FilesystemSftpConfigContract) { }
 
     exists(path) {
-        return this.client.has(this.rooted(path))
-    }
-
-    read(path) {
-        return this.client.get(this.rooted(path))
-    }
-
-    write(path, contents) {
-        if (this.exists(path)) {
-            return false
-        }
-
-        return this.put(path, contents)
+        return this.named(path) != "" && this.client.hasFile(this.rooted(path))
     }
 
     put(path, contents) {
+        if (this.named(path) == "") {
+            return false
+        }
+
+        // The client makes each missing directory, and returns whether the file went
         return this.client.send(this.rooted(path), contents)
     }
 
     // ...one method per operation
 
     rooted(path) {
-        return this.config.sftpRoot + "/" + path
+        return this.config.sftpRoot + "/" + this.named(path)
+    }
+
+    // The path with no slash at its start, and empty for the root
+    named(path) {
+        return path.trimStart("/")
     }
 }
 ```
@@ -561,8 +566,11 @@ class AppFilesystemServiceProvider implements ServiceProviderContract {
 }
 ```
 
+Every adapter except the null adapter refuses an empty path, in every operation except
+`listContents`. So check the path before you ask the store.
+
 An adapter whose store knows nothing of a question answers with what it always
-has. A store with no notion of visibility reports one value for every path.
+has. A store with no notion of visibility reports one value for every file.
 
 ## Service registration
 
