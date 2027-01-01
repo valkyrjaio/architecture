@@ -16,19 +16,27 @@ $table = $class::getTable();
 $entity = $class::fromValue($raw);
 ```
 
-No other Valkyrja target language supports this:
+Not every Valkyrja language lets an interface require a static method. The table covers
+that declaration, and not the call:
 
-| Language       | Static interface methods | Notes                                                     |
-| -------------- | ------------------------ | --------------------------------------------------------- |
-| **PHP**        | Yes                      | Permitted by the language — being changed for consistency |
-| **Java**       | No                       | Static interface methods exist but cannot be overridden   |
-| **TypeScript** | No                       | Same limitation as Java                                   |
-| **Go**         | No                       | No static methods at all; interfaces are instance-only    |
-| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check  |
+| Language       | Static interface methods | Notes                                                      |
+| -------------- | ------------------------ | ---------------------------------------------------------- |
+| **PHP**        | Yes                      | Permitted by the language                                  |
+| **Java**       | No                       | Static interface methods exist but cannot be overridden    |
+| **Kotlin**     | No                       | An interface cannot require a method of a companion object |
+| **TypeScript** | No                       | An interface cannot declare a static method                |
+| **Go**         | No                       | No static methods at all; interfaces are instance-only     |
+| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check   |
 
-No other language can enforce or dynamically dispatch a static interface method.
-**PHP therefore removes the static method that the framework calls on a variable
-class.** This document covers that call, and it covers nothing else.
+Not every language can enforce or dynamically dispatch a static interface method.
+**No port calls a static method on a variable class, PHP included.** This
+document covers that call, and the static methods that a data object may declare.
+
+A call that a class makes on itself is not that call, so this document permits it. PHP
+writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
+it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
+
+An instance method can make the same call on its own class.
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
@@ -44,8 +52,7 @@ an entity, a type, and a config are all data objects.
 A data object does not hold a static method. A static method describes the type,
 not the state, so it belongs to another class. Three rules place it:
 
-- A **factory** takes construction. A named constructor such as `create` or
-  `fromArray` belongs on the `*Factory` for that type.
+- A **factory** takes construction, such as the conversion of a raw value.
 - A **support class** takes a calculation or a rendering.
 - An **enum** is exempt. Every language gives an enum static members of its own
   (PHP `from`, `cases`), and a method on an enum case reads that case.
@@ -95,21 +102,20 @@ the replacement: a metadata registry that the developer fills in a service
 provider, keyed by class token.
 
 Warning: a call on a _variable_ class does not port, whatever the method
-returns. PHP writes `$type::fromValue($value)`, and no other Valkyrja language
-can. The exemption above covers the declaration, not that call. The
-Construction Through a Variable Class section below owns the replacement for
-it.
+returns. Java, Kotlin and Go cannot express `$type::fromValue($value)`, so no port
+uses it. The exemption above covers the declaration, not that call. Each
+category below gives the replacement for one kind of that call.
 
 ---
 
-## Two Categories of Static PHP Patterns
+## Categories of Static PHP Patterns
 
 ### 1. Construction Through a Variable Class
 
 PHP pattern:
 
 ```php
-// $type holds a class name. Only PHP can make this call.
+// $type holds a class name. Java, Kotlin and Go cannot make this call.
 $instance = $type::fromValue($raw);
 ```
 
@@ -180,8 +186,9 @@ TypeContract type = container.getService(cast.getType(), Map.of(VALUE, raw));
 PHP pattern:
 
 ```php
-$table = MyEntity::getTable();
-$key   = MyEntity::getPrimaryKey();
+// $class holds a class name.
+$table = $class::getTable();
+$key   = $class::getPrimaryKey();
 ```
 
 These return read-only metadata that describes the type — table names, primary
@@ -212,13 +219,35 @@ This is the same pattern used for routes: the developer provides a list of data
 objects; the framework stores and queries them by key. Nothing is inferred by
 convention.
 
+### 3. A Behavior
+
+PHP pattern:
+
+```php
+// $class holds a class name.
+$class::validate($request);
+```
+
+The framework holds a class in a variable and calls an operation on it. The framework
+resolves an instance from the container instead, and calls the operation through its
+contract. The developer registers the class in a service provider, and the container
+throws for a class with no binding:
+
+```php
+$container->getSingleton($class)->validate($request);
+```
+
+```java
+container.getSingleton(validatorClass).validate(request);
+```
+
 ---
 
 ## Why Not Annotations / Decorators?
 
 Annotations (`@Entity(table = "users")` in Java, `@entity` in Python, struct tags
 in Go) can express static metadata compactly. However, they do not generalize
-cleanly across all five languages, and they push metadata discovery into the
+cleanly across every language, and they push metadata discovery into the
 framework's reflection layer — the same magic the registry approach avoids.
 
 The registry approach is consistent across every port: the developer writes a
@@ -233,15 +262,16 @@ registry.
 
 ## Summary
 
-| PHP pattern                 | Cross-language equivalent                           |
-| --------------------------- | --------------------------------------------------- |
-| `$class::fromValue($value)` | Container-registered factory                        |
-| `$class::getTable()`        | Entity metadata registry keyed by class token       |
-| `$class::getX()` generally  | Registry lookup via container, keyed by class token |
+| PHP pattern                 | Cross-language equivalent                                   |
+| --------------------------- | ----------------------------------------------------------- |
+| `$class::fromValue($value)` | Container-registered factory                                |
+| `$class::getTable()`        | Entity metadata registry keyed by class token               |
+| `$class::getX()` generally  | Registry lookup via container, keyed by class token         |
+| `$class::doX()`, a behavior | An instance from the container, called through its contract |
 
-The rule: **if PHP would call it statically on a variable class, every other
-language needs an explicit registration**. The developer declares how the
-framework finds or creates the value; the framework never guesses.
+The rule: **no port calls a static method on a variable class, and every port uses an
+explicit registration**. The developer declares how the framework
+finds or creates the value; the framework never guesses.
 
 Each row holds `$class`, not a class name. `StringT::fromValue($value)` names the
 class, so it needs no registration and it stays.
