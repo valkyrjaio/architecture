@@ -67,8 +67,15 @@ on:
 ```
 
 A repository with no CI job for a push has nothing to test, and it does not need
-the line. A pick lands without a test when the line is missing, and the result
-comment says so.
+the line. The run reads the line from the pick itself:
+
+- When the line is missing, the run does not wait. The pick lands without a test.
+- When the line is there, the run waits for CI to start and to finish. A slow
+  start counts toward the 45 minutes. When CI never starts, the time runs out,
+  and the run opens a pull request (§5).
+- When CI starts and skips every job, the pick lands without a test.
+
+The result says when a pick landed without a test.
 
 The run pushes with the app token, not `GITHUB_TOKEN`. A push made with
 `GITHUB_TOKEN` starts no other workflow, so CI would run neither on the test
@@ -226,6 +233,20 @@ travels with the commit it records and cannot drift (§6).
 A manual dispatch of `cherry-pick-commits.yml` picks one hash to one
 destination. The run tests the pick in the same way (§2), and it copies the
 destination to `<destination>-backup` just before the pick lands. A conflict
-fails the run, and the destination does not change. A pick that fails its CI
-opens a pull request (§5). Use a manual pick for a change that a middle branch
-must not receive, or for a pick that the merge trigger skipped.
+fails the run, and the run opens no pull request. The destination does not
+change, and the person who started the run resolves the conflict by hand.
+
+A pick that fails its CI opens the pull request of §5. A manual run does not read
+the origin pull request, so it posts no result comment, and the run log holds the
+result. These parts of the pull request differ:
+
+| Part             | Value in a manual run                                      |
+| ---------------- | ---------------------------------------------------------- |
+| Branch names     | The first 12 characters of the hash in place of the number |
+| Title            | The subject of the commit, without its pull request number |
+| Summary line     | The hash in place of the number                            |
+| `Co-authored-by` | The author of the commit                                   |
+| Assignee         | The person who started the run                             |
+
+Use a manual pick for a change that a middle branch must not receive, or for a
+pick that the merge trigger skipped.
