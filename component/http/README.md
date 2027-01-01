@@ -885,9 +885,10 @@ The throwable and its trace belong in a record rather than in the response. Log
 records a throwable with its type, its message and its trace
 ([Log](../log/README.md)).
 
-**`SendingResponse` is the last chance to change the response.** The response is
-final, and nothing is written yet. Compression belongs here, and so does a
-header that depends on the finished body.
+**`SendingResponse` is the last stage that can change the response.** The body is
+final, and nothing is written yet. Compression belongs here, and so does a header that
+depends on the finished body. After this stage, `send` adds only the
+[collected cookies](#set-a-cookie-without-the-response).
 
 ```text
 class SecurityHeadersMiddleware implements SendingResponseMiddlewareContract {

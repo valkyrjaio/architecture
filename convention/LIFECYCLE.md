@@ -146,9 +146,10 @@ default outcome built from it, so it holds error reporting and the
 application's own error presentation. Returning an outcome here is what turns a
 failure into a reply.
 
-**Stage 6 — the act is about to happen.** The outcome is final and nothing has
-been committed, so this is the last chance to change it: compression, a header
-that depends on the finished body, a cache-control decision.
+**Stage 6 — the act is about to happen.** Nothing has been committed, and no later stage
+can change the outcome. So this stage holds compression, a header that depends on the
+finished body, and a cache-control decision. After stage 6, the Http handler adds only the
+[collected cookies](../component/http/HTTP.md#the-response-cookie-collection).
 
 **Stage 7 — the act happened.** Nothing can change the outcome. This is where
 deferred side effects belong, and it is the stage that makes a slow side effect
