@@ -311,7 +311,8 @@ base `ValkyrjaInvalidArgumentException` for cross-port parity while extending `I
 // extends java.lang.IllegalArgumentException for language-level catchability
 // named ValkyrjaInvalidArgumentException for cross-port parity
 public abstract class ValkyrjaInvalidArgumentException
-        extends IllegalArgumentException {
+        extends IllegalArgumentException
+        implements ThrowableContract {
 }
 ```
 
