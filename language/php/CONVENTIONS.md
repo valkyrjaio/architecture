@@ -102,6 +102,8 @@ PHPStan, and a test must fail when the two disagree.
 - **Give the `@return static` tag on a templated contract a description.** Psalm needs the tag to infer the subtype. Rector
   deletes a plain `@return static` without a description, because its `RemoveUselessReturnTagRector` rule reads it as
   redundant. It keeps `@return static<T>`.
+- **The stream of an HTTP message has no `getBytes` and no `writeBytes`.** A `string` holds any byte, so `getContents()` and `write()` keep every byte
+  ([`HTTP.md`](../../component/http/HTTP.md#the-stream)).
 
 ## Overridable steps
 

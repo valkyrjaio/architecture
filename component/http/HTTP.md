@@ -497,6 +497,28 @@ a file descriptor or a socket, so a port on that backing delivers a large file
 through a response type that writes the file directly rather than through the
 stream.
 
+**A stream gives back every byte that it took.** An uploaded image, or an image in
+a response, keeps each byte on its way through the stream.
+
+`read`, `getContents` and `write` take and give text, and the text of some languages
+holds valid characters only. A port in such a language adds two methods to the
+contract:
+
+| Method       | Does                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `getBytes`   | returns the bytes from the position to the end, and moves the position to the end                                         |
+| `writeBytes` | writes the bytes at the position, moves the position to the end of the written bytes, and returns the number of the bytes |
+
+`getBytes` fails where `getContents` fails, and `writeBytes` fails where `write`
+fails. Each text method reads or writes the same bytes as UTF-8.
+
+A port whose text holds any byte leaves both methods out, because its `getContents`
+and its `write` do this already.
+
+**The framework passes a body as bytes.** The entry point reads the request body as
+bytes, the parser splits a multipart body as bytes, and the sender writes the
+response body as bytes. An uploaded file moves to its target as bytes.
+
 ---
 
 ## Routing
@@ -613,6 +635,7 @@ fresh HTTP application to read the route collection
 | Variation                                                               | Reason                                                                                                        |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | the stream's backing                                                    | the language has seekable synchronous I/O or not                                                              |
+| the byte methods of the stream                                          | the text of the language holds any byte or valid characters only                                              |
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |

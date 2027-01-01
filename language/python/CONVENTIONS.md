@@ -77,6 +77,15 @@ an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path
   def with_path(self, path: str) -> Self: ...
   ```
 
+- **The stream of an HTTP message has the two byte methods.** A `str` holds valid characters only, so the contract adds them
+  ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+
+  ```python
+  def get_bytes(self) -> bytes: ...
+
+  def write_bytes(self, value: bytes) -> int: ...
+  ```
+
 ## Overridable steps
 
 [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md) says which class is open and which step an application replaces.

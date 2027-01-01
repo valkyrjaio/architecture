@@ -76,7 +76,7 @@ class ServerResponseSender implements ResponseSenderContract {
     send(request, response) {
         this.serverResponse.setStatus(response.getStatusCode())
         this.serverResponse.setHeaders(response.getHeaders())
-        this.serverResponse.end(response.getBody().getContents())
+        this.serverResponse.end(response.getBody().getBytes())
     }
 }
 
@@ -491,6 +491,21 @@ body.rewind()
 
 contents = body.getContents()
 ```
+
+`getContents` returns text. Where the text of the language holds valid characters only,
+the contract also has `getBytes` and `writeBytes`. Call them for a body that is not
+text, such as an image:
+
+```text
+body = new Stream()
+body.writeBytes(image)
+body.rewind()
+
+bytes = body.getBytes()
+```
+
+Warning: in such a language, `getContents` and `read` damage a body that is not text.
+`read` can also split a character, because it counts bytes.
 
 The backing depends on the language. A port whose language has seekable
 synchronous I/O wraps a native handle. A port whose streams are asynchronous

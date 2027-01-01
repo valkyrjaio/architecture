@@ -37,6 +37,14 @@ is always closed.
   cannot change. Use the `get` form for them.
 - **A `with` method returns the type of its contract.** Kotlin has no type for "the class of this object". A more specific
   contract declares the method again with its own type, because Kotlin permits an override to return a subtype.
+- **The stream of an HTTP message has the two byte methods.** A `String` holds valid characters only, so the contract adds them
+  ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+
+  ```kotlin
+  fun getBytes(): ByteArray
+
+  fun writeBytes(bytes: ByteArray): Int
+  ```
 
 ## Overridable steps
 
