@@ -468,6 +468,18 @@ for every method there. Each factory method that reads a request from a server t
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
 
+**`fromString` rejects an `http` or `https` text with no host.** RFC 9110, section 4.2,
+requires `://` and a host that is not empty for an `http` or `https` URI.
+`UriFactory.fromString` throws `HttpUriInvalidFromStringException` for a text such as
+`https:/example.com`, with the message ``Invalid uri `{uri}` provided``, where `{uri}` is
+that text. A browser reads `example.com` as the host there, so a port that takes it for a
+path sends the client to another site.
+
+**`back` never redirects to another host.** The target is the `Referer`. It is `/` when
+the header is missing, when it names a host other than the host of the request, and when
+`fromString` rejects it. A client writes the header, so an invalid one is not an error of
+the application.
+
 **A JSON response reads its whole body.** `getBodyAsJson` and `withCallback` must give
 the same result from any position of the stream, so code that reads the body first does
 not change their result.

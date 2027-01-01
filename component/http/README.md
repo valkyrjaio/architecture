@@ -668,7 +668,7 @@ permanent = new RedirectResponse(new Uri(path: "/dashboard"), StatusCode.MOVED_P
 ```
 
 `back` and `secure` rewrite the target from the current request. `back` returns to the
-referring address, or to the root where the referrer is missing or belongs to
+referring address, or to the root where the referrer is missing, is not valid or belongs to
 another host. `secure` targets the secure scheme on the current host.
 
 ```text
