@@ -235,8 +235,7 @@ class ServiceProviderContract(ABC):
             return f"{cls.__module__}.{cls.__qualname__}"
 
     Example:
-        @staticmethod
-        def publishers() -> dict:
+        def publishers(self) -> dict:
             return {
                 UserRepositoryClass: UserServiceProvider.publish_user_repository,
             }
@@ -312,9 +311,8 @@ if TYPE_CHECKING:
 class HttpRouteProviderContract(ABC):
     """Defines what an HTTP route provider must implement."""
 
-    @staticmethod
     @abstractmethod
-    def get_controller_classes() -> list:
+    def get_controller_classes(self) -> list:
         """
         Get a list of attributed controller or action classes.
         Build tool uses inspect.getfile() to locate each class source file,
@@ -329,9 +327,8 @@ class HttpRouteProviderContract(ABC):
         """
         ...
 
-    @staticmethod
     @abstractmethod
-    def get_routes() -> list:
+    def get_routes(self) -> list:
         """
         Get a list of explicit route definitions.
         Routes are complete data structures — they carry HTTP method, path pattern,
@@ -354,8 +351,7 @@ from app.http.controllers.contract import OrderControllerClass
 
 class UserHttpRouteProvider(HttpRouteProviderContract):
 
-    @staticmethod
-    def get_controller_classes() -> list[type]:
+    def get_controller_classes(self) -> list[type]:
         """
         Build tool calls inspect.getfile(UserController) to locate source,
         then scans for @handler decorated methods.
@@ -366,8 +362,7 @@ class UserHttpRouteProvider(HttpRouteProviderContract):
             OrderController,
         ]
 
-    @staticmethod
-    def get_routes() -> list[RouteContract]:
+    def get_routes(self) -> list[RouteContract]:
         """
         Handler is a method pointer on this same class.
         Sindri reads handler method bodies from this file only.
@@ -461,18 +456,16 @@ if TYPE_CHECKING:
 class CliRouteProviderContract(ABC):
     """Defines what a CLI route provider must implement."""
 
-    @staticmethod
     @abstractmethod
-    def get_controller_classes() -> list:
+    def get_controller_classes(self) -> list:
         """
         Get a list of attributed controller or action classes.
         Must return a simple list literal — no conditional logic permitted.
         """
         ...
 
-    @staticmethod
     @abstractmethod
-    def get_routes() -> list:
+    def get_routes(self) -> list:
         """
         Get a list of explicit CLI route definitions.
         Must return a simple list literal — no conditional logic permitted.
@@ -496,9 +489,8 @@ if TYPE_CHECKING:
 class ListenerProviderContract(ABC):
     """Defines what an event listener provider must implement."""
 
-    @staticmethod
     @abstractmethod
-    def get_listener_classes() -> list:
+    def get_listener_classes(self) -> list:
         """
         Get a list of attributed listener classes.
         Build tool uses inspect.getfile() to locate each class source file,
@@ -510,9 +502,8 @@ class ListenerProviderContract(ABC):
         """
         ...
 
-    @staticmethod
     @abstractmethod
-    def get_listeners() -> list:
+    def get_listeners(self) -> list:
         """
         Get a list of explicit listener definitions.
         Listeners carry event type, priority, and handler together.
