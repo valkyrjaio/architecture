@@ -170,8 +170,8 @@ or method calls other than constructors.
 
 A route handler takes the container and the **route**; only a listener takes a map. The handler reads the route from its
 argument. Later code that does not receive the route as an argument takes it from the container, under `RouteContract`.
-Warning: the last two stages also run when no route matched, and the container then throws. Call
-`has(RouteContract::class)` first. See
+Warning: a stage can run without a matched route, such as `ThrowableCaught` after an early failure. The container then
+holds no route, and it throws. Call `has(RouteContract::class)` first. See
 [`HANDLERS.md`](../../convention/HANDLERS.md).
 
 ```php
