@@ -144,10 +144,9 @@ started or inside the machinery that runs it.
 ## The trace code
 
 The component derives a **trace code** from a throwable: a short, stable value
-computed from the throwable's type and the code path to the throw. The root contract
-declares
-`getTraceCode`, which returns the code of that throwable. The factory derives the
-code of any throwable.
+computed from the throwable's type and the code path to the throw. The root
+contract declares `getTraceCode`, which returns the code of that throwable. The
+factory derives the code of any throwable.
 
 It exists so the same failure gets the same code every time it happens, and two
 different failures get different codes. That makes a code safe to show a person
