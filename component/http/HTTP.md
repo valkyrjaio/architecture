@@ -468,6 +468,10 @@ for every method there. Each factory method that reads a request from a server t
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
 
+**A JSON response reads its whole body.** `getBodyAsJson` and `withCallback` must give
+the same result from any position of the stream, so code that reads the body first does
+not change their result.
+
 **A status code reports its class by the ranges of RFC 9110.** `isRedirect` is
 true for 300 to 399. `isClientError` is true for 400 to 499, and
 `isServerError` is true for 500 to 599. `isError` is true for both error
@@ -521,10 +525,6 @@ bytes, the parser splits a multipart body as bytes, and the sender writes the
 response body as bytes. An uploaded file moves to its target as bytes. A client
 adapter sends and receives a body as bytes. The response cache reads the body as bytes,
 and stores the response only when they are valid UTF-8.
-
-**A JSON response reads its whole body.** `getBodyAsJson` and `withCallback` must give
-the same result from any position of the stream, so code that reads the body first does
-not change what the client receives.
 
 ---
 
