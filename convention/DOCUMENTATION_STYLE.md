@@ -178,13 +178,13 @@ not put a softer sentence in place of the status.
 ```markdown
 <!-- Wrong — the second sentence goes false when a port adds the adapter. -->
 
-Every port has an adapter for an in-memory store. Two ports do not have it yet.
+Every port must have an adapter for an in-memory store. Two ports do not have it yet.
 ```
 
 ```markdown
 <!-- Right — the rule alone, and no later work makes it false. -->
 
-Every port has an adapter for an in-memory store.
+Every port must have an adapter for an in-memory store.
 ```
 
 These are not a status, so a document can hold them:
