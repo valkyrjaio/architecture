@@ -350,7 +350,7 @@ attribute/decorator contracts).
   app is runnable.
 - **AST engine is per-language → Findings.** Which parser/analyzer and code-emitter the
   tool uses (e.g. a compiler-API wrapper vs. the stdlib AST module vs. an analysis
-  framework) is a language decision recorded in Phase 0 and detailed in the Findings log.
+  framework) is a language decision recorded in Phase 0 and detailed in `language/<lang>/README.md`.
 - **Distribution.** Ship it as a runnable CLI via a `bin`/console entry (some ecosystems
   bundle to a single self-contained executable; others expose an installed console
   script) so every consuming repo invokes it by the same command name through the root

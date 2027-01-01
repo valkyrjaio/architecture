@@ -916,8 +916,9 @@ sentence only when it changes what the reader does or decides. In the
 architecture repository, state what a port must do, never what a port has, lacks
 or plans. A shared document names a language only for an exception, with its
 reason. Every rule that has a code shape gets a generic code example, and the
-example shows PHP only. Write an example, never a copy of the source. When you
-edit an existing document, rewrite the paragraph you touch, not the whole file.
+example in a shared document shows PHP. Write an example, never a copy of the
+source. When you edit an existing document, rewrite the paragraph you touch, not
+the whole file.
 
 The scope, the eleven writing rules, the selection rule, the rule on the state
 of a port, the rule on where a statement belongs, the rule for a pointer, and

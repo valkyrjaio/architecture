@@ -202,8 +202,8 @@ This rule governs the architecture repository.
 
 **The root documents, `convention/` and `component/` apply to every language.** They
 state what each port must do. They name a language only for an exception, and they give
-the reason for the exception with it. A list whose subject is the ports, such as the
-ports and their version support, also names each language, and so does an upgrade guide.
+the reason for the exception with it. Three lists also name each language: the ports,
+their package names, and their version support. An upgrade guide does too.
 
 **`language/<name>/` says how that language implements what the architecture requires,
 and why that way.** It applies to every repository of that language. It holds the tools,
@@ -307,8 +307,8 @@ method that one delegates to is the mechanism that goes stale.
   [Verify every name](#verify-every-name).
 - **Tag every fence with its language** — `php`, `java`, `ts`, `go`, `python`,
   `bash`. Highlighting and tooling read the tag.
-- **Show PHP only in a shared document.** A document in `language/<name>/` shows only
-  its own language.
+- **Show the code of a port in PHP in a shared document.** A document in
+  `language/<name>/` shows only its own language.
 - **The shape is what has to be right, not the surroundings.** An example is an
   illustration, not a compilable unit. See
   [An example illustrates, it does not compile](#an-example-illustrates-it-does-not-compile).
