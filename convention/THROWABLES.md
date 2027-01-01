@@ -149,7 +149,8 @@ Every throwable carries the root, the two bases included. So one test for
 `ThrowableContract` finds everything that the framework raises. Two languages
 cannot name a contract in a catch. Java catches a class only, so a caller catches
 `RuntimeException` and tests it with `instanceof ThrowableContract`. TypeScript has
-no contract at run time, so a caller tests for the two bases. The root is a contract
+no contract at run time, so a caller tests with the guard
+`ThrowableContract.instanceOf(error)`. The root is a contract
 and not a class
 ([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
 
@@ -392,7 +393,8 @@ Each base extends the exception of the language and the root:
 ```python
 # Python catches only a class that extends BaseException, so the root extends Exception.
 class ThrowableContract(Exception):
-    pass
+    def get_trace_code(self) -> str:
+        return ThrowableFactory.get_trace_code(self)
 
 
 class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
@@ -409,15 +411,27 @@ class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract):
 The two bases extend `Error` and implement the root — TypeScript has no distinct `RuntimeError` or `InvalidArgumentError` built-ins:
 
 ```typescript
-export interface ThrowableContract extends Error {}
+export interface ThrowableContract extends Error {
+  getTraceCode(): string;
+}
 
 export abstract class ValkyrjaRuntimeException
   extends Error
-  implements ThrowableContract {}
+  implements ThrowableContract
+{
+  getTraceCode(): string {
+    return ThrowableFactory.getTraceCode(this);
+  }
+}
 
 export abstract class ValkyrjaInvalidArgumentException
   extends Error
-  implements ThrowableContract {}
+  implements ThrowableContract
+{
+  getTraceCode(): string {
+    return ThrowableFactory.getTraceCode(this);
+  }
+}
 ```
 
 No typed throws on function signatures — hierarchy is enforced structurally via `abstract class`, not by the compiler.
@@ -428,7 +442,7 @@ type Result<T, E extends Error> =
   { success: true; value: T } | { success: false; error: E };
 
 // opt-in alongside standard throw/catch
-function tryMake<T>(abstract: string): Result<T, ContainerException> {}
+function tryMake<T>(abstract: string): Result<T, ContainerThrowable> {}
 ```
 
 ---

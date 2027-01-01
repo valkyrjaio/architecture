@@ -68,6 +68,10 @@ The component derives a **trace code** from a throwable: a hash of its type and
 its trace, rendered as lowercase hex. The message is not part of the hash.
 
 ```text
+// The code of a throwable of the framework.
+code = throwable.getTraceCode()
+
+// The code of any throwable.
 code = ThrowableFactory.getTraceCode(throwable)
 ```
 
