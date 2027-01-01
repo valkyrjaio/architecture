@@ -40,6 +40,7 @@ simple name replaces the first one, with no error.
 
 - **A contract is an `ABC` with `@abstractmethod`**, because Python has no `interface`. The name keeps
   the suffix `Contract` (`ContainerContract`, `ServiceProviderContract`).
+- **An override has no docstring**, because `inspect.getdoc()` then returns the docstring of the contract.
 - **A data object is a `@dataclass(frozen=True)`**, which is the equivalent of a readonly class.
 - **A constant class carries `@final`** from `typing`, and each constant is `Final[str]`.
 

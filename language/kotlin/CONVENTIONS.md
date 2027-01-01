@@ -16,6 +16,7 @@ Scaffold each new repository from it.
 - **A provider has the name that it has in Java**, because the two ports share their packages. The name
   is unique in the framework ([`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function)).
 - **Every file starts with the license header.**
+- **An override has no doc comment**, because Dokka then shows the one of the contract.
 
 | Kind                                  | Form in Kotlin                                         |
 | ------------------------------------- | ------------------------------------------------------ |

@@ -20,6 +20,7 @@ Scaffold each new repository from it.
 - **A provider is an exported struct** whose methods implement the provider contract. The bootstrap
   calls those methods on the struct directly, because the cache is optional.
 - **Every file starts with the license header.**
+- **A doc comment belongs to the method of the contract.** An implementation does not repeat it.
 
 ### Unique provider names
 

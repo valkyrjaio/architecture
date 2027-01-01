@@ -25,7 +25,8 @@ Scaffold each new repository from it.
 - **Every file starts with the license header**, and its encoding is UTF-8.
 - **JSpecify `@Nullable` marks each type that can be null.** A type without it is never null, and
   NullAway enforces this.
-- **`@Override` marks each override.**
+- **`@Override` marks each override.** An override has no doc comment, because Javadoc then shows the one of the
+  contract.
 
 ### Unique provider names
 

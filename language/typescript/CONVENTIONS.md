@@ -45,6 +45,7 @@ provider has a name that is unique in the framework.
 - **A contract is an `interface`**, and never a `type` alias.
 - **Shared behavior lives in an `abstract class`** that implements the contract. A concrete class
   extends it.
+- **An override inherits its doc comment** with `@inheritdoc`.
 - **A binding key is a `static readonly` string constant**, because TypeScript has no equivalent of
   `::class`.
 - **A provider list holds constructed providers** (`ComponentProviderContract[]`). `sindri` reads
