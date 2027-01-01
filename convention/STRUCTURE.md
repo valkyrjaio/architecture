@@ -60,6 +60,54 @@ namespace Valkyrja\Log\Logger\Abstract;
 abstract class Logger implements LoggerContract {}
 ```
 
+## The order of the members
+
+The component document sets the order of the members, and every port follows it. A
+definition of the same members in Forseti sets the order where one exists.
+
+- **A contract lists its methods in that order.** A contract that extends another
+  lists only its own methods, because the inherited methods come first.
+- **An implementation has the constructor first**, then the methods of the contract in
+  the order of the contract, then its own `protected` methods.
+
+```php
+interface ReaderContract
+{
+    public function open(string $path): void;
+
+    public function read(): string;
+}
+
+interface SeekableReaderContract extends ReaderContract
+{
+    public function seek(int $offset): void;
+}
+```
+
+```php
+// Right — the constructor, the inherited methods, the methods of the contract, the step.
+class SeekableReader implements SeekableReaderContract
+{
+    public function __construct(protected StreamContract $stream) {}
+
+    public function open(string $path): void {}
+
+    public function read(): string {}
+
+    public function seek(int $offset): void {}
+
+    protected function getLength(): int {}
+}
+```
+
+In Go, the `New…` function takes the place of the constructor, and an embedded
+interface is the first line of the contract that extends it. A step of the steps
+contract takes the place of a `protected` method
+([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
+
+[`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
+sets the order of the properties of a config.
+
 ## Tests
 
 Concrete test classes are `final`, live in `Unit\`/`Functional\`, and are named
