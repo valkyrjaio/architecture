@@ -25,7 +25,7 @@ subcomponent of the protocol's own component
 installs Http installs this component, the Container and the Event
 components, and Http builds on them.
 
-These places construct or boot an application: this component, the protocol
+Only these places construct or boot an application: this component, the protocol
 `Application` subcomponents, and a bridge that reads another protocol for Cli.
 That bridge boots the other protocol's application through its entry
 point ([Cli reads another protocol](#cli-reads-another-protocol)). Every other
@@ -369,10 +369,10 @@ application runs one protocol, and Cli reads another protocol by booting it
 
 ### Each entry builds its own protocol's application
 
-The boot in `Entry/Abstract/App` stays shared. **Some steps belong to the
-protocol.** They construct the protocol's own application, bind that application
-under the protocol's application contract, and bind the config under the protocol's
-config contract. The shared boot does every other step, and it binds the application
+The boot in `Entry/Abstract/App` stays shared. **These steps belong to
+the protocol:** construct the protocol's own application, bind that application under
+the protocol's application contract, and bind the config under the protocol's config
+contract. The shared boot does every other step, and it binds the application
 under the shared contract.
 
 **One class in each protocol holds these steps.** Http, Grpc and Queue each
