@@ -571,13 +571,15 @@ with a wrong one, meets the same limit. A body as large as the limit is accepted
 Each of these answers has an empty body. No middleware runs, because no request exists.
 
 Warning: a client that is still sending can miss an answer where the server closes the
-connection at once. So an entry point reads and discards a part of the rest of a body
-that is too large, or the whole rest, and then closes the connection or uses it again.
+connection at once. So an entry point reads and discards the rest of a body that is too
+large, before it closes the connection or uses it again. It can stop after a limit of time
+or size, because a client can send without an end.
 
-**A port has no `requestBodyLimit` where the server receives the body before the framework
-runs**, as a web server does for PHP. A limit in the framework comes too late there, so the
-limit of the server holds. Warning: `post_max_size` of PHP is not that limit. It stops the
-parsing of a larger form, and the request still runs, with an empty form and no files.
+**A port has no `requestBodyLimit`, and the table does not apply to it, where the server
+receives the body before the framework runs**, as a web server does for PHP. A limit in
+the framework comes too late there, so the limit of the server holds. Warning:
+`post_max_size` of PHP is not that limit. It stops the parsing of a larger form, and the
+request still runs, with an empty form and no files.
 
 ---
 
