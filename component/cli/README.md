@@ -711,9 +711,8 @@ The first two rewrite the invocation. An input that carries `--help` becomes a
 
 The table gives the default short names, and your config can change each one. Warning: an
 option of your own command must not take a short name that a global option has in your
-config. One letter must mean the same thing
-on every command. A short name is case-sensitive, so your command can use `-n`, but not
-`-N`.
+config. One letter must mean the same thing on every command. A short name is
+case-sensitive, so with the default names your command can use `-n`, but not `-N`.
 
 Another component ships commands of its own through the same route-provider
 contract.
