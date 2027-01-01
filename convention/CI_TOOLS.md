@@ -1,9 +1,8 @@
 # CI Tools
 
-CI toolchain for all five Valkyrja language ports. Tools are grouped by role so equivalents across languages are easy to
-identify.
+The CI toolchain for each Valkyrja port. Tools are grouped by role so equivalents across languages are easy to identify.
 
-**The gate of each port below has a check for each role**, except automated migration and mutation testing. A role with no
+**The gate of each port must have a check for each role**, except automated migration and mutation testing. A role with no
 ready tool takes a check that this project writes.
 
 **Mutation testing runs on a schedule, about once a week, and never on a pull request.** It reports each mutant that no
@@ -105,8 +104,8 @@ analysis.
 runs on compiled bytecode (finds different patterns, particularly concurrency and null dereference). The overlap is
 partial — both are worth running. FindSecBugs is a SpotBugs plugin, not a separate tool.
 
-**OpenRewrite** fills the Rector gap in the original Java toolchain. It handles Java LTS migrations, Spring Boot
-upgrades, dependency updates, and automated refactoring with a recipe-based system.
+**OpenRewrite** is the Java equivalent of Rector. It handles Java LTS migrations, Spring Boot upgrades, dependency
+updates, and automated refactoring with a recipe-based system.
 
 ---
 
@@ -120,8 +119,8 @@ upgrades, dependency updates, and automated refactoring with a recipe-based syst
 | gofmt / goimports | Formatting                                                           | Built into the language — gofmt is the standard, goimports adds import management                                                    |
 | Gremlins          | Mutation testing                                                     | Runs on a schedule, outside the gate                                                                                                 |
 
-Go's toolchain is the simplest of all five languages. golangci-lint is the de facto standard used by Kubernetes,
-Prometheus, and Terraform. It covers these roles in a single tool:
+golangci-lint is the de facto standard used by Kubernetes, Prometheus, and Terraform. It covers these roles in a single
+tool:
 
 - **Static analysis:** `staticcheck` (150+ checks), `go vet` (compiler-level), `errcheck` (unchecked errors)
 - **Limits on a method:** `funlen` (length) and `cyclop` (complexity)

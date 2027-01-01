@@ -31,11 +31,6 @@ The `ci-` prefix stays. It names what the package is — a CI tool
 configuration — rather than how the organization files the repository. A
 developer reading a dependency list learns something from it.
 
-The seven PHP CI packages read `valkyrja/phpcsfixer`, `valkyrja/phpstan`, and so
-on until August of 2026. Those names predate this convention. Each one now
-publishes with the prefix, and Packagist marks the old name as abandoned and
-names the new one as its replacement.
-
 ---
 
 ## Registry namespace and package name
@@ -269,8 +264,7 @@ the wrong one where it sits. A plugin id follows the same rule, because the
 marker it publishes is itself a coordinate.
 
 `io.valkyrja:ci-spotless-java:26.0.0` is such a package. It stays on Maven
-Central, it receives no further release, and every consumer moved to
-`io.valkyrja:ci-spotless`.
+Central.
 
 **Check the name before the first release**, and check it against the table
 above rather than against the repository name.

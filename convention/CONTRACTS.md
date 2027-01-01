@@ -487,5 +487,5 @@ ComponentProviderContract
 ApplicationContract
 ```
 
-This applies in all five languages. The suffix is the signal to any developer that this type is a contract — never
-instantiated, always implemented.
+This applies in every port. The suffix is the signal to any developer that this type is a contract — never instantiated,
+always implemented.
