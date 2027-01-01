@@ -209,8 +209,8 @@ type PublishFunc func(container ContainerContract) error
 package provider
 
 import (
-	"app/repositories"
-	"app/repositories/constant"
+	"app/repository"
+	"app/repository/constant"
 	ctnContract "github.com/valkyrjaio/valkyrja-go/vN/container/manager/contract"
 )
 
@@ -236,7 +236,7 @@ func (p *UserServiceProvider) PublishUserRepository(c ctnContract.ContainerContr
 
 	c.SetSingleton(
 		constant.UserRepositoryContractServiceID,
-		repositories.NewUserRepository(database),
+		repository.NewUserRepository(database),
 	)
 
 	return nil
@@ -252,7 +252,7 @@ func PublishUserRepository(c ctnContract.ContainerContract) error {
 
 	c.SetSingleton(
 		constant.UserRepositoryContractServiceID,
-		repositories.NewUserRepository(database),
+		repository.NewUserRepository(database),
 	)
 
 	return nil
