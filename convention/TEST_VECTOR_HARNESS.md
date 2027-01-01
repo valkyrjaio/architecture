@@ -329,26 +329,27 @@ A case with `"requires": "exceptions"` runs only in a language that throws. A ca
 
 A case with `"trees": "one"` passes in the test tree as the source tree too. A case with `"trees": "none"` passes in two trees that hold no code of the test. Each package tests itself that a frame of the harness belongs to neither tree.
 
-**A scripted consumer** has one key, and `throws` can have `message` beside it:
+**A scripted consumer** has one key, and `throws` and `wrapsThrowable` can have `message` beside it:
 
-| Key                  | The consumer                                                                                             |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `returns`            | returns the value                                                                                        |
-| `returnsInput`       | returns the input that it receives                                                                       |
-| `returnsDecimal`     | returns the value as the floating point type of the language                                             |
-| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                            |
-| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                  |
-| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                               |
-| `throws`             | throws the sample throwable of that shared name, with the text of `message` where the consumer has one   |
-| `throwsDouble`       | throws a class that the test tree declares                                                               |
-| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                              |
-| `assertionFails`     | fails an assertion of the test framework                                                                 |
-| `defect`             | throws a `VectorDefect` with that text                                                                   |
-| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                           |
-| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree or of the `source` tree |
-| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason   |
-| `standardError`      | returns an error that the standard library declares                                                      |
-| `unsupported`        | reports that the port lacks the operation, for that reason                                               |
+| Key                  | The consumer                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `returns`            | returns the value                                                                                                                                                                                            |
+| `returnsInput`       | returns the input that it receives                                                                                                                                                                           |
+| `returnsDecimal`     | returns the value as the floating point type of the language                                                                                                                                                 |
+| `returnsIntegerKeys` | returns the map with each key as an integer, where the language has such keys                                                                                                                                |
+| `returnsAnyOrder`    | returns the list marked with `anyOrder`                                                                                                                                                                      |
+| `returnsObject`      | returns an object of a class that has the value as its only field, `value`                                                                                                                                   |
+| `throws`             | throws the sample throwable of that shared name, with the text of `message` where the consumer has one                                                                                                       |
+| `throwsDouble`       | throws a class that the test tree declares                                                                                                                                                                   |
+| `nativeErrorIn`      | raises a native error in a frame of the `test` tree or of the `source` tree                                                                                                                                  |
+| `assertionFails`     | fails an assertion of the test framework                                                                                                                                                                     |
+| `defect`             | throws a `VectorDefect` with that text                                                                                                                                                                       |
+| `wrapsDefect`        | throws a `SampleFirstException` whose cause is a `VectorDefect` with that text                                                                                                                               |
+| `wrapsNativeErrorIn` | throws a `SampleFirstException` whose cause is a native error of the `test` tree or of the `source` tree                                                                                                     |
+| `wrapsUnsupported`   | throws a `SampleFirstException` whose cause reports that the port lacks the operation, for that reason                                                                                                       |
+| `wrapsThrowable`     | returns an error of the standard library that wraps the sample throwable of that shared name. `message` is the text of the sample throwable, and the text of the outer error is `outer: ` and then `message` |
+| `standardError`      | returns an error that the standard library declares                                                                                                                                                          |
+| `unsupported`        | reports that the port lacks the operation, for that reason                                                                                                                                                   |
 
 **The scripted object** keeps one total for each name in `on`, and it starts at 0. Its calls are:
 
@@ -370,19 +371,20 @@ The test maps no other call, so another call is a `VectorDefect`.
 
 **In `pinned-revision`**, the test copies `checkouts/valid`, commits the copy, and writes a manifest that pins the commit. The state then changes one thing:
 
-| State                                   | The change                                                                          |
-| --------------------------------------- | ----------------------------------------------------------------------------------- |
-| `at-the-pin`                            | none                                                                                |
-| `at-another-revision`                   | one more commit                                                                     |
-| `changed-vector`                        | an edit of `component/sample/vectors/greeter.greet.json`                            |
-| `new-vector`                            | an untracked `component/sample/vectors/greeter.leave.json`                          |
-| `changed-elsewhere`                     | an untracked `NOTES.md` at the root                                                 |
-| `plain-copy`                            | the copy is not a repository                                                        |
-| `inside-another-repository`             | the copy is a directory of a repository, and the manifest pins that repository      |
-| `git-variable-names-another-repository` | the environment that `Checkout` takes has a `GIT_DIR` that names another repository |
-| `through-a-symbolic-link`               | `Checkout` takes the path of a symbolic link to the copy                            |
-| `no-commit`                             | the copy is a repository with no commit                                             |
-| `broken-index`                          | the text `broken` replaces the content of `.git/index`                              |
+| State                                   | The change                                                                                        |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `at-the-pin`                            | none                                                                                              |
+| `at-another-revision`                   | one more commit                                                                                   |
+| `changed-vector`                        | an edit of `component/sample/vectors/greeter.greet.json`                                          |
+| `new-vector`                            | an untracked `component/sample/vectors/greeter.leave.json`                                        |
+| `new-directory`                         | an untracked `component/added/vectors/greeter.greet.json`, in a directory that git does not track |
+| `changed-elsewhere`                     | an untracked `NOTES.md` at the root                                                               |
+| `plain-copy`                            | the copy is not a repository                                                                      |
+| `inside-another-repository`             | the copy is a directory of a repository, and the manifest pins that repository                    |
+| `git-variable-names-another-repository` | the environment that `Checkout` takes has a `GIT_DIR` that names another repository               |
+| `through-a-symbolic-link`               | `Checkout` takes the path of a symbolic link to the copy                                          |
+| `no-commit`                             | the copy is a repository with no commit                                                           |
+| `broken-index`                          | the text `broken` replaces the content of `.git/index`                                            |
 
 `continuousIntegration` says whether the check runs in CI.
 
