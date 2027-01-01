@@ -280,6 +280,13 @@ which is why a component's config is split per concern rather than held in one
 object. Each contract's shape is in
 [`COMPONENT_CONFIG.md`](../../convention/COMPONENT_CONFIG.md).
 
+### Redirect a trailing slash
+
+A middleware of the component redirects a path that ends with a slash to the same
+path without it. **The target holds only the path, the query and the fragment, and it
+starts with exactly one slash.** The client therefore stays on the same host: the target
+names no scheme and no host, and a client reads two slashes at the start as a host.
+
 ---
 
 ## The message value types
