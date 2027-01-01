@@ -29,6 +29,8 @@ framework finds by name. It is a value the route or the listener carries.
 | Queue route | container, route                    | the job result                |
 | Listener    | container, a map of named arguments | the language's any type       |
 
+**In Go, each handler also returns an `error`**, because Go has no exceptions.
+
 **A route handler's second parameter is the route itself.** It is the route as it
 stands after the middleware for the matching stage ran, so a handler sees the
 route the middleware produced rather than the route the collection holds.
@@ -45,7 +47,9 @@ parameters.
 
 Warning: resolving an id the container does not hold **throws**. So reading the
 route from the container is a claim that the framework registered it, and that
-claim holds only inside a dispatch.
+claim holds only after a route matched. Before the match, the container holds no
+route. The stage for no match, the stage for a throwable, and each later stage can
+also run without a match ([`LIFECYCLE.md`](LIFECYCLE.md#the-stages)).
 
 ---
 

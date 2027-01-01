@@ -1,8 +1,7 @@
 # COMMENTS.md — what a comment may state
 
 The **cross-language** convention for comments and doc comments. It applies in
-every Valkyrja port — PHP, Java, Go, Python, TypeScript, and Kotlin — and to
-every contributor, human or agent.
+every Valkyrja port, and to every contributor, human or agent.
 
 Code speaks for itself. A comment adds what the code cannot show, so most code
 carries no comment. A file where every block carries a comment is a wall of
@@ -245,9 +244,8 @@ instead.
 
 Keep the inherited block as it is. Change only what the new signature requires —
 the parameter and return annotations. Never add a paragraph that says what this
-implementation does. Every language inherits a doc comment: PHP `@inheritDoc`,
-Java `{@inheritDoc}`, TypeScript `@inheritdoc`, Python's inherited docstring,
-and Go's doc comment on the interface method.
+implementation does. Every language inherits a doc comment, and
+`language/<name>/CONVENTIONS.md` gives the form.
 
 ```php
 // Wrong — the paragraph describes this one override of get(). The next
