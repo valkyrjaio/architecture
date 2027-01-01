@@ -22,7 +22,7 @@ An **entity** is the application's own record class. The component reads the
 metadata about an entity from the `Registry`, keyed by the entity class, and the
 entity declares none of that metadata itself.
 
-The component is four layers, and each layer hides the one below it.
+A caller works through four layers, and each layer hides the one below it.
 
 | Layer         | Reach for it when                                          |
 | ------------- | ---------------------------------------------------------- |

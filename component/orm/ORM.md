@@ -29,9 +29,9 @@ of that table, because each layer hides the one beneath it.
 | -------------- | ------------------------------------------------------------ |
 | `Entity`       | the record contracts an application's own records implement  |
 | `Repository`   | the per-entity read and write surface                        |
-| `Manager`      | the component contract: connections, transactions, factories |
 | `QueryBuilder` | one builder per statement kind                               |
 | `Statement`    | a prepared statement and its result                          |
+| `Manager`      | the component contract: connections, transactions, factories |
 | `Schema`       | tables, columns, indexes, constraints, migrations            |
 | `Registry`     | the entity metadata the component reads                      |
 | `Data`         | the component config, and one config per store               |
@@ -195,10 +195,10 @@ The component has nine main subcomponents. Four of them are the layers: `Reposit
 
 | Subcomponent    | Holds                                                       |
 | --------------- | ----------------------------------------------------------- |
-| `Manager/`      | the component contract, the base, and one class per store   |
 | `Repository/`   | the per-entity read and write surface                       |
 | `QueryBuilder/` | one builder per statement kind, and the factory for them    |
 | `Statement/`    | a prepared statement, and its result                        |
+| `Manager/`      | the component contract, the base, and one class per store   |
 | `Schema/`       | tables, columns, indexes, constraints, and migrations       |
 | `Entity/`       | the record contracts an application's own records implement |
 | `Registry/`     | the entity metadata the component reads                     |
