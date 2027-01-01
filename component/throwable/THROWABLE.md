@@ -159,9 +159,9 @@ not a secret, so the component hashes for a short stable value rather than for
 secrecy.
 
 The code is a hash of the throwable's type, the place of the throw, and the
-frames of the trace, rendered as lowercase hex. Where the first frame holds the
-place of the throw, the frames cover it. The hash is **MD5**, so every port produces
-a code of 32 characters and one alphabet.
+frames of the trace, rendered as lowercase hex. Where the frames hold the place of
+the throw, the port adds nothing for it. The hash is **MD5**, so every port
+produces a code of 32 characters and one alphabet.
 
 **The message is never part of the hash.** Some languages print the message in
 the trace. A port in such a language takes only the frames from the trace. It
