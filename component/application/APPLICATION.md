@@ -77,10 +77,10 @@ The two concrete exceptions have these messages:
 | `ApplicationProviderCycleException`     | ``Component provider `{provider}` names itself through its dependencies: {path}.`` |
 | `ApplicationInvalidTimezoneIdException` | ``Timezone id `{timezone}` does not exist.``                                       |
 
-`{provider}` is the class of the provider that closes the cycle. `{path}` holds
-the class of each provider from the config to that one, which is last, as in
-`First -> Second -> First`. Both hold the class name without its namespace.
-`{timezone}` is the id as the config names it.
+`{provider}` is the class of the provider that the path reaches a second time.
+`{path}` holds the class of each provider from the config to that second time, as
+in `Outer -> First -> Second -> First`. Both hold the class name without its
+namespace. `{timezone}` is the id as the config names it.
 
 **The application class carries the framework's own name**, not `Application`.
 The contract is `ApplicationContract`, so the class needs a name of its own, and
