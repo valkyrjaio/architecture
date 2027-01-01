@@ -70,6 +70,18 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Exception/ApplicationProviderCycleException`            | the provider tree holds a cycle                                          |
 | `Throwable/Exception/ApplicationInvalidTimezoneIdException`        | the config names a timezone id that does not exist                       |
 
+The two concrete exceptions have these messages:
+
+| Exception                               | Message                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ApplicationProviderCycleException`     | ``Component provider `{provider}` names itself through its dependencies: {path}.`` |
+| `ApplicationInvalidTimezoneIdException` | ``Timezone id `{timezone}` does not exist.``                                       |
+
+`{provider}` is the class of the provider that the path reaches a second time.
+`{path}` holds the class of each provider from the config to that second time, as
+in `Outer -> First -> Second -> First`. Both hold the class name without its
+namespace. `{timezone}` is the id as the config names it.
+
 **The application class carries the framework's own name**, not `Application`.
 The contract is `ApplicationContract`, so the class needs a name of its own, and
 the framework's name is the one a reader recognizes.
