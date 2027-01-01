@@ -507,8 +507,8 @@ bytes = body.getBytes()
 ```
 
 Warning: in such a language, `getContents`, `read` and the string form of the stream
-damage a body that is not text.
-`read` can also split a character, because it counts bytes.
+damage a body that is not text. `read` can also split a character, because it counts
+bytes.
 
 The backing depends on the language. A port whose language has seekable
 synchronous I/O wraps a native handle. A port whose streams are asynchronous
