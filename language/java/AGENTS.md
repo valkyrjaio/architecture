@@ -34,23 +34,14 @@ any port; build from those.
 
 ### Exceptions
 
-All Valkyrja exceptions are **unchecked**: each one extends `RuntimeException`, so a
-method declares no `throws` for it. An entry point can still declare the checked
-exception that its server raises.
+Every exception is **unchecked**, so a method declares no `throws` for it. An entry point can declare the checked
+exception that its server raises. The root is the interface `ThrowableContract`, and each component has its own
+contract, such as `ContainerThrowable`. `ValkyrjaInvalidArgumentException` extends `IllegalArgumentException`. The
+framework bases are abstract, and so are the two bases of each component, such as `ContainerRuntimeException` and
+`ContainerInvalidArgumentException`. Throw a concrete `Component<Specific>Exception` only, which extends one of the
+two.
 
-The root is the contract `ThrowableContract`. The bases are abstract, and each one
-implements the root:
-
-- `ValkyrjaRuntimeException` extends `java.lang.RuntimeException`.
-- `ValkyrjaInvalidArgumentException` extends `java.lang.IllegalArgumentException`. It
-  keeps the parity name, and it extends the native root.
-
-Each component then has its own contract, such as `ContainerThrowable`, which extends
-the root, and its abstract `Component*` exceptions. Only a concrete
-`Component<Specific>Exception` is thrown. The root cannot extend
-`java.lang.Throwable`, because that type is a class.
-[`README.md`](README.md#catch-the-root) shows how to catch the root.
-Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
+A `catch` cannot name the root. [`README.md`](README.md#1-throwables) has the detail, and it shows how to catch the root.
 
 ### Method names
 
@@ -106,54 +97,15 @@ it.
 
 ## Java-specific notes
 
-- **Framework source shipping:** Java must publish a `-sources.jar`, because `sindri`
-  reads the source of each framework provider. The compiled jar holds no source, so
-  the consumer adds the sources jar to the classpath of `sindri`. The framework
-  itself never reads source, with or without the cache.
-- **`sindri` (build tool)** is a Cli application that reads source with JavaParser. It
-  reads the config, the provider tree and the route annotations, and it writes the
-  cache data classes. It is a development tool only, and the framework has no
-  dependency on a parser or a code generator. [`README.md`](README.md#why-sindri-is-not-an-annotation-processor)
-  says why it is not an annotation processor.
-- **Runtime entry adapters.** The worker entries for the servlet and embedded
-  runtimes live in `io.valkyrja.http.application.entry.<runtime>` and
-  `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty`
-  and `tomcat`. Each entry is a thin subclass of that protocol's `WorkerApp`.
-- **The default HTTP entry.** `io.valkyrja.http.application.entry.App` serves HTTP on
-  the JDK `HttpServer`. That server is part of the JDK, so the entry needs no extra
-  dependency. It is therefore the default, and not one more runtime with a directory
-  of its own.
-- **The query, the form, the cookies and the uploaded files.** The value lists of
-  [`HTTP.md`](../../component/http/HTTP.md) match the parameter map of the servlet API,
-  which also maps a name to all its values. Do not build a collection from that map,
-  because it merges the query and the form. The `Map` contract promises no order, and
-  the collection must keep the names in the order each name first appears. So use a
-  `LinkedHashMap`, and never `Map.of`, `Map.copyOf` or a `HashMap`.
-- **Optional adapters.** Each runtime SDK is declared **`compileOnly`**: `jetty-server`,
-  `jetty-ee10-servlet`, `netty-codec-http`, `tomcat-embed-core`, `grpc-api`, and the
-  gRPC transports `grpc-servlet-jakarta` and `grpc-netty-shaded`. This is the Gradle form of Composer's
-  `suggest`. A `compileOnly` dependency is not transitive, and the published POM does
-  not name it. So a consumer pulls only the runtime that it uses, and adds that SDK as
-  `implementation` in its own build. Core builds, and a consumer can use it, with no
-  runtime on the runtime classpath. Every CI build that compiles `src` must declare
-  the same `compileOnly` dependencies.
-- **Dynamic route regexes: native anchors, and the test guards.** Java stores the match
-  regex of a dynamic route as a Java-native anchored pattern (`^…$`), and not as a
-  PCRE-delimited one (`/^…$/`). `java.util.regex.Pattern` takes no delimiters, so it
-  would read the slashes as literal characters.
-
-  Java computes that regex in `HttpRouteAttributeReader`, a layer **above** the
-  generator. A golden snapshot of the generator therefore cannot reach the production
-  path. So Java carries these guards:
-  - The golden test gives the dynamic route a regex that the framework `Processor`
-    computes.
-  - `GenerateDataFromConfigCommandTest` pins the full escaped regex from end to end.
-
-  Keep every guard, also when you line up the test suite with the suite of another
-  port. One guard is enough only where the generator computes the regex itself. An
-  assertion on a fragment, such as `(?<id>…)` alone, replaces no guard. The
-  delimiters on both sides of the fragment can change, and that assertion still
-  passes. A dependency update can bring in such a change.
+- **`sindri`** is a dev-only Cli application that reads source with JavaParser. It needs the `-sources.jar` of the framework
+  ([detail](README.md#6-sindri--cache-generation)).
+- **Entries:** `App` is the default HTTP entry, on the `HttpServer` of the JDK. The entry of another runtime lives in
+  `entry.<runtime>` ([detail](README.md#10-entries)).
+- **Optional adapters:** declare each runtime SDK as `compileOnly`, in every CI build that compiles `src`
+  ([detail](README.md#the-sdk-of-a-runtime-is-optional)).
+- **Request data:** use a `LinkedHashMap`, and never the parameter map of the servlet API
+  ([detail](README.md#11-request-data)).
+- **Route regexes:** native anchors, and no delimiters. Keep both test guards ([detail](README.md#12-route-regexes)).
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).

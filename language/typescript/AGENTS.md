@@ -36,18 +36,14 @@ reference; build from those.
 
 ### Exceptions
 
-The root is the contract `ThrowableContract`, an `interface` that extends the native
-`Error`. The abstract bases implement the root, and each base extends `Error`:
-`ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`. The abstract
-`Component*` categoricals extend the bases. A concrete
-`Component<Specific>Exception` extends a categorical, and sets `this.name` in its
-constructor. Each component also has its own contract, `<Component>Throwable`, which
-extends the root.
+The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. The framework
+bases are abstract classes, and so are the two bases of each component, such as `ContainerRuntimeException` and
+`ContainerInvalidArgumentException`. Throw a concrete `Component<Specific>Exception` only, which extends one of the
+two. Set `this.name` in its constructor.
 
-`instanceof` cannot test for an interface, so a caller tests for the root with the
-guard `ThrowableContract.instanceOf(error)`. The code shapes are in
-[`README.md`](README.md#1-throwables), and the naming rules are in
-[`THROWABLES.md`](../../convention/THROWABLES.md).
+`instanceof` cannot test for an interface, so test for the root with `ThrowableContract.instanceOf(error)`.
+
+[`README.md`](README.md#1-throwables) has the detail.
 
 ### Method names
 
@@ -108,67 +104,14 @@ tag by hand then ([`RELEASING.md`](RELEASING.md)).
 
 ## TypeScript-specific notes
 
-- **Framework source shipping:** ships `.ts` source **only** — never compiled
-  `.js`. Consumers compile the framework together with their own app (a loader
-  such as `tsx`, or their bundler). Source must be present because the
-  cache-optional runtime walks the constructed provider tree and `sindri` reads
-  that same source through the compiler API; publishing `.js` alongside it would split
-  those into two module graphs, so the runtime could load a different copy of a
-  class than the generated data cache references.
-- **`sindri` (build tool)** uses the TypeScript compiler API to generate the
-  cache data classes. Dev-only; the framework has zero AST/build deps.
-- **Discriminate contracts with reusable type guards, not inline `in` checks.**
-  TS has no `instanceof` for interface contracts, so runtime discrimination
-  (request vs response vs route, etc.) is structural. Put the check in one guard
-  beside the contract: `Contract.instanceOf(value)`, or `isX(value): value is X`.
-  Reuse the guard, and do not scatter `'prop' in x` checks across the dispatchers.
-  One guard for each contract keeps the property in one place. A change of shape then
-  updates one guard, and no call site can test a wrong property.
-
-  Warning: the compiler accepts `in` with a property that neither contract has. A
-  request has no `getPath`, so a check for `getPath` puts every request on the
-  other branch. Check a property that exactly one of the two contracts declares:
-
-  ```ts
-  // Wrong: neither a request nor a response has getPath.
-  if (!('getPath' in value)) return value as ResponseContract;
-  ```
-
-  ```ts
-  // Right: the guard beside the contract checks what only a response has.
-  if (ResponseContract.instanceOf(value)) return value;
-  ```
-
-- **Never name a class in a decorator argument — thunk it.** A decorator argument
-  is evaluated at class-definition time, so `[Provider, 'method']` dereferences a
-  binding that may still be initializing (circular imports, or a class naming
-  itself) and throws `ReferenceError: Cannot access 'X' before initialization`.
-  Always write `[() => Provider, 'method']` for a handler, and `() => Middleware`
-  for a middleware. A closure captures the binding without reading the binding.
-  Full rationale, rejected alternatives, and the
-  Python implications: [`DECORATORS.md`](DECORATORS.md).
-
-- **A decorator that builds a route or a listener takes one options object.**
-  Each key is the name of a field of that route or listener. An absent optional
-  key leaves the field to its convenience decorator, or to the default of the
-  route. For example, a route with no request method answers HEAD and GET. A
-  decorator that declares one field takes that value alone:
-
-  ```ts
-  @Route({ path: '/version', name: 'version', requestMethods: [RequestMethod.GET] })
-  @Handler([() => HttpRouteProvider, 'versionHandler'])
-  ```
-
-- **Dynamic route regexes are stored as native anchored patterns.** Set
-  `Regex.START` / `Regex.END` to `^` / `$`, with no PCRE delimiters. `Matcher`
-  compiles the stored regex with `new RegExp(regex)`. A `RegExp` from a string takes no
-  delimiters. The expression reads a leading or trailing `/` as a literal character, so
-  a regex with delimiters never matches. One test guard covers this. `sindri` computes
-  the regex of a dynamic route inside `AstHttpDataFileGenerator`, with the framework
-  `Processor`. The golden snapshot of the generator therefore sits on the production
-  path, and it pins the exact output of the framework. Do not add a second, end-to-end
-  guard to match a port that computes the regex in a layer above its generator. Such a
-  port needs the second guard, because its snapshot never sees the computation.
+- **The framework ships `.ts` source only**, and never compiled `.js`, because `sindri` reads that source. `sindri` is a
+  dev-only dependency ([detail](README.md#7-build-tool--valkyrjaiosindri)).
+- **Test for a contract with the guard beside it**, `Contract.instanceOf(value)`. Do not repeat an `in` check at each call site
+  ([detail](README.md#a-contract-does-not-exist-at-run-time)).
+- **Never name a class in a decorator argument.** Write `[() => Provider, 'method']` for a handler, and `() => Middleware` for a
+  middleware ([detail](DECORATORS.md)).
+- **A decorator that builds a route or a listener takes one options object** ([detail](README.md#6-decorators-and-explicit-registration)).
+- **Route regexes:** native anchors, and no delimiters. One test guard is enough ([detail](README.md#10-route-regexes)).
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`DECORATORS.md`](DECORATORS.md).

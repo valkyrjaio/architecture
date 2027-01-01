@@ -663,6 +663,9 @@ async def __call__(self, scope, receive, send):
     await self.dispatch(scope, receive, send)
 ```
 
+The entry of each server must live in `valkyrja.<protocol>.application.entry.<runtime>`, and its class must be named
+`<Runtime>App`, such as `UvicornApp`.
+
 ### CGI and Worker mode
 
 Framework supports both via different entry points. Developer writes application once. Each entry takes the config, and
@@ -705,7 +708,9 @@ FastAPI is the framework that a Python developer compares with the port:
 
 - Separate PyPI package: `valkyrja-sindri`, because another project owns the name `sindri` on PyPI. The import root is
   `sindri`.
-- Dev dependency only — never in production
+- Dev dependency only — never in production. The framework has no dependency on a parser or a code generator
+- A Python package ships its `.py` files, so the source of each provider is always there to read. Java needs a
+  `-sources.jar` for that
 - Uses `ast` (stdlib) + `importlib` (stdlib) — no external AST library needed
 - `collect_imports()` reads the import statements of a file, which gives the module of each class name
 - `importlib.util.find_spec(module).origin` resolves that module to its source file
@@ -827,3 +832,38 @@ class MailChannel(Channel):
 
 `@abstractmethod` checks that a method exists. It does not check the parameters or the return type. The type checker does
 that check before the code runs. An application that needs the check at run time can use a library such as `beartype`.
+
+---
+
+## 11. Request Data
+
+The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name
+([`HTTP.md`](../../component/http/HTTP.md)). `urllib.parse.parse_qs` returns the same shape:
+
+- **Call it with `keep_blank_values=True`.** Without that argument it drops each empty value, and the collection must keep it.
+- **A `dict` keeps the order of insertion**, so the names stay in the order each name first appears.
+- **`parse_qs` reads a query or a URL-encoded form only.** Cookies and uploaded files have the same shape, and each one needs
+  its own parser.
+
+---
+
+## 12. Route Regexes
+
+- **A named group must be `(?P<name>…)`.** `re` rejects the `(?<name>…)` of Java and TypeScript with
+  `re.PatternError: unknown extension ?<i`, for a group named `id`. So `Regex.START_CAPTURE_GROUP_NAME` is `?P<`. The rest of
+  the group syntax (`(`, `(?:`, `)`, `)?`, `>`) is the same. Read a parameter with `m.group('name')` or `m.groupdict()`.
+- **The pattern has the anchors `^` and `$`, and no delimiters.** `re.compile` takes a bare pattern, and it reads the slashes
+  of `/^…$/` as literal characters. `\/` is a valid escape, so `Regex.PATH` is the same as in PHP.
+- **Match with `re.fullmatch()`, and not with `re.match()`.** `$` also matches before a newline at the end, so `re.match` lets
+  `/users/42\n` match a `^…$` route. A pattern that ends with `\Z` closes that too.
+- **Compile each route regex with `re.ASCII`.** In a `str` pattern, `\d` and `\w` match every Unicode digit and letter.
+  Without the flag, `Regex.NUM` and `Regex.ID` accept `١٢`, and `Regex.ALPHA_NUM_UNDERSCORE` accepts `é`. PHP matches ASCII
+  only for the same constants, because its pattern has no `u` modifier.
+
+```python
+# Wrong — this matches the Arabic digits.
+re.compile(r'^\/users\/(?P<id>\d+)$').fullmatch('/users/١٢')
+
+# Right — no match, so the route answers 0 to 9 only.
+re.compile(r'^\/users\/(?P<id>\d+)$', re.ASCII).fullmatch('/users/١٢')
+```

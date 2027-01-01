@@ -36,23 +36,16 @@ Go idiom. Authoritative port detail: [`README.md`](README.md),
 
 ### Errors (not exceptions)
 
-Go has no exceptions — errors are values, and Go uses the **`*Error` suffix**
-throughout (not `*Exception`, which is foreign to Go).
+An error is a value, and its type ends in `*Error`. The root is the interface `ThrowableContract`, which embeds `error`, and
+each component has its own contract, such as `ContainerThrowable`.
 
-- **The root is the exported interface `ThrowableContract`**, which embeds `error`. Each
-  component has its own contract that embeds the root, such as `ContainerThrowable`.
-- **The error types are exported structs.** `ValkyrjaRuntimeError` and
-  `ValkyrjaInvalidArgumentError` are the framework bases. `ContainerInvalidArgumentError`
-  embeds a framework base, and `ContainerInvalidReferenceError` embeds the component base.
-- **Return only a concrete error.** Go has no abstract type, so the compiler does not
-  enforce this rule.
-- **Never use a base as the target of `errors.As`.** The function does not match an
-  embedded struct. Test for the root, for a component contract, or for the concrete error.
-- **Return an error.** Do not `panic` for normal control flow. A service factory, a
-  publisher and a handler each return an `error` as the last value.
+- **Return an error**, and do not `panic` for normal control flow. A service factory, a publisher and a handler each return an
+  `error` as the last value.
+- **Return only a concrete error.** The compiler does not enforce this rule.
+- **Never use a base as the target of `errors.As`.** The function does not match an embedded struct. Test for the root, for a
+  component contract, or for the concrete error.
 
-[`README.md`](README.md#1-throwables--errors) holds the form of each type. Detail:
-[`THROWABLES.md`](../../convention/THROWABLES.md).
+[`README.md`](README.md#1-throwables--errors) has the detail.
 
 ### Method names
 
@@ -120,52 +113,10 @@ dependencies of the tool, and the tool can then stop compiling
 
 ## Go-specific notes
 
-- **The query, the form, the cookies and the uploaded files: lists, in an order that a map
-  cannot hold.** `url.Values` is a `map[string][]string`, so it holds the list of each name.
-  A Go map promises no order, and the collection must keep the names in the order each name
-  first appears. [`HTTP.md`](../../component/http/HTTP.md) lists the methods of the
-  collection. A Go collection needs these:
-  - **A slice of the names beside the map.** The collection appends a name to the slice when
-    the name first appears. The slice gives the order, and the map gives the lookup.
-  - **An ordered form for every method that takes or returns several names.** `GetAll`,
-    `GetOnly`, `GetAllExcept`, `With` and `WithAdded` lose the order with a bare map. An
-    `iter.Seq2[string, []string]` and a slice of name and value pairs both keep the order.
-  - **Its own pass over the raw source.** `url.ParseQuery`, `Request.Form` and
-    `multipart.Form` each return maps, so the order of the names is lost already. Read the
-    raw query, the raw form body and the raw `Cookie` header. Read a multipart body part
-    by part, with `multipart.Reader`.
-
-  ```go
-  // Wrong: the range over a map gives the names in a random order.
-  for name, values := range url.Values(params) {
-  	write(name, values)
-  }
-
-  // Right: the slice holds the order, and the map holds the values.
-  for _, name := range c.names {
-  	write(name, c.values[name])
-  }
-  ```
-
-- **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, and RE2's
-  limits.** Go's `regexp` is **RE2**, not PCRE, which constrains the
-  shape:
-  - **Named groups are `(?P<name>…)`.** Go 1.22+ also accepts the `(?<name>…)`
-    spelling Java and TypeScript emit, but `(?P<name>…)` is the portable form,
-    compiles on every toolchain, and matches Python's only option (see
-    [`python/AGENTS.md`](../python/AGENTS.md)). Read parameters back with
-    `re.SubexpIndex(name)` against `FindStringSubmatch`.
-  - **No delimiters, and the anchors are load-bearing.** `regexp.Compile` takes a
-    bare pattern; PHP's `/^…$/` compiles but matches nothing, since the slashes
-    are literal (PHP needs them because `preg_match` requires them — see
-    [`php/AGENTS.md`](../php/AGENTS.md)). Unlike Java's `Matcher.matches()`,
-    which implies a full match on its own, Go's `MatchString` _searches_ — so the
-    `^` / `$` framing is what makes a route match exactly, not decoration.
-    `\/` compiles fine, so `Regex.PATH` carries over unchanged.
-  - **No lookahead, lookbehind, or backreferences.** RE2 rejects them outright
-    (`(?=` fails with "invalid or unsupported Perl syntax"). Any route-regex
-    feature built on them in PHP is unportable to Go, so keep parameter regexes to
-    plain character classes, quantifiers, and alternation.
+- **Request data:** a Go map promises no order. Keep a slice of the names beside the map, and read the raw source
+  ([detail](README.md#9-request-data)).
+- **Route regexes:** `(?P<name>…)`, with anchors and no delimiters. Never use a lookahead, a lookbehind or a backreference,
+  because RE2 rejects them ([detail](README.md#10-route-regexes)).
 
 ---
 

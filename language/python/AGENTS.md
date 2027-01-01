@@ -48,19 +48,13 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 ### Exceptions
 
-Keep the **`*Exception` name parity** even though the native bases differ. The
-root is the contract `ThrowableContract(Exception, ABC)`. The bases carry
-the root: `ValkyrjaRuntimeException(RuntimeError, ThrowableContract)` and
-`ValkyrjaInvalidArgumentException(ValueError, ThrowableContract)`. Each component
-adds `<Component>Throwable(ThrowableContract)`, its abstract bases, and its
-concrete `Component<Specific>Exception` classes. Detail:
-[`README.md`](README.md) §1 and [`THROWABLES.md`](../../convention/THROWABLES.md).
+The suffix is `*Exception`, for parity with the other ports, so the Ruff configuration ignores `N818`. The root is the contract
+`ThrowableContract`, which extends `Exception`, and each component has its own `<Component>Throwable`. The bases extend
+`RuntimeError` and `ValueError`, and each one carries the root.
 
-- **Only a concrete exception is raised, and Python does not enforce it.** `ABC`
-  does not stop the instantiation of an exception class. Each of the bases can
-  raise `TypeError` in its constructor instead ([`README.md`](README.md) §1).
-- **The Ruff configuration ignores `N818`.** That rule demands the `Error` suffix
-  on an exception, and the name parity above requires `*Exception`.
+**Raise only a concrete exception.** Warning: `ABC` does not stop the construction of an abstract exception.
+
+[`README.md`](README.md#1-throwables) has the detail.
 
 ### Method names
 
@@ -118,57 +112,13 @@ full gate with `uv run poe ci`: `copyright-header-check` → `ruff-format-check`
 
 ## Python-specific notes
 
-- **Namespace packages (PEP 420):** no `__init__.py` at `src/valkyrja/` (see
-  Layout & naming).
-- **Source shipping is free.** Unlike Java (`-sources.jar`) and TypeScript (ship
-  `.ts`), Python ships `.py` by default, so the cache-optional runtime always has
-  source available for provider-tree traversal.
-- **Entry points / deployment:** each `valkyrja.<protocol>.application.entry.<runtime>`
-  package wraps one **ASGI** server — **Uvicorn / Hypercorn / Granian**
-  (Rust-based) — as the worker deployment model. These packages are the analog of
-  Java's `jetty`, `netty` and `tomcat` entries. The class is `<Runtime>App`, such
-  as `UvicornApp`. Python additionally supports a **CGI / Lambda** mode (cache
-  optional in dev, required in prod), and the default entry `App` runs it. An
-  application holds one entry for each mode, and both share its config and its
-  providers. `run` takes the config: `App.run(Config())`. The GIL limits true
-  thread parallelism — async ASGI is the idiomatic concurrency model.
-- **`sindri` (build tool)** resolves a class to its source from the import
-  statements and `importlib.util.find_spec()`, parses via stdlib `ast`, and emits
-  the cache data class of each major component through `string.Template`. Dev-only; the framework has zero AST/build deps.
-- **Dynamic route regexes: `(?P<name>…)`, anchored, no delimiters, matched with
-  `fullmatch`.** Python's `re` **cannot** use the `(?<name>…)` named-group
-  spelling that Java and TypeScript use. It raises
-  `re.PatternError: unknown extension ?<i` for a group named `id`. Named groups
-  must be written `(?P<name>…)`, so `Regex.START_CAPTURE_GROUP_NAME` is `?P<`, not `?<`;
-  the rest of the group syntax (`(`, `(?:`, `)`, `)?`, `>`) is identical.
-  Anchors are `^` / `$` with **no** delimiters — `re.compile` takes a bare
-  pattern, and PHP's `/^…$/` would be read as literal slashes (PHP needs them
-  because `preg_match` requires them; see [`php/AGENTS.md`](../php/AGENTS.md)).
-  `\/` is a valid escape for a literal `/`, so `Regex.PATH` carries over
-  unchanged. Match with **`re.fullmatch()`**, not `re.match()`: `$` also matches
-  just before a trailing newline, so `re.match` lets `/users/42\n` satisfy a
-  `^…$` route — `fullmatch` (or ending with `\Z`) closes that. Read captured
-  parameters with `m.group('name')` / `m.groupdict()`.
-- **The query, the form, the cookies and the uploaded files.** The value lists of
-  [`HTTP.md`](../../component/http/HTTP.md) match what `urllib.parse.parse_qs`
-  returns with `keep_blank_values=True`. Without that argument, `parse_qs` drops
-  each empty value, and the collection must keep it. A `dict` keeps the order of
-  insertion, so the names stay in the order each name first appears. `parse_qs`
-  reads a query or a URL-encoded form only. Cookies and uploaded files have the same
-  shape, and each one needs its own parser.
-- **Compile each route regex with `re.ASCII`.** In a `str` pattern, `\d` and `\w`
-  match every Unicode digit and letter. Without the flag, `Regex.NUM` and
-  `Regex.ID` accept `١٢`, and `Regex.ALPHA_NUM_UNDERSCORE` accepts `é`. PHP
-  matches ASCII only for the same constants, because its pattern has no `u`
-  modifier.
-
-  ```python
-  # Wrong — this matches the Arabic digits.
-  re.compile(r'^\/users\/(?P<id>\d+)$').fullmatch('/users/١٢')
-
-  # Right — no match, so the route answers 0 to 9 only.
-  re.compile(r'^\/users\/(?P<id>\d+)$', re.ASCII).fullmatch('/users/١٢')
-  ```
+- **Entries:** `App` runs CGI and Lambda. The entry of an ASGI server is `<Runtime>App`, such as `UvicornApp`, and it takes the
+  same config ([detail](README.md#8-deployment-models)).
+- **`sindri`** reads source with the `ast` module, and it is a dev-only dependency. It never imports the module of a provider
+  ([detail](README.md#9-build-tool--sindri-python)).
+- **Request data:** call `parse_qs` with `keep_blank_values=True` ([detail](README.md#11-request-data)).
+- **Route regexes:** `(?P<name>…)`, with anchors and no delimiters. Compile with `re.ASCII`, and match with `re.fullmatch()`
+  ([detail](README.md#12-route-regexes)).
 
 ---
 

@@ -591,3 +591,48 @@ type MailChannel struct {
 
 Warning: a method of the embedded struct never calls a method that the outer struct declares. A base struct that has
 overridable steps uses a steps contract ([`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps)).
+
+---
+
+## 9. Request Data
+
+The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name, and they
+keep the names in the order each name first appears ([`HTTP.md`](../../component/http/HTTP.md)). `url.Values` is a
+`map[string][]string`, so it holds the list of each name. A Go map promises no order, so a collection needs these:
+
+- **A slice of the names beside the map.** The collection appends a name to the slice when the name first appears. The slice
+  gives the order, and the map gives the lookup.
+- **An ordered form for every method that takes or returns several names.** `GetAll`, `GetOnly`, `GetAllExcept`, `With` and
+  `WithAdded` lose the order with a bare map. An `iter.Seq2[string, []string]` and a slice of name and value pairs both keep
+  it.
+- **Its own pass over the raw source.** `url.ParseQuery`, `Request.Form` and `multipart.Form` each return maps, so the order
+  of the names is lost already. Read the raw query, the raw form body and the raw `Cookie` header. Read a multipart body part
+  by part, with `multipart.Reader`.
+
+```go
+// Wrong: the range over a map gives the names in a random order.
+for name, values := range url.Values(params) {
+	write(name, values)
+}
+
+// Right: the slice holds the order, and the map holds the values.
+for _, name := range c.names {
+	write(name, c.values[name])
+}
+```
+
+---
+
+## 10. Route Regexes
+
+The `regexp` package of Go is **RE2**, and not PCRE, which limits the form of a route regex:
+
+- **A named group is `(?P<name>…)`.** Go 1.22 and later also accept `(?<name>…)`, which Java and TypeScript write. The form
+  `(?P<name>…)` compiles on every toolchain, and it is the only form of Python. Read a parameter with `re.SubexpIndex(name)`
+  against `FindStringSubmatch`.
+- **The pattern has no delimiters.** `regexp.Compile` takes a bare pattern. The `/^…$/` of PHP compiles and matches nothing,
+  because the slashes are literal characters. `\/` is a valid escape, so `Regex.PATH` is the same as in PHP.
+- **The pattern must have its anchors.** `MatchString` searches, so only `^` and `$` make a route match exactly. In Java,
+  `Matcher.matches()` implies a full match.
+- **Never use a lookahead, a lookbehind or a backreference.** RE2 rejects them: `(?=` fails with "invalid or unsupported Perl
+  syntax". Keep the regex of a parameter to character classes, quantifiers and alternation.

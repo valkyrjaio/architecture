@@ -38,11 +38,12 @@ first is not right for that reason.
 
 ### Exceptions
 
-`ThrowableContract` (interface) → abstract `ValkyrjaRuntimeException` /
-`ValkyrjaInvalidArgumentException` → abstract `Component*` → concrete
-`Component<Specific>Exception`. Each component also has its own contract,
-`<Component>Throwable`, which extends `ThrowableContract`. Detail:
-[`THROWABLES.md`](../../convention/THROWABLES.md).
+The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. The framework
+bases are abstract, and so are the two bases of each component, such as `ContainerRuntimeException` and
+`ContainerInvalidArgumentException`. Throw a concrete `Component<Specific>Exception` only, which extends one of the
+two.
+
+[`README.md`](README.md#1-throwables) has the detail.
 
 ### Method names
 
@@ -124,26 +125,11 @@ GAPS=1 composer phpunit-path-coverage-parallel
 
 ## PHP-specific notes
 
-- **`sindri` (build tool)** holds `nikic/php-parser` and all code generation.
-  `sindri` generates each cache file, and the framework must hold no cache
-  generation command. `sindri` is a dev-only dependency; the framework has zero
-  AST deps.
-- **Dynamic route regexes keep their PCRE delimiters — never "fix" them away.**
-  `Regex::START` / `Regex::END` are `/^` and `$/`, so a cached route regex reads
-  `/^\/users\/(?<id>[0-9]+)$/`. That framing is **required**: `Matcher` calls
-  `preg_match($regex, $path)`, and PCRE takes a delimited pattern — hand it a
-  bare `^…$` and it errors ("Delimiter must not be alphanumeric, backslash, or
-  NUL") rather than simply failing to match.
-  [`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits a port
-  whose engine takes no delimiters to store the bare pattern. PHP differs from
-  such a port by necessity, not by neglect. Working across
-  ports, do not strip PHP's delimiters to match the others, and do not carry
-  PHP's delimiters into a port that cannot use them.
-- **`PsrLogger` does not replace the file adapter.** `Psr\Log\LoggerInterface` writes
-  nothing itself. `PsrLogger` writes a file only because the service provider gives it a
-  Monolog logger with a `StreamHandler`, and Monolog is an optional package. The file
-  adapter must work without a package.
-  [`LOG.md`](../../component/log/LOG.md) defines that adapter.
+- **`sindri`** holds `nikic/php-parser` and all code generation, and it is a dev-only dependency. The framework must hold no
+  cache generation command ([detail](README.md#5-file-generation--sindri)).
+- **Never remove the PCRE delimiters of a route regex.** `preg_match` fails without them
+  ([detail](README.md#9-route-regexes)).
+- **`PsrLogger` does not replace the file adapter**, which must work without a package ([detail](README.md#10-log)).
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`PORT_PARITY.md`](../../convention/PORT_PARITY.md).
