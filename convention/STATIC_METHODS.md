@@ -1,46 +1,37 @@
-# Static Interface Methods — Cross-Language Design
+# Static Methods — Cross-Language Design
 
-## The Problem
+## The Rules
 
-PHP allows interface methods to be declared `static`, and implementations can be
-dispatched dynamically:
+**A contract declares no static method, in any port.** Java, Kotlin, TypeScript and Go
+have no interface that can require one.
+
+**No port calls a static method on a variable class, PHP included.** Where the framework
+holds a class in a variable, the application defines that class in the container, and the
+framework asks the container.
 
 ```php
-interface EntityContract {
-    public static function getTable(): string;
+// Wrong — the contract requires a static method, and the framework calls it on $class.
+interface EntityContract
+{
     public static function fromValue(mixed $value): static;
 }
 
-// called dynamically — $class is a string or ::class constant
-$table = $class::getTable();
 $entity = $class::fromValue($raw);
 ```
 
-Not every Valkyrja language lets an interface require a static method. The table covers
-that declaration, and not the call:
+```php
+// Right — the application defined $class in a service provider.
+$entity = $container->getService($class, [$raw]);
+```
 
-| Language       | Static interface methods | Notes                                                      |
-| -------------- | ------------------------ | ---------------------------------------------------------- |
-| **PHP**        | Yes                      | Permitted by the language                                  |
-| **Java**       | No                       | Static interface methods exist but cannot be overridden    |
-| **Kotlin**     | No                       | An interface cannot require a method of a companion object |
-| **TypeScript** | No                       | An interface cannot declare a static method                |
-| **Go**         | No                       | No static methods at all; interfaces are instance-only     |
-| **Python**     | Partial                  | `typing.Protocol` can express it, but runtime-only check   |
-
-Not every language can enforce or dynamically dispatch a static interface method.
-**No port calls a static method on a variable class, PHP included.** This
-document covers that call, and the static methods that a data object may declare.
-
-A call that a class makes on itself is not that call, so this document permits it. PHP
-writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
-it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
+A call that a class makes on itself is not a call on a variable class, so this document
+permits it. PHP writes it `static::`. In a static method, Python writes it `cls`, and
+TypeScript writes it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)).
 
 An instance method can make the same call on its own class.
 
-A named constructor is not that call. A named constructor returns its own type,
-and the caller names the class. `StringT::fromValue($value)` ports to every
-language, so the data object keeps it. See "What a Data Object Holds" below.
+A class keeps its own named constructors. A named constructor returns its own type, and
+the caller names the class. `StringT::fromValue($value)` ports to every language.
 
 ---
 
@@ -55,7 +46,8 @@ not the state, so it belongs to another class. Three rules place it:
 - A **factory** takes construction, such as the conversion of a raw value.
 - A **support class** takes a calculation or a rendering.
 - An **enum** is exempt. Every language gives an enum static members of its own
-  (PHP `from`, `cases`), and a method on an enum case reads that case.
+  (PHP `from`, `cases`), and a method on an enum case reads that case. A contract that
+  an enum implements declares instance methods only, and the caller calls them on a case.
 
 One static method stays on the data object: a named constructor that returns its
 own type. `Header::fromValue()` returns a `Header`, so `Header` keeps it. The
@@ -92,19 +84,17 @@ class SlugT extends Type implements SlugContract
 The return type is `static`, so a subclass gets its own type back. The body
 delegates the conversion to the `*Factory` for the type.
 
-The rule reaches every segment that puts a static method on a data object. A
-`Contract\` interface declares the method, an `Abstract\` base holds a default,
-and a `Trait\` trait mixes the method in. Each one obeys the rule.
+The rule reaches every segment that puts a static method on a data object. An
+`Abstract\` base holds a default, and a `Trait\` trait mixes the method in. Each one
+obeys the rule.
 
 Static metadata is the hard case. A method such as `getTableName` describes the
 type and carries no instance state. The Static Metadata section below records
 the replacement: a metadata registry that the developer fills in a service
 provider, keyed by class token.
 
-Warning: a call on a _variable_ class does not port, whatever the method
-returns. Java, Kotlin and Go cannot express `$type::fromValue($value)`, so no port
-uses it. The exemption above covers the declaration, not that call. Each
-category below gives the replacement for one kind of that call.
+Warning: the named constructor stays on the class and never on its contract. Each
+category below gives the replacement for one kind of call on a variable class.
 
 ---
 
@@ -196,28 +186,19 @@ keys, column mappings, and similar. They carry no instance state and are
 consulted by the framework at query-build time.
 
 The cross-language solution is an **entity metadata registry** — a map of class
-token to metadata object, registered by the developer in a service provider,
-similar to how routes are registered via `getRoutes()`.
+token to metadata object. The developer fills it in a service provider, and the
+framework reads the metadata by the class:
 
-```java
-// EntityMetadata carries all static facts about the entity
-EntityMetadata metadata = new EntityMetadata(
-    "users",       // table
-    "id",          // primary key
-    // column map, soft-delete column, timestamps, etc.
+```php
+// The developer registers the metadata of each entity.
+$container->setSingleton(
+    EntityMetadataRegistryContract::class,
+    new EntityMetadataRegistry()->withEntity(Post::class, $metadata),
 );
-
-// Registered in a service provider
-container.setSingleton(EntityMetadata.class, MyEntity.class, metadata);
-
-// Framework looks up at query time — no static dispatch
-EntityMetadata meta = container.getSingleton(EntityMetadata.class, MyEntity.class);
-String table = meta.getTable();
 ```
 
-This is the same pattern used for routes: the developer provides a list of data
-objects; the framework stores and queries them by key. Nothing is inferred by
-convention.
+The [Orm README](../component/orm/README.md) shows the whole provider. Nothing is
+inferred by convention.
 
 ### 3. A Behavior
 
@@ -251,8 +232,7 @@ cleanly across every language, and they push metadata discovery into the
 framework's reflection layer — the same magic the registry approach avoids.
 
 The registry approach is consistent across every port: the developer writes a
-service provider, calls `setSingleton`, done. No reflection, no annotation
-scanning, no per-language metadata API.
+service provider. No reflection, no annotation scanning, no per-language metadata API.
 
 Annotations and decorators remain available for ergonomic sugar in language-
 specific implementations, but the canonical registration path is always the
@@ -269,8 +249,8 @@ registry.
 | `$class::getX()` generally  | Registry lookup via container, keyed by class token         |
 | `$class::doX()`, a behavior | An instance from the container, called through its contract |
 
-The rule: **no port calls a static method on a variable class, and every port uses an
-explicit registration**. The developer declares how the framework
+The rule: **no contract declares a static method, no port calls one on a variable class,
+and every port uses an explicit registration**. The developer declares how the framework
 finds or creates the value; the framework never guesses.
 
 Each row holds `$class`, not a class name. `StringT::fromValue($value)` names the
