@@ -68,8 +68,8 @@ first resolution. Neither form uses reflection.
 
 - **A `with` method returns the type of its contract.** Java has no type for "the class of this object". A more specific
   contract declares the method again with its own type, because Java permits an override to return a subtype.
-- **The stream of an HTTP message has the two byte methods.** A `String` holds valid characters only, so the contract adds them
-  ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+- **The stream of an HTTP message has the two byte methods.** A `String` holds valid characters only, so the
+  contract adds them ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
 
   ```java
   byte[] getBytes();

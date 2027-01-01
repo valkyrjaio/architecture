@@ -63,8 +63,8 @@ provider has a name that is unique in the framework.
   withPath(path: string): this;
   ```
 
-- **The stream of an HTTP message has the two byte methods.** A `string` holds valid characters only, so the contract adds them
-  ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+- **The stream of an HTTP message has the two byte methods.** A `string` holds valid characters only, so the
+  contract adds them ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
 
   ```typescript
   getBytes(): Uint8Array;
