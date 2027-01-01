@@ -124,6 +124,7 @@ Go's toolchain is the simplest of all five languages. golangci-lint is the de fa
 Prometheus, and Terraform. It covers these roles in a single tool:
 
 - **Static analysis:** `staticcheck` (150+ checks), `go vet` (compiler-level), `errcheck` (unchecked errors)
+- **Limits on a method:** `funlen` (length) and `cyclop` (complexity)
 - **Security:** `gosec` (OWASP patterns, injection risks, hardcoded credentials)
 - **Dead code:** `unused` linter
 - **Formatting:** the `gofmt` and `goimports` formatters
