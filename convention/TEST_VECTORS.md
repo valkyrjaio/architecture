@@ -199,9 +199,10 @@ Three shapes extend the basic case:
 - **`"compare": "subset"` compares only the fields that a case lists.** The key
   sits at the top level of the file, beside `returns`, and it applies to every
   case in the file. Use it
-  only when the full projection holds a value that the language sets, such as the
-  path of a source file. A value that no document defines gets a definition first.
-  Warning: a full projection copied from one port puts that port's behavior into the
+  when a case is about some of the fields, or when the full projection holds a value
+  that no case can fix. The language, the runtime, the clock or a random source sets
+  such a value, and the path of a source file is one. Never leave out a value only
+  because no document defines it. That value gets a definition first. Warning: a full projection copied from one port puts that port's behavior into the
   vector.
 - **A stateful object takes a sequence.** `input.steps` lists the calls on one
   object, in order. `expect` holds one result for each step, and a call with no
