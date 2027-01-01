@@ -223,11 +223,10 @@ result is identical everywhere: a caller, a command name, positional arguments, 
 | PHP        | `$argv`               | `[script, ...args]`           | index 0 (the script path)  | index 1      |
 | Java       | `main(String[] args)` | `[...args]`                   | app name (not in vector)   | index 0      |
 | TypeScript | `process.argv`        | `[execPath, script, ...args]` | index 0 (after slicing)    | index 1      |
-| Go         | `os.Args`             | `[program, ...args]`          | _CLI input not yet ported_ | —            |
-| Python     | `sys.argv`            | `[script, ...args]`           | _CLI input not yet ported_ | —            |
+| Go         | `os.Args`             | `[program, ...args]`          | index 0 (the program path) | index 1      |
+| Python     | `sys.argv`            | `[script, ...args]`           | index 0 (the script path)  | index 1      |
 
-Go and Python already lead their vector with a path, so when their CLI input lands they follow the
-PHP row — caller at index 0, command name at index 1 — with no normalization needed.
+Go and Python lead their vector with a path, as PHP does, so they need no normalization.
 
 Rules that follow from this:
 
