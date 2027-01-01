@@ -173,6 +173,13 @@ is how a generated data class replaces the provider walk
 ([`DATA_CACHE.md`](../../convention/DATA_CACHE.md)), and how a child container
 receives its parent's registrations.
 
+**An import adds to what the container holds.** For an id that both hold, the import
+replaces the registration of the same kind. A registration of another kind stays. The
+container then holds both, and `get` tries the kinds in its usual order.
+
+The data holds no built object. So an object that the container built, or that
+`setSingleton` gave it, stays, and the container goes on returning it.
+
 ---
 
 ## Canonical operations
