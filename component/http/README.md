@@ -92,6 +92,10 @@ Warning: a caller that calls the steps itself **passes the response that `send`
 returns** to `terminate`. `SendingResponse` can replace the response that `handle`
 returned. Call `run` everywhere else.
 
+When `send` throws, such a caller has only the response that `handle` returned. It adds the
+[collected cookies](#set-a-cookie-without-the-response) to that response before it calls
+`terminate`. Otherwise the response cache can store the page of one visitor.
+
 ## Declaring routes
 
 A route states its path, the methods it answers, its name, and its handler. An

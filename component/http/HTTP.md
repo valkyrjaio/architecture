@@ -305,10 +305,11 @@ that an application overrides:
   header. An application that stores one adds the header to the key.
 
 **The write half never stores a response when the runtime sends a cookie that the response
-does not hold.** One example is the cookie of a session that the runtime owns. The check is
-not part of `isCacheableResponse`, because the read half calls that method too and would
-delete a good entry. This rule applies only in a port whose runtime can send a cookie
-without the response.
+does not hold.** One example is the cookie of a session that the runtime owns. The write
+half reads the headers that the runtime has sent or is about to send, through the function
+that the runtime has for it. The check is not part of `isCacheableResponse`, because the
+read half calls that method too and would delete a good entry. This rule applies only in a
+port whose runtime can send a cookie without the response.
 
 **The write half stores only the response to a request that the read half passed
 on.** When the read half does not serve a cacheable request, it adds the key to
