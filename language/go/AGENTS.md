@@ -74,7 +74,7 @@ throughout (not `*Exception`, which is foreign to Go).
   enforce this rule.
 - **Never use a base as the target of `errors.As`.** The function does not match an
   embedded struct. Test for the root, for a component contract, or for the concrete error.
-- **Return errors; do not `panic` for normal control flow.** A service factory, a
+- **Return an error.** Do not `panic` for normal control flow. A service factory, a
   publisher and a handler each return an `error` as the last value.
 
 [`README.md`](README.md#1-throwables--errors) holds the form of each type. Detail:
@@ -122,7 +122,7 @@ Go nuances:
 
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
   walk the provider tree and generate the cache data struct of each major component. The command
-  is `go tool sindri generate`, and an application triggers it via `go generate`. Dev-only; the framework has zero AST deps.
+  is `go tool sindri generate`, and an application triggers the command via `go generate`. Dev-only; the framework has zero AST deps.
 - **CI:** an analyzer on `go/analysis` checks the architecture. `golangci-lint` covers
   static analysis, limits on a method, security, dead code and formatting. It bundles
   staticcheck, `go vet`, errcheck, gosec (security), revive, unused (dead code),
@@ -146,15 +146,17 @@ from the root `Makefile`:
 - **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
   passes at any value.
 - **Never edit `.golangci.yml` by hand.** `valkyrjalint` writes the file from the package
-  `ci-golangcilint-go`. Change the rule in that package, then run `make config-write`.
+  `ci-golangcilint-go`. Change the rule in that package and release the package. Upgrade the
+  pin with `go get tool`, then run `make config-write`.
 - **Run `make header-fix` to write the license header.** The target takes the name of the
   package from `.github/ci/copyright-header/config`.
 
 ### Pinned tool modules: upgrade with `go get tool`, never `go get -u tool`
 
-golangci-lint and `valkyrjalint` are pinned in an isolated tool module (`.github/ci/lint/go.mod`, the
-analog of PHP's per-tool `.github/ci/<tool>/composer.json`) and run via
-`go tool -modfile=…`, so their dependency graph never mixes with the framework's.
+An isolated tool module, `.github/ci/lint/go.mod`, pins golangci-lint and
+`valkyrjalint`. It is the analog of PHP's per-tool `.github/ci/<tool>/composer.json`. Run
+both via `go tool -modfile=…`, so that their dependency graph never mixes with the
+framework's.
 That module is upgraded with **`go get tool`** — the `tool` meta-pattern with no
 `-u`.
 

@@ -57,9 +57,9 @@ methods only. Without the mark, the contract matches every throwable of the fram
 
 ### The bases
 
-The framework bases are `ValkyrjaRuntimeError` and `ValkyrjaInvalidArgumentError`. Both
-are maintained for cross-port parity. Each component always has a base of each kind,
-which embeds the framework base:
+The framework bases are `ValkyrjaRuntimeError` and `ValkyrjaInvalidArgumentError`. Every
+port has both, for parity. Each component always has a base of each kind, which embeds
+the framework base:
 
 ```go
 // The unexported struct holds the message, the cause and the trace.
@@ -83,7 +83,8 @@ type ContainerInvalidReferenceError struct {
 
 Embedding promotes the methods of the base. Every error therefore satisfies the root, and
 the two framework bases do too. Every error that embeds a component base satisfies the
-contract of that component.
+contract of that component. An error that embeds a framework base directly declares the
+mark itself.
 
 **Return only a concrete error.** Go has no abstract type, and another package can write
 `ContainerRuntimeError{}`. The compiler does not enforce the rule, so review does.
@@ -356,8 +357,8 @@ modifying the route, per
 ### Usage
 
 A handler in a provider list is a method of the provider, and the list holds a reference
-to that method. The build tool writes the reference into the generated file. The tool
-cannot write a function literal there:
+to that method. The build tool writes the reference into the generated file, on a new
+provider value. The tool cannot write a function literal there:
 
 ```go
 // HTTP: the route is the second parameter.
@@ -443,7 +444,7 @@ listeners are always registered explicitly via `GetRoutes()` and
 
 The build tool reads the literal lists that `GetRoutes()` and `GetListeners()` return
 from the AST. Each handler in a list is a reference to a named method. The tool writes
-that reference into the generated file.
+that reference into the generated file, on a new provider value.
 
 ---
 
@@ -491,11 +492,14 @@ go build compiles with generated files
 ## 7. Concurrency
 
 - Goroutines serve requests concurrently in one process. A Go server is a
-  persistent runtime, so Go needs no separate worker mode
+  persistent runtime. The server runs on `WorkerApp`, and goroutines take the place of
+  worker processes
 - Each request gets a child container, because every goroutine shares the parent. A
   service that one request registers must not reach the next request
-- The process builds the route collection once, at its first resolution. The collection
-  stays in memory for the life of the process
-- Cache data files are supported for CGI/lambda cold start optimization
+- The entry resolves the route collection in the parent container before the entry accepts
+  requests. A singleton that a child resolves first stays in that child, so each request
+  would build the collection again. The collection stays in memory for the life of the
+  process
+- A cache data file shortens the cold start of a CGI or Lambda application
 - Go binary startup is near-instant — cache less critical here than other
   languages

@@ -4,10 +4,10 @@
 
 Go provider contracts differ from PHP/Java in several important ways:
 
-- No annotations — build tool reads the literal that each provider method returns from AST in all cases
+- No annotations. The build tool reads from AST the literal that each provider method returns
 - No `::class` / `.class` — string constants used for all class references
 - Publisher methods can be struct methods OR package-level functions — build tool handles both
-- No abstract classes — interfaces enforce the contract, and struct embedding shares an implementation
+- No abstract classes. Interfaces enforce the contract, and struct embedding shares an implementation
 - All methods return simple slice/map literals — no conditional logic
 - `GetControllerClasses()` and `GetListenerClasses()` are **absent** — Go has no annotations, so annotated class
   scanning is not possible. Including these methods would imply capability that does not exist.
@@ -159,8 +159,11 @@ func (p *UserComponentProvider) GetHttpProviders(
 ## ServiceProviderContract
 
 Container bindings provider. `Publishers()` returns a map of binding key string to publisher function reference. The
-build tool reads the map from AST, and writes each reference into the generated file in the same shape. The build tool does
-not read the body of a publisher. Publisher functions can be struct methods OR package-level functions — both are valid.
+build tool reads the map from AST, and does not read the body of a publisher. A publisher is a method of the provider, or a
+package-level function.
+
+The generated file has no receiver `p`. The build tool therefore writes a method reference on a new provider value, such as
+`(&provider.UserServiceProvider{}).PublishUserRepository`. The tool qualifies a package-level function with its package.
 
 ```go
 // package: github.com/valkyrjaio/valkyrja-go/vN/container/provider/contract
@@ -403,16 +406,19 @@ method, so a method of the provider takes its place. This is the same pattern us
 Only a publisher can also be a package-level function.
 
 **Why:** Sindri writes a reference to the handler into the generated file, and cannot write a function body there. The
-method is in the file of the provider, so Sindri finds the method with no search in another file. The tool needs no
-conflict detection and no registry. Another package can name an exported method only, so an unexported handler cannot
+reference names the provider type, so Sindri searches no other type for the method. The tool needs no conflict detection
+and no registry. Another package can name an exported identifier only. An unexported handler or publisher therefore cannot
 appear in a generated file of another package.
+
+Declare each handler in the file of its provider. Go permits a method in another file of the package, so review enforces
+this rule.
 
 ```
 ✅ Exported method reference on the same provider struct
 ✅ Package-level function — publishers only
 
 ❌ Inline closures or lambdas in route/listener definitions
-❌ Unexported handler methods
+❌ Unexported handlers and publishers
 ❌ Handler methods on a different struct
 ```
 
