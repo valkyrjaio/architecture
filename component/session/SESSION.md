@@ -207,8 +207,8 @@ cost paid on every request.
 
 A sign-in must call `setGeneratedId` by itself, before it stores the user in the session.
 The purpose is that a token captured before the sign-in is of no use after it. An
-application calls `setGeneratedId` at any other change of the trust level. `setId` has another use: it
-opens the stored session of a visitor.
+application calls `setGeneratedId` at any other change of the trust level. `setId` has
+another use: it opens the stored session of a visitor.
 
 ### Destroy on sign-out
 
