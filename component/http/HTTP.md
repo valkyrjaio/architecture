@@ -341,6 +341,14 @@ order matters.
 value.** A JSON body is a tree, so parsed JSON keeps the nesting, and its `get`
 returns a nested collection for an object or an array.
 
+A JSON request throws `HttpRequestInvalidJsonBodyException` for a body that it cannot
+parse into a collection. An empty body gives an empty collection.
+
+| Body                                              | Message                                       |
+| ------------------------------------------------- | --------------------------------------------- |
+| a text that is not valid JSON                     | `The body is not valid JSON`                  |
+| valid JSON that is not an object and not an array | `The JSON body must be an object or an array` |
+
 Each method answers for both kinds:
 
 | Method                    | A name with a list                                     | A name with one value                                         |
