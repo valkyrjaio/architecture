@@ -106,7 +106,8 @@ exported method starts with a capital: `IsValidPath`, `GetParsedPath`, `WithPath
 - **The in-place form takes a pointer**, so it can change a value of any type: `ParsePath(path *string) error`.
 - **A `With` method returns the type of its contract.** Go has no type for "the type of this value", and a method of an
   embedded struct does not know the struct that embeds it. A more specific contract cannot declare the method again with
-  its own type, because Go rejects the duplicate method. A caller asserts the type instead.
+  its own type, because Go rejects the duplicate method. So a struct that embeds another struct declares each `With`
+  method itself, and returns its own type as the contract. A caller then asserts the more specific contract.
 
 ---
 

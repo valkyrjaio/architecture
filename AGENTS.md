@@ -396,8 +396,8 @@ own value changes. `validate` reports a failure, `isValid` returns a boolean, `p
 changes the argument, `getParsed` returns a copy, `set` modifies the host, and `with`
 returns a clone.
 
-Two per-language caveats matter most. A language without pass-by-reference cannot honor
-the in-place convention for an immutable type. **Go reports a failure with a returned
+Two per-language caveats matter most. Most languages cannot honor the in-place
+convention for an immutable type. **Go reports a failure with a returned
 `error`, not a throw**, so a Go signature carries an extra return value.
 
 The prefixes, and how the languages differ: [`METHOD_NAMING.md`](convention/METHOD_NAMING.md).

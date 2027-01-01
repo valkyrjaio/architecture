@@ -128,13 +128,13 @@ Go has no exceptions, so a Go method that can fail returns an `error`, and its s
 does not match the other ports. The prefix and its meaning do not change
 ([`language/go/AGENTS.md`](../language/go/AGENTS.md#method-names)).
 
-| Prefix                                   | Every other port              | Go                               |
-| ---------------------------------------- | ----------------------------- | -------------------------------- |
-| `validate{Something}`                    | returns nothing, and throws   | returns an `error`               |
-| `invalidate{Something}`                  | returns nothing, and throws   | returns an `error`               |
-| `isValid{Something}`                     | returns a boolean             | returns a boolean                |
-| `getParsed{Something}`, when it can fail | returns the value, and throws | returns the value and an `error` |
-| `parse{Something}`, when it can fail     | returns nothing, and throws   | returns an `error`               |
+| Prefix                                   | Every other port             | Go                               |
+| ---------------------------------------- | ---------------------------- | -------------------------------- |
+| `validate{Something}`                    | returns nothing, or throws   | returns an `error`               |
+| `invalidate{Something}`                  | returns nothing, or throws   | returns an `error`               |
+| `isValid{Something}`                     | returns a boolean            | returns a boolean                |
+| `getParsed{Something}`, when it can fail | returns the value, or throws | returns the value and an `error` |
+| `parse{Something}`, when it can fail     | returns nothing, or throws   | returns an `error`               |
 
 ---
 
@@ -232,6 +232,6 @@ that takes an object.** An array defaults to empty, a string to empty, a boolean
 to false, and a number to zero.
 
 **Neither rule is adopted**, because neither has been decided. The reasoning is
-explicitly cross-language, because the rule exists to give parity between the ports, so the
+explicitly cross-language, because both rules exist to give parity between the ports, so the
 decision belongs here rather than in one port. Do not rely on it until it is
 decided, and do not apply it to new code in the meantime.
