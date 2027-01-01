@@ -209,6 +209,10 @@ moves each file. The call takes longer for a directory that holds more files. It
 copies every file before it removes the first original, so a failure loses no file.
 A failure can leave some of the copies.
 
+A `rename` keeps the visibility of each file that moves. A `rename` of a directory also
+keeps the visibility of the directory and of each directory under it, except in a store
+that holds no visibility for a directory, such as S3.
+
 A `rename` or a `copy` of a file replaces a file at the new path. Every other new path
 that holds something makes the call return false, and nothing changes:
 
@@ -325,6 +329,23 @@ if (filesystem.visibility("invoices/4821.pdf") == Visibility.PUBLIC) {
 ```
 
 ### A directory has a visibility of its own
+
+A directory that the component creates is private: one that `createDir` makes, and each
+missing directory of a new path. This rule does not cover a store that holds no
+visibility for a directory, such as S3, or the null adapter.
+
+Warning: on a local disk, another program cannot read a public file in a private
+directory. Where another program, such as a web server, must read the file, make each
+directory of the path public. A new directory in a public directory is private too:
+
+```text
+filesystem.createDir("avatars/2026")
+filesystem.setVisibilityPublic("avatars")
+filesystem.setVisibilityPublic("avatars/2026")
+```
+
+No call changes the visibility of the root. So where another program must read a file on a
+local disk, create the root yourself, with permissions that let that program open the root.
 
 A visibility change of a directory changes the directory itself, and never the
 files under it. Set the visibility of each file that must change. A visibility change of
