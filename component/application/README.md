@@ -22,9 +22,8 @@ builds on them.
 | gRPC     | [Grpc Application](../grpc/application/README.md)   |
 | Queue    | [Queue Application](../queue/application/README.md) |
 
-The framework requires two classes of the application. It requires one config
-class, and one component provider that the config names. The framework
-assembles everything else from those two.
+The framework requires one config class of the application, and one component
+provider that the config names. The framework assembles everything else from them.
 
 There is **no configuration file format**. No YAML, no JSON, no INI. The config
 is a class, so the language checks it and the build tool reads it without
@@ -251,7 +250,7 @@ Each step of the boot is an operation on the entry point. So an application
 subclasses its protocol's entry, replaces the step it needs, and points the
 runtime at its own class.
 
-An application replaces two steps most often. `defaultExceptionHandler` is the
+An application replaces these steps most often. `defaultExceptionHandler` is the
 handler `start` installs at step 1, before the container holds anything.
 `bootstrapThrowableHandler` is the handler the entry installs afterward, from
 the config.
@@ -297,9 +296,9 @@ in order itself.
 9. Runs each callback the config names.
 10. Loads the container data.
 
-One class in each protocol supplies three steps: step 6, the protocol binding in
-step 7, and step 8. That class is `Entry/Abstract/App` in Http, Grpc and Queue, and
-`Entry/App` in Cli. The shared boot does every other step.
+One class in each protocol supplies step 6, step 8, and the protocol binding in
+step 7. That class is `Entry/Abstract/App` in Http, Grpc and Queue, and `Entry/App`
+in Cli. The shared boot does every other step.
 
 Steps 5 through 10 are one operation of their own, `app`. It takes the config
 and returns the booted application. `start` runs steps 1 through 4 and then
