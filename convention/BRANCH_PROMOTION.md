@@ -24,7 +24,7 @@ Warning: never set `allow_diverged` while `master` holds new work. New work land
 on `master` directly, and the input rewrites those commits.
 
 Promotion is therefore automatic. A person acts only when a change must stay on
-its branch, or when a pick conflicts.
+its branch, when a pick conflicts, or when a pick fails its CI.
 
 ---
 
@@ -40,19 +40,39 @@ Each repository's `cherry-pick-commits.yml` runs when a pull request into a
    branches.
 3. Cherry-picks the squash merge commit onto each destination with
    `git cherry-pick -x`.
-4. Pushes each clean pick straight to its destination. A destination that holds
-   the change already takes no pick.
-5. Opens a pull request for each pick that conflicts (§5).
+4. Tests each clean pick, and pushes the tested commit to its destination. A
+   destination that holds the change already takes no pick.
+5. Opens a pull request for each pick that conflicts or fails its CI (§5).
 6. Comments on the merged pull request with the result for each destination.
 
 Each destination receives the same merge commit, so a conflict on one branch
-does not stop the picks to the others. A push that the destination refuses,
-because another merge moved it first, picks again onto the new tip, up to
-three times.
+does not stop the picks to the others.
+
+**The test.** A change that passes on a lower branch can break a higher one
+without a conflict. The run therefore pushes each clean pick to
+`cherry-pick-test/<number>-to-<destination>`, and it waits for the CI of that
+commit in the same job. The push to the destination never uses force, so the
+destination takes only the commit that CI tested. When another merge moved the
+destination first, the run picks again onto the new tip and tests the new pick.
+All the picks of one run share 45 minutes. The run deletes the test branch when
+it is done.
+
+The `ci.yml` of a repository starts the test, so its push branches name the test
+branches:
+
+```yaml
+on:
+  push:
+    branches: ["master", "*.x", "cherry-pick-test/**"]
+```
+
+A repository with no CI job for a push has nothing to test, and it does not need
+the line. A pick lands without a test when the line is missing, and the result
+comment says so.
 
 The run pushes with the app token, not `GITHUB_TOKEN`. A push made with
-`GITHUB_TOKEN` starts no other workflow, so CI would not run on the
-destination. With the app token, CI runs on each destination after the push.
+`GITHUB_TOKEN` starts no other workflow, so CI would run neither on the test
+branch nor on the destination.
 
 ---
 
@@ -118,7 +138,7 @@ the trailer is what ties the copies together.
 
 ---
 
-## 5. Conflicts
+## 5. Picks that need a person
 
 A pick that conflicts opens a pull request against the destination:
 
@@ -132,8 +152,13 @@ A pick that conflicts opens a pull request against the destination:
 - The pull request carries the `cherry-pick-conflict` label, and the run
   assigns it to the origin author.
 
-Resolve the markers on that branch, then merge the pull request. To drop the
-change from that destination, close the pull request and delete the branch.
+A clean pick opens the same pull request when its CI fails, or when its CI does
+not finish in time. The commit then holds the clean pick, and the comment names
+the jobs that failed or says that the time ran out.
+
+Resolve the markers or fix the checks on that branch, then merge the pull
+request. To drop the change from that destination, close the pull request and
+delete the branch.
 
 Every repository enforces squash-only merges, so the squash writes a new commit
 whose author is the app. The squash copies the description into the commit
@@ -153,8 +178,8 @@ Co-authored-by: octocat <583231+octocat@users.noreply.github.com>
 
 ## 6. The ledger
 
-The `-x` trailer is the ledger. A clean pick carries the trailer, and a conflict
-pull request carries it in the description (§5), so the destination branch's
+The `-x` trailer is the ledger. A clean pick carries the trailer, and a pull
+request for a pick carries it in the description (§5), so the destination branch's
 history records every promotion:
 
 ```bash
@@ -174,8 +199,9 @@ destination.
 squash-only merges, so the merge button replaces the author, the subject, and
 the body that §4 preserves with the pull request's own. Landing the pull request
 outside the merge button, by moving the ref, needs the same app bypass that the
-direct push uses, and adds a pull request, a check gate, and a sweep on top of
-it. A pull request opens only when a pick conflicts.
+direct push uses, and adds a pull request and a sweep on top of it. A push to a
+test branch runs the same CI without a pull request. A pull request opens only
+when a pick needs a person (§5).
 
 **A scheduled sweep.** Rejected. A merge trigger promotes each change when it
 lands, so the higher branches never wait for a schedule, and the run has the
@@ -198,7 +224,8 @@ travels with the commit it records and cannot drift (§6).
 ## 8. Manual picks
 
 A manual dispatch of `cherry-pick-commits.yml` picks one hash to one
-destination. The run copies the destination to `<destination>-backup` first. A
-conflict fails the run, and the destination does not change. Use it for a
-change that a middle branch must not receive, or for a pick that the merge
-trigger skipped.
+destination. The run tests the pick in the same way (§2), and it copies the
+destination to `<destination>-backup` just before the pick lands. A conflict
+fails the run, and the destination does not change. A pick that fails its CI
+opens a pull request (§5). Use a manual pick for a change that a middle branch
+must not receive, or for a pick that the merge trigger skipped.
