@@ -312,7 +312,8 @@ no name to register. `@handler` takes a lambda, because Python evaluates a decor
 ([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
 
 `@route` also takes one argument for each other field of the route, and an optional `handler`, which is a lambda too. An
-application names the handler on `@route` or on `@handler` ([`ATTRIBUTES.md`](../../convention/ATTRIBUTES.md)).
+application names the handler on `@route` or on `@handler` ([`ATTRIBUTES.md`](../../convention/ATTRIBUTES.md)), and
+`@handler` wins when a method has both.
 
 The **route is a parameter** of the handler, and it is also set on the container before the
 handler runs, so it is reachable both ways. `ServerRequestContract` is
@@ -558,7 +559,7 @@ def scan_controller_for_routes(controller_class: type) -> list[dict]:
     # vars() keeps the order of the source, and inspect.getmembers() sorts by name
     for method in filter(inspect.isfunction, vars(controller_class).values()):
         for declared in getattr(method, '_valkyrja_routes', []):
-            handler_ref = declared['handler'] or getattr(method, '_valkyrja_handler', None)
+            handler_ref = getattr(method, '_valkyrja_handler', None) or declared['handler']
 
             routes.append({
                 **declared,
@@ -571,7 +572,9 @@ def scan_controller_for_routes(controller_class: type) -> list[dict]:
 ```
 
 The cached run reads the routes in the order of the source, so the uncached run must read them in the same order.
-`vars()` leaves out an inherited method, and the build tool reads the source of the class itself.
+`vars()` leaves out an inherited method, and the build tool reads the source of the class itself. A controller method is an
+instance method, because `vars()` holds a static method as a `staticmethod` object. The example leaves out the failure of a
+route that names no handler.
 
 ### `@parameter` does not repeat on a method
 
