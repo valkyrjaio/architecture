@@ -158,14 +158,19 @@ occurrence, only a shape, so two reports with one code are the same bug. It is
 not a secret, so the component hashes for a short stable value rather than for
 secrecy.
 
-The code is a hash of the throwable's type and its trace, rendered as lowercase
-hex. The hash is **MD5**, so every port produces a code of 32 characters and one
-alphabet.
+The code is a hash of the throwable's type, the place of the throw, and the
+frames of the trace, rendered as lowercase hex. The hash is **MD5**, so every port
+produces a code of 32 characters and one alphabet.
 
 **The message is never part of the hash.** Some languages print the message in
 the trace. A port in such a language hashes the frames of the trace only. It
 finds the frames by their position, and never by a search for the message,
 because a message can hold a line break or the text of a frame.
+
+**The arguments of a call are never part of the hash.** They differ per
+occurrence, as a message does, so one failure would get many codes. A port in a
+language that prints the arguments in the trace builds the text of each frame
+without them.
 
 **A code is comparable within a port, not across ports.** A trace renders as the
 language prints it, so the same logical failure hashes differently in two ports.
