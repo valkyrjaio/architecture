@@ -67,9 +67,9 @@ list, a test data provider, and an `@var` or `@param` annotation.
 A configuration format is the one exception, because NEON, YAML and JSON have no
 `::class`. Warning: a class name in a config file drifts from the code without a
 failure. Keep the authoritative list in PHP with `::class`, and assert that the
-config matches it. `valkyrja/ci-phpstan` must do this. `Rules::getRules()` holds
-each rule as `::class`, `rules.neon` registers the same rules for PHPStan, and a
-test fails when the two disagree.
+config matches it. `valkyrja/ci-phpstan` must do this: `Rules::getRules()` must
+hold each rule as `::class`, `rules.neon` must register the same rules for
+PHPStan, and a test must fail when the two disagree.
 
 ### Exceptions
 

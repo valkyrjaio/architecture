@@ -513,6 +513,8 @@ A handler is a static method, and its place depends on how the route or the list
 file, with the imports of that file. So Sindri needs no cross-file import aggregation, no conflict detection, and no
 registry. Two handlers that import different classes under one short name never meet in the generated class.
 
+A provider list keeps the handler on the same class, so one file holds the route, its handler and the imports of both.
+
 ```
 ✅ In a provider list, a callable on the same class: [self::class, 'methodName']
 ✅ On an annotated method, a callable on any class: [UserHttpRouteProvider::class, 'showUser']
