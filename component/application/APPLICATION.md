@@ -196,8 +196,9 @@ default one, because a silent merge makes the registered set unpredictable.
 Each protocol gets its own application config contract, in the protocol's
 `Application` subcomponent. It extends `ConfigContract`, and it holds the
 middleware scheduled at each of the protocol's stages. Each stage gets one
-property, named for the stage. So an application configures the protocol it
-runs and constructs nothing for the others.
+property, named for the stage. It also holds a setting that the entry point reads
+before a container of the request exists, such as the limit of a request body. So an
+application configures the protocol it runs and constructs nothing for the others.
 
 The property name follows the stage name, which makes the pipeline in
 [`LIFECYCLE.md`](../../convention/LIFECYCLE.md) readable directly from the config. A

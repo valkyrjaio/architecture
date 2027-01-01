@@ -168,10 +168,10 @@ ecosystem has.
 
 ## The limit of a request body
 
-The entry point reads a request body into memory, and it reads no more than
-`requestBodyLimit`. It answers 413 to a larger body, with a `Content-Length` or
-without one, and it closes the connection. The limit counts the whole body, so the limit
-for an upload holds the file and the other fields of the form.
+The entry point reads a request body into memory, and it keeps no more than
+`requestBodyLimit`. It answers 413 to a larger body, with a `Content-Length` or without
+one. The limit counts the whole body, so the limit for an upload holds the file and the
+other fields of the form.
 
 Set the limit in your config:
 
@@ -187,17 +187,12 @@ class Config extends HttpConfig {
 }
 ```
 
-Warning: each request in progress can use that much memory. Send a very large file to a
-file store, or put the upload in front of the framework, rather than raise the limit for
-every route.
+Warning: each request in progress can use at least that much memory. Send a very large
+file to a file store rather than raise the limit for every route.
 
-The entry point also answers 400 to a `multipart/form-data` body that it cannot parse.
-It sends no answer where the client breaks off. No middleware runs in these cases, and
+The entry point also answers 400 to a `multipart/form-data` body that it cannot parse,
+and it sends no answer where the client breaks off. No middleware runs in these cases, and
 none runs for a 413, because no request exists.
-
-A runtime that reads the body before the framework has a limit of its own, such as
-`post_max_size` in PHP. The port for that runtime has no `requestBodyLimit`, so set the
-limit in the runtime.
 
 ## Serving many requests from one process
 
