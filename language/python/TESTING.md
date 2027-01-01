@@ -33,3 +33,5 @@ call:
 
 `coverage.py` measures the coverage through `pytest-cov`, and it measures the branches too. Every
 code branch has a test. The coverage is 100%, and it never drops.
+
+The template must hold a test, because the gate fails when the suite is empty.

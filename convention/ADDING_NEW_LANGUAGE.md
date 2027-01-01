@@ -6,11 +6,10 @@ documents, to the `template` repo, to the reusable CI workflows and rulesets in
 `.github`, to the framework/build-tool repos themselves.
 
 > **How to read this.** The body (§0–§9) is written to be **language-agnostic** —
-> it describes the process and the invariants that hold for _any_ port. The
-> **Findings log** (§10) gives examples of the quirks of a language. Wherever the
-> body says "see Findings," expect that your language can have a similar quirk.
-> Write what you find for your own language in `language/<lang>/README.md`, not in
-> the log.
+> it describes the process and the invariants that hold for _any_ port.
+> [§10](#10-what-differs-between-the-ports) compares the
+> ports where a language changes a step. Write what you find for your own language
+> in `language/<lang>/`, with the reason.
 
 ---
 
@@ -62,7 +61,7 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
   shared namespace; decide the language's mechanism for that (module/package
   system, namespace declaration, etc.). Get it right from repo #1 or you will
   refactor every repo later. _(Some ecosystems have a subtle rule here — see
-  Findings.)_
+  [§10](#10-what-differs-between-the-ports).)_
 - **Contracts mechanism** (native interface vs an abstract-base equivalent). Keep
   the `*Contract` name suffix regardless.
 - **Binding keys — string constants vs class/type references.** Decided by the
@@ -72,7 +71,7 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
   the cold-start / cache design breaks.
 - **Throwable hierarchy → native roots.** Map the abstract branches onto the
   language's native exception/error roots. Keep the parity name suffix — _though
-  the suffix word itself can differ per language (see Findings)._
+  the suffix word itself can differ per language (see [§10](#10-what-differs-between-the-ports))._
 - **Structure-taxonomy segment spelling.** The taxonomy (`Contract`, `Provider`,
   `Factory`, `Constant`, `Exception`/error, `Throwable`, `Abstract`, `Enum`,
   `Type`, …) is defined in [`STRUCTURE.md`](STRUCTURE.md). Spell each segment in the
@@ -93,8 +92,8 @@ Then **decide and write down** (these become the Layer-2 docs in Phase 1):
 
 > ⚠️ **Verify any "load-bearing" language feature actually exists and is stable
 > today.** Before you lean on a feature, confirm it's real and shipped; prefer
-> designs that stay correct _without_ the optimistic feature. (See Findings for
-> the specific case.)
+> designs that stay correct _without_ the optimistic feature. ([§10](#10-what-differs-between-the-ports)
+> has an example.)
 
 ---
 
@@ -113,6 +112,8 @@ canon. Create the folder with:
 - **`TESTING.md`** — the test tree, the base cases, the fixtures, and how the port
   measures the coverage.
 - **`CI_TOOLS.md`** — the tools, the reason for each one, the settings and the gate.
+- **`RELEASING.md`** — what the release of the port adds to the shared documents. Write it only when
+  the port adds something.
 - **`AGENTS.md`** — the Layer-2 agent guide. It holds a summary, and it names the
   document to read for each task. Follow the sibling structure exactly:
   _Layout & naming_ → _Exceptions_ → _Structure taxonomy_ (a summary of
@@ -157,7 +158,7 @@ are a contract.**
 **each tool gets its own dependency manifest and committed lockfile, with any
 installed dependencies gitignored** — so tools never share dependency versions.
 Some ecosystems have no per-repo installed-deps directory (a global cache
-instead), and one tool can cover several roles from one directory — see Findings.
+instead), and one tool can cover several roles from one directory — see [§10](#10-what-differs-between-the-ports).
 
 **Choose the tool set** to cover the roles of
 [`CI_TOOLS.md`](CI_TOOLS.md#role-categories), mapping from the closest existing
@@ -175,7 +176,7 @@ port:
 
 **Every role except migration and mutation testing needs a check in the gate.**
 Where no ready tool exists, write the check in the port. Some languages cover
-several roles with one tool, collapsing multiple CI jobs into one (see Findings).
+several roles with one tool, collapsing multiple CI jobs into one (see [§10](#10-what-differs-between-the-ports)).
 
 **Placeholder source + info file.** A placeholder source namespace with an info
 class carrying `VERSION` and `VERSION_BUILD_DATE_TIME` (the release workflow
@@ -184,7 +185,7 @@ rewrites these). Use `.gitkeep` to hold otherwise-empty dirs.
 **Test skeleton.** Mirror the cross-language test taxonomy (unit / functional /
 fixtures / abstract) plus an abstract base test case — _adapted to the language's
 idiom (some ecosystems co-locate tests rather than using a parallel tree; see
-Findings)_. **If the coverage gate can't pass an empty suite, add one tiny smoke
+[§10](#10-what-differs-between-the-ports))_. **If the coverage gate can't pass an empty suite, add one tiny smoke
 test** so a freshly-cloned template is green.
 
 **Workflows** (`.github/workflows/`): `ci.yml` (calls the `_*-<lang>.yml`
@@ -235,7 +236,7 @@ language-specific pieces:
 - The info-file and version-branch workflows rewrite the version into the info
   file **and**, if the manifest carries a version field, the manifest. _(Some
   ecosystems encode the major version in the module path rather than a manifest
-  field — see Findings.)_
+  field — see [§10](#10-what-differs-between-the-ports).)_
 
 **Publishing varies wildly by ecosystem** — plan for one of:
 
@@ -250,7 +251,7 @@ language-specific pieces:
 When a publish workflow exists it has **no caller in `.github`** — it is wired as
 a second **`publish` job (`needs: release`)** in each _framework/package_ repo's
 `release-new-version.yml`, **not** in the template (templates omit it). See the
-existing framework repos for the pattern, and Findings for per-ecosystem specifics.
+existing framework repos for the pattern, and [§10](#10-what-differs-between-the-ports) for the ecosystems.
 
 **Concurrency discipline (when multiple agents work in `.github` at once).** Keep
 each language branch **additive**: add `_*-<lang>.yml` and `rulesets/<lang>/`. The
@@ -324,7 +325,7 @@ then release upstream and bump the pin.
   [`PORT_PARITY.md`](PORT_PARITY.md).
 - **Port code and tests together**, mirroring the source repo's test layout and
   mapping the framework (PHPUnit → the target's runner). Target **100% coverage**
-  (branch where the language/tooling supports it — see Findings).
+  (branch where the language/tooling supports it — see [§10](#10-what-differs-between-the-ports)).
 - The framework repo is **runtime-only, zero AST/build deps**; all code-gen lives
   in the dev-only build tool.
 - If the ecosystem publishes, the framework repo's `release-new-version.yml` gets
@@ -506,66 +507,23 @@ fixtures.
 
 ---
 
-## 10. Findings log
+## 10. What differs between the ports
 
-Concrete, language-specific wrinkles that arose per port. Treat each as a
-_possibility to check for_ in your language — the analogous issue may or may not
-apply. Write the findings of a new port in `language/<lang>/README.md`.
+Each row is a question that a new port answers, and the answers of the ports that
+are an exception. The documents of each language give the reason and the detail.
 
-### Python
-
-- **The unshipped-feature trap (§1's warning).** By default, Python has no
-  implicit lazy import, so no design relies on one. The container/cold-start
-  design uses string-constant keys, and generated values that are functions. Each
-  function holds the import of its provider. Both are correct in any Python
-  version.
-- **PEP 420 namespace package:** **no `__init__.py`** at the namespace root
-  (`src/valkyrja/`), so every repo shares the `valkyrja` namespace. Verify the
-  built wheel resolves it.
-- **Casing:** idiomatic Python is lowercase (`valkyrja/template/`), unlike the
-  PascalCase (`Template/`) of the compiled/TS ports. Don't fight the linters.
-- **Facade needs an extra tool:** `uv` matches the per-tool isolation 1:1 but has
-  no scripts block, so **poethepoet** (`[tool.poe.tasks]`) provides the root
-  facade. `uv run -q` silences the nested-venv warning.
-- **Empty-suite coverage:** pytest can't pass under `--cov-fail-under=100` with no
-  tests → add a smoke test to keep a fresh template green.
-- **Segment collisions:** `enum`/`type`/`id` shadow stdlib/builtins. Stay on
-  absolute imports; be aware.
-
-### Go
-
-- **Semantic Import Versioning (SIV) is the dominant Go-only concern.** Any
-  major ≥ 2 must live in the module path (`.../valkyrja-go/vN`), so the annual
-  `NN.0.0` scheme forces a `/vN` suffix in `go.mod` and every internal import; a
-  major bump rewrites the path, not a manifest field. (A `v26` tag on a `go.mod`
-  without the suffix is invalid.)
-- **No publish workflow.** The module proxy serves from the git tag — releasing is
-  tag-only, so there is no publish reusable, no registry credential/OIDC, and no
-  `publish` job in the framework repo's `release-new-version.yml`.
-- **One tool covers five roles.** golangci-lint bundles lint, format
-  (gofmt/goimports), static analysis (staticcheck/govet), security (gosec),
-  and dead-code (unused); `go test` does
-  tests+coverage. The architecture check is the one addition, an analyzer on
-  `go/analysis` in its own module. So `.github/ci/` holds `lint/` and
-  `architecture/`. Each of the jobs `golangci-lint`, `Architecture` and `Test` gets
-  one ruleset context.
-- **Tool pinned via a `tool` directive (Go 1.24+), not a vendored dir.**
-  golangci-lint lives in `.github/ci/lint/go.mod` + committed `go.sum`, run from the
-  repo root as `go tool -modfile=.github/ci/lint/go.mod golangci-lint`. Root facade
-  is a **`Makefile`** (`make ci|lint|fmt|test|coverage|tidy-check`). No per-repo
-  installed-deps dir to gitignore (global module cache).
-- **Idiomatic-Go naming fights the linters — disable, don't rename.** The
-  cross-language `GetX`/`SetX` accessors and `contract.FooContract` package stutter
-  trip revive's `get-return`/`exported` rules; disable those two rules in
-  `.golangci.yml` (with a comment on why) rather than break parity. Strategy:
-  enable-almost-all, disable conflicts. In golangci-lint v2, formatters (`gofmt`,
-  `gci`, …) are a separate section — listing one under `linters` errors.
-- **No `src/`, co-located tests.** Packages sit at the repo root (lowercase, like
-  Python but flatter); tests are `*_test.go` beside the source, not a parallel
-  `tests/` tree; reusable doubles are `*Fixture` in a `fixtures` package.
-- **`*Error`, not `*Exception`.** Go uses the `*Error` suffix
-  (`THROWABLES.md`).
-- **Coverage is statement-level, not branch**, and `go test -cover` passes an
-  all-covered/empty package fine (no `--cov-fail-under` equivalent) — treat untested
-  branches as manual-review gaps.
-- **Segment `type` is a Go keyword** → `type_`, mirroring Java's `abstract_`/`enum_`.
+| Question                                                        | The exception                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| How do several repositories share one namespace?                | [Python](../language/python/CONVENTIONS.md#the-namespace-package) needs an implicit namespace package, with no `__init__.py` at its root.                                                                                                        |
+| Where does the major version live?                              | [Go](../language/go/RELEASING.md) holds it in the module path, so a new major rewrites each internal import.                                                                                                                                     |
+| Does a release need a publish step?                             | [Go](../language/go/RELEASING.md) needs none, because the module proxy serves the git tag. [PHP](../language/php/README.md#key-language-decisions) needs none either, because Packagist reads the git tag.                                       |
+| Which word ends the name of a throwable?                        | Go uses `Error` ([`THROWABLES.md`](THROWABLES.md)).                                                                                                                                                                                              |
+| Does the package manager run the shortcuts of the root?         | [Python](../language/python/CI_TOOLS.md#run-a-tool) needs poethepoet, and [Go](../language/go/CI_TOOLS.md#run-a-tool) uses a `Makefile`.                                                                                                         |
+| Does each tool install its dependencies in the repository?      | [Go](../language/go/CI_TOOLS.md#run-a-tool) has a global module cache, and [Java](../language/java/CI_TOOLS.md#run-a-tool) and [Kotlin](../language/kotlin/CI_TOOLS.md#run-a-tool) use the cache of Gradle. So no dependency is there to ignore. |
+| Does one tool fill several roles?                               | [`golangci-lint`](../language/go/CI_TOOLS.md#why-these-tools) fills most of the static roles in Go, so they share one job and one check of the ruleset. Ruff in Python and ESLint in TypeScript fill several roles too.                          |
+| Does a lint rule reject a name that parity needs?               | [`revive`](../language/go/CI_TOOLS.md#why-these-tools) does in Go, and [Ruff](../language/python/CI_TOOLS.md#why-these-tools) (`N818`) does in Python. Disable the rule, and keep the name.                                                      |
+| Where do the tests live?                                        | Go holds a test beside its source ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md#2-test-organization)).                                                                                                                                      |
+| Does the coverage tool measure branches?                        | Go reports statements only ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md#2-test-organization)).                                                                                                                                             |
+| Does the coverage gate pass without a test?                     | pytest fails, so the [Python](../language/python/TESTING.md) template must hold a test. In [Go](../language/go/TESTING.md#coverage) the gate of the template passes, because it holds constants only.                                            |
+| Which segment is a reserved word?                               | `type` in [Go](../language/go/CONVENTIONS.md#structure-taxonomy), and `abstract` and `enum` in [Java](../language/java/CONVENTIONS.md#structure-taxonomy). Kotlin uses the names of Java, for parity. Each takes a trailing underscore.          |
+| Does the design need a feature that the language does not ship? | [Python](../language/python/README.md#why-not-a-lazy-import) has no implicit lazy import, so no design relies on one.                                                                                                                            |

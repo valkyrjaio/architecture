@@ -9,7 +9,8 @@ port has each one, how to run it, and how to configure it.
 ## Run a tool
 
 Gradle builds the port, with the Kotlin DSL. Each tool runs from its own `.github/ci/<tool>/` through a
-delegated task. The root `build.gradle.kts` has the exact names of the tasks.
+delegated task. The root `build.gradle.kts` has the exact names of the tasks. Gradle keeps the
+dependencies in its own cache, outside the repository, so `.gitignore` names no dependency directory.
 
 | Role                        | Tool                          | Task                              |
 | --------------------------- | ----------------------------- | --------------------------------- |

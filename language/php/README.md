@@ -21,6 +21,7 @@ component's own document before you act on a rule below.
 ## Key Language Decisions
 
 - **PHP is interpreted**, so the port has no build step, and a cache is optional.
+- **A release has no publish step.** Packagist reads the git tag.
 - **A cache made before the deployment is the primary model.** Under FPM and CGI each request boots the application again,
   and the cache shortens that boot.
 - **FrankenPHP, OpenSwoole and RoadRunner keep the application in memory.** FrankenPHP runs on a Go runtime, OpenSwoole is a

@@ -14,6 +14,7 @@ any port; build from those.
 | add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
 | change a CI tool, or read one of its errors  | [`CI_TOOLS.md`](CI_TOOLS.md)                     |
+| publish a package or a Gradle plugin         | [`RELEASING.md`](RELEASING.md)                   |
 | add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
