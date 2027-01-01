@@ -112,7 +112,7 @@ Every port shares the same architectural identity:
 
 **Language-specific notes:**
 
-- `ValkyrjaThrowable` is an unexported interface implementing `error`
+- `ThrowableContract` is an exported interface that embeds `error`
 - `ValkyrjaRuntimeError` and `ValkyrjaInvalidArgumentError` are exported structs implementing `error`
 - "Abstract" enforcement via unexported embedded fields — outside packages cannot construct component categoricals
   directly, must use provided constructors

@@ -53,7 +53,7 @@ interface CacheThrowable extends ThrowableContract { }
 
 // Its bases.
 abstract class CacheInvalidArgumentException
-    extends InvalidArgumentException implements CacheThrowable { }
+    extends ValkyrjaInvalidArgumentException implements CacheThrowable { }
 
 // One concrete failure.
 class CacheUnreachableException extends CacheRuntimeException { }

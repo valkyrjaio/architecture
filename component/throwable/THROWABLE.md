@@ -45,20 +45,24 @@ component. The entry point installs the handler. See
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                         | Is                                                       |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `Contract/ThrowableContract`                  | the root every throwable the framework raises implements |
-| `Exception/Abstract/InvalidArgumentException` | the base for a failure the caller caused                 |
-| `Exception/Abstract/RuntimeException`         | the base for a failure at run time                       |
-| `Factory/ThrowableFactory`                    | derives the trace code from a throwable                  |
-| `Handler/Contract/ThrowableHandlerContract`   | the handler contract                                     |
-| `Handler/Abstract/ThrowableHandler`           | the base a handler extends, where the port wants one     |
-| `Handler/<Integration>ThrowableHandler`       | one class per handler the port ships                     |
+| Class                                                 | Is                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| `Contract/ThrowableContract`                          | the root every throwable the framework raises implements |
+| `Exception/Abstract/ValkyrjaInvalidArgumentException` | the base for a failure the caller caused                 |
+| `Exception/Abstract/ValkyrjaRuntimeException`         | the base for a failure at run time                       |
+| `Factory/ThrowableFactory`                            | derives the trace code from a throwable                  |
+| `Handler/Contract/ThrowableHandlerContract`           | the handler contract                                     |
+| `Handler/Abstract/ThrowableHandler`                   | the base a handler extends, where the port wants one     |
+| `Handler/<Integration>ThrowableHandler`               | one class per handler the port ships                     |
 
 The root is `ThrowableContract`, not a name prefixed with the framework. A
 contract carries the `Contract` suffix in every port, and the suffix is what says
 the type is implemented rather than instantiated
 ([`CONTRACTS.md`](../../convention/CONTRACTS.md)).
+
+The two bases are `ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`.
+They carry the name of the framework, because a base without it hides the exception
+of the language that has the same name.
 
 The two bases sit under `Abstract/`, because the structure taxonomy places an
 abstract class there and a reader looks for it there
@@ -99,7 +103,8 @@ language's reader would recognize.
 on the language.** Where that type is an interface, the contract extends it and a
 catch on the contract is checked by the compiler. Where it is a class, a contract
 cannot extend it, so the contract stands alone and the abstract bases carry the
-inheritance instead.
+inheritance instead. Python is an exception: its `except` accepts only a class that
+extends `BaseException`, so the root extends `Exception`.
 
 Beneath the root sit **two abstract bases**, and the split is the one every
 language already makes:
