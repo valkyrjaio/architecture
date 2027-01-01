@@ -315,6 +315,10 @@ attribute holds the same key. No override changes this rule.
 - A `RequestReceived` middleware listed after the cache can change the host or
   the path. The two keys then differ, and the cache stores nothing.
 
+**The read half serves only an entry that `isCacheableResponse` accepts.** It deletes
+another entry, and an entry that it cannot read, and the request goes on as if the
+cache held nothing. A stricter override then counts for the stored entries too.
+
 **The cache comes after each `RequestReceived` middleware that changes or refuses a
 request.** The cache reads the request that the earlier middleware returned, and a
 replay answers at once. No later middleware of the stage runs then, and no stage of
@@ -332,9 +336,9 @@ stored it, because HTTP requires that header from a cache.
 
 **An entry is JSON, so a response that JSON cannot hold is never stored.** That is
 a response with bytes in its body or in a header that are not valid UTF-8, such as
-an image or a compressed page. The write half never replaces such a byte. The client receives the
-response unchanged, no part of an entry stays behind, and a failed write reports no
-error.
+an image or a compressed page. The write half never replaces such a byte. The client
+receives the response unchanged, no part of an entry stays behind, and a failed write
+reports no error.
 
 **`NoCacheResponseMiddleware` sets a `Cache-Control` that holds `no-store`.** It runs
 in the `SendingResponse` stage, which comes before the write half, so the cache does
