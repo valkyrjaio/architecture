@@ -21,6 +21,12 @@ Scaffold each new repository from it.
   calls those methods on the struct directly, because the cache is optional.
 - **Every file starts with the license header.**
 
+### Unique provider names
+
+Each component has a package `provider`, and Go rejects two imports of one package name in a file. So the
+generated file gives each import an alias, and the unique name of the type tells a reader which provider it is.
+[`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
+
 ### Contracts
 
 A contract is a Go `interface`. Go checks it by structure, so no type says `implements`. The name

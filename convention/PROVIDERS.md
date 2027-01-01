@@ -173,26 +173,15 @@ wider question, because a caller catches one beside throwables of other componen
 ### The Forcing Function
 
 The generated data class of each major component references providers from multiple components in a single generated
-file. Identical class names across components produce namespace
-collisions that prevent compilation. Unique names are a hard requirement, not a style preference.
+file. In most languages, two classes with the same simple name collide in one file, and the file does not compile or one
+class replaces the other. Unique names are a hard requirement, not a style preference.
 
-**PHP does not have this problem.** A PHP callable can use a fully qualified class name —
-`\Valkyrja\Http\Provider\HttpServiceProvider::publishRouter`. No import statement is required, and no collision is
-possible. Two classes named `ServiceProvider` in different namespaces coexist without conflict because the FQN
-distinguishes them. PHP uses the same unique names, because a provider has the same name in every port.
+**PHP is the exception**, because the full name of a class at each use is normal in PHP. PHP uses the same unique names,
+because a provider has the same name in every port. `language/<name>/CONVENTIONS.md` says how the collision shows in each
+language.
 
-Other languages do not support this:
-
-- **Java** — `import` statements at the top of the file; two classes with the same simple name require aliasing or FQN
-  usage throughout, which is non-idiomatic
-- **Go** — package-qualified names (`http.ServiceProvider` vs `container.ServiceProvider`) would work but Go's
-  convention is to use the unqualified name after import, which collides
-- **Python** — `from app.http.provider import ServiceProvider` and `from app.container.provider import ServiceProvider`
-  in the same generated file is a straight name collision — one overwrites the other
-- **TypeScript** — same as Python; named imports collide on the simple name
-
-Unique class names across the framework eliminate the collision entirely — no aliasing, no FQN workarounds, no
-language-specific hacks.
+Unique class names across the framework eliminate the collision. No class needs an alias or its full name at each
+use. In Go, a package still needs an alias, because each component has a package `provider`.
 
 **Cross-application and package collisions:** The naming convention solves collisions within the framework but does not
 prevent collisions between the framework and application code, or between third-party packages. If a developer's
@@ -219,7 +208,7 @@ Where `Type` is one of:
 For shared subcomponents, prepend until the name is unique across the framework:
 
 ```
-HttpRouting + HttpRoute + Provider = HttpRoutingHttpRouteProvider
+CliRouting + CliRoute + Provider = CliRoutingCliRouteProvider
 ```
 
 ### The Uniqueness Rule
@@ -227,42 +216,36 @@ HttpRouting + HttpRoute + Provider = HttpRoutingHttpRouteProvider
 > Is this name unique across the entire framework? If no, prepend the immediate parent name and ask again.
 
 ```
-ServiceProvider           — not unique (every component has one)
-HttpServiceProvider       — unique ✅
+ServiceProvider                  — not unique (every component has one)
+HttpServiceProvider              — not unique (every subcomponent of Http has one)
+HttpServerServiceProvider        — unique ✅
 
-RouteProvider             — not unique (HTTP and CLI both have routes)
-HttpRouteProvider         — unique ✅
+CliRouteProvider                 — not unique (each subcomponent can have CLI commands)
+CliRoutingCliRouteProvider       — unique ✅
 
-MiddlewareProvider        — not unique (HTTP and CLI could both have middleware)
-HttpMiddlewareProvider    — unique ✅
+MiddlewareServiceProvider        — not unique (each protocol has middleware)
+HttpMiddlewareServiceProvider    — unique ✅
 ```
 
 ### Framework Provider Names
 
 ```
-HttpComponentProvider               top-level HTTP aggregator
-HttpServiceProvider                 HTTP container bindings
-HttpRouteProvider                   HTTP route definitions
-HttpListenerProvider                HTTP-related event listeners
+ContainerComponentProvider          the Container component
+ContainerServiceProvider            its container bindings
 
-ContainerComponentProvider          top-level Container aggregator
-ContainerServiceProvider            Container bindings
-
-EventComponentProvider              top-level Event aggregator
-EventServiceProvider                Event container bindings
-EventListenerProvider               Event listeners
-
-CliComponentProvider                top-level CLI aggregator
-CliServiceProvider                  CLI container bindings
-CliRouteProvider                    CLI route definitions
+EventComponentProvider              the Event component
+EventServiceProvider                its container bindings
 ```
 
-For shared subcomponents where the subcomponent name alone is not unique, both parent and subcomponent prefix are
-required:
+A component with subcomponents has a component provider for each of them, and the names hold both parts:
 
 ```
-HttpRoutingHttpRouteProvider        HTTP routing subcomponent routes
-HttpRoutingListenerProvider         HTTP routing subcomponent listeners
+HttpServerComponentProvider         the Server subcomponent of Http
+HttpServerServiceProvider           its container bindings
+
+CliRoutingComponentProvider         the Routing subcomponent of Cli
+CliRoutingServiceProvider           its container bindings
+CliRoutingCliRouteProvider          its CLI commands
 ```
 
 A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) takes the names of both of its components:
@@ -273,11 +256,11 @@ CliHttpComponentProvider            the bridge from Cli to Http
 
 ### Application-Defined Providers
 
-Application providers follow the same rule. A developer extending the HTTP service provider prefixes with their
-application or feature name:
+Application providers follow the same rule. A developer adds the name of the
+application or of the feature as a prefix:
 
 ```
-AppHttpServiceProvider              application-level HTTP service override
+AppHttpServerServiceProvider        application-level override of the bindings of the HTTP server
 UserHttpRouteProvider               user feature HTTP routes
 OrderHttpRouteProvider              order feature HTTP routes
 UserEventListenerProvider           user feature event listeners
@@ -286,9 +269,9 @@ UserEventListenerProvider           user feature event listeners
 Never:
 
 ```
-HttpServiceProvider     — conflicts with the framework class
-ServiceProvider         — ambiguous across the entire codebase
-RouteProvider           — ambiguous (HTTP? CLI?)
+HttpServerServiceProvider  — conflicts with the framework class
+ServiceProvider            — ambiguous across the entire codebase
+RouteProvider              — ambiguous (HTTP? CLI?)
 ```
 
 ### The neutral name
@@ -355,23 +338,23 @@ If any provider method violates this contract, Sindri stops and names the provid
 
 ```
 AppConfig.getProviders()
-  → [HttpComponentProvider, AppComponentProvider]
+  → [HttpRoutingComponentProvider, AppComponentProvider]
 
-HttpComponentProvider.getComponentProviders()
-  → [ContainerComponentProvider, EventComponentProvider]
+HttpRoutingComponentProvider.getComponentProviders()
+  → [the components that its bindings need]
   — framework ensures these are registered first
 
-HttpComponentProvider.getContainerProviders()
-  → [HttpServiceProvider, HttpMiddlewareProvider]
+HttpRoutingComponentProvider.getContainerProviders()
+  → [HttpRoutingServiceProvider]
 
-HttpComponentProvider.getHttpProviders()   // HttpComponentProvider implements Http's ComponentProviderContract
+HttpRoutingServiceProvider.publishers()
+  → { RouterContract: publishRouter, ... }
+
+AppComponentProvider.getHttpProviders()   // AppComponentProvider implements Http's ComponentProviderContract
   → [UserHttpRouteProvider, OrderHttpRouteProvider]
 
-HttpComponentProvider.getEventProviders()
-  → [HttpRoutingListenerProvider]
-
-HttpServiceProvider.publishers()
-  → { RouterContract: publishRouter, ... }
+AppComponentProvider.getEventProviders()
+  → [UserEventListenerProvider]
 
 UserHttpRouteProvider.getRoutes()
   → [a GET route on /users/{id} with the handler showUser, ...]

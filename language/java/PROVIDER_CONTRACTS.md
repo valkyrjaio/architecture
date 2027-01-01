@@ -466,7 +466,7 @@ public interface ListenerProviderContract {
 Any method the build tool reads must return a single flat literal with no logic:
 
 ```
-✅ return List.of(new HttpServiceProvider(), new HttpMiddlewareServiceProvider());
+✅ return List.of(new HttpServerServiceProvider(), new HttpMiddlewareServiceProvider());
 ✅ return List.of(UserController.class, OrderController.class);
 ✅ return Map.of(UserRepositoryContract.class, UserServiceProvider::publishUserRepository);
 ✅ return Map.ofEntries(Map.entry(UserRepositoryContract.class, UserServiceProvider::publishUserRepository));

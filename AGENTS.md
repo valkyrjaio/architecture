@@ -278,10 +278,10 @@ collide and break compilation.
 Pattern: `ComponentName[SubComponent]TypeProvider`, where `Type` is one of
 `Component` (top-level aggregator), `Service` (container bindings), `HttpRoute`,
 `CliRoute`, `GrpcRoute`, `QueueRoute`, `Listener`. Examples:
-`HttpComponentProvider`, `HttpServiceProvider`, `HttpRoutingHttpRouteProvider`,
-`CliRouteProvider`. App-defined overrides
-prepend `App`/`User` (e.g. `AppHttpServiceProvider`), never bare
-`HttpServiceProvider` or `ServiceProvider`.
+`HttpServerComponentProvider`, `HttpServerServiceProvider`,
+`CliRoutingCliRouteProvider`. App-defined overrides
+prepend `App`/`User` (e.g. `AppHttpServerServiceProvider`), never bare
+`HttpServerServiceProvider` or `ServiceProvider`.
 
 ### Contracts
 

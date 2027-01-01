@@ -13,26 +13,26 @@ reserved-word handling + constructs a language lacks).
 
 ## The taxonomy
 
-| Kind                                                   | Identified by                                | Name                               | Segment                        | Modifier  |
-| ------------------------------------------------------ | -------------------------------------------- | ---------------------------------- | ------------------------------ | --------- |
-| Contract                                               | is an interface                              | `*Contract`                        | `Contract\`                    | interface |
-| Service provider                                       | implements `ServiceProviderContract`         | `*ServiceProvider`                 | `Provider\`                    | —         |
-| Component provider                                     | implements `ComponentProviderContract`       | `*ComponentProvider`               | `Provider\`                    | —         |
-| Route provider                                         | implements `Http`/`CliRouteProviderContract` | `*RouteProvider`                   | `Provider\`                    | —         |
-| Listener provider                                      | implements `ListenerProviderContract`        | `*ListenerProvider`                | `Provider\`                    | —         |
-| Factory                                                | —                                            | `*Factory`                         | `Factory\`                     | —         |
-| Constant                                               | —                                            | must **not** contain `Constant`    | `Constant\`                    | final     |
-| Attribute / annotation                                 | has the attribute marker                     | —                                  | `Attribute\`                   | —         |
-| CLI command                                            | —                                            | `*Command`                         | `Cli\Command\`                 | —         |
-| Security                                               | —                                            | `*Security`                        | `Security\`                    | final     |
-| Concrete exception                                     | implements Throwable                         | `*Exception` (Go: `*Error`)        | `Exception\`                   | —         |
-| Any throwable                                          | extends/implements Throwable                 | —                                  | `Throwable\`                   | —         |
-| Base `*RuntimeException` / `*InvalidArgumentException` | —                                            | as-is                              | `Abstract\`                    | abstract  |
-| Type / Model / Entity                                  | extends the base                             | —                                  | `Type\` / `Model\` / `Entity\` | —         |
-| Abstract class                                         | is abstract                                  | must **not** contain `Abstract`    | `Abstract\`                    | abstract  |
-| Enum                                                   | is an enum                                   | must **not** contain `Enum`        | `Enum\`                        | enum      |
-| Trait                                                  | is a trait                                   | must **not** contain `Trait` (src) | `Trait\`                       | trait     |
-| Test fixture                                           | reusable double in `Fixtures\`               | `*Fixture`                         | `Fixtures\`                    | final     |
+| Kind                                                   | Identified by                                          | Name                               | Segment                        | Modifier  |
+| ------------------------------------------------------ | ------------------------------------------------------ | ---------------------------------- | ------------------------------ | --------- |
+| Contract                                               | is an interface                                        | `*Contract`                        | `Contract\`                    | interface |
+| Service provider                                       | implements `ServiceProviderContract`                   | `*ServiceProvider`                 | `Provider\`                    | —         |
+| Component provider                                     | implements `ComponentProviderContract`                 | `*ComponentProvider`               | `Provider\`                    | —         |
+| Route provider                                         | implements the route provider contract of its protocol | `*RouteProvider`                   | `Provider\`                    | —         |
+| Listener provider                                      | implements `ListenerProviderContract`                  | `*ListenerProvider`                | `Provider\`                    | —         |
+| Factory                                                | —                                                      | `*Factory`                         | `Factory\`                     | —         |
+| Constant                                               | —                                                      | must **not** contain `Constant`    | `Constant\`                    | final     |
+| Attribute / annotation                                 | has the attribute marker                               | —                                  | `Attribute\`                   | —         |
+| CLI command                                            | —                                                      | `*Command`                         | `Cli\Command\`                 | —         |
+| Security                                               | —                                                      | `*Security`                        | `Security\`                    | final     |
+| Concrete exception                                     | implements Throwable                                   | `*Exception` (Go: `*Error`)        | `Exception\`                   | —         |
+| Any throwable                                          | extends/implements Throwable                           | —                                  | `Throwable\`                   | —         |
+| Base `*RuntimeException` / `*InvalidArgumentException` | —                                                      | as-is                              | `Abstract\`                    | abstract  |
+| Type / Model / Entity                                  | extends the base                                       | —                                  | `Type\` / `Model\` / `Entity\` | —         |
+| Abstract class                                         | is abstract                                            | must **not** contain `Abstract`    | `Abstract\`                    | abstract  |
+| Enum                                                   | is an enum                                             | must **not** contain `Enum`        | `Enum\`                        | enum      |
+| Trait                                                  | is a trait                                             | must **not** contain `Trait` (src) | `Trait\`                       | trait     |
+| Test fixture                                           | reusable double in `Fixtures\`                         | `*Fixture`                         | `Fixtures\`                    | final     |
 
 A dash in the Modifier column means that the class is open
 ([`EXTENSIBILITY.md`](EXTENSIBILITY.md)).
