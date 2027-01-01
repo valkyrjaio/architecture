@@ -106,21 +106,23 @@ bindings. A test that wants neither binds both to the null adapter.
 
 ## Reading and writing
 
-| Method     | Does                                       | Takes                | Returns         |
-| ---------- | ------------------------------------------ | -------------------- | --------------- |
-| `start`    | reads what was stored, and begins          | nothing              | nothing         |
-| `isActive` | answers whether the session has started    | nothing              | a boolean       |
-| `getId`    | reads the session identifier               | nothing              | the identifier  |
-| `setId`    | replaces the session identifier            | an identifier        | nothing         |
-| `getName`  | reads the session name                     | nothing              | the name        |
-| `setName`  | replaces the session name                  | a name               | nothing         |
-| `has`      | answers whether a key holds a value        | a key                | a boolean       |
-| `get`      | reads the value under a key                | a key, and a default | the value       |
-| `set`      | writes one value                           | a key, and a value   | nothing         |
-| `remove`   | removes one key                            | a key                | whether it went |
-| `all`      | reads everything the session holds         | nothing              | the values      |
-| `clear`    | removes every value, and keeps the session | nothing              | nothing         |
-| `destroy`  | ends the session, and discards it          | nothing              | nothing         |
+| Method           | Does                                           | Takes                | Returns         |
+| ---------------- | ---------------------------------------------- | -------------------- | --------------- |
+| `start`          | reads what was stored, and begins              | nothing              | nothing         |
+| `isActive`       | answers whether the session has started        | nothing              | a boolean       |
+| `getId`          | reads the session identifier                   | nothing              | the identifier  |
+| `setId`          | replaces the session identifier                | an identifier        | nothing         |
+| `generateId`     | makes a random identifier, and changes nothing | nothing              | the identifier  |
+| `setGeneratedId` | replaces the identifier with a random one      | nothing              | nothing         |
+| `getName`        | reads the session name                         | nothing              | the name        |
+| `setName`        | replaces the session name                      | a name               | nothing         |
+| `has`            | answers whether a key holds a value            | a key                | a boolean       |
+| `get`            | reads the value under a key                    | a key, and a default | the value       |
+| `set`            | writes one value                               | a key, and a value   | nothing         |
+| `remove`         | removes one key                                | a key                | whether it went |
+| `all`            | reads everything the session holds             | nothing              | the values      |
+| `clear`          | removes every value, and keeps the session     | nothing              | nothing         |
+| `destroy`        | ends the session, and discards it              | nothing              | nothing         |
 
 The default on `get` is optional. Pass one where a missing key has an answer,
 and check `has` first where a missing key is a branch of its own.
@@ -191,19 +193,36 @@ session.set("cart.id", cart.id)
 
 ### Replace the identifier when the trust level changes
 
-An identifier captured before a sign-in names the session after it. Replace the
-identifier on sign-in, so the captured one stops naming anything.
+An identifier captured before a sign-in must not name the session after it. A sign-in
+through [Auth](../auth/README.md) replaces the identifier by itself, and Auth says which
+sessions keep it. Replace it yourself at any other change of the trust level:
 
 ```text
-session.setId(randomIdentifier())
-
-session.set("user.id", user.id)
+session.setGeneratedId()
 ```
+
+The session makes the new identifier, so your application never has to. It keeps the
+values. The cache adapter and the runtime adapter also remove the stored session under
+the old identifier. A cookie adapter keeps its identifier, because that is the name of the
+cookie.
+
+To make the identifiers in another way, override `generateId` in your own adapter. It must
+return an identifier that nobody can predict, with at least 128 bits.
+
+`setId` is for an identifier that you have already. When the cache adapter holds a session
+under that identifier, `setId` opens it, and its values replace the current ones.
+Otherwise the current values move to the identifier.
+
+Warning: never pass an identifier from a request to `setId` of the runtime adapter. The
+runtime reads the identifier of the visitor itself. With an identifier that an attacker
+chose, the attacker can open the session of the visitor.
 
 ### `clear` keeps the session, `destroy` ends it
 
 Clearing empties a session the visitor still holds. Destroying ends it, so the
-identifier the visitor holds stops naming a session. A sign-out destroys.
+identifier the visitor holds stops naming a session. The cache adapter also removes the
+stored entry. Another request that has the session open can store the entry again. A
+sign-out destroys.
 
 ```text
 // A sign-out ends the session.
@@ -212,6 +231,23 @@ session.destroy()
 // A checkout that starts again keeps it.
 session.clear()
 ```
+
+You can store a value again after `destroy`. The session then uses a new identifier by
+itself, so you make no call for one. A cookie session keeps its identifier, because that is
+the name of the cookie. A session that stores nothing under its identifier keeps it too. If
+your application carries the identifier, read the new one with `getId` after you store the
+value. Start the session first, but only when it is not active:
+
+```text
+session.destroy()
+
+if (! session.isActive()) {
+    session.start()
+}
+```
+
+Warning: never call `start` on a session that is active. A cookie, token or JWT adapter then
+reads the values of the request again, and the ended session comes back.
 
 ### A token carries the session one way
 
@@ -267,18 +303,54 @@ override, and implementing nothing leaves every default in place.
 
 ### The component config
 
-| Property         | Holds                                     | Default                      |
-| ---------------- | ----------------------------------------- | ---------------------------- |
-| `defaultSession` | the adapter `SessionContract` resolves to | the session the runtime owns |
-| `sessionId`      | the identifier every adapter starts with  | none                         |
-| `sessionName`    | the name every adapter starts with        | none                         |
+| Property         | Holds                                                             | Default                      |
+| ---------------- | ----------------------------------------------------------------- | ---------------------------- |
+| `defaultSession` | the adapter `SessionContract` resolves to                         | the session the runtime owns |
+| `sessionId`      | the identifier an adapter starts with, except the runtime adapter | none                         |
+| `sessionName`    | the name every adapter starts with                                | none                         |
 
 `sessionId` and `sessionName` sit on the component config rather than on an
-adapter config, because every adapter takes both.
+adapter config, because they do not belong to one adapter.
 
-Warning: an adapter that stores the session under the identifier keys every
-visitor alike without one. The cache adapter stores that way, so set `sessionId`
-where the application uses that adapter.
+Warning: one fixed `sessionId` shares one session between all visitors on an adapter that
+keeps the sessions of all visitors in one store. The cache adapter is one. Leave
+`sessionId` unset there, and pass the id of each visitor to the adapter.
+
+### Passing the id of a visitor to the cache adapter
+
+The cache adapter uses the id that it gets. It makes a random id when it gets none, and an
+empty id counts as none. Your application chooses how the id travels: in a cookie, in a
+request header, on a command-line option, or in the metadata of a message.
+
+This publisher takes the id from a header. Register it for `CacheSession`, in a provider
+that you list after the session component. The later binding replaces the earlier one. Name
+`CacheSession` in `defaultSession`:
+
+```text
+static publishCacheSession(container) {
+    config = container.getSingleton(SessionConfigContract)
+    request = container.getSingleton(ServerRequestContract)
+
+    container.setSingleton(CacheSession, new CacheSession(
+        container.getSingleton(CacheContract),
+        sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
+        sessionName: config.sessionName,
+        lifetime: 86400,
+    ))
+}
+```
+
+Read the id with `getId` when you build the response, because a sign-in replaces it. Give
+it to the visitor, who sends it with the next request. In a cookie, set the secure and the
+HTTP-only attributes.
+
+- **Set a lifetime, in seconds.** Without one, an entry stays in the cache until something
+  removes it. Each visitor who stores a value and returns without an id leaves one more
+  entry behind. Each request that opens the session starts the lifetime again.
+- **Replace the id when the trust level changes.** An attacker can choose the id that a
+  request carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
+- **Resolve the session from the container of the request, never at boot.** In a worker, a
+  session that the parent container holds serves every visitor.
 
 ### Changing the default adapter
 
@@ -405,31 +477,85 @@ no state between units of work.
 An adapter implements `SessionContract`. Where this port ships a base the
 adapters share, extend that instead and implement `start`. The base holds the
 values, the forgery token and the operations over both, so an adapter supplies
-the carrier.
+the carrier. Some adapters override more operations:
+
+- An adapter that keeps the sessions of all visitors in one store overrides `setId` and
+  `destroy`, as the example does.
+- An adapter whose identifier names its carrier, such as a cookie, overrides
+  `setGeneratedId` to do nothing.
 
 ```text
 class MemcachedSession extends Session {
 
-    construct(client: MemcachedClient, config: SessionMemcachedConfigContract) { }
+    construct(client: MemcachedClient, config: SessionMemcachedConfigContract, sessionId, sessionName, lifetime) {
+        // The base opens the session, so set the client, the config and the lifetime before this call.
+        super(sessionId, sessionName)
+    }
 
     start() {
-        stored = this.client.fetch(this.storeKey())
+        // An empty id would give every visitor the same key.
+        if (this.getId() == "") {
+            this.setId("")
 
-        if (stored == "") {
             return
         }
 
-        this.data = decode(stored)
+        this.load()
+    }
+
+    setId(id) {
+        previousKey = this.storeKey()
+
+        super.setId(id == "" ? this.generateId() : id)
+
+        // The store can hold a session under the new id. Open it, and never overwrite it.
+        if (this.load()) {
+            return
+        }
+
+        this.client.delete(previousKey)
+
+        // A session without values needs no entry.
+        if (this.all() is not empty) {
+            this.client.store(this.storeKey(), encode(this.data), this.lifetime)
+        }
     }
 
     // One override per write, so the carrier takes the change.
     set(key, value) {
         super.set(key, value)
 
-        this.client.store(this.storeKey(), encode(this.data))
+        this.client.store(this.storeKey(), encode(this.data), this.lifetime)
     }
 
-    // ...remove, clear and destroy also write
+    destroy() {
+        super.destroy()
+
+        this.client.delete(this.storeKey())
+
+        // A later write must not store a value under the ended id.
+        super.setId(this.generateId())
+    }
+
+    // ...remove and clear also write, but only when they removed a value
+
+    // Answers whether the store holds the session.
+    load() {
+        stored = this.client.fetch(this.storeKey())
+
+        if (stored == "") {
+            return false
+        }
+
+        this.data = decode(stored)
+
+        // Opening the session starts the lifetime again.
+        if (this.all() is not empty) {
+            this.client.store(this.storeKey(), stored, this.lifetime)
+        }
+
+        return true
+    }
 
     storeKey() {
         return this.config.memcachedPrefix + "." + this.getId()
@@ -463,19 +589,22 @@ class AppSessionServiceProvider implements ServiceProviderContract {
 
     static publishMemcachedSession(container) {
         config = container.getSingleton(SessionConfigContract)
+        request = container.getSingleton(ServerRequestContract)
 
         container.setSingleton(MemcachedSession, new MemcachedSession(
             container.getSingleton(MemcachedClient),
             container.getSingleton(SessionMemcachedConfigContract),
-            sessionId: config.sessionId,
+            sessionId: request.getHeaders().getHeaderLine("X-Session-Id"),
             sessionName: config.sessionName,
+            lifetime: 86400,
         ))
     }
 }
 ```
 
-An adapter you write takes the identifier and the name from the component
-config, as the component's own adapters do.
+This adapter keeps the sessions of all visitors in one store, so it takes the id of the
+visitor ([Passing the id of a visitor](#passing-the-id-of-a-visitor-to-the-cache-adapter)).
+An adapter without such a store can take the id from the component config.
 
 ## Service registration
 
@@ -541,5 +670,6 @@ class SessionServiceProvider implements ServiceProviderContract {
 }
 ```
 
-Every adapter publisher reads the identifier and the name from the component
-config, so one setting reaches whichever adapter the application names.
+Every adapter publisher of the component reads the name from the component config. Every one
+except the publisher of the runtime adapter uses the `sessionId` of that config too. Leave
+`sessionId` unset for the cache adapter, and register a publisher of your own for it.
