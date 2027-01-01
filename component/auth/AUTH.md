@@ -435,14 +435,18 @@ itself ([`SESSION.md`](../session/SESSION.md)). It does so before it stores the 
 session keeps its values. An application that signs its users in through this
 authenticator adds no call of its own.
 
-Two sessions keep their identifier, and the sign-in must succeed for both:
+These sessions keep their identifier, and the sign-in must succeed for each:
 
 - **A cookie session**, because the identifier is the name of the cookie and identifies no
   visitor.
 - **The session of a runtime after the response headers are sent**, because the runtime
   cannot change the identifier any more.
 
-`setGeneratedSessionId` is the step of the authenticator that replaces the identifier. An
+A token or JWT session stores nothing under its identifier, so the replacement has no effect
+there.
+
+`setGeneratedSessionId` is the protected step of the authenticator that replaces the
+identifier. An
 application must be able to override it, because an application with one user can need to
 keep its identifier.
 

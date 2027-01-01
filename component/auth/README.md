@@ -334,16 +334,16 @@ Warning: sign the user in before the response headers are sent. The session of a
 cannot change its identifier after that. The sign-in then goes on with the old identifier,
 and anyone who knew it can act as the user.
 
-If you write a sign-in without this authenticator, replace the identifier yourself
-([Session](../session/README.md#replace-the-identifier-when-the-trust-level-changes)).
+If you write a sign-in without this authenticator, replace the identifier yourself.
 
-An application that carries the identifier itself, as with the cache session, reads the
-new one with `getId` after `authenticate` returns, and gives it to the visitor
+An application can carry the identifier itself, as with the cache session. Read the new
+identifier with `getId` after `authenticate` returns. Then give it to the visitor
 ([Session](../session/README.md)).
 
 An application with one user, such as a command-line tool, can open a stored session with
-one fixed identifier. It must keep that identifier, so override
-`setGeneratedSessionId` of the authenticator to do nothing.
+one fixed identifier. It must keep that identifier, so extend
+`SessionAuthenticator`, and override its protected step `setGeneratedSessionId` to do
+nothing.
 
 ### Read who the caller is
 
