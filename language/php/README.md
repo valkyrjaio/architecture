@@ -15,8 +15,8 @@ component's own document before you act on a rule below.
 
 Every exception and throwable across every component must follow the convention:
 
-- Framework base → `Valkyrja*` (e.g. `ValkyrjaThrowable`, `ValkyrjaRuntimeException`,
-  `ValkyrjaInvalidArgumentException`)
+- Root → the interface `ThrowableContract`, with no framework prefix
+- Framework base → `Valkyrja*` (e.g. `ValkyrjaRuntimeException`, `ValkyrjaInvalidArgumentException`)
 - Component → `ComponentName*` (e.g. `ContainerRuntimeException`, `HttpRuntimeException`)
 - Shared subcomponent → `ParentComponentSubComponent*` (e.g. `HttpRoutingRuntimeException`,
   `CliRoutingRuntimeException`)
@@ -27,7 +27,6 @@ Every exception and throwable across every component must follow the convention:
 
 ### All base and categorical exceptions are abstract
 
-- `ValkyrjaThrowable`
 - `ValkyrjaRuntimeException`
 - `ValkyrjaInvalidArgumentException`
 - Every `Component*RuntimeException`
@@ -125,7 +124,7 @@ class SlackNotifier implements NotifierContract
 
     public static function make(ContainerContract $container, array $arguments = []): static
     {
-        return new static($container->getSingleton(HttpConfig::class)->key);
+        return new static($container->getSingleton(SlackConfigContract::class)->slackWebhookUrl);
     }
 }
 
@@ -153,8 +152,9 @@ Publisher callbacks have access to the full container binding API:
 ### Provider list methods must return simple list literals
 
 All `getComponentProviders()`, `getContainerProviders()`, `getEventProviders()`, `getCliProviders()`,
-`getHttpProviders()`, `getControllerClasses()`, `getRoutes()`, `getListeners()` methods must return simple array
-literals with no conditional logic, variables, or method calls other than constructors.
+`getHttpProviders()`, `getGrpcProviders()`, `getQueueProviders()`, `getControllerClasses()`, `getRoutes()`,
+`getListenerClasses()`, `getListeners()` methods must return simple array literals with no conditional logic, variables,
+or method calls other than constructors.
 
 ---
 
@@ -187,8 +187,8 @@ A route handler takes the container and the **route**; only a listener takes a m
 ### The handler attributes
 
 A controller/action method takes the `#[Handler]` attribute, and a listener method takes the `#[Handler]` attribute of
-the Event component. Each attribute carries a reference to the handler method, not an inline closure — an attribute
-argument has to be a constant expression, so a closure does not compile there:
+the Event component. Each attribute carries a reference to the handler method, not an inline closure, because the build
+tool reads the attribute and cannot carry a function body:
 
 ```php
 #[Handler([UserController::class, 'showHandler'])]
@@ -302,7 +302,9 @@ The application finds the components of its protocol with `instanceof`. A PHP
 class implements an interface only when the class, or a parent, names that
 interface. A `use` alias tells two classes of the same name apart in one file.
 
-### HttpRouteProviderContract and CliRouteProviderContract
+### The route provider contracts
+
+`CliRouteProviderContract`, `GrpcRouteProviderContract` and `QueueRouteProviderContract` have the same shape.
 
 ```php
 interface HttpRouteProviderContract
