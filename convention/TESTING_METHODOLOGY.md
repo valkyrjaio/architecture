@@ -91,11 +91,10 @@ it cannot read, and the error names the entry. A failure no test pins reads as a
 defect to the next reader, and a later change that drops the shape silently passes.
 
 ```php
-// Right — the test pins the failure and the entry that it names.
-$this->expectException(UnreadableEntryException::class);
+// Right — the test pins the failure, because the message names the entry.
 $this->expectExceptionMessage('/computed');
 
-$reader->read($fileWithComputedRoute);
+$reader->readFile($fileWithComputedRoute);
 ```
 
 The rule governs every reader and every generator in `sindri`, in every port, and
