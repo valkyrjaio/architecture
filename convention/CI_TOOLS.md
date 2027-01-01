@@ -6,8 +6,9 @@ identify.
 **The gate of each port below has a check for each role**, except automated migration. A role with no ready tool takes a
 check that this project writes.
 
-**A dead-code check reads the tests too, and a whitelist names the public API that only an application calls.** Without
-both, the check reports the public API of a framework as unused.
+**Psalm, Vulture and Knip report the public API of a framework as unused, unless the port declares it.** Let each one read
+the tests too. Mark the API with `@psalm-api` for Psalm, name it in a whitelist for Vulture, and list the entry files for
+Knip.
 
 ---
 

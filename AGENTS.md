@@ -347,8 +347,9 @@ A class's _kind_ is encoded three ways at once — its **name suffix**, the
 and all three must agree, bidirectionally. An architecture check in the gate of
 each port verifies the spec. For `Abstract`, `Enum`, and `Trait` the segment
 carries the meaning, so the name must not repeat it — an abstract `Stream` is
-`Abstract\Stream`, never `AbstractStream`. Each Layer-2 guide gives the per-language spelling. The full
-table, the test-class rules, the author-docblock rule, and the examples:
+`Abstract\Stream`, never `AbstractStream`. Each Layer-2 guide gives the
+per-language spelling. The full table, the test-class rules, the author-docblock
+rule, and the examples:
 [`STRUCTURE.md`](convention/STRUCTURE.md).
 
 ### What a data object holds
