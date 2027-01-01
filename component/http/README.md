@@ -85,6 +85,9 @@ child.setSingleton(ResponseSenderContract, new ServerResponseSender(serverRespon
 child.getSingleton(RequestHandlerContract).run(request)
 ```
 
+`getBytes` keeps every byte of the body. A port without `getBytes` calls `getContents`,
+which keeps every byte there ([The body is a stream](#the-body-is-a-stream)).
+
 Warning: a caller that calls the steps itself **passes the response that `send`
 returns** to `terminate`. `SendingResponse` can replace the response that `handle`
 returned. Call `run` everywhere else.
@@ -472,10 +475,9 @@ forms, and `isSecure` answers whether the scheme is secure.
 
 ### The body is a stream
 
-A message body is a stream in every port, and the operations are the same
-everywhere:
+A message body is a stream in every port, and every port has these operations:
 
-- `read` and `write` move bytes.
+- `read` and `write` move text, and they count it in bytes.
 - `seek`, `tell` and `rewind` move the position and report it.
 - `close` and `detach` end the stream.
 - `getSize`, `getMetadata`, `isReadable`, `isWritable` and `isSeekable` report
@@ -492,7 +494,7 @@ body.rewind()
 contents = body.getContents()
 ```
 
-`getContents` returns text. Where the text of the language holds valid characters only,
+`getContents` returns text. Where the text of the language holds characters and not bytes,
 the contract also has `getBytes` and `writeBytes`. Call them for a body that is not
 text, such as an image:
 
@@ -504,7 +506,8 @@ body.rewind()
 bytes = body.getBytes()
 ```
 
-Warning: in such a language, `getContents` and `read` damage a body that is not text.
+Warning: in such a language, `getContents`, `read` and the string form of the stream
+damage a body that is not text.
 `read` can also split a character, because it counts bytes.
 
 The backing depends on the language. A port whose language has seekable

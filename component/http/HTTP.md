@@ -481,8 +481,8 @@ and the value, so `/` becomes `%2F` and `=` becomes `%3D`.
 
 ## The stream
 
-The body is a stream in every port, and the contract is the same: read, write,
-seek, tell, close, detach, report its size, report whether it is readable,
+The body is a stream in every port, and every port has these operations: read,
+write, seek, tell, close, detach, report its size, report whether it is readable,
 writable and seekable, and report its metadata.
 
 Each of these backings satisfies it, and which one a port uses is a language fact:
@@ -500,14 +500,14 @@ stream.
 **A stream gives back every byte that it took.** An uploaded image, or an image in
 a response, keeps each byte on its way through the stream.
 
-`read`, `getContents` and `write` take and give text, and the text of some languages
-holds valid characters only. A port in such a language adds two methods to the
-contract:
+`read`, `getContents` and `write` take or give text. The text of some languages holds
+characters and not bytes, so a byte that is not valid UTF-8 is lost. A port in such a
+language adds these methods to the contract:
 
-| Method       | Does                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `getBytes`   | returns the bytes from the position to the end, and moves the position to the end                                         |
-| `writeBytes` | writes the bytes at the position, moves the position to the end of the written bytes, and returns the number of the bytes |
+| Method       | Does                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getBytes`   | returns a copy of the bytes from the position to the end, and moves the position to the end                                                       |
+| `writeBytes` | writes a copy of the bytes to the place where `write` writes, moves the position to the end of the written bytes, and returns the number of bytes |
 
 `getBytes` fails where `getContents` fails, and `writeBytes` fails where `write`
 fails. Each text method reads or writes the same bytes as UTF-8.
@@ -517,7 +517,8 @@ and its `write` do this already.
 
 **The framework passes a body as bytes.** The entry point reads the request body as
 bytes, the parser splits a multipart body as bytes, and the sender writes the
-response body as bytes. An uploaded file moves to its target as bytes.
+response body as bytes. An uploaded file moves to its target as bytes. A client
+adapter sends and receives a body as bytes.
 
 ---
 
@@ -635,7 +636,7 @@ fresh HTTP application to read the route collection
 | Variation                                                               | Reason                                                                                                        |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | the stream's backing                                                    | the language has seekable synchronous I/O or not                                                              |
-| the byte methods of the stream                                          | the text of the language holds any byte or valid characters only                                              |
+| the byte methods of the stream                                          | the text of the language holds bytes or characters                                                            |
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
