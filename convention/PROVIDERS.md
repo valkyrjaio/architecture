@@ -79,8 +79,8 @@ transitive dependencies are resolved automatically via `getComponentProviders()`
 ## ServiceProviderContract
 
 Registers container bindings. Returns a map of binding key to publisher method reference.
-`publishers()` takes no argument. A publisher takes the container and returns nothing. It registers its service on the
-container itself.
+`publishers()` takes no argument. A publisher takes the container and does not return the service. It registers the
+service on the container itself.
 
 **The `publishers()` map** — keys are binding identifiers, values are method references on the same class. Sindri reads
 this from AST and writes each value into the generated `AppContainerData` in the same shape the provider declared it — a
@@ -334,13 +334,16 @@ All provider list methods must satisfy the build tool contract — simple litera
 ✅ Simple list/array literal
 ✅ Class references, in the form that the language has
 ✅ References to a named method
-✅ Route/Listener constructor calls with literal arguments
+✅ A provider, a route, a listener or a route parameter constructed in place. Each argument is a literal,
+   a constant, an enum case, a class reference, a named method, another object constructed in place, or a list of these
 
 ❌ Conditional logic (if / switch / ternary)
 ❌ Variable references
 ❌ Loops or variable accumulation
-❌ Inline closures or lambdas as route handlers
-❌ A static factory call (the tool resolves a class reference or a constructor call, nothing else)
+❌ Inline closures or lambdas in place of a named method
+❌ A method call on an object constructed in place
+❌ A static factory call, and a named constructor is one (the tool resolves a class reference or an object
+   constructed in place, nothing else)
 ```
 
 If any provider method violates this contract, Sindri stops and names the provider, the file and the entry
