@@ -183,8 +183,8 @@ collection.addListener(
 ```
 
 **Every reading and writing method has a by-id form.** A caller holding the event
-object uses the object form; a caller holding only its id uses the id form. The
-two reach the same listeners.
+object uses the object form; a caller holding only its id uses the id form. Both forms
+reach the same listeners.
 
 | By object                 | By id                         |
 | ------------------------- | ----------------------------- |
