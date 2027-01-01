@@ -18,9 +18,8 @@ Orm reads and writes an application's own records in a relational store. It is a
 **service component** on the shape in [`LOG.md`](../log/LOG.md), with the adapters named
 for the stores they speak to.
 
-It is the largest component, and the one where a port has the most room to invent
-its own shape. The layers below are the shape, and they exist in this order
-because each one hides the one beneath it.
+Every port must have the [four layers](#four-layers-each-hiding-the-next), in the order
+of that table, because each layer hides the one beneath it.
 
 ---
 
@@ -30,9 +29,9 @@ because each one hides the one beneath it.
 | -------------- | ------------------------------------------------------------ |
 | `Entity`       | the record contracts an application's own records implement  |
 | `Repository`   | the per-entity read and write surface                        |
-| `Manager`      | the component contract: connections, transactions, factories |
 | `QueryBuilder` | one builder per statement kind                               |
 | `Statement`    | a prepared statement and its result                          |
+| `Manager`      | the component contract: connections, transactions, factories |
 | `Schema`       | tables, columns, indexes, constraints, migrations            |
 | `Registry`     | the entity metadata the component reads                      |
 | `Data`         | the component config, and one config per store               |
@@ -174,13 +173,13 @@ The manager is the component contract. It owns what is not about one entity:
 | `inTransaction`      | reports whether one is open                  |
 | `ensureTransaction`  | opens one only if none is open               |
 | `commit`             | commits                                      |
+| `rollback`           | abandons                                     |
+| `lastInsertId`       | reports the identifier the store generated   |
 
 **`createQueryBuilder` reads as one expression with the kind beside it.**
 `createQueryBuilder().insert()` is the call: the operation returns the builders,
 and the kind chosen from it is the builder. A caller never holds the thing in
 between.
-| `rollback` | abandons |
-| `lastInsertId` | reports the identifier the store generated |
 
 **`ensureTransaction` exists because transactions do not nest.** A method that
 needs a transaction cannot know whether its caller already opened one, and
@@ -191,15 +190,15 @@ Asking to be _in_ one rather than to _start_ one is the operation that composes.
 
 ## Structure
 
-The component is nine layers. A caller uses the top one and may drop to any
-below it, which is the whole reason the layers are separate.
+The component has nine main subcomponents. Four of them are the layers: `Repository/`,
+`QueryBuilder/`, `Statement/` and `Manager/`.
 
 | Subcomponent    | Holds                                                       |
 | --------------- | ----------------------------------------------------------- |
-| `Manager/`      | the component contract, the base, and one class per store   |
 | `Repository/`   | the per-entity read and write surface                       |
 | `QueryBuilder/` | one builder per statement kind, and the factory for them    |
 | `Statement/`    | a prepared statement, and its result                        |
+| `Manager/`      | the component contract, the base, and one class per store   |
 | `Schema/`       | tables, columns, indexes, constraints, and migrations       |
 | `Entity/`       | the record contracts an application's own records implement |
 | `Registry/`     | the entity metadata the component reads                     |
@@ -209,13 +208,10 @@ below it, which is the whole reason the layers are separate.
 `Constant/`, `Enum/`, `Factory/`, `Provider/` and `Throwable/` hold what their
 names say, as in every component.
 
-### The layers are ordered, and a caller may stop at any of them
+### A caller may stop at any layer
 
-| Layer           | A caller reaches for it when                                 |
-| --------------- | ------------------------------------------------------------ |
-| `Repository/`   | the operation is about one entity, which is most of the time |
-| `QueryBuilder/` | the query is shaped in a way a repository method is not      |
-| `Statement/`    | the statement is written out, and nothing above fits         |
+[Four layers, each hiding the next](#four-layers-each-hiding-the-next) lists the layers
+and says when a caller reaches for each one.
 
 Each layer is built from the one below, so dropping a layer is giving up
 convenience rather than leaving the component.
@@ -241,7 +237,7 @@ the entity class. An entity carries none of that itself.
 
 | In                        | The order is                                            |
 | ------------------------- | ------------------------------------------------------- |
-| the layers                | the manager, the repository, the builder, the statement |
+| the layers                | the repository, the builder, the statement, the manager |
 | a repository's operations | the reads, then the writes, then the deletes            |
 | the query parts           | the conditions, the groups, then the joins              |
 | the throwables            | the contract, the two bases, then the concrete ones     |

@@ -22,7 +22,7 @@ An **entity** is the application's own record class. The component reads the
 metadata about an entity from the `Registry`, keyed by the entity class, and the
 entity declares none of that metadata itself.
 
-The component is four layers, and each layer hides the one below it.
+A caller works through four layers, and each layer hides the one below it.
 
 | Layer         | Reach for it when                                          |
 | ------------- | ---------------------------------------------------------- |
@@ -816,9 +816,8 @@ class Config implements ConfigContract, OrmConfigContract {
 | `NullManager`    | nothing; every read is empty |
 
 Every port ships the null manager. Which stores have a manager is the port's own
-choice, so a port adds a row for each one it ships and the others do not. The
-three stores below are the ones the ports target, and a port carries the
-subsection for each store it ships.
+choice, so a port adds a row for each one it ships and the others do not. A port
+carries the subsection below for each store it ships.
 
 ### Configuring the mysql store
 
