@@ -121,6 +121,17 @@ The framework makes each random id, so an application never has to.
   that name.
 - **`setGeneratedId` changes only the id** in an adapter that stores nothing under it.
 
+### The cookie of a cookie adapter
+
+**A cookie adapter must add its cookie to the
+[response cookie collection](../http/HTTP.md#the-response-cookie-collection) when the
+container holds one.** The adapter has no access to the response, and the collection puts
+the cookie there. The client then receives the cookie in every runtime, and the response
+cache stores no page that belongs to one visitor.
+
+The container holds no collection before the request handler runs. The adapter then sends
+the cookie through the runtime, where the runtime can send one.
+
 ### The forgery token
 
 | Operation           | Does                                                        |

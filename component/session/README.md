@@ -392,6 +392,11 @@ also encrypts what it writes ([Crypt](../crypt/README.md)). The jwt adapters
 read a signed token through [Jwt](../jwt/README.md), and `CacheSession` stores
 through [Cache](../cache/README.md).
 
+A cookie adapter adds its cookie to the
+[response cookie collection](../http/README.md#set-a-cookie-without-the-response). Write to
+the session before the `ResponseSent` stage, because the client has the response already
+when that stage runs.
+
 ### Configuring the runtime adapter
 
 The runtime adapter uses the session the runtime owns, and it configures the
