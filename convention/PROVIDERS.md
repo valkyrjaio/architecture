@@ -209,7 +209,7 @@ Where `Type` is one of:
 For shared subcomponents, prepend until the name is unique across the framework:
 
 ```
-CliRouting + CliRoute + Provider = CliRoutingCliRouteProvider
+CliServer + CliRoute + Provider = CliServerCliRouteProvider
 ```
 
 ### The Uniqueness Rule
@@ -222,7 +222,7 @@ HttpServiceProvider              — not unique (several subcomponents of Http h
 HttpServerServiceProvider        — unique ✅
 
 CliRouteProvider                 — not unique (each subcomponent can have CLI commands)
-CliRoutingCliRouteProvider       — unique ✅
+CliServerCliRouteProvider        — unique ✅
 
 MiddlewareServiceProvider        — not unique (each protocol has middleware)
 HttpMiddlewareServiceProvider    — unique ✅
@@ -247,9 +247,9 @@ HttpApplicationComponentProvider    the Application subcomponent of Http
 HttpServerComponentProvider         the Server subcomponent of Http
 HttpServerServiceProvider           its container bindings
 
-CliRoutingComponentProvider         the Routing subcomponent of Cli
-CliRoutingServiceProvider           its container bindings
-CliRoutingCliRouteProvider          its CLI commands
+CliServerComponentProvider          the Server subcomponent of Cli
+CliServerServiceProvider            its container bindings
+CliServerCliRouteProvider           its CLI commands
 ```
 
 A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) takes the names of both of its components:
