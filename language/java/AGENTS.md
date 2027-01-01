@@ -34,11 +34,12 @@ any port; build from those.
 
 ### Exceptions
 
-Every exception is **unchecked**, so a method declares no `throws` for it. An entry point can declare the checked exception
-that its server raises. The root is the interface `ThrowableContract`, and each component has its own contract, such as
-`ContainerThrowable`. `ValkyrjaInvalidArgumentException` extends `IllegalArgumentException`. The framework bases are abstract, and so are the two bases of each
-component, such as `ContainerRuntimeException` and `ContainerInvalidArgumentException`. Throw a concrete
-`Component<Specific>Exception` only, which extends one of the two.
+Every exception is **unchecked**, so a method declares no `throws` for it. An entry point can declare the checked
+exception that its server raises. The root is the interface `ThrowableContract`, and each component has its own
+contract, such as `ContainerThrowable`. `ValkyrjaInvalidArgumentException` extends `IllegalArgumentException`. The
+framework bases are abstract, and so are the two bases of each component, such as `ContainerRuntimeException` and
+`ContainerInvalidArgumentException`. Throw a concrete `Component<Specific>Exception` only, which extends one of the
+two.
 
 A `catch` cannot name the root. [`README.md`](README.md#1-throwables) has the detail, and it shows how to catch the root.
 

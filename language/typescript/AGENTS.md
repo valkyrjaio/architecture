@@ -36,9 +36,10 @@ reference; build from those.
 
 ### Exceptions
 
-The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. The framework bases are abstract classes, and so are the two bases of each
-component, such as `ContainerRuntimeException` and `ContainerInvalidArgumentException`. Throw a concrete
-`Component<Specific>Exception` only, which extends one of the two. Set `this.name` in its constructor.
+The root is the interface `ThrowableContract`, and each component has its own `<Component>Throwable`. The framework
+bases are abstract classes, and so are the two bases of each component, such as `ContainerRuntimeException` and
+`ContainerInvalidArgumentException`. Throw a concrete `Component<Specific>Exception` only, which extends one of the
+two. Set `this.name` in its constructor.
 
 `instanceof` cannot test for an interface, so test for the root with `ThrowableContract.instanceOf(error)`.
 
