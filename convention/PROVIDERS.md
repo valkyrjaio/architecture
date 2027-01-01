@@ -25,7 +25,10 @@ Cli/Application/Provider/Contract/ComponentProviderContract     — extends Comp
   └── CliRouteProviderContract                                  — CLI commands and controllers
 
 Grpc/Application/Provider/Contract/ComponentProviderContract    — extends ComponentProviderContract
+  └── GrpcRouteProviderContract                                 — gRPC methods and controllers
+
 Queue/Application/Provider/Contract/ComponentProviderContract   — extends ComponentProviderContract
+  └── QueueRouteProviderContract                                — Queue jobs and controllers
 ```
 
 The shared `ComponentProviderContract` lives in `Application/Provider/Contract`. Each protocol's contract lives in that

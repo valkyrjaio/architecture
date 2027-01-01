@@ -28,9 +28,9 @@ a provider builds it.
 
 ## Declaring a job
 
-A job route is a name, a description and a handler. Declare it on the method
-that handles it, where the language has a marker for that, and the collector
-reads each class a route provider lists.
+A job route is a name, a description and a handler. In a port that reads markers,
+declare it on the method that handles it. The collector reads each class a route provider
+lists.
 
 ```text
 @Name("orders")
@@ -69,8 +69,10 @@ holds the jobs of one area.
 
 ### Declaring routes in a provider
 
-A route provider returns the classes to scan and any prebuilt route. A
-component provider that implements Queue's `ComponentProviderContract` returns
+A route provider returns its routes. In a port that reads markers, it also returns the
+classes to scan.
+
+A component provider that implements Queue's `ComponentProviderContract` returns
 the route provider from `getQueueProviders`, and the application lists that
 component provider in its config
 ([Queue Application](application/README.md#the-component-provider)).

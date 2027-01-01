@@ -169,8 +169,8 @@ point the runtime at that entry and the framework owns everything inward.
 ### Declare routes
 
 Declare them in a **route provider** listed in the application's config, as a
-literal list the build tool can read. A port whose language has attributes or
-decorators may instead declare a route on the controller method and list the
+literal list the build tool can read. In a port that reads
+attributes, you can also declare a route on the controller method, and list the
 controller classes to scan ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A route states its path, the methods it answers, its name, and its handler.

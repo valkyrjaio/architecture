@@ -27,9 +27,8 @@ provider builds the handlers.
 
 ## Declaring a service
 
-Declare the service name on the class and the remote method on the method, where
-the language has a marker for that. The collector reads each class a route
-provider lists.
+In a port that reads markers, declare the service name on the class and the remote method
+on the method. The collector reads each class a route provider lists.
 
 ```text
 @Service(service: "example.Greeter")
@@ -57,8 +56,10 @@ class GreeterController {
 
 ### Declaring methods in a provider
 
-A route provider returns the classes to scan and any prebuilt route. A
-component provider that implements Grpc's `ComponentProviderContract` returns
+A route provider returns its routes. In a port that reads markers, it also returns the
+classes to scan.
+
+A component provider that implements Grpc's `ComponentProviderContract` returns
 the route provider from `getGrpcProviders`, and the application lists that
 component provider in its config
 ([Grpc Application](application/README.md#the-component-provider)).

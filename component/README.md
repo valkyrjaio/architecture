@@ -27,7 +27,7 @@ port.
 carries it so that every port's README for one component reads alike, and a
 reader who knows one port recognizes another.
 
-A port copies the file and changes five things:
+A port copies the file and makes these changes:
 
 1. Tags each `text` fence with the language, and fills it with that port's
    example.
@@ -37,6 +37,8 @@ A port copies the file and changes five things:
 4. Repoints the contract link at the branch this port targets.
 5. Repoints each link between a component README and a subcomponent README at
    the way this port spells the subcomponent's directory.
+6. Leaves `getControllerClasses` and `getListenerClasses` out of each example, in a port
+   that reads no markers.
 
 A port changes nothing else. The prose is the same in every port, so an edit to
 it belongs in the master rather than in one port's copy. A port that needs the

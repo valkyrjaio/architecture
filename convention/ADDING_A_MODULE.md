@@ -133,7 +133,8 @@ and so the contract has no default implementation.
 Two provider kinds, following the existing pairs:
 
 - **Service providers** publish the module's services into the container via a `publishers()` map
-  (kernel handler, `Router`, `RouteCollection`, collector, and the stage handlers). Publish the stage
+  (kernel handler, `Router`, `RouteCollection`, the stage handlers, and the collector in a port that
+  reads attributes). Publish the stage
   handlers as **singletons** so the `Router` and the kernel handler resolve the _same_ instances —
   otherwise per-route middleware in stages 6 and 7 silently never fires.
 - **Component providers** group the service providers and declare the module's route providers.

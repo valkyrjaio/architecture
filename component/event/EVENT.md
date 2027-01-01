@@ -26,15 +26,15 @@ stage to run middleware at. The pipeline belongs to the protocol components
 
 ## Hierarchy
 
-| Subcomponent | Holds                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| `Dispatcher` | the dispatcher, the one entry point a caller uses                                             |
-| `Collection` | the listener collection, keyed by event id                                                    |
-| `Collector`  | the readers that build listeners from a declaration, where the language declares one that way |
-| `Contract`   | the contracts an event implements to opt into a behavior                                      |
-| `Data`       | the listener data object, and the generated listener set                                      |
-| `Provider`   | the listener provider contract                                                                |
-| `Throwable`  | the component's throwable contract and its exceptions                                         |
+| Subcomponent | Holds                                                                               |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `Dispatcher` | the dispatcher, the one entry point a caller uses                                   |
+| `Collection` | the listener collection, keyed by event id                                          |
+| `Collector`  | the readers that build listeners from an attribute, in a port that reads attributes |
+| `Contract`   | the contracts an event implements to opt into a behavior                            |
+| `Data`       | the listener data object, and the generated listener set                            |
+| `Provider`   | the listener provider contract                                                      |
+| `Throwable`  | the component's throwable contract and its exceptions                               |
 
 A port adds `Attribute` when it reads attributes, and `Constant` when it needs string
 binding keys.

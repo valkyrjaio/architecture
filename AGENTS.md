@@ -107,8 +107,8 @@ one in full, with its reasons.
   them. Binding-_key_ constants files are a different thing. See §4.
 - **A design must be expressible in every language.** Before a shape is settled, state how each port expresses it. See
   [`PORTS.md`](convention/PORTS.md).
-- **Route middleware is appended, never deduplicated**, in every protocol, in the runtime collector and in `sindri`
-  codegen. The same middleware scheduled twice at a stage runs twice. Never add `distinct` / `array_unique` /
+- **Route middleware is appended, never deduplicated**, in every protocol, in the framework at run time and in
+  `sindri` codegen. The same middleware scheduled twice at a stage runs twice. Never add `distinct` / `array_unique` /
   `!contains` to middleware collection.
 
 Full detail: the component document for the component you are working in, and

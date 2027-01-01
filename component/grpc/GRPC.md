@@ -127,9 +127,7 @@ handler and the middleware.
 
 In a port that reads attributes, a service can be a class, and each remote method a method
 of that class. The class declares the full service name. Each method declares the remote
-method's name and which side streams.
-
-A method's own middleware is declared on the method, and the declaration is
+method's name and which side streams, and its own middleware. The middleware declaration is
 repeatable, so a method may carry several.
 
 The collector reads each class that declares a service and each method of it that
