@@ -189,11 +189,49 @@ Every port must have an adapter for an in-memory store.
 
 These are not a status, so a document can hold them:
 
-- the tool, the adapter or the spelling that a document assigns to a port
+- the tool, the adapter or the spelling that a document in `language/` assigns to that
+  language, or that another document names in an exception with its reason
 - a limitation of a language, its runtime or its ecosystem, and a permitted variation
 - a count that a definition fixes, such as the operations of a contract
 - a decision about support, with its versions and its dates
 - an upgrade guide and the changelog
+
+## Put each statement where it belongs
+
+This rule governs the architecture repository.
+
+**The root documents, `convention/` and `component/` apply to every language.** They
+state what each port must do. They name a language only for an exception, and they give
+the reason for the exception with it. Three lists also name each language: the ports,
+their package names, and their version support. An upgrade guide does too.
+
+**`language/<name>/` says how that language implements what the architecture requires,
+and why that way.** It applies to every repository of that language. It holds the tools,
+the spellings, the idioms, and each rejected alternative with its reason. It never
+contradicts a document that applies to every language.
+
+A reader who ports a feature reads the requirement once, and then the way that one
+language meets it. A detail of one language in a shared document hides the requirement
+from the readers of the other languages. An exception without its reason reads as an
+omission, and the next reader corrects it.
+
+A code example in a shared document still shows one language, because the example shows
+the rule and not the language ([Code examples](#code-examples)).
+
+```markdown
+<!-- Wrong — a list of languages and their spellings, in a document for every language. -->
+
+PHP declares a route with an attribute, Java with an annotation, and TypeScript with a
+decorator. Go does not have it.
+```
+
+```markdown
+<!-- Right — the requirement, then the exception with its reason. -->
+
+A port lets an application declare a route with a marker on the method that handles it.
+Go has no marker, because a Go program cannot read metadata on a method at run time. A
+Go application declares each route in a provider.
+```
 
 ## Never attach a pointer to the clause that says why
 
@@ -269,9 +307,8 @@ method that one delegates to is the mechanism that goes stale.
   [Verify every name](#verify-every-name).
 - **Tag every fence with its language** — `php`, `java`, `ts`, `go`, `python`,
   `bash`. Highlighting and tooling read the tag.
-- **Show PHP first.** Add a second
-  example only for a language whose spelling differs. A Layer-2 guide shows only
-  its own language.
+- **Show the code of a port in PHP in a shared document.** A document in
+  `language/<name>/` shows only its own language.
 - **The shape is what has to be right, not the surroundings.** An example is an
   illustration, not a compilable unit. See
   [An example illustrates, it does not compile](#an-example-illustrates-it-does-not-compile).

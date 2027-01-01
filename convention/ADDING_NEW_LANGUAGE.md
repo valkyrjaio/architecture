@@ -6,11 +6,11 @@ documents, to the `template` repo, to the reusable CI workflows and rulesets in
 `.github`, to the framework/build-tool repos themselves.
 
 > **How to read this.** The body (§0–§9) is written to be **language-agnostic** —
-> it describes the process and the invariants that hold for _any_ port. Concrete,
-> language-specific quirks live in the **Findings log** (§10). Wherever the body
-> says "see Findings," expect that a real language hit a wrinkle there and yours
-> might too. When you finish a port, append your own findings — this is a living
-> document.
+> it describes the process and the invariants that hold for _any_ port. The
+> **Findings log** (§10) gives examples of the quirks of a language. Wherever the
+> body says "see Findings," expect that your language can have a similar quirk.
+> Write what you find for your own language in `language/<lang>/README.md`, not in
+> the log.
 
 ---
 
@@ -347,9 +347,9 @@ attribute/decorator contracts).
   class→file references itself; it tolerates only the simple literal shapes the providers
   actually use (arrays/objects of class references). This is what lets it run before the
   app is runnable.
-- **AST engine is per-language → Findings.** Which parser/analyzer and code-emitter the
+- **The AST engine is per-language.** Which parser/analyzer and code-emitter the
   tool uses (e.g. a compiler-API wrapper vs. the stdlib AST module vs. an analysis
-  framework) is a language decision recorded in Phase 0 and detailed in the Findings log.
+  framework) is a language decision recorded in Phase 0 and detailed in `language/<lang>/README.md`.
 - **Distribution.** Ship it as a runnable CLI via a `bin`/console entry (some ecosystems
   bundle to a single self-contained executable; others expose an installed console
   script) so every consuming repo invokes it by the same command name through the root
@@ -502,7 +502,7 @@ fixtures.
 
 Concrete, language-specific wrinkles that arose per port. Treat each as a
 _possibility to check for_ in your language — the analogous issue may or may not
-apply. Append a section when you finish a port.
+apply. Write the findings of a new port in `language/<lang>/README.md`.
 
 ### Python
 

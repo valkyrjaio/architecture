@@ -10,7 +10,8 @@ a reader who knows one port can read another.
 
 This repository is not end-user documentation, and it is not a design journal. A
 document here earns its place by stating a rule that holds **across** languages.
-How one port spells that rule lives in that port, next to the code.
+How one language implements that rule, and why that way, lives in
+`language/<name>/`.
 
 ## The promise
 
@@ -41,7 +42,7 @@ code its own way only where a document leaves the spelling to it.
 | ------------- | ------------------------------------------------------- |
 | `component/`  | one lowercase directory per component                   |
 | `convention/` | a rule that holds across every component and every port |
-| `language/`   | the per-port deltas, one directory per language         |
+| `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |
 
 The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti). Each
