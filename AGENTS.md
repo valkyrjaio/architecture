@@ -243,7 +243,8 @@ Then:
     value, through a warning, and through a throwable. A call can also do part
     of the work and report the count instead of a failure. Handle each one. A
     guard written from memory handles the failure the author remembered. See
-    §7.
+    [`REVIEWS.md`](convention/REVIEWS.md#review-your-own-diff-before-you-push)
+    for an example.
 18. **Push work that is ready to review.** Review your own diff before you push
     it. See §7.
 
@@ -628,9 +629,10 @@ Review the diff yourself first, and read the branch's commits too. Look for thes
 
 - a claim you did not check (§3, rule 16)
 - a test that passes for a wrong implementation
+  ([`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md#a-test-cannot-take-its-expected-value-from-the-code-under-test))
 - a document that this change, or a later commit on the branch, made false (§3, rule 11)
 - a line that breaks a documentation rule
-- a fix that answers part of the finding it came from
+- a fix that answers part of the finding it came from, because a finding that lists criteria is a checklist
 - a commit that reverses an earlier commit on the branch
 - a failure of the call you wrapped that no guard handles (§3, rule 17)
 
