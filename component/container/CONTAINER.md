@@ -32,9 +32,9 @@ constructs its own dependency, and a class never reaches for a global.
 | `Provider`   | the service provider contract, and the component providers |
 | `Throwable`  | the component's throwable contract and its exceptions      |
 
-A port adds `Constant` when it needs a binding-key constants file; a language that
-names a class natively needs none. A port that reads attributes may also add a segment for the marker that declares a provider
-method. The binding-key rule is in
+A port adds `Constant` when it needs a binding-key constants file; a language that names
+a class natively needs none. A port that reads attributes may also add a segment for the
+marker that declares a provider method. The binding-key rule is in
 [`CONTAINER_BINDINGS.md`](../../convention/CONTAINER_BINDINGS.md).
 
 ---

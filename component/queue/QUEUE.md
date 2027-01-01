@@ -134,9 +134,9 @@ entry, or point your existing web server at the entry that receives a sent job.
 
 ### Declare job routes
 
-A job name routes to a handler, exactly as a path routes to a controller. Declare
-the routes in a **route provider** listed in the config, as a literal list.
-In a port that reads attributes, you can also declare one on the handler method
+A job name routes to a handler, exactly as a path routes to a controller. Declare the
+routes in a **route provider** listed in the config, as a literal list. In a port that
+reads attributes, you can also declare one on the handler method
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 The route's name is the job's `name` field on the wire. It is a plain string, so
