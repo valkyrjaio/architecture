@@ -302,7 +302,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 
 ## The harness vectors
 
-This section defines the vectors of the harness itself. A Forseti revision that a harness package pins must hold them, in the directory `test-vector-harness/` at its root. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. The vectors therefore land in Forseti before the first harness package starts. A package has no release until it passes them, so a repository that uses the package does not run them again.
+This section defines the vectors of the harness itself. A Forseti revision that a harness package pins must hold them, in the directory `test-vector-harness/` at its root. **Each harness package runs them in its own checks**, at the revision that its own `parity.json` pins. A package has no release until it passes them, so a repository that uses the package does not run them again.
 
 ```text
 test-vector-harness/

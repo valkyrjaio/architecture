@@ -176,9 +176,10 @@ The generated data class of each major component references providers from multi
 file. Identical class names across components produce namespace
 collisions that prevent compilation. Unique names are a hard requirement, not a style preference.
 
-**Why this wasn't a problem in PHP:** PHP callables in the cache used fully qualified class names —
-`\Valkyrja\Http\Provider\HttpServiceProvider::publishRouter`. No import statement required, no collision possible. Two
-classes named `ServiceProvider` in different namespaces coexist without conflict because the FQN distinguishes them.
+**PHP does not have this problem.** A PHP callable can use a fully qualified class name —
+`\Valkyrja\Http\Provider\HttpServiceProvider::publishRouter`. No import statement is required, and no collision is
+possible. Two classes named `ServiceProvider` in different namespaces coexist without conflict because the FQN
+distinguishes them. PHP uses the same unique names, because a provider has the same name in every port.
 
 Other languages do not support this:
 
@@ -191,8 +192,7 @@ Other languages do not support this:
 - **TypeScript** — same as Python; named imports collide on the simple name
 
 Unique class names across the framework eliminate the collision entirely — no aliasing, no FQN workarounds, no
-language-specific hacks. The convention that PHP could get away without now becomes a hard requirement for the
-multi-language ports.
+language-specific hacks.
 
 **Cross-application and package collisions:** The naming convention solves collisions within the framework but does not
 prevent collisions between the framework and application code, or between third-party packages. If a developer's

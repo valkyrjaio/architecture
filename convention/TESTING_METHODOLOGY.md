@@ -223,12 +223,11 @@ follows this pattern:
    failure paths run without a live runtime.
 4. **Prove it end to end once.** A smoke test boots a real application and drives the whole per-request path —
    convert the native request → dispatch → emit through the native response — with only the irreducible runtime call
-   doubled. The starter applications go further and start the real server, make a live HTTP request, and assert the
-   rendered response, each gated on that runtime being available so it skips cleanly where absent.
+   doubled. A starter application also starts the real server, makes a live HTTP request, and asserts the rendered
+   response. Each such test skips where that runtime is not available.
 
-The payoff is that the defects this shape hides get caught: a worker that ignored the runtime's request and rebuilt it
-from globals, and one that never wrote the response back to the runtime at all, both looked fine until a test made a
-real request.
+These tests catch the defects that the shape hides, such as a worker that ignores the runtime's request and rebuilds it
+from globals, or one that never writes the response back to the runtime.
 
 ---
 

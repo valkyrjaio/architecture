@@ -161,8 +161,8 @@ in a framework repo      [GitHub] docs: Add a PR template superseding the org-wi
 ```
 
 This rule is **positional, not permanent**. `Http` and `Cli` are roots in the
-framework today because they live there. Were either split into its own repo, it
-would retire as a root _within that repo_ while remaining a good root anywhere that
+framework because they live there. Were either split into its own repo, it would
+retire as a root _within that repo_ while remaining a good root anywhere that
 integrates with it.
 
 ### The vocabulary is open
@@ -423,7 +423,7 @@ way. Reverts should be rare enough that the exemption costs nothing.
 
 Only the _shape_ is machine-checked. The root vocabulary is open by design, so no
 pattern can validate it — the pattern accepts any bracketed word, and `[http]`
-passes. Root choice and casing are review's job, as they are today.
+passes. Root choice and casing are review's job.
 
 The release run's own commits are pushed directly to a version branch and never
 appear in a pull request, so the check never sees them. That makes the locked forms
@@ -431,10 +431,9 @@ below the only thing keeping them correct.
 
 ## Locked automated forms
 
-Automation emits far more history than people do — the workflow-ref sweep alone
-accounts for roughly 500 commits. These forms are **fixed**, and the workflow that
-emits each one is named so the two cannot drift apart. Anything generated must
-match exactly.
+Automation emits far more history than people do. These forms are **fixed**, and the
+workflow that emits each one is named so the two cannot drift apart. Anything
+generated must match exactly.
 
 | Form                                                  | Kind     | Emitted by                        |
 | ----------------------------------------------------- | -------- | --------------------------------- |

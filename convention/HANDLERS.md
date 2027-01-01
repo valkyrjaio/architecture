@@ -86,7 +86,7 @@ language cannot scan supports only it.
 **A handler is named, not inlined, wherever a declaration is read statically.** A
 route in a provider list and a handler on an attribute both name a method, because
 the build tool has to carry the handler into generated output and cannot carry a
-function body. Two languages also reject an inline function in an attribute
+function body. Some languages also reject an inline function in an attribute
 argument outright, since the argument has to be a constant expression.
 
 An inline function is fine where nothing reads the declaration — a route built and
@@ -110,7 +110,7 @@ cache carries has to be the same handler the uncached path uses. A generated
 handler would be a second implementation, and the two would drift.
 
 Generating one would also need the tool to infer every dependency a method
-takes, from the method body, in five languages. The application already states
+takes, from the method body, in every language. The application already states
 the handler it wants, so inferring it buys nothing.
 
 ---
