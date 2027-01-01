@@ -52,12 +52,12 @@ requestHandler = container.getSingleton(RequestHandlerContract)
 requestHandler.run(request)
 ```
 
-| Method      | Does                                                                              |
-| ----------- | --------------------------------------------------------------------------------- |
-| `run`       | calls `handle`, `send` and `terminate` in order                                   |
-| `handle`    | produces the response from the stages before `SendingResponse`, and sends nothing |
-| `send`      | runs `SendingResponse`, and sends the response that the stage returned            |
-| `terminate` | runs `ResponseSent`                                                               |
+| Method      | Does                                                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `run`       | calls `handle`, `send` and `terminate` in order                                                                  |
+| `handle`    | produces the response from the stages before `SendingResponse`, and sends nothing                                |
+| `send`      | runs `SendingResponse`, adds the [collected cookies](#set-a-cookie-without-the-response), and sends the response |
+| `terminate` | runs `ResponseSent`                                                                                              |
 
 An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
@@ -733,7 +733,8 @@ class ThemeService {
 ```
 
 Each request has a collection of its own. A second cookie with the same name, domain and
-path replaces the first one. `getAll` returns every cookie in the collection.
+path replaces the first one. `getAll` returns every cookie in the collection. To expire a
+cookie, add one with the same name, domain and path, and an expiry in the past.
 
 Resolve such a service from the container of the request. The container that the requests
 share holds no collection, so the service cannot be built there.

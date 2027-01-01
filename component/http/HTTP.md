@@ -631,8 +631,8 @@ replace it and because `send` adds the collected cookies.
 
 ### The response cookie collection
 
-Some code sets a cookie and has no access to the response, such as a session that keeps
-its values in a cookie. That code adds the cookie to the **response cookie collection**,
+Some code sets a cookie and has no access to the response, such as a session that lives
+in a cookie. That code adds the cookie to the **response cookie collection**,
 `ResponseCookieCollectionContract`:
 
 | Method   | Does                                                                           |
@@ -645,17 +645,22 @@ place, so this one is in `Server/` and not in `Message/`.
 
 **Each request has a collection of its own.** `handle` sets a new, empty one on the
 container before the `RequestReceived` stage. A cookie of one visitor then never reaches
-another one.
+another one. No service provider binds the collection. A service that needs the collection
+then fails to build in the container that the requests share.
 
 **`send` adds the cookies to the response after `SendingResponse`, and before it delivers
 the response.** It adds each one as `withCookie` does, and it keeps every `Set-Cookie`
-header that the response has. The response on the container, the response that the client
-receives and the response that `terminate` receives then hold the same cookies.
+header that the response has. The container, the client and `terminate` then all receive
+the response with the cookies. `send` adds nothing when the container holds no collection,
+which happens when a caller calls `send` without `handle`.
 
-**`terminate` receives the cookies after a failed `SendingResponse` stage too.** The
-handler adds them to the response that `handle` returned. The response cache refuses a
-response with a `Set-Cookie` header, so it never stores a page that belongs to one
-visitor.
+**`terminate` receives the cookies after a failed `SendingResponse` stage too.** `run`
+adds them to the response that `handle` returned. An entry that calls the steps itself does
+the same. The response cache refuses a response with a `Set-Cookie` header, so it never
+stores a response with a collected cookie.
+
+The response has no collected cookie yet in the `SendingResponse` stage. Middleware of that
+stage reads the cookies with `getAll`.
 
 Warning: never send a cookie through a function of the runtime. The cookie is then not on
 the response, so the response cache stores the page. An entry that sends only the response
@@ -697,6 +702,7 @@ fresh HTTP application to read the route collection
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
 | an `Attribute` routing subcomponent                                     | reading attributes is optional                                                                                |
 | a `Collector` routing directory                                         | only a port that reads attributes needs one                                                                   |
+| the response cookie collection                                          | only a port with code that sets a cookie without the response needs one                                       |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 
