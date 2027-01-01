@@ -55,7 +55,7 @@ call site's, which is almost everywhere.
 ```text
 logger = container.getSingleton(LoggerContract)
 
-logger.info("Order placed")
+logger.info("orders: Order placed")
 ```
 
 ### A named adapter, where the destination is the point
@@ -66,7 +66,7 @@ environment is — an audit trail that has to land in the same place everywhere.
 ```text
 auditLogger = container.getSingleton(StandardLogger)
 
-auditLogger.info("Order placed", { orderId: order.id })
+auditLogger.info("orders: Order placed", { orderId: order.id })
 ```
 
 ### A contract of your own, per logging activity
@@ -174,7 +174,7 @@ class UserController {
     construct(logger: UserLoggerContract) { }
 
     show(request) {
-        this.logger.info("Profile viewed", { userId: request.params.id })
+        this.logger.info("users: Profile viewed", { userId: request.params.id })
     }
 }
 ```
@@ -206,10 +206,14 @@ Context is optional on every method. The severity decides where a record goes,
 and whether it wakes anyone.
 
 ```text
-logger.info("Order placed")
-logger.warning("Payment gateway slow to answer")
-logger.error("Payment declined")
+logger.info("orders: Order placed")
+logger.warning("payments: Gateway slow to answer")
+logger.error("payments: Payment declined")
 ```
+
+Start the message with the component that the record is about, in the form
+`component: what happened`. A reader then finds every record of one component. This
+is a recommendation, and no logger checks it.
 
 A longer example, in a controller:
 
@@ -221,7 +225,7 @@ class OrderController {
     place(request) {
         order = this.orders.create(request.body)
 
-        this.logger.info("Order placed", { orderId: order.id })
+        this.logger.info("orders: Order placed", { orderId: order.id })
 
         return response.created(order)
     }
@@ -230,14 +234,15 @@ class OrderController {
 
 ### Record a throwable with `throwable`
 
-Use `throwable` wherever the application catches one. It records the throwable's
-type, its message and its trace, and it puts the throwable in the context itself.
+Use `throwable` wherever the application catches one. The record
+holds the throwable's trace code, its type, its message and its trace. The context
+that you pass goes through as it is.
 
 ```text
 try {
     gateway.charge(order)
 } catch (throwable) {
-    logger.throwable(throwable, "Charge failed")
+    logger.throwable(throwable, "payments: Charge failed")
 }
 ```
 
@@ -251,7 +256,7 @@ Where the severity is a value rather than a decision in the code, pass it:
 ```text
 severity = response.ok ? Severity.INFO : Severity.ERROR
 
-logger.log(severity, "Webhook delivered", { status: response.status })
+logger.log(severity, "webhooks: Webhook delivered", { status: response.status })
 ```
 
 ## Context
@@ -261,10 +266,10 @@ record, and the adapter writes it beside the message rather than inside it.
 
 ```text
 // Wrong. The id is in the message, so every record reads differently.
-logger.info("User 4821 failed to sign in")
+logger.info("users: User 4821 failed to sign in")
 
 // Right. The message is constant, and the id is context.
-logger.info("User failed to sign in", { userId: user.id })
+logger.info("users: User failed to sign in", { userId: user.id })
 ```
 
 The difference matters once there is more than one record. A message that stays
@@ -276,13 +281,6 @@ What an adapter does with the map depends on the adapter. One writing a line to 
 file appends the map to the line. One sending to a hosted service sends the map
 as fields that service can query. Either way, a value a reader needs goes in the
 context and not in the message.
-
-An adapter may also interpolate a context value into the message where the
-message names it. A port documents the form its own adapters accept.
-
-```text
-logger.info("User {userId} failed to sign in", { userId: user.id })
-```
 
 ## Configuration
 
@@ -331,22 +329,29 @@ registered first, which [Adding an adapter](#adding-an-adapter) covers.
 
 ### Available adapters
 
-| Adapter         | Writes to                             |
-| --------------- | ------------------------------------- |
-| standard writer | the ecosystem's own logging interface |
-| null writer     | nowhere; every record is discarded    |
+| Adapter          | Writes to                             |
+| ---------------- | ------------------------------------- |
+| standard writer  | the ecosystem's own logging interface |
+| file writer      | a file on disk                        |
+| in-memory writer | a list that a test reads back         |
+| null writer      | nowhere; every record is discarded    |
 
-Every port ships both. A port adds a row for each further integration it ships.
+Every port ships the last three. A port whose standard writer already writes files
+uses it as the file writer. A port adds a row for each further integration it ships.
+
+Each of these writes the same text for the same record in every language, and
+[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/log/LOG.md)
+defines that text.
 
 ### Configuring the standard writer
 
 | Property        | Holds                         | Default                      |
 | --------------- | ----------------------------- | ---------------------------- |
-| `standardName`  | the channel the records go to | the application, and today   |
+| `standardName`  | the name of the file          | the application, and today   |
 | `standardPath`  | where the records are written | the framework's log location |
 | `standardLevel` | the lowest severity it writes | `debug`                      |
 
-A default that is only known at run time, such as today's date in a channel name,
+A default that is only known at run time, such as today's date in the name of a file,
 is not a value the config holds. The adapter derives it when it builds.
 
 `standardLevel` drops every record below it. Setting it to `error` on a hosted
@@ -361,6 +366,22 @@ class Config implements ConfigContract, LogConfigContract, LogStandardConfigCont
     standardLevel = Severity.WARNING
 }
 ```
+
+### Configuring the file writer
+
+| Property    | Holds                         | Default                      |
+| ----------- | ----------------------------- | ---------------------------- |
+| `fileName`  | the name of the file          | the application, and today   |
+| `filePath`  | where the records are written | the framework's log location |
+| `fileLevel` | the lowest severity it writes | `debug`                      |
+
+A port whose standard writer already writes files has no config for a file writer.
+
+### Configuring the in-memory writer
+
+| Property        | Holds                         | Default |
+| --------------- | ----------------------------- | ------- |
+| `inMemoryLevel` | the lowest severity it writes | `debug` |
 
 ### Configuring the null writer
 
@@ -453,9 +474,13 @@ class LogServiceProvider implements ServiceProviderContract {
         return {
             LogConfigContract: [self, "publishConfig"],
             LogStandardConfigContract: [self, "publishStandardConfig"],
+            LogFileConfigContract: [self, "publishFileConfig"],
+            LogInMemoryConfigContract: [self, "publishInMemoryConfig"],
             LoggerContract: [self, "publishLogger"],
             StandardLogger: [self, "publishStandardLogger"],
             StandardWriter: [self, "publishStandardWriter"],
+            FileLogger: [self, "publishFileLogger"],
+            InMemoryLogger: [self, "publishInMemoryLogger"],
             NullLogger: [self, "publishNullLogger"],
         }
     }
@@ -490,5 +515,7 @@ class LogServiceProvider implements ServiceProviderContract {
     static publishNullLogger(container) {
         container.setSingleton(NullLogger, new NullLogger())
     }
+
+    // ...one publisher for each other binding
 }
 ```
