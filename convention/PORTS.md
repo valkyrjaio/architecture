@@ -136,7 +136,7 @@ Every port shares the same architectural identity:
 - Decorators are executable at import time, so a decorator must be metadata only and never self-register
 - **Minimum version: Python 3.14**
 - GIL limits true thread parallelism — ASGI async is the idiomatic concurrency model
-- An import runs its module at once, so no contract relies on a lazy import
+- By default, an import runs its module at once, and no contract relies on a lazy import
 - String constants for binding keys — same as Go and TypeScript, sindri generates constants files
 - For Lambda workloads where cold starts remain a concern, switch to the Go or TypeScript port
 - `inspect.getfile()` resolves class to source file — equivalent of PHP's `ReflectionClass::getFileName()`
