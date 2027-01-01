@@ -136,8 +136,8 @@ if (! container.has(ReportContract)) {
 not have registered something branches on `has` rather than catching a failure.
 
 `isSingletonBinding` and `isSingletonInstance` exist because a deferred singleton
-and a built one are both singletons. A caller that wants to know whether construction has already
-happened asks `isSingletonInstance`.
+and a built one are both singletons. A caller that wants to know whether
+construction has already happened asks `isSingletonInstance`.
 
 ## Providers
 
