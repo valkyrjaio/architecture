@@ -80,7 +80,7 @@ Each kind holds each of these classes, named for the kind.
 | `<Kind>/Throwable/Exception/<Kind>InvalidFromValueException` | raised for a value the kind rejects |
 
 A kind adds a class of its own where the kind has more than one shape, such as a
-boolean that is always true, or an array that cannot be empty. It adds a `Factory/`
+boolean's constants, or an array that cannot be empty. It adds a `Factory/`
 where construction takes work beyond proving the value, and a `Support/` for a
 calculation the type delegates.
 
