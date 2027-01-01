@@ -260,9 +260,9 @@ Then compare the four maps of `AppHttpRoutingData` with the earlier ones: `route
 
 **Release a new decorator in this order: the framework, then Sindri, then the
 application.** The application imports the decorator from the framework package, so
-the framework is first. Sindri finds a decorator by its name. An application that
-uses a decorator before Sindri reads it gets the value without the cache, and loses
-it with the cache.
+the framework is first. Sindri finds a decorator by its name. An application can
+use a decorator that its version of Sindri does not read. The value of that
+decorator then applies without the cache, and it is lost with the cache.
 
 ---
 
