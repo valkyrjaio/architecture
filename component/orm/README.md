@@ -623,8 +623,8 @@ post.title = "The first title"
 posts.update(post)
 ```
 
-An `update` with no property to write sends no statement and reports no failure, so an
-application can call it without a check for a change:
+An application can call `update` without a check for a change. On an entity that is not
+dated, an `update` with no property to write sends no statement and reports no failure:
 
 ```text
 post = posts.find(1)
@@ -633,8 +633,8 @@ post = posts.find(1)
 posts.update(post)
 ```
 
-On a dated entity, the modified date can be the only change. The `update` then writes
-that date alone.
+An `update` of a dated entity always writes the modified date, also when nothing else
+changed.
 
 ## Wrapping a multi-record change in a transaction
 
