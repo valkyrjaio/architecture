@@ -165,7 +165,7 @@ build tool reads the map from AST, and does not read the body of a publisher. A 
 package-level function.
 
 The generated file has no receiver `p`. The build tool therefore writes a method reference on a new provider value, such as
-`(&provider.UserServiceProvider{}).PublishUserRepository`. The tool qualifies a package-level function with its package.
+`(&userProvider.UserServiceProvider{}).PublishUserRepository`, where `userProvider` is the import alias of the package. The tool qualifies a package-level function with its package.
 
 ```go
 // package: github.com/valkyrjaio/valkyrja-go/vN/container/provider/contract

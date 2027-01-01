@@ -41,7 +41,7 @@ PSR-4 maps the namespaces. Each repository has one source root and one test root
 ### Unique provider names
 
 A provider has the same name in every port, and the name is unique in the framework. The generated cache of PHP does not
-need that, because it writes the full name of each class.
+need that, because it writes the full name of each provider.
 [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
 
 ## Class references

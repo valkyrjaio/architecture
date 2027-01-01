@@ -174,10 +174,10 @@ wider question, because a caller catches one beside throwables of other componen
 ### The Forcing Function
 
 The generated data class of each major component references providers from multiple components in a single generated
-file. Where that file imports each class by its simple name, two classes with the same simple name collide. The file
-does not compile, or one class replaces the other. Unique names are a hard requirement, not a style preference.
+file. Where that file imports the classes by their simple names at the top, two classes with the same simple name
+collide. The file does not compile, or one class replaces the other. Unique names are a hard requirement, not a style preference.
 
-A generated file can avoid the collision, for example when it writes the full name of each class. Such a port uses the
+A generated file can avoid the collision, for example when it writes the full name of each provider. Such a port uses the
 same unique names, because a provider has the same name in every port. `language/<name>/CONVENTIONS.md` gives the reason
 in each language.
 

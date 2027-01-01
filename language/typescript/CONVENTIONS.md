@@ -29,8 +29,8 @@ Scaffold each new repository from it.
 
 ### Unique provider names
 
-Two named imports of the same simple name in one file do not compile, and the generated cache names the providers
-of many components. So a provider has a name that is unique in the framework.
+The generated cache imports the providers of many components by their simple names at the top of one file. Two named
+imports of the same simple name do not compile there, and a tool that keeps one of them calls the wrong provider. So a provider has a name that is unique in the framework.
 [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
 
 ### The compiler
