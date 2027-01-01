@@ -427,10 +427,11 @@ The component says who the caller is and carries the permissions attached. What
 those permissions mean is the application's, enforced in middleware at the
 `RouteMatched` stage ([`LIFECYCLE.md`](../../convention/LIFECYCLE.md)).
 
-### Regenerate the session identifier on sign-in
+### The session identifier changes on sign-in
 
-Authentication changes the trust level, so the session identifier changes with it
-([`SESSION.md`](../session/SESSION.md)).
+Authentication changes the trust level, so the session identifier changes with it. The
+session authenticator must call `setGeneratedId` by itself when a user signs in
+([`SESSION.md`](../session/SESSION.md)). An application adds no call of its own.
 
 ---
 

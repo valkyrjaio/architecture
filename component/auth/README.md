@@ -323,12 +323,15 @@ application with several authenticated users signs one of them out.
 authenticator.unauthenticate(user.getIdValue())
 ```
 
-### Regenerate the session identifier on sign-in
+### The session identifier changes on sign-in
 
-Warning: a session identifier that survives the sign-in lets anyone who knew it
-before act as the user after. Authentication changes the trust level, so
-regenerate the identifier once `authenticate` returns
-([Session](../session/README.md)).
+An identifier that survives the sign-in lets anyone who knew it before act as the user
+after. So the session authenticator replaces the identifier of the session when a user
+signs in, and your application adds no call for it.
+
+An application that carries the identifier itself, as with the cache session, reads the
+new one with `getId` after `authenticate` returns, and gives it to the visitor
+([Session](../session/README.md#passing-the-id-of-a-visitor-to-the-cache-adapter)).
 
 ### Read who the caller is
 
