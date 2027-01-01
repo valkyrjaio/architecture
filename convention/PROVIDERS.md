@@ -179,7 +179,7 @@ collisions that prevent compilation. Unique names are a hard requirement, not a 
 **PHP does not have this problem.** A PHP callable can use a fully qualified class name —
 `\Valkyrja\Http\Provider\HttpServiceProvider::publishRouter`. No import statement is required, and no collision is
 possible. Two classes named `ServiceProvider` in different namespaces coexist without conflict because the FQN
-distinguishes them.
+distinguishes them. PHP uses the same unique names, because a provider has the same name in every port.
 
 Other languages do not support this:
 

@@ -1,6 +1,6 @@
 # CI Tools
 
-The CI toolchain for each Valkyrja port. Tools are grouped by role so equivalents across languages are easy to identify.
+The CI toolchain of a Valkyrja port: the roles, and the tools that fill them. Tools are grouped by role so equivalents across languages are easy to identify.
 
 **The gate of each port must have a check for each role**, except automated migration and mutation testing. A role with no
 ready tool takes a check that this project writes.
