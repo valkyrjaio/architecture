@@ -466,6 +466,9 @@ The component ships one provider per area, and they bind:
 | `ServiceHandlerContract`    | the handler that runs a call end to end               |
 | each shipped middleware     | bound under its own name                              |
 
+The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
+`RouteDispatched`. The provider of `Middleware` binds the others.
+
 ```text
 class GrpcServerServiceProvider implements ServiceProviderContract {
 
