@@ -116,6 +116,33 @@ the tool. In a `ci-*` package, the command writes the compiled output.
 Prettier config: 4-space indent, single quotes, `printWidth: 120`, trailing
 commas `all`.
 
+### Why these tools
+
+- **ESLint and Prettier** do different work, and the port needs both. Prettier does the format. ESLint with
+  typescript-eslint does the lint rules, which include the rules that need type information, such as
+  `no-floating-promises`.
+- **Prettier, and not Biome.** Biome is faster, and one binary does the format and the basic lint rules. Biome cannot
+  replicate the rules that need type information. ESLint therefore stays in either case, and Biome would only take the
+  place of Prettier.
+- **The architecture rules** are typescript-eslint rules that this project writes. They check the name, the directory and
+  the kind of each type, and the direction of the imports.
+- **Semgrep** reads one function at a time in the Community Edition.
+- **Knip reports the public API of the framework as unused.** List the entry files, and let Knip read the tests too.
+- **Vitest, and not Jest.** Jest is the alternative for a project that does not use Vite.
+
+The baseline of `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true
+  }
+}
+```
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the

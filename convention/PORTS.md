@@ -91,7 +91,7 @@ Every port shares the same architectural identity:
 
 **Worker mode:** JVM stays warm, Project Loom virtual threads, no FrankenPHP equivalent needed
 
-**Build toolchain:** [`CI_TOOLS.md`](CI_TOOLS.md#java)
+**Build toolchain:** [`java/AGENTS.md`](../language/java/AGENTS.md#build--ci-tools-gradle)
 
 **Package namespace:** `io.valkyrja`
 

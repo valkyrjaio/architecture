@@ -144,6 +144,15 @@ root `composer.json` script shortcuts** — check that file first for exact name
 | Branch coverage (`valkyrja`)        | PHPUnit         | `composer phpunit-path-coverage-parallel`          |
 | Mutation testing                    | Infection       | `composer infection`, on a schedule, not the gate  |
 
+### Why these tools
+
+- **PHPStan and Psalm** do the same work in part, and the port needs both. PHPStan is stronger on the inference of types.
+  Psalm also does the taint analysis, and it finds dead code (`findUnusedCode`).
+- **Psalm reports the public API of the framework as unused.** Mark the API with `@psalm-api`, and let Psalm read the tests
+  too.
+- **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
+- **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the

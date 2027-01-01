@@ -156,6 +156,41 @@ uv run poe ruff-format      # write the format
 uv run poe copyright-header # write the license header
 ```
 
+### Why these tools
+
+- **The check on `ast` and `import-linter` divide the work.** `import-linter` reads the import graph only. So a check that
+  this project writes reads the source with `ast`, and it enforces the structure taxonomy.
+- **Ruff and mypy** do different work, and the port needs both. Ruff does the format and the lint rules, and it takes the
+  place of flake8, black and isort. mypy checks the types.
+- **Vulture reports the public API of the framework as unused.** Name the API in a whitelist, and let Vulture read the tests
+  too.
+- **No tool does an automated migration.** The port requires a recent Python version, so it has no old code to migrate.
+  Write a script for a migration.
+- **mutmut or Cosmic Ray** does the mutation testing.
+
+The baseline of `pyproject.toml`:
+
+```toml
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "B", "S", "UP", "RUF", "PLR0915", "C901"]
+
+[tool.ruff.lint.pylint]
+max-statements = 25
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+```
+
 ### CI gate (run before done)
 
 **Every check green, all tests pass, coverage 100% (line and branch).** Run the
@@ -226,5 +261,5 @@ header, and the `copyright-header` task runs it.
 ---
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
-[`PORT_PARITY.md`](../../convention/PORT_PARITY.md), and the Python section of
+[`PORT_PARITY.md`](../../convention/PORT_PARITY.md), and
 [`CI_TOOLS.md`](../../convention/CI_TOOLS.md).
