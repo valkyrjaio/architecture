@@ -39,8 +39,8 @@ any work, take these steps:**
 
 1. Open [Read before you start](README.md#read-before-you-start) in the `README.md` of the `architecture` repository, and
    not in the `README.md` of the repository that you work in.
-2. Find the row for your work, and read the documents that it names. The path of each one is at the end of that file, and
-   it starts at the root of `architecture`.
+2. Find the row for your work, and read the documents that it names. The path of each one is at the end of that file. A
+   relative path starts at the root of `architecture`.
 3. Open the guide of the language, `language/<name>/AGENTS.md` in `architecture`, and do the same with its table.
 
 When you start or extend a port, read the documents in
@@ -786,7 +786,7 @@ A contract carries no code example, because an example in one language becomes
 the spelling a port copies instead of the contract it must satisfy. The examples
 live in that component's `README.md` in each port, copied from the master.
 
-The repository `README.md` names the documents of `convention/` [for each kind of
+The `README.md` of the `architecture` repository names the documents of `convention/` [for each kind of
 work](README.md#read-before-you-start), and it [lists every one of them](README.md#conventions).
 
 The component that the work touches has its own document:

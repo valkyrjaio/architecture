@@ -49,7 +49,7 @@ more than one row, read the documents of each:
 
 | Before you                            | Read                                                                                               |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| read this repository the first time   | [Principles], [Ports], [Port parity], [Lifecycle]                                                  |
+| work here for the first time          | [Principles], [Ports], [Port parity], [Lifecycle]                                                  |
 | start or extend a port                | [the reading order](#the-reading-order-for-a-port)                                                 |
 | add a language                        | [Adding a language], [Package naming], [CI tools]                                                  |
 | add a repository                      | [Repository shape], [Repository naming], [Package naming], [Copyright header]                      |
