@@ -9,7 +9,7 @@ method:
 2. **Does the caller's own value change?**
 
 The prefix answers both. This document defines each prefix. "Method names" in
-`language/<name>/AGENTS.md` gives the spelling in that language.
+`language/<name>/CONVENTIONS.md` gives the spelling in that language.
 
 ---
 
@@ -126,7 +126,7 @@ declares.
 
 Go has no exceptions, so a Go method that can fail returns an `error`, and its signature
 does not match the other ports. The prefix and its meaning do not change
-([`language/go/AGENTS.md`](../language/go/AGENTS.md#method-names)).
+([`language/go/CONVENTIONS.md`](../language/go/CONVENTIONS.md#method-names)).
 
 | Prefix                                   | Every other port             | Go                               |
 | ---------------------------------------- | ---------------------------- | -------------------------------- |

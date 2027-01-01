@@ -21,29 +21,22 @@ Kotlin idiom.
 
 ## Read before you start
 
-| Before you                            | Read                       |
-| ------------------------------------- | -------------------------- |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md) |
+| Before you                                   | Read                               |
+| -------------------------------------------- | ---------------------------------- |
+| add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md) |
+| write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)         |
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from **`project-template-kotlin`** — the source
-  of truth for repo/file/class structure (canonical rule: §3.9).
-- **Package root:** `io.valkyrja` (shared with Java; JVM interop). Components map
-  to lowercase packages exactly as Java.
-- **Contracts:** `interface` named `*Contract`. **Abstract** → `abstract class`;
-  **enums** → `enum class`. The registration data and the configs →
-  `data class` (the Java-record equivalent). A route, a parameter and a listener →
-  `open class`, because an application can extend them and a data class is always
-  closed.
-- **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#kotlin).
-- **No traits.** Share behavior via `abstract class`. Kotlin permits a body on a
-  method of an interface, and a contract never has one
-  ([`CONTRACTS.md`](../../convention/CONTRACTS.md#what-a-contract-is)).
-- Every file starts with the license header.
+- **New repositories:** scaffold each one from `project-template-kotlin`, the source of truth for the
+  structure.
+- **Package root:** `io.valkyrja`, with a lowercase package for each component, as in Java.
+- **Kinds:** a contract is an `interface` named `*Contract`. The registration data and the configs are
+  a `data class`. A route, a parameter and a listener are an `open class`.
+- **Every file** starts with the license header.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
 
@@ -82,35 +75,26 @@ Detail: [`THROWABLES.md`](../../convention/THROWABLES.md).
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+The in-place form is for a mutable object only, so use the `get` form for a `String`, a number and a
+`Boolean`. A `with` method returns the type of its contract.
 
-- **The in-place form is for a mutable object only.** A parameter is read-only, and a `String`, a number and a `Boolean`
-  cannot change. Use the `get` form for them.
-- **A `with` method returns the type of its contract.** Kotlin has no type for "the class of this object". A more specific
-  contract declares the method again with its own type, because Kotlin permits an override to return a subtype.
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
+
+### Overridable steps
+
+Write `open` on the class and on every step, because Kotlin closes both by default. A companion object
+holds no step.
+
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) is enforced by
-**Konsist** (Kotlin's ArchUnit analog). Segments are **lowercase** packages, same
-as Java: `contract`, `provider`, `factory`, `constant`, `exception`, `throwable`,
-`type`, `model`, `entity`, `security`, `command`, `attribute`.
+Konsist enforces the taxonomy. Segments are lowercase packages. `abstract_` and `enum_` take an underscore, for
+parity with Java. Kotlin has no `trait` segment, and a contract never has a method with a body.
 
-Kotlin nuances:
-
-- **Reserved words → trailing underscore, for JVM/Java parity.** Use
-  **`abstract_`** and **`enum_`** as package segments (matching Java, since the two
-  share packages). `abstract` and `enum` are modifier keywords in Kotlin, so each one
-  is a valid package name there. Java reserves both, so `_` keeps parity with the Java
-  port. The
-  `STRUCTURE.md` _name_ rules still hold (no `Abstract`/`Enum` in the class
-  name).
-- **No traits** — no `trait` segment.
-- **Attributes → annotations** in an `attribute` package, as in Java.
-- Name suffixes match `STRUCTURE.md` (`*Contract`, `*ServiceProvider`,
-  `*Exception`, …).
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 

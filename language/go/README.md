@@ -6,11 +6,12 @@
 
 ## Documents
 
-| Document                                         | Holds                                                  |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage |
-| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples             |
-| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                  |
+| Document                                         | Holds                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
 
 ---
 
@@ -587,4 +588,4 @@ type MailChannel struct {
 ```
 
 Warning: a method of the embedded struct never calls a method that the outer struct declares. A base struct that has
-overridable steps uses a steps contract ([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#go)).
+overridable steps uses a steps contract ([`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps)).

@@ -22,57 +22,28 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 ## Read before you start
 
-| Before you                            | Read                                             |
-| ------------------------------------- | ------------------------------------------------ |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
-| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| Before you                                   | Read                                             |
+| -------------------------------------------- | ------------------------------------------------ |
+| add a class, a method or an overridable step | [`CONVENTIONS.md`](CONVENTIONS.md)               |
+| write a test, or close a coverage gap        | [`TESTING.md`](TESTING.md)                       |
+| add a provider, a route or a listener        | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
 
 ## Layout & naming
 
-- **New repos** are scaffolded from **`project-template-python`** — the source
-  of truth for repo/file/class structure (canonical rule: §3.9).
-- **Package root:** `valkyrja` (lowercase). Components map to snake_case
-  subpackages (`valkyrja.container`, `valkyrja.http`, `valkyrja.event`,
-  `valkyrja.cli`). The root of the build tool is `sindri`, and the root of an
-  application is `app`.
-- **One class per module.** The module has the snake_case name of the class, and
-  an import names the module:
-  `from valkyrja.container.manager.contract.container_contract import ContainerContract`.
-  An `__init__.py` holds the license header only, so the import of a package runs
-  no code of the application.
-- **Namespace package (PEP 420):** the `valkyrja` root is an _implicit namespace
-  package_ — **no `__init__.py` at `src/valkyrja/`** in any repo, so the
-  framework, the template and each `ci-*` package contribute into the shared
-  `valkyrja` namespace (the direct analog of PHP's `Valkyrja\` PSR-4 spread
-  across repos). Sub-packages (`valkyrja/container/`, …) are regular packages
-  with `__init__.py`. `src/sindri/` and `src/app/` are regular packages too,
-  because neither one is a part of the `valkyrja` namespace.
-- **Contracts:** `ABC` + `@abstractmethod` (Python has no `interface`). The
-  **name keeps the `*Contract` suffix** (`ContainerContract`,
-  `ServiceProviderContract`).
-- **Binding keys:** **string constants** (required — class objects would force
-  eager imports and defeat lazy loading). Per-component constants files
-  (`container/constant/container_service_id.py` →
-  `ContainerServiceId.CONTRACT`, …). The
-  `class_()` helper builds an FQN string from a class (needed because `class` is
-  reserved). That string names the module file too, so it is not a binding key.
-- **Constant classes:** `@final` from `typing` on the class, and `Final[str]` on
-  each constant.
-- **Data objects:** `@dataclass(frozen=True)` (the readonly-class equivalent).
-- **Route markers:** `@route` / `@handler` / `@parameter` are **metadata only** —
-  they attach `_valkyrja_routes` / `_valkyrja_handler` / `_valkyrja_parameter` to
-  the function; the framework reads them at bootstrap and skips them when cache
-  is loaded.
-- **Never name a class directly in a decorator argument.** Python evaluates the
-  argument when it imports the module. Write a lambda, and import the module
-  rather than the class: `@handler(lambda: user_provider.UserProvider.show)`. The
-  lambda alone does not prevent a circular import
-  ([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
-- **Open classes and overridable steps** follow
-  [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python).
-- Every file starts with the license header.
+- **New repositories:** scaffold each one from `project-template-python`, the source of truth for the
+  structure.
+- **Package root:** `valkyrja`, with a snake_case subpackage for each component. Never add an
+  `__init__.py` at `src/valkyrja/`, because several repositories share that namespace.
+- **Modules:** one class for each module, with the snake_case name of the class. An `__init__.py`
+  holds the license header only, and every other file starts with that header.
+- **Contracts:** an `ABC` with `@abstractmethod`, named `*Contract`.
+- **Data objects:** `@dataclass(frozen=True)`.
+- **Binding keys:** a string constant in the constants file of the component, and never a class.
+- **Decorators:** they hold metadata only. Never name a class directly in an argument. Write a lambda,
+  and import the module.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
 
@@ -92,39 +63,26 @@ concrete `Component<Specific>Exception` classes. Detail:
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is snake_case, as PEP 8 asks, so
-an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path`.
+Names are snake_case. The in-place form is for a mutable object only, so use the `get` form for a
+`str`, an `int` and a `bool`. A `with_` method returns `Self`.
 
-- **The in-place form is for a mutable object only.** A `str`, an `int` and a `bool` cannot change. Use the `get` form for
-  them.
-- **A `with_` method returns `Self`** from `typing`, so a subclass gets its own type back:
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
 
-  ```python
-  def with_path(self, path: str) -> Self: ...
-  ```
+### Overridable steps
+
+A step has one leading underscore. A method with two leading underscores cannot be replaced. A static
+step is a `@classmethod`. A step of an entry point is public.
+
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-The cross-language taxonomy ([`STRUCTURE.md`](../../convention/STRUCTURE.md)) applies with
-**snake_case** module/package segments (`contract`, `provider`, `factory`,
-`constant`, `exception`, `throwable`, `abstract`, `enum`, `type`, `model`,
-`entity`, `security`). Name suffixes match `STRUCTURE.md` (`*Contract`,
-`*ServiceProvider`, `*Exception`, …).
+A check of this project enforces the taxonomy. Segments are snake_case, and Python has no `trait` segment. Do
+not use `type` or `id` as an identifier, because both are builtins.
 
-Python nuances:
-
-- **No hard-keyword collisions**, but segment and identifier names can shadow
-  the stdlib and builtins — `enum` and `type` shadow the stdlib module /
-  builtin, and `type` / `id` are builtins to avoid as identifiers. Safe only
-  under absolute imports; keep aware. `class` is reserved → use the `class_()`
-  helper for class-reference strings.
-- **`interface` → `ABC`**, **abstract class → `ABC` + `@abstractmethod`**, **enum
-  → `enum.Enum`**. **No traits** — use mixins/multiple inheritance; no `trait`
-  segment.
-- **A check on the `ast` module enforces the taxonomy.** This project writes it,
-  because `import-linter` reads the import graph only.
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 

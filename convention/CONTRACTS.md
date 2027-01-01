@@ -51,7 +51,7 @@ A type can satisfy more than one contract in every language.
 The section "Contracts" of each language document has the form and an example: [PHP](../language/php/README.md),
 [Java](../language/java/README.md), [Go](../language/go/README.md), [Python](../language/python/README.md) and
 [TypeScript](../language/typescript/README.md). A contract of Kotlin has the form of Java, and
-[the Kotlin guide](../language/kotlin/AGENTS.md) states the differences.
+[the Kotlin guide](../language/kotlin/CONVENTIONS.md) states the differences.
 
 ---
 

@@ -6,12 +6,13 @@
 
 ## Documents
 
-| Document                                         | Holds                                                       |
-| ------------------------------------------------ | ----------------------------------------------------------- |
-| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage      |
-| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                  |
-| [`DECORATORS.md`](DECORATORS.md)                 | the decorator rules, and the options that the port rejected |
-| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                       |
+| Document                                         | Holds                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
+| [`DECORATORS.md`](DECORATORS.md)                 | the decorator rules, and the options that the port rejected          |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
 
 ---
 

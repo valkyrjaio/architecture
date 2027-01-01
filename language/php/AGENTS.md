@@ -14,6 +14,7 @@ first is not right for that reason.
 
 | Before you                                    | Read                                             |
 | --------------------------------------------- | ------------------------------------------------ |
+| add a class, a method or an overridable step  | [`CONVENTIONS.md`](CONVENTIONS.md)               |
 | write a test, or close a coverage gap         | [`TESTING.md`](TESTING.md)                       |
 | write an entry worker, or a rule of a CI tool | [`TESTING.md`](TESTING.md#recipes)               |
 | add a provider, a route or a listener         | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
@@ -22,64 +23,17 @@ first is not right for that reason.
 
 ## Layout & naming
 
-- **New repos** are scaffolded from the **`project-template-php`** repo — the
-  source of truth for repo/file/class structure (canonical rule: §3.9).
-- **Namespace:** PSR-4, with one source root and one test root for each
-  repository:
-
-  | Repository     | Source                                 | Tests                                       |
-  | -------------- | -------------------------------------- | ------------------------------------------- |
-  | framework      | `Valkyrja\` → `src/Valkyrja/`          | `Valkyrja\Tests\` → `tests/Tests/`          |
-  | `sindri`       | `Sindri\` → `src/Sindri/`              | `Sindri\Tests\` → `tests/Tests/`            |
-  | starter app    | `App\` → `app/src/App/`                | `App\Tests\` → `app/tests/Tests/`           |
-  | template       | `Valkyrja\Template\` → `src/Template/` | `Valkyrja\Template\Tests\` → `tests/Tests/` |
-  | CI-tool config | `Valkyrja\<Tool>\` → `src/<Tool>/`     | `Valkyrja\<Tool>\Tests\` → `tests/Tests/`   |
-
-  `<Tool>` is `Arkitect`, `CodeSniffer`, `Fixer`, `PhpStan`, `PhpUnit`, `Psalm`
-  or `Rector`.
-
-- **Source:** `src/Valkyrja/<Module>/<SubComponent>/<Type>/<Class>.php`. Contracts
-  in `Contract/` with the `Contract` suffix; shared behavior in `Abstract/`.
+- **New repositories:** scaffold each one from `project-template-php`, the source of truth for the
+  structure.
+- **Namespace:** `Valkyrja\` → `src/Valkyrja/`, and `Valkyrja\Tests\` → `tests/Tests/`. The
+  other repositories have their own roots.
+- **Path:** `src/Valkyrja/<Module>/<SubComponent>/<Type>/<Class>.php`.
 - **PHP version:** `>=8.4.27`. Every file starts with the license header and
   `declare(strict_types=1);`.
-- **Style:** overrides marked `#[Override]`. Which classes and methods stay
-  open: [`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md). A service class
-  implements its contract and carries no registration code — a service provider
-  registers it. A static
-  `make(ContainerContract $container, array $arguments = []): static` factory is
-  an optional alternative, not a house rule. The framework constructs each
-  service inline in the publisher. See [`README.md`](README.md).
-
-### Class references
-
-Reference a class with `::class`. Never write the name of a class as a string
-literal.
-
-PHP resolves `::class` against the `use` statements of the file, so the name is
-correct when the file compiles. A string literal is text. The IDE does not rename
-it, PHPStan and Psalm do not check it, and PHPArkitect does not see the
-dependency. A typo in a string survives every check in the gate and fails at run
-time.
-
-```php
-// Wrong — a rename leaves this string behind, and no tool reports it.
-$container->setSingleton('Valkyrja\Jwt\Contract\JwtContract', $container->getSingleton($default));
-```
-
-```php
-// Right — the name resolves through the use statement above.
-$container->setSingleton(JwtContract::class, $container->getSingleton($default));
-```
-
-The rule holds everywhere a class is named: a container binding key, a provider
-list, a test data provider, and an `@var` or `@param` annotation.
-
-A configuration format is the one exception, because NEON, YAML and JSON have no
-`::class`. Warning: a class name in a config file drifts from the code without a
-failure. Keep the authoritative list in PHP with `::class`, and assert that the
-config matches it. `valkyrja/ci-phpstan` must do this: `Rules::getRules()` must
-hold each rule as `::class`, `rules.neon` must register the same rules for
-PHPStan, and a test must fail when the two disagree.
+- **Overrides:** `#[Override]`, and `@inheritDoc` for the doc comment.
+- **Class references:** write `::class`, and never a string. No tool reports a string that is wrong.
+- **Registration:** a service provider registers a service. The service class holds no such code.
+- **Detail:** [`CONVENTIONS.md`](CONVENTIONS.md).
 
 ### Exceptions
 
@@ -91,53 +45,26 @@ PHPStan, and a test must fail when the two disagree.
 
 ### Method names
 
-[`METHOD_NAMING.md`](../../convention/METHOD_NAMING.md) defines the prefixes. A method name is camelCase.
+The in-place form takes `&`. A `with` method returns `static`, and not `self`. Give `@return static`
+on a templated contract a description, because Rector deletes the plain tag.
 
-- **The in-place form takes its argument by reference**, with `&`, so it can change a value of any type:
+[`CONVENTIONS.md`](CONVENTIONS.md#method-names) gives the reasons and the examples.
 
-  ```php
-  // Right — "parse" changes the argument; "getParsed" returns a copy.
-  public function parsePath(string &$path): void
+### Overridable steps
 
-  public function getParsedPath(string $path): string
-  ```
+A step is a `protected` method, or a static method that the class calls with `static::`.
+A step of an entry point is `public`.
 
-- **A `with` method returns `static`, and not `self`.** `self` is the class that declares the method, so a subclass loses
-  its own type:
-
-  ```php
-  // Wrong — a subclass gets the declaring class back.
-  public function withPath(string $path): self
-
-  // Right — a subclass gets its own type back.
-  public function withPath(string $path): static
-  ```
-
-- **Give the `@return static` tag on a templated contract a description.** Psalm needs the tag to infer the subtype. Rector
-  deletes a plain `@return static` without a description, because its `RemoveUselessReturnTagRector` rule reads it as
-  redundant. It keeps `@return static<T>`.
+[`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps) has the detail.
 
 ---
 
 ## Structure taxonomy
 
-**PHPArkitect** must enforce the cross-language taxonomy
-([`STRUCTURE.md`](../../convention/STRUCTURE.md)). Run it with
-`composer phparkitect`. The rules live in the `valkyrja/ci-phparkitect` package's
-`Rules` class. Segments are PascalCase namespace parts exactly as in
-`STRUCTURE.md` — `Contract\`, `Provider\`,
-`Factory\`, `Constant\`, `Attribute\`, `Exception\`, `Throwable\`, `Abstract\`,
-`Enum\`, `Trait\`, `Type\`, `Model\`, `Entity\`, `Security\`, `Cli\Command\`.
+PHPArkitect must enforce the taxonomy (`composer phparkitect`). Segments are PascalCase, as in `STRUCTURE.md`. In
+the tests a trait is named `*Trait`, and in the source its name must not contain `Trait`.
 
-PHP nuances:
-
-- Base `*RuntimeException` / `*InvalidArgumentException` are `abstract` and live
-  in `Abstract\`; concrete exceptions are named `*Exception` in `Exception\`.
-- Attributes carry `#[Attribute]` and live in `Attribute\`; non-attributes must
-  not be attributed.
-- **Test traits invert the src trait rule:** in tests a trait lives in `Trait\`
-  **and is named `*Trait`**, whereas a src trait's name must _not_ contain
-  `Trait`.
+[`CONVENTIONS.md`](CONVENTIONS.md#structure-taxonomy) gives each segment.
 
 ---
 

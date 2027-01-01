@@ -248,130 +248,14 @@ Each of these tools needs care:
 | TypeScript | `protected`                    | `private`                                 | `static`, called with `this`      |
 | Kotlin     | `protected open`               | no `open`, `final override`, or `private` | —                                 |
 
-### Java
+These languages need more than another keyword:
 
-A static method in a subclass hides the static method of the base. A call inside
-the base class still runs the method of the base. So a step that an application
-replaces is never a static method. Mark each override `@Override`, because the
-compiler then rejects a static method that only hides.
+- **Go has no inheritance.** A base struct reaches its steps through a
+  [steps contract](../language/go/CONVENTIONS.md#overridable-steps), because the receiver of a
+  base method is always the base.
+- **Java and Kotlin have no overridable static method** ([Static methods](#static-methods)).
+- **Python has no access modifier.** The number of leading underscores takes its place.
+- **A Kotlin class and its methods are closed** until each one says `open`.
+- **The access modifiers of TypeScript exist at compile time only.**
 
-```java
-// Wrong — OrdersNotifier.getText() hides this method, and send() never calls it.
-protected static String getText(String message)
-```
-
-```java
-// Right — an instance method, so the call reaches the override.
-protected String getText(String message)
-```
-
-The steps of an entry point follow the same rule:
-
-```java
-// Right — run() is an instance method, so it reaches each step of OrdersApp.
-new OrdersApp().run(new Config());
-```
-
-### Kotlin
-
-A Kotlin class and its methods are closed until each one says `open`. Write
-`open` on the class and on every step. A method marked `override` is the
-exception: it stays open until it says `final`. A companion object holds no
-overridable step.
-
-```kotlin
-// Right — the class and the step are both open.
-open class SlackNotifier : NotifierContract {
-    protected open fun getText(message: String): String = message
-}
-```
-
-### TypeScript
-
-`protected` and `private` exist at compile time only. A step calls another step
-through `this`, in a static method too. A static method that the caller passes
-as a bare reference loses `this`, so pass a closure instead.
-
-```ts
-// Wrong — run() loses its class, and its first step throws a TypeError.
-process.nextTick(OrdersApp.run, config);
-```
-
-```ts
-// Right — the closure keeps the class.
-process.nextTick(() => OrdersApp.run(config));
-```
-
-### Python
-
-Python has no access modifier. One leading underscore means `protected`, by
-convention. Two leading underscores mean `private`. Python adds the name of the
-class to that method, so an override in a class with another name never runs.
-
-A static step is a `@classmethod`, because a `@staticmethod` receives no class.
-
-```python
-# Wrong — a subclass cannot replace this step.
-def __get_text(self, message: str) -> str: ...
-```
-
-```python
-# Right — self._get_text() reaches the override.
-def _get_text(self, message: str) -> str: ...
-```
-
-### Go
-
-Go has no inheritance. An outer struct embeds a base struct, and it can declare
-a method with the same name. The base never calls that method, because its
-receiver is always the base.
-
-So a base struct reaches its steps through a **steps contract**:
-
-- The steps contract is an interface that lists each step. Its name is
-  `<Struct>StepsContract`, and it lives in the `contract` package.
-- The base struct holds the steps contract in a field named `self`. The
-  constructor sets `self` to the base struct.
-- The base struct calls each step through `self`.
-- `SetSelf` replaces `self`. The constructor of the outer struct calls it.
-
-```go
-// Right — the base calls each step through self, so an override runs.
-type SlackNotifierStepsContract interface {
-	GetText(message string) string
-	Send(text string) error
-}
-
-func (n *SlackNotifier) Notify(message string) error {
-	return n.self.Send(n.self.GetText(message))
-}
-```
-
-```go
-// Right — the outer struct installs itself, and it replaces one step.
-type OrdersNotifier struct{ *SlackNotifier }
-
-func NewOrdersNotifier(webhookURL string) *OrdersNotifier {
-	notifier := &OrdersNotifier{NewSlackNotifier(webhookURL)}
-	notifier.SetSelf(notifier)
-
-	return notifier
-}
-
-func (n *OrdersNotifier) GetText(message string) string {
-	return "[orders] " + n.SlackNotifier.GetText(message)
-}
-```
-
-Warning: every step is exported. An outer struct in another package can declare
-an unexported method with the same name, and Go ignores it without an error.
-
-Warning: an outer struct that does not call `SetSelf` compiles, and its override
-never runs. Test each override through the public method that uses the step.
-
-Warning: call `SetSelf` in the constructor only. A later call is a data race
-when goroutines share the struct.
-
-Only a service and an entry point have a steps contract. A `with` method copies
-the struct, and the copy still holds the `self` of the original. An application
-replaces a data object with its own implementation of the contract.
+"Overridable steps" in `language/<name>/CONVENTIONS.md` has the detail and the examples.

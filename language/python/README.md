@@ -6,11 +6,12 @@
 
 ## Documents
 
-| Document                                         | Holds                                                  |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage |
-| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples             |
-| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                  |
+| Document                                         | Holds                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| [`CONVENTIONS.md`](CONVENTIONS.md)               | the layout, the method names, the overridable steps and the segments |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage               |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                           |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                                |
 
 ---
 
@@ -681,7 +682,7 @@ UvicornApp.run(Config())
 `App` extends `valkyrja.http.application.entry.app.App`, and `UvicornApp` extends
 `valkyrja.http.application.entry.uvicorn.uvicorn_app.UvicornApp`. The boot steps are class methods, because a
 `@staticmethod` receives no class and an override of a step then never runs
-([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md#python)).
+([`CONVENTIONS.md`](CONVENTIONS.md#overridable-steps)).
 
 ### How the port differs from FastAPI
 

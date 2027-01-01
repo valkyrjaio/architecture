@@ -7,8 +7,8 @@ This is **Layer 1** of a three-layer guide:
 
 1. **This file** — cross-language rules that apply everywhere.
 2. **`language/<name>/AGENTS.md`** (in this repo, under `language/`) — the per-language
-   deltas: exact CI commands, package roots, tool lists, and the
-   per-language spelling of the structure taxonomy ([`STRUCTURE.md`](convention/STRUCTURE.md)).
+   deltas: exact CI commands, package roots, tool lists, a summary of the conventions and
+   the tests, and the document to read for each task.
    → [`php`](language/php/AGENTS.md) · [`java`](language/java/AGENTS.md) · [`go`](language/go/AGENTS.md) ·
    [`python`](language/python/AGENTS.md) · [`typescript`](language/typescript/AGENTS.md) ·
    [`kotlin`](language/kotlin/AGENTS.md)
@@ -344,8 +344,8 @@ A class's _kind_ is encoded three ways at once — its **name suffix**, the
 and all three must agree, bidirectionally. An architecture check in the gate of
 each port verifies the spec. For `Abstract`, `Enum`, and `Trait` the segment
 carries the meaning, so the name must not repeat it — an abstract `Stream` is
-`Abstract\Stream`, never `AbstractStream`. Each Layer-2 guide gives the
-per-language spelling. The full table, the test-class rules, the author-docblock
+`Abstract\Stream`, never `AbstractStream`. `language/<name>/CONVENTIONS.md`
+gives the per-language spelling. The full table, the test-class rules, the author-docblock
 rule, and the examples:
 [`STRUCTURE.md`](convention/STRUCTURE.md).
 
@@ -401,7 +401,7 @@ convention for an immutable type. **Go reports a failure with a returned
 `error`, not a throw**, so a Go signature carries an extra return value.
 
 The prefixes, and how the languages differ: [`METHOD_NAMING.md`](convention/METHOD_NAMING.md).
-"Method names" in `language/<name>/AGENTS.md` gives the detail of each language.
+"Method names" in `language/<name>/CONVENTIONS.md` gives the detail of each language.
 
 ### Route attributes
 
@@ -994,4 +994,5 @@ Then the port:
 - `language/{name}/AGENTS.md` — the Layer-2 agent guide for that language
 - `language/{name}/PROVIDER_CONTRACTS.md` — full contracts + examples
 - `language/{name}/README.md` — port notes, and the index of the documents of that language
+- `language/{name}/CONVENTIONS.md` — the layout, the method names, the overridable steps and the segments
 - `language/{name}/TESTING.md` — the test tree, the recipes and the coverage
