@@ -428,8 +428,8 @@ rule rather than a preference.
 
 **The `getAll` of the route collection holds each route of its result once, with
 the route name as the key.** Two routes can share one path and answer different
-methods. Where the caller asks for the
-routes of any method, the result holds both of them.
+methods. Where the caller asks for the routes of any method, the result holds
+both of them.
 
 **The compiled pattern is a port-local form.** A port compiles the pattern for
 the engine its language has, and the compiled form never crosses ports.
