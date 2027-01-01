@@ -116,7 +116,8 @@ canon. Create the folder with:
 
 Then **update the shared docs** so the language is discoverable:
 
-- Add the language to the tables of [`PORTS.md`](PORTS.md). Write the decisions of the
+- Add the language to each table in `convention/` that compares the languages. The tables
+  of [`PORTS.md`](PORTS.md) are the first ones. Write the decisions of the
   port in `language/<name>/README.md`, with the reason for each one.
 - Add its package names to [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md).
 - Add its doc link to the language lists in the top-level `README.md` and
@@ -451,7 +452,7 @@ fixtures.
 **Phase 1 — architecture docs**
 
 - [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
-- [ ] Add the language to each table of `PORTS.md` that lists the ports, and its names to `PACKAGE_NAMING.md`
+- [ ] Add the language to each table in `convention/` that compares the languages, and its names to `PACKAGE_NAMING.md`
 - [ ] Add the doc link to the language lists in `README.md` and `AGENTS.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement
 
