@@ -340,7 +340,8 @@ static indexUsersHandler(this: void, container: ContainerContract, route: RouteC
 
 An inline function is valid only on a route or a listener that the code builds at
 run time. `sindri` must stop at an inline handler in a provider list, because the
-generated file holds references to handlers only:
+generated file holds references to handlers only. The help text of a command follows the
+same rule, so a provider list holds a static method reference for it:
 
 ```typescript
 // HTTP — the route is the second parameter, and withHandler returns a copy

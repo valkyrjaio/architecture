@@ -217,7 +217,7 @@ testpaths = ["tests"]
 | typescript-eslint rules    | Architecture enforcement | Rules that this project writes. They check the name, the directory and the kind of each type, and the direction of the imports |
 | Semgrep                    | Security analysis        | Scans the source for insecure patterns, one function at a time in the Community Edition                                        |
 | ESLint + typescript-eslint | Static analysis          | Type-aware linting rules: no-floating-promises, no-unsafe-*, exhaustive checks. The backbone of production-grade TypeScript CI |
-| Prettier                   | Formatting               | Formats TypeScript, JSON and YAML                                                                                              |
+| Prettier                   | Formatting               | Formats TypeScript, JavaScript, JSON and Markdown                                                                              |
 | Knip                       | Dead code detection      | Finds unused exports, files, dependencies. Helps Vercel delete ~300k lines of unused code.                                     |
 | Vitest                     | Testing                  | Modern Vite-native test runner. Jest is the alternative for non-Vite projects                                                  |
 | StrykerJS                  | Mutation testing         | Runs on a schedule, outside the gate                                                                                           |
@@ -226,7 +226,7 @@ testpaths = ["tests"]
 rules, which include the rules that need type information.
 
 **Prettier, and not Biome.** Biome is faster, and a single binary handles the format and the basic lint rules. Biome cannot
-replicate the rules that need type information, so ESLint stays in either case.
+replicate the rules that need type information. ESLint therefore stays in either case, and Biome would remove no tool.
 
 ```json
 // tsconfig.json — strict baseline

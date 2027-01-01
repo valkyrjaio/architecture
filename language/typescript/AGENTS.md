@@ -252,9 +252,9 @@ so a failed run still reports a signed statement.
   a regex with delimiters never matches. One test guard covers this. `sindri` computes
   the regex of a dynamic route inside `AstHttpDataFileGenerator`, with the framework
   `Processor`. The golden snapshot of the generator therefore sits on the production
-  path, and it pins the exact output of the framework. Do not add a second, end-to-end guard to match a port
-  that computes the regex in a layer above its generator. Such a port needs the
-  second guard, because its snapshot never sees the computation.
+  path, and it pins the exact output of the framework. Do not add a second, end-to-end
+  guard to match a port that computes the regex in a layer above its generator. Such a
+  port needs the second guard, because its snapshot never sees the computation.
 
 More: [`README.md`](README.md), [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md),
 [`DECORATORS.md`](DECORATORS.md).
