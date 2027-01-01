@@ -48,6 +48,10 @@ Every class a port builds, where it sits, and what it does.
 | `Time/Microtime` | the clock, in milliseconds                          |
 | `Time/Rfc3339`   | renders an instant as text a person and a wire read |
 
+**A clock cuts off the digits that it does not hold, and never rounds to the
+nearest value.** The second clock cuts off the fraction of a second. A rounded
+value can be an instant that has not come yet.
+
 There is no contract, no adapter, no config and no provider. A clock is a value
 a caller reads, so nothing resolves it and nothing configures it.
 
@@ -63,16 +67,20 @@ a caller reads, so nothing resolves it and nothing configures it.
 exists for a test, and a port declares the pair on each clock rather than on one
 of them.
 
-The millisecond clock also answers in milliseconds, for a caller that needs the
-resolution rather than the unit the clock is named for.
+**The unit of the millisecond clock is the millisecond, in every language.** The
+clock takes and returns milliseconds since the epoch, also where the clock of the
+language counts in another unit. The value can hold a fraction of a millisecond.
+The clock also answers in whole milliseconds, and it cuts off that fraction.
 
 ### `Rfc3339` renders, and reads nothing
 
-It takes an instant and returns text. It does not read a clock, so a caller
-renders a frozen instant in a test and gets the same text every run.
+It takes an instant in whole milliseconds and returns text. It does not read a
+clock. A test that renders a frozen instant therefore gets the same text every run.
 
-The format is **RFC 3339**, which is the one rendering a person reads and a
-machine parses, and the one every port writes alike.
+The format is **RFC 3339**. A person reads it, a machine parses it, and every port
+writes it alike. RFC 3339 allows more than one spelling. The renderer writes only
+`YYYY-MM-DDTHH:mm:ss.sssZ`. The text is always in UTC, with three fractional digits
+and the `Z` suffix.
 
 ### Order
 
@@ -104,10 +112,11 @@ compared with a stored instant, so a component that reads one cannot tell whethe
 a stored expiry has passed. `freeze` takes the value to freeze at, so a test can
 place the clock at a boundary rather than only stopping it where it is.
 
-Two resolutions are available, because the choice has consequences: whole seconds
-for a human-facing value, and sub-second precision for anything that measures or
-orders. A sub-second reading also reports its milliseconds, which is the unit the
-Queue envelope uses ([`QUEUE.md`](../queue/QUEUE.md)).
+There are two clocks, because the choice of the unit has consequences. Use whole
+seconds for a human-facing value, and milliseconds for anything that measures or
+orders.
+The millisecond is also the unit the Queue envelope uses
+([`QUEUE.md`](../queue/QUEUE.md)).
 
 A format helper renders a machine-readable instant from milliseconds, so two
 components do not each write their own formatting.
@@ -127,11 +136,11 @@ Freeze, assert the behavior at the boundary, then unfreeze. A frozen clock left
 frozen leaks into the next test, which is why the release operation exists rather
 than the freeze simply expiring.
 
-### Pick the resolution by what the value is for
+### Pick the unit by what the value is for
 
-Use whole seconds for something a person reads, and sub-second precision for
-anything compared, ordered or measured. Two events in the same second are
-indistinguishable at the coarser resolution.
+Use whole seconds for something a person reads, and milliseconds for anything
+compared, ordered or measured. Whole seconds cannot tell two events in the same
+second apart.
 
 ### Store an instant as a number, render it for a person
 
@@ -143,10 +152,10 @@ wherever an instant is stored.
 
 ## Permitted variation
 
-| Variation                          | Reason                                              |
-| ---------------------------------- | --------------------------------------------------- |
-| how freezing is implemented        | each language has its own way to hold process state |
-| which resolutions the clock offers | a language's clock has its own precision            |
+| Variation                   | Reason                                              |
+| --------------------------- | --------------------------------------------------- |
+| how freezing is implemented | each language has its own way to hold process state |
+| a fraction of a millisecond | a language's clock has its own precision            |
 
 What the component is **for** does not vary, and neither does the rule that the
 framework never reads the clock directly.
