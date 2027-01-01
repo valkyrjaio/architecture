@@ -72,9 +72,9 @@ identifier the visitor holds stops naming anything.
 ### The id of a stored session
 
 An adapter can keep the sessions of all visitors in one store, each under its id.
-The cache adapter does. Such an adapter must follow the rules below. They do not
-apply to a cookie adapter, whose id names the cookie, or to the adapter over the
-session of a runtime, because the runtime gives each visitor an id.
+The cache adapter does. Such an adapter must follow the rules below. They do not apply to a
+cookie adapter, whose id names the cookie. They do not apply to the adapter over the
+session of a runtime either, because the runtime gives each visitor an id.
 
 - **The adapter must use the id that it gets.** The configured `sessionId` is such
   an id.
@@ -220,9 +220,9 @@ application gives it that id again with `setId`. The adapter takes care of it. A
 adapter keeps its id, because that id is the name of the cookie. An adapter that stores
 nothing under the id keeps its id too.
 
-After `destroy`, `isActive` must answer false only in an adapter that needs `start` before
-it can store a value again, such as the adapter over the session of a runtime. Every other
-adapter stays active. An adapter that reads the request in `start` would otherwise bring
+After `destroy`, an adapter that needs `start` before it can store a value again must
+answer false from `isActive`. The adapter over the session of a runtime is one. Every
+other adapter stays active. An adapter that reads the request in `start` would otherwise bring
 the ended session back.
 
 ---

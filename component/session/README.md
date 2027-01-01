@@ -194,7 +194,8 @@ session.set("cart.id", cart.id)
 ### Replace the identifier when the trust level changes
 
 An identifier captured before a sign-in must not name the session after it. A sign-in
-through [Auth](../auth/README.md) replaces the identifier by itself. Replace it yourself
+through [Auth](../auth/README.md) replaces the identifier by itself, and Auth says which
+sessions keep it. Replace it yourself
 at any other change of the trust level:
 
 ```text
@@ -322,8 +323,8 @@ The cache adapter uses the id that it gets. It makes a random id when it gets no
 empty id counts as none. Your application chooses how the id travels: in a cookie, in a
 request header, on a command-line option, or in the metadata of a message.
 
-This publisher takes the id from a header. Register it for `CacheSession` in a provider that you
-list after the session component, because the later binding replaces the earlier one. Name
+This publisher takes the id from a header. Register it for `CacheSession`, in a provider
+that you list after the session component. The later binding replaces the earlier one. Name
 `CacheSession` in `defaultSession`:
 
 ```text
@@ -347,8 +348,8 @@ HTTP-only attributes.
 - **Set a lifetime, in seconds.** Without one, an entry stays in the cache until something
   removes it. Each visitor who stores a value and returns without an id leaves one more
   entry behind. Each request that opens the session starts the lifetime again.
-- **Replace the id when the trust level changes**, because an attacker can choose the id that
-  a request carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
+- **Replace the id when the trust level changes.** An attacker can choose the id that a
+  request carries ([Replace the identifier](#replace-the-identifier-when-the-trust-level-changes)).
 - **Resolve the session from the container of the request, never at boot.** In a worker, a
   session that the parent container holds serves every visitor.
 
@@ -670,6 +671,6 @@ class SessionServiceProvider implements ServiceProviderContract {
 }
 ```
 
-Every adapter publisher of the component reads the name from the component config, and every
-one except the publisher of the runtime adapter uses its identifier too. Leave `sessionId`
+Every adapter publisher of the component reads the name from the component config. Every one
+except the publisher of the runtime adapter uses its identifier too. Leave `sessionId`
 unset for the cache adapter, and register a publisher of your own for it.
