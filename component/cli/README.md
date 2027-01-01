@@ -678,8 +678,12 @@ myapp list -n=user             // the commands whose name starts with `user`
 myapp help --command=list      // the help page for one command
 myapp list --help              // the same page
 myapp version                  // the version
+myapp version --short          // the version number only
 myapp list:bash myapp          // the command names, for shell completion
 ```
+
+On the `version` command, `--short` prints the version number only, and
+`--plain` prints the version information without the banner.
 
 The help page prints the command's name, its description and its usage line,
 then each declared parameter with its description, its mode, its value
@@ -704,6 +708,13 @@ A global option works on every command.
 The first two rewrite the invocation. An input that carries `--help` becomes a
 `help` invocation for the command that was named, so the help page and the
 `help` command print the same thing. The other three set the run's flags.
+
+The table gives the default short names, and your config can change each one. Warning: an
+option of your own command must not take a short name that a global option has in your
+config. Your config must not give a global option a short name that a command has already,
+such as `-n` of `list` or `-p` of `version`. The short name of a global option must mean
+the same thing on every command. A short name is case-sensitive, so with the default names
+your command can use `-n`, but not `-N`.
 
 Another component ships commands of its own through the same route-provider
 contract.
