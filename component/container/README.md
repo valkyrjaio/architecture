@@ -47,7 +47,7 @@ interface UserLoggerContract extends LoggerContract { }
 interface SystemLoggerContract extends LoggerContract { }
 ```
 
-## The three kinds of registration
+## The kinds of registration
 
 The kind decides the lifetime, and the kind you register under decides the
 operation you resolve with.
@@ -135,9 +135,9 @@ if (! container.has(ReportContract)) {
 **Ask before acting where a binding is optional.** An application that may or may
 not have registered something branches on `has` rather than catching a failure.
 
-The two singleton questions exist because a deferred singleton and a built one
-are both singletons. A caller that wants to know whether construction has already
-happened asks `isSingletonInstance`.
+`isSingletonBinding` and `isSingletonInstance` exist because a deferred singleton
+and a built one are both singletons. A caller that wants to know whether
+construction has already happened asks `isSingletonInstance`.
 
 ## Providers
 

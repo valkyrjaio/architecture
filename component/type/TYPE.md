@@ -183,7 +183,7 @@ value. The registered
 factory returns the type contract. A data object never holds the container, and
 [`STATIC_METHODS.md`](../../convention/STATIC_METHODS.md) names the actor that
 resolves the cast in each protocol. [`CONTAINER.md`](../container/CONTAINER.md) names the
-three service types and the operation for each one.
+service types and the operation for each one.
 
 ### Pick an identifier scheme by how it is stored
 
