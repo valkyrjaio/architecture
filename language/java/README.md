@@ -44,6 +44,19 @@ java.lang.IllegalArgumentException   ← Java has no InvalidArgumentException
         └── ComponentSpecificInvalidArgumentException (concrete)
 ```
 
+Each base declares the method of the root:
+
+```java
+public abstract class ValkyrjaInvalidArgumentException
+        extends IllegalArgumentException
+        implements ThrowableContract {
+    @Override
+    public String getTraceCode() {
+        return ThrowableFactory.getTraceCode(this);
+    }
+}
+```
+
 ### Rules
 
 - `ValkyrjaInvalidArgumentException` extends

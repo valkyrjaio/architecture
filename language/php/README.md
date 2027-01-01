@@ -37,6 +37,17 @@ Every exception and throwable across every component must follow the convention:
 - Every `Component*RuntimeException`
 - Every `Component*InvalidArgumentException`
 
+```php
+abstract class ValkyrjaInvalidArgumentException extends InvalidArgumentException implements ThrowableContract
+{
+    #[Override]
+    public function getTraceCode(): string
+    {
+        return ThrowableFactory::getTraceCode($this);
+    }
+}
+```
+
 PHP enforces the rule. `new ValkyrjaRuntimeException()` raises an `Error`, because the class is an `abstract class`.
 
 ### Every component has categorical abstracts

@@ -74,9 +74,8 @@ class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentExceptio
 - All base and categorical exceptions are abstract by rule. Python does not enforce it (see the next section).
 - Every component ships each categorical even if unused
 - Naming: `ComponentName*`, shared subcomponents `ParentComponentSubComponent*`
-- The suffix is `*Exception`, as in FastAPI (`HTTPException`) and Django. The exceptions of the language, and libraries such
-  as Requests, mostly use `*Error`, so the community has no single form. Valkyrja follows the frameworks, and the names then
-  match the other ports
+- The suffix is `*Exception`, as in `HTTPException` of FastAPI. The built-in exceptions mostly use `*Error`, and PEP 8 asks for
+  it. Valkyrja uses `*Exception`, so that the names match the other ports
 - `except ContainerInvalidReferenceException as e:` — Python resolves top-to-bottom, specific first
 
 ### Python does not enforce an abstract exception

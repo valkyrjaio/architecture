@@ -125,8 +125,9 @@ contract at run time. A caller there catches a wider type and tests it for the r
 ([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
 
 **Each framework base extends the native exception of its language that has the same meaning.** So a caller that catches the
-native exception also catches the throwable of Valkyrja. The name of the base is the same in every port, also where the
-native exception has another name. A language with no such native exception uses its general one.
+native exception also catches the throwable of Valkyrja. The stem of the base is the same in every port, also where the
+native exception has another name. A language with no such native exception uses its general one. Go has no exception
+class, so the root embeds `error`.
 
 The section on throwables of each language document names the native exceptions, and shows the declaration and the catch.
 
