@@ -60,11 +60,11 @@ contract carries the `Contract` suffix in every port, and the suffix is what say
 the type is implemented rather than instantiated
 ([`CONTRACTS.md`](../../convention/CONTRACTS.md)).
 
-The two bases are `ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`.
+The bases are `ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`.
 They carry the name of the framework, because a base without it hides the exception
 of the language that has the same name.
 
-The two bases sit under `Abstract/`, because the structure taxonomy places an
+The bases sit under `Abstract/`, because the structure taxonomy places an
 abstract class there and a reader looks for it there
 ([`STRUCTURE.md`](../../convention/STRUCTURE.md)).
 
@@ -106,7 +106,7 @@ cannot extend it, so the contract stands alone and the abstract bases carry the
 inheritance instead. Python is an exception: its `except` accepts only a class that
 extends `BaseException`, so the root extends `Exception`.
 
-Beneath the root sit **two abstract bases**, and the split is the one every
+Beneath the root sit **the abstract bases**, and the split is the one every
 language already makes:
 
 | Base                     | Means                                                |
@@ -118,7 +118,7 @@ Each extends the language's own equivalent and implements the root contract, so 
 caller catching the language's invalid-argument type still catches the
 framework's.
 
-**Both are abstract, and only concrete throwables are raised.** An abstract base
+**Each base is abstract, and only concrete throwables are raised.** An abstract base
 exists to be caught, never to be thrown — throwing one says nothing about what
 failed.
 
@@ -218,5 +218,5 @@ that most needs it uncovered.
 | whether the contract is an interface    | a language without interfaces uses its nearest equivalent |
 | which handler integrations ship         | each ecosystem has its own error reporters                |
 
-The root, the two abstract bases, the handler's one operation and the trace code
+The root, the abstract bases, the handler's one operation and the trace code
 do not vary.
