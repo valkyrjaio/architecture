@@ -32,15 +32,15 @@ that ends the work.
 
 ## The stages
 
-| #   | Http              | Grpc              | Queue             | Cli               | Runs                   |
-| --- | ----------------- | ----------------- | ----------------- | ----------------- | ---------------------- |
-| 1   | `RequestReceived` | `CallReceived`    | `JobReceived`     | `InputReceived`   | always                 |
-| 2   | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | a route was found      |
-| 3   | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | no route was found     |
-| 4   | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | a route was found      |
-| 5   | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | a throwable was caught |
-| 6   | `SendingResponse` | `SendingResponse` | `SettlingResult`  | —                 | always                 |
-| 7   | `ResponseSent`    | `ResponseSent`    | `ResultSettled`   | `ProcessExiting`  | always                 |
+| #   | Http              | Grpc              | Queue             | Cli               | Runs                                  |
+| --- | ----------------- | ----------------- | ----------------- | ----------------- | ------------------------------------- |
+| 1   | `RequestReceived` | `CallReceived`    | `JobReceived`     | `InputReceived`   | always                                |
+| 2   | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | `RouteMatched`    | a route was found                     |
+| 3   | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | `RouteNotMatched` | no route was found                    |
+| 4   | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | `RouteDispatched` | the route handler returned an outcome |
+| 5   | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | `ThrowableCaught` | a throwable was caught                |
+| 6   | `SendingResponse` | `SendingResponse` | `SettlingResult`  | —                 | always                                |
+| 7   | `ResponseSent`    | `ResponseSent`    | `ResultSettled`   | `ProcessExiting`  | always                                |
 
 Stages 2 to 5 are the same four names in every protocol. Only stage 1, stage 6
 and stage 7 carry a protocol-specific name.
