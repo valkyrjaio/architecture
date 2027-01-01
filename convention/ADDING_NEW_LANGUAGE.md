@@ -506,9 +506,10 @@ apply. Write the findings of a new port in `language/<lang>/README.md`.
 
 ### Python
 
-- **The unshipped-feature trap (§1's warning).** Python has no implicit lazy
-  import, so no design relies on one. The container/cold-start design uses
-  string-constant keys + lambda-wrapped values, which are correct in any Python
+- **The unshipped-feature trap (§1's warning).** By default, Python has no
+  implicit lazy import, so no design relies on one. The container/cold-start
+  design uses string-constant keys, and generated values that are functions. Each
+  function holds the import of its provider. Both are correct in any Python
   version.
 - **PEP 420 namespace package:** **no `__init__.py`** at the namespace root
   (`src/valkyrja/`), so every repo shares the `valkyrja` namespace. Verify the

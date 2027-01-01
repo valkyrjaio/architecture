@@ -100,7 +100,8 @@ class ComponentRuntimeException(ValkyrjaRuntimeException, ComponentThrowable):
 ```
 
 - **Put the check in each of the two bases, and not in `ThrowableContract`.** The native exception is first in the base
-  list. `RuntimeError` has a `__new__` of its own, so a `__new__` on the contract never runs.
+  list. `RuntimeError` has a `__new__` of its own, so a `__new__` on the contract never runs for a class that extends a
+  native exception.
 - **Put the check in `__new__` and not in `__init__`.** A subclass that declares its own `__init__` without a call to the
   base skips a check in `__init__`.
 
@@ -310,6 +311,9 @@ class UserController:
 no name to register. `@handler` takes a lambda, because Python evaluates a decorator argument when it imports the module
 ([`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md#why-the-decorator-takes-a-lambda)).
 
+`@route` also takes one argument for each other field of the route, and an optional `handler`, which is a lambda too. An
+application names the handler on `@route` or on `@handler` ([`ATTRIBUTES.md`](../../convention/ATTRIBUTES.md)).
+
 The **route is a parameter** of the handler, and it is also set on the container before the
 handler runs, so it is reachable both ways. `ServerRequestContract` is
 container-only — it is never a handler parameter.
@@ -371,7 +375,7 @@ module-level imports load eagerly.
 
 ### Why not a lazy import
 
-Python has no implicit lazy import. PEP 690 proposed one, and the Python project rejected it. So a design that expects a
+By default, Python has no implicit lazy import. PEP 690 proposed one, and the Python project rejected it. So a design that expects a
 top-level import to wait for the first use of the name is wrong: the import runs at once.
 
 PEP 810 adds an explicit form, `lazy import` and `lazy from … import …`, in Python 3.15. Python 3.14 is the minimum version
@@ -527,13 +531,13 @@ the lambda. The `_valkyrja_*` attributes exist only after the module runs, so on
 ### `@route` can repeat on a method
 
 One method can answer two routes, so the metadata is a list. Python applies the lowest decorator first. Insert each route
-at the front, so the list keeps the order of the source:
+at the front, so the list keeps the order of the source. The example leaves out the other fields of the route:
 
 ```python
-def route(path: str, name: str):
+def route(path: str, name: str, handler: Callable[[], Callable[..., Any]] | None = None):
     def decorator(func):
         routes = func.__dict__.setdefault('_valkyrja_routes', [])
-        routes.insert(0, {'path': path, 'name': name})
+        routes.insert(0, {'path': path, 'name': name, 'handler': handler})
         return func
 
     return decorator
@@ -551,9 +555,10 @@ def scan_controller_for_routes(controller_class: type) -> list[dict]:
     """Get each route that a method of the controller class declares."""
     routes = []
 
-    for _, method in inspect.getmembers(controller_class, predicate=inspect.isfunction):
+    # vars() keeps the order of the source, and inspect.getmembers() sorts by name
+    for method in filter(inspect.isfunction, vars(controller_class).values()):
         for declared in getattr(method, '_valkyrja_routes', []):
-            handler_ref = getattr(method, '_valkyrja_handler', None)
+            handler_ref = declared['handler'] or getattr(method, '_valkyrja_handler', None)
 
             routes.append({
                 **declared,
@@ -564,6 +569,9 @@ def scan_controller_for_routes(controller_class: type) -> list[dict]:
 
     return routes
 ```
+
+The cached run reads the routes in the order of the source, so the uncached run must read them in the same order.
+`vars()` leaves out an inherited method, and the build tool reads the source of the class itself.
 
 ### `@parameter` does not repeat on a method
 
@@ -582,7 +590,9 @@ def parameter(name: str, regex: str):
 ```
 
 A path with more than one captured segment places one marker on each method parameter. Python has no decorator for a
-parameter, so the marker is metadata in `Annotated`. `typing.get_type_hints(method, include_extras=True)` reads it:
+parameter, so the marker is metadata in `Annotated`. `annotationlib.get_annotations(method, format=Format.FORWARDREF)`
+reads it. Do not use `typing.get_type_hints()`: it raises `NameError` when another annotation names a class that the
+module imports under `TYPE_CHECKING` only:
 
 ```python
 @route(path='/{year}/{month}', name='archive.show')
@@ -594,7 +604,12 @@ def show(
 ) -> ResponseContract: ...
 ```
 
-Each marker is a plain value on the function object — readable via `hasattr` / `getattr`
+**Why not a list of parameters on the method?** A decorator that appends to a list can repeat, so every segment could
+declare its parameter on the method. The form is rejected for Http, because
+[`HTTP.md`](../../component/http/HTTP.md) lets the middleware attribute repeat, and not the parameter attribute. A Cli
+command is different: `@argument_parameter` and `@option_parameter` repeat on the method.
+
+Each marker that a decorator attaches is a plain value on the function object — readable via `hasattr` / `getattr`
 anywhere the function is accessible.
 
 ---
@@ -603,7 +618,7 @@ anywhere the function is accessible.
 
 ### CGI / Lambda
 
-- Cache optional in dev — full provider tree traversal at import
+- Cache optional in dev — full provider tree traversal at boot
 - Cache required for production — build tool generates `AppHttpRoutingData` etc.
 
 ### Worker (ASGI)

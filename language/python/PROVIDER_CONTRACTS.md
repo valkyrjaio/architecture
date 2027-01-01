@@ -524,7 +524,8 @@ class Listener:
 - **A listener names its event by id**, and an event returns its own id through `EventContract`. A class object as the id
   would force the import of the event module, the same as for a binding key.
 
-`frozen=True` prevents mutation after construction — the same guarantee PHP's `readonly` classes provide. mypy and
+`frozen=True` prevents the reassignment of a field after construction. It does not freeze a list that a field holds, so
+never change such a list in place. mypy and
 pyright fully validate all field types.
 
 ---
