@@ -291,7 +291,7 @@ rules for the target keep it there:
 - The target starts with exactly one slash, so several slashes at the start of the path
   become one. A client reads two slashes at the start as the start of a host.
 - The path is percent-encoded, so a backslash becomes `%5C`. A browser reads a backslash
-  as a slash. An escape that the path already holds, such as `%20`, stays as it is.
+  as a slash. An escape in the path, such as `%20`, is not encoded again.
 
 ---
 
