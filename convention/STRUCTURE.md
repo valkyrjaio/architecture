@@ -100,6 +100,22 @@ interface SeekableReaderContract extends ReaderContract
 ```
 
 ```php
+// Wrong — the step comes before the methods of the contract, and read comes before open.
+class SeekableReader implements SeekableReaderContract
+{
+    public function __construct(protected StreamContract $stream) {}
+
+    protected function getLength(): int {}
+
+    public function read(): string {}
+
+    public function open(string $path): void {}
+
+    public function seek(int $offset): void {}
+}
+```
+
+```php
 // Right — the constructor, the static method, the methods of the contract, the step.
 class SeekableReader implements SeekableReaderContract
 {
@@ -123,9 +139,10 @@ visibility in Java.
 
 In Go, the `New…` function takes the place of the constructor, and each other function
 that returns the type follows it. An embedded interface is the first line of the
-contract that extends it. A method of the steps contract takes the place of a
-`protected` one ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#the-form-in-each-port)). Each
-other exported method is `public`, and each unexported method is `private`.
+contract that extends it. A step of a service is a method of the steps contract, and it
+takes the place of a `protected` method ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#go)).
+Each other exported method is `public`, a step of an entry point too, and each
+unexported method is `private`.
 
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md#the-order-a-config-declares-its-properties)
 sets the order of the properties of a config.
