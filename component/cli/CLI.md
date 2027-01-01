@@ -175,7 +175,7 @@ to, and an option also declares whether it takes a value or takes none.
 Give each one a description, because the help output prints it.
 
 **An option of a command must not take a short name of an option that every command
-has.** One letter must mean the same thing on every command.
+has.** The short name of such an option must mean the same thing on every command.
 
 - **A command that the component ships** must not take a default short name of those
   options. The version command therefore gives its `--short` option no short name,
