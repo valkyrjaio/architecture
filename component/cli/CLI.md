@@ -215,7 +215,7 @@ the framework supplies the default answer at every other level, so a command
 written this way also runs unattended in a pipeline.
 
 A question reads one line of the standard input, and it leaves the rest for the
-next question. So one piped input can answer several questions, one line for each.
+next question. So one piped input can answer several questions.
 
 ### Report the outcome
 

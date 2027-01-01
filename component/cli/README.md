@@ -598,7 +598,8 @@ accepts it.
 
 **A question reads one line of the standard input, and it leaves the rest for
 the next question.** So one piped input can answer several questions. A question
-that is asked again reads the next line too.
+that is asked again reads the next line too, so each later question gets the line
+after its own.
 
 **Write a question as though the run is unattended.** The framework supplies
 the default answer at every level that reads no answer, and a closed or empty
