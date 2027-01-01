@@ -446,9 +446,8 @@ A token or JWT session stores nothing under its identifier, so the replacement h
 there.
 
 `setGeneratedSessionId` is the protected step of the authenticator that replaces the
-identifier. An
-application must be able to override it, because an application with one user can need to
-keep its identifier.
+identifier. An application must be able to override it, because an application with one
+user can need to keep its identifier.
 
 ---
 
