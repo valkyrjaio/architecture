@@ -218,7 +218,7 @@ session.
 After `destroy`, the same session must never store a value under the ended id, unless the
 application gives it that id again with `setId`. The adapter takes care of it. A cookie
 adapter keeps its id, because that id is the name of the cookie. An adapter that stores
-nothing under the id changes nothing.
+nothing under the id keeps its id too.
 
 After `destroy`, `isActive` must answer false only in an adapter that needs `start` before
 it can store a value again, such as the adapter over the session of a runtime. Every other
