@@ -224,6 +224,14 @@ identifier the visitor holds stops naming a session. The cache adapter also remo
 stored entry. Another request that has the session open can store the entry again. A
 sign-out destroys.
 
+```text
+// A sign-out ends the session.
+session.destroy()
+
+// A checkout that starts again keeps it.
+session.clear()
+```
+
 The visitor still holds the old identifier after `destroy`. To store a value in that
 session again, replace the identifier first. Start the session only when it is not active:
 
@@ -238,14 +246,6 @@ if (! session.isActive()) {
 
 Warning: never call `start` on a session that is active. A cookie, token or JWT adapter then
 reads the values of the request again, and the ended session comes back.
-
-```text
-// A sign-out ends the session.
-session.destroy()
-
-// A checkout that starts again keeps it.
-session.clear()
-```
 
 ### A token carries the session one way
 
