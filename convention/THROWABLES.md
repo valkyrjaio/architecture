@@ -288,6 +288,10 @@ ValkyrjaRuntimeException (abstract)
 
 └── UploadedFileRuntimeException (abstract · always present)
     └── UploadedFileInvalidMimeException (concrete)
+
+ValkyrjaInvalidArgumentException (abstract)
+└── HttpMessageInvalidArgumentException (abstract · always present)
+    └── HttpMessageInvalidProtocolVersionException (concrete)
 ```
 
 ---
