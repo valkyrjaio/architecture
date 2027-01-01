@@ -8,7 +8,8 @@ check that this project writes.
 
 **Psalm, Vulture and Knip report the public API of a framework as unused, unless the port declares it.** Let each one read
 the tests too. Mark the API with `@psalm-api` for Psalm, name it in a whitelist for Vulture, and list the entry files for
-Knip.
+Knip. Error Prone reads private code only, and the Go `unused` check passes over an exported name, so neither one finds
+unused public code.
 
 ---
 

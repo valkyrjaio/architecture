@@ -154,19 +154,22 @@ Some ecosystems have no per-repo installed-deps directory (a global cache
 instead), and some collapse _all_ tooling into a single binary so the whole
 `.github/ci/` reduces to one directory — see Findings.
 
-**Choose the tool set** to cover these roles, mapping from the reference
-implementation's `.github/ci/` and the closest existing port:
+**Choose the tool set** to cover the roles of
+[`CI_TOOLS.md`](CI_TOOLS.md#role-categories), mapping from the closest existing
+port:
 
 - **Lint / format**
 - **Type / static analysis**
 - **Architecture** (segment/naming enforcement)
+- **Limits on a method** ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#length-and-complexity))
 - **Security**
+- **Dead code**
 - **Tests + coverage**
 - **Migration / codemods** (optional)
 
-Not every role has a strong tool in every language — **note any gap explicitly
-rather than pretending it's covered.** Conversely, some languages cover several
-roles with one tool, collapsing multiple CI jobs into one (see Findings).
+**Every role except migration needs a check in the gate.** Where no ready tool
+exists, write the check in the port. Some languages cover several roles with one
+tool, collapsing multiple CI jobs into one (see Findings).
 
 **Placeholder source + info file.** A placeholder source namespace with an info
 class carrying `VERSION` and `VERSION_BUILD_DATE_TIME` (the release workflow
