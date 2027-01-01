@@ -307,10 +307,9 @@ a `Cookie` header repeat a name. A name is a literal string, so `filter[tag]`
 names one parameter and is never a path into a tree.
 
 Each of the four list collections maps a name to the list of its values, in the
-order the request sent them. The collection keeps the names in the order each name
-first appears. The value lists match Java's parameter map, Go's `url.Values`,
-and Python's `parse_qs` with blank values kept. The name order is this contract's own rule, because a Go map and
-the Java `Map` contract promise no order.
+order the request sent them. The collection keeps the names in the order each
+name first appears. A value that is empty stays in its list. The name order is
+this contract's own rule, because the map of a language can promise no order.
 
 Grouping by name drops the order between two names, so `a=1&b=2&a=3` cannot be
 rebuilt from the collection. Read the query string from the uri when the exact
@@ -456,7 +455,7 @@ declares the fields it accepts, the rules each one satisfies, and whether extra
 data is a failure. A response struct declares what the application returns.
 
 A struct is how an application gets a validated, typed value out of an untyped
-request. A port that has no struct subcomponent has a gap.
+request. Every port must have the struct subcomponent.
 
 ---
 
