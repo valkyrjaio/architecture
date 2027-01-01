@@ -7,8 +7,8 @@ This is **Layer 1** of a three-layer guide:
 
 1. **This file** — cross-language rules that apply everywhere.
 2. **`language/<name>/AGENTS.md`** (in this repo, under `language/`) — the per-language
-   deltas: exact CI commands, package roots, tool lists, a summary of the conventions and
-   the tests, and the document to read for each task.
+   deltas: exact CI commands, package roots, a summary of the conventions, the tests and
+   the tools, and the document to read for each task.
    → [`php`](language/php/AGENTS.md) · [`java`](language/java/AGENTS.md) · [`go`](language/go/AGENTS.md) ·
    [`python`](language/python/AGENTS.md) · [`typescript`](language/typescript/AGENTS.md) ·
    [`kotlin`](language/kotlin/AGENTS.md)

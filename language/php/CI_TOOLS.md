@@ -30,7 +30,8 @@ and read the exact names there.
   Psalm also does the taint analysis, and it finds dead code (`findUnusedCode`).
 - **Psalm reports the public API of the framework as unused.** Mark the API with `@psalm-api`, and let Psalm read the tests
   too.
-- **Psalm must infer 100% of the types.**
+- **Psalm must infer a type for every expression.** The Psalm check must count the expressions without
+  an inferred type, and it must fail when the count is not zero.
 - **PHPArkitect** checks the name, the namespace and the kind of each class, and the direction of the dependencies.
 - **Rector** does the upgrades of the PHP version, and it removes a deprecated use.
 

@@ -95,10 +95,7 @@ full gate, not a subset:
 `phparkitect` → `phpstan` → `psalm` → `phpcodesniffer` → `phpcsfixer` then
 `phpcsfixer-check` → `rector-check` → `phpunit-coverage`.
 
-CI also checks the trailing newline, the Markdown and the copyright header of
-each file. In the starter app, run `composer sindri-generate` and then
-`composer sindri-phpunit-coverage` also. CI runs the end-to-end tests of each
-server runtime there.
+In the starter app, run `composer sindri-generate` and then `composer sindri-phpunit-coverage` also.
 
 If a `composer.json` changed: `composer validate --strict` (root) or
 `composer validate --no-check-publish` (others).

@@ -50,7 +50,7 @@ every alternative below is measured against.
 ## Role Categories
 
 [`EXTENSIBILITY.md`](EXTENSIBILITY.md#length-and-complexity) states the limits on the length and the complexity of a method,
-and the linter setting for each one.
+and the linter rule for each one. `language/<name>/CI_TOOLS.md` gives the setting.
 
 | Role                         | Description                                                                    |
 | ---------------------------- | ------------------------------------------------------------------------------ |

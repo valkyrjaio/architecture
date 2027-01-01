@@ -216,7 +216,7 @@ Configure the linter of the port to fail at each limit:
 | TypeScript | ESLint, `max-lines-per-function`                                   | ESLint, `complexity`                                    |
 | Kotlin     | detekt, `LongMethod`                                               | detekt, `CyclomaticComplexMethod`                       |
 
-Two linters cannot count only the lines of code. Ruff counts statements, so the limit in
+Ruff and `funlen` cannot count only the lines of code. Ruff counts statements, so the limit in
 Python is 25 statements. `funlen` counts blank lines too, so Go is stricter. The other
 linters reach the limit with a setting of their own. "Limits on a method" in
 `language/<name>/CI_TOOLS.md` gives the setting.

@@ -94,8 +94,9 @@ An analyzer of this project enforces the taxonomy. Segments are lowercase packag
 
 ## CI tools
 
-Run each tool through the root `Makefile`. A method has at most 25 lines and a complexity of 10.
-[`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why the port has it.
+Run each tool through the root `Makefile`. The limits on a method are 25 lines and a complexity of 10,
+and `funlen` counts blank lines too. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why the
+port has it.
 
 ### CI gate (run before done)
 
@@ -103,16 +104,12 @@ Run each tool through the root `Makefile`. A method has at most 25 lines and a c
 from the root `Makefile`: `tidy-check` → `config-check` → `header-check` → `fmt-check` → the
 analyzer → `lint` → `coverage` (100% of the statements).
 
-- **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
-  passes at any value.
-- **Never edit `.golangci.yml` by hand.** `valkyrjalint` writes the file from the package
-  `ci-golangcilint-go`. Change the rule in that package and release the package. Upgrade the
-  pin with `go get tool`, then run `make config-write`.
-- **Run `make header-fix` to write the license header.** The target takes the name of the
-  package from `.github/ci/copyright-header/config`.
+- Use `make coverage`, and not `go test -cover`, which passes at any value.
+- Never edit `.golangci.yml` by hand. Change the rule in the package `ci-golangcilint-go`.
+- `make header-fix` writes the license header.
 
 **Upgrade a pinned tool with `go get tool`, and never with `go get -u tool`.** `-u` also upgrades the
-dependencies of the tool, and the tool then stops compiling
+dependencies of the tool, and the tool can then stop compiling
 ([`CI_TOOLS.md`](CI_TOOLS.md#upgrade-a-pinned-tool)).
 
 ---

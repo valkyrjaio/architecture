@@ -100,10 +100,12 @@ not use `type` or `id` as an identifier, because both are builtins.
 
 ## CI tools
 
-Run each tool from the root of the repository through its task, such as `uv run poe ruff`. `uv run
-poe ruff-format` writes the format, and `uv run poe copyright-header` writes the license header. A
-method has at most 25 statements and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each
-tool, and it says why the port has it.
+Run each tool from the root of the repository through its task, such as `uv run poe ruff`. The limits
+on a method are 25 statements and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool,
+and it says why the port has it.
+
+- `uv run poe ruff-format` writes the format.
+- `uv run poe copyright-header` writes the license header. Ruff only reports a wrong one.
 
 ### CI gate (run before done)
 
@@ -111,10 +113,6 @@ tool, and it says why the port has it.
 full gate with `uv run poe ci`: `copyright-header-check` → `ruff-format-check` →
 `ruff` → `mypy` → the check on `ast` → `import-linter` → `bandit` → `vulture` →
 `pytest-coverage` (100%).
-
-Ruff reports a wrong license header (`CPY001`) and corrects nothing. The
-`valkyrja-ruff-header` command of the `valkyrja-ci-ruff` package writes the
-header, and the `copyright-header` task runs it.
 
 ---
 

@@ -110,7 +110,9 @@ parity with Java. Kotlin has no `trait` segment, and a contract never has a meth
 
 ## CI tools
 
-Each tool is a Gradle task, as in the Java port. A method has at most 25 lines and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why the port has it.
+Gradle builds the port, and each tool runs from its own `.github/ci/<tool>/`. The limits on a method
+are 25 lines and a complexity of 10. [`CI_TOOLS.md`](CI_TOOLS.md) names each tool, and it says why
+the port has it.
 
 ### CI gate (run before done)
 

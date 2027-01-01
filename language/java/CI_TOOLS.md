@@ -26,7 +26,7 @@ delegated task. The root `build.gradle.kts` has the exact names of the tasks.
 
 Spotless, ArchUnit, Error Prone, Checkstyle and SpotBugs cover **both** `src` and the JUnit test tree.
 Each CI build compiles the tests as well as `src`, and the `source-paths` input of the `tools` job in
-`.github/workflows/ci.yml` names both paths. Two exceptions are deliberate:
+`.github/workflows/ci.yml` names both paths. These exceptions are deliberate:
 
 - **NullAway checks `src` only.** The tests pass `null` on purpose, to reach the defensive guards of
   the framework that normal input cannot reach. With NullAway on the tests, the port would have to
