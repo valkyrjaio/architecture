@@ -107,7 +107,7 @@ the sibling modules' `*/throwable/` trees.
 
 ### 6. Registration → the map
 
-Each language uses its idiomatic discovery mechanism to populate `Map<key, Route>`:
+Each port populates `Map<key, Route>` from its route providers:
 
 - A **route-provider contract** (`getRoutes()`) that components supply, so the collection is
   built at boot from the aggregated providers.

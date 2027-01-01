@@ -96,8 +96,8 @@ class AppQueueRouteProvider implements QueueRouteProviderContract {
 ```
 
 Each list is a literal with no conditional logic, because the build tool reads
-the declaration rather than running it. A port whose language has no marker
-returns an empty list from `getControllerClasses`.
+the declaration rather than running it. Only a port that reads
+markers declares `getControllerClasses`.
 
 ## Writing a handler
 
@@ -586,18 +586,18 @@ asserts on what was published.
 
 The component ships one provider per area, and they bind:
 
-| Binding                     | Is                                                 |
-| --------------------------- | -------------------------------------------------- |
-| `JobFactoryContract`        | the factory that builds a job                      |
-| `RouteCollectionContract`   | the jobs, and the lookup the router uses           |
-| `RouteCollectorContract`    | the collector for the way this port declares a job |
-| `RouterContract`            | the router                                         |
-| each stage handler contract | that stage's handler, as a singleton               |
-| `JobHandlerContract`        | the handler that runs a job end to end             |
-| each shipped middleware     | bound under its own name                           |
-| `ClientContract`            | the client the client config names                 |
-| each client                 | bound under its own name, for an explicit ask      |
-| each client config          | your application's own config class                |
+| Binding                     | Is                                            |
+| --------------------------- | --------------------------------------------- |
+| `JobFactoryContract`        | the factory that builds a job                 |
+| `RouteCollectionContract`   | the jobs, and the lookup the router uses      |
+| `RouteCollectorContract`    | the collector, in a port that reads markers   |
+| `RouterContract`            | the router                                    |
+| each stage handler contract | that stage's handler, as a singleton          |
+| `JobHandlerContract`        | the handler that runs a job end to end        |
+| each shipped middleware     | bound under its own name                      |
+| `ClientContract`            | the client the client config names            |
+| each client                 | bound under its own name, for an explicit ask |
+| each client config          | your application's own config class           |
 
 The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
 `RouteDispatched`. The provider of `Middleware` binds the others.

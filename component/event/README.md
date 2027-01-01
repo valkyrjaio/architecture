@@ -159,9 +159,8 @@ class AppListenerProvider implements ListenerProviderContract {
 The list is a literal with no conditional logic, because the build tool reads it
 as written rather than running it.
 
-A provider also declares `getListenerClasses`, returning the classes to scan for
-a declared listener where the port declares one with a marker. A port whose
-language has no marker returns an empty list from it.
+In a port that reads markers, a provider also declares `getListenerClasses`. It returns the
+classes to scan for a declared listener.
 
 ### Adding and removing at run time
 
@@ -218,11 +217,11 @@ runs no collector.
 
 The component's provider binds:
 
-| Binding                      | Is                                                      |
-| ---------------------------- | ------------------------------------------------------- |
-| `EventDispatcherContract`    | the dispatcher                                          |
-| `ListenerCollectionContract` | the listeners                                           |
-| `ListenerCollectorContract`  | the collector for the way this port declares a listener |
+| Binding                      | Is                                          |
+| ---------------------------- | ------------------------------------------- |
+| `EventDispatcherContract`    | the dispatcher                              |
+| `ListenerCollectionContract` | the listeners                               |
+| `ListenerCollectorContract`  | the collector, in a port that reads markers |
 
 ```text
 class EventServiceProvider implements ServiceProviderContract {

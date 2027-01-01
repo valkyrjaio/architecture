@@ -101,8 +101,8 @@ the kind sets the status and the content type rather than the call site.
 | `Marker/`     | the marker a port declares a route with, and its handler |
 
 The collection and the collector are separate. A cached run loads the collection
-and runs no collector, so a port with one way of declaring a route still has
-both.
+and runs no collector, so a port that reads attributes has both. A port that reads none has
+only the collection.
 
 **The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
 `Routing/Middleware/` holds their contracts and their handlers, in the same
@@ -509,8 +509,8 @@ caller sets per request.
 
 The route pipeline is the same in every port:
 
-1. A **collector** reads routes from a provider, or from a declaration on a
-   controller class.
+1. The **route providers** give their routes. In a port that reads attributes, a
+   **collector** also reads routes from the controller classes.
 2. A **processor** turns a declared path into a matchable form, and compiles the
    pattern for a route that carries parameters.
 3. A **collection** holds every route, indexed for lookup rather than scanned,
@@ -616,7 +616,8 @@ fresh HTTP application to read the route collection
 | the compiled route pattern's form                                       | each regular-expression engine takes its own form                                                             |
 | a standard-interface wrapper                                            | a port whose ecosystem has an HTTP message standard ships an adapter beside the native type                   |
 | whether a default response sender exists                                | a runtime that passes a response object with each request has no output that a default can write to           |
-| an `Attribute` routing subcomponent                                     | only a language with attributes declares that way                                                             |
+| an `Attribute` routing subcomponent                                     | reading attributes is optional                                                                                |
+| a `Collector` routing directory                                         | only a port that reads attributes needs one                                                                   |
 | a nested view of the query, the form, the cookies or the uploaded files | a port whose ecosystem nests bracket names ships the view beside the flat collection                          |
 | the names and values of a multipart body                                | a runtime that gives no raw multipart body cannot keep the literal names or every repeated value of the parts |
 

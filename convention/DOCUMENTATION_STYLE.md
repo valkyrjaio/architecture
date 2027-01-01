@@ -249,16 +249,15 @@ the rule and not the language ([Code examples](#code-examples)).
 ```markdown
 <!-- Wrong — a list of languages and their spellings, in a document for every language. -->
 
-PHP declares a route with an attribute, Java with an annotation, and TypeScript with a
-decorator. Go does not have it.
+PHP, Java and TypeScript throw an exception on a failure, and Python raises one. Go does
+not have it.
 ```
 
 ```markdown
 <!-- Right — the requirement, then the exception with its reason. -->
 
-An application declares each route in a provider. A port can also read a marker on the
-method that handles the route. Go has no marker, because a Go program cannot read metadata
-on a method at run time.
+A method reports a failure with a throwable. Go returns an `error` value instead, because Go
+has no exceptions.
 ```
 
 ## Never attach a pointer to the clause that says why

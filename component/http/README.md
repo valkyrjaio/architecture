@@ -95,18 +95,18 @@ A route states its path, the methods it answers, its name, and its handler. An
 application declares its routes in a **route provider**, which implements
 `HttpRouteProviderContract` and returns these lists.
 
-| Method                 | Returns                                      |
-| ---------------------- | -------------------------------------------- |
-| `getControllerClasses` | the classes a collector reads a marker from  |
-| `getRoutes`            | the routes the provider built itself as data |
+| Method                 | Returns                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `getControllerClasses` | the classes a collector reads a marker from, in a port that reads markers |
+| `getRoutes`            | the routes the provider built itself as data                              |
 
 A provider returns one list, or both. Return an empty list for the way the
 provider does not use.
 
 ### On a controller method, with a marker
 
-A port whose language has a marker on a method declares the route there, beside
-the code the route serves. The provider lists the class, and a collector reads
+In a port that reads markers, an application can declare the route on a method, beside the
+code the route serves. The provider lists the class, and a collector reads
 each marker.
 
 ```text

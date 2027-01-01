@@ -41,12 +41,12 @@ A command states its name, its description, its handler, and the arguments and
 options it accepts.
 
 A **route provider** is where an application declares its commands. The
-provider declares them in these ways, and one provider uses both:
+provider declares them in these ways, and one provider can use both:
 
-| Method                 | Returns                                   |
-| ---------------------- | ----------------------------------------- |
-| `getRoutes`            | commands built as data                    |
-| `getControllerClasses` | the classes to scan for a declared marker |
+| Method                 | Returns                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `getRoutes`            | commands built as data                                                  |
+| `getControllerClasses` | the classes to scan for a declared marker, in a port that reads markers |
 
 ```text
 class AppCliRouteProvider implements CliRouteProviderContract {
@@ -92,7 +92,7 @@ the contract and an example.
 
 ### Declaring on the method that runs the command
 
-A port whose language carries a marker declares the command beside the code
+In a port that reads markers, an application can declare the command beside the code
 that runs it. The collector reads each class `getControllerClasses` returns and
 turns every marker on it into a command. A port spells the marker its own way.
 
@@ -915,7 +915,7 @@ service provider, because the Cli entry binds the application and its config.
 | Binding                   | Is                                                                      |
 | ------------------------- | ----------------------------------------------------------------------- |
 | `RouteCollectionContract` | the commands, and the lookup the dispatcher uses                        |
-| `RouteCollectorContract`  | the collector for the way this port declares a command                  |
+| `RouteCollectorContract`  | the collector, in a port that reads markers                             |
 | `CasterContract`          | the caster                                                              |
 | `RouterContract`          | the dispatcher                                                          |
 | the routing data          | the collected commands, as data                                         |

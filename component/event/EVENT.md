@@ -69,10 +69,10 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Exception/EventInvalidEventException`             | raised for an event the dispatcher cannot take    |
 
 **The collection and the collector are separate.** The collection holds
-listeners and answers which apply to an event. The collector finds the ones a
-port declares and puts them in the collection. A port with one way of declaring
-a listener still has both, because the cached run loads the collection without
-running a collector.
+listeners and answers which apply to an event. The collector finds the ones that an
+attribute declares, and puts them in the collection. A port that reads attributes has both, because the cached
+run loads the collection without running a collector. A port that reads none has only the
+collection.
 
 **A listener's declaration is data.** `Data/Listener` says what to call for which
 event, and the dispatcher reads it. A port stores declarations rather than
@@ -187,8 +187,8 @@ port whose language has a standard interface for this uses the standard one.
 ### Register the listeners
 
 Declare a **listener provider** and list it in the application's config. The
-provider declares its listeners as a literal list, and a port whose language
-declares a listener on the class itself may instead list the classes to scan
+provider declares its listeners as a literal list, and a port that
+reads attributes may also list the classes to scan
 ([`PROVIDERS.md`](../../convention/PROVIDERS.md)).
 
 A listener may also be added to or removed from the collection at run time. The
@@ -292,7 +292,7 @@ Every port must support the literal list. No port has to read attributes
 | whether an event declares its id | the language can or cannot name a type cheaply             |
 | the event id's type              | a type reference where the language has one, else a string |
 | a `Collector` subcomponent       | only a port that reads attributes needs one                |
-| an `Attribute` subcomponent      | only a language with attributes declares that way          |
+| an `Attribute` subcomponent      | reading attributes is optional                             |
 | a standard stoppable interface   | a port uses its language's standard where one exists       |
 
 Nothing else varies. The dispatcher surface is the same in every port.

@@ -57,8 +57,8 @@ An attribute, an annotation and a decorator are features of a language. No port 
 read them, so the baseline holds no component for them and none for reflection.
 
 **Every port must let an application register each route, each command and each listener
-explicitly, in a provider** ([`PROVIDERS.md`](PROVIDERS.md)). An application needs nothing
-else to work.
+explicitly, in a provider** ([`PROVIDERS.md`](PROVIDERS.md)). An application works
+without attributes.
 
 A port can read attributes as well, when its language has them.
 [`ATTRIBUTES.md`](ATTRIBUTES.md) then defines what an attribute declares, and it is the same

@@ -465,14 +465,14 @@ documents it.
 
 The component ships one provider per area, and they bind:
 
-| Binding                     | Is                                                    |
-| --------------------------- | ----------------------------------------------------- |
-| `RouteCollectionContract`   | the methods, and the lookup the router uses           |
-| `RouteCollectorContract`    | the collector for the way this port declares a method |
-| `RouterContract`            | the router                                            |
-| each stage handler contract | that stage's handler, as a singleton                  |
-| `ServiceHandlerContract`    | the handler that runs a call end to end               |
-| each shipped middleware     | bound under its own name                              |
+| Binding                     | Is                                          |
+| --------------------------- | ------------------------------------------- |
+| `RouteCollectionContract`   | the methods, and the lookup the router uses |
+| `RouteCollectorContract`    | the collector, in a port that reads markers |
+| `RouterContract`            | the router                                  |
+| each stage handler contract | that stage's handler, as a singleton        |
+| `ServiceHandlerContract`    | the handler that runs a call end to end     |
+| each shipped middleware     | bound under its own name                    |
 
 The provider of `Routing` binds the handlers of `RouteMatched`, `RouteNotMatched` and
 `RouteDispatched`. The provider of `Middleware` binds the others.

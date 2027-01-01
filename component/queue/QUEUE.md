@@ -350,11 +350,13 @@ handled at the edge. It is not a field on the job and not a framework contract.
 
 ## Permitted variation
 
-| Variation                        | Reason                                                                              |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| which processors a port bridges  | each ecosystem has its own clients available, and the component bridges none itself |
-| the runtime entry for a sent job | each language has its own server runtimes                                           |
-| the human-readable time twin     | a port may write it or omit it; code never reads it                                 |
+| Variation                           | Reason                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| which processors a port bridges     | each ecosystem has its own clients available, and the component bridges none itself |
+| the runtime entry for a sent job    | each language has its own server runtimes                                           |
+| the human-readable time twin        | a port may write it or omit it; code never reads it                                 |
+| an `Attribute` routing subcomponent | reading attributes is optional                                                      |
+| a `Collector` routing directory     | only a port that reads attributes needs one                                         |
 
 Nothing else varies. The envelope, the outcome set and the pipeline are identical
 in every port.

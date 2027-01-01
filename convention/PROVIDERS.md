@@ -146,6 +146,13 @@ Identical structure to `HttpRouteProviderContract`. CLI commands instead of HTTP
 
 ---
 
+## GrpcRouteProviderContract and QueueRouteProviderContract
+
+Identical structure to `HttpRouteProviderContract`. A gRPC route provider declares remote methods, and its handlers
+return `ServiceResponseContract`. A Queue route provider declares jobs, and its handlers return `JobResult`.
+
+---
+
 ## ListenerProviderContract
 
 Registers event listeners, either explicitly via `getListeners()` or via annotated listener classes via
