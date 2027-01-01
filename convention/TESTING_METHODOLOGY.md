@@ -179,12 +179,12 @@ from globals, or one that never writes the response back to the runtime.
 
 ## 4. Coverage gotchas & their fixes
 
-| Situation                                                                     | Effect on coverage                                             | Fix                                                                              |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| A type that holds constants only                                              | PHP counts no line. Python and TypeScript count each constant. | Where the report counts it, test the constants.                                  |
-| An example or a template file that duplicates a real class                    | never loaded, so never covered                                 | Exclude it in the configuration of the coverage tool.                            |
-| A default value that the coverage tool cannot attribute to a line             | the line stays uncovered, also when the default applies        | Extract the value into a named constant.                                         |
-| A defensive guard that static analysis needs and that real input cannot reach | uncovered with normal input                                    | Build the degenerate state directly in a unit test. Do **not** delete the guard. |
+| Situation                                                                     | Effect on coverage                                                    | Fix                                                                              |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A type that holds constants only                                              | Some tools count no line, and others count the line of each constant. | Where the report counts it, test the constants.                                  |
+| An example or a template file that duplicates a real class                    | never loaded, so never covered                                        | Exclude it in the configuration of the coverage tool.                            |
+| A default value that the coverage tool cannot attribute to a line             | the line stays uncovered, also when the default applies               | Extract the value into a named constant.                                         |
+| A defensive guard that static analysis needs and that real input cannot reach | uncovered with normal input                                           | Build the degenerate state directly in a unit test. Do **not** delete the guard. |
 
 ---
 
