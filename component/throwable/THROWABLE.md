@@ -45,20 +45,24 @@ component. The entry point installs the handler. See
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                         | Is                                                       |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `Contract/ThrowableContract`                  | the root every throwable the framework raises implements |
-| `Exception/Abstract/InvalidArgumentException` | the base for a failure the caller caused                 |
-| `Exception/Abstract/RuntimeException`         | the base for a failure at run time                       |
-| `Factory/ThrowableFactory`                    | derives the trace code from a throwable                  |
-| `Handler/Contract/ThrowableHandlerContract`   | the handler contract                                     |
-| `Handler/Abstract/ThrowableHandler`           | the base a handler extends, where the port wants one     |
-| `Handler/<Integration>ThrowableHandler`       | one class per handler the port ships                     |
+| Class                                                 | Is                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| `Contract/ThrowableContract`                          | the root every throwable the framework raises implements |
+| `Exception/Abstract/ValkyrjaInvalidArgumentException` | the base for a failure the caller caused                 |
+| `Exception/Abstract/ValkyrjaRuntimeException`         | the base for a failure at run time                       |
+| `Factory/ThrowableFactory`                            | derives the trace code from a throwable                  |
+| `Handler/Contract/ThrowableHandlerContract`           | the handler contract                                     |
+| `Handler/Abstract/ThrowableHandler`                   | the base a handler extends, where the port wants one     |
+| `Handler/<Integration>ThrowableHandler`               | one class per handler the port ships                     |
 
 The root is `ThrowableContract`, not a name prefixed with the framework. A
 contract carries the `Contract` suffix in every port, and the suffix is what says
 the type is implemented rather than instantiated
 ([`CONTRACTS.md`](../../convention/CONTRACTS.md)).
+
+The two bases are `ValkyrjaRuntimeException` and `ValkyrjaInvalidArgumentException`.
+They carry the name of the framework, because a base without it hides the exception
+of the language that has the same name.
 
 The two bases sit under `Abstract/`, because the structure taxonomy places an
 abstract class there and a reader looks for it there
@@ -78,7 +82,7 @@ There is no `Data` and no `Provider` subcomponent, and no `Enum`.
 ## The root is a contract, not a class
 
 **Every throwable the framework raises implements one root contract.** A caller
-catches that contract to mean "a failure from this framework", and catches the
+tests for that contract to mean "a failure from this framework", and catches the
 language's own type to mean "any failure at all".
 
 A root class instead of a contract would force every throwable to inherit from
@@ -99,7 +103,8 @@ language's reader would recognize.
 on the language.** Where that type is an interface, the contract extends it and a
 catch on the contract is checked by the compiler. Where it is a class, a contract
 cannot extend it, so the contract stands alone and the abstract bases carry the
-inheritance instead.
+inheritance instead. Python is an exception: its `except` accepts only a class that
+extends `BaseException`, so the root extends `Exception`.
 
 Beneath the root sit **two abstract bases**, and the split is the one every
 language already makes:
@@ -139,7 +144,9 @@ started or inside the machinery that runs it.
 ## The trace code
 
 The component derives a **trace code** from a throwable: a short, stable value
-computed from the throwable's type and its trace.
+computed from the throwable's type and its trace. The root contract declares
+`getTraceCode`, which returns the code of that throwable. The factory derives the
+code of any throwable.
 
 It exists so the same failure gets the same code every time it happens, and two
 different failures get different codes. That makes a code safe to show a person

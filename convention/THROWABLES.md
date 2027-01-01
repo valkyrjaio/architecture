@@ -28,18 +28,18 @@ Go is the only port that uses `*Error`. The Go standard library itself uses no s
 `os.ErrNotExist`) but `*Error` is more conventional for custom framework error types than `*Exception` which is entirely
 foreign to Go.
 
-The **stem** is always identical across all ports — `ContainerNotFound`, `HttpRoutingNotFound`,
+The **stem** is always identical across all ports — `ContainerInvalidReference`, `HttpRoutingNotFound`,
 `HttpRequestInvalidMethod`.
 Only the suffix differs for Go. Cross-port legibility is preserved at the stem level which is the meaningful part.
 
 **Examples across ports:**
 
-| PHP / Java / Python / TypeScript    | Go                              |
-| ----------------------------------- | ------------------------------- |
-| `ContainerNotFoundException`        | `ContainerNotFoundError`        |
-| `HttpRoutingNotFoundException`      | `HttpRoutingNotFoundError`      |
-| `HttpRequestInvalidMethodException` | `HttpRequestInvalidMethodError` |
-| `ValkyrjaRuntimeException`          | `ValkyrjaRuntimeError`          |
+| PHP / Java / Python / TypeScript     | Go                               |
+| ------------------------------------ | -------------------------------- |
+| `ContainerInvalidReferenceException` | `ContainerInvalidReferenceError` |
+| `HttpRoutingNotFoundException`       | `HttpRoutingNotFoundError`       |
+| `HttpRequestInvalidMethodException`  | `HttpRequestInvalidMethodError`  |
+| `ValkyrjaRuntimeException`           | `ValkyrjaRuntimeError`           |
 
 ### The Four Levels
 
@@ -90,13 +90,14 @@ Go uses `*Error` suffix throughout: `HttpMessageRuntimeError`, `HttpRequestRunti
 
 ## Abstract Enforcement
 
-Every base and categorical exception is **abstract**. This is enforced at the language level, not by convention.
+Every base and categorical exception is **abstract**. The language enforces this where it can.
 
 - **PHP** — `abstract class` prevents `new ValkyrjaRuntimeException()`
 - **Java** — `abstract class` is a compile-time error if instantiated directly
-- **Python** — ABC raises `TypeError` on direct instantiation
+- **Python** — an abstract base does not prevent it, because an exception class skips the check of `ABC`. The constructor of
+  each base can raise an error
 - **TypeScript** — `abstract class` is a compile-time TypeScript error
-- **Go** — unexported interface/struct with unexported embedded field prevents external instantiation
+- **Go** — a struct can always be created, so the rule holds by review
 
 No abstract exception should ever appear in a `throw` / `raise` statement. Only concrete specific exceptions are thrown.
 
@@ -120,7 +121,7 @@ ComponentRuntimeException          (abstract)
 
 Component categorical exceptions are only concretely sub-classed when two or more specific exceptions of that category
 exist and a developer might reasonably want to catch them together. A single specific exception extends the framework
-base directly.
+base directly, and it implements the contract of its component.
 
 ---
 
@@ -129,22 +130,29 @@ base directly.
 The `*Exception` suffix applies to PHP, Java, Python, and TypeScript. Go uses `*Error` throughout.
 
 ```
-Language root (e.g. \Throwable)
-└── ValkyrjaThrowable                              (abstract)
-    └── ComponentThrowable                         (abstract · always present)
-        └── ComponentSpecificThrowable             (concrete · as needed)
+ThrowableContract                                  (contract)
+└── ComponentThrowable                             (contract · always present)
 
 Language root (e.g. \RuntimeException)
-└── ValkyrjaRuntimeException                       (abstract)
-    └── ComponentRuntimeException                  (abstract · always present)
+└── ValkyrjaRuntimeException                       (abstract · implements ThrowableContract)
+    └── ComponentRuntimeException                  (abstract · always present · implements ComponentThrowable)
         └── ComponentSpecificException             (concrete · as needed)
 
 Language root (e.g. \InvalidArgumentException)
-└── ValkyrjaInvalidArgumentException               (abstract)
-    └── ComponentInvalidArgumentException          (abstract · always present)
+└── ValkyrjaInvalidArgumentException               (abstract · implements ThrowableContract)
+    └── ComponentInvalidArgumentException          (abstract · always present · implements ComponentThrowable)
         └── ComponentSpecificInvalidArgument       (concrete · as needed)
             Exception / Error
 ```
+
+Every throwable carries the root, the two bases included. So one test for
+`ThrowableContract` finds everything that the framework raises. Two languages
+cannot name a contract in a catch. Java catches a class only, so a caller catches
+`RuntimeException` and tests it with `instanceof ThrowableContract`. TypeScript has
+no contract at run time, so a caller tests with the guard
+`ThrowableContract.instanceOf(error)`. The root is a contract
+and not a class
+([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
 
 ---
 
@@ -194,7 +202,7 @@ The hierarchy provides meaningful catch boundaries at every level:
 catch (\InvalidArgumentException $e) {}
 
 // framework-wide — catch anything Valkyrja throws
-catch (ValkyrjaThrowable $e) {}
+catch (ThrowableContract $e) {}
 
 // framework category-wide — catch all runtime exceptions from Valkyrja
 catch (ValkyrjaRuntimeException $e) {}
@@ -203,7 +211,7 @@ catch (ValkyrjaRuntimeException $e) {}
 catch (ContainerRuntimeException $e) {}
 
 // specific — the most common real-world usage
-catch (ContainerNotFoundException $e) {}
+catch (ContainerInvalidReferenceException $e) {}
 ```
 
 ---
@@ -215,16 +223,15 @@ catch (ContainerNotFoundException $e) {}
 ```
 ValkyrjaRuntimeException (abstract)
 └── ContainerRuntimeException (abstract · always present)
-    └── ContainerNotFoundException (concrete)
-    └── ContainerBindingException (concrete)
+    └── ContainerInvalidPublishCallbackException (concrete)
 
 ValkyrjaInvalidArgumentException (abstract)
 └── ContainerInvalidArgumentException (abstract · always present)
-    └── ContainerInvalidBindingArgumentException (concrete)
-    └── ContainerInvalidAliasArgumentException (concrete)
+    └── ContainerInvalidReferenceException (concrete)
+    └── ContainerCyclicAliasException (concrete)
 ```
 
-Go equivalents: `ContainerNotFoundError`, `ContainerBindingError`, `ContainerInvalidBindingArgumentError` etc.
+Go equivalents: `ContainerInvalidPublishCallbackError`, `ContainerInvalidReferenceError`, `ContainerCyclicAliasError`.
 
 ### Http — Shared Subcomponent (Routing)
 
@@ -281,7 +288,7 @@ ValkyrjaRuntimeException (abstract)
 
 2. **Does the subcomponent have 2+ exceptions of the same category?**
    - Yes → add abstract `*RuntimeException` / `*InvalidArgumentException`
-   - No → extend framework base directly
+   - No → extend framework base directly, and implement the contract of the component
 
 3. **Does each throw site need its own exception?**
    - Always yes → concrete, named for the problem, never throw an abstract
@@ -305,7 +312,12 @@ base `ValkyrjaInvalidArgumentException` for cross-port parity while extending `I
 // extends java.lang.IllegalArgumentException for language-level catchability
 // named ValkyrjaInvalidArgumentException for cross-port parity
 public abstract class ValkyrjaInvalidArgumentException
-        extends IllegalArgumentException {
+        extends IllegalArgumentException
+        implements ThrowableContract {
+    @Override
+    public String getTraceCode() {
+        return ThrowableFactory.getTraceCode(this);
+    }
 }
 ```
 
@@ -313,87 +325,123 @@ Kotlin and Scala map 1:1 with Java. All exceptions are unchecked by default in K
 
 ### Go Note
 
-Go has no class hierarchy. Three branches are maintained for parity. Go uses `*Error` suffix throughout — `*Exception`
+Go has no class hierarchy. The root contract and the two bases are maintained for parity. Go uses `*Error` suffix throughout — `*Exception`
 is foreign to the Go ecosystem. The Go standard library uses no suffix (`io.EOF`, `os.ErrNotExist`) but `*Error` is the
 most conventional choice for custom framework error types.
 
 ```go
-// ValkyrjaThrowable — unexported interface (no suffix needed for interface)
-type valkyrjaThrowable interface {
-error
-isValkyrjaThrowable()
+// ThrowableContract — exported interface, so a caller can catch the root
+type ThrowableContract interface {
+	error
+	GetTraceCode() string
 }
 
 // ValkyrjaRuntimeError — exported struct (*Error suffix in Go)
 type ValkyrjaRuntimeError struct {
-valkyrjaThrowable // unexported embedded field prevents external instantiation
-message string
+	valkyrjaError // unexported struct that implements ThrowableContract
 }
 
 // ValkyrjaInvalidArgumentError — exported struct
 type ValkyrjaInvalidArgumentError struct {
-valkyrjaThrowable
-message string
+	valkyrjaError
 }
 ```
 
 Component categoricals follow the same `*Error` suffix:
 
 ```go
-// always present per component — unexported interface
-type containerRuntimeError interface {
-error
-isContainerRuntimeError()
+// always present per component — the contract, and a struct for each base
+type ContainerThrowable interface {
+	ThrowableContract
+
+	// The mark separates this contract from the contract of another component,
+	// because Go compares two interfaces by their methods only.
+	IsContainerThrowable() bool
 }
 
+type ContainerRuntimeError struct {
+	ValkyrjaRuntimeError
+}
+
+func (e *ContainerRuntimeError) IsContainerThrowable() bool { return true }
+
+type ContainerInvalidArgumentError struct {
+	ValkyrjaInvalidArgumentError
+}
+
+func (e *ContainerInvalidArgumentError) IsContainerThrowable() bool { return true }
+
 // concrete — exported struct
-type ContainerNotFoundError struct {
-ValkyrjaRuntimeError
+type ContainerInvalidReferenceError struct {
+	ContainerInvalidArgumentError
 }
 ```
 
 Callers use `errors.As` / `errors.Is` as the catch boundary:
 
 ```go
-var target *ContainerNotFoundError
+var target *ContainerInvalidReferenceError
 if errors.As(err, &target) {
-// handle specifically
+	// handle specifically
 }
 ```
 
+Warning: `errors.As` does not match a struct that the error embeds. A target of `*ContainerInvalidArgumentError` never
+matches a `*ContainerInvalidReferenceError`. In Go, a caller tests for the concrete error, for the contract of a
+component, or for the root.
+
 ### Python Note
 
-Abstract enforcement via ABC:
+Each base extends the exception of the language and the root:
 
 ```python
-from abc import ABC
+# Python catches only a class that extends BaseException, so the root extends Exception.
+class ThrowableContract(Exception):
+    def get_trace_code(self) -> str:
+        return ThrowableFactory.get_trace_code(self)
 
 
-class ValkyrjaThrowable(BaseException, ABC):
-    pass
-
-
-class ValkyrjaRuntimeException(RuntimeError, ABC):
+class ValkyrjaRuntimeException(RuntimeError, ThrowableContract):
     pass
 
 
 # parity name — extends ValueError for language-level catchability
-class ValkyrjaInvalidArgumentException(ValueError, ABC):
+class ValkyrjaInvalidArgumentException(ValueError, ThrowableContract):
     pass
 ```
 
 ### TypeScript Note
 
-All three branches extend `Error` — TypeScript has no distinct `RuntimeError` or `InvalidArgumentError` built-ins:
+The two bases extend `Error` and implement the root — TypeScript has no distinct `RuntimeError` or `InvalidArgumentError` built-ins:
 
 ```typescript
-export abstract class ValkyrjaThrowable extends Error {
+export interface ThrowableContract extends Error {
+  getTraceCode(): string;
 }
 
-export abstract class ValkyrjaRuntimeException extends Error {
+// The guard exists at run time, and the interface does not.
+export namespace ThrowableContract {
+  export function instanceOf(value: unknown): value is ThrowableContract {
+    return value instanceof Error && 'getTraceCode' in value;
+  }
 }
 
-export abstract class ValkyrjaInvalidArgumentException extends Error {
+export abstract class ValkyrjaRuntimeException
+  extends Error
+  implements ThrowableContract
+{
+  getTraceCode(): string {
+    return ThrowableFactory.getTraceCode(this);
+  }
+}
+
+export abstract class ValkyrjaInvalidArgumentException
+  extends Error
+  implements ThrowableContract
+{
+  getTraceCode(): string {
+    return ThrowableFactory.getTraceCode(this);
+  }
 }
 ```
 
@@ -402,12 +450,10 @@ Result pattern available as additive opt-in:
 
 ```typescript
 type Result<T, E extends Error> =
-    | { success: true; value: T }
-    | { success: false; error: E }
+  { success: true; value: T } | { success: false; error: E };
 
 // opt-in alongside standard throw/catch
-function tryMake<T>(abstract: string): Result<T, ContainerException> {
-}
+function tryMake<T>(abstract: string): Result<T, ContainerThrowable> {}
 ```
 
 ---
@@ -430,7 +476,7 @@ what major frameworks in each ecosystem actually use:
 as their dominant convention. Go is the exception — `*Exception` is entirely foreign there, and `*Error` is the
 idiomatic Go choice.
 
-The stem is always identical across all ports (`ContainerNotFound`, `HttpRoutingNotFound`) — only the suffix differs for
+The stem is always identical across all ports (`ContainerInvalidReference`, `HttpRoutingNotFound`) — only the suffix differs for
 Go. Cross-port legibility is preserved at the stem level which is the meaningful part.
 
 ## Discussion Summary
@@ -440,13 +486,13 @@ or `RuntimeException` mirrors a language root name. The name alone then does not
 from.
 
 The first decision was to prefix framework base exceptions with `Valkyrja*` and component exceptions with
-`ComponentName*`. This immediately resolved the ambiguity — a `ContainerNotFoundException` is unambiguous in any
+`ComponentName*`. This immediately resolved the ambiguity — a `ContainerInvalidReferenceException` is unambiguous in any
 context: stack traces, catch blocks, IDE autocomplete, static analysis.
 
 The second decision was to make all base and categorical exceptions abstract. This was driven by the realization that
 `ContainerException` as a directly throwable class is too generic to be useful — if you're throwing it, you should be
-throwing something more specific that tells you what actually went wrong. Abstract enforcement at the language level
-prevents misuse without relying on convention.
+throwing something more specific that tells you what actually went wrong. A language that enforces an abstract
+class prevents the misuse.
 
 The third decision — always present component categoricals — came from thinking about third-party package contributors.
 A package extending the Container component should always have `ContainerRuntimeException` available to extend, even if

@@ -112,10 +112,9 @@ Every port shares the same architectural identity:
 
 **Language-specific notes:**
 
-- `ValkyrjaThrowable` is an unexported interface implementing `error`
+- `ThrowableContract` is an exported interface that embeds `error`
 - `ValkyrjaRuntimeError` and `ValkyrjaInvalidArgumentError` are exported structs implementing `error`
-- "Abstract" enforcement via unexported embedded fields — outside packages cannot construct component categoricals
-  directly, must use provided constructors
+- A struct can always be created, so the rule against raising an abstract error holds by review
 - No `.class` / `::class` equivalent — string constants used for container bindings
 - No annotations — explicit route registration only, no annotated class scanning
 - `errors.As` / `errors.Is` are the idiomatic catch boundaries
@@ -143,12 +142,13 @@ Every port shares the same architectural identity:
 
 **Language-specific notes:**
 
-- `BaseException` is the Throwable equivalent
+- `BaseException` is the Throwable equivalent, and the root throwable extends `Exception`, so that `except Exception`
+  catches it
 - `RuntimeError` is the RuntimeException equivalent
 - `ValueError` is the closest to `InvalidArgumentException` — `ValkyrjaInvalidArgumentException` extends `ValueError`
   for language-level catchability while preserving cross-port parity name
-- Abstract classes via ABC — `abstract class` raises `TypeError` on direct instantiation
-- No checked exceptions — convention and ABC enforce the hierarchy
+- Abstract classes via ABC — a class with an abstract method raises `TypeError` on direct instantiation
+- No checked exceptions — an exception class skips the check of `ABC`, so the hierarchy holds by convention
 - `class_(cls)` helper (note: `class` is a reserved word) constructs FQN from `__module__.__qualname__`
 - A decorator attaches metadata at import time; registration stays with the provider, never the decorator
 - `ast` module provides full AST for the build tool
