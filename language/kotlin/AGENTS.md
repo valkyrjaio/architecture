@@ -40,7 +40,7 @@ Kotlin idiom.
 
 All exceptions are **unchecked** (Kotlin has no checked exceptions). The root is the
 interface `ThrowableContract`, and a component contract such as `ContainerThrowable`
-extends it. The two bases are abstract, and each one implements the root:
+extends it. The bases are abstract, and each one implements the root:
 
 - `ValkyrjaRuntimeException : RuntimeException`
 - `ValkyrjaInvalidArgumentException : IllegalArgumentException` (parity name, native
@@ -121,7 +121,7 @@ of the Java port. Each tool runs from `.github/ci/<tool>/` as in the Java port.
   cache data classes. Dev-only; the framework has zero AST/build deps. The Java
   `sindri` cannot do this work, because its parser reads Java source only.
 
-  Two alternatives are rejected:
+  These alternatives are rejected:
   - **KSP (Kotlin Symbol Processing).** KSP gives the tool each declaration with its
     types resolved, in the same build step as the compiler. It gives no function body,
     so the tool cannot read the list that a provider method returns.
