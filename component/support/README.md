@@ -42,8 +42,8 @@ startedAt = Microtime.get()
 ```
 
 The `get` and `freeze` of the millisecond clock use milliseconds, in every
-language. This clock also answers in whole milliseconds, for a caller that wants
-an integer rather than the clock's own fractional value.
+language. The value can hold a fraction of a millisecond. This clock also answers
+in whole milliseconds, for a caller that wants an integer.
 
 ```text
 elapsed = Microtime.getMilliseconds()
