@@ -101,6 +101,13 @@ Stage 1 and stage 2 can **short-circuit**: code there returns an outcome instead
 of the unit of work, and every remaining stage before 6 is skipped. Stage 6 and
 stage 7 still run, because they always run.
 
+**Every stage after stage 1 receives the unit of work that was dispatched.** Code at
+stage 1 can return another request, call, job or input, and the router dispatches that
+one. Nothing replaces the unit of work after the dispatch, so every later stage sees the
+same one. When stage 1 short-circuits, nothing is dispatched, and the later stages receive
+the unit of work that arrived. [The server handler](#the-server-handler) says where a port
+keeps it.
+
 Stage 7 is where work that the caller never waits for belongs. The outcome is
 already delivered, so a log write, a cache write, or a dispatched event costs the
 caller nothing.
@@ -201,6 +208,16 @@ the finish step takes that outcome. `run` returns nothing.
 **One handler serves one unit of work.** A persistent runtime builds a new handler
 for each unit, so a handler can hold the state of its unit.
 
+**The container holds the unit of work that was dispatched.** The handler binds the unit of
+work that it gives to stage 1, and then binds the one that stage 1 returned before it
+calls the router. Before stage 5, stage 6 and stage 7, the handler reads the unit of work
+from the container and passes that one to the stage. It passes the argument of the step
+only when the container holds none, which happens when a caller calls a step without
+`handle`.
+
+Nothing is dispatched when stage 1 returns an outcome or throws. The container then still
+holds the unit of work that stage 1 received, and the later stages receive that one.
+
 **A server handler names a step for the work of the step.** The stage names belong
 to the middleware and to the stage handlers. A step can run a stage, as
 `Router::dispatch` runs the routing stages, and the step keeps its own name.
@@ -254,7 +271,8 @@ class RequestHandler implements RequestHandlerContract {
     constructor(..., responseSender) {}
 
     send(request, response) {
-        response = this.sendingResponseHandler.sendingResponse(request, response)
+        dispatched = this.getDispatchedRequest(request)
+        response = this.sendingResponseHandler.sendingResponse(dispatched, response)
 
         this.container.setSingleton(ResponseContract, response)
         this.responseSender.send(request, response)
@@ -263,6 +281,10 @@ class RequestHandler implements RequestHandlerContract {
     }
 }
 ```
+
+A delivery method that takes the unit of work receives the one that arrived. The delivery
+object is not a stage. A queue that publishes a job again for a retry makes its copy from
+the job that arrived, so the copy never holds a change that stage 1 made.
 
 **An adapter binds its own delivery object for each unit of work.** The adapter
 binds the object in the child container, then resolves the handler from that child
