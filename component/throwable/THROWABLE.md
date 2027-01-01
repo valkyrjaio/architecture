@@ -92,8 +92,8 @@ It carries the `Contract` suffix, as every contract in every port does.
 A name that read as the language's own throwable with the framework's name in
 front of it would be consistent with one language's built-in interface. That
 consistency is worth having in a framework for one language. This framework has
-five, so the suffix every port shares is worth more than a resemblance one
-language's reader would recognise.
+several, so the suffix every port shares is worth more than a resemblance one
+language's reader would recognize.
 
 **Whether the root contract itself extends the language's throwable type depends
 on the language.** Where that type is an interface, the contract extends it and a
