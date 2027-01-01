@@ -77,6 +77,7 @@ a literal and cannot evaluate an expression.
 - a config, a provider, a controller or a listener whose file it cannot find or parse
 - a list method that does not return a plain literal
 - an entry whose key or value is not in the readable shape
+- a marker with an argument that is not a literal ([`HANDLERS.md`](HANDLERS.md#the-marker-is-metadata-only))
 
 So a package that registers a provider ships its source.
 
