@@ -594,7 +594,8 @@ writes.
 The base entity that a port ships keeps track of those properties. An entity that
 implements the contract alone must return them too. One way is to record each stored
 property when an assignment gives it a different value. The entity then returns every
-property recorded since the read or the `create`.
+property recorded since the read. The contract does not tell such an entity that a
+`create` ran, so read the record again before you update it.
 
 ```text
 post = posts.find(1)
