@@ -245,8 +245,7 @@ Three, whatever else the port adds.
 
 The **file** adapter takes no dependency outside the language, so a port is
 useful before an application chooses a logging library. A port whose ecosystem
-interface already writes files satisfies this through that adapter, as PHP does
-through its standard-interface adapter.
+interface already writes files satisfies this through that adapter.
 
 The **in-memory** adapter is what makes a record assertable. A test binds it,
 makes the call, and reads the list, rather than reading a file or trusting that
