@@ -959,10 +959,15 @@ A replay answers at once, so no later middleware of the stage runs, and no stage
 the route runs. A check there refuses nobody. Override `isCacheableRequest` where a
 stage of the route checks the request.
 
-Warning: the key holds no attribute and no request header. A response that depends
-on one goes to everybody, such as a page in the language of the first visitor. Add
-the value to the key in `getCacheKey`, or name the header in `Vary`, which keeps the
-response out of the cache.
+Warning: the key holds no attribute, no request header and no body. A response that
+depends on one goes to everybody, such as a page in the language of the first visitor,
+or the answer to a `GET` request with a body. Add the value to the key in
+`getCacheKey`. A response that names a request header in `Vary` stays out of the cache.
+
+Warning: the cache sets no limit on the number of entries. It deletes an expired entry
+only when a request with the same key arrives, and any visitor can send a new query
+each time. Delete the old entries on a schedule, or refuse the queries that no route
+reads in `isCacheableRequest`.
 
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
