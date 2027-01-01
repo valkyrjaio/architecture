@@ -42,7 +42,7 @@ A fixture is a reusable, production-shaped double in `tests/Tests/Fixtures/`. It
 `*Fixture`, and never `*Test`. A fixture that is an enum, a trait or a contract keeps the name of
 its kind (`*Enum`, `*Trait`, `*Contract`).
 
-## Recipes for the PHP tools
+## Recipes
 
 - **A CI-tool config repo.** Call `Rules::getConfig(…)`, and assert its type and its top-level settings. Then lock the rule
   set with one `assertSame($expected, $config->getRules())`. The literal is stable, because `Config::getRules()` of

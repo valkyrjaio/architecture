@@ -12,10 +12,11 @@ first is not right for that reason.
 
 ## Read before you start
 
-| Before you                            | Read                                             |
-| ------------------------------------- | ------------------------------------------------ |
-| write a test, or close a coverage gap | [`TESTING.md`](TESTING.md)                       |
-| add a provider, a route or a listener | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
+| Before you                                    | Read                                             |
+| --------------------------------------------- | ------------------------------------------------ |
+| write a test, or close a coverage gap         | [`TESTING.md`](TESTING.md)                       |
+| write an entry worker, or a rule of a CI tool | [`TESTING.md`](TESTING.md#recipes)               |
+| add a provider, a route or a listener         | [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) |
 
 ---
 
@@ -144,8 +145,9 @@ PHP nuances:
 
 - **Location:** `tests/Tests/{Unit,Functional,Fixtures,Abstract}`. Unit paths mirror `src/`.
 - **Naming:** a test class ends in `Test`, is `final`, and has methods `testX()`. A double is
-  named `*Fixture`, and never `*Test`.
-- **Base cases:** the `TestCase` of the repository, and `ServiceProviderTestCase` for a provider.
+  named `*Fixture`, and never `*Test`. An enum, a trait or a contract keeps the name of its kind.
+- **Base cases:** `<Repo>TestCase` of the repository (`TestCase` in the framework), and
+  `ServiceProviderTestCase` for a provider.
 - **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
 - **Detail:** [`TESTING.md`](TESTING.md).
 
@@ -198,8 +200,9 @@ If a `composer.json` changed: `composer validate --strict` (root) or
 ### Check branch coverage before done
 
 Where `composer phpunit-coverage` runs without `--path-coverage`, it measures lines only. So
-check the branches yourself once the work is complete, and account for each file that your
-change added to the list:
+check the branches yourself once the work is complete. The command lists each file below 100%.
+Compare the list with the one of your base branch, and account for each file that your change
+added:
 
 ```bash
 GAPS=1 composer phpunit-path-coverage-parallel

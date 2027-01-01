@@ -454,7 +454,7 @@ fixtures.
 
 **Phase 1 — architecture docs**
 
-- [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,AGENTS}.md`
+- [ ] `architecture/language/<lang>/{README,PROVIDER_CONTRACTS,TESTING,AGENTS}.md`
 - [ ] Add the language to each table in `convention/` that compares the languages, and its names to `PACKAGE_NAMING.md`
 - [ ] Add the doc link to the language lists in `README.md` and `AGENTS.md`
 - [ ] Reconcile stale names / broken links; canon vs Layer-2 agreement

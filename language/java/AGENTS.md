@@ -124,7 +124,8 @@ Java nuances:
 - **Location:** the JUnit build, `.github/ci/junit/src/test/java/`, and not the main source tree.
 - **Packages:** `io.valkyrja.tests.{unit,functional,fixtures}.<ns>`. Never leave out `tests`.
 - **Naming:** a test class is `final` and named `*Test`. A double is `final` and named
-  `*Fixture`, and it keeps its type suffix (`PassThroughMiddlewareFixture`).
+  `*Fixture`, and it keeps its type suffix (`PassThroughMiddlewareFixture`). An enum or an
+  interface keeps the name of its kind.
 - **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
 - **Detail:** [`TESTING.md`](TESTING.md).
 

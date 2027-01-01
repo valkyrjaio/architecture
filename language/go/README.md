@@ -6,11 +6,11 @@
 
 ## Documents
 
-| Document                                         | Holds                                                        |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| [`TESTING.md`](TESTING.md)                       | the test tree, the base cases, the fixtures and the coverage |
-| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples                   |
-| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                        |
+| Document                                         | Holds                                                  |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| [`TESTING.md`](TESTING.md)                       | the test tree, the names, the doubles and the coverage |
+| [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md) | the provider contracts, with full examples             |
+| [`AGENTS.md`](AGENTS.md)                         | the summary that a coding agent reads                  |
 
 ---
 

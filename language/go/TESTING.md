@@ -22,5 +22,7 @@ organized. This document says how the Go port writes and runs its tests.
   Read the code for a branch without a test, because no report names it.
 - **Use `make coverage`, and not `go test -cover`.** `go test -cover` reports the coverage and
   passes at any value.
-- **The gate leaves out each `fixtures` package.** Go counts the coverage of a package from its own
-  tests, so a double that every component uses still reports 0%.
+- **The gate leaves the `fixtures` packages out of the main profile.** Go counts the coverage of a
+  package from its own tests, so a double that every component uses still reports 0%.
+- **The framework measures the harness of the test vectors in a second profile**, which must also
+  reach 100%. The harness is in a `fixtures` package, and it has logic of its own.
