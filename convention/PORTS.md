@@ -53,13 +53,13 @@ Every port shares the same architectural identity:
 
 Every port works without a cache, and every port can run on a persistent runtime. The languages differ here:
 
-| Language       | Execution                           | Concurrency                                                   | Annotations                     | Binding key     | Persistent runtime                 |
-| -------------- | ----------------------------------- | ------------------------------------------------------------- | ------------------------------- | --------------- | ---------------------------------- |
-| **PHP**        | interpreted                         | one process for each request, or the coroutines of OpenSwoole | attributes                      | `::class`       | FrankenPHP, OpenSwoole, RoadRunner |
-| **Java**       | compiled for the JVM                | virtual threads                                               | annotations                     | `.class`        | the JVM process                    |
-| **Go**         | compiled to one binary              | goroutines                                                    | none                            | string constant | the process of the binary          |
-| **Python**     | interpreted                         | `asyncio`. The GIL limits the threads                         | decorators, which run at import | string constant | an ASGI server                     |
-| **TypeScript** | the types are erased before it runs | the event loop of Node.js                                     | decorators                      | string constant | the Node.js process                |
+| Language       | Execution                           | Concurrency                                                                | Annotations | Binding key     | Persistent runtime                 |
+| -------------- | ----------------------------------- | -------------------------------------------------------------------------- | ----------- | --------------- | ---------------------------------- |
+| **PHP**        | interpreted                         | one request at a time in each FPM process, or the coroutines of OpenSwoole | attributes  | `::class`       | FrankenPHP, OpenSwoole, RoadRunner |
+| **Java**       | compiled for the JVM                | virtual threads                                                            | annotations | `.class`        | the JVM process                    |
+| **Go**         | compiled to one binary              | goroutines                                                                 | none        | string constant | the process of the binary          |
+| **Python**     | interpreted                         | `asyncio`. The GIL limits the threads                                      | decorators  | string constant | an ASGI server                     |
+| **TypeScript** | the types are erased before it runs | the event loop of Node.js                                                  | decorators  | string constant | the Node.js process                |
 
 The `README.md` of each language directory gives the decisions of that port, with the reason for each one.
 

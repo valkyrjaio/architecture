@@ -116,7 +116,8 @@ canon. Create the folder with:
 
 Then **update the shared docs** so the language is discoverable:
 
-- Add the language row and its characteristics to [`PORTS.md`](PORTS.md).
+- Add the language to the tables of [`PORTS.md`](PORTS.md). Write the decisions of the
+  port in `language/<name>/README.md`, with the reason for each one.
 - Add its package names to [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md).
 - Add its doc link to the language lists in the top-level `README.md` and
   [`AGENTS.md`](../AGENTS.md).

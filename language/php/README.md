@@ -19,6 +19,7 @@ component's own document before you act on a rule below.
   types. Static analysis reports a class that does not exist.
 - **Attributes declare a route and a listener.** They are native since PHP 8.0.
 - **A handler is a closure or a method reference.** The framework calls no method through reflection.
+  A provider list or an attribute holds a method reference only.
 - **`nikic/php-parser`** reads the source for `sindri`. `ReflectionClass::getFileName()` gives the file of a class.
 
 ---

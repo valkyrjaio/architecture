@@ -23,7 +23,7 @@
   for typed closures
 - **TypeScript compiler API**, through `ts-morph`, for the build tool. The tool reads
   the source, because `Function.prototype.toString()` is unreliable after a build step
-- **The container must run in Node.js and in a browser.** The port is a backend
+- **The container is designed to run in Node.js and in a browser.** The port is a backend
   framework, and a frontend can use the container without requiring the rest
 - **Node.js worker model:** the worker entry boots once, and the routes stay in
   memory. The default HTTP entry boots for each request

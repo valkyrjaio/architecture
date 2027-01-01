@@ -953,7 +953,7 @@ live in that component's `README.md` in each port, copied from the master.
 
 Read these in order when starting or extending a port:
 
-1. [`PORTS.md`](convention/PORTS.md) — per-language characteristics
+1. [`PORTS.md`](convention/PORTS.md) — the list of the ports, and how the languages differ
 2. [`LIFECYCLE.md`](convention/LIFECYCLE.md) — the pipeline stages, their order and guarantees
 3. [`STRUCTURE.md`](convention/STRUCTURE.md) — the structure taxonomy
 4. [`THROWABLES.md`](convention/THROWABLES.md) — exception hierarchy

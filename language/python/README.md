@@ -679,7 +679,8 @@ UvicornApp.run(Config())
 
 FastAPI is the framework that a Python developer compares with the port:
 
-- FastAPI resolves the dependencies of a handler for each request. Valkyrja resolves a singleton once in its container.
+- FastAPI resolves the dependencies of a handler for each request. In Valkyrja, every request of a
+  worker reads a singleton that the parent container built at boot.
 - FastAPI has no cache of its routes on disk. Valkyrja writes one, and it skips the walk of the providers.
 - FastAPI assumes a worker that lives long. Valkyrja supports CGI and a worker equally, so the cache helps most in a
   serverless application, where each cold start pays for the boot.
