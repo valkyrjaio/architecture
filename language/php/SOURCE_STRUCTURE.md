@@ -7,7 +7,7 @@
 - **Total Files:** 1,232
 - **Total PHP Files:** 1,196
 - **Total Markdown Files:** 36
-- **Total Directories:** 651
+- **Total Directories:** 647
 - **Modules:** 25
 
 Each tree below shows every directory and every file in the module. The file
@@ -756,7 +756,7 @@ _25 files, 11 directories_
 
 ### 13. HTTP Module (`Http/`)
 
-_309 files, 174 directories_
+_309 files, 170 directories_
 
 ```
 ├── Application/
@@ -1046,6 +1046,9 @@ _309 files, 174 directories_
 │   ├── Contract/
 │   │   ├── RequestReceivedMiddlewareContract.php
 │   │   ├── ResponseSentMiddlewareContract.php
+│   │   ├── RouteDispatchedMiddlewareContract.php
+│   │   ├── RouteMatchedMiddlewareContract.php
+│   │   ├── RouteNotMatchedMiddlewareContract.php
 │   │   ├── SendingResponseMiddlewareContract.php
 │   │   └── ThrowableCaughtMiddlewareContract.php
 │   ├── Handler/
@@ -1055,10 +1058,16 @@ _309 files, 174 directories_
 │   │   │   ├── HandlerContract.php
 │   │   │   ├── RequestReceivedHandlerContract.php
 │   │   │   ├── ResponseSentHandlerContract.php
+│   │   │   ├── RouteDispatchedHandlerContract.php
+│   │   │   ├── RouteMatchedHandlerContract.php
+│   │   │   ├── RouteNotMatchedHandlerContract.php
 │   │   │   ├── SendingResponseHandlerContract.php
 │   │   │   └── ThrowableCaughtHandlerContract.php
 │   │   ├── RequestReceivedHandler.php
 │   │   ├── ResponseSentHandler.php
+│   │   ├── RouteDispatchedHandler.php
+│   │   ├── RouteMatchedHandler.php
+│   │   ├── RouteNotMatchedHandler.php
 │   │   ├── SendingResponseHandler.php
 │   │   └── ThrowableCaughtHandler.php
 │   ├── Provider/
@@ -1130,19 +1139,6 @@ _309 files, 174 directories_
 │   │   ├── Contract/
 │   │   │   └── MatcherContract.php
 │   │   └── Matcher.php
-│   ├── Middleware/
-│   │   ├── Contract/
-│   │   │   ├── RouteDispatchedMiddlewareContract.php
-│   │   │   ├── RouteMatchedMiddlewareContract.php
-│   │   │   └── RouteNotMatchedMiddlewareContract.php
-│   │   └── Handler/
-│   │       ├── Contract/
-│   │       │   ├── RouteDispatchedHandlerContract.php
-│   │       │   ├── RouteMatchedHandlerContract.php
-│   │       │   └── RouteNotMatchedHandlerContract.php
-│   │       ├── RouteDispatchedHandler.php
-│   │       ├── RouteMatchedHandler.php
-│   │       └── RouteNotMatchedHandler.php
 │   ├── Processor/
 │   │   ├── Contract/
 │   │   │   └── ProcessorContract.php

@@ -8,6 +8,9 @@
       "expect": [
         "RequestReceivedHandlerContract",
         "ThrowableCaughtHandlerContract",
+        "RouteMatchedHandlerContract",
+        "RouteNotMatchedHandlerContract",
+        "RouteDispatchedHandlerContract",
         "SendingResponseHandlerContract",
         "ResponseSentHandlerContract"
       ]
