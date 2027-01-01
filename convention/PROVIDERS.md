@@ -536,8 +536,8 @@ Two providers of one component have the same neutral name. The list that holds t
 ## The Provider Table
 
 One table states what each framework component provider lists, so that no port drifts from the others. The table is
-[`provider.component-provider.provider-lists.json`](../component/application/vectors/provider.component-provider.provider-lists.json),
-and [`VECTORS.md`](../component/application/VECTORS.md) defines how a port tests it.
+[`provider.component-provider.provider-lists.json`](https://github.com/valkyrjaio/forseti/blob/master/component/application/vectors/provider.component-provider.provider-lists.json),
+and [`VECTORS.md`](https://github.com/valkyrjaio/forseti/blob/master/component/application/VECTORS.md) defines how a port tests it.
 
 - **A row states every list, and an empty list is stated too.** The row states `null` for a protocol contract that the
   component does not implement.

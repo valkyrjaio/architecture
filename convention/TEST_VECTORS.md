@@ -1,7 +1,8 @@
 # Test Vectors
 
 A **test vector** states one behavior of a contract as data: an input, and the
-result every port must produce. The vectors live in this repository. The unit
+result every port must produce. The vectors live in
+[Forseti](https://github.com/valkyrjaio/forseti), a repository of their own. The unit
 tests of each port load the vectors as data, so every port checks the same
 behavior with its own tests.
 
@@ -16,7 +17,7 @@ against both.
 Warning: a fix that lands in one port and not in the others is drift. A port
 test cannot catch it, because each port tests only itself.
 
-A vector catches it. A fix starts as a new vector in this repository. Every port
+A vector catches it. A fix starts as a new vector in Forseti. Every port
 that declares the component then fails that vector until the port has the fix.
 A forgotten fix becomes a failing check.
 
@@ -45,12 +46,12 @@ such as the order of the middleware.
 
 ## Where a vector lives
 
-Each component keeps its vectors beside its contract document:
+Forseti has one directory for each component, with the same name as the
+directory of its contract document in this repository:
 
 ```text
 component/http/
-├── HTTP.md
-├── README.md
+├── VECTORS.md
 ├── fixtures/
 │   └── uploaded-file/
 │       └── file-content.txt
@@ -67,7 +68,7 @@ without the component segment.
 Every vector file and every manifest is JSON. Most languages parse JSON with no
 library, so a harness adds the fewest dependencies to a port.
 
-Warning: a rule that lives outside this repository is a rule that a port author
+Warning: a rule that neither this repository nor Forseti holds is a rule that a port author
 cannot read. A consumer then guesses the rule, and two ports test different
 behaviors under one case id.
 
@@ -323,9 +324,9 @@ system is the first segment after the component:
 takes no `adapter` key when every port runs the system in its own test process, with or
 without an adapter that it ships.
 
-### This repository describes every input
+### Forseti describes every input
 
-Warning: an input that no file here describes drifts like any other copy. Two
+Warning: an input that no file in Forseti describes drifts like any other copy. Two
 ports then test different inputs and report the same case id.
 
 - **A file input is a fixture.** The fixture lives in `component/<name>/fixtures/`,
@@ -346,7 +347,7 @@ ports then test different inputs and report the same case id.
 
 ### An input that each port writes
 
-Some inputs are source text in one language, such as a template. This repository
+Some inputs are source text in one language, such as a template. Forseti
 cannot hold one file that every port reads. The vector then describes the input as
 neutral data, and each port writes the input in its own test tree:
 
@@ -502,18 +503,18 @@ A port that is not finished names each missing component provider in
 
 The key applies only to the provider table. The test fails when a component provider
 in the list exists, so the port removes the name in the pull request that adds the
-provider. [`VECTORS.md`](../component/application/VECTORS.md) of the Application
+provider. [`VECTORS.md`](https://github.com/valkyrjaio/forseti/blob/master/component/application/VECTORS.md) of the Application
 component gives the full rule.
 
 ---
 
 ## Which revision a port tests against
 
-Warning: a port that reads this repository at the tip of the branch fails on
+Warning: a port that reads Forseti at the tip of the branch fails on
 every pull request as soon as a new vector lands. Unrelated work then stops in
 every port at once.
 
-Each port pins, in its manifest, the revision of this repository that its
+Each port pins, in its manifest, the revision of Forseti that its
 harness reads:
 
 ```json
@@ -553,7 +554,7 @@ difference between the two is a failure in both.
 A vector is a contract, so a change to a vector follows the rules for a
 cross-language change in [`AGENTS.md`](../AGENTS.md) §7:
 
-- **A new case** states a behavior that every port must have. Add it here first.
+- **A new case** states a behavior that every port must have. Add it in Forseti first.
 - **A changed `expect`** changes the behavior of every port. The change is a
   fix or a break, and the commit type says which.
 - **A removed case** drops a guarantee. A port can keep its own test for it.
