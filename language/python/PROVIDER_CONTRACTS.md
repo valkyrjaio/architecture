@@ -20,9 +20,9 @@ Python provider contracts differ from PHP/Java in several ways:
 
 ## Imports and Cold Start
 
-An import runs its module at once: a top-level `from valkyrja.http.provider import HttpContainerProvider` **executes
-that module's body eagerly** at import time. No contract relies on a lazy import. The contracts rely on two things that
-hold in every Python version:
+By default, an import runs its module at once: a top-level `from valkyrja.http.provider import HttpContainerProvider`
+**executes that module's body eagerly** at import time. No contract relies on a lazy import. The contracts rely on two
+things that hold in every Python version:
 
 - **Cache means the provider tree is never walked at runtime.** When Sindri's cache is active,
   `get_container_providers()` / `get_controller_classes()` / etc. are never called, so the provider modules they would

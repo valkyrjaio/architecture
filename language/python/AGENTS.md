@@ -9,11 +9,11 @@ Python idiom. Authoritative port detail: [`README.md`](README.md),
 
 **Python 3.14+ required** for modern typing and language features.
 
-> **Cold-start note.** An import runs its module at once, and no contract relies
-> on a lazy import. Correctness rests on string-constant binding keys +
-> lambda-wrapped values (see Layout & naming), which avoid eager imports in any
-> Python version. Eager-import cold start is a known Python weakness — the Go/TS
-> ports are the escape valve for Lambda-heavy workloads.
+> **Cold-start note.** By default, an import runs its module at once, and no
+> contract relies on a lazy import. Correctness rests on string-constant binding
+> keys + lambda-wrapped values (see Layout & naming), which avoid eager imports
+> in any Python version. Eager-import cold start is a known Python weakness —
+> the Go/TS ports are the escape valve for Lambda-heavy workloads.
 
 ---
 

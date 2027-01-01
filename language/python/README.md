@@ -32,21 +32,29 @@
 # Throwable branch
 class ValkyrjaThrowable(BaseException, ABC): pass
 
+
 class ComponentThrowable(ValkyrjaThrowable, ABC): pass  # always present
 
+
 class ComponentSpecificThrowable(ComponentThrowable): pass  # concrete
+
 
 # RuntimeException branch
 class ValkyrjaRuntimeException(RuntimeError, ABC): pass
 
+
 class ComponentRuntimeException(ValkyrjaRuntimeException, ABC): pass  # always present
 
+
 class ComponentSpecificException(ComponentRuntimeException): pass  # concrete
+
 
 # InvalidArgumentException branch — parity name, extends ValueError
 class ValkyrjaInvalidArgumentException(ValueError, ABC): pass
 
+
 class ComponentInvalidArgumentException(ValkyrjaInvalidArgumentException, ABC): pass
+
 
 class ComponentSpecificInvalidArgumentException(ComponentInvalidArgumentException): pass
 ```
@@ -130,6 +138,7 @@ class ComponentProviderContract(ABC):
     @abstractmethod
     def get_event_providers(self, app: ApplicationContract) -> list[ListenerProviderContract]: ...
 
+
 # package valkyrja.http.application.provider.contract
 class ComponentProviderContract(application_contract.ComponentProviderContract):
     @abstractmethod
@@ -166,6 +175,7 @@ def publishers(self) -> dict:
     return {
         UserRepositoryClass: UserServiceProvider.publish_user_repository,
     }
+
 
 @staticmethod
 def publish_user_repository(container: ContainerContract) -> None:
@@ -235,8 +245,8 @@ container-only — it is never a handler parameter.
 ## 5. Python Imports and Cold Start
 
 Eager imports are a well-known Python cold-start cost. FastAPI, Django, and Flask all pay it; large applications on AWS
-Lambda have reported multi-second cold starts. An import runs its module at once, and no contract relies on a lazy
-import. The container design holds two rules for correctness:
+Lambda have reported multi-second cold starts. By default, an import runs its module at once, and no contract relies on
+a lazy import. The container design holds two rules for correctness:
 
 - **String-constant binding keys** avoid importing the bound class at key-definition time. This is plain Python, true in
   every version: a string literal loads nothing, whereas a class-object key forces the import.
@@ -400,6 +410,7 @@ The framework reads the metadata from each method during bootstrap (no cache pat
 
 ```python
 import inspect
+
 
 def scan_controller_for_handlers(controller_class: type) -> list[dict]:
     """
