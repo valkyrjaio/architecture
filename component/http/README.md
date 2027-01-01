@@ -954,7 +954,11 @@ string, no header and no identity, so the cache replays one entry to every later
 caller of that path and method. Keep a response that varies per caller out of
 this cache.
 
-Four conditions decide what the cache does:
+List the cache after each `RequestReceived` middleware that changes the path or
+the method. The read half must see the path that the router gets, because the
+write half stores under that one.
+
+These conditions decide what the cache does:
 
 - **With debug mode on, the read half never serves.** The write half still
   writes, so the cache fills once per key and never hits.
@@ -963,6 +967,13 @@ Four conditions decide what the cache does:
 - **An entry expires, and the lifetime is fixed.** The read deletes an expired
   entry and lets the request run. No config property changes the lifetime.
 - **A server-error response is never cached**, so a failure does not replay.
+- **A response that sets a cookie is never cached**, because the cookie and the
+  body can belong to one visitor.
+- **A replayed response is never stored again.** The read half adds the `Age`
+  header, with the seconds since the response was stored, and the write half
+  skips a response that has one. A replay answers before the dispatch, so the
+  write half receives the request that arrived. Its path can belong to another
+  entry.
 
 `NoCacheResponseMiddleware` serves a different purpose. It sets the headers that
 tell the **client** not to store a response. It does not change what this cache
