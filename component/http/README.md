@@ -735,8 +735,8 @@ class ThemeService {
 Each request has a collection of its own. A second cookie with the same name, domain and
 path replaces the first one. `getAll` returns every cookie in the collection.
 
-Bind such a service as a singleton of the request, and never build it in the container
-that the requests share. It would then add the cookies of every visitor to one collection.
+Resolve such a service from the container of the request. The container that the requests
+share holds no collection, so the service cannot be built there.
 
 Warning: never send a cookie through a function of the runtime. The cookie is then not on
 the response, so the response cache stores the page and serves it to other visitors.
