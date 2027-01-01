@@ -117,10 +117,10 @@ def class_(cls) -> str:
 ### Type hints
 
 ```python
-get_container_providers() -> list[type]  # class objects
-get_event_providers()     -> list[type]
-get_cli_providers()       -> list[type]  # Cli's ComponentProviderContract only
-get_http_providers()      -> list[type]  # Http's ComponentProviderContract only
+get_container_providers() -> list[ServiceProviderContract]  # constructed providers
+get_event_providers()     -> list[ListenerProviderContract]
+get_cli_providers()       -> list[CliRouteProviderContract]  # Cli's ComponentProviderContract only
+get_http_providers()      -> list[HttpRouteProviderContract]  # Http's ComponentProviderContract only
 get_controller_classes()  -> list[type]  # classes with @handler decorators
 get_listener_classes()    -> list[type]
 get_routes()              -> list[RouteContract]  # concrete route objects
@@ -133,16 +133,16 @@ publishers()              -> dict[str, Callable[[ContainerContract], None]]
 ```python
 class ComponentProviderContract(ABC):
     @abstractmethod
-    def get_container_providers(self, app: ApplicationContract) -> list[type]: ...
+    def get_container_providers(self, app: ApplicationContract) -> list[ServiceProviderContract]: ...
 
     @abstractmethod
-    def get_event_providers(self, app: ApplicationContract) -> list[type]: ...
+    def get_event_providers(self, app: ApplicationContract) -> list[ListenerProviderContract]: ...
 
 
 # package valkyrja.http.application.provider.contract
 class ComponentProviderContract(application_contract.ComponentProviderContract):
     @abstractmethod
-    def get_http_providers(self, app: ApplicationContract) -> list[type]: ...
+    def get_http_providers(self, app: ApplicationContract) -> list[HttpRouteProviderContract]: ...
 ```
 
 The `ComponentProviderContract` in the `application.provider.contract` package
