@@ -168,10 +168,16 @@ run reports every failure. The run then returns the general error of
 [`CLI.md`](../component/cli/CLI.md#exit-codes). A run returns success only when it
 wrote or skipped every class.
 
-**A failure before the first class stops the run.** A config file that the tool cannot
-find or parse is such a failure, and so is a provider cycle. The tool generates no
-class, writes the reason as an error, and returns the general error. For a cycle, the
-reason names each provider on the cycle.
+**A failure in the provider walk stops the run.** The walk ends before the first
+class, and it has three failures:
+
+- a config file that the tool cannot find
+- a config file or a provider file that the tool cannot parse
+- a provider cycle
+
+The tool generates no class, writes the reason as an error, and returns the general
+error. The reason names the file, or each provider on the cycle. A file that the tool
+cannot parse holds a syntax error, so the silent skip above does not apply to it.
 
 ---
 
