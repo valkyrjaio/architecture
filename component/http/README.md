@@ -789,15 +789,15 @@ contracts to run at several stages. A middleware receives the stage's handler as
 last argument. It calls that handler to continue, or it returns a response to stop
 the work.
 
-| Stage             | Contract                            | Receives                               | Returns                  |
-| ----------------- | ----------------------------------- | -------------------------------------- | ------------------------ |
-| `RequestReceived` | `RequestReceivedMiddlewareContract` | the request                            | a request, or a response |
-| `RouteMatched`    | `RouteMatchedMiddlewareContract`    | the request, and the route             | a route, or a response   |
-| `RouteNotMatched` | `RouteNotMatchedMiddlewareContract` | the request, and a default response    | a response               |
-| `RouteDispatched` | `RouteDispatchedMiddlewareContract` | the request, the response, the route   | a response               |
-| `ThrowableCaught` | `ThrowableCaughtMiddlewareContract` | the request, a response, the throwable | a response               |
-| `SendingResponse` | `SendingResponseMiddlewareContract` | the request, and the final response    | a response               |
-| `ResponseSent`    | `ResponseSentMiddlewareContract`    | the request, and the sent response     | nothing                  |
+| Stage             | Contract                            | Receives                                                    | Returns                  |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------- | ------------------------ |
+| `RequestReceived` | `RequestReceivedMiddlewareContract` | the request                                                 | a request, or a response |
+| `RouteMatched`    | `RouteMatchedMiddlewareContract`    | the request, and the route                                  | a route, or a response   |
+| `RouteNotMatched` | `RouteNotMatchedMiddlewareContract` | the request, and a default response                         | a response               |
+| `RouteDispatched` | `RouteDispatchedMiddlewareContract` | the request, the response, the route                        | a response               |
+| `ThrowableCaught` | `ThrowableCaughtMiddlewareContract` | the request, a response, the throwable                      | a response               |
+| `SendingResponse` | `SendingResponseMiddlewareContract` | the request, and the response without the collected cookies | a response               |
+| `ResponseSent`    | `ResponseSentMiddlewareContract`    | the request, and the sent response                          | nothing                  |
 
 ### What each stage is for
 
@@ -886,7 +886,7 @@ records a throwable with its type, its message and its trace
 ([Log](../log/README.md)).
 
 **`SendingResponse` is the last stage that can change the response.** The body is
-final, and nothing is written yet. Compression belongs here, and so does a header that
+complete, and nothing is written yet. Compression belongs here, and so does a header that
 depends on the finished body. After this stage, `send` adds only the
 [collected cookies](#set-a-cookie-without-the-response).
 

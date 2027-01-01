@@ -91,15 +91,15 @@ means the same thing wherever it is read.
 
 A guarantee is what code at that stage may rely on, and what it may change.
 
-| Stage | May rely on                                      | May change                                |
-| ----- | ------------------------------------------------ | ----------------------------------------- |
-| 1     | the unit of work, nothing routed yet             | the unit of work, or the outcome directly |
-| 2     | a matched route                                  | the route, or the outcome directly        |
-| 3     | no route matched, and a default outcome          | the outcome                               |
-| 4     | the handler ran, and produced an outcome         | the outcome                               |
-| 5     | a throwable, and a default outcome built from it | the outcome                               |
-| 6     | a final outcome, not yet acted on                | the outcome                               |
-| 7     | the act completed                                | nothing                                   |
+| Stage | May rely on                                         | May change                                |
+| ----- | --------------------------------------------------- | ----------------------------------------- |
+| 1     | the unit of work, nothing routed yet                | the unit of work, or the outcome directly |
+| 2     | a matched route                                     | the route, or the outcome directly        |
+| 3     | no route matched, and a default outcome             | the outcome                               |
+| 4     | the handler ran, and produced an outcome            | the outcome                               |
+| 5     | a throwable, and a default outcome built from it    | the outcome                               |
+| 6     | the outcome of the earlier stages, not yet acted on | the outcome                               |
+| 7     | the act completed                                   | nothing                                   |
 
 Stage 1 and stage 2 can **short-circuit**: code there returns an outcome instead
 of the unit of work, and every remaining stage before 6 is skipped. Stage 6 and

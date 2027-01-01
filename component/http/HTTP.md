@@ -656,9 +656,12 @@ which happens when a caller calls `send` without `handle`.
 
 **`terminate` receives the cookies after a failed delivery too.** The handler keeps the
 response to which `send` added them. When the `SendingResponse` stage itself failed, `run`
-adds them to the response that `handle` returned. An entry that calls the steps itself does
-the same. The response cache refuses a response with a `Set-Cookie` header, so it never
-stores a response with a collected cookie.
+adds them to the response that `handle` returned. An entry that calls the steps
+itself holds only the response that `handle` returned. When `send` throws, the entry adds
+the cookies to that response before it calls `terminate`.
+
+The response cache refuses a response with a `Set-Cookie` header, so it never stores a
+response with a collected cookie.
 
 The response has no collected cookie yet in the `SendingResponse` stage. Middleware of that
 stage reads the cookies with `getAll`.
