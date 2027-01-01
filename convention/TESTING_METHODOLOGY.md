@@ -119,7 +119,8 @@ the same in every repository and in every port:
 - A repository has only the kinds that it needs.
 - **A fixture is named `*Fixture`, and never like a test.** A fixture that is an enum, a trait or a contract keeps the name of
   its kind ([`STRUCTURE.md`](STRUCTURE.md)). So the architecture check can tell a fixture from a test.
-- **Go has no test root**, because Go requires a test in the package that it tests. Its fixtures still live in a `fixtures`
+- **Go has no test root**, because the convention of Go puts a test beside its source, and only a test there can use an
+  unexported name. Its fixtures still live in a `fixtures`
   package that mirrors the source tree.
 
 | Language       | Test root                                               | Name of a test | Framework | Doubles                      | Coverage                                 |

@@ -518,11 +518,11 @@ siblings of the framework's own namespaces: PHP `Valkyrja\Tests\`, TypeScript
 namespace is a global identifier — without it, `io.valkyrja.fixtures.http.routing`
 reads exactly like a framework package.
 
-**Go is the only permitted deviation.** Go requires a test to live in the package
-it tests (`*_test.go` beside the source, in the same package or its `_test`
-sibling), so it has no separate test root; its reusable doubles still live in a
-`fixtures` package mirroring the source tree, with the `*Fixture` suffix. No other
-port may drop the test root.
+**Go is the only permitted deviation.** The convention of Go puts a test beside its
+source (`*_test.go`, in the same package or its `_test` sibling), and only a test
+there can use an unexported name. So Go has no separate test root. Its reusable
+doubles still live in a `fixtures` package mirroring the source tree, with the
+`*Fixture` suffix. No other port may drop the test root.
 
 One narrow carve-out applies to languages with package-private access: a test that
 genuinely needs it sits in the source package instead, and only that test. PHP has
