@@ -429,7 +429,7 @@ rule rather than a preference.
 **The compiled pattern is a port-local form.** A port compiles the pattern for
 the engine its language has, and the compiled form never crosses ports.
 
-### A placeholder matches only through the pattern
+### A route with a placeholder matches only through its pattern
 
 **A dynamic route whose path holds a placeholder matches only through its pattern.** The
 declared path does not address the route. Take a route `/users/{id}` whose `id` takes
