@@ -2,7 +2,8 @@
 
 A **test vector** states one behavior of a contract as data: an input, and the
 result every port must produce. The vectors live in
-[Forseti](https://github.com/valkyrjaio/forseti), a repository of their own. The unit
+[Forseti](https://github.com/valkyrjaio/forseti), a repository of their own, and
+only a file in Forseti is a vector. The unit
 tests of each port load the vectors as data, so every port checks the same
 behavior with its own tests.
 
