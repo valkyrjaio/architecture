@@ -200,10 +200,21 @@ session.setId(randomIdentifier())
 session.set("user.id", user.id)
 ```
 
+On an adapter that stores the session under its id, `setId` moves the values to the new
+id and removes the old entry. Give the new id to the visitor. A session without values
+has nothing to move, so `setId` only names it. Start the session then, and it reads what
+the store holds under that id.
+
+```text
+session.setId(visitorSessionId)
+session.start()
+```
+
 ### `clear` keeps the session, `destroy` ends it
 
 Clearing empties a session the visitor still holds. Destroying ends it, so the
-identifier the visitor holds stops naming a session. A sign-out destroys.
+identifier the visitor holds stops naming a session. An adapter that stores the session
+under its id also removes the stored entry. A sign-out destroys.
 
 ```text
 // A sign-out ends the session.
@@ -287,7 +298,11 @@ the session starts empty. An empty id counts as none, so the header in the examp
 can be absent. Give that id to the visitor, and pass it to the adapter on
 the next unit of work.
 
-Your application chooses how the id travels: in a cookie, in a request header, on a
+Warning: a random id needs a lifetime. An entry without one stays in the cache until
+something removes it, and each visitor who returns without an id leaves one more entry
+behind. Your application chooses the lifetime.
+
+Your application also chooses how the id travels: in a cookie, in a request header, on a
 command-line option, or in the metadata of a message. This provider reads the id from
 a header:
 

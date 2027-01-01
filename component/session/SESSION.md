@@ -72,14 +72,25 @@ identifier the visitor holds stops naming anything.
 An adapter can store the session under its id. The cache adapter does. Such an
 adapter must follow these rules:
 
-- **It must use the id that it gets.**
+- **It must use the id that it gets**, and the configured `sessionId` is such an id.
 - **It must make a random id when it gets none**, from a source that nobody can
   predict, with at least 128 bits. A visitor who guesses an id reads the session of somebody else. An empty
   id counts as none.
 - **It must never fall back to a shared key**, because all visitors would then share
   one session.
 
-The application chooses how the id travels. A browser can carry the id in a
+Two operations change the stored entry:
+
+- **`setId` must move the values to the new id and remove the old entry.** The old id
+  then names nothing. A session without values has nothing to move, so `setId` only
+  names the session, and `start` then reads what the store holds under that id.
+- **`destroy` must remove the entry.**
+
+The application chooses the lifetime of an entry. Without a lifetime, an entry stays
+until something removes it. Each visitor who returns without an id leaves one more
+entry behind, so random ids need a lifetime.
+
+The application also chooses how the id travels. A browser can carry the id in a
 cookie, but a command, a queue job and a gRPC call carry it another way.
 
 ### The forgery token
