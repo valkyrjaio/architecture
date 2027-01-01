@@ -159,13 +159,16 @@ others.
 
 ## State what must be, never what exists
 
+This rule governs each document in the architecture repository.
+
 **A document states what a port must do. It never states what a port has, lacks or
-plans.** The source of each port shows what that port implements.
+plans.** A port changes without an edit to this repository, so a status goes false, and
+a reader plans against it. The source of each port shows what that port implements.
 
 Do not write any of these:
 
 - which port has a component, a protocol, an adapter or a tool
-- a word for progress, such as "not yet", "currently", "in progress" or "planned"
+- a word for the progress of a port, such as "not yet", "currently" or "in progress"
 - a count that changes with the work, such as the number of files or of ports
 - the history of a port, such as a defect that is fixed
 
@@ -186,8 +189,10 @@ New repositories are scaffolded from `project-template-go`.
 
 These are not a status, so a document can hold them:
 
-- a limitation of a language that explains a design
-- a decision about support, such as the ports that a version is supported in
+- the tool, the adapter or the spelling that a document assigns to a port
+- a limitation of a language, its runtime or its ecosystem, and a permitted variation
+- a count that a definition fixes, such as the operations of a contract
+- a decision about support, with its versions and its dates
 - an upgrade guide and the changelog
 
 ## Never attach a pointer to the clause that says why
