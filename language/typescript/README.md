@@ -148,6 +148,17 @@ Cli, Grpc and Queue has the same shape, and each adds the getter for its
 protocol. A component implements only the protocol contracts for which
 it returns routes.
 
+### The protocol application
+
+The application contract of a protocol is an interface that extends the shared
+`ApplicationContract`. The class extends the shared abstract class, which holds the
+shared logic.
+
+The application finds the components of its protocol with a type guard on the
+protocol getter, because TypeScript removes each interface when it compiles. A
+provider implements a protocol contract by declaring the getter. An import alias
+tells two classes of the same name apart.
+
 ### ServiceProviderContract
 
 ```typescript
