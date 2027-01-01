@@ -149,8 +149,7 @@ preserved in ports**:
 
 Notes:
 
-- A repo only creates the sub-namespaces it needs — e.g. `application` (skeleton) currently has just `Functional`;
-  `sindri` has `Abstract`, `Fixtures`, `Unit`; `valkyrja` has all of them plus the root `EnvClass`.
+- A repo only creates the sub-namespaces it needs.
 - Things in `Fixtures/` are production-shaped classes (named `*Class`, `*Provider`, etc. — never `*Test`) so the
   architecture rules (PHPArkitect) can assert "testable classes are named appropriately and are not tests."
 - Rector fixture data is the one exception that lives **outside** `tests/Tests/` (see §3) — it is `require`d data, not
@@ -209,11 +208,11 @@ Instantiate and assert the resulting structure. These are often large but single
 - Exclude fixtures from formatting/standards: add `<exclude-pattern>*/tests/Fixture/*</exclude-pattern>` to the
   phpcodesniffer ruleset (fixtures are intentionally non-conforming).
 
-### Entry / worker packages (roadrunner, openswoole, frankenphp, jetty, netty, tomcat) — solved
+### Entry / worker packages (roadrunner, openswoole, frankenphp, jetty, netty, tomcat)
 
 `run()` is an infinite worker loop bound to a runtime-only dependency (`Worker::create()`, blocking `$server->start()`,
-`frankenphp_handle_request()`, `server.join()`), so it cannot be unit-tested as written. The pattern below is now the
-established approach in PHP and Java, and every worker entry follows it:
+`frankenphp_handle_request()`, `server.join()`), so it cannot be unit-tested as written. Every worker entry
+follows this pattern:
 
 1. **Isolate each irreducible runtime call behind its own small overridable seam** — one method that does nothing but
    make that call (`sendSwooleBody()`, `startServer()`, `waitForRequest()`, `readBody()`). Mark it excluded from
@@ -263,22 +262,7 @@ or a correction to an existing document targets the lowest affected `??.x` branc
 
 ---
 
-## 6. Repo-by-repo status & notes
-
-| Repo                                                       | Shape                                                                                                | Coverage approach                                                                                                                                                                                    |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `valkyrja` (framework)                                     | 27 modules, ~1140 src files                                                                          | Unit + functional under `tests/Tests`; providers via `ServiceProviderTestCase`; reusable doubles in `tests/Tests/Fixtures`; worker abstracts tested via faux-loop `run(config, requestCount)`. 100%. |
-| `sindri`                                                   | AST readers + data-file generators                                                                   | Unit/functional over readers, generators, providers, commands. 100%.                                                                                                                                 |
-| `application` (skeleton)                                   | Example app: Http/Cli apps, controllers, providers, commands, configs, data, models, ORM entity/repo | Functional tests booting the app (`App::app()` / `App::directory()`); resolve services from the booted container; views ship in `app/resources/views`. **`*.example.php` excluded from coverage.**   |
-| `ci/phpunit`                                               | Test-case helpers                                                                                    | 100%.                                                                                                                                                                                                |
-| `ci/phpcsfixer`, `ci/phparkitect`                          | Rule/config builders + custom expressions                                                            | Full-rule-set `assertSame` lock + custom-expression branch tests. 100%.                                                                                                                              |
-| `ci/rector`                                                | Custom Rector rule + config                                                                          | Fixture integration test + synthetic-node unit test for guards. 100%.                                                                                                                                |
-| `ci/phpstan`, `ci/psalm`, `ci/phpcodesniffer`              | Empty `Rules {}` + constant `Info`                                                                   | No coverable code (vacuously 100%).                                                                                                                                                                  |
-| `entry/roadrunner`, `entry/openswoole`, `entry/frankenphp` | Worker entrypoints                                                                                   | **Deferred** — `run()` loops need a test wrapper.                                                                                                                                                    |
-
----
-
-## 7. Mental model for ports
+## 6. Mental model for ports
 
 When porting a module to another language, reproduce **three things together**: the source class, its test class
 (mirrored path + name), and the coverage outcome (100%). Translate the recipe, not just the code:
