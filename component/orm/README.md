@@ -725,15 +725,23 @@ new EntityMetadata(
     repository: Repository,
     dated: new DatedMetadata(
         format: DateFormat.MICROSECOND,
-        dateCreatedField: "created_at",
-        dateModifiedField: "updated_at",
+        createdAtField: "created_at",
+        updatedAtField: "updated_at",
     ),
     softDelete: new SoftDeleteMetadata(
         format: DateFormat.DEFAULT,
-        dateDeletedField: "deleted_at",
+        deletedAtField: "deleted_at",
     ),
 )
 ```
+
+Each setting has a default, so register only the names that differ:
+
+| Metadata             | Setting          | Names the field that holds    | Default      |
+| -------------------- | ---------------- | ----------------------------- | ------------ |
+| `DatedMetadata`      | `createdAtField` | the time of the create        | `created_at` |
+| `DatedMetadata`      | `updatedAtField` | the time of the last change   | `updated_at` |
+| `SoftDeleteMetadata` | `deletedAtField` | the time of the soft deletion | `deleted_at` |
 
 `DateFormat` holds the formats the component writes. Each one puts the largest
 unit first, so a text sort of the column is a date sort, and the date functions of
