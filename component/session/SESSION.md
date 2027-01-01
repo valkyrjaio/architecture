@@ -206,8 +206,8 @@ cost paid on every request.
 ### Regenerate the identifier when the trust level changes
 
 A sign-in must call `setGeneratedId` by itself, before it stores the user in the session.
-A token captured before the sign-in then cannot be used after it. An application calls
-`setGeneratedId` at any other change of the trust level. `setId` has another use: it
+The purpose is that a token captured before the sign-in is of no use after it. An
+application calls `setGeneratedId` at any other change of the trust level. `setId` has another use: it
 opens the stored session of a visitor.
 
 ### Destroy on sign-out
@@ -215,8 +215,10 @@ opens the stored session of a visitor.
 Destroy rather than clear, so the identifier the visitor holds stops naming a
 session.
 
-A session must never store a value under an id that `destroy` ended. The adapter takes care
-of it. A cookie adapter keeps its id, because that id is the name of the cookie.
+After `destroy`, the same session must never store a value under the ended id, unless the
+application gives it that id again with `setId`. The adapter takes care of it. A cookie
+adapter keeps its id, because that id is the name of the cookie. An adapter that stores
+nothing under the id changes nothing.
 
 After `destroy`, `isActive` must answer false only in an adapter that needs `start` before
 it can store a value again, such as the adapter over the session of a runtime. Every other

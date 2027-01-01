@@ -232,10 +232,10 @@ session.destroy()
 session.clear()
 ```
 
-You can store a value again after `destroy`. The session never stores it under the ended
-identifier, so you make no call for a new one. If your application carries the identifier,
-read the new one with `getId` after you store the value. Start the session first, but only
-when it is not active:
+You can store a value again after `destroy`. The session then uses a new identifier by
+itself, so you make no call for one. A cookie session keeps its identifier, because that is
+the name of the cookie. If your application carries the identifier, read the new one with
+`getId` after you store the value. Start the session first, but only when it is not active:
 
 ```text
 session.destroy()
@@ -476,7 +476,7 @@ no state between units of work.
 An adapter implements `SessionContract`. Where this port ships a base the
 adapters share, extend that instead and implement `start`. The base holds the
 values, the forgery token and the operations over both, so an adapter supplies
-the carrier. Some adapters override one more operation:
+the carrier. Some adapters override more operations:
 
 - An adapter that keeps the sessions of all visitors in one store overrides `setId` and
   `destroy`, as the example does.
