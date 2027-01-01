@@ -32,10 +32,12 @@ Not every language can enforce or dynamically dispatch a static interface method
 **No port calls a static method on a variable class, PHP included.** This
 document covers that call, and it covers nothing else.
 
-A call that a class makes on itself is not that call. PHP writes it `static::`,
-Python writes it `cls`, and TypeScript writes it `this` in a static method or
-`this.constructor` in an instance method. [`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)
-uses it for the steps of an entry point.
+A call that a class makes on itself is not that call, so this document permits it. PHP
+writes it `static::`. In a static method, Python writes it `cls`, and TypeScript writes
+it `this` ([`EXTENSIBILITY.md`](EXTENSIBILITY.md#static-methods)).
+
+An instance method can make the same call on its own class. TypeScript writes it
+`this.constructor` there.
 
 A named constructor is not that call. A named constructor returns its own type,
 and the caller names the class. `StringT::fromValue($value)` ports to every
@@ -269,8 +271,8 @@ registry.
 | `$class::getX()` generally  | Registry lookup via container, keyed by class token         |
 | `$class::doX()`, a behavior | An instance from the container, called through its contract |
 
-The rule: **where a language could make a static call on a variable class, every
-port uses an explicit registration**. The developer declares how the framework
+The rule: **no port calls a static method on a variable class, and every port uses an
+explicit registration**. The developer declares how the framework
 finds or creates the value; the framework never guesses.
 
 Each row holds `$class`, not a class name. `StringT::fromValue($value)` names the
