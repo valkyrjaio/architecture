@@ -316,8 +316,12 @@ application names the handler on `@route` or on `@handler` ([`ATTRIBUTES.md`](..
 `@handler` wins when a method has both.
 
 The **route is a parameter** of the handler, and it is also set on the container before the
-handler runs, so it is reachable both ways. `ServerRequestContract` is
-container-only — it is never a handler parameter.
+handler runs. The handler reads the route from its argument. Later code that does not receive the route as an argument
+takes it from the container, under the key of `RouteContract`. The container alone holds `ServerRequestContract`, and it is
+never a handler parameter.
+
+Warning: the last two stages also run when no route matched, and the container then raises. Call `has()` with the key
+first.
 
 ---
 

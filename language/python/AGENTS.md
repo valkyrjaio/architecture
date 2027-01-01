@@ -202,6 +202,11 @@ header, and the `copyright-header` task runs it.
   just before a trailing newline, so `re.match` lets `/users/42\n` satisfy a
   `^…$` route — `fullmatch` (or ending with `\Z`) closes that. Read captured
   parameters with `m.group('name')` / `m.groupdict()`.
+- **The query, the form, the cookies and the uploaded files.** The value lists of
+  [`HTTP.md`](../../component/http/HTTP.md) match what `urllib.parse.parse_qs`
+  returns with `keep_blank_values=True`. Without that argument, `parse_qs` drops a
+  name whose value is empty, and the collection must keep it. A `dict` keeps the
+  order of insertion, so the names stay in the order each name first appears.
 - **Compile each route regex with `re.ASCII`.** In a `str` pattern, `\d` and `\w`
   match every Unicode digit and letter. Without the flag, `Regex.NUM` and
   `Regex.ID` accept `١٢`, and `Regex.ALPHA_NUM_UNDERSCORE` accepts `é`. PHP
