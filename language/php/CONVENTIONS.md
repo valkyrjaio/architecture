@@ -38,6 +38,12 @@ PSR-4 maps the namespaces. Each repository has one source root and one test root
 - **A static `make(ContainerContract $container, array $arguments = []): static` factory is
   optional.** It is an alternative, and not a house rule.
 
+### Unique provider names
+
+A provider has the same name in every port, and the name is unique in the framework. The generated cache of PHP does not
+need that, because it writes the full name of each class.
+[`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
+
 ## Class references
 
 Reference a class with `::class`. Never write the name of a class as a string

@@ -31,8 +31,9 @@ and `src/app/` are regular packages too, because neither one is a part of the `v
 
 ### Unique provider names
 
-A second `import` of the same simple name replaces the first one, with no error. The generated cache names the
-providers of many components in one file. So a provider has a name that is unique in the framework.
+A provider has the same name in every port, and the name is unique in the framework. The generated cache of Python does
+not need that, because each function in it holds its own import. Another file does, because a second `import` of the same
+simple name replaces the first one, with no error.
 [`PROVIDERS.md`](../../convention/PROVIDERS.md#the-forcing-function) gives the rule.
 
 ### Classes
