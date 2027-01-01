@@ -429,8 +429,7 @@ the config's `dir`, and every operation resolves from there.
 Every operation takes an optional path to append, and returns the resolved path.
 
 A port declares an operation for each directory its own layout holds, and none
-for a directory it does not. The dependency directory, the environment
-directory and the test directory differ most between ports.
+for a directory it does not.
 
 ```text
 root = Directory.basePath()

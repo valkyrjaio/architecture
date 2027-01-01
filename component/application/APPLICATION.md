@@ -301,9 +301,9 @@ a field (see [How each port expresses it](#how-each-port-expresses-it)).
 ## The protocol application
 
 Each protocol component holds an `Application` subcomponent. Http, Cli, Grpc and
-Queue each hold one, and a protocol that a port adds later takes the same shape.
-The subcomponent holds the protocol's application, its entry points, its
-component provider and its application config.
+Queue each hold one, and every other protocol takes the same shape. The
+subcomponent holds the protocol's application, its entry points, its component
+provider and its application config.
 
 `<P>` stands for the protocol's name below.
 
