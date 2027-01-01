@@ -55,7 +55,7 @@ value can be an instant that has not come yet.
 There is no contract, no adapter, no config and no provider. A clock is a value
 a caller reads, so nothing resolves it and nothing configures it.
 
-### Each clock declares the same three operations
+### Each clock declares the same operations
 
 | Operation  | Does                                                         |
 | ---------- | ------------------------------------------------------------ |
@@ -112,10 +112,9 @@ compared with a stored instant, so a component that reads one cannot tell whethe
 a stored expiry has passed. `freeze` takes the value to freeze at, so a test can
 place the clock at a boundary rather than only stopping it where it is.
 
-There are two clocks, because the choice of the unit has consequences. Use whole
-seconds for a human-facing value, and milliseconds for anything that measures or
-orders.
-The millisecond is also the unit the Queue envelope uses
+Each unit has its own clock, because the choice of the unit has consequences. Use
+whole seconds for a human-facing value, and milliseconds for anything that measures
+or orders. The millisecond is also the unit the Queue envelope uses
 ([`QUEUE.md`](../queue/QUEUE.md)).
 
 A format helper renders a machine-readable instant from milliseconds, so two
