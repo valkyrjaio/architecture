@@ -166,7 +166,7 @@ A reader searches one port's records for a code; a reader comparing two ports
 compares the throwable's type and message instead.
 
 A component that puts a code in its output states that the code is a port's own
-([`LOG.md`](../log/LOG.md) records one in a throwable's message).
+([`LOG.md`](../log/LOG.md) records one with each throwable).
 
 ---
 
