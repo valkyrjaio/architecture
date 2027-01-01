@@ -946,27 +946,112 @@ class Config implements ConfigContract, HttpConfigContract {
 }
 ```
 
+Warning: list the cache after each `RequestReceived` middleware that changes or
+refuses a request, such as one that reads the host from a proxy or one that blocks
+an address:
+
+```text
+// AppProxyHostMiddleware is a middleware of the application.
+requestReceivedMiddleware = [AppProxyHostMiddleware, CacheResponseMiddleware]
+```
+
+A replay answers at once, so no later middleware of the stage runs, and no stage of
+the route runs. A check there refuses nobody. Override `isCacheableRequest` where a
+stage of the route checks the request.
+
+Warning: the key holds no attribute and no request header. A response that depends
+on one goes to everybody, such as a page in the language of the first visitor. Add
+the value to the key in `getCacheKey`, or name the header in `Vary`, which keeps the
+response out of the cache.
+
 Warning: one half alone does nothing useful. A read with no write never hits,
 and a write with no read never serves.
 
-The cache key is the request's path and its method. The key covers no query
-string, no header and no identity, so the cache replays one entry to every later
-caller of that path and method. Keep a response that varies per caller out of
-this cache.
+One entry answers every visitor, so a response that belongs to one visitor must
+stay out of the cache. Each rule is one protected method:
 
-Four conditions decide what the cache does:
+- **`getCacheKey`** — the method, the scheme, the host with its port, the path,
+  and the query as the request sent it. `GET` and `HEAD` have an entry each.
+- **`isCacheableRequest`** — `GET` or `HEAD`, with no `Authorization` header and
+  no cookie. Another request goes to its handler, and its response is not
+  stored.
+- **`isCacheableResponse`** — a status below 400 that is not 206 or 304. A
+  response with a `Set-Cookie` header or a `Vary` header is not stored, and
+  neither is one whose `Cache-Control` holds the directive `no-store`,
+  `no-cache` or `private`.
 
+A response with bytes that are not valid UTF-8, such as an image or a compressed
+page, is sent as it is and not stored, because an entry is JSON.
+
+A request with a `Range` or an `If-None-Match` header gets the whole stored
+response, which is a valid response to both.
+
+Warning: the defaults know a visitor only by the `Authorization` header and by a
+cookie. Override `isCacheableRequest` in an application that uses something
+else, such as an `X-Api-Key` header or the address of the client. Otherwise the
+response of one visitor goes to every other one.
+
+Warning: a site where every visitor has a cookie caches almost nothing, and so
+does a site that sends `Vary` with every response. Override the rules there.
+Refuse a request with a cookie that changes the page, or add the value of the cookie
+to the key. Add each header that `Vary` names to the key:
+
+```text
+class AppCacheResponseMiddleware extends CacheResponseMiddleware {
+
+    getCacheKey(request) {
+        // Each part of the key has a line of its own.
+        return super.getCacheKey(request)
+            + "\n" + request.getHeaders().getHeaderLine(HeaderName.ACCEPT_LANGUAGE)
+    }
+
+    isCacheableRequest(request) {
+        return request.getMethod() in [GET, HEAD]
+            && !request.getHeaders().has(HeaderName.AUTHORIZATION)
+            && !request.getCookieParams().has("session")
+    }
+
+    isCacheableResponse(response) {
+        headers = response.getHeaders()
+
+        // The key holds Accept-Language and no other header.
+        if (headers.getHeaderLine(HeaderName.VARY) == HeaderName.ACCEPT_LANGUAGE) {
+            response = response.withHeaders(headers.withoutHeader(HeaderName.VARY))
+        }
+
+        return super.isCacheableResponse(response)
+    }
+}
+```
+
+Bind the subclass in a service provider, and list it in both halves in place of
+the parent.
+
+Warning: each query has an entry of its own, and only a read removes an expired
+one. A caller who changes the query on each request fills the cache directory.
+Override `getCacheKey` to keep only the parameters that the application reads.
+
+These conditions hold for each override:
+
+- **The write half stores only the response to a request that the read half
+  passed on.** The read half adds the key to the attributes of the request, and
+  the write half stores when its own request still has that key. A replay, and a
+  response of another `RequestReceived` middleware, are therefore never stored.
 - **With debug mode on, the read half never serves.** The write half still
   writes, so the cache fills once per key and never hits.
 - **An existing entry is never rewritten.** The write half skips a key that
   already holds an entry.
+- **The read half serves only an entry that `isCacheableResponse` accepts.** It
+  deletes an entry that the method refuses, so a stricter override counts for the
+  stored entries too. It also deletes an entry that it cannot read.
 - **An entry expires, and the lifetime is fixed.** The read deletes an expired
   entry and lets the request run. No config property changes the lifetime.
-- **A server-error response is never cached**, so a failure does not replay.
+- **A replay has the `Age` header**, with the seconds since the cache stored the
+  response.
 
-`NoCacheResponseMiddleware` serves a different purpose. It sets the headers that
-tell the **client** not to store a response. It does not change what this cache
-holds.
+`NoCacheResponseMiddleware` tells the **client** not to store a response. It sets
+a `Cache-Control` that holds `no-store`, so this cache does not store the
+response either:
 
 ```text
 @Route(

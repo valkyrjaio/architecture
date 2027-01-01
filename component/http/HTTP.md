@@ -274,6 +274,76 @@ stage-1 side reads the cache and short-circuits, and the stage-7 side writes it.
 Registering only one half silently does nothing useful — the read with no write
 never hits, and the write with no read never serves.
 
+One entry answers every visitor, so a response that belongs to one visitor must
+stay out of the cache. Three rules decide, and each rule is one protected method
+that an application overrides:
+
+| Method                | Default                                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getCacheKey`         | the method, the scheme, the host with its port, the path, and the query                                                                                           |
+| `isCacheableRequest`  | `GET` or `HEAD`, with no `Authorization` header and with empty cookie parameters                                                                                  |
+| `isCacheableResponse` | a status below 400 that is not 206 or 304, with no `Set-Cookie` header, no `Vary` header, and no `no-store`, `no-cache` or `private` directive in `Cache-Control` |
+
+- **`getCacheKey` returns a text with each part on a line of its own**, so two
+  parts cannot run together and name the entry of another request. The
+  middleware hashes the text for the name of the entry.
+- **`HEAD` and `GET` have an entry each**, because a handler can answer `HEAD`
+  with no body, and a `GET` must not receive that response.
+- **The key holds the query as the request sent it**, because an application can
+  read the order of the parameters.
+- **The `Cache-Control` of the response decides too**, because the application
+  has said there that the response is not for a shared cache. This cache cannot
+  ask the application again, so it treats `no-cache` as `no-store`. It compares
+  the name of each directive without regard to case, and `private="X-Name"` is
+  a `private` directive.
+- **A 206 or a 304 is never stored**, because it answers the `Range` or the
+  `If-None-Match` of one request.
+- **A request with `Range` or `If-None-Match` gets the whole stored response**,
+  because a full 200 is a valid response to both.
+- **A response with `Vary` is never stored**, because the key holds no request
+  header. An application that stores one adds the header to the key.
+
+**The write half stores only the response to a request that the read half passed
+on.** When the read half does not serve a cacheable request, it adds the key to
+the attributes of the request, as `valkyrja.http.responseCacheKey`, and it keeps
+every other attribute. It does so in debug mode too. The write half makes the key
+of the request that it receives, and it stores the response only when the
+attribute holds the same key. No override changes this rule.
+
+- A response of the first stage, a replay included, comes before the dispatch.
+  The write half then receives the request that arrived, which holds no key.
+- A `RequestReceived` middleware listed after the cache can change the host or
+  the path. The two keys then differ, and the cache stores nothing.
+
+**The read half serves only an entry that `isCacheableResponse` accepts.** It deletes
+an entry that the method refuses, and an entry that it cannot read. The request then
+goes on as if the cache held nothing. A stricter override then counts for the stored entries too.
+
+**The cache comes after each `RequestReceived` middleware that changes or refuses a
+request.** The cache reads the request that the earlier middleware returned, and a
+replay answers at once. No later middleware of the stage runs then, and no stage of
+the route runs. A check there refuses nobody. An application that checks a request
+in a stage of the route keeps that request out of the cache with
+`isCacheableRequest`.
+
+**The key holds no attribute and no request header.** A response that depends on one
+goes to every visitor, such as a page in the language that a middleware put in an
+attribute. The application adds the value to the key in `getCacheKey`, or the
+response names the header in `Vary`, which keeps it out of the cache.
+
+A replayed response has the `Age` header, with the seconds since the cache
+stored it, because HTTP requires that header from a cache.
+
+**An entry is JSON, so a response that JSON cannot hold is never stored.** That is
+a response with bytes in its body or in a header that are not valid UTF-8, such as
+an image or a compressed page. The write half never replaces such a byte. The client
+receives the response unchanged, no part of an entry stays behind, and a failed write
+reports no error.
+
+**`NoCacheResponseMiddleware` sets a `Cache-Control` that holds `no-store`.** It runs
+in the `SendingResponse` stage, which comes before the write half, so the cache does
+not store the response of a route that lists it.
+
 The cache directory and the debug flag come from a config contract. An
 application that sets them implements that contract on its own config class,
 which is why a component's config is split per concern rather than held in one
