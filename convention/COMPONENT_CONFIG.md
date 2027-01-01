@@ -2,7 +2,8 @@
 
 The **cross-language** convention for a component's configuration. It applies
 in every Valkyrja port, and to every contributor, human or agent. PHP spellings
-are shown; `language/<name>/CONVENTIONS.md` gives the per-language spelling.
+are shown. `language/<name>/CONVENTIONS.md` gives the spelling of a segment in each
+language.
 
 A component gets one `ComponentNameConfigContract` for the settings that apply
 to the whole component. The default adapter is the most common such setting.
