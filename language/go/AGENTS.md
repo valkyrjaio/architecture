@@ -105,7 +105,8 @@ from the root `Makefile`: `tidy-check` → `config-check` → `header-check` →
 analyzer → `lint` → `coverage` (100% of the statements).
 
 - Use `make coverage`, and not `go test -cover`, which passes at any value.
-- Never edit `.golangci.yml` by hand. Change the rule in the package `ci-golangcilint-go`.
+- Never edit `.golangci.yml` by hand. Change the rule in the package `ci-golangcilint-go`, and release
+  the package. Then upgrade the pin with `go get tool`, and run `make config-write`.
 - `make header-fix` writes the license header.
 
 **Upgrade a pinned tool with `go get tool`, and never with `go get -u tool`.** `-u` also upgrades the

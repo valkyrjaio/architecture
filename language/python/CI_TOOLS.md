@@ -12,9 +12,9 @@ port has each one, how to run it, and how to configure it.
   the modules, **Ruff** for the lint rules and the format, **mypy** (`strict`), **Bandit** for the
   security, **Vulture** for dead code, and **pytest** with the coverage.
 - **Each tool lives in its own `.github/ci/<tool>/`**, with its own `pyproject.toml` and `uv.lock`.
-  PHP does
-  the same with `composer.json` and `vendor`, and TypeScript with `package.json` and `node_modules`. The directory of `import-linter`
-  is `.github/ci/importlinter`, and its task sets `PYTHONPATH=src`.
+  PHP does the same with `composer.json` and `vendor`, and TypeScript with `package.json` and
+  `node_modules`. The directory of `import-linter` is `.github/ci/importlinter`, and its task sets
+  `PYTHONPATH=src`.
 - **`poethepoet` supplies the tasks of the root**, because `uv` has no block for scripts. Each task is
   in `[tool.poe.tasks]` in the root `pyproject.toml`. Run a tool from the root of the repository
   through its task, such as `uv run poe ruff`.
