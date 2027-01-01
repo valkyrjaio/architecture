@@ -95,7 +95,8 @@ $reader->readFile($fileWithComputedRoute);
 ```
 
 The rule governs every reader and every generator in `sindri`, in every port, and
-it governs a runtime collector too, because a collector reads the same shapes.
+it governs a runtime collector too, in a port that has one. A collector reads the same
+shapes.
 
 Warning: a comment written immediately before an item inside a returned list
 attaches to that item in the syntax tree, and a generator emits it with the

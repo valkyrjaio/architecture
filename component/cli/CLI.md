@@ -77,16 +77,16 @@ joined them could not write unstyled text to something that is not a terminal.
 
 ### `Routing/`
 
-| Directory     | Holds                                                      |
-| ------------- | ---------------------------------------------------------- |
-| `Data/`       | a command, its arguments and its options, as data          |
-| `Collection/` | the commands, and the lookup a dispatcher uses             |
-| `Collector/`  | one per way a port declares a command                      |
-| `Caster/`     | resolves an argument's or an option's declared cast        |
-| `Dispatcher/` | calls the command's handler                                |
-| `Middleware/` | the contracts and the handlers of the route stages         |
-| `Controller/` | the base a port's controllers extend, where it has one     |
-| `Marker/`     | the marker a port declares a command with, and its handler |
+| Directory     | Holds                                                                            |
+| ------------- | -------------------------------------------------------------------------------- |
+| `Data/`       | a command, its arguments and its options, as data                                |
+| `Collection/` | the commands, and the lookup a dispatcher uses                                   |
+| `Collector/`  | reads the commands that an attribute declares, in a port that reads attributes   |
+| `Caster/`     | resolves an argument's or an option's declared cast                              |
+| `Dispatcher/` | calls the command's handler                                                      |
+| `Middleware/` | the contracts and the handlers of the route stages                               |
+| `Controller/` | the base a port's controllers extend, where it has one                           |
+| `Marker/`     | the command attribute and the handler attribute, in a port that reads attributes |
 
 **The caster holds the container**, because an argument's declaration cannot. It
 takes the declaration and returns the values cast. The rule for where a

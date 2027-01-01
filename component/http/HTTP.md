@@ -86,19 +86,19 @@ the kind sets the status and the content type rather than the call site.
 
 ### `Routing/`
 
-| Directory     | Holds                                                    |
-| ------------- | -------------------------------------------------------- |
-| `Data/`       | a route, and its parameters, as data                     |
-| `Collection/` | the routes, and the lookup a matcher uses                |
-| `Collector/`  | one per way a port declares a route                      |
-| `Matcher/`    | turns a request into a route, and resolves its casts     |
-| `Dispatcher/` | calls the route's handler                                |
-| `Middleware/` | the contracts and the handlers of the route stages       |
-| `Processor/`  | fills in what a declared route left out                  |
-| `Url/`        | builds a path from a route and its parameters            |
-| `Controller/` | the base a port's controllers extend, where it has one   |
-| `Factory/`    | construction for a route and its parts                   |
-| `Marker/`     | the marker a port declares a route with, and its handler |
+| Directory     | Holds                                                                          |
+| ------------- | ------------------------------------------------------------------------------ |
+| `Data/`       | a route, and its parameters, as data                                           |
+| `Collection/` | the routes, and the lookup a matcher uses                                      |
+| `Collector/`  | reads the routes that an attribute declares, in a port that reads attributes   |
+| `Matcher/`    | turns a request into a route, and resolves its casts                           |
+| `Dispatcher/` | calls the route's handler                                                      |
+| `Middleware/` | the contracts and the handlers of the route stages                             |
+| `Processor/`  | fills in what a declared route left out                                        |
+| `Url/`        | builds a path from a route and its parameters                                  |
+| `Controller/` | the base a port's controllers extend, where it has one                         |
+| `Factory/`    | construction for a route and its parts                                         |
+| `Marker/`     | the route attribute and the handler attribute, in a port that reads attributes |
 
 The collection and the collector are separate. A cached run loads the collection
 and runs no collector, so a port that reads attributes has both. A port that reads none has

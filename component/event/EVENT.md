@@ -45,28 +45,28 @@ binding keys.
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                        | Is                                                |
-| ------------------------------------------------------------ | ------------------------------------------------- |
-| `Dispatcher/Contract/EventDispatcherContract`                | the component contract: dispatch an event         |
-| `Dispatcher/EventDispatcher`                                 | the dispatcher                                    |
-| `Collection/Contract/ListenerCollectionContract`             | the surface for adding and asking after listeners |
-| `Collection/ListenerCollection`                              | the listeners, by event                           |
-| `Collector/Contract/ListenerCollectorContract`               | the surface for finding listeners a port declares |
-| `Collector/<Marker>ListenerCollector`                        | one collector per way a port declares a listener  |
-| `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments          |
-| `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return |
-| `Data/Contract/ListenerContract`                             | one listener's declaration                        |
-| `Data/Listener`                                              | a listener's declaration                          |
-| `Data/EventData`                                             | the generated listeners a cached run loads        |
-| `Marker/Listener`                                            | the marker a port declares a listener with        |
-| `Marker/ListenerHandler`                                     | the handler that turns a marker into a listener   |
-| `Provider/Contract/ListenerProviderContract`                 | the contract a provider of listeners implements   |
-| `Provider/EventComponentProvider`                            | the component aggregator                          |
-| `Provider/EventServiceProvider`                              | the component's own bindings                      |
-| `Throwable/Contract/EventThrowable`                          | the component's throwable contract                |
-| `Throwable/Exception/Abstract/EventInvalidArgumentException` | the caller's-failure base                         |
-| `Throwable/Exception/Abstract/EventRuntimeException`         | the run-time-failure base                         |
-| `Throwable/Exception/EventInvalidEventException`             | raised for an event the dispatcher cannot take    |
+| Class                                                        | Is                                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `Dispatcher/Contract/EventDispatcherContract`                | the component contract: dispatch an event                                                         |
+| `Dispatcher/EventDispatcher`                                 | the dispatcher                                                                                    |
+| `Collection/Contract/ListenerCollectionContract`             | the surface for adding and asking after listeners                                                 |
+| `Collection/ListenerCollection`                              | the listeners, by event                                                                           |
+| `Collector/Contract/ListenerCollectorContract`               | the surface for finding the listeners that an attribute declares, in a port that reads attributes |
+| `Collector/<Marker>ListenerCollector`                        | the collector, in a port that reads attributes                                                    |
+| `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments                                                          |
+| `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return                                                 |
+| `Data/Contract/ListenerContract`                             | one listener's declaration                                                                        |
+| `Data/Listener`                                              | a listener's declaration                                                                          |
+| `Data/EventData`                                             | the generated listeners a cached run loads                                                        |
+| `Marker/Listener`                                            | the listener attribute, in a port that reads attributes                                           |
+| `Marker/ListenerHandler`                                     | the handler attribute, in a port that reads attributes                                            |
+| `Provider/Contract/ListenerProviderContract`                 | the contract a provider of listeners implements                                                   |
+| `Provider/EventComponentProvider`                            | the component aggregator                                                                          |
+| `Provider/EventServiceProvider`                              | the component's own bindings                                                                      |
+| `Throwable/Contract/EventThrowable`                          | the component's throwable contract                                                                |
+| `Throwable/Exception/Abstract/EventInvalidArgumentException` | the caller's-failure base                                                                         |
+| `Throwable/Exception/Abstract/EventRuntimeException`         | the run-time-failure base                                                                         |
+| `Throwable/Exception/EventInvalidEventException`             | raised for an event the dispatcher cannot take                                                    |
 
 **The collection and the collector are separate.** The collection holds
 listeners and answers which apply to an event. The collector finds the ones that an

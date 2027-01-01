@@ -77,13 +77,13 @@ from default.
 
 ### `Routing/`
 
-| Directory     | Holds                                              |
-| ------------- | -------------------------------------------------- |
-| `Data/`       | a job's declaration                                |
-| `Collection/` | the jobs, and the lookup a dispatcher uses         |
-| `Collector/`  | one per way a port declares a job                  |
-| `Dispatcher/` | calls the job's handler                            |
-| `Middleware/` | the contracts and the handlers of the route stages |
+| Directory     | Holds                                                                      |
+| ------------- | -------------------------------------------------------------------------- |
+| `Data/`       | a job's declaration                                                        |
+| `Collection/` | the jobs, and the lookup a dispatcher uses                                 |
+| `Collector/`  | reads the jobs that an attribute declares, in a port that reads attributes |
+| `Dispatcher/` | calls the job's handler                                                    |
+| `Middleware/` | the contracts and the handlers of the route stages                         |
 
 **The route stages are `RouteMatched`, `RouteNotMatched` and `RouteDispatched`.**
 `Routing/Middleware/` holds their contracts and their handlers, in the same

@@ -60,18 +60,18 @@ It does not govern:
 
 Rules 1, 2, and 7 carry the most weight. This paragraph breaks each of them:
 
-> Because the generated cache must mirror what reflection produces exactly, and
+> Because the generated cache must mirror what the framework produces exactly, and
 > because a duplicate registration is considered to be the developer's error
 > rather than something that ought to be silently repaired by the framework,
-> middleware is appended by both the runtime collector and `sindri` without any
+> middleware is appended by both the framework and `sindri` without any
 > deduplication step being applied to it.
 
 The same content in STE:
 
-> The runtime collector and `sindri` append each middleware in order. Neither one
+> The framework and `sindri` append each middleware in order. Neither one
 > dedupes. A duplicate registration is the developer's error. The framework does
-> not correct the duplicate, because the generated cache must match reflection
-> exactly.
+> not correct the duplicate, because the generated cache must match the result at run
+> time exactly.
 
 **A shorter document is not the goal.** STE often makes a dense paragraph longer,
 because one run-on sentence becomes three plain ones. Count re-reads, not words.

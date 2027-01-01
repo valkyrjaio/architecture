@@ -37,8 +37,9 @@ A port copies the file and makes these changes:
 4. Repoints the contract link at the branch this port targets.
 5. Repoints each link between a component README and a subcomponent README at
    the way this port spells the subcomponent's directory.
-6. Leaves `getControllerClasses` and `getListenerClasses` out of each example, in a port
-   that reads no markers.
+6. In a port that reads no markers, leaves out each section and each example that only
+   shows a marker. Such a port also leaves `getControllerClasses` and `getListenerClasses`
+   out of every other example.
 
 A port changes nothing else. The prose is the same in every port, so an edit to
 it belongs in the master rather than in one port's copy. A port that needs the
@@ -46,8 +47,8 @@ prose changed changes it here, and every port takes the change.
 
 **A `text` fence holds pseudo code, not a description of an example.** A fence
 carries the statements, in their order, with the names, the messages and the
-comments written out. A port translates the syntax and changes nothing else, so
-every port's example is a translation of one example.
+comments written out. A port translates the syntax, and makes only the changes that
+the list above names. So every port's example is a translation of one example.
 
 A fence that described the example instead — "resolving the contract and
 recording a severity" — would let each port invent its own, which is the drift
