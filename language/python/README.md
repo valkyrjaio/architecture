@@ -154,11 +154,11 @@ protocol contracts for which it returns routes.
 
 The application contract of a protocol is an abstract base class that subclasses the
 shared `ApplicationContract`. The class of the protocol subclasses the shared class,
-which holds the boot.
+which holds the shared logic.
 
-The application finds the components of its protocol with `isinstance`, because a
-Python class names each base that it has. A module alias tells two classes of the
-same name apart.
+The application finds the components of its protocol with `isinstance`, because
+a Python class has a base only when it, or a parent, names that base. A module
+alias tells two classes of the same name apart.
 
 ### ServiceProviderContract
 
