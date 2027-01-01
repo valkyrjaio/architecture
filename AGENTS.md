@@ -80,9 +80,9 @@ one in full, with its reasons.
 - **One data class per major component.** `sindri` aggregates every provider into one generated class for each.
 - **Handler signatures are typed.** HTTP → `ResponseContract`, CLI → `OutputContract`, Queue → `JobResult`, gRPC →
   `ServiceResponseContract`, Listener → `any`. A route handler takes `(ContainerContract, RouteContract)`, and a listener
-  handler takes `(ContainerContract, map<string, mixed>)`. The route is also set on the container before the handler runs. The request is
-  reachable from the container only. A handler
-  attribute is a **metadata marker only**, never an active registrar. See [`HANDLERS.md`](convention/HANDLERS.md).
+  handler takes `(ContainerContract, map<string, mixed>)`. The route is also set on the container before the handler
+  runs. The request is reachable from the container only. A handler attribute is a **metadata marker only**, never an
+  active registrar. See [`HANDLERS.md`](convention/HANDLERS.md).
 - **`AppConfig` is the build tool entry point.** No `valkyrja.yaml`.
 - **A component config holds only component-wide settings.** Each adapter gets its own config contract, which prefixes
   every property with the adapter name. The service provider publishes each contract as a separate container binding. See

@@ -63,5 +63,6 @@ In every protocol, the runtime collector and the code that `sindri` generates ap
 Neither of them removes a repeat. The same middleware scheduled twice at a stage runs twice, also when one registration
 spells the qualified name of the class and the other one the simple name.
 
-A duplicate is the bug of the developer, and the framework does not fix it silently. The generated cache must
-mirror exactly what the run-time walk produces. See [`LIFECYCLE.md`](LIFECYCLE.md#middleware-is-appended-never-deduplicated).
+A duplicate is the bug of the developer, and the framework does not fix it silently. The generated cache must mirror
+exactly what the run-time walk produces. See
+[`LIFECYCLE.md`](LIFECYCLE.md#middleware-is-appended-never-deduplicated).
