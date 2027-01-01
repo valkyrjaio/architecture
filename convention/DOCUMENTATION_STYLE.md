@@ -176,15 +176,15 @@ Keep the rule when a sentence mixes a rule with a status, and remove the status.
 not put a softer sentence in place of the status.
 
 ```markdown
-<!-- Wrong — the sentence goes false when the template is finished. -->
+<!-- Wrong — the second sentence goes false when a port adds the adapter. -->
 
-New repositories are scaffolded from `project-template-go`, which is in progress.
+Every port has an adapter for an in-memory store. Two ports do not have it yet.
 ```
 
 ```markdown
 <!-- Right — the rule alone, and no later work makes it false. -->
 
-New repositories are scaffolded from `project-template-go`.
+Every port has an adapter for an in-memory store.
 ```
 
 These are not a status, so a document can hold them:
@@ -385,9 +385,10 @@ is false.
 - Confirm a real name in the source tree before you write the name.
 - Invent a name only for the caller's own code, such as an application class or
   an application contract.
-- Reuse the invented names that this project established:
-  `NotifierContract`, `SlackNotifier`, and `TeamsNotifier`. A second document
-  uses those names, and it does not redefine them. A `component/` document
+- Reuse the invented names that this project established: `NotifierContract`,
+  `SlackNotifier`, and `TeamsNotifier`, in
+  [`language/php/README.md`](../language/php/README.md). A second document uses
+  those names, and it does not redefine them. A `component/` document
   establishes no such name, because it carries no example.
 - Never write `Foo` or `Bar`.
 
