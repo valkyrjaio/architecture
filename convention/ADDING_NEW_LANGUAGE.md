@@ -6,11 +6,11 @@ documents, to the `template` repo, to the reusable CI workflows and rulesets in
 `.github`, to the framework/build-tool repos themselves.
 
 > **How to read this.** The body (§0–§9) is written to be **language-agnostic** —
-> it describes the process and the invariants that hold for _any_ port. Concrete,
-> language-specific quirks live in the **Findings log** (§10). Wherever the body
-> says "see Findings," expect that a real language hit a wrinkle there and yours
-> might too. When you finish a port, write what you found
-> in `language/<lang>/README.md`.
+> it describes the process and the invariants that hold for _any_ port. The
+> **Findings log** (§10) gives examples of the quirks of a language. Wherever the
+> body says "see Findings," expect that your language can have a similar quirk.
+> Write what you find for your own language in `language/<lang>/README.md`, not in
+> the log.
 
 ---
 
@@ -116,8 +116,7 @@ canon. Create the folder with:
 
 Then **update the shared docs** so the language is discoverable:
 
-- Add the language row to [`PORTS.md`](PORTS.md), and write its characteristics in
-  `language/<lang>/README.md`.
+- Add the language row and its characteristics to [`PORTS.md`](PORTS.md).
 - Add its package names to [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md).
 - Add its doc link to the language lists in the top-level `README.md` and
   [`AGENTS.md`](../AGENTS.md).
@@ -348,7 +347,7 @@ attribute/decorator contracts).
   class→file references itself; it tolerates only the simple literal shapes the providers
   actually use (arrays/objects of class references). This is what lets it run before the
   app is runnable.
-- **AST engine is per-language → Findings.** Which parser/analyzer and code-emitter the
+- **The AST engine is per-language.** Which parser/analyzer and code-emitter the
   tool uses (e.g. a compiler-API wrapper vs. the stdlib AST module vs. an analysis
   framework) is a language decision recorded in Phase 0 and detailed in `language/<lang>/README.md`.
 - **Distribution.** Ship it as a runnable CLI via a `bin`/console entry (some ecosystems
