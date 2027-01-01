@@ -43,7 +43,7 @@ binding that has not finished initializing.
 | Observation                                                                                 | Result                                                                                                                     |
 | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Decorator syntax under `node --experimental-strip-types` / `--experimental-transform-types` | ❌ `SyntaxError` — Node strips types but does not lower decorators                                                         |
-| Decorator syntax under Vitest (Rolldown/oxc)                                                | ❌ `SyntaxError`                                                                                                           |
+| Decorator syntax under Vitest 4 (Rolldown/oxc)                                              | ❌ `SyntaxError`                                                                                                           |
 | Decorator syntax under `tsx` / esbuild                                                      | ✅ executes                                                                                                                |
 | Stage-3 `context.metadata` → `Class[Symbol.metadata]`                                       | ✅ round-trips (this is the NestJS mechanism)                                                                              |
 | `tsc` output for a decorated class                                                          | **Lowered to `__esDecorate(...)` calls — NOT stripped.** Production runs them too                                          |
@@ -173,6 +173,13 @@ they keep the plain `::class` / `.class` form.
 5. Test runners that cannot lower decorators (Vitest 4 / Rolldown-oxc) need an
    esbuild transform plugin for files containing decorators; otherwise test the
    decorators by invoking them directly against a synthetic context.
+6. Use the standard (TC39 Stage 3) decorators, never `experimentalDecorators`. They
+   are the standardized form.
+7. A standard decorator cannot mark a parameter. Declare each route parameter in the
+   `parameters` option of `@Route` or `@DynamicRoute`.
+8. The build tool reads a decorator from the source and never executes it. The
+   routes from the decorators and the routes from `getRoutes()` merge into the same
+   generated data.
 
 ---
 
