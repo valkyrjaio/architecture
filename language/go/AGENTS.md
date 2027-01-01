@@ -114,8 +114,8 @@ Go nuances:
 - **Build tool (`sindri-go`):** uses `go/packages` + `go/ast` + `go/analysis` to
   walk the provider tree and generate the cache data struct of each major component; triggered via
   `go generate`. Dev-only; the framework has zero AST deps.
-- **CI (an analyzer on `go/analysis` for architecture, and `golangci-lint` for everything
-  else except tests):** bundles staticcheck, `go vet`, errcheck, gosec (security), revive,
+- **CI:** an analyzer on `go/analysis` checks the architecture. `golangci-lint` covers static
+  analysis, limits on a method, security, dead code and formatting. It bundles staticcheck, `go vet`, errcheck, gosec (security), revive,
   unused (dead code), gofmt/goimports (formatting).
 
 ### CI gate (run before done)

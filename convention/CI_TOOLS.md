@@ -112,13 +112,13 @@ upgrades, dependency updates, and automated refactoring with a recipe-based syst
 
 ## Go
 
-| Tool              | Role                                                         | Notes                                                                                                                                |
-| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `go/analysis`     | Architecture enforcement                                     | An analyzer that this project writes. It checks the name, the package and the kind of each type, and the direction of the imports    |
-| golangci-lint     | Everything except architecture, testing and mutation testing | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
-| go test           | Testing                                                      | Built into the language — no separate tool needed                                                                                    |
-| gofmt / goimports | Formatting                                                   | Built into the language — gofmt is the standard, goimports adds import management                                                    |
-| Gremlins          | Mutation testing                                             | Runs on a schedule, outside the gate                                                                                                 |
+| Tool              | Role                                                                 | Notes                                                                                                                                |
+| ----------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `go/analysis`     | Architecture enforcement                                             | An analyzer that this project writes. It checks the name, the package and the kind of each type, and the direction of the imports    |
+| golangci-lint     | Static analysis, limits on a method, security, dead code, formatting | Meta-linter bundling 50+ tools: staticcheck, go vet, errcheck, gosec, revive and more. One binary, one config file (`.golangci.yml`) |
+| go test           | Testing                                                              | Built into the language — no separate tool needed                                                                                    |
+| gofmt / goimports | Formatting                                                           | Built into the language — gofmt is the standard, goimports adds import management                                                    |
+| Gremlins          | Mutation testing                                                     | Runs on a schedule, outside the gate                                                                                                 |
 
 Go's toolchain is the simplest of all five languages. golangci-lint is the de facto standard used by Kubernetes,
 Prometheus, and Terraform. It covers these roles in a single tool:

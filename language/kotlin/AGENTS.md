@@ -97,7 +97,6 @@ Build system is **Gradle (Kotlin DSL)** on the JVM (Java 21). Each tool runs fro
 | Security analysis        | Semgrep               | scans the source for insecure patterns                                 |
 | Architecture enforcement | Konsist               | ArchUnit analog                                                        |
 | Automated migration      | OpenRewrite           | shared with Java                                                       |
-| Mutation testing         | PIT                   | on a schedule, outside the gate; the Arcmutate plugin adds Kotlin      |
 | Testing + coverage       | JUnit 5 + Kover       | 100% line and branch                                                   |
 
 - **Build tool (`sindri-kotlin`):** KSP (Kotlin Symbol Processing) — or the shared
