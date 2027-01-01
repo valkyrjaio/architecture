@@ -87,6 +87,7 @@ Every base and categorical exception is **abstract**. The language enforces this
 | **PHP**        | fails at run time                                                                                              |
 | **Java**       | does not compile                                                                                               |
 | **Kotlin**     | does not compile                                                                                               |
+| **Scala**      | does not compile                                                                                               |
 | **TypeScript** | does not compile                                                                                               |
 | **Python**     | succeeds, because an exception class skips the check of `ABC`. The constructor of each base can raise an error |
 | **Go**         | succeeds, because Go has no abstract type. Review enforces the rule                                            |
@@ -147,6 +148,7 @@ contract at run time. A caller there catches a wider type and tests it for the r
 | **PHP**        | names `ThrowableContract` in the `catch`                                                    |
 | **Java**       | catches `RuntimeException`, and tests `instanceof ThrowableContract`                        |
 | **Kotlin**     | catches `RuntimeException`, and tests `is ThrowableContract`                                |
+| **Scala**      | names `ThrowableContract` in a pattern of the `catch`                                       |
 | **Python**     | names `ThrowableContract` in the `except`. The contract is a class that extends `Exception` |
 | **TypeScript** | catches every error, and tests it with the guard `ThrowableContract.instanceOf(error)`      |
 | **Go**         | calls `errors.As` with a target of the type `ThrowableContract`                             |
@@ -155,15 +157,15 @@ contract at run time. A caller there catches a wider type and tests it for the r
 native exception also catches the throwable of Valkyrja. The stem of the base is the same in every port, also where the
 native exception has another name. A language with no such native exception uses its general one.
 
-| Language       | `ThrowableContract` extends             | `ValkyrjaRuntimeException` extends         | `ValkyrjaInvalidArgumentException` extends |
-| -------------- | --------------------------------------- | ------------------------------------------ | ------------------------------------------ |
-| **PHP**        | `\Throwable`                            | `\RuntimeException`                        | `\InvalidArgumentException`                |
-| **Java**       | nothing, because `Throwable` is a class | `RuntimeException`                         | `IllegalArgumentException`                 |
-| **Kotlin**     | nothing, because `Throwable` is a class | `RuntimeException`                         | `IllegalArgumentException`                 |
-| **Scala**      | nothing, as in Java                     | `RuntimeException`                         | `IllegalArgumentException`                 |
-| **Python**     | `Exception`                             | `RuntimeError`                             | `ValueError`                               |
-| **TypeScript** | `Error`                                 | `Error`                                    | `Error`                                    |
-| **Go**         | `error`                                 | nothing, because Go has no exception class | nothing, because Go has no exception class |
+| Language       | `ThrowableContract` extends                     | `ValkyrjaRuntimeException` extends         | `ValkyrjaInvalidArgumentException` extends |
+| -------------- | ----------------------------------------------- | ------------------------------------------ | ------------------------------------------ |
+| **PHP**        | `\Throwable`                                    | `\RuntimeException`                        | `\InvalidArgumentException`                |
+| **Java**       | nothing, because `Throwable` is a class         | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Kotlin**     | nothing, because `Throwable` is a class         | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Scala**      | `Throwable`, because a trait can extend a class | `RuntimeException`                         | `IllegalArgumentException`                 |
+| **Python**     | `Exception`                                     | `RuntimeError`                             | `ValueError`                               |
+| **TypeScript** | `Error`                                         | `Error`                                    | `Error`                                    |
+| **Go**         | `error`                                         | nothing, because Go has no exception class | nothing, because Go has no exception class |
 
 The section on throwables of each language document shows the declaration and the catch.
 
