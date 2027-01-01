@@ -52,12 +52,12 @@ requestHandler = container.getSingleton(RequestHandlerContract)
 requestHandler.run(request)
 ```
 
-| Method      | Does                                                                              |
-| ----------- | --------------------------------------------------------------------------------- |
-| `run`       | calls `handle`, `send` and `terminate` in order                                   |
-| `handle`    | produces the response from the stages before `SendingResponse`, and sends nothing |
-| `send`      | runs `SendingResponse`, and sends the response that the stage returned            |
-| `terminate` | runs `ResponseSent`                                                               |
+| Method      | Does                                                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `run`       | calls `handle`, `send` and `terminate` in order                                                                  |
+| `handle`    | produces the response from the stages before `SendingResponse`, and sends nothing                                |
+| `send`      | runs `SendingResponse`, adds the [collected cookies](#set-a-cookie-without-the-response), and sends the response |
+| `terminate` | runs `ResponseSent`                                                                                              |
 
 An entry point for the runtime you deploy on resolves the handler and calls
 `run`. The `Application` subcomponent holds the entry points
@@ -91,6 +91,10 @@ which keeps every byte there ([The body is a stream](#the-body-is-a-stream)).
 Warning: a caller that calls the steps itself **passes the response that `send`
 returns** to `terminate`. `SendingResponse` can replace the response that `handle`
 returned. Call `run` everywhere else.
+
+When `send` throws, such a caller has only the response that `handle` returned. It adds the
+[collected cookies](#set-a-cookie-without-the-response) to that response before it calls
+`terminate`. Otherwise the response cache can store the page of one visitor.
 
 ## Declaring routes
 
@@ -715,6 +719,37 @@ Pass the same cookie to `withoutCookie` to expire a cookie the client holds. The
 framework names the common headers as classes of their own, which parse their
 own value: a content type, a location, a referrer and a set-cookie.
 
+### Set a cookie without the response
+
+A service that runs during a request often has no access to the response. Add its cookie
+to the response cookie collection, and the framework puts the cookie on the response
+before it sends the response.
+
+```text
+class ThemeService {
+
+    construct(cookies: ResponseCookieCollectionContract) { }
+
+    remember(theme) {
+        this.cookies.add(new Cookie(name: "theme", value: theme))
+    }
+}
+```
+
+Each request has a collection of its own. A second cookie with the same name, domain and
+path replaces the first one. `getAll` returns every cookie in the collection. To expire a
+cookie, add one with the same name, domain and path, and an expiry in the past.
+
+Resolve such a service from the container of the request. The container that the requests
+share holds no collection, so the service cannot be built there.
+
+Warning: in such a service, never send a cookie through a function of the runtime. The
+cookie is then not on the response, and an entry that sends only the response object
+loses the cookie.
+
+Warning: add the cookie before the `ResponseSent` stage. The client has the response
+already when that stage runs.
+
 ### Build a response through the factory
 
 `ResponseFactoryContract` builds these kinds behind one resolvable contract:
@@ -759,15 +794,15 @@ contracts to run at several stages. A middleware receives the stage's handler as
 last argument. It calls that handler to continue, or it returns a response to stop
 the work.
 
-| Stage             | Contract                            | Receives                               | Returns                  |
-| ----------------- | ----------------------------------- | -------------------------------------- | ------------------------ |
-| `RequestReceived` | `RequestReceivedMiddlewareContract` | the request                            | a request, or a response |
-| `RouteMatched`    | `RouteMatchedMiddlewareContract`    | the request, and the route             | a route, or a response   |
-| `RouteNotMatched` | `RouteNotMatchedMiddlewareContract` | the request, and a default response    | a response               |
-| `RouteDispatched` | `RouteDispatchedMiddlewareContract` | the request, the response, the route   | a response               |
-| `ThrowableCaught` | `ThrowableCaughtMiddlewareContract` | the request, a response, the throwable | a response               |
-| `SendingResponse` | `SendingResponseMiddlewareContract` | the request, and the final response    | a response               |
-| `ResponseSent`    | `ResponseSentMiddlewareContract`    | the request, and the sent response     | nothing                  |
+| Stage             | Contract                            | Receives                                                    | Returns                  |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------- | ------------------------ |
+| `RequestReceived` | `RequestReceivedMiddlewareContract` | the request                                                 | a request, or a response |
+| `RouteMatched`    | `RouteMatchedMiddlewareContract`    | the request, and the route                                  | a route, or a response   |
+| `RouteNotMatched` | `RouteNotMatchedMiddlewareContract` | the request, and a default response                         | a response               |
+| `RouteDispatched` | `RouteDispatchedMiddlewareContract` | the request, the response, the route                        | a response               |
+| `ThrowableCaught` | `ThrowableCaughtMiddlewareContract` | the request, a response, the throwable                      | a response               |
+| `SendingResponse` | `SendingResponseMiddlewareContract` | the request, and the response without the collected cookies | a response               |
+| `ResponseSent`    | `ResponseSentMiddlewareContract`    | the request, and the sent response                          | nothing                  |
 
 ### What each stage is for
 
@@ -855,9 +890,10 @@ The throwable and its trace belong in a record rather than in the response. Log
 records a throwable with its type, its message and its trace
 ([Log](../log/README.md)).
 
-**`SendingResponse` is the last chance to change the response.** The response is
-final, and nothing is written yet. Compression belongs here, and so does a
-header that depends on the finished body.
+**`SendingResponse` is the last stage that can change the response.** The body is
+complete, and nothing is written yet. Compression belongs here, and so does a header that
+depends on the finished body. After this stage, `send` adds only the
+[collected cookies](#set-a-cookie-without-the-response).
 
 ```text
 class SecurityHeadersMiddleware implements SendingResponseMiddlewareContract {
@@ -1000,6 +1036,10 @@ stay out of the cache. Each rule is one protected method:
   response with a `Set-Cookie` header or a `Vary` header is not stored, and
   neither is one whose `Cache-Control` holds the directive `no-store`,
   `no-cache` or `private`.
+
+The cache also stores no response when the runtime sends a cookie that the response does
+not hold, such as the cookie of a session that the runtime owns. This rule applies only in
+a port whose runtime can do that.
 
 A response with bytes that are not valid UTF-8, such as an image or a compressed
 page, is sent as it is and not stored, because an entry is JSON.

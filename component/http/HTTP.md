@@ -126,6 +126,7 @@ names are in [`LIFECYCLE.md`](../../convention/LIFECYCLE.md).
 | `Handler/`    | the request handler, and the variant that answers with a throwable's response |
 | `Delivery/`   | the response sender's contract, and the default sender where a port has one   |
 | `Middleware/` | the middleware the component itself attaches                                  |
+| `Collection/` | the response cookie collection, and its contract                              |
 | `Data/`       | the server's config contract                                                  |
 
 ### `Struct/`
@@ -212,7 +213,8 @@ intent instead of assembling headers. A factory builds them where a handler need
 the container to do it.
 
 Headers and cookies are set through the response's own `with` forms, which return
-a copy.
+a copy. Code that has no access to the response adds its cookie to the
+[response cookie collection](#the-response-cookie-collection).
 
 ### Attach middleware
 
@@ -301,6 +303,13 @@ that an application overrides:
   because a full 200 is a valid response to both.
 - **A response with `Vary` is never stored**, because the key holds no request
   header. An application that stores one adds the header to the key.
+
+**The write half never stores a response when the runtime sends a cookie that the response
+does not hold.** One example is the cookie of a session that the runtime owns. The write
+half reads the headers that the runtime has sent or is about to send, through the function
+that the runtime has for it. The check is not part of `isCacheableResponse`, because the
+read half calls that method too and would delete a good entry. This rule applies only in a
+port whose runtime can send a cookie without the response.
 
 **The write half stores only the response to a request that the read half passed
 on.** When the read half does not serve a cacheable request, it adds the key to
@@ -633,7 +642,55 @@ own parameter ([`HANDLERS.md`](../../convention/HANDLERS.md)).
 
 The handler also sets the response on the container when `handle` has produced it.
 `send` sets the response again after `SendingResponse`, because that stage can
-replace it.
+replace it and because `send` adds the collected cookies.
+
+### The response cookie collection
+
+Some code sets a cookie and has no access to the response, such as a session that lives
+in a cookie. That code adds the cookie to the **response cookie collection**,
+`ResponseCookieCollectionContract`:
+
+| Method   | Does                                                                           |
+| -------- | ------------------------------------------------------------------------------ |
+| `add`    | adds a cookie, and replaces an earlier one with the same name, domain and path |
+| `getAll` | returns every cookie in the collection                                         |
+
+`add` changes the collection in place. The collections of a message never change in
+place, so this one is in `Server/` and not in `Message/`.
+
+**Each request has a collection of its own.** `handle` sets a new, empty one on the
+container before the `RequestReceived` stage. A cookie of one visitor then never reaches
+another one. No service provider binds the collection. A service that needs the collection
+then fails to build in the container that the requests share. Code that runs before
+`handle` finds no collection.
+
+**`send` adds the cookies to the response after `SendingResponse`, and before it
+delivers the response.** It adds each one once, as `withCookie` does, and it keeps every
+`Set-Cookie` header that the response has. The collected cookies come after those
+headers. A client keeps the later one of two cookies with the same name, domain and
+path, so the collected cookie wins.
+
+The container, the client and `terminate` then all receive the response with the
+cookies. `send` adds nothing when the container holds no collection, which happens when
+a caller calls `send` without `handle`.
+
+**`terminate` receives the cookies after a failed delivery too.** The handler keeps the
+response to which `send` added them. When the `SendingResponse` stage itself failed,
+`run` adds them to the response that `handle` returned. An entry that calls the steps
+itself holds only the response that `handle` returned. When `send` throws, the entry
+adds the cookies to that response before it calls `terminate`.
+
+The response cache refuses a response with a `Set-Cookie` header, so it never stores a
+response with a collected cookie.
+
+The response has no collected cookie yet in the `SendingResponse` stage. Middleware of that
+stage reads the cookies with `getAll`.
+
+Warning: when the container holds a collection, never send a cookie through a function of
+the runtime. An entry that sends only the response object loses that cookie.
+
+Warning: a cookie that code adds in the `ResponseSent` stage reaches nobody, because the
+client has the response already.
 
 ---
 

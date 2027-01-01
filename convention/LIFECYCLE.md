@@ -91,15 +91,15 @@ means the same thing wherever it is read.
 
 A guarantee is what code at that stage may rely on, and what it may change.
 
-| Stage | May rely on                                      | May change                                |
-| ----- | ------------------------------------------------ | ----------------------------------------- |
-| 1     | the unit of work, nothing routed yet             | the unit of work, or the outcome directly |
-| 2     | a matched route                                  | the route, or the outcome directly        |
-| 3     | no route matched, and a default outcome          | the outcome                               |
-| 4     | the handler ran, and produced an outcome         | the outcome                               |
-| 5     | a throwable, and a default outcome built from it | the outcome                               |
-| 6     | a final outcome, not yet acted on                | the outcome                               |
-| 7     | the act completed                                | nothing                                   |
+| Stage | May rely on                                         | May change                                |
+| ----- | --------------------------------------------------- | ----------------------------------------- |
+| 1     | the unit of work, nothing routed yet                | the unit of work, or the outcome directly |
+| 2     | a matched route                                     | the route, or the outcome directly        |
+| 3     | no route matched, and a default outcome             | the outcome                               |
+| 4     | the handler ran, and produced an outcome            | the outcome                               |
+| 5     | a throwable, and a default outcome built from it    | the outcome                               |
+| 6     | the outcome of the earlier stages, not yet acted on | the outcome                               |
+| 7     | the act completed                                   | nothing                                   |
 
 Stage 1 and stage 2 can **short-circuit**: code there returns an outcome instead
 of the unit of work, and every remaining stage before 6 is skipped. Stage 6 and
@@ -146,9 +146,10 @@ default outcome built from it, so it holds error reporting and the
 application's own error presentation. Returning an outcome here is what turns a
 failure into a reply.
 
-**Stage 6 — the act is about to happen.** The outcome is final and nothing has
-been committed, so this is the last chance to change it: compression, a header
-that depends on the finished body, a cache-control decision.
+**Stage 6 — the act is about to happen.** Nothing has been committed, and no later stage
+can change the outcome. So this stage holds compression, a header that depends on the
+finished body, and a cache-control decision. After stage 6, the Http handler adds only the
+[collected cookies](../component/http/HTTP.md#the-response-cookie-collection).
 
 **Stage 7 — the act happened.** Nothing can change the outcome. This is where
 deferred side effects belong, and it is the stage that makes a slow side effect
@@ -234,7 +235,10 @@ throwable then leaves `run`. `terminate` gets the outcome that stage 6 returned,
 because a later stage sees what the earlier ones did. Otherwise a response cache
 in stage 7 misses the `no-store` that stage 6 added, and it stores a page that
 belongs to one visitor. When stage 6 itself threw, `terminate` gets the outcome
-that `handle` returned.
+that `handle` returned. In Http, the response has the
+[collected cookies](../component/http/HTTP.md#the-response-cookie-collection) in both
+cases. The handler keeps the response to which `send` added them. When stage 6 itself
+threw, `run` adds them to the response that `handle` returned.
 
 The deliver step throws and returns nothing, so the handler keeps the outcome of
 stage 6 as state of its unit, and `run` passes that one on. An open Grpc stream
@@ -287,6 +291,7 @@ class RequestHandler implements RequestHandlerContract {
     send(request, response) {
         dispatched = this.getDispatchedRequest(request)
         response = this.sendingResponseHandler.sendingResponse(dispatched, response)
+        response = this.withCollectedCookies(response)
 
         this.container.setSingleton(ResponseContract, response)
         this.responseSender.send(request, response)
