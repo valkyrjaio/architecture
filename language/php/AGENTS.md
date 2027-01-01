@@ -147,7 +147,7 @@ PHP nuances:
 - **Naming:** a test class ends in `Test`, is `final`, and has methods `testX()`. A double is
   named `*Fixture`, and never `*Test`. An enum, a trait or a contract keeps the name of its kind.
 - **Base cases:** `<Repo>TestCase` of the repository (`TestCase` in the framework), and
-  `ServiceProviderTestCase` for a provider.
+  `ServiceProviderTestCase` for a provider. `ValkyrjaTestCase` is the shared one.
 - **Coverage: 100% (line and branch), never dropping.** Every code branch has a test.
 - **Detail:** [`TESTING.md`](TESTING.md).
 

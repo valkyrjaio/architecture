@@ -29,9 +29,10 @@ The `<testsuite>` matches `suffix="Test.php"`, and the `<source>` block defines 
 
 ## Base cases
 
-- **Each repository has a base case**, `tests/Tests/Abstract/<Repo>TestCase.php`. It extends
-  `Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase`, or `TestCase` of PHPUnit. The framework names its
-  own `TestCase`, because `valkyrja/ci-phpunit` holds `ValkyrjaTestCase`.
+- **`Valkyrja\PhpUnit\Abstract\ValkyrjaTestCase` is the shared base case.** `valkyrja/ci-phpunit`
+  holds it.
+- **Each repository defines its own base case**, `tests/Tests/Abstract/<Repo>TestCase.php`. The
+  framework names its own `TestCase`, because `valkyrja/ci-phpunit` holds `ValkyrjaTestCase`.
 - **`ServiceProviderTestCase` tests a service provider.** It supplies a container with an
   application stub and a config. Set `protected static string $provider`, and assert that each
   entry of `publishers()` registers the expected singleton.
@@ -61,13 +62,16 @@ its kind (`*Enum`, `*Trait`, `*Contract`).
     and call `refactor()` with synthetic nodes of PhpParser.
   - Exclude the fixtures from PHP CodeSniffer with `<exclude-pattern>*/tests/Fixture/*</exclude-pattern>`, because a fixture
     breaks the standard on purpose.
-- **Entry workers** (each `<Protocol>\Application\Entry\<Runtime>` worker of
-  Http, Grpc and Queue) must reach **100% line + branch** coverage. Each `run()`
-  wraps its irreducible runtime call in a small overridable seam marked
-  `@codeCoverageIgnore`. Such a call is `frankenphp_handle_request()` for
-  FrankenPHP, `$server->start()` for OpenSwoole, and `Worker::create()` and
-  `waitRequest()` for RoadRunner. A `Tests\Fixtures` subclass overrides the seams
-  to drive the loop, its branches, and failure paths.
+- **An entry worker.** Each `<Protocol>\Application\Entry\<Runtime>` worker of Http, Grpc and Queue
+  must reach 100% line and branch coverage. `run()` wraps the call that no test can make in a small
+  overridable seam, and `@codeCoverageIgnore` marks the seam. A subclass in `Tests\Fixtures`
+  overrides the seams, and it drives the loop, its branches and the failure paths.
+
+  | Runtime    | The call in the seam                   |
+  | ---------- | -------------------------------------- |
+  | FrankenPHP | `frankenphp_handle_request()`          |
+  | OpenSwoole | `$server->start()`                     |
+  | RoadRunner | `Worker::create()` and `waitRequest()` |
 
 ## Measure the coverage
 
@@ -84,44 +88,47 @@ uncovered branch. **Check the branches yourself once the work is complete**:
 GAPS=1 composer phpunit-path-coverage-parallel
 ```
 
-`GAPS=1` lists every file below 100% branch coverage, ranked by branches
-missing. Compare against the same command on your base branch and account for
-any file your change added to the list. This runs the suite as parallel
-per-component shards, which is faster than the serial `phpunit-path-coverage`.
+`GAPS=1` lists every file below 100% branch coverage, ranked by the number of missing branches.
+Compare the list with the one of your base branch, and account for each file that your change
+added. The command runs the suite as parallel shards, one for each component, so it is faster than
+the serial `phpunit-path-coverage`.
 
-**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds
-a different branch map for a function depending on whether it ran. So that merge
-unions two incompatible maps, and it invents branches nothing can execute. A file
-at 100% in its own shard then reads as a file with gaps.
+### Read the numbers from the right report
 
-The report of `phpunit-path-coverage-parallel` does not use the merged branches.
-It recomputes each branch from the shard files and keys the branch by its line
-range. The line range is the same in both maps, so the branch numbers are exact.
-A path is a sequence of block ids, and line ranges cannot replace those ids. Two
-different paths through the same lines would become one. So the report holds no
-paths. Read paths from the shard that owns the file:
+**Never read branches or paths from the output of `phpcov merge`.** Xdebug builds a different branch
+map for a function when the function ran. The merge combines two incompatible maps, so it invents
+branches that nothing can execute. A file at 100% in its own shard then reads as a file with gaps.
+
+The report of `phpunit-path-coverage-parallel` does not use the merged branches. It computes each
+branch again from the shard files, and it identifies a branch by its line range. The line range is
+the same in both maps, so the branch numbers are exact.
+
+That report holds no paths. A path is a sequence of block ids, and line ranges cannot replace those
+ids, because two different paths through the same lines would become one. Read paths from the shard
+that owns the file:
 
 ```bash
 composer phpunit-path-coverage-shard Http
 ```
 
-**Branch coverage counts blocks entered, not edges taken — so an always-true
-guard reads 100%.** Xdebug marks a _basic block_ covered when execution enters
-it. An `if` whose condition can never be false still runs entry → body →
-after-if, so every block is hit and the function reports full branch coverage;
-the never-taken edge is only visible in **path** coverage, which nothing gates.
-`GAPS=1` therefore never lists an always-true guard, and a file's absence from
-that list is not evidence its code is all reachable. A dead _sub-expression_
-does show up, because it forms a block nothing enters. One invariant can produce
-both shapes:
+### A guard that is always true reads 100%
 
-| Dead code                                       | Branches                    | Paths |
-| ----------------------------------------------- | --------------------------- | ----- |
-| A clause of a condition that no input reaches   | 8/9 — listed by `GAPS=1`    | —     |
-| An `if` whose condition is true for every input | 3/3 — invisible to `GAPS=1` | 1/2   |
+Xdebug counts the blocks that execution enters, and not the edges that it takes. An `if` whose
+condition can never be false still runs the entry, the body and the code after the `if`. Each block
+is covered, so the function reports full branch coverage. Only **path** coverage shows the edge that
+nothing takes, and no gate checks the paths.
 
-Per-function branch and path counts, which no script reports, come from a
-`--coverage-php` dump:
+So `GAPS=1` never lists a guard that is always true. A file that is not in the list can still hold
+code that nothing reaches. A dead part of a condition does appear, because it forms a block that
+nothing enters. One invariant can produce both shapes:
+
+| Dead code                                       | Branches                   | Paths |
+| ----------------------------------------------- | -------------------------- | ----- |
+| A clause of a condition that no input reaches   | 8/9, and `GAPS=1` lists it |       |
+| An `if` whose condition is true for every input | 3/3, and `GAPS=1` does not | 1/2   |
+
+No script reports the branches and the paths of one function. Read them from a `--coverage-php`
+dump:
 
 ```php
 $cov = require 'coverage.cov';
@@ -131,40 +138,40 @@ $fn  = $cov['codeCoverage']->functionCoverage()[$file][$function];
 
 ### Close a gap
 
-A genuine gap is closed by a test. A branch that no test can reach is closed by
-**changing the source**, not by excusing it — fold an exhaustive `match`'s last
-arm into `default`, wrap an irreducible syscall in an overridable seam, delete a
-condition that is provably dead. Reaching an otherwise-unreachable state by
-subclassing to poke at `protected` state is _excusing_ it: it locks in semantics
-the public API cannot produce. The test then fails when someone deletes the dead
-condition, so the test protects code that no caller can reach.
+**Close a gap with a test.** When no test can reach a branch, change the source, and do not excuse
+the branch:
 
-**A phantom uncovered branch is usually namespace function resolution.** An
-unqualified builtin call inside a namespace compiles to a runtime lookup — does
-`Ns\strpos` exist, else fall back to `\strpos` — and Xdebug counts the
-never-taken namespace-local edge as uncovered, which also multiplies the path
-count. Importing the function with `use function` resolves it at compile time and
-the phantom disappears. The rules of `valkyrja/ci-phpcsfixer` do this, through
-`native_function_invocation` and `global_namespace_import`.
+- Fold the last arm of an exhaustive `match` into `default`.
+- Wrap a system call that a test cannot make in an overridable seam.
+- Delete a condition that is provably dead.
 
-Some categories are genuinely unreachable, and each is handled rather than
-excused:
+**Do not reach such a state through a subclass that changes `protected` state.** That test locks in
+behavior that the public API cannot produce. It fails when someone deletes the dead condition, so it
+protects code that no caller can reach.
 
-- **An exhaustive `match` over an enum with no `default`.** PHP compiles in an
-  `UnhandledMatchError` throw that no input reaches. Fold the last arm into
-  `default`.
-- **A call a test cannot make.** A syscall intercepted by namespace-function
-  shadowing, where qualifying it for coverage breaks the shadow, and a call that
-  ends the process. Wrap each in a `protected` seam, override the seam in a
-  `Tests\Fixtures` fixture for the behavior assertions, and add one real-call
-  test to cover the seam body. `ResponseSendRecorderFixture` is the pattern.
-  `@codeCoverageIgnore` goes on the seam body only where no real call is possible
-  at all. That is `exit()`, and a call to a server runtime or a broker that the
-  test process does not have.
-- **A conditional inside a trait.** Xdebug keys one function entry per trait
-  method by the _trait_, so every using class shares it and class load order
-  decides whose hits survive. Move the branch into a support class the trait
-  delegates to — `Trait\Arrayable` to `Support\Enumerable` is the pattern.
+**Import each builtin function with `use function`.** An unqualified call inside a namespace compiles
+to a lookup at run time: PHP looks for `Ns\strpos` first, and then for `\strpos`. Xdebug reports the
+edge to `Ns\strpos` as uncovered, and the lookup also multiplies the number of paths. The import
+resolves the function when PHP compiles the file, so the false gap disappears. The rules of
+`valkyrja/ci-phpcsfixer` do this, through `native_function_invocation` and
+`global_namespace_import`.
+
+Some code is unreachable for a reason in PHP or in Xdebug. Handle each case as follows:
+
+- **An exhaustive `match` over an enum without a `default`.** PHP compiles in a throw of
+  `UnhandledMatchError` that no input reaches. Fold the last arm into `default`.
+- **A call that a test cannot make.** One example is a system call that a test replaces with a
+  function of the same name in the namespace, where a qualified name breaks the replacement. Another
+  is a call that ends the process.
+  - Wrap the call in a `protected` seam. Override the seam in a fixture of `Tests\Fixtures` for the
+    assertions on the behavior, as `ResponseSendRecorderFixture` does.
+  - Add one test that makes the real call, so that it covers the body of the seam.
+  - Put `@codeCoverageIgnore` on the body of the seam only where no test can make the real call. That
+    is `exit()`, and a call to a server runtime or a broker that the test process does not have.
+- **A conditional inside a trait.** Xdebug keeps one entry for each method of the _trait_, so every
+  class that uses the trait shares the entry. The load order of the classes then decides whose hits
+  survive. Move the branch into a support class, and let the trait delegate to it, as
+  `Trait\Arrayable` does with `Support\Enumerable`.
 
 ### Lines and branches that PHP reports as uncovered
 
