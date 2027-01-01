@@ -217,14 +217,16 @@ testpaths = ["tests"]
 | typescript-eslint rules    | Architecture enforcement | Rules that this project writes. They check the name, the directory and the kind of each type, and the direction of the imports |
 | Semgrep                    | Security analysis        | Scans the source for insecure patterns, one function at a time in the Community Edition                                        |
 | ESLint + typescript-eslint | Static analysis          | Type-aware linting rules: no-floating-promises, no-unsafe-*, exhaustive checks. The backbone of production-grade TypeScript CI |
-| Biome                      | Formatting               | Prettier replacement written in Rust — significantly faster, single binary for format + basic lint                             |
+| Prettier                   | Formatting               | Formats TypeScript, JSON and YAML                                                                                              |
 | Knip                       | Dead code detection      | Finds unused exports, files, dependencies. Helps Vercel delete ~300k lines of unused code.                                     |
 | Vitest                     | Testing                  | Modern Vite-native test runner. Jest is the alternative for non-Vite projects                                                  |
 | StrykerJS                  | Mutation testing         | Runs on a schedule, outside the gate                                                                                           |
 
-**ESLint vs Biome:** These are complementary. Biome handles formatting and basic lint rules with superior speed.
-ESLint + typescript-eslint handles type-aware rules that Biome cannot yet replicate (type information is required). Both
-are needed.
+**ESLint and Prettier:** Both are needed. Prettier handles the format. ESLint with typescript-eslint handles the lint
+rules, which include the rules that need type information.
+
+**Prettier, and not Biome.** Biome is faster, and a single binary handles the format and the basic lint rules. Biome cannot
+replicate the rules that need type information, so ESLint stays in either case.
 
 ```json
 // tsconfig.json — strict baseline
@@ -248,7 +250,7 @@ are needed.
 | Static analysis          | PHPStan, Psalm       | ErrorProne, SpotBugs      | golangci-lint                      | mypy, Ruff                    | tsc, typescript-eslint  |
 | Limits on a method       | PHP CodeSniffer      | Checkstyle                | golangci-lint (`funlen`, `cyclop`) | Ruff                          | ESLint                  |
 | Security analysis        | Psalm taint analysis | FindSecBugs               | gosec                              | Bandit                        | Semgrep                 |
-| Formatting               | PHP-CS-Fixer         | Spotless                  | gofmt                              | Ruff                          | Biome                   |
+| Formatting               | PHP-CS-Fixer         | Spotless                  | gofmt                              | Ruff                          | Prettier                |
 | Dead code detection      | Psalm                | ErrorProne (private code) | `unused`                           | Vulture                       | Knip                    |
 | Testing                  | PHPUnit              | JUnit 5                   | go test                            | pytest                        | Vitest                  |
 | Automated migration      | Rector               | OpenRewrite               | —                                  | —                             | —                       |
@@ -263,5 +265,5 @@ PHP         — PHPArkitect + PHPStan + Psalm + PHP CodeSniffer + PHP-CS-Fixer +
 Java        — ArchUnit + ErrorProne/NullAway + Checkstyle + SpotBugs/FindSecBugs + Spotless + OpenRewrite + JUnit 5 + PIT
 Go          — go/analysis + golangci-lint + go test + gofmt + Gremlins
 Python      — ast + import-linter + Ruff + mypy + Bandit + Vulture + pytest + mutmut or Cosmic Ray
-TypeScript  — tsc + ESLint/typescript-eslint + Semgrep + Biome + Knip + Vitest + StrykerJS
+TypeScript  — tsc + ESLint/typescript-eslint + Semgrep + Prettier + Knip + Vitest + StrykerJS
 ```

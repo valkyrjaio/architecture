@@ -265,7 +265,7 @@ export interface ListenerProviderContract {
 **The argument type of a listed class is `never[]`, and not `unknown[]`.** With
 `unknown[]`, the compiler rejects a class whose constructor declares its own
 parameter types. A controller usually has such a constructor. The type `never[]`
-accepts every public constructor. The framework and `sindri` only read the class,
+accepts every public constructor of a concrete class. The framework and `sindri` only read the class,
 and never construct it from this list.
 
 All provider methods must return simple array/object literals — no conditional
@@ -339,8 +339,8 @@ static indexUsersHandler(this: void, container: ContainerContract, route: RouteC
 ```
 
 An inline function is valid only on a route or a listener that the code builds at
-run time. `sindri` cannot carry a function body into the generated file, so such a
-route never reaches the cache:
+run time. `sindri` must stop at an inline handler in a provider list, because the
+generated file holds references to handlers only:
 
 ```typescript
 // HTTP — the route is the second parameter, and withHandler returns a copy

@@ -180,8 +180,7 @@ Every port shares the same architectural identity:
 
 **Language-specific notes:**
 
-- Single root: `Error` — all three exception branches (Throwable, RuntimeException, InvalidArgumentException) extend
-  `Error`
+- Single root: `Error`. The root contract extends `Error`, and so does each of the two bases
 - `abstract class` prevents instantiation at compile time — same guarantee as other ports, different mechanism
 - No typed throws on function signatures — hierarchy is enforced structurally, not by the compiler
 - Result pattern available as additive opt-in layer (`tryMake<T>` style) — not required

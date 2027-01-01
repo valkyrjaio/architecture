@@ -8,7 +8,7 @@ TypeScript provider contracts differ from PHP/Java in several important ways:
 - `new X()` used in array literals — `NewExpression` nodes carry the class name directly
 - The methods of a provider contract are instance methods. The framework calls them on the provider instances
 - Each publisher and each handler is a static method, because the generated cache calls them on the class
-- Publisher methods have no annotation. The build tool reads the `publishers()` map from AST, and never a method body
+- Publisher methods have no annotation. The build tool reads from AST the map that `publishers()` returns, and never the body of a publisher
 - The build tool resolves each import with NodeNext module resolution, and does not read `tsconfig.json`
 - All methods return simple array/object literals — no conditional logic
 
@@ -67,7 +67,7 @@ TypeScript has full generic type support for all return types:
 
 The argument type of a listed class is `never[]`, and not `unknown[]`. With `unknown[]`, the compiler rejects a class
 whose constructor declares its own parameter types, and a controller usually has such a constructor. The type `never[]`
-accepts every public constructor.
+accepts every public constructor of a concrete class.
 
 `getRoutes()` and `getListeners()` are fully typed as `RouteContract[]` and `ListenerContract[]` — the TypeScript
 compiler validates that all returned objects implement the correct contract at compile time.
@@ -190,7 +190,7 @@ import type {ContainerContract} from '@valkyrjaio/valkyrja/Container/Manager/Con
  * as a call on the class. The generated file has no provider instance.
  *
  * No annotation is needed on publisher methods, because the map names them.
- * The build tool never reads a method body.
+ * The build tool never reads the body of a publisher.
  *
  * Note: TypeScript has no ::class equivalent — string constants are used
  * for all binding keys. See ContainerServiceId files per component.
@@ -471,8 +471,8 @@ A route carries these fields in addition to the handler:
 One `new Route(...)` or `new DynamicRoute(...)` expression holds all of these fields together. Decomposing this into a
 key/function-body map would lose all metadata the router needs to build its dispatcher index and compile route regexes.
 
-The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These cannot be expressed as a flat key/body map without losing the data the event dispatcher
-requires.
+The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These
+cannot be expressed as a flat key/body map without losing the data the event dispatcher requires.
 
 Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.

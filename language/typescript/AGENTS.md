@@ -206,13 +206,11 @@ so a failed run still reports a signed statement.
   cache data classes. Dev-only; the framework has zero AST/build deps.
 - **Discriminate contracts with reusable type guards, not inline `in` checks.**
   TS has no `instanceof` for interface contracts, so runtime discrimination
-  (request vs response vs route, etc.) is structural. Put the check in one place
-  — a `Contract.instanceOf(value)` (or `isX(value): value is X`) guard
-  co-located with the contract — and reuse it, instead of scattering ad-hoc
-  `'prop' in x` checks across dispatchers. One canonical guard per contract
-  keeps the discriminating property in a single spot, so a shape change updates
-  one guard rather than N call sites, and a wrong property can't silently
-  misclassify at one site.
+  (request vs response vs route, etc.) is structural. Put the check in one guard
+  beside the contract: `Contract.instanceOf(value)`, or `isX(value): value is X`.
+  Reuse the guard, and do not scatter `'prop' in x` checks across the dispatchers.
+  One guard for each contract keeps the property in one place. A change of shape then
+  updates one guard, and no call site can test a wrong property.
 
   Warning: the compiler accepts `in` with a property that neither contract has. A
   request has no `getPath`, so a check for `getPath` puts every request on the
@@ -238,8 +236,9 @@ so a failed run still reports a signed statement.
   Python implications: [`DECORATORS.md`](DECORATORS.md).
 
 - **A route decorator takes one options object.** Each key is the name of the
-  route's own field. An absent optional key means that the route has no value for
-  that field. A decorator that declares one field takes that value alone:
+  route's own field. An absent optional key leaves the field to its convenience
+  decorator, or to the default of the route. For example, a route with no request method
+  answers HEAD and GET. A decorator that declares one field takes that value alone:
 
   ```ts
   @Route({ path: '/version', name: 'version', requestMethods: [RequestMethod.GET] })
@@ -248,13 +247,12 @@ so a failed run still reports a signed statement.
 
 - **Dynamic route regexes are stored as native anchored patterns.** Set
   `Regex.START` / `Regex.END` to `^` / `$`, with no PCRE delimiters. `Matcher`
-  compiles the stored regex with `new RegExp(regex)`, and a `RegExp` built from
-  a string takes no delimiters — it would match the leading and trailing `/` as
-  literal characters, so a delimiter-framed regex never matches. One test guard
-  covers this: `sindri` computes a dynamic route's regex inside
-  `AstHttpDataFileGenerator` by calling the framework `Processor`, so the
-  generator's golden snapshot already sits on the production path and pins the
-  framework's exact output. Do not add a second, end-to-end guard to match a port
+  compiles the stored regex with `new RegExp(regex)`. A `RegExp` from a string takes no
+  delimiters. The expression reads a leading or trailing `/` as a literal character, so
+  a regex with delimiters never matches. One test guard covers this. `sindri` computes
+  the regex of a dynamic route inside `AstHttpDataFileGenerator`, with the framework
+  `Processor`. The golden snapshot of the generator therefore sits on the production
+  path, and it pins the exact output of the framework. Do not add a second, end-to-end guard to match a port
   that computes the regex in a layer above its generator. Such a port needs the
   second guard, because its snapshot never sees the computation.
 

@@ -200,19 +200,20 @@ they keep the plain `::class` / `.class` form.
 
 ### The decorators
 
-| Protocol | Decorator                                            | Declares                                                  |
-| -------- | ---------------------------------------------------- | --------------------------------------------------------- |
-| Http     | `@Route`, `@DynamicRoute`                            | a route, on a controller action                           |
-| Http     | `@Path`, `@Name`                                     | a part of the path or of the name, on a class or a method |
-| Http     | `@RequestMethod`, and one per method, such as `@Get` | the request methods                                       |
-| Http     | `@RequestStruct`, `@ResponseStruct`                  | the struct of the request or of the response              |
-| Cli      | `@Route`                                             | a command, on a command method                            |
-| Cli      | `@Name`                                              | a part of the name, on a class or a method                |
-| Cli      | `@ArgumentParameter`, `@OptionParameter`             | one argument or one option                                |
-| Both     | `@Handler`                                           | the handler                                               |
-| Both     | `@Middleware`                                        | one middleware class                                      |
+| Protocol  | Decorator                                            | Declares                                                  |
+| --------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| Http      | `@Route`, `@DynamicRoute`                            | a route, on a controller action                           |
+| Http      | `@Path`, `@Name`                                     | a part of the path or of the name, on a class or a method |
+| Http      | `@RequestMethod`, and one per method, such as `@Get` | the request methods                                       |
+| Http      | `@RequestStruct`, `@ResponseStruct`                  | the struct of the request or of the response              |
+| Cli       | `@Route`                                             | a command, on a command method                            |
+| Cli       | `@Name`                                              | a part of the name, on a class or a method                |
+| Cli       | `@ArgumentParameter`, `@OptionParameter`             | one argument or one option                                |
+| Event     | `@Listener`                                          | a listener, on a listener method                          |
+| All       | `@Handler`                                           | the handler                                               |
+| Http, Cli | `@Middleware`                                        | one middleware class                                      |
 
-These decorators declare routes. A container binding has no decorator, because the
+These decorators declare routes and listeners. A container binding has no decorator, because the
 `publishers()` map is the only source for the bindings of a service provider. A
 `@Service` decorator for the container would be a design of its own, and rule 1
 would apply to it too.
