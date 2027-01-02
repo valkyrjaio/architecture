@@ -446,8 +446,8 @@ default throwable handler, records the start time, sets the base path and sets
 the default timezone. A process runs `start` once.
 
 **`app` takes a protocol's config and returns that protocol's booted
-application.** It builds a new container and constructs the application. It
-then binds the config, runs the callbacks and loads the container data. `app`
+application.** It builds the provider collection and a new container, and constructs the
+application. It then binds the config, runs the callbacks and loads the container data into the collection. `app`
 changes nothing outside the container it builds. So a caller that already runs
 in a booted process calls a protocol entry's `app`, and keeps its own throwable
 handler, base path, start time and timezone.

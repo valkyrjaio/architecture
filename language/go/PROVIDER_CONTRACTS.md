@@ -24,7 +24,7 @@ providers only from the component providers that implement the `ComponentProvide
 for _, componentProvider := range componentProviders {
 	for _, serviceProvider := range componentProvider.GetContainerProviders(app) {
 		// Register defers each publisher to the first resolution of its key.
-		if err := container.Register(serviceProvider); err != nil {
+		if err := providers.Register(serviceProvider); err != nil {
 			return err
 		}
 	}

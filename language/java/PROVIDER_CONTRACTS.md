@@ -25,7 +25,7 @@ component providers that implement `io.valkyrja.http.application.provider.contra
 // framework bootstrap — direct method calls, no cache needed
 for (ComponentProviderContract component : componentProviders) {
     for (ServiceProviderContract provider : component.getContainerProviders(app)) {
-        container.register(provider); // records the publishers, and runs none of them ✅
+        providers.register(provider); // records the publishers, and runs none of them ✅
     }
     if (!(component instanceof io.valkyrja.http.application.provider.contract.ComponentProviderContract httpComponent)) {
         continue; // the component serves no HTTP routes

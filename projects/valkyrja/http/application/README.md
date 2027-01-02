@@ -228,12 +228,11 @@ class CustomApp extends WorkerApp {
 
     static run(config) {
         app = self.bootstrap(config)
-        data = app.getContainer().getData()
 
         // The runtime's own loop.
         while (runtime.hasRequest()) {
             try {
-                self.serve(app, data)
+                self.serve(app)
             } catch (throwable) {
                 // The answer comes first, so a log that fails does not take it away.
                 try {
@@ -245,7 +244,7 @@ class CustomApp extends WorkerApp {
         }
     }
 
-    static serve(app, data) {
+    static serve(app) {
         try {
             request = self.getRequest()
         } catch (HttpInvalidArgumentException) {
@@ -254,7 +253,7 @@ class CustomApp extends WorkerApp {
             return
         }
 
-        self.handle(app, data, request, new RuntimeResponseSender(runtime.getResponse()))
+        self.handle(app, request, new RuntimeResponseSender(runtime.getResponse()))
     }
 
     // Answers 400 with an empty body.

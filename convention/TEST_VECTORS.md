@@ -246,15 +246,14 @@ A nested step with no `"on"` runs on the object that the outer call gives it.
 Two calls are not operations of the contract. The test of each port implements
 `createChild`, and the harness implements `same`:
 
-- **`createChild` with `[name, {"snapshot": bool}]` creates a child of the
-  object that `"on"` names.** The child reads through its parent in both cases.
-  With `true`, the child also receives a copy of the data of the parent. With
-  `false`, the child receives no copy.
+- **`createChild` with `[name]` creates a child of the object that `"on"`
+  names.** The child reads through its parent, and shares its provider
+  collection.
 - **`same` with `[i, j]` gives `true` when steps `i` and `j` returned the same
   object.** Steps count from 0.
 
 ```json
-{ "on": "parent", "call": "createChild", "args": ["child", { "snapshot": true }] }
+{ "on": "parent", "call": "createChild", "args": ["child"] }
 ```
 
 The container vectors describe a factory or an object as neutral data. An id is

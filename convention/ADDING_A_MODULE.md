@@ -170,7 +170,7 @@ Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's 
   the boot stays in the shared class. The single-shot entry and the worker base both extend it.
 - A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
-  `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so
+  `dispatch(app, inbound, …)` per unit of work, creating an isolated child container each time so
   state never bleeds between units. `dispatch` (`handle` in Http and Queue) binds the adapter's
   delivery object in the child container, then calls the kernel's `run`.
 - If (and only if) the protocol can run on a zero-dependency in-core server, add one (HTTP's

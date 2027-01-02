@@ -143,7 +143,8 @@ construction has already happened asks `isSingletonInstance`.
 ## Providers
 
 A provider is how a component registers what it offers. Application code does not
-call `bind` directly; a provider declares the bindings and the container runs it.
+call `bind` directly; a provider declares the bindings, and the container asks for one when somebody
+needs the service.
 
 A service provider declares `publishers`, returning a map of **service id to a
 named method reference**, and one static publisher method per entry.
@@ -184,7 +185,7 @@ until something resolves one of those ids.
 | ------------ | ----------------------------------------------------------------------------- |
 | `register`   | records a provider's publishers                                               |
 | `has`        | answers whether an id has a publisher                                         |
-| `isDeferred` | answers whether an id has a publisher, and the container holds nothing for it |
+| `isDeferred` | answers whether an id has a publisher, and the container does not hold the id |
 | `publish`    | runs an id's publisher for the container, unless the container holds the id   |
 
 ```text
@@ -202,7 +203,7 @@ logger = container.getSingleton(LoggerContract)
 providers.isDeferred(container, LoggerContract)  // false
 ```
 
-The publisher gets the container that you pass, so a child container gets its own services. Register
+The publisher gets the container that you pass, so a service that the parent does not hold is registered in the child. Register
 each provider at boot, because every container of the process shares the collection.
 
 An application pays for the components it uses rather than for every component it
@@ -272,7 +273,8 @@ it happened rather than as a null further on.
 
 ## Service registration
 
-The entry that creates a container, or a child container, binds it to itself. So
+The entry creates the provider collection, creates the container with it, and
+binds both. An entry that creates a child container binds it to itself. So
 application code resolves the container the same way it resolves anything else.
 
 | Binding                      | Is                               |

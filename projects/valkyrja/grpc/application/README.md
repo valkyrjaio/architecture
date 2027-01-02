@@ -180,11 +180,10 @@ class CustomApp extends WorkerApp {
 
     static run(config) {
         app = self.bootstrap(config)
-        data = app.getContainer().getData()
 
         // The runtime's own loop.
         while (runtime.hasCall()) {
-            self.dispatch(app, data, runtime.getCall(), runtime.getOutboundStream())
+            self.dispatch(app, runtime.getCall(), runtime.getOutboundStream())
         }
     }
 }

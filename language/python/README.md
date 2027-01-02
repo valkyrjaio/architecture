@@ -469,24 +469,36 @@ class UserServiceProvider(ServiceProviderContract):
         )
 ```
 
-**Container** — wraps the method reference in a lambda when it registers a provider. A lambda is enough here, because the
+**Provider collection** — wraps the method reference in a lambda when it registers a provider. A lambda is enough here, because the
 provider module is loaded already:
 
 ```python
-class Container(ContainerContract):
+class ProviderCollection(ProviderCollectionContract):
     def register(self, provider: ServiceProviderContract) -> None:
         for key, publisher in provider.publishers().items():
             # p=publisher keeps the value of this turn of the loop
             self._callbacks[key] = lambda p=publisher: p
 
     def set_from_data(self, data: ContainerData) -> None:
-        # the cache data has the same format already — add it as it is
-        self._callbacks.update(data.callbacks)
+        # the cache data has the same format already, so it replaces the publishers as it is
+        self._callbacks = dict(data.callbacks)
+
+    def is_deferred(self, container: ContainerContract, key: str) -> bool:
+        return key in self._callbacks and not container.is_singleton(key) and not container.is_service(key)
+
+    def publish(self, container: ContainerContract, key: str) -> None:
+        if self.is_deferred(container, key):
+            # the publisher sets the service on the container, and it returns nothing
+            self._callbacks[key]()(container)
+
+
+class Container(ContainerContract):
+    def __init__(self, providers: ProviderCollectionContract) -> None:
+        self._providers = providers
 
     def get_singleton(self, key: str) -> object:
-        if key not in self._instances and key in self._callbacks:
-            # the publisher sets the service on the container, and it returns nothing
-            self._callbacks.pop(key)()(self)
+        if self._providers.is_deferred(self, key):
+            self._providers.publish(self, key)
 
         return self._instances[key]
 ```
@@ -499,7 +511,7 @@ Writes each method reference as a function that holds the import of its provider
 The name of each function holds the module path of the provider and the name of the publisher. Providers in different
 modules can declare a publisher of the same name, and a second `def` of one name replaces the first without an error.
 The function of a route handler or a listener handler takes its name the same way.
-Cache matches the container's internal format exactly:
+Cache matches the internal format of the provider collection exactly:
 
 ```python
 from app.constant.app_service_id import AppServiceId  # loads at boot

@@ -21,8 +21,8 @@ contract ProviderCollectionContract
     // Check whether a provider has a publisher for an id.
     public method has(ServiceId id) returns bool
 
-    // Check whether a provider has a publisher for an id that the container does not hold yet.
+    // Check whether a provider has a publisher for an id, and the container has no singleton and no service under it.
     public method isDeferred(ContainerContract container, ServiceId id) returns bool
 
-    // Run the publisher of an id, and give it this container. An id that the container holds already stays as it is.
+    // Run the publisher of an id, and give it this container. An id that has a singleton or a service in the container already stays as it is.
     public method publish(ContainerContract container, ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything

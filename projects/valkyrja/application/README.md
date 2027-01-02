@@ -287,14 +287,15 @@ in order itself.
 3. Sets the project's base path from `dir`.
 4. Sets the default timezone from `timezone`. An id that does not exist throws
    `ApplicationInvalidTimezoneIdException`.
-5. Constructs the container.
+5. Constructs the provider collection, and the container with it.
 6. Constructs the protocol's application.
-7. Registers the config, the container and the application on the container.
+7. Registers the config, the provider collection, the container and the application
+   on the container.
    The application goes in under the shared contract and under its protocol's
    contract.
 8. Registers the config under its protocol's config contract.
 9. Runs each callback the config names.
-10. Loads the container data.
+10. Loads the container data into the provider collection.
 
 One class in each protocol supplies step 6, step 8, and the protocol binding in
 step 7. That class is `Entry/Abstract/App` in Http, Grpc and Queue, and `Entry/App`
@@ -358,8 +359,8 @@ providers = app.getProviders()
 walkable at run time, so build and test the application that way first.
 
 With nothing generated, the boot finds no container data. It registers each
-service provider the tree collected, and then stores the result as the container
-data. The boot ends with a container that holds every binding.
+service provider the tree collected on the provider collection, and then stores the result as the container
+data. The boot ends with a collection that holds every publisher.
 
 The cache is a cold-start optimization. A process that handles one unit of work
 and then exits pays the whole boot cost every time. That process is where the
@@ -505,5 +506,5 @@ listener and no route of its own, so every other operation returns an empty
 list.
 
 The container's own service provider is what turns the collected service
-providers into bindings. It registers each one on the container and stores the
+providers into bindings. It registers each one on the provider collection and stores the
 result as the container data, which is the uncached boot's last step.

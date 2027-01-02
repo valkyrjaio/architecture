@@ -72,7 +72,7 @@ constructor. Each operation of the collection that needs a container takes it as
 a publisher registers its service in the container that asked for it, which can be a child.
 
 **The collection records nothing about one container.** A parent and every child share it. So an id counts
-as published when the container holds something under it, and not because its publisher ran.
+as published when the container has a singleton or a service under it, and not because its publisher ran.
 
 ### Order
 
@@ -163,10 +163,12 @@ instead bind a factory, when the service has to stay fresh per resolution.
 
 ### Know when a callback runs
 
-**Registration is deferred by default.** The container stores the map and runs the
+**Registration is deferred by default.** The provider collection stores the map, and the container asks it to run the
 callback for an id on the **first resolution of that id**, through any resolve
-operation, and at most once. A provider whose services nobody resolves never
-runs.
+operation. A provider whose services nobody resolves never runs.
+
+**A publisher registers a singleton or a service under its own id.** The id counts as
+published only then, so a publisher that does not runs again on each resolution.
 
 So the cost of a provider an application does not use is the storage of its map,
 and nothing else.
@@ -232,23 +234,23 @@ A provider declares one map, `publishers`, from binding key to the callback that
 registers it. The build tool reads that map statically, so the map is a literal
 with no conditional logic ([`PROVIDERS.md`](../../../convention/PROVIDERS.md)).
 
-**Deferred registration is the default.** The container records which provider
-publishes which id, and it runs that provider's callback on the first resolution
-of that id. A provider whose services nobody resolves never runs.
+**Deferred registration is the default.** The provider collection records which
+provider publishes which id, and that provider's callback runs on the first
+resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:
 
-| Operation     | Answers                                                                |
-| ------------- | ---------------------------------------------------------------------- |
-| `getData`     | export the publishers                                                  |
-| `setFromData` | replace every publisher                                                |
-| `register`    | record the publishers of a provider                                    |
-| `has`         | has an id a publisher                                                  |
-| `isDeferred`  | has an id a publisher, while this container holds nothing under the id |
-| `publish`     | run the publisher of an id for this container                          |
+| Operation     | Answers                                                          |
+| ------------- | ---------------------------------------------------------------- |
+| `getData`     | export the publishers                                            |
+| `setFromData` | replace every publisher                                          |
+| `register`    | record the publishers of a provider                              |
+| `has`         | has an id a publisher                                            |
+| `isDeferred`  | has an id a publisher, while this container does not hold the id |
+| `publish`     | run the publisher of an id for this container                    |
 
-A container holds an id when it has a singleton, a service or an alias under it. A child also holds what its
-parent holds. `publish` does nothing for an id that the container holds already, and it fails for any other id that has no
+A container holds an id when it has a singleton or a service under it. An alias does not count, so the
+publisher of an aliased id still runs. A child also holds what its parent holds. `publish` does nothing for an id that the container holds already, and it fails for any other id that has no
 publisher, so a wrong id shows where it is used. A worker calls it to prepare a service in the parent before the
 first request.
 
@@ -287,12 +289,12 @@ the child registers reaches the parent.
 The target of that alias is the first id in the alias chain that the parent can
 answer, or the last id when the parent can answer none. The parent can answer an
 id when it holds a singleton binding, an instance, a service, or when the
-collection has a publisher that did not run for the parent. The child resolves
-that target itself only in these cases:
+collection has a publisher for it. The child resolves that target itself only in
+these cases:
 
 - The parent has a singleton binding for the target and has not built it.
-- The collection has a publisher for the target, and the parent holds nothing
-  under it.
+- The collection has a publisher for the target, and the parent holds no
+  singleton and no service under it.
 
 These cases keep one unit of work from building the target two times, one time
 in the parent and one time in the child. Every other target resolves in the
@@ -306,7 +308,7 @@ the alias and the target give different objects in the child.
 The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
-- a resolution of an id that nothing registered, or a publish of an id that has no publisher and is not published
+- a resolution of an id that nothing registered, or a publish of an id that has no publisher and that the container does not hold
 - a publisher that cannot be called, which `register` reports
 - arguments that `get` or `getAliased` receives for a singleton
 
