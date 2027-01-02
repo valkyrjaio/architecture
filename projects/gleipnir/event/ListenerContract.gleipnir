@@ -1,0 +1,23 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventId
+import Gleipnir.Event.ListenerHandler
+
+contract ListenerContract
+    // Get the id of the event that this listener listens for.
+    public method getEventId() returns EventId
+
+    // Get a copy with another event id.
+    public method withEventId(EventId eventId) returns a copy
+
+    // Get the name of the listener. A collection holds one listener for each name.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get the handler.
+    public method getHandler() returns ListenerHandler
+
+    // Get a copy with another handler.
+    public method withHandler(ListenerHandler handler) returns a copy

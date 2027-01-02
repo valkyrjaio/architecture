@@ -1,0 +1,9 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventThrowable
+import Gleipnir.Throwable.ValkyrjaRuntimeException
+
+// The base of each exception for a failure while the Event component runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception EventRuntimeException extends ValkyrjaRuntimeException implements EventThrowable

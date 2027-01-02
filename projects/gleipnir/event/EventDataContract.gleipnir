@@ -1,0 +1,11 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventId
+import Gleipnir.Event.ListenerFactory
+
+contract EventDataContract
+    // Get the names of the listeners of each event, in the order that the collection recorded them.
+    public method getEvents() returns map of EventId to list of string
+
+    // Get the factory of each listener, by the name of the listener.
+    public method getListeners() returns map of string to ListenerFactory

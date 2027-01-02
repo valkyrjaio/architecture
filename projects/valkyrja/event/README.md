@@ -59,6 +59,17 @@ class OrderPlaced implements ArgumentsCapableEventContract {
 }
 ```
 
+### A listener may stop an event
+
+Implement `StoppableEventContract` where a listener can end the dispatch. The dispatcher asks
+after each listener, and a stopped event runs no further listener.
+
+```text
+class OrderChecked implements StoppableEventContract {
+    isPropagationStopped() { return this.rejected }
+}
+```
+
 ### An event may collect what its listeners return
 
 Implement the collecting contract where the caller wants the listeners' results.

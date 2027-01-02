@@ -1,0 +1,9 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventId
+
+// An event that gives its own id. Only a language that cannot refer to a type while the program runs has this
+// contract, and every event implements it there.
+contract EventContract
+    // Get the id of the event.
+    public method getEventId() returns EventId

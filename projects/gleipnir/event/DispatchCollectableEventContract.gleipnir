@@ -1,0 +1,9 @@
+Gleipnir.Event
+
+// An event that collects what its listeners return.
+contract DispatchCollectableEventContract
+    // Add the result of one listener, also when the listener returned nothing.
+    public method addDispatch(anything dispatch) returns nothing
+
+    // Get the result of each listener, in the order that the listeners ran.
+    public method getDispatches() returns list of anything

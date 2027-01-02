@@ -1,0 +1,8 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventId
+import Gleipnir.Event.EventInvalidArgumentException
+
+// The container gave something else than the event of this id.
+exception EventInvalidEventException extends EventInvalidArgumentException
+    public constructor(EventId eventId)
