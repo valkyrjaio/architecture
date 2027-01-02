@@ -70,10 +70,10 @@ on:
 Keep `push` and `branches` on lines of their own. The run does not find the name in a
 one-line `push: { … }`.
 
-A job that runs only on a pull request does not run on the pick, because it ran on the
-origin pull request. A repository whose `ci.yml` runs each job only on a pull request
-tests nothing on a push, so the line changes nothing there. The run reads the line from
-the pick itself, so the destination branch must hold it:
+A job that runs only on a pull request does not run on the pick, because the test is a
+push. That job ran on the origin pull request. A repository whose `ci.yml` runs each job
+only on a pull request tests nothing on a push, so the line changes nothing there. The
+run reads the line from the pick itself, so the destination branch must hold it:
 
 - When the line is missing, the run does not wait. The pick lands without a test.
 - When the line is there, the run waits up to 5 minutes for CI to start. GitHub
@@ -173,11 +173,13 @@ started or that the time ran out.
 
 Resolve the markers or fix the checks on that branch, then merge the pull
 request. To drop the change from that destination, close the pull request and
-delete the branch. When a later run lands the pick, close the pull request that the
-earlier run left open. The result names it.
+delete the branch. When a rerun lands the pick, close the pull request that the earlier
+run left open. The result names it. A manual pick does not name a pull request that a
+merge run opened.
 
 A pick that fails for another reason, such as a git error, opens no pull request. The
-run fails, and no later run picks that commit again, so start a manual pick (§8).
+run fails, and a later merge does not pick that commit again, so rerun the workflow or
+start a manual pick (§8).
 
 Every repository enforces squash-only merges, so the squash writes a new commit
 whose author is the app. The squash copies the description into the commit
