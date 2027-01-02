@@ -491,7 +491,8 @@ target. So `getHeaderLine("Host")` and `getUri()` name the same host for such a 
   holds no user information (RFC 9112, section 3.2), and the uri holds none either. A port
   in the received header is gone with the rest of it.
 - **A request with no `Host` header gets one from the target.**
-- **Any other target changes nothing.** The uri then takes its host from the `Host` header.
+- **A target that is only a path, or `*`, changes nothing.** The uri then takes its host from
+  the `Host` header.
 - **The scheme of the target does not count.** RFC 9112, section 3.3, takes it from the
   target, but a client can write `https` there over a plain connection. Valkyrja takes the
   scheme from the same source as for any other request.
