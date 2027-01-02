@@ -25,7 +25,7 @@ contract ServiceCallContract
     // Get who called.
     public method getPeer() returns PeerContract
 
-    // Get the messages of the caller. In a streaming call, each read waits for the next message. The sequence ends when the caller has sent its last message, and also when the call is cancelled, so ask the cancellation token which one it was.
+    // Get the messages of the caller. In a streaming call, each read waits for the next message. The sequence ends when the caller has sent its last message, and also when the call is canceled, so ask the cancellation token which one it was.
     public method getMessages() returns sequence of anything
 
     // Check whether the handler can send messages while it runs. In any other call, the response holds the messages.
@@ -37,5 +37,5 @@ contract ServiceCallContract
     // Send one message to the caller while the handler runs. The first message opens the stream. A second message fails while the first one is on its way.
     public method send(anything message) returns nothing throws GrpcNonStreamingSendException, GrpcConcurrentSendException, anything
 
-    // Get the same items, and stop when the call is cancelled. It ends without an error.
+    // Get the same items, and stop when the call is canceled. It ends without an error.
     public method cancellable<T>(sequence of T source) returns sequence of T

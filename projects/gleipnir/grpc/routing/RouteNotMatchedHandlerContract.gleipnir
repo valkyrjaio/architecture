@@ -10,5 +10,5 @@ contract RouteNotMatchedHandlerContract
     // Add middleware at the end. The same middleware can be there more than once.
     public method add(many ServiceId<RouteNotMatchedMiddlewareContract> middleware) returns nothing
 
-    // When the call is cancelled, call no middleware, and give the response with the status of the cancellation. It keeps its metadata. When the response is a cancellation already, call no middleware, and give it back as it is. Otherwise, call the next middleware. When none is left, give back the response.
+    // When the call is canceled, call no middleware, and give the response with the status of the cancellation. It keeps its metadata. When the response is a cancellation already, call no middleware, and give it back as it is. Otherwise, call the next middleware. When none is left, give back the response.
     public method routeNotMatched(ServiceCallContract call, ServiceResponseContract response) returns ServiceResponseContract throws anything
