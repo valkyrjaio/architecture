@@ -3,6 +3,6 @@ Gleipnir.Grpc.Routing
 import Gleipnir.Grpc.Routing.RouteFactory
 
 // The data that the build tool generates for the collection.
-contract RoutingDataContract
+contract GrpcRoutingDataContract
     // Get the factory of each route, by the full method name of the route.
     public method getRoutes() returns map of string to RouteFactory
