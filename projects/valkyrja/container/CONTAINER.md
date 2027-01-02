@@ -203,9 +203,9 @@ changes nothing else.
 | `isSingletonBinding`  | has this id a singleton factory, built or not |
 | `isSingletonInstance` | is this id a singleton that is built          |
 | `isService`           | has this id a factory, a singleton's included |
+| `getServiceFactory`   | report the factory of an id, or nothing       |
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
-| `getServiceFactory`   | report the factory of an id, or nothing       |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias.
@@ -288,9 +288,10 @@ A child resolves every id itself, in this order:
 3. An object that the parent has built. Every child shares it.
 4. A factory of the parent, or a publisher. It receives the child, and the child keeps the singleton that it builds.
 
-So a registration in the child always wins. It also decides whether the id is a singleton. `getService` builds a new object for
+So an object or a factory that the child has always wins. A factory of the child also decides whether the id is a singleton. An
+alias or a publisher of the child does not replace a singleton or a service of the parent. `getService` builds a new object for
 each call, so it takes only the factories, the one of the child first. The child reads a factory of the parent with
-`getServiceFactory`, because the parent would give the factory itself.
+`getServiceFactory`, because the parent would give the factory itself. That runs no publisher in the parent.
 
 An alias follows the same rule. The child reads the aliases of the parent, and resolves the target itself. So an alias of a singleton and the singleton itself give the same object in one unit of work.
 

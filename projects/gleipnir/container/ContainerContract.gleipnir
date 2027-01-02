@@ -46,11 +46,11 @@ contract ContainerContract
     // Check whether an id has a factory, a singleton factory included.
     public method isService(ServiceId id) returns bool
 
+    // Get the factory of an id, a singleton factory included, or nothing when it has none. It runs no publisher, so a service that waits for its publisher has no factory yet.
+    public method getServiceFactory(ServiceId<T> id) returns ServiceFactory<T> or nothing
+
     // Check whether an id is an alias.
     public method isAlias(ServiceId id) returns bool
 
     // Get the id that an alias points to, or nothing when it is no alias.
     public method getAliasedId(ServiceId alias) returns ServiceId or nothing
-
-    // Get the factory of an id, a singleton factory included, or nothing when it has none.
-    public method getServiceFactory(ServiceId<T> id) returns ServiceFactory<T> or nothing
