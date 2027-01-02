@@ -29,7 +29,8 @@ constructs its own dependency, and a class never reaches for a global.
 | Subcomponent | Holds                                                      |
 | ------------ | ---------------------------------------------------------- |
 | `Manager`    | the container itself, and the child container              |
-| `Data`       | the serialized registration set the build tool generates   |
+| `Data`       | the publishers that the build tool generates               |
+| `Collection` | the publishers of every provider                           |
 | `Provider`   | the service provider contract, and the component providers |
 | `Throwable`  | the component's throwable contract and its exceptions      |
 

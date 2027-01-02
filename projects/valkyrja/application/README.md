@@ -387,7 +387,7 @@ class Config extends HttpConfig {
 class AppHttpComponentProvider implements ComponentProviderContract {
 
     static publishData(app) {
-        app.getContainer().getSingleton(ProviderCollectionContract).setFromData(new AppContainerData())
+        app.getContainer().setSingleton(ContainerData, new AppContainerData())
     }
 
     // ...the component provider operations
