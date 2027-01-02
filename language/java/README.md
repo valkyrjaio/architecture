@@ -562,10 +562,10 @@ which extends `entry.abstract_.App`.
 
 **The entry for one request must be `io.valkyrja.http.application.entry.cgi.CgiApp`.** Java needs it beside `App`, because
 `App` is a worker and every port supports CGI too ([`PORTS.md`](../../convention/PORTS.md)). A web server starts the process for
-each request. `CgiApp` boots, serves that request, and returns. It is not a worker entry, so it extends
-`entry.abstract_.App` and not `WorkerApp`.
+each request. `CgiApp` boots, serves that request, and returns. It has no server of its own, and it is
+not a worker entry, so it extends `entry.abstract_.App` and not `WorkerApp`.
 
-**In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the
+**In a starter app and in the template, each other entry must sit beside `App`**, in the package of the
 protocol. The default HTTP entry is `app.http.App`, the entry for Jetty is `app.http.JettyApp`, and the entry for one request
 is `app.http.CgiApp`.
 [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
