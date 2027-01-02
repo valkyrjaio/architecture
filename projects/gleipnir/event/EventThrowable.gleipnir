@@ -1,0 +1,6 @@
+Gleipnir.Event
+
+import Gleipnir.Throwable.ThrowableContract
+
+// The contract of every exception of the Event component. A caller tests for it to find them all.
+contract EventThrowable extends ThrowableContract

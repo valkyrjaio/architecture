@@ -1,0 +1,6 @@
+Gleipnir.Event
+
+// An event that takes the arguments of a dispatch by id.
+contract ArgumentsCapableEventContract
+    // Set the arguments that the caller passed to the dispatch. The dispatcher calls this before it runs a listener.
+    public method setArguments(values arguments) returns itself

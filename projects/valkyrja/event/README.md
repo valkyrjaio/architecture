@@ -59,6 +59,17 @@ class OrderPlaced implements ArgumentsCapableEventContract {
 }
 ```
 
+### A listener may stop an event
+
+Implement `StoppableEventContract` where a listener can end the dispatch. The dispatcher asks
+after each listener, and a stopped event runs no further listener.
+
+```text
+class OrderChecked implements StoppableEventContract {
+    isPropagationStopped() { return this.rejected }
+}
+```
+
 ### An event may collect what its listeners return
 
 Implement the collecting contract where the caller wants the listeners' results.
@@ -84,7 +95,7 @@ event = dispatcher.dispatch(new PriceRequested(basket))
 cheapest = min(event.getDispatches())
 ```
 
-An event that implements neither contract is a plain event, and dispatching it
+An event that implements none of these contracts is a plain event, and dispatching it
 returns it unchanged.
 
 ## Dispatching
@@ -110,17 +121,15 @@ dispatcher.dispatchById(OrderPlaced, { order: order })
 Register an event that takes arguments with `bind`. The container fails when it gets arguments
 for a singleton.
 
-### Use the conditional form where building the event costs something
+### Use the conditional form to skip the listeners
 
-`dispatch` builds the event before it knows whether anything listens.
-`dispatchIfHasListeners` checks first, so an event whose construction reads a
-database is not built for nothing.
+`dispatchIfHasListeners` and `dispatchByIdIfHasListeners` run nothing where no listener is registered. They do not save
+the event: you build it before you call the first one, and the container builds it in the second one before the dispatcher
+looks for listeners.
 
 ```text
-// The event is built either way.
-dispatcher.dispatch(new ReportReady(expensiveSummary()))
+dispatcher.dispatchIfHasListeners(new ReportReady(report))
 
-// Checked first.
 dispatcher.dispatchByIdIfHasListeners(ReportReady, { id: report.id })
 ```
 
@@ -198,11 +207,11 @@ forms reach the same listeners.
 
 ### Asking what is registered
 
-| Method                   | Returns                                |
-| ------------------------ | -------------------------------------- |
-| `getListeners`           | every listener                         |
-| `getEvents`              | every event anything is registered for |
-| `getEventsWithListeners` | every event, with its listeners        |
+| Method                   | Returns                         |
+| ------------------------ | ------------------------------- |
+| `getListeners`           | every listener                  |
+| `getEvents`              | every event that has listeners  |
+| `getEventsWithListeners` | every event, with its listeners |
 
 ## Exporting and importing
 

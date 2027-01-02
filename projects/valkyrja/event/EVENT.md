@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/event`](../../gleipnir/event/EventDispatcherContract.gleipnir) define the shape of each contract that every port has.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -53,9 +54,12 @@ Every class a port builds, where it sits, and what it does.
 | `Collection/ListenerCollection`                              | the listeners, by event                                                                           |
 | `Collector/Contract/ListenerCollectorContract`               | the surface for finding the listeners that an attribute declares, in a port that reads attributes |
 | `Collector/<Marker>ListenerCollector`                        | the collector, in a port that reads attributes                                                    |
+| `Contract/EventContract`                                     | the event that gives its own id, in a port that erases its types                                  |
 | `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments                                                          |
 | `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return                                                 |
+| `Contract/StoppableEventContract`                            | the event that a listener can stop                                                                |
 | `Data/Contract/ListenerContract`                             | one listener's declaration                                                                        |
+| `Data/Contract/EventDataContract`                            | the contract of the generated listeners                                                           |
 | `Data/Listener`                                              | a listener's declaration                                                                          |
 | `Data/EventData`                                             | the generated listeners a cached run loads                                                        |
 | `Marker/Listener`                                            | the listener attribute, in a port that reads attributes                                           |
@@ -81,8 +85,8 @@ reads them back.
 
 **An event opts into a behavior through a contract, and each of these contracts is
 optional.** An event implements `ArgumentsCapableEventContract` where it carries
-arguments its listeners take, and `DispatchCollectableEventContract` where the caller
-wants what the listeners returned. An event that implements neither is a plain event.
+arguments its listeners take, `DispatchCollectableEventContract` where the caller
+wants what the listeners returned, and `StoppableEventContract` where a listener can stop it. An event that implements none of these contracts is a plain event.
 
 ### Order
 
@@ -90,7 +94,7 @@ wants what the listeners returned. An event that implements neither is a plain e
 | --------------------------- | ------------------------------------------------------- |
 | the dispatcher's operations | dispatch, then the forms that narrow what is dispatched |
 | the collection's operations | add, then ask, then remove                              |
-| the event contracts         | arguments, then collectable                             |
+| the event contracts         | arguments, then collectable, then stoppable             |
 | the throwables              | the contract, the bases, then the concrete ones by name |
 
 ---
@@ -180,9 +184,9 @@ for a pipeline where each listener contributes one part of a result.
 
 ### Stop the remaining listeners
 
-An event that may be stopped implements the stoppable contract. The dispatcher
-checks after **every** listener, so a stopped event runs no further listener. A
-port whose language has a standard interface for this uses the standard one.
+An event that may be stopped implements `StoppableEventContract`. The dispatcher
+checks after **every** listener, so a stopped event runs no further listener. A dispatcher
+whose language has a standard interface for this accepts that interface too.
 
 ### Register the listeners
 
@@ -266,8 +270,7 @@ and an event that implements none still dispatches.
 | dispatch collectable | the event records what each listener returned               |
 
 **Stop means stop.** The dispatcher checks after every listener, so a stopped
-event runs no further listener. A port that holds a language-standard interface
-for this uses the standard one rather than declaring its own.
+event runs no further listener.
 
 ---
 
@@ -293,6 +296,6 @@ Every port must support the literal list. No port has to read attributes
 | the event id's type              | a type reference where the language has one, else a string |
 | a `Collector` subcomponent       | only a port that reads attributes needs one                |
 | an `Attribute` subcomponent      | reading attributes is optional                             |
-| a standard stoppable interface   | a port uses its language's standard where one exists       |
+| a standard stoppable interface   | a dispatcher accepts its language's standard one too       |
 
 Nothing else varies. The dispatcher surface is the same in every port.

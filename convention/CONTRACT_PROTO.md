@@ -107,6 +107,8 @@ contract ContainerContract
 - **Each method has a description.** It says what the method does for the caller, and never how an implementation does it.
 - **A comment above a type is for the reader of the proto.** No language copies it, because a type carries no doc comment
   ([`COMMENTS.md`](COMMENTS.md)).
+- **A method or a contract that only some languages can have says so in its description,** such as a method that lists classes to
+  read for attributes. No other method can be left out.
 - **A method without `throws` never fails on purpose.**
 - **A method lists a throwable when any implementation can reasonably raise it,** and not only the implementation that
   Valkyrja ships.
@@ -177,7 +179,7 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 | `optional X name is value`                | the caller can leave the argument out, and it then has this value, such as `optional string or nothing name is nothing` |
 | `many X name`                             | the last argument, which the caller can repeat                                                                          |
 | `values`                                  | the arguments that a caller passes to a factory                                                                         |
-| `<T>`                                     | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X`                                |
+| `<T>`, `T`                                | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X`                                |
 
 ### How a language spells it
 

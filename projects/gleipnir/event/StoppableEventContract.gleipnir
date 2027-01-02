@@ -1,0 +1,6 @@
+Gleipnir.Event
+
+// An event that a listener can stop.
+contract StoppableEventContract
+    // Check whether the event is stopped. The dispatcher asks after each listener, and a stopped event runs no further listener.
+    public method isPropagationStopped() returns bool

@@ -1,0 +1,60 @@
+Gleipnir.Event
+
+import Gleipnir.Event.EventDataContract
+import Gleipnir.Event.EventId
+import Gleipnir.Event.ListenerContract
+
+contract ListenerCollectionContract
+    // Get a data object that represents the collection.
+    public method getData() returns EventDataContract
+
+    // Replace every listener with the listeners of a data object.
+    public method setFromData(EventDataContract data) returns nothing
+
+    // Check whether the collection has a listener with the name of this one.
+    public method hasListener(ListenerContract listener) returns bool
+
+    // Check whether the collection has a listener with this name.
+    public method hasListenerById(string listenerId) returns bool
+
+    // Add a listener to its event. A listener of the same event with the same name is replaced, and keeps its place. Two events must not have listeners with the same name.
+    public method addListener(ListenerContract listener) returns nothing
+
+    // Remove the listener with the name of this one.
+    public method removeListener(ListenerContract listener) returns nothing
+
+    // Remove the listener with this name. An unknown name changes nothing.
+    public method removeListenerById(string listenerId) returns nothing
+
+    // Check whether an event has listeners.
+    public method hasListenersForEvent(object event) returns bool
+
+    // Check whether the event with this id has listeners.
+    public method hasListenersForEventById(EventId eventId) returns bool
+
+    // Get the listeners of an event, in order.
+    public method getListenersForEvent(object event) returns list of ListenerContract
+
+    // Get the listeners of the event with this id, in order.
+    public method getListenersForEventById(EventId eventId) returns list of ListenerContract
+
+    // Replace every listener of an event. Each listener is recorded under this event, whatever event id it holds.
+    public method setListenersForEvent(object event, many ListenerContract listeners) returns nothing
+
+    // Replace every listener of the event with this id. Each listener is recorded under this event, whatever event id it holds.
+    public method setListenersForEventById(EventId eventId, many ListenerContract listeners) returns nothing
+
+    // Remove every listener of an event.
+    public method removeListenersForEvent(object event) returns nothing
+
+    // Remove every listener of the event with this id. An unknown id changes nothing.
+    public method removeListenersForEventById(EventId eventId) returns nothing
+
+    // Get every listener.
+    public method getListeners() returns list of ListenerContract
+
+    // Get the id of each event that has listeners.
+    public method getEvents() returns list of EventId
+
+    // Get each event that has listeners, with its listeners in order. The events themselves are in no order.
+    public method getEventsWithListeners() returns map of EventId to list of ListenerContract

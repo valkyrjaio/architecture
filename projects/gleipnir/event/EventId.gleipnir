@@ -1,0 +1,5 @@
+Gleipnir.Event
+
+// The unique identifier of an event, which is usually its type. T is the type of the event.
+// A language that can refer to a type uses that reference. Every other language uses a string.
+type EventId<T> is string

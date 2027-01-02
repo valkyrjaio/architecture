@@ -1,0 +1,10 @@
+Gleipnir.Event
+
+import Gleipnir.Event.ListenerContract
+
+contract ListenerProviderContract
+    // Get the classes whose attributes declare listeners. Only a language that reads attributes has this method.
+    public method getListenerClasses() returns list of string
+
+    // Get the listeners that this provider declares.
+    public method getListeners() returns list of ListenerContract

@@ -1,0 +1,6 @@
+Gleipnir.Event
+
+import Gleipnir.Container.ContainerContract
+
+// Do the work of a listener. The arguments hold the event under the key `event`.
+function ListenerHandler(ContainerContract container, map of string to anything arguments) returns anything throws anything
