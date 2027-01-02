@@ -526,6 +526,9 @@ header of a response, and to the `Cookie` header that the HTTP client builds fro
 cookie parameters. The client does not change a `Cookie` header that the request already
 holds.
 
+**The parser of the `Cookie` header decodes each percent escape in a value**, so `%20`
+becomes a space and `%2B` becomes a plus sign.
+
 ---
 
 ## The stream
