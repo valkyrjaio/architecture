@@ -12,19 +12,19 @@ The `Application` subcomponent boots an HTTP application. It builds on the
 Application component, which holds what every protocol's application shares
 ([Application](../../application/README.md)).
 
-| Class                                         | Is                                                        |
-| --------------------------------------------- | --------------------------------------------------------- |
-| `Kernel/Contract/ApplicationContract`         | the HTTP application contract                             |
-| `Kernel/<Framework>`                          | the HTTP application                                      |
-| `Kernel/ChildApplication`                     | the HTTP application scoped to one request                |
-| `Provider/Contract/ComponentProviderContract` | the contract of a component provider with HTTP routes     |
-| `Provider/HttpApplicationComponentProvider`   | the components an HTTP application needs                  |
-| `Data/Contract/HttpConfigContract`            | the HTTP application config                               |
-| `Data/HttpConfig`                             | the default implementation of the HTTP application config |
-| `Entry/App`                                   | the default entry point                                   |
-| `Entry/Abstract/App`                          | the boot steps every HTTP entry shares                    |
-| `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                      |
-| `Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                 |
+| Class                                         | Is                                                                     |
+| --------------------------------------------- | ---------------------------------------------------------------------- |
+| `Kernel/Contract/ApplicationContract`         | the HTTP application contract                                          |
+| `Kernel/<Framework>`                          | the HTTP application                                                   |
+| `Kernel/ChildApplication`                     | the HTTP application scoped to one request                             |
+| `Provider/Contract/ComponentProviderContract` | the contract of a component provider with HTTP routes                  |
+| `Provider/HttpApplicationComponentProvider`   | the components an HTTP application needs                               |
+| `Data/Contract/HttpConfigContract`            | the HTTP application config                                            |
+| `Data/HttpConfig`                             | the default implementation of the HTTP application config              |
+| `Entry/App`                                   | the default entry point                                                |
+| `Entry/Abstract/App`                          | the boot steps every HTTP entry shares                                 |
+| `Entry/Abstract/WorkerApp`                    | the base a persistent runtime shares                                   |
+| `Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server, or an entry for one request |
 
 Each class here has the name of the role it fills. Where it has the same name as
 the shared class it extends, the port qualifies the shared class.
@@ -160,7 +160,7 @@ App.run(new Config())
 | `Entry/App`                    | HTTP on the language's own server               |
 | `Entry/Abstract/App`           | nothing; it is what every HTTP entry shares     |
 | `Entry/Abstract/WorkerApp`     | nothing; it is what a persistent runtime shares |
-| `Entry/<Runtime>/<Runtime>App` | HTTP on that runtime's server                   |
+| `Entry/<Runtime>/<Runtime>App` | HTTP on that runtime                            |
 
 Each runtime that needs its own server gets a directory, and its entry takes the
 runtime's name: `OpenSwoole/OpenSwooleApp`. A port names the runtimes its own

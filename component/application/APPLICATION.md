@@ -334,7 +334,7 @@ provider and its application config.
 | `<P>/Application/Entry/App`                                   | the protocol's default entry point                                                  |
 | `<P>/Application/Entry/Abstract/App`                          | the boot steps the protocol's entries share, for a protocol with a worker base      |
 | `<P>/Application/Entry/Abstract/WorkerApp`                    | the worker base for a persistent runtime                                            |
-| `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server                                           |
+| `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server, or an entry for one request              |
 
 **A class takes the name of the role it fills, and the protocol segment carries
 the protocol.** A component provider and a config keep the protocol prefix. The
@@ -381,8 +381,8 @@ contract.
 **One class in each protocol holds these steps.** Http, Grpc and Queue each
 have a worker base beside the default entry. Their `Entry/Abstract/App` extends
 the shared `Entry/Abstract/App` and holds the steps, and each default entry and the
-worker base extend it. A runtime entry extends a worker base, so it inherits
-the protocol's application with no code of its own.
+worker base extend it. The entry of a persistent runtime extends a worker base, so it
+inherits the protocol's application with no code of its own.
 
 Cli has one entry and no worker base, because a Cli process runs one command and
 exits. So it has no `Entry/Abstract/App` of its own.
@@ -422,9 +422,10 @@ the controllers, the routing data and the providers. Only the server that drives
 them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
-**A port whose default entry is a persistent worker also has an entry for one
-request.** That entry gets a directory and a `<Runtime>App` name too, and it extends
-`Entry/Abstract/App`, and not the worker base. The README of the language names it.
+**Where the default entry of a port is a persistent worker, the port can have an
+entry for one request too.** In the framework, that entry also gets a directory with a
+`<Runtime>App` inside it. It extends the protocol's `Entry/Abstract/App`, and not the
+worker base. The README of the language names the entry.
 
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
 several entries named `App` inside one protocol, and a reader cannot tell them
