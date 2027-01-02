@@ -111,9 +111,8 @@ the container with the value as an argument.
 type = container.getService(cast.type, { value: raw })
 ```
 
-Resolve with the operation that builds for this call, never the any-kind one: the
-any-kind operation tries the singleton path first and passes it no argument, so
-the value is discarded. [Container](../container/README.md) covers the resolve
+Resolve with the operation that builds for this call, never the any-kind one: `get`
+fails where a singleton holds the id, because a singleton takes no arguments. [Container](../container/README.md) covers the resolve
 operations.
 
 **A data object never holds the container.** A route parameter declares the cast;

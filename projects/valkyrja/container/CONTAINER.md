@@ -147,7 +147,8 @@ The `is*` and `has` operations let an application branch on what is registered.
 `has` answers whether an id resolves at all. `isSingletonInstance` answers
 whether a singleton is built **without building it**, which is how code reads
 live state without forcing construction. `getAliasedId` reports what an alias
-names without resolving it.
+names without resolving it. A singleton is a service that persists, so `isService` is true for
+it too.
 
 ### Declare a provider rather than registering directly
 
@@ -189,10 +190,9 @@ keeps every other entry. An alias therefore stays when the import has a factory 
 same id.
 
 A singleton and a service both have their factory in the same part. An imported factory
-therefore replaces the factory of a singleton, and the id stays a singleton. A singleton is a
-service that persists, so `isService` is true for it too. The singleton bindings are a map of each
-id to itself, because to find a key in a map is faster than to search a list. An imported
-singleton binding makes a held service of the same id a singleton.
+therefore replaces the factory of a singleton, and the id stays a singleton. An imported
+singleton binding makes a held service of the same id a singleton. The singleton bindings are a map
+of each id to itself, because to find a key in a map is faster than to search a list.
 
 The data holds no built object, and it does not tell which publishers ran. An object that
 is built therefore stays, and `get` and `getSingleton` go on returning it. An imported
