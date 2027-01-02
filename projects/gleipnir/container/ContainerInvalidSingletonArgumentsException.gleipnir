@@ -3,6 +3,6 @@ Gleipnir.Container
 import Gleipnir.Container.ContainerInvalidArgumentException
 import Gleipnir.Container.ServiceId
 
-// The caller passed arguments for a singleton, which takes none.
+// The caller passed arguments for a singleton, which takes none. The id is the one that holds the singleton, and not its alias.
 exception ContainerInvalidSingletonArgumentsException extends ContainerInvalidArgumentException
     public constructor(ServiceId id)
