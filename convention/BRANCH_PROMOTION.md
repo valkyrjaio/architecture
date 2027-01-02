@@ -67,8 +67,9 @@ on:
     branches: ["master", "*.x", "cherry-pick-test/**"]
 ```
 
-A repository with no CI job for a push has nothing to test, and it does not need
-the line. The run reads the line from the pick itself:
+A repository whose `ci.yml` runs each job only on a pull request tests nothing on a
+push, so the line changes nothing there. The run reads the line from the pick itself,
+so the destination branch must hold it:
 
 - When the line is missing, the run does not wait. The pick lands without a test.
 - When the line is there, the run waits up to 5 minutes for CI to start. GitHub
