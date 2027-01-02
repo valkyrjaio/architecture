@@ -1,6 +1,7 @@
 Gleipnir.Container
 
 import Gleipnir.Container.ContainerInvalidPublishCallbackException
+import Gleipnir.Container.ContainerInvalidReferenceException
 import Gleipnir.Container.ServiceId
 import Gleipnir.Container.ServiceProviderContract
 
@@ -15,4 +16,4 @@ contract ProvidersAwareContract
     public method isPublished(ServiceId id) returns bool
 
     // Run the publisher of an id.
-    public method publish(ServiceId id) returns nothing throws anything
+    public method publish(ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything
