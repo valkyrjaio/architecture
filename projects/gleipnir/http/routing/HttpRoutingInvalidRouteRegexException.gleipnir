@@ -1,0 +1,7 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingInvalidArgumentException
+
+// No route has the pattern.
+exception HttpRoutingInvalidRouteRegexException extends HttpRoutingInvalidArgumentException
+    public constructor(string message)

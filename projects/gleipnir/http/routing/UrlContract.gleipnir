@@ -1,0 +1,7 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingInvalidRouteNameException
+
+contract UrlContract
+    // Get the path of a route, with a value for each of its parameters.
+    public method getUrl(string name, map of string to string data) returns string throws HttpRoutingInvalidRouteNameException

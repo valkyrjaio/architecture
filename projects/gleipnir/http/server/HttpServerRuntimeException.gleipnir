@@ -1,0 +1,9 @@
+Gleipnir.Http.Server
+
+import Gleipnir.Http.HttpRuntimeException
+import Gleipnir.Http.Server.HttpServerThrowable
+
+// The base of each exception for a failure while the Http server runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception HttpServerRuntimeException extends HttpRuntimeException implements HttpServerThrowable

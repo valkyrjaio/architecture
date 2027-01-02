@@ -1,0 +1,6 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Http.HttpThrowable
+
+// The contract of every exception of the Http middleware. A caller tests for it to find them all.
+contract HttpMiddlewareThrowable extends HttpThrowable

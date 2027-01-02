@@ -1,0 +1,48 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.RequestMethod
+import Gleipnir.Http.Routing.DynamicRouteContract
+import Gleipnir.Http.Routing.HttpRoutingInvalidDynamicRouteNameException
+import Gleipnir.Http.Routing.HttpRoutingInvalidRouteNameException
+import Gleipnir.Http.Routing.HttpRoutingInvalidRoutePathException
+import Gleipnir.Http.Routing.HttpRoutingInvalidRouteRegexException
+import Gleipnir.Http.Routing.RouteContract
+import Gleipnir.Http.Routing.RoutingDataContract
+
+// Every route of the application. It holds a factory for each route, and calls the factory on each read. In each method that takes a request method, `ANY` asks for every method.
+contract RouteCollectionContract
+    // Get a data object that represents the collection.
+    public method getData() returns RoutingDataContract
+
+    // Replace every route with the routes of a data object.
+    public method setFromData(RoutingDataContract data) returns nothing
+
+    // Add a route.
+    public method add(RouteContract route) returns nothing
+
+    // Check whether a static route has this path. The path of a route with a parameter matches only through its pattern.
+    public method hasPath(string path, RequestMethod method) returns bool
+
+    // Get the static route with this path.
+    public method getByPath(string path, RequestMethod method) returns RouteContract throws HttpRoutingInvalidRoutePathException
+
+    // Check whether a dynamic route has this pattern.
+    public method hasRegex(string regex, RequestMethod method) returns bool
+
+    // Get the dynamic route with this pattern.
+    public method getByRegex(string regex, RequestMethod method) returns DynamicRouteContract throws HttpRoutingInvalidRouteRegexException, HttpRoutingInvalidDynamicRouteNameException
+
+    // Get the path of each route of a method, static and dynamic, with the name of its route.
+    public method getPaths(RequestMethod method) returns map of string to string
+
+    // Get the pattern of each dynamic route of a method, with the name of its route.
+    public method getRegexes(RequestMethod method) returns map of string to string
+
+    // Check whether a route has this name.
+    public method hasName(string name) returns bool
+
+    // Get a route by its name.
+    public method getByName(string name) returns RouteContract throws HttpRoutingInvalidRouteNameException
+
+    // Get each route of a method, static and dynamic, by its name.
+    public method getAll(RequestMethod method) returns map of string to RouteContract

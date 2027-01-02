@@ -1,0 +1,28 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingInvalidRouteParameterException
+import Gleipnir.Http.Routing.ParameterContract
+import Gleipnir.Http.Routing.RouteContract
+
+// A route whose path holds parameters, such as `/users/{id}`.
+contract DynamicRouteContract extends RouteContract
+    // Get the pattern that a path must match. Each language writes it for its own pattern engine. It is empty until the processor builds it.
+    public method getRegex() returns string
+
+    // Get a copy with another pattern.
+    public method withRegex(string regex) returns a copy
+
+    // Get the parameters, in the order of the path.
+    public method getParameters() returns list of ParameterContract
+
+    // Get a copy with other parameters, which replace every parameter.
+    public method withParameters(many ParameterContract parameters) returns a copy
+
+    // Get a copy with more parameters at the end.
+    public method withAddedParameters(many ParameterContract parameters) returns a copy
+
+    // Get a parameter by its name.
+    public method getParameter(string name) returns ParameterContract throws HttpRoutingInvalidRouteParameterException
+
+    // Check whether the route has a parameter.
+    public method hasParameter(string name) returns bool

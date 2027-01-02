@@ -1,0 +1,16 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.RequestMethod
+import Gleipnir.Http.Routing.HttpRoutingInvalidRoutePathException
+import Gleipnir.Http.Routing.RouteContract
+
+// Find the route of a path. A parameter of the route then has the value of the path, after its cast.
+contract MatcherContract
+    // Find the route of a path. A static route comes before a dynamic one.
+    public method match(string path, RequestMethod requestMethod) returns RouteContract or nothing throws HttpRoutingInvalidRoutePathException, anything
+
+    // Find the static route of a path.
+    public method matchStatic(string path, RequestMethod requestMethod) returns RouteContract or nothing
+
+    // Find the dynamic route of a path.
+    public method matchDynamic(string path, RequestMethod requestMethod) returns RouteContract or nothing throws HttpRoutingInvalidRoutePathException, anything

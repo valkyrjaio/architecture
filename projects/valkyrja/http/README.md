@@ -498,9 +498,8 @@ A message body is a stream in every port, and every port has these operations:
 
 - `read` and `write` move the content, and they count it in bytes.
 - `seek`, `tell` and `rewind` move the position and report it.
-- `close` and `detach` end the stream.
-- `getSize`, `getMetadata`, `isReadable`, `isWritable` and `isSeekable` report
-  what the stream is.
+- `close` ends the stream.
+- `getSize`, `isReadable`, `isWritable` and `isSeekable` report what the stream is.
 
 Warning: a read starts at the stream's current position, and a write leaves the
 position at the end. Rewind the stream after a write before you read it back.

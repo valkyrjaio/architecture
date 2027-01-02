@@ -1,0 +1,9 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Routing.RouteNotMatchedHandlerContract
+
+contract RouteNotMatchedMiddlewareContract
+    // Act on a request that no route answers. The response is the 404 or the 405. Call the handler to go on.
+    public method routeNotMatched(ServerRequestContract request, ResponseContract response, RouteNotMatchedHandlerContract handler) returns ResponseContract throws anything

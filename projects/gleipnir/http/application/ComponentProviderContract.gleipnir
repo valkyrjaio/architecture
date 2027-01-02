@@ -1,0 +1,9 @@
+Gleipnir.Http.Application
+
+import Gleipnir.Http.Application.ApplicationContract
+import Gleipnir.Http.Routing.HttpRouteProviderContract
+
+// What one component adds to an Http application.
+contract ComponentProviderContract extends Gleipnir.Application.ComponentProviderContract
+    // Get the route providers of this component.
+    public method getHttpProviders(ApplicationContract application) returns list of HttpRouteProviderContract

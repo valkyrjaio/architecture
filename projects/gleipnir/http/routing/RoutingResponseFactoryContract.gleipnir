@@ -1,0 +1,11 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.HeaderCollectionContract
+import Gleipnir.Http.Message.HttpResponseInvalidRedirectStatusCodeException
+import Gleipnir.Http.Message.RedirectResponseContract
+import Gleipnir.Http.Message.StatusCode
+import Gleipnir.Http.Routing.HttpRoutingInvalidRouteNameException
+
+contract RoutingResponseFactoryContract
+    // Create a response that redirects to a route.
+    public method createRouteRedirectResponse(string name, optional map of string to string data, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns RedirectResponseContract throws HttpRoutingInvalidRouteNameException, HttpResponseInvalidRedirectStatusCodeException

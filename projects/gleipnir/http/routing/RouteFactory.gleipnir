@@ -1,0 +1,6 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.RouteContract
+
+// Build a route. The collection calls it each time that it reads the route.
+function RouteFactory() returns RouteContract

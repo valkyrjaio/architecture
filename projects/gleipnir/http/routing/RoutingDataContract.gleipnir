@@ -1,0 +1,18 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.RequestMethod
+import Gleipnir.Http.Routing.RouteFactory
+
+// The data that the build tool generates for the collection. Each map of a method goes from a path or a pattern to the name of its route.
+contract RoutingDataContract
+    // Get the factory of each route, by the name of the route.
+    public method getRoutes() returns map of string to RouteFactory
+
+    // Get the paths of the static routes of each method.
+    public method getPaths() returns map of RequestMethod to map of string to string
+
+    // Get the paths of the dynamic routes of each method.
+    public method getDynamicPaths() returns map of RequestMethod to map of string to string
+
+    // Get the patterns of the dynamic routes of each method.
+    public method getRegexes() returns map of RequestMethod to map of string to string

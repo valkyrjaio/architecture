@@ -1,0 +1,9 @@
+Gleipnir.Http.Client
+
+import Gleipnir.Http.Message.RequestContract
+import Gleipnir.Http.Message.ResponseContract
+
+// Send a request to another server.
+contract ClientContract
+    // Send a request, and get its response. A response with an error status is a response too.
+    public method sendRequest(RequestContract request) returns ResponseContract throws anything

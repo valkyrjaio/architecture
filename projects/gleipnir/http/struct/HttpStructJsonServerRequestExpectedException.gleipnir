@@ -1,0 +1,7 @@
+Gleipnir.Http.Struct
+
+import Gleipnir.Http.Struct.HttpStructInvalidArgumentException
+
+// The struct reads a JSON body, and the request is no JSON request.
+exception HttpStructJsonServerRequestExpectedException extends HttpStructInvalidArgumentException
+    public constructor(string message)

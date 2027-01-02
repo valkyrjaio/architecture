@@ -1,0 +1,5 @@
+Gleipnir.Http.Server
+
+contract HttpServerConfigContract
+    // The directory of the cached responses. When it is nothing, the server uses the cache directory of the framework.
+    public property string or nothing responseCacheFilePath

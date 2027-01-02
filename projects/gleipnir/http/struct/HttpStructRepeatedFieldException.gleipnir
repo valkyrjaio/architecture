@@ -1,0 +1,8 @@
+Gleipnir.Http.Struct
+
+import Gleipnir.Http.Message.HttpResponseException
+import Gleipnir.Http.Struct.HttpStructThrowable
+
+// The request repeats a field that takes one value. It carries the status 400.
+exception HttpStructRepeatedFieldException extends HttpResponseException implements HttpStructThrowable
+    public constructor(string message)

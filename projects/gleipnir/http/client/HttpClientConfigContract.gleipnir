@@ -1,0 +1,8 @@
+Gleipnir.Http.Client
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Http.Client.ClientContract
+
+contract HttpClientConfigContract
+    // The client that the application gets when it asks for none by name.
+    public property ServiceId<ClientContract> defaultClient

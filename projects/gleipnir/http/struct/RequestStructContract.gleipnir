@@ -1,0 +1,22 @@
+Gleipnir.Http.Struct
+
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Struct.HttpStructJsonServerRequestExpectedException
+import Gleipnir.Http.Struct.HttpStructRepeatedFieldException
+import Gleipnir.Http.Struct.StructContract
+import Gleipnir.Validation.RuleContract
+import Gleipnir.Validation.ValidatorContract
+
+// The fields that a request can have, and the rules for them.
+contract RequestStructContract extends StructContract
+    // Get the rules of each field, by the name of the field.
+    public method getValidationRules(ServerRequestContract request) returns map of string to list of RuleContract
+
+    // Get a validator that holds the rules. The caller asks it for the result.
+    public method validate(ServerRequestContract request) returns ValidatorContract
+
+    // Get the value of each field that the request has, by the name of the field.
+    public method getDataFromRequest(ServerRequestContract request) returns map of string to anything throws HttpStructRepeatedFieldException, HttpStructJsonServerRequestExpectedException
+
+    // Check whether the request has a field that the struct does not declare.
+    public method determineIfRequestContainsExtraData(ServerRequestContract request) returns bool throws HttpStructJsonServerRequestExpectedException

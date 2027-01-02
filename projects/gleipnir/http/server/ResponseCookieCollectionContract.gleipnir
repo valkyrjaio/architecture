@@ -1,0 +1,11 @@
+Gleipnir.Http.Server
+
+import Gleipnir.Http.Message.CookieContract
+
+// The cookies of code that has no response at hand. Each request has a collection of its own, and the server adds its cookies to the response.
+contract ResponseCookieCollectionContract
+    // Add a cookie, which replaces an earlier one with the same name, domain and path.
+    public method add(CookieContract cookie) returns nothing
+
+    // Get every cookie, in order.
+    public method getAll() returns list of CookieContract

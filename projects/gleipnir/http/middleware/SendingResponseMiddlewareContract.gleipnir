@@ -1,0 +1,9 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Middleware.SendingResponseHandlerContract
+
+contract SendingResponseMiddlewareContract
+    // Act on a response before the client gets it. Call the handler to go on.
+    public method sendingResponse(ServerRequestContract request, ResponseContract response, SendingResponseHandlerContract handler) returns ResponseContract throws anything

@@ -1,0 +1,115 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Http.Message.RequestMethod
+import Gleipnir.Http.Middleware.ResponseSentMiddlewareContract
+import Gleipnir.Http.Middleware.SendingResponseMiddlewareContract
+import Gleipnir.Http.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Http.Routing.HttpRoutingNoRequestStructException
+import Gleipnir.Http.Routing.HttpRoutingNoResponseStructException
+import Gleipnir.Http.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Http.Routing.RouteHandler
+import Gleipnir.Http.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Http.Struct.RequestStructContract
+import Gleipnir.Http.Struct.ResponseStructContract
+
+// One route. It answers a path with a handler.
+contract RouteContract
+    // Get the path.
+    public method getPath() returns string
+
+    // Get a copy with another path.
+    public method withPath(string path) returns a copy
+
+    // Get a copy with more text at the end of the path.
+    public method withAddedPath(string path) returns a copy
+
+    // Get the name, which no other route has.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get a copy with more text at the end of the name.
+    public method withAddedName(string name) returns a copy
+
+    // Get the handler.
+    public method getHandler() returns RouteHandler
+
+    // Get a copy with another handler.
+    public method withHandler(RouteHandler handler) returns a copy
+
+    // Get the methods that the route answers.
+    public method getRequestMethods() returns list of RequestMethod
+
+    // Check whether the route answers a method.
+    public method hasRequestMethod(RequestMethod requestMethod) returns bool
+
+    // Get a copy with other methods, which replace every method.
+    public method withRequestMethods(many RequestMethod requestMethods) returns a copy
+
+    // Get a copy with more methods.
+    public method withAddedRequestMethods(many RequestMethod requestMethods) returns a copy
+
+    // Get the middleware that runs after the match, in order.
+    public method getRouteMatchedMiddleware() returns list of ServiceId<RouteMatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the match, which replaces every one.
+    public method withRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the match, at the end.
+    public method withAddedRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the handler of the route, in order.
+    public method getRouteDispatchedMiddleware() returns list of ServiceId<RouteDispatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the handler of the route, which replaces every one.
+    public method withRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the handler of the route, at the end.
+    public method withAddedRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after a throwable, in order.
+    public method getThrowableCaughtMiddleware() returns list of ServiceId<ThrowableCaughtMiddlewareContract>
+
+    // Get a copy with other middleware that runs after a throwable, which replaces every one.
+    public method withThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after a throwable, at the end.
+    public method withAddedThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs before the response is sent, in order.
+    public method getSendingResponseMiddleware() returns list of ServiceId<SendingResponseMiddlewareContract>
+
+    // Get a copy with other middleware that runs before the response is sent, which replaces every one.
+    public method withSendingResponseMiddleware(many ServiceId<SendingResponseMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs before the response is sent, at the end.
+    public method withAddedSendingResponseMiddleware(many ServiceId<SendingResponseMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the response was sent, in order.
+    public method getResponseSentMiddleware() returns list of ServiceId<ResponseSentMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the response was sent, which replaces every one.
+    public method withResponseSentMiddleware(many ServiceId<ResponseSentMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the response was sent, at the end.
+    public method withAddedResponseSentMiddleware(many ServiceId<ResponseSentMiddlewareContract> middleware) returns a copy
+
+    // Check whether the route has a request struct.
+    public method hasRequestStruct() returns bool
+
+    // Get the request struct.
+    public method getRequestStruct() returns RequestStructContract throws HttpRoutingNoRequestStructException
+
+    // Get a copy with another request struct.
+    public method withRequestStruct(RequestStructContract requestStruct) returns a copy
+
+    // Check whether the route has a response struct.
+    public method hasResponseStruct() returns bool
+
+    // Get the response struct.
+    public method getResponseStruct() returns ResponseStructContract throws HttpRoutingNoResponseStructException
+
+    // Get a copy with another response struct.
+    public method withResponseStruct(ResponseStructContract responseStruct) returns a copy
