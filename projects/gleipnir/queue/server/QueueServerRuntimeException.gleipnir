@@ -1,0 +1,9 @@
+Gleipnir.Queue.Server
+
+import Gleipnir.Queue.QueueRuntimeException
+import Gleipnir.Queue.Server.QueueServerThrowable
+
+// The base of each exception for a failure of the Queue server while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception QueueServerRuntimeException extends QueueRuntimeException implements QueueServerThrowable

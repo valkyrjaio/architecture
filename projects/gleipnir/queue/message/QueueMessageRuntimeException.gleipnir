@@ -1,0 +1,9 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.QueueMessageThrowable
+import Gleipnir.Queue.QueueRuntimeException
+
+// The base of each exception for a failure of the Queue messages while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception QueueMessageRuntimeException extends QueueRuntimeException implements QueueMessageThrowable

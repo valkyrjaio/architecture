@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/queue`](../../gleipnir/queue/message/JobContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -238,6 +239,10 @@ What the pipeline hands back is a closed set:
 | `FAIL`        | the job failed, and retrying it will not help          |
 | `DEAD_LETTER` | the job exhausted its attempts, or must not be retried |
 
+A job with the outcome `FAIL` or `DEAD_LETTER` goes to the dead-letter destination.
+A job that no route has gets `FAIL`, and the middleware of `RouteNotMatched` can
+replace that outcome.
+
 A closed set is what lets one processor-agnostic pipeline drive every processor.
 Turning the outcome into a processor's own signal is the whole job of the code at
 the edge.
@@ -332,8 +337,8 @@ framework also ships clients that never leave the process: one that runs the job
 at once, one that defers it to the end of the current unit of work, and one that
 holds it in memory for a test.
 
-A publish reports whether the processor accepted the job, and it throws when the
-processor refuses it.
+A publish returns nothing when the processor accepted the job, and it throws when
+the processor refuses it.
 
 ---
 

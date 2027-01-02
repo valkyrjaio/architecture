@@ -1,0 +1,18 @@
+Gleipnir.Queue.Client
+
+// The settings of a Redis queue.
+contract QueueRedisClientConfigContract
+    // The host of the server.
+    public property string queueRedisClientHost
+
+    // The port of the server.
+    public property int queueRedisClientPort
+
+    // The text before each key. It can be empty.
+    public property string queueRedisClientPrefix
+
+    // The name of the queue.
+    public property string queueRedisClientQueue
+
+    // The name of this worker, which no other worker has.
+    public property string queueRedisClientWorkerName

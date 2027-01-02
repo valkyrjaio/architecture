@@ -1,0 +1,18 @@
+Gleipnir.Queue.Server
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+
+// The pipeline of one job. One handler serves one job.
+contract JobHandlerContract
+    // Get the result of a job. This runs each stage before the queue gets the result.
+    public method handle(JobContract job) returns JobResult throws anything
+
+    // Run the middleware of the stage that settles, give the result to the queue, and get the result that the queue got.
+    public method settle(JobContract job, JobResult result) returns JobResult throws anything
+
+    // Run the middleware of the stage after the queue got the result. Give it the result that `settle` returned.
+    public method terminate(JobContract job, JobResult result) returns nothing throws anything
+
+    // Handle the job, settle the result, and finish. The last step also runs after a delivery that failed.
+    public method run(JobContract job) returns nothing throws anything

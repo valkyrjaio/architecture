@@ -1,0 +1,32 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.QueueMessageInvalidPayloadParamException
+
+// The body of a job. It is a map or a list, and a value can be another payload, a text, a number, a bool, or nothing.
+contract PayloadContract
+    // Check whether the payload has a value for a key. A value that is nothing does not count.
+    public method has(string or int key) returns bool
+
+    // Get the value of a key, or nothing when the payload does not have the key.
+    public method get(string or int key) returns anything
+
+    // Get every key with its value.
+    public method getAll() returns map of string or int to anything
+
+    // Get these keys with their values.
+    public method getOnly(many string or int keys) returns map of string or int to anything
+
+    // Get every key except these, with its value.
+    public method getAllExcept(many string or int keys) returns map of string or int to anything
+
+    // Get a copy with these values, which replace every value. They decide whether the payload is a list. With no values, it stays what it was.
+    public method with(map of string or int to anything params) returns a copy throws QueueMessageInvalidPayloadParamException
+
+    // Get a copy with more values. The values together decide whether the payload is a list. When both are empty, it stays what it was.
+    public method withAdded(map of string or int to anything params) returns a copy throws QueueMessageInvalidPayloadParamException
+
+    // Get the payload as the job carries it, with each payload inside it changed in the same way.
+    public method asArray() returns map of string or int to anything
+
+    // Check whether the payload is a list. JSON writes a list as an array, and every other payload as an object.
+    public method isList() returns bool

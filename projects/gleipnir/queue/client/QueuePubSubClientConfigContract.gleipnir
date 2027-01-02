@@ -1,0 +1,9 @@
+Gleipnir.Queue.Client
+
+// The settings of a Pub/Sub queue.
+contract QueuePubSubClientConfigContract
+    // The id of the project.
+    public property string queuePubSubClientProjectId
+
+    // The name of the topic.
+    public property string queuePubSubClientTopic

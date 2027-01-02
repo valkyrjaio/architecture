@@ -1,0 +1,97 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.AttributesContract
+import Gleipnir.Queue.Message.PayloadContract
+import Gleipnir.Queue.Message.QueueMessageInvalidEnvelopeException
+
+// One job. Each time and each delay is in milliseconds, and each time counts from 1970.
+contract JobContract
+    // Get the name, which is also the name of its route.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the body.
+    public method getPayload() returns PayloadContract
+
+    // Get a copy with another body.
+    public method withPayload(PayloadContract payload) returns a copy
+
+    // Get the headers.
+    public method getAttributes() returns AttributesContract
+
+    // Get a copy with other headers.
+    public method withAttributes(AttributesContract attributes) returns a copy
+
+    // Get who made the job: the name of the application, the language, and the version.
+    public method getProducer() returns string
+
+    // Get a copy with another producer.
+    public method withProducer(string producer) returns a copy
+
+    // Get the id, which stays the same in every attempt.
+    public method getId() returns string
+
+    // Get a copy with another id.
+    public method withId(string id) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the number of this attempt. The first one is 1.
+    public method getAttempts() returns int
+
+    // Get a copy with another number of the attempt.
+    public method withAttempts(int attempts) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the largest number of attempts.
+    public method getMaxAttempts() returns int
+
+    // Get a copy with another largest number of attempts.
+    public method withMaxAttempts(int maxAttempts) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the priority. A job with a higher one runs sooner, where the queue supports it.
+    public method getPriority() returns int
+
+    // Get a copy with another priority.
+    public method withPriority(int priority) returns a copy
+
+    // Get the delay before the first attempt.
+    public method getDelayMs() returns int
+
+    // Get a copy with another delay before the first attempt.
+    public method withDelayMs(int delayMs) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the delay before each later attempt.
+    public method getRetryDelayMs() returns int
+
+    // Get a copy with another delay before each later attempt.
+    public method withRetryDelayMs(int retryDelayMs) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Check whether the delay grows with the number of the attempt.
+    public method getRetryDelayMultiplyByAttempt() returns bool
+
+    // Get a copy whose delay grows with the number of the attempt, or not.
+    public method withRetryDelayMultiplyByAttempt(bool retryDelayMultiplyByAttempt) returns a copy
+
+    // Get the delay before the attempt after this one. It is the retry delay, multiplied by the number of this attempt when the delay grows. Ask the job that failed, and not the copy for the next attempt.
+    public method getRetryDelayForAttemptMs() returns int
+
+    // Get when the job went into the queue for the first time.
+    public method getEnqueuedAtMs() returns int
+
+    // Get a copy with another time of the first enqueue.
+    public method withEnqueuedAtMs(int enqueuedAtMs) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the same time as a text for a person, such as `2026-10-12T03:15:22.644Z`.
+    public method getEnqueuedAtIso() returns string
+
+    // Get when the framework last changed the job.
+    public method getModifiedAtMs() returns int
+
+    // Get a copy with another time of the last change.
+    public method withModifiedAtMs(int modifiedAtMs) returns a copy throws QueueMessageInvalidEnvelopeException
+
+    // Get the same time as a text for a person, such as `2026-10-12T03:15:22.644Z`.
+    public method getModifiedAtIso() returns string
+
+    // Get every field of the job by its name in the envelope. A field with its default value is there too.
+    public method asArray() returns map of string to anything

@@ -1,0 +1,12 @@
+Gleipnir.Queue.Client
+
+// The settings of a queue in a table of the database.
+contract QueueDatabaseClientConfigContract
+    // The name of the queue.
+    public property string queueDatabaseClientQueue
+
+    // The name of the table.
+    public property string queueDatabaseClientTable
+
+    // The milliseconds that a worker has for a job, before another one can take it.
+    public property int queueDatabaseClientReservationTimeoutMs

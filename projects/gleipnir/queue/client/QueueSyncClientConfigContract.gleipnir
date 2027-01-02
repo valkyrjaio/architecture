@@ -1,0 +1,6 @@
+Gleipnir.Queue.Client
+
+// The settings of the client that runs each job at once.
+contract QueueSyncClientConfigContract
+    // The name of the class of the entry that runs the job.
+    public property string syncEntry

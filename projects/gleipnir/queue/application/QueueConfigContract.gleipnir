@@ -1,0 +1,34 @@
+Gleipnir.Queue.Application
+
+import Gleipnir.Application.ConfigContract
+import Gleipnir.Container.ServiceId
+import Gleipnir.Queue.Middleware.JobReceivedMiddlewareContract
+import Gleipnir.Queue.Middleware.ResultSettledMiddlewareContract
+import Gleipnir.Queue.Middleware.SettlingResultMiddlewareContract
+import Gleipnir.Queue.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Queue.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Queue.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Queue.Routing.RouteNotMatchedMiddlewareContract
+
+// The settings of a Queue application. The middleware of each list runs for every job, in order.
+contract QueueConfigContract extends ConfigContract
+    // The middleware of the `JobReceived` stage.
+    public property list of ServiceId<JobReceivedMiddlewareContract> jobReceivedMiddleware
+
+    // The middleware of the `RouteMatched` stage.
+    public property list of ServiceId<RouteMatchedMiddlewareContract> routeMatchedMiddleware
+
+    // The middleware of the `RouteNotMatched` stage.
+    public property list of ServiceId<RouteNotMatchedMiddlewareContract> routeNotMatchedMiddleware
+
+    // The middleware of the `RouteDispatched` stage.
+    public property list of ServiceId<RouteDispatchedMiddlewareContract> routeDispatchedMiddleware
+
+    // The middleware of the `ThrowableCaught` stage.
+    public property list of ServiceId<ThrowableCaughtMiddlewareContract> throwableCaughtMiddleware
+
+    // The middleware of the `SettlingResult` stage.
+    public property list of ServiceId<SettlingResultMiddlewareContract> settlingResultMiddleware
+
+    // The middleware of the `ResultSettled` stage.
+    public property list of ServiceId<ResultSettledMiddlewareContract> resultSettledMiddleware

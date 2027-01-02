@@ -1,0 +1,7 @@
+Gleipnir.Queue.Client
+
+import Gleipnir.Queue.Client.QueueClientRuntimeException
+
+// The queue delivers a job again by itself, so the client cannot put it back.
+exception QueueClientRedeliveryNotSupportedException extends QueueClientRuntimeException
+    public constructor(string message)

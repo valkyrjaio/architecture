@@ -1,0 +1,75 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Queue.Middleware.ResultSettledMiddlewareContract
+import Gleipnir.Queue.Middleware.SettlingResultMiddlewareContract
+import Gleipnir.Queue.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Queue.Routing.QueueRoutingInvalidRouteNameException
+import Gleipnir.Queue.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Queue.Routing.RouteHandler
+import Gleipnir.Queue.Routing.RouteMatchedMiddlewareContract
+
+// What does the jobs of one name.
+contract RouteContract
+    // Get the name.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy throws QueueRoutingInvalidRouteNameException
+
+    // Get the description.
+    public method getDescription() returns string
+
+    // Get a copy with another description.
+    public method withDescription(string description) returns a copy
+
+    // Get the handler.
+    public method getHandler() returns RouteHandler
+
+    // Get a copy with another handler.
+    public method withHandler(RouteHandler handler) returns a copy
+
+    // Get the middleware that runs after the match, in order.
+    public method getRouteMatchedMiddleware() returns list of ServiceId<RouteMatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the match, which replaces every one.
+    public method withRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the match, at the end.
+    public method withAddedRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the handler of the route, in order.
+    public method getRouteDispatchedMiddleware() returns list of ServiceId<RouteDispatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the handler of the route, which replaces every one.
+    public method withRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the handler of the route, at the end.
+    public method withAddedRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after a throwable, in order.
+    public method getThrowableCaughtMiddleware() returns list of ServiceId<ThrowableCaughtMiddlewareContract>
+
+    // Get a copy with other middleware that runs after a throwable, which replaces every one.
+    public method withThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after a throwable, at the end.
+    public method withAddedThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs before the queue gets the result, in order.
+    public method getSettlingResultMiddleware() returns list of ServiceId<SettlingResultMiddlewareContract>
+
+    // Get a copy with other middleware that runs before the queue gets the result, which replaces every one.
+    public method withSettlingResultMiddleware(many ServiceId<SettlingResultMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs before the queue gets the result, at the end.
+    public method withAddedSettlingResultMiddleware(many ServiceId<SettlingResultMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the queue got the result, in order.
+    public method getResultSettledMiddleware() returns list of ServiceId<ResultSettledMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the queue got the result, which replaces every one.
+    public method withResultSettledMiddleware(many ServiceId<ResultSettledMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the queue got the result, at the end.
+    public method withAddedResultSettledMiddleware(many ServiceId<ResultSettledMiddlewareContract> middleware) returns a copy

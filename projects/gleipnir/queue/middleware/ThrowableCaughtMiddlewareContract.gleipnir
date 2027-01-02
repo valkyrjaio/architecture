@@ -1,0 +1,9 @@
+Gleipnir.Queue.Middleware
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Middleware.ThrowableCaughtHandlerContract
+
+contract ThrowableCaughtMiddlewareContract
+    // Act on a throwable that was caught. The result is the one that the framework chose for it. Call the handler to go on.
+    public method throwableCaught(JobContract job, JobResult result, throwable throwable, ThrowableCaughtHandlerContract handler) returns JobResult throws anything

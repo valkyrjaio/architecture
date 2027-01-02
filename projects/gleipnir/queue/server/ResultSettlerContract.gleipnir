@@ -1,0 +1,9 @@
+Gleipnir.Queue.Server
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+
+// Tell one queue what to do with a job. Each queue has one of its own.
+contract ResultSettlerContract
+    // Give the result of a job to the queue.
+    public method settle(JobContract job, JobResult result) returns nothing throws anything

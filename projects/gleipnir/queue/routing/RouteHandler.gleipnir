@@ -1,0 +1,8 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Container.ContainerContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Routing.RouteContract
+
+// Do a job. The container holds the job.
+function RouteHandler(ContainerContract container, RouteContract route) returns JobResult throws anything

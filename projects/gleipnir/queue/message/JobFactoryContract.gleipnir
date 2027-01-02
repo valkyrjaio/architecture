@@ -1,0 +1,19 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.PayloadContract
+import Gleipnir.Queue.Message.QueueMessageInvalidEnvelopeException
+import Gleipnir.Queue.Message.QueueMessageInvalidPayloadParamException
+
+contract JobFactoryContract
+    // Create a job with a new id. Without a payload, the job has an empty one.
+    public method create(string name, optional PayloadContract or map of string or int to anything payload) returns JobContract throws QueueMessageInvalidEnvelopeException, QueueMessageInvalidPayloadParamException
+
+    // Create a job from its fields. A field that is missing, or that has a value it cannot have, gets its default value. It fails when the name is missing or empty, or when the attributes or the payload hold something that they cannot hold, and each of these throws the one exception here. An unknown field is ignored.
+    public method fromArray(map of string to anything data) returns JobContract throws QueueMessageInvalidEnvelopeException
+
+    // Create a job from its JSON.
+    public method fromJson(string json) returns JobContract throws QueueMessageInvalidEnvelopeException
+
+    // Get the JSON of a job.
+    public method toJson(JobContract job) returns string throws QueueMessageInvalidEnvelopeException

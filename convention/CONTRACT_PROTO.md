@@ -176,23 +176,23 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 
 ### The words
 
-| In the proto                              | Means                                                                                                                   |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                                                                                         |
-| `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                                                |
-| `list of X`, `map of X to Y`              | an ordered list, and a map                                                                                              |
-| `sequence of X`                           | values that a caller reads one after the other, where a read can wait for the next value                                |
-| `X or nothing`                            | a value that can be absent                                                                                              |
-| `X or Y`                                  | one of the two, such as a request or a response, or a value or a text                                                   |
-| `throwable`                               | any value that the language can throw                                                                                   |
-| `returns nothing`                         | no result                                                                                                               |
-| `returns itself`                          | the same object, which the method changed, for a chained call                                                           |
-| `returns a copy`                          | a changed copy, and the original stays as it is                                                                         |
-| `optional X name`                         | the caller can leave the argument out, and it is then empty. Only for a list, a map and `values`                        |
-| `optional X name is value`                | the caller can leave the argument out, and it then has this value, such as `optional string or nothing name is nothing` |
-| `many X name`                             | the last argument, which the caller can repeat                                                                          |
-| `values`                                  | the arguments that a caller passes to a factory                                                                         |
-| `<T>`, `T`                                | any type, and the same one in the whole signature. A type or one method can declare it. `<T is X>` limits it to `X`     |
+| In the proto                              | Means                                                                                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                                                                                                                    |
+| `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                                                                           |
+| `list of X`, `map of X to Y`              | an ordered list, and a map                                                                                                                         |
+| `sequence of X`                           | values that a caller reads one after the other, where a read can wait for the next value                                                           |
+| `X or nothing`                            | a value that can be absent                                                                                                                         |
+| `X or Y`                                  | one of the two, such as a request or a response, or a value or a text                                                                              |
+| `throwable`                               | any value that the language can throw                                                                                                              |
+| `returns nothing`                         | no result                                                                                                                                          |
+| `returns itself`                          | the same object, which the method changed, for a chained call                                                                                      |
+| `returns a copy`                          | a changed copy, and the original stays as it is                                                                                                    |
+| `optional X name`                         | the caller can leave the argument out, and it is then empty. Only for a list, a map and `values`, also when `or` joins one of them to another type |
+| `optional X name is value`                | the caller can leave the argument out, and it then has this value, such as `optional string or nothing name is nothing`                            |
+| `many X name`                             | the last argument, which the caller can repeat                                                                                                     |
+| `values`                                  | the arguments that a caller passes to a factory                                                                                                    |
+| `<T>`, `T`                                | any type, and the same one in the whole signature. A type or one method can declare it. `<T is X>` limits it to `X`                                |
 
 ### How a language spells it
 
@@ -217,7 +217,8 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
   `error`, because the caller holds the object already.
 - Each language uses its own form of an argument that repeats.
 - `or` can join more than two types, such as `string or bytes or nothing`, and the value has one of them.
-- After `list of` and `map of X to`, a type with `or` is the type of each value, so `list of string or bytes` holds texts and bytes.
+- After `list of` and `map of X to`, a type with `or` is the type of each value, so `list of string or bytes` holds texts and bytes. Between `map of`
+  and `to`, it is the type of each key.
 - An argument keeps its name from the proto. A language that reserves the name, or that has a type of this name, uses another one.
 - [`METHOD_NAMING.md`](METHOD_NAMING.md) gives the case of a method name in each language.
 - [`THROWABLES.md`](THROWABLES.md) gives the suffix of a throwable in each language.

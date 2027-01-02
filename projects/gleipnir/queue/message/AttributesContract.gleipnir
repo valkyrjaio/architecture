@@ -1,0 +1,38 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.QueueMessageInvalidAttributeNameException
+
+// The headers of a job. A name matches in any case, and it can have more than one value.
+contract AttributesContract
+    // Check whether an attribute exists.
+    public method has(string name) returns bool
+
+    // Get every value of an attribute, in order. The list is empty when the attribute does not exist.
+    public method get(string name) returns list of string
+
+    // Get the first value of an attribute, or nothing when it does not exist.
+    public method getFirst(string name) returns string or nothing
+
+    // Get the values of an attribute as one line, with commas between them.
+    public method getLine(string name) returns string
+
+    // Get every attribute, by its name in lowercase.
+    public method getAll() returns map of string to list of string
+
+    // Get the attributes with these names, by their names in lowercase.
+    public method getOnly(many string names) returns map of string to list of string throws QueueMessageInvalidAttributeNameException
+
+    // Get every attribute except those with these names, by their names in lowercase.
+    public method getAllExcept(many string names) returns map of string to list of string throws QueueMessageInvalidAttributeNameException
+
+    // Get a copy with these values for an attribute, which replace every value of it.
+    public method withAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException
+
+    // Get a copy with more values for an attribute, at the end.
+    public method withAddedAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException
+
+    // Get a copy without these attributes.
+    public method withoutAttributes(many string names) returns a copy
+
+    // Get the attributes as the job carries them, with the list of the values of each name.
+    public method asArray() returns map of string to list of string

@@ -150,7 +150,7 @@ client.push(factory.create("orders.charge-card", { orderId: order.id }))
 `push` throws where the processor refuses the job. The framework calls `retry`
 and `requeue`, and application code calls `push`.
 
-A publish reports whether the processor accepted the job. It reports nothing
+A publish that returns means that the processor accepted the job. It says nothing
 about the run, because the run happens in another process.
 
 ### The factory builds the job
@@ -312,6 +312,10 @@ What the pipeline hands back is a closed set:
 | ---------------- | --------------------------------------------------- |
 | `isTerminal`     | whether nothing further happens to this job         |
 | `isDeadLettered` | whether the job goes to the dead-letter destination |
+
+`FAIL` and `DEAD_LETTER` both go to the dead-letter destination. A job that no
+route has gets `FAIL`, and the middleware of `RouteNotMatched` can replace that
+outcome.
 
 A closed set is what lets one pipeline drive every processor. Turning the
 outcome into a processor's own signal is the whole job of the entry.

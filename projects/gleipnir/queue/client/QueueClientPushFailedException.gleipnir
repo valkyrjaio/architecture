@@ -1,0 +1,7 @@
+Gleipnir.Queue.Client
+
+import Gleipnir.Queue.Client.QueueClientRuntimeException
+
+// The queue did not take the job.
+exception QueueClientPushFailedException extends QueueClientRuntimeException
+    public constructor(string message)

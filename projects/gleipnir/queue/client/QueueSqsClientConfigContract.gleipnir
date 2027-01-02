@@ -1,0 +1,21 @@
+Gleipnir.Queue.Client
+
+// The settings of an SQS queue.
+contract QueueSqsClientConfigContract
+    // The region.
+    public property string queueSqsClientRegion
+
+    // The address of the service, or nothing for the one of the region.
+    public property string or nothing queueSqsClientEndpoint
+
+    // The id of the access key, or nothing when the environment supplies it.
+    public property string or nothing queueSqsClientAccessKeyId
+
+    // The secret of the access key, or nothing when the environment supplies it.
+    public property string or nothing queueSqsClientAccessKeySecret
+
+    // The address of the queue.
+    public property string queueSqsClientQueueUrl
+
+    // The seconds that a worker waits for a job, from 1 to 20.
+    public property int queueSqsClientWaitTimeSeconds

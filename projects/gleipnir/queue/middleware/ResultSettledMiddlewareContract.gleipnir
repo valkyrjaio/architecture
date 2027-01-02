@@ -1,0 +1,9 @@
+Gleipnir.Queue.Middleware
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Middleware.ResultSettledHandlerContract
+
+contract ResultSettledMiddlewareContract
+    // Act after the queue got the result, or after the delivery failed. Call the handler to go on.
+    public method resultSettled(JobContract job, JobResult result, ResultSettledHandlerContract handler) returns nothing throws anything

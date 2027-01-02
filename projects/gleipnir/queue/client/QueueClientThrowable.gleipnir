@@ -1,0 +1,6 @@
+Gleipnir.Queue.Client
+
+import Gleipnir.Queue.QueueThrowable
+
+// The contract of every exception of the Queue client. A caller tests for it to find them all.
+contract QueueClientThrowable extends QueueThrowable

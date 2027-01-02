@@ -1,0 +1,10 @@
+Gleipnir.Queue.Client
+
+import Gleipnir.Queue.Client.ClientContract
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+
+// A client whose queue is in the memory of the process.
+contract InternalClientContract extends ClientContract
+    // Give the result of a job that this client holds.
+    public method settle(JobContract job, JobResult result) returns nothing throws anything

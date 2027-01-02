@@ -1,0 +1,7 @@
+Gleipnir.Queue.Message
+
+import Gleipnir.Queue.Message.QueueMessageInvalidArgumentException
+
+// A job gets a value that it cannot have, or its data or its JSON gives no valid job, or the job cannot be JSON.
+exception QueueMessageInvalidEnvelopeException extends QueueMessageInvalidArgumentException
+    public constructor(string message)
