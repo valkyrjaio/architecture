@@ -230,6 +230,7 @@ has one of them writes its README in its own shape.
 | [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages, their order and their guarantees        |
 | [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                                       |
 | [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, and how languages vary                   |
+| [`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md)           | where each contract lives, and the proto that defines it     |
 | [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts                     |
 | [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming                       |
 | [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration                          |
