@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpHeaderInvalidArgumentException
+
+// The collection does not have a header with the name.
+exception HttpHeaderInvalidHeaderNameException extends HttpHeaderInvalidArgumentException
+    public constructor(string message)

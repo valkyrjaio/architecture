@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileInvalidArgumentException
+
+// The collection does not have a file with the name.
+exception UploadedFileInvalidKeyException extends UploadedFileInvalidArgumentException
+    public constructor(string message)

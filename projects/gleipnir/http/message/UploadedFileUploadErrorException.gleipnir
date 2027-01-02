@@ -1,0 +1,8 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadError
+import Gleipnir.Http.Message.UploadedFileRuntimeException
+
+// The upload itself failed.
+exception UploadedFileUploadErrorException extends UploadedFileRuntimeException
+    public constructor(UploadError uploadError)

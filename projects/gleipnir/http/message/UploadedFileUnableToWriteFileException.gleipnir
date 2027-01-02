@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileRuntimeException
+
+// The target cannot be written.
+exception UploadedFileUnableToWriteFileException extends UploadedFileRuntimeException
+    public constructor(string message)

@@ -1,0 +1,10 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HeaderCollectionContract
+import Gleipnir.Http.Message.HttpMessageRuntimeException
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.StatusCode
+
+// Application code throws this to answer the request at once. The server sends the response, or builds one from the other arguments.
+exception HttpResponseException extends HttpMessageRuntimeException
+    public constructor(optional StatusCode or nothing statusCode is nothing, optional string or nothing message is nothing, optional HeaderCollectionContract or nothing headers is nothing, optional ResponseContract or nothing response is nothing)

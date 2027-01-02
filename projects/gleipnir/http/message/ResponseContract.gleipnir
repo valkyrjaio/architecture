@@ -1,0 +1,24 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.CookieContract
+import Gleipnir.Http.Message.MessageContract
+import Gleipnir.Http.Message.StatusCode
+
+contract ResponseContract extends MessageContract
+    // Get the status code.
+    public method getStatusCode() returns StatusCode
+
+    // Get a copy with another status code, and its standard phrase.
+    public method withStatusCode(StatusCode code) returns a copy
+
+    // Get the phrase that follows the status code.
+    public method getReasonPhrase() returns string
+
+    // Get a copy with another phrase.
+    public method withReasonPhrase(string reasonPhrase) returns a copy
+
+    // Get a copy with one more cookie.
+    public method withAddedCookie(CookieContract cookie) returns a copy
+
+    // Get a copy that deletes a cookie in the browser.
+    public method withoutCookie(CookieContract cookie) returns a copy

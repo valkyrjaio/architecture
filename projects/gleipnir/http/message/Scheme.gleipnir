@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+enum Scheme is string
+    case EMPTY = ""
+    case HTTP = "http"
+    case HTTPS = "https"

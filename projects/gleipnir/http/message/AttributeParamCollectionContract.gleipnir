@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ParamCollectionContract
+
+// Values that the application puts on a request.
+contract AttributeParamCollectionContract extends ParamCollectionContract

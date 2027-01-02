@@ -1,0 +1,28 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HeaderCollectionContract
+import Gleipnir.Http.Message.HttpResponseInvalidJsonCallbackException
+import Gleipnir.Http.Message.HttpResponseInvalidRedirectStatusCodeException
+import Gleipnir.Http.Message.HttpUriInvalidFromStringException
+import Gleipnir.Http.Message.JsonResponseContract
+import Gleipnir.Http.Message.RedirectResponseContract
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.StatusCode
+import Gleipnir.Http.Message.TextResponseContract
+
+// Each method builds a response. What the caller leaves out has the default of its kind.
+contract ResponseFactoryContract
+    // Create a response.
+    public method createResponse(optional string or nothing content is nothing, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns ResponseContract
+
+    // Create a text response.
+    public method createTextResponse(optional string or nothing content is nothing, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns TextResponseContract
+
+    // Create a JSON response.
+    public method createJsonResponse(optional anything data is nothing, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns JsonResponseContract
+
+    // Create a JSON response whose body calls a JavaScript function with the data.
+    public method createJsonpResponse(string callback, optional anything data is nothing, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns JsonResponseContract throws HttpResponseInvalidJsonCallbackException
+
+    // Create a redirect response.
+    public method createRedirectResponse(optional string or nothing uri is nothing, optional StatusCode or nothing statusCode is nothing, optional HeaderCollectionContract or nothing headers is nothing) returns RedirectResponseContract throws HttpUriInvalidFromStringException, HttpResponseInvalidRedirectStatusCodeException

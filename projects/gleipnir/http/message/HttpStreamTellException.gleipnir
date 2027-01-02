@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamRuntimeException
+
+// The position cannot be read.
+exception HttpStreamTellException extends HttpStreamRuntimeException
+    public constructor(string message)

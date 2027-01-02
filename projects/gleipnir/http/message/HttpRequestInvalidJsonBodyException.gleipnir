@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpRequestInvalidArgumentException
+
+// The body is not valid JSON, is no object and no array, or nests too deep.
+exception HttpRequestInvalidJsonBodyException extends HttpRequestInvalidArgumentException
+    public constructor(string message)

@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamInvalidArgumentException
+
+// The length to read is negative.
+exception HttpStreamInvalidLengthException extends HttpStreamInvalidArgumentException
+    public constructor(string message)

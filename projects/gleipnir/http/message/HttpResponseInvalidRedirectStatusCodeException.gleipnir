@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpResponseInvalidArgumentException
+
+// The status code of a redirect is not a redirect.
+exception HttpResponseInvalidRedirectStatusCodeException extends HttpResponseInvalidArgumentException
+    public constructor(string message)

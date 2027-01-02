@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileRuntimeException
+
+// The move failed.
+exception UploadedFileMoveFailureException extends UploadedFileRuntimeException
+    public constructor(string message)

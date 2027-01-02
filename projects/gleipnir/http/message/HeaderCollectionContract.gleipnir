@@ -1,0 +1,39 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HeaderContract
+import Gleipnir.Http.Message.HttpHeaderInvalidHeaderNameException
+
+// The headers of a message. Each method finds a name in any case.
+contract HeaderCollectionContract
+    // Check whether the collection has a header.
+    public method has(string name) returns bool
+
+    // Get a header.
+    public method get(string name) returns HeaderContract throws HttpHeaderInvalidHeaderNameException
+
+    // Get the values of a header as one line. It is empty when the collection does not have the header.
+    public method getHeaderLine(string name) returns string
+
+    // Get every header, by its name in lowercase.
+    public method getAll() returns map of string to HeaderContract
+
+    // Get the headers with these names, by their names in lowercase.
+    public method getOnly(many string names) returns map of string to HeaderContract
+
+    // Get every header except those with these names, by their names in lowercase.
+    public method getAllExcept(many string names) returns map of string to HeaderContract
+
+    // Get a copy with this header, which replaces the one of the same name.
+    public method withHeader(HeaderContract header) returns a copy
+
+    // Get a copy without a header.
+    public method withoutHeader(string name) returns a copy
+
+    // Get a copy with these headers, which replace every header.
+    public method withHeaders(many HeaderContract headers) returns a copy
+
+    // Get a copy with more headers. A header of a name that the collection has adds its values to it.
+    public method withAddedHeaders(many HeaderContract headers) returns a copy
+
+    // Get a copy without these headers.
+    public method withoutHeaders(many string names) returns a copy

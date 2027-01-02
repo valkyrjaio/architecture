@@ -1,0 +1,17 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ComponentContract
+
+// One value of a header, such as `text/html; charset=utf-8`.
+contract ValueContract
+    // Get the components, in order.
+    public method getComponents() returns list of ComponentContract
+
+    // Get a copy with other components, which replace every component.
+    public method withComponents(many ComponentContract components) returns a copy
+
+    // Get a copy with more components at the end.
+    public method withAddedComponents(many ComponentContract components) returns a copy
+
+    // Get the value as a header writes it.
+    public method toString() returns string

@@ -1,0 +1,58 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamInvalidLengthException
+import Gleipnir.Http.Message.HttpStreamInvalidStreamException
+import Gleipnir.Http.Message.HttpStreamReadException
+import Gleipnir.Http.Message.HttpStreamSeekException
+import Gleipnir.Http.Message.HttpStreamTellException
+import Gleipnir.Http.Message.HttpStreamUnreadableException
+import Gleipnir.Http.Message.HttpStreamUnseekableException
+import Gleipnir.Http.Message.HttpStreamUnwritableException
+import Gleipnir.Http.Message.HttpStreamWriteException
+
+// The body of a message. Code reads and writes it in parts, from one position that each read and each write moves.
+contract StreamContract
+    // Get the whole content as a string, from the start.
+    public method toString() returns string
+
+    // Close the stream. Nothing can use it after that.
+    public method close() returns nothing
+
+    // Get the number of bytes.
+    public method getSize() returns int
+
+    // Get the position.
+    public method tell() returns int throws HttpStreamTellException, HttpStreamInvalidStreamException
+
+    // Check whether the position is at the end.
+    public method eof() returns bool
+
+    // Check whether the position can move to any place.
+    public method isSeekable() returns bool
+
+    // Move the position to a number of bytes from the start.
+    public method seek(int offset) returns nothing throws HttpStreamUnseekableException, HttpStreamSeekException, HttpStreamInvalidStreamException
+
+    // Move the position to the start.
+    public method rewind() returns nothing throws HttpStreamUnseekableException, HttpStreamSeekException, HttpStreamInvalidStreamException
+
+    // Check whether the stream takes data.
+    public method isWritable() returns bool
+
+    // Write a string, and get the number of bytes written.
+    public method write(string string) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
+
+    // Write a copy of the bytes to the place where `write` writes, move the position to their end, and get the number of bytes written. Only a language whose text cannot hold every byte has this method.
+    public method writeBytes(bytes bytes) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
+
+    // Check whether the stream gives data.
+    public method isReadable() returns bool
+
+    // Read up to a number of bytes from the position.
+    public method read(int length) returns string throws HttpStreamInvalidLengthException, HttpStreamUnreadableException, HttpStreamReadException, HttpStreamInvalidStreamException
+
+    // Read everything from the position to the end.
+    public method getContents() returns string throws HttpStreamUnreadableException, HttpStreamReadException, HttpStreamInvalidStreamException
+
+    // Get a copy of the bytes from the position to the end, and move the position to the end. Only a language whose text cannot hold every byte has this method.
+    public method getBytes() returns bytes throws HttpStreamUnreadableException, HttpStreamReadException, HttpStreamInvalidStreamException

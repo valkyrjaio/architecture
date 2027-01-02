@@ -1,0 +1,39 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.StreamContract
+import Gleipnir.Http.Message.UploadError
+import Gleipnir.Http.Message.UploadedFileAlreadyMovedException
+import Gleipnir.Http.Message.UploadedFileInvalidDirectoryException
+import Gleipnir.Http.Message.UploadedFileInvalidUploadedFileException
+import Gleipnir.Http.Message.UploadedFileMoveFailureException
+import Gleipnir.Http.Message.UploadedFileUnableToWriteFileException
+import Gleipnir.Http.Message.UploadedFileUploadErrorException
+
+// One uploaded file. Each text about it comes from the client, so do not trust it.
+contract UploadedFileContract
+    // Get the content.
+    public method getStream() returns StreamContract throws UploadedFileUploadErrorException, UploadedFileAlreadyMovedException, UploadedFileInvalidUploadedFileException
+
+    // Move the file to a path. This works once.
+    public method moveTo(string targetPath) returns nothing throws UploadedFileUploadErrorException, UploadedFileAlreadyMovedException, UploadedFileInvalidDirectoryException, UploadedFileMoveFailureException, UploadedFileUnableToWriteFileException
+
+    // Check whether the size is known.
+    public method hasSize() returns bool
+
+    // Get the size in bytes.
+    public method getSize() returns int
+
+    // Get the result of the upload.
+    public method getError() returns UploadError
+
+    // Check whether the client gave a file name.
+    public method hasClientFilename() returns bool
+
+    // Get the file name that the client gave.
+    public method getClientFilename() returns string
+
+    // Check whether the client gave a media type.
+    public method hasClientMediaType() returns bool
+
+    // Get the media type that the client gave.
+    public method getClientMediaType() returns string

@@ -1,0 +1,17 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpResponseInvalidJsonCallbackException
+import Gleipnir.Http.Message.ResponseContract
+
+contract JsonResponseContract extends ResponseContract
+    // Get the data of the whole body. An object is a map, and an array is a list.
+    public method getBodyAsJson() returns anything
+
+    // Get a copy with other data as the body.
+    public method withJsonAsBody(anything data) returns a copy
+
+    // Get a copy whose body calls a JavaScript function with the data.
+    public method withCallback(string callback) returns a copy throws HttpResponseInvalidJsonCallbackException
+
+    // Get a copy whose body is only the data.
+    public method withoutCallback() returns a copy

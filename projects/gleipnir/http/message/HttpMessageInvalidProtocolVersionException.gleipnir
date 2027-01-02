@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpMessageInvalidArgumentException
+
+// The version is none of 1.0, 1.1, 2 and 3.
+exception HttpMessageInvalidProtocolVersionException extends HttpMessageInvalidArgumentException
+    public constructor(string message)

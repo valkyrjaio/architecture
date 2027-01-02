@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamRuntimeException
+
+// This stream takes no data.
+exception HttpStreamUnwritableException extends HttpStreamRuntimeException
+    public constructor(string message)

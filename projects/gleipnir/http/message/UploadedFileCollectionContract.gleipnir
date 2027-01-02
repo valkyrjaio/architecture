@@ -1,0 +1,30 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileContract
+import Gleipnir.Http.Message.UploadedFileInvalidKeyException
+
+// The uploaded files of a request. A name has a list of files, because a request can repeat a name.
+contract UploadedFileCollectionContract
+    // Check whether the collection has a name.
+    public method has(string name) returns bool
+
+    // Get the first file of a name.
+    public method get(string name) returns UploadedFileContract throws UploadedFileInvalidKeyException
+
+    // Get every file of a name, in order. The list is empty when the collection does not have the name.
+    public method getValues(string name) returns list of UploadedFileContract
+
+    // Get every name with the list of its files.
+    public method getAll() returns map of string to list of UploadedFileContract
+
+    // Get these names, each with the list of its files.
+    public method getOnly(many string names) returns map of string to list of UploadedFileContract
+
+    // Get every name except these, each with the list of its files.
+    public method getAllExcept(many string names) returns map of string to list of UploadedFileContract
+
+    // Get a copy with these lists, which replace every list.
+    public method with(map of string to list of UploadedFileContract files) returns a copy
+
+    // Get a copy with more files. They go to the end of the list of their name.
+    public method withAdded(map of string to list of UploadedFileContract files) returns a copy

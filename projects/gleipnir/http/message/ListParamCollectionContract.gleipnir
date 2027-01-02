@@ -1,0 +1,27 @@
+Gleipnir.Http.Message
+
+// Parameters whose name has a list of values, because a request can repeat a name. The names and the values keep the order of the request.
+contract ListParamCollectionContract
+    // Check whether the collection has a name.
+    public method has(string name) returns bool
+
+    // Get the first value of a name, or nothing when the collection does not have the name.
+    public method get(string name) returns string or nothing
+
+    // Get every value of a name, in order. The list is empty when the collection does not have the name.
+    public method getValues(string name) returns list of string
+
+    // Get every name with the list of its values.
+    public method getAll() returns map of string to list of string
+
+    // Get these names, each with the list of its values.
+    public method getOnly(many string names) returns map of string to list of string
+
+    // Get every name except these, each with the list of its values.
+    public method getAllExcept(many string names) returns map of string to list of string
+
+    // Get a copy with these lists, which replace every list.
+    public method with(map of string to list of string params) returns a copy
+
+    // Get a copy with more values. They go to the end of the list of their name.
+    public method withAdded(map of string to list of string params) returns a copy

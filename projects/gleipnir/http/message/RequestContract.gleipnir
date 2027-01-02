@@ -1,0 +1,26 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpRequestInvalidRequestTargetException
+import Gleipnir.Http.Message.MessageContract
+import Gleipnir.Http.Message.RequestMethod
+import Gleipnir.Http.Message.UriContract
+
+// A request that the application sends.
+contract RequestContract extends MessageContract
+    // Get the target that the first line of the request holds. It is the path and the query when nothing else is set.
+    public method getRequestTarget() returns string
+
+    // Get a copy with another target.
+    public method withRequestTarget(string requestTarget) returns a copy throws HttpRequestInvalidRequestTargetException
+
+    // Get the method.
+    public method getMethod() returns RequestMethod
+
+    // Get a copy with another method.
+    public method withMethod(RequestMethod method) returns a copy
+
+    // Get the uri.
+    public method getUri() returns UriContract
+
+    // Get a copy with another uri. The `Host` header changes with it, unless the caller keeps the old one.
+    public method withUri(UriContract uri, optional bool preserveHost is false) returns a copy

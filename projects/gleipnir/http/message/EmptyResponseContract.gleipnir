@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ResponseContract
+
+// A response with no body.
+contract EmptyResponseContract extends ResponseContract

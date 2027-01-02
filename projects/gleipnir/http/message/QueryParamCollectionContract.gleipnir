@@ -1,0 +1,5 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ListParamCollectionContract
+
+contract QueryParamCollectionContract extends ListParamCollectionContract

@@ -1,0 +1,50 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.AttributeParamCollectionContract
+import Gleipnir.Http.Message.CookieParamCollectionContract
+import Gleipnir.Http.Message.ParsedBodyParamCollectionContract
+import Gleipnir.Http.Message.QueryParamCollectionContract
+import Gleipnir.Http.Message.RequestContract
+import Gleipnir.Http.Message.ServerParamCollectionContract
+import Gleipnir.Http.Message.UploadedFileCollectionContract
+
+// A request that the application receives.
+contract ServerRequestContract extends RequestContract
+    // Get what the server knows about the request.
+    public method getServerParams() returns ServerParamCollectionContract
+
+    // Get a copy with other server parameters.
+    public method withServerParams(ServerParamCollectionContract server) returns a copy
+
+    // Get the cookies.
+    public method getCookieParams() returns CookieParamCollectionContract
+
+    // Get a copy with other cookies.
+    public method withCookieParams(CookieParamCollectionContract cookies) returns a copy
+
+    // Get the parameters of the query.
+    public method getQueryParams() returns QueryParamCollectionContract
+
+    // Get a copy with other parameters of the query.
+    public method withQueryParams(QueryParamCollectionContract query) returns a copy
+
+    // Get the uploaded files.
+    public method getUploadedFiles() returns UploadedFileCollectionContract
+
+    // Get a copy with other uploaded files.
+    public method withUploadedFiles(UploadedFileCollectionContract uploadedFiles) returns a copy
+
+    // Get the fields of the form in the body.
+    public method getParsedBody() returns ParsedBodyParamCollectionContract
+
+    // Get a copy with other fields of the form.
+    public method withParsedBody(ParsedBodyParamCollectionContract params) returns a copy
+
+    // Get the attributes.
+    public method getAttributes() returns AttributeParamCollectionContract
+
+    // Get a copy with other attributes.
+    public method withAttributes(AttributeParamCollectionContract attributes) returns a copy
+
+    // Check whether a script of a page sent the request, as the header `X-Requested-With` says.
+    public method isXmlHttpRequest() returns bool

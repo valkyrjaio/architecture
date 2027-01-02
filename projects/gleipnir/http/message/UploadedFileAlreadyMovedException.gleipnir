@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileRuntimeException
+
+// The file was moved already.
+exception UploadedFileAlreadyMovedException extends UploadedFileRuntimeException
+    public constructor(string message)

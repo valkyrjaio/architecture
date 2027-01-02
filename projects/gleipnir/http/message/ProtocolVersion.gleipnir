@@ -1,0 +1,12 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpMessageInvalidProtocolVersionException
+
+enum ProtocolVersion is string
+    case V1 = "1.0"
+    case V1_1 = "1.1"
+    case V2 = "2"
+    case V3 = "3"
+
+    // Get the version that a server reports. `2.0` is `2`, and `3.0` is `3`.
+    public static method fromVersion(string version) returns ProtocolVersion throws HttpMessageInvalidProtocolVersionException

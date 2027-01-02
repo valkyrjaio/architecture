@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamRuntimeException
+
+// The position cannot be moved there.
+exception HttpStreamSeekException extends HttpStreamRuntimeException
+    public constructor(string message)
