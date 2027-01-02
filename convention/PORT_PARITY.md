@@ -12,7 +12,8 @@ baseline does not move to accommodate a port.
 Two ports are at parity for a component when all of these hold:
 
 1. The component's hierarchy matches its `component/` document.
-2. Every canonical contract exists, with every canonical operation on it.
+2. Every canonical contract exists, with every canonical operation on it. Every canonical
+   class without a contract exists too, with every public method that its document names.
 3. Every canonical name matches, except as the document that defines the name
    permits.
 4. The component's tests cover the same behavior the other ports' tests cover.
