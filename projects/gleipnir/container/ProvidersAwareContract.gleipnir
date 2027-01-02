@@ -15,5 +15,5 @@ contract ProvidersAwareContract
     // Check whether an id is published.
     public method isPublished(ServiceId id) returns bool
 
-    // Run the publisher of an id.
+    // Run the publisher of an id. An id that is published already stays as it is.
     public method publish(ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything
