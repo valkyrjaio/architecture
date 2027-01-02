@@ -81,11 +81,11 @@ When the answer is yes, architecture defines it, and every language has it in th
 application binds its own class under the contract in the container, or another contract returns
 the class. The Orm manager returns its query builder factory in that way.
 
-| Class                       | Contract | Why                                                                                            |
-| --------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| A factory that is injected  | yes      | an application binds its own, such as the response factory or the job factory                  |
-| A factory of static methods | no       | a caller names the class, and [a contract holds no static method](STATIC_METHODS.md#the-rules) |
-| An entry                    | no       | nothing injects it, because it creates the container                                           |
+| Class                                                        | Contract | Why                                                                                            |
+| ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------- |
+| A factory that is injected, or that another contract returns | yes      | an application replaces it, such as the response factory or the job factory                    |
+| A factory of static methods                                  | no       | a caller names the class, and [a contract holds no static method](STATIC_METHODS.md#the-rules) |
+| An entry                                                     | no       | nothing injects it, because it creates the container                                           |
 
 [`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) defines the name of an
 entry. The [Application README](../component/application/README.md#extending-an-entry-point)
