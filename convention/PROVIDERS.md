@@ -107,7 +107,7 @@ This moves ownership of instantiation into the class. Use it when more than one 
 Otherwise construct the service in the publisher, which is the usual form. Neither form uses
 reflection or autowiring.
 
-**The container wraps every registration, in every port.** A provider declares a method reference; the container wraps
+**The provider collection wraps every registration, in every port.** A provider declares a method reference; the collection wraps
 it so that resolution always invokes something callable and no resolution path needs a conditional. The generated cache
 holds the reference in the shape the provider declared it, which is what makes the cached and uncached paths behave
 alike. See [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md).

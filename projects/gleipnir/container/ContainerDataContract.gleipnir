@@ -1,18 +1,9 @@
 Gleipnir.Container
 
-import Gleipnir.Container.PublishCallback
-import Gleipnir.Container.ServiceFactory
 import Gleipnir.Container.ServiceId
+import Gleipnir.Container.ServicePublisher
 
+// The data that the build tool generates for the provider collection.
 contract ContainerDataContract
-    // Get each alias with the id that it points to.
-    public method getAliases() returns map of ServiceId to ServiceId
-
     // Get the publisher of each id.
-    public method getCallbacks() returns map of ServiceId to PublishCallback
-
-    // Get the factory of each id, the singleton factories included.
-    public method getServices() returns map of ServiceId to ServiceFactory<object>
-
-    // Get each id that has a singleton factory.
-    public method getSingletons() returns map of ServiceId to ServiceId
+    public method getPublishers() returns map of ServiceId to ServicePublisher

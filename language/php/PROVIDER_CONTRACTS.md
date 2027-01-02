@@ -23,7 +23,7 @@ use Valkyrja\Http\Application\Provider\Contract\ComponentProviderContract as Htt
 // framework bootstrap — direct method calls, no cache needed
 foreach ($app->getProviders() as $component) {
     foreach ($component->getContainerProviders($app) as $provider) {
-        $container->register($provider); // direct call ✅
+        $providers->register($provider); // direct call ✅
     }
     if (! $component instanceof HttpComponentProviderContract) {
         continue; // the component serves no HTTP routes
@@ -36,8 +36,8 @@ foreach ($app->getProviders() as $component) {
 }
 ```
 
-`register()` stores each callback of the `publishers()` map, and the container runs a callback when something first
-resolves its id. Never pass a publisher to `bind()`. `bind()` takes a factory that returns the service, and a publisher
+`register()` of the provider collection stores each publisher of the `publishers()` map, and the container asks the
+collection to run one when something first resolves its id. Never pass a publisher to `bind()`. `bind()` takes a factory that returns the service, and a publisher
 returns nothing.
 
 Cache is a cold-start optimization for CGI and serverless deployments. Direct method calls are the
@@ -529,7 +529,7 @@ A provider list keeps the handler on the same class, so one file holds the route
 ## Design Note — Why Routes Cannot Use a Publisher-Style Map
 
 An early consideration was expressing routes the same way as container bindings — a map of route key to handler callable.
-This was rejected because routes are multi-dimensional data structures, not simple key→factory pairs.
+This was rejected because routes are multi-dimensional data structures, not simple key→publisher pairs.
 
 A route carries its request methods, its path, its name, its parameters with their constraints and defaults, its regex,
 its middleware for each stage, and its request and response structs — all in addition to the handler. The
@@ -543,5 +543,5 @@ The key is a second problem. A binding is keyed by the id it produces. The path 
 route itself, and the event id of a listener is in the listener itself. So the key is not available until the route or
 the listener is built.
 
-Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
+Container bindings by contrast are simple key→publisher pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.

@@ -446,7 +446,7 @@ the recommended answer for cold-start-sensitive deployments.
 
 ## 6. Container — Uniform Deferred Format
 
-The container's internal map of publishers always stores a function that takes nothing and returns the publisher — whether
+The provider collection's internal map of publishers always stores a function that takes nothing and returns the publisher — whether
 populated from a service provider at runtime or loaded from a cache data file. This makes the internal format identical in
 both paths, and resolution always calls the function with no conditional logic.
 
@@ -469,24 +469,47 @@ class UserServiceProvider(ServiceProviderContract):
         )
 ```
 
-**Container** — wraps the method reference in a lambda when it registers a provider. A lambda is enough here, because the
+**Provider collection** — wraps the method reference in a lambda when it registers a provider. A lambda is enough here, because the
 provider module is loaded already:
 
 ```python
-class Container(ContainerContract):
+class ProviderCollection(ProviderCollectionContract):
+    def __init__(self) -> None:
+        self._publishers = {}
+        self._published = set()
+
     def register(self, provider: ServiceProviderContract) -> None:
         for key, publisher in provider.publishers().items():
             # p=publisher keeps the value of this turn of the loop
-            self._callbacks[key] = lambda p=publisher: p
+            self._publishers[key] = lambda p=publisher: p
 
     def set_from_data(self, data: ContainerData) -> None:
-        # the cache data has the same format already — add it as it is
-        self._callbacks.update(data.callbacks)
+        # the cache data has the same format already, so it replaces the publishers as it is
+        self._publishers = dict(data.publishers)
+        self._published = set()
+
+    def is_deferred(self, key: str) -> bool:
+        return key in self._publishers and key not in self._published
+
+    def publish(self, container: ContainerContract, key: str) -> None:
+        if key in self._published or container.is_singleton(key) or container.is_service(key):
+            return
+
+        if key not in self._publishers:
+            raise ContainerInvalidReferenceException(key)
+
+        # the publisher sets the service on the container, and it returns nothing
+        self._publishers[key]()(container)
+        self._published.add(key)
+
+
+class Container(ContainerContract):
+    def __init__(self, providers: ProviderCollectionContract) -> None:
+        self._providers = providers
 
     def get_singleton(self, key: str) -> object:
-        if key not in self._instances and key in self._callbacks:
-            # the publisher sets the service on the container, and it returns nothing
-            self._callbacks.pop(key)()(self)
+        if key not in self._instances and self._providers.is_deferred(key):
+            self._providers.publish(self, key)
 
         return self._instances[key]
 ```
@@ -499,7 +522,7 @@ Writes each method reference as a function that holds the import of its provider
 The name of each function holds the module path of the provider and the name of the publisher. Providers in different
 modules can declare a publisher of the same name, and a second `def` of one name replaces the first without an error.
 The function of a route handler or a listener handler takes its name the same way.
-Cache matches the container's internal format exactly:
+Cache matches the internal format of the provider collection exactly:
 
 ```python
 from app.constant.app_service_id import AppServiceId  # loads at boot
@@ -514,7 +537,7 @@ def _app_provider_user_service_provider_publish_user_repository() -> Callable[[C
 class AppContainerData(ContainerData):
     def __init__(self) -> None:
         super().__init__(
-            callbacks={
+            publishers={
                 AppServiceId.USER_REPOSITORY: _app_provider_user_service_provider_publish_user_repository,
             },
         )
@@ -694,7 +717,7 @@ FastAPI is the framework that a Python developer compares with the port:
 
 - FastAPI resolves the dependencies of a handler for each request. In Valkyrja, a request of a
   worker reuses each singleton that the parent container holds as a built instance. The child container of the
-  request builds any other singleton once, for that request only. An alias that only the parent declares is the exception
+  request builds any other singleton once, for that request only
   ([The child container](../../projects/valkyrja/container/CONTAINER.md#the-child-container)).
 - FastAPI has no cache of its routes on disk. Valkyrja writes one, and it skips the walk of the providers.
 - FastAPI assumes a worker that lives long. Valkyrja supports CGI and a worker equally, so the cache helps most in a

@@ -11,7 +11,7 @@ This document holds no code example. The tool that writes these classes is in
 ## What they are
 
 A data class is a generated source file holding fully resolved registration data:
-every container binding, every listener, and every route, with nothing left to
+every publisher, every listener, and every route, with nothing left to
 discover.
 
 Loading one replaces the whole boot. Instead of walking the provider tree,
@@ -24,7 +24,7 @@ one object per component and is ready.
 
 | Class                | Holds                                            |
 | -------------------- | ------------------------------------------------ |
-| `AppContainerData`   | every binding, from every service provider       |
+| `AppContainerData`   | every publisher, from every service provider     |
 | `AppEventData`       | every listener, from every listener provider     |
 | `AppHttpRoutingData` | every HTTP route, from every HTTP route provider |
 | `AppCliRoutingData`  | every CLI route, from every CLI route provider   |

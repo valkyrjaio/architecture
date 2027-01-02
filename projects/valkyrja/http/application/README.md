@@ -208,17 +208,17 @@ child container, and it forwards every other operation to the parent,
 steps once, and sets the default timezone
 ([Booting](../../application/README.md#booting)).
 
-| Operation                 | Does                                                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `handle`                  | serves one request on a child, and binds the response sender where the entry passes one                       |
-| `bootstrapParentServices` | resolves the services the parent holds                                                                        |
-| `getChildApplication`     | constructs the child application for a request                                                                |
-| `getChildContainer`       | constructs the child container for a request                                                                  |
-| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
-| `handleRequest`           | resolves the request handler and runs it                                                                      |
-| `getRequest`              | builds the request from the runtime                                                                           |
-| `logThrowable`            | logs an error that no other part of the framework handled                                                     |
+| Operation                 | Does                                                                                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `bootstrap`               | runs `start` once, and returns the application                                                                                            |
+| `handle`                  | serves one request on a child, and binds the response sender where the entry passes one                                                   |
+| `bootstrapParentServices` | resolves the services the parent holds                                                                                                    |
+| `getChildApplication`     | constructs the child application for a request                                                                                            |
+| `getChildContainer`       | constructs the child container for a request                                                                                              |
+| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container and its provider collection on the child |
+| `handleRequest`           | resolves the request handler and runs it                                                                                                  |
+| `getRequest`              | builds the request from the runtime                                                                                                       |
+| `logThrowable`            | logs an error that no other part of the framework handled                                                                                 |
 
 A runtime entry point extends it, boots once, and calls `handle` per request:
 
@@ -228,12 +228,11 @@ class CustomApp extends WorkerApp {
 
     static run(config) {
         app = self.bootstrap(config)
-        data = app.getContainer().getData()
 
         // The runtime's own loop.
         while (runtime.hasRequest()) {
             try {
-                self.serve(app, data)
+                self.serve(app)
             } catch (throwable) {
                 // The answer comes first, so a log that fails does not take it away.
                 try {
@@ -245,7 +244,7 @@ class CustomApp extends WorkerApp {
         }
     }
 
-    static serve(app, data) {
+    static serve(app) {
         try {
             request = self.getRequest()
         } catch (HttpInvalidArgumentException) {
@@ -254,7 +253,7 @@ class CustomApp extends WorkerApp {
             return
         }
 
-        self.handle(app, data, request, new RuntimeResponseSender(runtime.getResponse()))
+        self.handle(app, request, new RuntimeResponseSender(runtime.getResponse()))
     }
 
     // Answers 400 with an empty body.

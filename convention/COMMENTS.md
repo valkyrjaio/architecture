@@ -171,9 +171,9 @@ signature, and it does not describe the implementation.
  * @template T of object
  *
  * @param class-string<T>                           $id       The service id
- * @param callable(self, array<array-key, mixed>):T $callable The callable
+ * @param callable(self, array<array-key, mixed>):T $factory The factory
  */
-public function bind(string $id, callable $callable): static;
+public function bind(string $id, callable $factory): static;
 ```
 
 A doc comment describes the method, not one implementation of the method. Every

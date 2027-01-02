@@ -74,7 +74,7 @@ container.bindAlias(ShortName, LongFullyQualifiedName)
 
 ### `bindSingleton` defers, `setSingleton` does not
 
-`bindSingleton` registers a callable and runs it on the first resolve, so nothing
+`bindSingleton` registers a factory and runs it on the first resolve, so nothing
 is built until something asks. `setSingleton` registers an object you already
 have.
 
@@ -103,12 +103,13 @@ report = container.getService(ReportContract, { month: 10 })
 an extra lookup for each one it tries. On a path that runs for every unit of
 work, name the kind.
 
-`get` also passes no arguments to the singleton path. A singleton registered
-under the id comes back as it was built, and the arguments are discarded without
-a report.
+`get` and `getAliased` fail when you pass arguments and the id holds a singleton. For an
+alias, the id that it points to decides. A
+singleton is one shared object, so it cannot follow the arguments of one call. An
+empty set of arguments is the same as none.
 
 ```text
-// Wrong where the arguments matter and a singleton holds the id.
+// Wrong where a singleton holds the id. The call fails.
 type = container.get(cast.type, { value: raw })
 
 // Right. The service path takes the arguments and builds for this call.
@@ -117,14 +118,15 @@ type = container.getService(cast.type, { value: raw })
 
 ## Inspecting
 
-| Method                | Answers                                                    |
-| --------------------- | ---------------------------------------------------------- |
-| `has`                 | whether anything is registered under an id                 |
-| `isSingleton`         | whether the id holds a singleton                           |
-| `isSingletonBinding`  | whether it has a singleton factory, built or not           |
-| `isSingletonInstance` | whether it holds one already built                         |
-| `isService`           | whether the id has a factory, a singleton factory included |
-| `isAlias`             | whether the id holds an alias                              |
+| Method                | Answers                                                         |
+| --------------------- | --------------------------------------------------------------- |
+| `has`                 | whether anything is registered under an id                      |
+| `isSingleton`         | whether the id holds a singleton                                |
+| `isSingletonBinding`  | whether it has a singleton factory, built or not                |
+| `isSingletonInstance` | whether it holds one already built                              |
+| `isService`           | whether the id has a factory, a singleton factory included      |
+| `getServiceFactory`   | the factory of the id, a singleton factory included, or nothing |
+| `isAlias`             | whether the id holds an alias                                   |
 
 ```text
 if (! container.has(ReportContract)) {
@@ -142,7 +144,8 @@ construction has already happened asks `isSingletonInstance`.
 ## Providers
 
 A provider is how a component registers what it offers. Application code does not
-call `bind` directly; a provider declares the bindings and the container runs it.
+call `bind` directly; a provider declares the bindings, and the container asks for one when somebody
+needs the service.
 
 A service provider declares `publishers`, returning a map of **service id to a
 named method reference**, and one static publisher method per entry.
@@ -175,29 +178,42 @@ tree, so a cached run would lose the binding.
 
 ### Registration is deferred until something resolves
 
-`register` takes a provider and records which ids it publishes. Nothing runs
-until something resolves one of those ids, and then the publisher for that id
-runs once.
+`ProviderCollectionContract` holds the publishers, and the container asks it for each service that it
+does not hold yet. `register` takes a provider and records which ids it publishes. Nothing runs
+until something resolves one of those ids.
 
-| Method        | Does                                              |
-| ------------- | ------------------------------------------------- |
-| `register`    | records a provider's publishers                   |
-| `isDeferred`  | answers whether an id has a publisher not yet run |
-| `isPublished` | answers whether an id's publisher has run         |
-| `publish`     | runs an id's publisher now                        |
+| Method         | Does                                                            |
+| -------------- | --------------------------------------------------------------- |
+| `register`     | records a provider's publishers                                 |
+| `has`          | answers whether an id has a publisher                           |
+| `getPublisher` | returns the publisher of an id, or nothing                      |
+| `isDeferred`   | answers whether an id has a publisher that did not run          |
+| `isPublished`  | answers whether the publisher of an id ran                      |
+| `publish`      | runs an id's publisher for the container, unless it ran already |
+
+A publisher registers a singleton or a service under its own id, and it runs at most once for each container. A service that you register directly is never replaced by a publisher: `publish` does
+nothing when the container, or its parent, has a singleton or a service under the id. An alias does not count.
+
+`publish` fails for an id that has no publisher, when the container has no singleton and no service under it. Ask `has` first
+when a provider registers the id only in some cases.
 
 ```text
-container.register(new LogServiceProvider())
+providers = new ProviderCollection()
+container = new Container(providers)
+
+providers.register(new LogServiceProvider())
 
 // Nothing has been built yet.
-container.isDeferred(LoggerContract)   // true
-container.isPublished(LoggerContract)  // false
+providers.isDeferred(LoggerContract)   // true
+providers.isPublished(LoggerContract)  // false
 
 // Resolving runs the publisher.
 logger = container.getSingleton(LoggerContract)
 
-container.isPublished(LoggerContract)  // true
+providers.isPublished(LoggerContract)  // true
 ```
+
+The publisher gets the container that you pass to `publish`. A container passes itself.
 
 An application pays for the components it uses rather than for every component it
 registered.
@@ -207,11 +223,13 @@ registered.
 A child container is scoped to one unit of work. It resolves what the parent
 holds, and anything registered on the child goes away when the unit of work does.
 
-It is constructed with the parent and the registrations, rather than asked for
-from the parent:
+It is constructed with the parent and a child of the provider collection, rather than
+asked for from the parent. The child collection starts as a clone: it has every publisher, and the
+record of which ones ran. What it runs or registers stays in the child.
+A child never changes its parent, so build each service that every unit of work shares before the first one starts:
 
 ```text
-child = new ChildContainer(container, data)
+child = new ChildContainer(container, new ChildProviderCollection(providers))
 
 child.setSingleton(ServerRequestContract, request)
 
@@ -231,50 +249,47 @@ process is the scope.
 
 ## Exporting and importing
 
-| Method        | Does                                                   |
-| ------------- | ------------------------------------------------------ |
-| `getData`     | returns the registrations as data                      |
-| `setFromData` | replaces everything with the registrations of the data |
-| `addFromData` | adds the registrations of the data                     |
+The provider collection exports and imports its publishers. The container has no
+export and no import.
+
+| Method        | Does                                                 |
+| ------------- | ---------------------------------------------------- |
+| `getData`     | returns the publishers as data                       |
+| `setFromData` | replaces every publisher with the ones from the data |
 
 The build tool reads the providers, writes the result as data, and a cached run
-loads it with `addFromData` rather than reading providers again. The data holds
+loads it with `setFromData` rather than reading providers again. The data holds
 each reference in the shape the provider declared it, which is what makes a
 cached run and an uncached run resolve alike.
 
-`setFromData` replaces everything that the container holds, the built objects included.
-`addFromData` adds to what the container holds. An imported alias, publisher or factory
-replaces the one that the container holds for the same id. An imported singleton binding
-makes a service of the same id a singleton. An object that is already built stays.
-
 ```text
 // What the build tool writes.
-data = container.getData()
+data = providers.getData()
 
 // What a cached run loads.
-container.addFromData(data)
+providers.setFromData(data)
 ```
 
 ## Failures
 
-| Failure                 | Raised when                                 |
-| ----------------------- | ------------------------------------------- |
-| an unregistered id      | nothing is registered under the id resolved |
-| a cyclic alias          | an alias chain returns to itself            |
-| an uncallable publisher | a publisher reference cannot be called      |
+| Failure                   | Raised when                                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher, no singleton and no service |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton                  |
+| a cyclic alias            | an alias chain returns to itself                                                                                        |
+| an uncallable publisher   | a publisher reference cannot be called                                                                                  |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.
 
 ## Service registration
 
-The entry that creates a container, or a child container, binds it to itself. So
+The entry creates the provider collection, creates the container with it, and
+binds both. An entry that creates a child container binds
+the child and its child collection in the child. So
 application code resolves the container the same way it resolves anything else.
 
-| Binding             | Is            |
-| ------------------- | ------------- |
-| `ContainerContract` | the container |
-
-**Two contracts, one container.** `ProvidersAwareContract` holds the operations for
-providers, and `ContainerContract` extends it. So every operation is available on the
-container.
+| Binding                      | Is                               |
+| ---------------------------- | -------------------------------- |
+| `ContainerContract`          | the container                    |
+| `ProviderCollectionContract` | the publishers of every provider |

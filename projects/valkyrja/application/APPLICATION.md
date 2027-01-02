@@ -446,8 +446,8 @@ default throwable handler, records the start time, sets the base path and sets
 the default timezone. A process runs `start` once.
 
 **`app` takes a protocol's config and returns that protocol's booted
-application.** It builds a new container and constructs the application. It
-then binds the config, runs the callbacks and loads the container data. `app`
+application.** It builds the provider collection and a new container, and constructs the
+application. It then binds the config, runs the callbacks and loads the container data into the collection. `app`
 changes nothing outside the container it builds. So a caller that already runs
 in a booted process calls a protocol entry's `app`, and keeps its own throwable
 handler, base path, start time and timezone.
@@ -485,7 +485,8 @@ the queue entries that run in a persistent process. Each one implements
 its protocol's application contract, answers `getContainer` with the child
 container, and forwards every other operation to its parent. The worker binds
 the child on the child container under the shared contract and under the
-protocol's contract, so neither resolves to the parent. Its parent is an
+protocol's contract, so neither resolves to the parent. It binds the child
+container and its provider collection there too. Its parent is an
 application of the same protocol, so the forwarded reader is always there.
 
 The shared forwarding lives in `Kernel/Abstract/ChildApplication`, and each

@@ -113,7 +113,7 @@ $instance = $type::fromValue($raw);
 
 The framework holds the class in a variable, and it must create an instance of
 that class. The cross-language solution is **container-registered factories**:
-the developer explicitly registers a callable that creates the type, and the
+the developer explicitly registers a factory that creates the type, and the
 framework calls it.
 
 A direct call such as `StringT::fromValue($raw)` is not this pattern. The caller
@@ -153,18 +153,17 @@ there instead. Http resolves in the matcher, so Http adds no caster.
 
 Two rules follow:
 
-- **Resolve the cast with `getService`, never `get`.** `get` tries the singleton
-  path first, and it passes no arguments there. A singleton under that id comes
-  back as it was built, and the value is discarded. `getService` passes the value
-  and builds each time ([`CONTAINER.md`](../projects/valkyrja/container/CONTAINER.md)).
+- **Resolve the cast with `getService`, never `get`.** `get` fails where a
+  singleton holds the id, because a singleton takes no arguments. `getService` passes the
+  value and builds each time ([`CONTAINER.md`](../projects/valkyrja/container/CONTAINER.md)).
 - **The registered factory returns the type contract.** The caller asks the built
   object for its value, so a factory that returns anything else cannot be used. A
   port that detects this names the cast and the binding key in the error, because
   neither is recoverable from the failure itself.
 
 ```java
-// Wrong — get tries the singleton path first and passes it no arguments, so a
-// singleton under this id comes back as it was built and the value is dropped.
+// Wrong — get fails where a singleton holds this id, because a singleton takes no
+// arguments.
 TypeContract type = container.get(cast.getType(), Map.of(VALUE, raw));
 ```
 

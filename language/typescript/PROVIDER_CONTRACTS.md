@@ -27,7 +27,7 @@ import {ComponentProviderContract as HttpComponentProviderContract} from '@valky
 // framework bootstrap — direct method calls, no cache needed
 for (const component of componentProviders) {
     for (const provider of component.getContainerProviders(app)) { // already an instance ✅
-        container.register(provider) // keeps each publisher until its key resolves ✅
+        providers.register(provider) // keeps each publisher until its key resolves ✅
     }
     // a component provider implements Http's contract when it declares the getter
     if (!HttpComponentProviderContract.instanceOf(component)) {
@@ -42,8 +42,8 @@ for (const component of componentProviders) {
 ```
 
 A publisher is not a factory, so the container never binds a publisher as one. A publisher takes the container, and
-registers its service there. `container.register()` therefore keeps the publisher, and calls the publisher when
-something first resolves the key.
+registers its service there. `providers.register()` therefore keeps the publisher, and the container asks for
+it when something first resolves the key.
 
 Cache is a cold-start optimization, not a correctness requirement.
 
@@ -475,7 +475,7 @@ methods that take only what they need, and no controller method takes the contai
 
 An early consideration was expressing routes the same way as container bindings — a map of route identifier to handler
 function, with the build tool reading function bodies directly. This was rejected because routes are multi-dimensional
-data structures, not simple key→factory pairs.
+data structures, not simple key→publisher pairs.
 
 A route carries these fields in addition to the handler:
 
@@ -492,5 +492,5 @@ key/function-body map would lose all metadata the router needs to build its disp
 The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These
 cannot be expressed as a flat key/body map without losing the data the event dispatcher requires.
 
-Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
+Container bindings by contrast are simple key→publisher pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.
