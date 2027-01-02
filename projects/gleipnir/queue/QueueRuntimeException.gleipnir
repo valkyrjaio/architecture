@@ -1,0 +1,9 @@
+Gleipnir.Queue
+
+import Gleipnir.Queue.QueueThrowable
+import Gleipnir.Throwable.ValkyrjaRuntimeException
+
+// The base of each exception for a failure while Queue runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception QueueRuntimeException extends ValkyrjaRuntimeException implements QueueThrowable

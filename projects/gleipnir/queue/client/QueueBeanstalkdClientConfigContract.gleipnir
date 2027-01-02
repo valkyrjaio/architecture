@@ -1,0 +1,18 @@
+Gleipnir.Queue.Client
+
+// The settings of a Beanstalkd queue.
+contract QueueBeanstalkdClientConfigContract
+    // The host of the server.
+    public property string queueBeanstalkdClientHost
+
+    // The port of the server.
+    public property int queueBeanstalkdClientPort
+
+    // The name of the tube.
+    public property string queueBeanstalkdClientTube
+
+    // The seconds that a worker has for a job, before the server gives the job to another one.
+    public property int queueBeanstalkdClientTimeToRelease
+
+    // The seconds that a worker waits for a job.
+    public property int queueBeanstalkdClientReserveTimeout

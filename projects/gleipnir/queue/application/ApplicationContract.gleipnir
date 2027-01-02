@@ -1,0 +1,9 @@
+Gleipnir.Queue.Application
+
+import Gleipnir.Application.ApplicationProviderCycleException
+import Gleipnir.Queue.Routing.QueueRouteProviderContract
+
+// The application that does jobs.
+contract ApplicationContract extends Gleipnir.Application.ApplicationContract
+    // Get the route providers of every component, in the order of registration.
+    public method getQueueProviders() returns list of QueueRouteProviderContract throws ApplicationProviderCycleException

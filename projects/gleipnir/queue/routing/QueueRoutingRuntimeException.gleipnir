@@ -1,0 +1,9 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Queue.QueueRuntimeException
+import Gleipnir.Queue.Routing.QueueRoutingThrowable
+
+// The base of each exception for a failure while the Queue routing runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception QueueRoutingRuntimeException extends QueueRuntimeException implements QueueRoutingThrowable

@@ -1,0 +1,12 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Routing.RouteContract
+
+contract RouterContract
+    // Find the route of a job, and run it. A job that no route has goes through the middleware of that stage, which gives the result.
+    public method dispatch(JobContract job) returns JobResult throws anything
+
+    // Run this route for a job.
+    public method dispatchRoute(JobContract job, RouteContract route) returns JobResult throws anything

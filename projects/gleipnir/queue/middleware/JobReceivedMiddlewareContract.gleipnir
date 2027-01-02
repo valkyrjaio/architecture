@@ -1,0 +1,9 @@
+Gleipnir.Queue.Middleware
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Middleware.JobReceivedHandlerContract
+
+contract JobReceivedMiddlewareContract
+    // Act on a job before the router gets it. Call the handler to go on with a job, or give a result to skip the router.
+    public method jobReceived(JobContract job, JobReceivedHandlerContract handler) returns JobContract or JobResult throws anything

@@ -1,0 +1,24 @@
+Gleipnir.Queue.Client
+
+// The settings of a queue that speaks AMQP.
+contract QueueAmqpClientConfigContract
+    // The host of the server.
+    public property string queueAmqpClientHost
+
+    // The port of the server.
+    public property int queueAmqpClientPort
+
+    // The name of the user.
+    public property string queueAmqpClientUser
+
+    // The password of the user.
+    public property string queueAmqpClientPassword
+
+    // The virtual host.
+    public property string queueAmqpClientVhost
+
+    // The name of the queue.
+    public property string queueAmqpClientQueue
+
+    // The name of the exchange. It is empty for the default one.
+    public property string queueAmqpClientExchange

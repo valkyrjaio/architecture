@@ -1,0 +1,14 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Routing.RouteNotMatchedMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract RouteNotMatchedHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<RouteNotMatchedMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, give back the result.
+    public method routeNotMatched(JobContract job, JobResult result) returns JobResult throws anything

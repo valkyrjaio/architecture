@@ -1,0 +1,6 @@
+Gleipnir.Queue
+
+import Gleipnir.Queue.QueueThrowable
+
+// An application marks a throwable with this contract when another attempt cannot help. The job then fails at once. Code that catches `QueueThrowable` catches such a throwable too.
+contract QueueNonRetryableThrowable extends QueueThrowable

@@ -1,0 +1,9 @@
+Gleipnir.Queue.Client
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Queue.Client.ClientContract
+
+// Which client an application gets.
+contract QueueClientConfigContract
+    // The client that the application gets when it asks for none by name.
+    public property ServiceId<ClientContract> defaultQueueClient

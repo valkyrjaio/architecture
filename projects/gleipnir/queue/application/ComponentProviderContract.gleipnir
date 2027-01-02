@@ -1,0 +1,9 @@
+Gleipnir.Queue.Application
+
+import Gleipnir.Queue.Application.ApplicationContract
+import Gleipnir.Queue.Routing.QueueRouteProviderContract
+
+// What one component adds to a Queue application.
+contract ComponentProviderContract extends Gleipnir.Application.ComponentProviderContract
+    // Get the route providers of this component.
+    public method getQueueProviders(ApplicationContract application) returns list of QueueRouteProviderContract

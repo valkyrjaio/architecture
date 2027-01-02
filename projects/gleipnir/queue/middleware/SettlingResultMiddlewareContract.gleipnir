@@ -1,0 +1,9 @@
+Gleipnir.Queue.Middleware
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Middleware.SettlingResultHandlerContract
+
+contract SettlingResultMiddlewareContract
+    // Act on a result before the queue gets it. Call the handler to go on.
+    public method settlingResult(JobContract job, JobResult result, SettlingResultHandlerContract handler) returns JobResult throws anything

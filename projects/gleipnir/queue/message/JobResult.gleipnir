@@ -1,0 +1,21 @@
+Gleipnir.Queue.Message
+
+// What the queue does with a job after its handler.
+enum JobResult is string
+    // The job is done.
+    case ACK = "ack"
+
+    // Deliver the job again, after its retry delay.
+    case RETRY = "retry"
+
+    // The handler gave up. Another attempt cannot help.
+    case FAIL = "fail"
+
+    // The job used every attempt.
+    case DEAD_LETTER = "dead_letter"
+
+    // Check whether the job is over, which is every result except `RETRY`.
+    public method isTerminal() returns bool
+
+    // Check whether the job is over and did not succeed.
+    public method isDeadLettered() returns bool

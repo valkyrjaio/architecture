@@ -1,0 +1,14 @@
+Gleipnir.Queue.Middleware
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Middleware.ThrowableCaughtMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract ThrowableCaughtHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, give back the result.
+    public method throwableCaught(JobContract job, JobResult result, throwable throwable) returns JobResult throws anything

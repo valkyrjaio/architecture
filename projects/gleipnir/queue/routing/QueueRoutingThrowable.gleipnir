@@ -1,0 +1,6 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Queue.QueueThrowable
+
+// The contract of every exception of the Queue routing. A caller tests for it to find them all.
+contract QueueRoutingThrowable extends QueueThrowable

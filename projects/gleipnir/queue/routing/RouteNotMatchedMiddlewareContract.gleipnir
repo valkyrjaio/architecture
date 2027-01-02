@@ -1,0 +1,9 @@
+Gleipnir.Queue.Routing
+
+import Gleipnir.Queue.Message.JobContract
+import Gleipnir.Queue.Message.JobResult
+import Gleipnir.Queue.Routing.RouteNotMatchedHandlerContract
+
+contract RouteNotMatchedMiddlewareContract
+    // Act on a job that no route has. Call the handler to go on.
+    public method routeNotMatched(JobContract job, JobResult result, RouteNotMatchedHandlerContract handler) returns JobResult throws anything
