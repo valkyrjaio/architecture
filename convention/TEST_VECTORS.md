@@ -460,7 +460,11 @@ the components and the adapters that the port implements:
     "event",
     "http"
   ],
-  "adapters": { "filesystem": ["s3"] }
+  "adapters": {
+    "filesystem": [
+      "s3"
+    ]
+  }
 }
 ```
 
