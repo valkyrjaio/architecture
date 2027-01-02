@@ -170,8 +170,7 @@ structure.
 | `escape`                        | escapes a value for output                 |
 | `render`                        | renders the template, and then its layout  |
 
-`setVariables` replaces every variable that the template holds, and a layout that
-renders after it does not receive the earlier ones. `addVariables` keeps them, and a
+`setVariables` replaces every variable that the template holds. `addVariables` keeps them, and a
 variable of the same name takes the new value. `getVariable` returns nothing for a key
 the template does not hold.
 
@@ -182,7 +181,11 @@ template.addVariables({ title: "Profile" })  // title is "Profile", and user sta
 template.setVariables({ title: "Error" })    // only title is left
 ```
 
-An Orka template has a directive for each of them, `@setvariables` and `@addvariables`.
+A page can make either call while it renders. The page keeps the variables that it
+started with, and the call applies to each partial and layout that renders after it. After
+`setVariables`, they receive only the variables of that call, and not those that `render`
+was given. After `addVariables`, they receive the earlier ones too. A partial also receives
+the variables that are passed to `getPartial`.
 
 ### Compose with a layout and blocks
 
@@ -245,6 +248,9 @@ beside it:
 | `@block("content")`                    | `getBlock`              |
 | `@hasblock("sidebar")` … `@endif`      | `hasBlock`              |
 | `@partial("order/lines")`              | `getPartial`            |
+| `@setvariable("title", "Home")`        | `setVariable`           |
+| `@setvariables({ title: "Home" })`     | `setVariables`          |
+| `@addvariables({ title: "Home" })`     | `addVariables`          |
 
 ### Pass data in, do not reach out
 

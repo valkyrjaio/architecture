@@ -77,7 +77,7 @@ whether the value replaces what the host holds.
 host holds the errors of that call and no other. After `addErrors`, it holds the earlier
 errors too.
 
-**With a key, the rule applies to one entry.** Every other entry always stays:
+**A method that takes one key or one item changes one entry.** Every other entry stays:
 
 - `set` takes the key and the value, and it replaces that entry, such as
   `setVariable(name, value)`.
@@ -85,9 +85,11 @@ errors too.
   holds one value for a key, the new item replaces the one with the same key. Where it holds
   a list, the item joins the list. `add` and `withAdded` take one key and its
   value only for such a list, for example `withAddedAttribute(name, value)`.
-- A method that takes a map treats each entry in the same way. `withAdded(params)` replaces
-  the value of a key that holds one value, and appends where a key holds a list. It keeps
-  every key that the map does not name.
+
+**A method that takes the whole collection applies the rule to the whole collection.**
+`setVariables(variables)` leaves only the entries of that call. `addVariables(variables)` and
+`withAdded(params)` keep every key that the map does not name. For a key that it names, they
+replace the value where the key holds one value, and append where it holds a list.
 
 `with` is the immutable form. It clones the host, sets the value on the clone, and
 returns the clone. The original is untouched, so a caller that holds a reference to it
