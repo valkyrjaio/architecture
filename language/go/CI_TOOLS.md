@@ -59,15 +59,15 @@ limits: 25 lines, and a complexity of 10.
 **Every check green, all tests pass, coverage 100%.** Run the full gate with `make ci`,
 from the root `Makefile`:
 
-| Step           | Does                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `tidy-check`   | fails when `go.mod` or `go.sum` is not tidy                                                                  |
-| `config-check` | fails when `.golangci.yml` differs from the shared configuration                                             |
-| `header-check` | fails when a Go file has no license header, or the wrong one                                                 |
-| `fmt-check`    | fails when `gofmt` or `goimports` finds a difference                                                         |
-| the analyzer   | checks the architecture, on `go/analysis`                                                                    |
-| `lint`         | runs `golangci-lint`                                                                                         |
-| `coverage`     | runs the tests, and fails below 100% statement coverage in any profile ([`TESTING.md`](TESTING.md#coverage)) |
+| Step           | Does                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| `tidy-check`   | fails when `go.mod` or `go.sum` is not tidy                                                   |
+| `config-check` | fails when `.golangci.yml` differs from the shared configuration                              |
+| `header-check` | fails when a Go file has no license header, or the wrong one                                  |
+| `fmt-check`    | fails when `gofmt` or `goimports` finds a difference                                          |
+| the analyzer   | checks the architecture, on `go/analysis`                                                     |
+| `lint`         | runs `golangci-lint`                                                                          |
+| `coverage`     | runs the tests, and fails below 100% statement coverage ([`TESTING.md`](TESTING.md#coverage)) |
 
 - **The ruleset must require one check for each of the jobs** `golangci-lint`, `Architecture` and `Test`.
 - **Use `make coverage`, not `go test -cover`.** `go test -cover` reports the coverage and
