@@ -68,9 +68,9 @@ resolves through. `ProvidersAwareContract` is what the application's boot and th
 build tool use to register providers and ask which have run. A caller that only
 resolves services never sees the second. Neither contract extends the other, and the
 container satisfies both. Code that registers a provider resolves
-`ProvidersAwareContract` from the container, and a publisher does the same. Each
-container, a child included, is bound to itself under both contracts, so a
-publisher that runs in a child registers in the child. The
+`ProvidersAwareContract` from the container, and a publisher does the same. The
+entry that creates a container, or a child container, binds it to itself under
+both contracts, so a publisher that runs in a child registers in the child. The
 parent of a child container satisfies both contracts, because the child asks it
 which publishers have run.
 

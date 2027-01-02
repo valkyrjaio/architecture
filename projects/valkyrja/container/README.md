@@ -266,8 +266,9 @@ it happened rather than as a null further on.
 
 ## Service registration
 
-The component's provider binds the container itself, so application code resolves
-the container the same way it resolves anything else.
+The entry that creates a container, or a child container, binds it to itself under
+both contracts. So application code resolves the container the same way it resolves
+anything else.
 
 | Binding                  | Is                                          |
 | ------------------------ | ------------------------------------------- |
