@@ -233,22 +233,37 @@ class CustomApp extends WorkerApp {
         // The runtime's own loop.
         while (runtime.hasRequest()) {
             try {
-                self.handle(
-                    app,
-                    data,
-                    self.getRequest(),
-                    new RuntimeResponseSender(runtime.getResponse()),
-                )
+                self.serve(app, data)
             } catch (throwable) {
-                self.logThrowable(throwable)
-                self.endFailedResponse(runtime.getResponse())
+                // The answer comes first, so a log that fails does not take it away.
+                try {
+                    self.endFailedResponse(runtime.getResponse())
+                } finally {
+                    self.logThrowable(throwable)
+                }
             }
         }
     }
 
-    // Answers 500 when nothing was sent, and closes the connection when only a part was sent.
-    // It changes nothing after a complete delivery.
-    protected static endFailedResponse(response) { }
+    static serve(app, data) {
+        try {
+            request = self.getRequest()
+        } catch (HttpInvalidArgumentException) {
+            self.answerInvalidRequest(runtime.getResponse())
+
+            return
+        }
+
+        self.handle(app, data, request, new RuntimeResponseSender(runtime.getResponse()))
+    }
+
+    // Answers 400 with an empty body.
+    static answerInvalidRequest(response) { }
+
+    // Answers 500 with an empty body when nothing was sent, without the headers and the
+    // cookies of the failed response. Closes the connection when only a part was sent.
+    // Changes nothing after a complete delivery.
+    static endFailedResponse(response) { }
 }
 ```
 
@@ -265,8 +280,8 @@ class CustomApp extends WorkerApp {
 }
 ```
 
-Warning: take no service from the container in `logThrowable`. The container can be what
-failed.
+Warning: take no service from the container in `logThrowable`, because the container can be
+what failed. An override must never throw, because nothing catches its error.
 
 The example shows static steps. A port whose entry points hold instance steps
 drops `static`
