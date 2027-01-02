@@ -334,7 +334,7 @@ provider and its application config.
 | `<P>/Application/Entry/App`                                   | the protocol's default entry point                                                  |
 | `<P>/Application/Entry/Abstract/App`                          | the boot steps the protocol's entries share, for a protocol with a worker base      |
 | `<P>/Application/Entry/Abstract/WorkerApp`                    | the worker base for a persistent runtime                                            |
-| `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server, or an entry for one request              |
+| `<P>/Application/Entry/<Runtime>/<Runtime>App`                | one per runtime that needs its own server, or the HTTP entry for one request        |
 
 **A class takes the name of the role it fills, and the protocol segment carries
 the protocol.** A component provider and a config keep the protocol prefix. The
@@ -422,10 +422,10 @@ the controllers, the routing data and the providers. Only the server that drives
 them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
-**Where the default entry of a port is a persistent worker, the port has an entry
-for one request too**, because every port supports both modes
+**Where the default HTTP entry of a port is a persistent worker, the port has an HTTP
+entry for one request too**, because every port supports both modes
 ([`PORTS.md`](../../convention/PORTS.md)). In the framework, that entry also gets a directory with a
-`<Runtime>App` inside it. It extends the protocol's `Entry/Abstract/App`, and not the
+`<Runtime>App` inside it. It extends HTTP's `Entry/Abstract/App`, and not the
 worker base. The README of the language names the entry.
 
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
