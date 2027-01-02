@@ -756,8 +756,8 @@ document counts as a bug fix.
 
 Fix a bug on the lowest affected `??.x` branch that the port supports, and open one
 pull request for it. The cherry-pick workflow copies the merged fix to every higher
-supported branch and to `master`. A pick that conflicts opens a pull request of its
-own, and a person resolves it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
+supported branch and to `master`. A pick that conflicts or fails its CI opens a pull
+request of its own, and a person finishes it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
 
 Fix a bug on `master` when the port supports no affected `??.x` branch.
 [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each
