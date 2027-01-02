@@ -778,6 +778,20 @@ the runtime. An entry that sends only the response object loses that cookie.
 Warning: a cookie that code adds in the `ResponseSent` stage reaches nobody, because the
 client has the response already.
 
+### An error that nothing else handled
+
+**A worker entry handles each error that no other part of the framework handled.** Such an
+error can come from a step outside `handle`, such as the delivery of the response. It can
+also come from `handle` in debug mode. One failed request then never stops the server.
+
+- **The entry logs the error.** It uses the log of the runtime and no service of the
+  application, because the container can be what failed.
+- **The entry answers 500 when no part of the response was sent.** The answer has an empty
+  body. The entry first discards what the failed response had prepared, such as its status,
+  its headers and its cookies.
+- **The entry sends no second status when a part of the response was sent.**
+- **The server goes on with the next request.** A runtime can replace the worker that failed.
+
 ---
 
 ## Structs
