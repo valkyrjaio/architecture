@@ -455,10 +455,18 @@ the components and the adapters that the port implements:
 ```json
 {
   "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
-  "components": ["container", "event", "http"],
+  "components": [
+    "container",
+    "event",
+    "http"
+  ],
   "adapters": { "filesystem": ["s3"] }
 }
 ```
+
+**Write `components` in alphabetical order, with one component on each line.** A person then
+reads the list at a glance, and two pull requests that each add a component conflict less
+often.
 
 A parity test in the port's own suite reads the manifest and applies these rules:
 
@@ -520,7 +528,9 @@ harness reads:
 ```json
 {
   "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
-  "components": ["container"]
+  "components": [
+    "container"
+  ]
 }
 ```
 
