@@ -103,6 +103,8 @@ contract ContainerContract
 ```
 
 - **The first line is the namespace.** Each type that the proto names has an `import`, so a reader sees what the contract needs.
+- **When two types share a name, a proto writes the whole path of the one that lives elsewhere,** such as
+  `contract ApplicationContract extends Gleipnir.Application.ApplicationContract`. Such a type has no `import`.
 - **The order of the proto is the order of the code,** for the methods and for the arguments.
 - **Each method has a description.** It says what the method does for the caller, and never how an implementation does it.
 - **A comment above a type is for the reader of the proto.** No language copies it, because a type carries no doc comment

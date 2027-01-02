@@ -55,6 +55,7 @@ class Config extends HttpConfig {
             key: "a secret this environment holds",
             dataPath: "src/App/Http/Data",
             dataNamespace: "App.Http.Data",
+            applicationName: "orders",
             providers: [
                 new AppHttpComponentProvider(),
             ],
@@ -72,19 +73,20 @@ one.
 
 `ConfigContract` declares what every application config carries.
 
-| Property        | Holds                                               | Default                        |
-| --------------- | --------------------------------------------------- | ------------------------------ |
-| `namespace`     | the application's own source namespace              | `App`                          |
-| `dir`           | the application's source directory                  | —                              |
-| `version`       | the application's own version                       | the framework's own version    |
-| `environment`   | which environment this is                           | `production`                   |
-| `debugMode`     | whether the application reports detail on a failure | off                            |
-| `timezone`      | the default timezone                                | `UTC`                          |
-| `key`           | the application secret                              | none                           |
-| `dataPath`      | where the generated data classes are written        | a path under the application   |
-| `dataNamespace` | the namespace matching that path                    | the namespace for that path    |
-| `providers`     | the component providers to register                 | the framework's own aggregator |
-| `callbacks`     | the publish callbacks to run                        | none                           |
+| Property          | Holds                                               | Default                        |
+| ----------------- | --------------------------------------------------- | ------------------------------ |
+| `namespace`       | the application's own source namespace              | `App`                          |
+| `dir`             | the application's source directory                  | —                              |
+| `version`         | the application's own version                       | the framework's own version    |
+| `environment`     | which environment this is                           | `production`                   |
+| `debugMode`       | whether the application reports detail on a failure | off                            |
+| `timezone`        | the default timezone                                | `UTC`                          |
+| `key`             | the application secret                              | none                           |
+| `dataPath`        | where the generated data classes are written        | a path under the application   |
+| `dataNamespace`   | the namespace matching that path                    | the namespace for that path    |
+| `applicationName` | the name of the application, for a person to read   | `valkyrja`                     |
+| `providers`       | the component providers to register                 | the framework's own aggregator |
+| `callbacks`       | the publish callbacks to run                        | none                           |
 
 `ApplicationInfo` holds the framework's own version, its build time and the art
 it prints. `version` defaults to the version there, and an application sets its
@@ -99,11 +101,6 @@ application's own. The Crypt component throws when it runs with no key.
 
 `start` sets the default timezone from `timezone`. An invalid `timezone` id
 throws `ApplicationInvalidTimezoneIdException`.
-
-The contract that carries `applicationName` varies. A port holds it on the base
-config, or on the config of the protocol that prints it. A port that shows no
-identity declares it nowhere. The name is read where an identity is shown, and
-nothing else reads it.
 
 ### One config contract per protocol
 

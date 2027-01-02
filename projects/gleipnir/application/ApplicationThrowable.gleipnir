@@ -1,0 +1,6 @@
+Gleipnir.Application
+
+import Gleipnir.Throwable.ThrowableContract
+
+// The contract of every exception of the Application component. A caller tests for it to find them all.
+contract ApplicationThrowable extends ThrowableContract

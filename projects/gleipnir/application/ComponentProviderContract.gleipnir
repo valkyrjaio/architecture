@@ -1,0 +1,16 @@
+Gleipnir.Application
+
+import Gleipnir.Application.ApplicationContract
+import Gleipnir.Container.ServiceProviderContract
+import Gleipnir.Event.ListenerProviderContract
+
+// What one component adds to an application. The contract of a protocol adds the route providers of that protocol.
+contract ComponentProviderContract
+    // Get the component providers that this component needs. The application registers them before this one.
+    public method getComponentProviders(ApplicationContract application) returns list of ComponentProviderContract
+
+    // Get the service providers of this component.
+    public method getContainerProviders(ApplicationContract application) returns list of ServiceProviderContract
+
+    // Get the listener providers of this component.
+    public method getEventProviders(ApplicationContract application) returns list of ListenerProviderContract

@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/application`](../../gleipnir/application/ApplicationContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -155,24 +156,20 @@ the build tool reads it statically.
 
 The base config declares the application's identity and environment:
 
-| Setting         | Says                                                |
-| --------------- | --------------------------------------------------- |
-| `version`       | the application's own version                       |
-| `environment`   | which environment this is                           |
-| `debugMode`     | whether the application reports detail on a failure |
-| `timezone`      | the default timezone, as a valid timezone id        |
-| `key`           | the application secret, with no default             |
-| `namespace`     | the application's own source namespace              |
-| `dir`           | the application's source directory                  |
-| `dataPath`      | where the generated data classes are written        |
-| `dataNamespace` | the namespace those generated classes take          |
-| `providers`     | the component providers to register                 |
-| `callbacks`     | the publish callbacks to run                        |
-
-The application's own **name** is also configured, and which contract carries it
-varies: a port holds it on the base config, or on the config of the protocol that
-prints it. The name is read where an identity is shown, so either placement
-works, and nothing else reads it.
+| Setting           | Says                                                |
+| ----------------- | --------------------------------------------------- |
+| `version`         | the application's own version                       |
+| `environment`     | which environment this is                           |
+| `debugMode`       | whether the application reports detail on a failure |
+| `timezone`        | the default timezone, as a valid timezone id        |
+| `key`             | the application secret, with no default             |
+| `namespace`       | the application's own source namespace              |
+| `dir`             | the application's source directory                  |
+| `dataPath`        | where the generated data classes are written        |
+| `dataNamespace`   | the namespace those generated classes take          |
+| `applicationName` | the name of the application, for a person to read   |
+| `providers`       | the component providers to register                 |
+| `callbacks`       | the publish callbacks to run                        |
 
 **`start` sets the default timezone, and nothing else does.** The timezone is a
 process-wide setting, so `start` sets it beside the other process-wide steps.
