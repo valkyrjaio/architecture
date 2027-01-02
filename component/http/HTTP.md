@@ -802,7 +802,8 @@ then never stops the server.
   gives no access to the connection, the entry logs the error and writes nothing more.
 - **The server goes on with the next request.** A runtime can replace the worker that failed.
 
-An entry can leave the log and the 500 to a runtime that does both.
+An entry can leave the log and the 500 to a runtime that does both. It then does not call
+`logThrowable`.
 
 The throwable handler of the process does not get this error, because the entry catches it
 first. Debug mode then shows no error page, and the detail is in the log.
