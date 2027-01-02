@@ -49,7 +49,8 @@ method. Give a step its own method when it does one of these:
 
 Name a step with the prefixes in [`METHOD_NAMING.md`](METHOD_NAMING.md). Do not
 add a step to the contract of the class. The contract holds what a caller needs,
-and a step is for a subclass.
+and a step is for a subclass. Each language chooses its own steps
+([`STRUCTURE.md`](STRUCTURE.md#what-architecture-defines-about-a-class)).
 
 ```php
 // Wrong — a subclass that changes the text must write the request again.

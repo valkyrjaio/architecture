@@ -60,6 +60,40 @@ namespace Valkyrja\Log\Logger\Abstract;
 abstract class Logger implements LoggerContract {}
 ```
 
+## What architecture defines about a class
+
+**The test: would a person who moves from one language to another notice the difference?**
+When the answer is yes, architecture defines it, and every language has it in the same way.
+
+- **Defined:** the class, its public methods, what each method returns, and how it fails. The
+  shared cases check the results ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
+- **Not defined:** the protected steps inside the class. Each language chooses its own
+  [small steps](EXTENSIBILITY.md#which-steps-become-a-method). Otherwise each small refactor
+  needs a change in architecture and in every language.
+- **Defined after all:** a step that a document names for an application to override. The boot
+  steps of an entry are the main case, because an application overrides and calls them.
+
+### Which class has a contract
+
+**A class that does work has a contract only when an application swaps it through the
+container.** The application then binds its own class under the contract.
+
+| Class                       | Contract | Why                                                                                            |
+| --------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| A factory that is injected  | yes      | an application binds its own, such as the response factory or the job factory                  |
+| A factory of static methods | no       | a caller names the class, and [a contract holds no static method](STATIC_METHODS.md#the-rules) |
+| An entry                    | no       | nothing injects it, because it creates the container                                           |
+
+[`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) defines the name and
+the boot steps of an entry. The `README.md` of each language says which servers that language
+supports.
+
+This test is not for a contract that the container does not bind. A message, an entity and a
+middleware have a contract, because an application writes its own implementation of it.
+
+**A class that only one language has goes in the documents of that language.** The factories
+for the PSR interfaces of PHP are an example.
+
 ## The order of the methods
 
 The `Order` table of the component document sets the order of the methods of a contract,

@@ -71,3 +71,5 @@ ApplicationContract
 
 This applies in every port. The suffix is the signal to any developer that this type is a contract — never instantiated,
 always implemented.
+
+[`STRUCTURE.md`](STRUCTURE.md#which-class-has-a-contract) says which class has a contract.
