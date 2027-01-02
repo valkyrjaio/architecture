@@ -3,7 +3,7 @@ Gleipnir.Grpc.Routing
 import Gleipnir.Grpc.GrpcRuntimeException
 import Gleipnir.Grpc.Routing.GrpcRoutingThrowable
 
-// The base of each exception for a failure while the gRPC routing runs.
+// The base of each exception for a failure of the gRPC routing while the program runs.
 // Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
 // name of the exception that was thrown says what went wrong.
 abstract exception GrpcRoutingRuntimeException extends GrpcRuntimeException implements GrpcRoutingThrowable
