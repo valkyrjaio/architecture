@@ -564,7 +564,8 @@ each request. `CgiApp` boots, serves that request, and returns. It is not a work
 `entry.abstract_.App` and not `WorkerApp`.
 
 **In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the
-protocol. The default HTTP entry is `app.http.App`, and the entry for Jetty is `app.http.JettyApp`.
+protocol. The default HTTP entry is `app.http.App`, the entry for Jetty is `app.http.JettyApp`, and the entry for one request
+is `app.http.CgiApp`.
 [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
 
 ### The SDK of a runtime is optional
