@@ -30,6 +30,14 @@ the tool. In a `ci-*` package, the command writes the compiled output.
 Prettier config: 4-space indent, single quotes, `printWidth: 120`, trailing
 commas `all`.
 
+**Prettier formats `parity.json` with the parser `json-stringify`.** The default parser joins
+a short list on one line, and [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md#the-manifest)
+requires one name on each line. This parser writes each list of the file that way:
+
+```js
+overrides: [{ files: 'parity.json', options: { parser: 'json-stringify' } }],
+```
+
 ## Why these tools
 
 - **ESLint and Prettier** do different work, and the port needs both. Prettier does the format. ESLint with

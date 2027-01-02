@@ -455,10 +455,23 @@ the components and the adapters that the port implements:
 ```json
 {
   "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
-  "components": ["container", "event", "http"],
-  "adapters": { "filesystem": ["s3"] }
+  "components": [
+    "container",
+    "event",
+    "http"
+  ],
+  "adapters": {
+    "filesystem": [
+      "s3"
+    ]
+  }
 }
 ```
+
+**Write `components` in alphabetical order, with one component on each line.** A person then
+reads the list at a glance, and two pull requests that each add a component conflict less
+often. Each other list of the manifest also has one name on each line, so the whole file has
+one form. The indent is free, because each language has its own.
 
 A parity test in the port's own suite reads the manifest and applies these rules:
 
@@ -498,7 +511,12 @@ A port that is not finished names each missing component provider in
 `unbuiltProviders`, by its neutral name ([`PROVIDERS.md`](PROVIDERS.md)):
 
 ```json
-{ "unbuiltProviders": ["queue-client", "view"] }
+{
+  "unbuiltProviders": [
+    "queue-client",
+    "view"
+  ]
+}
 ```
 
 The key applies only to the provider table. The test fails when a component provider
@@ -520,7 +538,9 @@ harness reads:
 ```json
 {
   "vectors": "2bda1bde0b2204febc91fbff1c0b6fefc894d3de",
-  "components": ["container"]
+  "components": [
+    "container"
+  ]
 }
 ```
 
