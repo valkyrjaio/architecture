@@ -56,7 +56,7 @@ contract RouteContract
     public method hasProvidedArgument(string name) returns bool
 
     // Get the first value that the input has for an argument. It is the default of the caller when the value is missing or empty, and when the route does not declare the argument.
-    public method getArgumentValue(string name, optional string default is "") returns string
+    public method getArgumentValue(string name, optional string defaultValue is "") returns string
 
     // Get a copy with other arguments, which replace every one.
     public method withArguments(many ArgumentParameterContract arguments) returns a copy
@@ -80,7 +80,7 @@ contract RouteContract
     public method hasProvidedOption(string name) returns bool
 
     // Get the first value that the input has for an option. When the value is missing or empty, it is the default of the caller, or else the default value of the option, or else empty.
-    public method getOptionValue(string name, optional string or nothing default is nothing) returns string
+    public method getOptionValue(string name, optional string or nothing defaultValue is nothing) returns string
 
     // Get a copy with other options, which replace every one.
     public method withOptions(many OptionParameterContract options) returns a copy
