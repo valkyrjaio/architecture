@@ -556,7 +556,7 @@ protocol. The default HTTP entry is `App\Http\App`, and the entry for OpenSwoole
 it is the value of the case.
 
 **A field whose name is not a valid PHP identifier needs a string-backed enum.** A case cannot have the name `tags[]`, so
-the value of the case holds it. PHP gives each case of a backed enum a value, so every other field states its name too:
+the value of the case holds it. PHP requires a value for each case of a backed enum, so every other field states its name too:
 
 ```php
 enum SearchRequestStruct: string implements RequestStructContract

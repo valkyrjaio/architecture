@@ -558,13 +558,24 @@ struct CreateUserRequestStruct implements RequestStructContract {
 | ------------------------------------- | ----------------------------------------------- |
 | `getValidationRules`                  | the rules each field satisfies                  |
 | `validate`                            | the validator for this request                  |
-| `getDataFromRequest`                  | the declared fields, and nothing else           |
+| `getDataFromRequest`                  | the declared fields that the request holds      |
 | `determineIfRequestContainsExtraData` | whether the request carries an undeclared field |
 
 #### A field that holds a list
 
-A field takes one value. Override `getListFields` to name each field that holds a list.
-The method is protected, and it returns an empty list by default.
+A field takes one value by default. Override `getListFields` to name each field that holds
+a list. The method is protected, and it returns an empty list by default.
+
+An application gets a list only where it expects one. If a repeated name became a list by
+itself, the client would decide the type that your code gets:
+
+| The query          | `tag` or `email` would hold         |
+| ------------------ | ----------------------------------- |
+| `?tag=a`           | a text                              |
+| `?tag=a&tag=b`     | a list                              |
+| `?email=x&email=y` | a list, in code that expects a text |
+
+A client can send the last one by accident or on purpose.
 
 ```text
 struct SearchRequestStruct implements RequestStructContract {
@@ -573,7 +584,7 @@ struct SearchRequestStruct implements RequestStructContract {
     field id
     field tags = "tags[]"
 
-    protected static getListFields() {
+    protected getListFields() {
         return ["id", "tags[]"]
     }
 }
@@ -581,7 +592,7 @@ struct SearchRequestStruct implements RequestStructContract {
 
 ```text
 // ?term=a&id=42&id=43&tags[]=red
-data = SearchRequestStruct.getDataFromRequest(request)
+data = SearchRequestStruct.term.getDataFromRequest(request)
 
 // { "term": "a", "id": ["42", "43"], "tags[]": ["red"] }
 ```
@@ -593,13 +604,16 @@ list field too.
 A bracket in a name is a literal character. Declare the field with the name that the form
 sends, such as `tags[]`, and return that same name from `getListFields`.
 
+Warning: read a list field with `getValues` in `getValidationRules` too. `get` gives only
+the first value of a name in a query or a form, so no rule would check the other values.
+
 **A struct refuses a query or a form that repeats any other field.** In the example,
 `?term=a&term=b` throws `HttpStructRepeatedFieldException`, and the client gets a 400. To
 accept such a request, override the protected step `validateOneValue`. The field then
 takes the first value:
 
 ```text
-protected static validateOneValue(name, values) { }
+protected validateOneValue(name, values) { }
 ```
 
 #### Enforce the struct on a route

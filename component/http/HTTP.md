@@ -756,9 +756,11 @@ request. Every port must have the struct subcomponent.
 
 ### One value or a list
 
-**The struct decides whether a field holds one value or a list.** The request never
-decides it. If a repeated name became a list by itself, the client would choose the type
-that the handler gets.
+**The struct decides whether a field holds one value or a list.** A field holds one value
+by default, so an application gets a list only where it expects one. If a repeated name
+became a list by itself, the client would decide the type: `?tag=a` would give a text, and
+`?tag=a&tag=b` a list. A client could then hand a list to code that expects a text, by
+accident or on purpose.
 
 **A struct names its list fields in `getListFields`.** The method returns the name of each
 field that holds a list. By default it returns an empty list, so each field takes one
@@ -778,8 +780,7 @@ does not declare it, because only the struct itself reads it.
 | no such name                                      | nothing: the data leaves it out |
 
 **The data leaves out a list field that the request does not hold**, as it leaves out
-any other missing field. An empty list in the data therefore means that the client sent
-an empty list.
+any other missing field. An empty JSON array stays in the data as an empty list.
 
 **Each other field takes one value, and the struct refuses a request with more.** A query
 or a form can repeat a name. The struct throws `HttpStructRepeatedFieldException` for such
