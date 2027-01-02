@@ -1,0 +1,6 @@
+Gleipnir.Application
+
+import Gleipnir.Application.ApplicationContract
+
+// Run once when the application starts, before the container loads its data.
+function ApplicationCallback(ApplicationContract application) returns nothing throws anything

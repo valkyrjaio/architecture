@@ -1,0 +1,33 @@
+Gleipnir.Application
+
+import Gleipnir.Application.ApplicationProviderCycleException
+import Gleipnir.Application.ComponentProviderContract
+import Gleipnir.Container.ContainerContract
+import Gleipnir.Container.ServiceProviderContract
+import Gleipnir.Event.ListenerProviderContract
+
+// What the application of every protocol has. The contract of a protocol adds the route providers of that protocol.
+contract ApplicationContract
+    // Get the container of this application.
+    public method getContainer() returns ContainerContract
+
+    // Run each callback of the config, in order. Each one receives this application.
+    public method publishProviderCallbacks() returns nothing throws anything
+
+    // Get every component provider, in the order of registration. A provider that is named twice is in the list twice.
+    public method getProviders() returns list of ComponentProviderContract throws ApplicationProviderCycleException
+
+    // Get the service providers of every component, in the order of registration.
+    public method getContainerProviders() returns list of ServiceProviderContract throws ApplicationProviderCycleException
+
+    // Get the listener providers of every component, in the order of registration.
+    public method getEventProviders() returns list of ListenerProviderContract throws ApplicationProviderCycleException
+
+    // Check whether the application shows the details of a failure.
+    public method getDebugMode() returns bool
+
+    // Get the environment that the application runs in.
+    public method getEnvironment() returns string
+
+    // Get the version of the application.
+    public method getVersion() returns string

@@ -100,11 +100,6 @@ application's own. The Crypt component throws when it runs with no key.
 `start` sets the default timezone from `timezone`. An invalid `timezone` id
 throws `ApplicationInvalidTimezoneIdException`.
 
-The contract that carries `applicationName` varies. A port holds it on the base
-config, or on the config of the protocol that prints it. A port that shows no
-identity declares it nowhere. The name is read where an identity is shown, and
-nothing else reads it.
-
 ### One config contract per protocol
 
 Each protocol's `Application` subcomponent holds the config contract for that

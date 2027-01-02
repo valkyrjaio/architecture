@@ -1,0 +1,8 @@
+Gleipnir.Application
+
+import Gleipnir.Application.ApplicationInvalidArgumentException
+
+// A component provider needs itself, directly or through the providers that it names.
+// The path holds the class name of each provider from the config to the one that repeats.
+exception ApplicationProviderCycleException extends ApplicationInvalidArgumentException
+    public constructor(string provider, list of string path)

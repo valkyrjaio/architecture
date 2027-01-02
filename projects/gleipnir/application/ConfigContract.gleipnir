@@ -1,0 +1,42 @@
+Gleipnir.Application
+
+import Gleipnir.Application.ApplicationCallback
+import Gleipnir.Application.ComponentProviderContract
+
+// The settings of one application. An application writes one class for it.
+contract ConfigContract
+    // The namespace of the code of the application.
+    public property string namespace
+
+    // The directory of the application.
+    public property string dir
+
+    // The version of the application.
+    public property string version
+
+    // The environment that the application runs in, such as `production`.
+    public property string environment
+
+    // Whether the application shows the details of a failure.
+    public property bool debugMode
+
+    // The id of the default timezone.
+    public property string timezone
+
+    // The secret of the application. It is empty when the application sets none.
+    public property string key
+
+    // The directory of the generated data classes.
+    public property string dataPath
+
+    // The namespace of the generated data classes.
+    public property string dataNamespace
+
+    // The name of the application, for a person to read.
+    public property string applicationName
+
+    // The component providers to register, in order. The list is complete, and nothing adds to it.
+    public property list of ComponentProviderContract providers
+
+    // The callbacks to run when the application starts, in order.
+    public property list of ApplicationCallback callbacks
