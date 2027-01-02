@@ -135,11 +135,13 @@ enum DeliveryState
     case WAITING
     case DONE
 
-throwable contract ContainerThrowable extends ThrowableContract
+// The contract of every exception of the component.
+contract ContainerThrowable extends ThrowableContract
 
-abstract throwable ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable
+// The base of a group of exceptions. Nobody throws it.
+abstract exception ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable
 
-throwable ContainerInvalidReferenceException extends ContainerInvalidArgumentException
+exception ContainerInvalidReferenceException extends ContainerInvalidArgumentException
     public constructor(ServiceId id)
 
 contract ConfigContract
@@ -151,6 +153,10 @@ contract StoreContract<T is UserContract> extends ReaderContract
     // Get a user, with the deleted ones if the caller asks for them.
     public method get(string name, optional bool withDeleted is false) returns T or nothing
 ```
+
+**A proto says `exception` in every language,** also where the language says `Error`. An `abstract exception` is the base of a
+group, and nobody throws it. [`THROWABLES.md`](THROWABLES.md#abstract-enforcement) gives the reason. A name that ends in
+`Throwable` is a `contract`, because a caller catches it and nobody constructs it.
 
 A property is a value that the caller can only read. A cause is always an optional argument of a throwable, so the proto does not
 list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory,
