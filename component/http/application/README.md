@@ -218,6 +218,7 @@ steps once, and sets the default timezone
 | `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
 | `handleRequest`           | resolves the request handler and runs it                                                                      |
 | `getRequest`              | builds the request from the runtime                                                                           |
+| `logThrowable`            | logs an error that no other part of the framework handled                                                     |
 
 A runtime entry point extends it, boots once, and calls `handle` per request:
 
@@ -231,16 +232,63 @@ class CustomApp extends WorkerApp {
 
         // The runtime's own loop.
         while (runtime.hasRequest()) {
-            self.handle(
-                app,
-                data,
-                self.getRequest(),
-                new RuntimeResponseSender(runtime.getResponse()),
-            )
+            try {
+                self.serve(app, data)
+            } catch (throwable) {
+                // The answer comes first, so a log that fails does not take it away.
+                try {
+                    self.endFailedResponse(runtime.getResponse())
+                } finally {
+                    self.logThrowable(throwable)
+                }
+            }
         }
+    }
+
+    static serve(app, data) {
+        try {
+            request = self.getRequest()
+        } catch (HttpInvalidArgumentException) {
+            self.answerInvalidRequest(runtime.getResponse())
+
+            return
+        }
+
+        self.handle(app, data, request, new RuntimeResponseSender(runtime.getResponse()))
+    }
+
+    // Answers 400 with an empty body.
+    static answerInvalidRequest(response) { }
+
+    // Answers 500 with an empty body when nothing was sent, without the headers and the
+    // cookies of the failed response. Closes the connection when only a part was sent.
+    // Changes nothing after a complete delivery. Must never throw, because nothing catches
+    // its error.
+    static endFailedResponse(response) { }
+}
+```
+
+**An entry catches each error that no other part of the framework handled**, so one failed
+request never stops the server. `logThrowable` writes to the error log of the runtime by
+default. Override it to use a logger of your own:
+
+```text
+class CustomApp extends WorkerApp {
+
+    static logThrowable(throwable) {
+        errorTracker.report(throwable)
     }
 }
 ```
+
+An entry that reads the body itself also answers 413 to a body that is too large, and
+sends nothing to a client that broke off ([The limit of a request body](#the-limit-of-a-request-body)).
+Handle these two cases before the 400, because their exceptions can be a kind of
+`HttpInvalidArgumentException`. Neither case reaches the request handler, and neither gets
+the 500 or a line in the error log.
+
+Warning: take no service from the container in `logThrowable`, because the container can be
+what failed. An override must never throw, because nothing catches its error.
 
 The example shows static steps. A port whose entry points hold instance steps
 drops `static`

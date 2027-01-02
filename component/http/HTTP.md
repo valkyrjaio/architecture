@@ -778,6 +778,40 @@ the runtime. An entry that sends only the response object loses that cookie.
 Warning: a cookie that code adds in the `ResponseSent` stage reaches nobody, because the
 client has the response already.
 
+### An error that nothing else handled
+
+**An entry whose process serves more than one request handles each error that no other part of
+the framework handled.** Such an error can come from a step outside `handle`, such as the
+delivery of the response. It can also come from `handle` in debug mode. One failed request
+then never stops the server.
+
+- **The entry logs the error.** By default it writes to the error log of the runtime, such as
+  the standard error stream. It uses no service of the application there, because the container
+  can be what failed. `WorkerApp`, and each other entry of this kind, logs in the step
+  `logThrowable`. An application overrides the step to use its own logger.
+- **An error after the delivery changes nothing for the client**, such as one in the
+  `ResponseSent` stage. The entry logs it and keeps the response, also where the runtime still
+  holds the response in a buffer.
+- **The entry answers 500 when the delivery did not finish and no part of the response was
+  sent.** The answer has an empty body. The entry first discards what the failed response had
+  prepared, such as its status, its headers and its cookies.
+- **The entry sends no second status when only a part of the response was sent.** It closes the
+  connection or resets the stream, and it does not end the response in the normal way. The
+  client then sees that the response is incomplete
+  ([RFC 9112, section 8](https://www.rfc-editor.org/rfc/rfc9112#section-8)). On a runtime that
+  gives no access to the connection, the entry logs the error and writes nothing more.
+- **The server goes on with the next request.** A runtime can replace the worker that failed.
+
+An entry can leave the log and the 500 to a runtime that does both. It then does not call
+`logThrowable`.
+
+The throwable handler of the process does not get this error, because the entry catches it
+first. Debug mode then shows no error page, and the detail is in the log.
+
+A body above the limit and a client that breaks off while it sends the body are no such
+errors ([The limit of a request body](#the-limit-of-a-request-body)). The entry logs neither
+one as an error.
+
 ---
 
 ## Structs
