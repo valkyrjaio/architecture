@@ -11,7 +11,7 @@ contract ApplicationContract
     // Get the container of this application.
     public method getContainer() returns ContainerContract
 
-    // Run each callback of the config, in order. Each one receives this application.
+    // Run each callback of the config, in order. Each one receives this application. In a child application, the parent runs them, and they receive the parent.
     public method publishProviderCallbacks() returns nothing throws anything
 
     // Get every component provider, in the order of registration. A provider that is named twice is in the list twice.
