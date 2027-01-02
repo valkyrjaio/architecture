@@ -465,7 +465,7 @@ this rule.
 
 An early consideration was expressing routes the same way as container bindings — a map of route identifier to handler
 function, with the build tool reading function bodies directly, eliminating the need for `GetRoutes()` entirely. This
-was rejected because routes are multi-dimensional data structures, not simple key→factory pairs.
+was rejected because routes are multi-dimensional data structures, not simple key→publisher pairs.
 
 A route carries these fields in addition to the handler:
 
@@ -480,5 +480,5 @@ metadata the router needs to build its dispatcher index and compile route regexe
 The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These cannot
 be expressed as a flat key/body map without losing the data the event dispatcher requires.
 
-Container bindings by contrast are simple key→factory pairs. The binding key IS the complete identity. This is why
+Container bindings by contrast are simple key→publisher pairs. The binding key IS the complete identity. This is why
 `Publishers()` works as a map but `GetRoutes()` must return complete route objects.

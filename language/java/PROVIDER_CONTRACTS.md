@@ -508,7 +508,7 @@ A provider keeps its handlers on its own class, so a reader finds the route and 
 ## Design Note — Why Routes Cannot Use a Publisher-Style Map
 
 An early consideration was expressing routes the same way as container bindings: a map of route key to handler method
-reference. This was rejected because routes are multi-dimensional data structures, not simple key→factory pairs.
+reference. This was rejected because routes are multi-dimensional data structures, not simple key→publisher pairs.
 
 A route carries its path, its name, its request methods, one middleware list for each stage, and the request and
 response structs. A dynamic route adds its parameters and its regex. All of them are in addition to the handler. The
@@ -519,5 +519,5 @@ path and to compile the route regexes.
 The same reasoning applies to listeners. They carry the event id and a name alongside the handler. A map from the event
 id to a handler has no place for the name, and it holds only one listener for each event.
 
-Container bindings by contrast are simple key→factory pairs. The binding key IS the complete identity. This is why
+Container bindings by contrast are simple key→publisher pairs. The binding key IS the complete identity. This is why
 `publishers()` works as a map but `getRoutes()` must return complete route objects.

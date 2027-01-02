@@ -475,7 +475,7 @@ methods that take only what they need, and no controller method takes the contai
 
 An early consideration was expressing routes the same way as container bindings — a map of route identifier to handler
 function, with the build tool reading function bodies directly. This was rejected because routes are multi-dimensional
-data structures, not simple key→factory pairs.
+data structures, not simple key→publisher pairs.
 
 A route carries these fields in addition to the handler:
 
@@ -492,5 +492,5 @@ key/function-body map would lose all metadata the router needs to build its disp
 The same reasoning applies to listeners. A listener carries the event id and the name alongside the handler. These
 cannot be expressed as a flat key/body map without losing the data the event dispatcher requires.
 
-Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
+Container bindings by contrast are simple key→publisher pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.

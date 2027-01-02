@@ -529,7 +529,7 @@ A provider list keeps the handler on the same class, so one file holds the route
 ## Design Note — Why Routes Cannot Use a Publisher-Style Map
 
 An early consideration was expressing routes the same way as container bindings — a map of route key to handler callable.
-This was rejected because routes are multi-dimensional data structures, not simple key→factory pairs.
+This was rejected because routes are multi-dimensional data structures, not simple key→publisher pairs.
 
 A route carries its request methods, its path, its name, its parameters with their constraints and defaults, its regex,
 its middleware for each stage, and its request and response structs — all in addition to the handler. The
@@ -543,5 +543,5 @@ The key is a second problem. A binding is keyed by the id it produces. The path 
 route itself, and the event id of a listener is in the listener itself. So the key is not available until the route or
 the listener is built.
 
-Container bindings by contrast are simple key→factory pairs. This is why `publishers()` works as a map but `getRoutes()`
+Container bindings by contrast are simple key→publisher pairs. This is why `publishers()` works as a map but `getRoutes()`
 must return complete route objects.

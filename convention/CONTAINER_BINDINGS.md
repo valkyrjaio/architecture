@@ -10,8 +10,9 @@ This document holds no code example. The container's own behavior is in
 
 ## Two things, not one
 
-A binding is a **key** and a **factory**. The key identifies the service. The
-factory builds it.
+A binding is a **key** and a **function**. The key identifies the service. The
+function is a factory, which returns the service, or a publisher of a provider,
+which registers it.
 
 A language with a first-class reference to a type can conflate them, because that
 reference serves as both an identifier and the instruction for how to construct
@@ -94,9 +95,9 @@ that the config matches it.
 
 ---
 
-## The factory
+## The factory and the publisher
 
-A factory is anything the language can call. **Which form is permitted depends on
+Either one is anything the language can call. **Which form is permitted depends on
 who reads the declaration**, and there are two readers.
 
 **A provider's map is read statically by the build tool, so its values are
@@ -105,8 +106,8 @@ can carry into generated output, so a provider that holds one cannot be cached.
 The same rule governs every list a provider declares
 ([`PROVIDERS.md`](PROVIDERS.md)).
 
-**A binding registered directly is read by nothing, so any callable is fine
-there**, an inline function included. Such a binding is already outside what the
+**A binding registered directly is read by nothing, so any function is fine
+there**, an inline one included. Such a binding is already outside what the
 build tool can see, so the restriction that exists for the tool's sake does not
 apply.
 
