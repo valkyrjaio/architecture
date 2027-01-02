@@ -103,12 +103,12 @@ report = container.getService(ReportContract, { month: 10 })
 an extra lookup for each one it tries. On a path that runs for every unit of
 work, name the kind.
 
-`get` also passes no arguments to the singleton path. A singleton registered
-under the id comes back as it was built, and the arguments are discarded without
-a report.
+`get` and `getAliased` fail when you pass arguments and the id holds a singleton. A
+singleton is one shared object, so it cannot follow the arguments of one call. An
+empty set of arguments is the same as none.
 
 ```text
-// Wrong where the arguments matter and a singleton holds the id.
+// Wrong where a singleton holds the id. The call fails.
 type = container.get(cast.type, { value: raw })
 
 // Right. The service path takes the arguments and builds for this call.
@@ -257,11 +257,12 @@ container.addFromData(data)
 
 ## Failures
 
-| Failure                 | Raised when                                 |
-| ----------------------- | ------------------------------------------- |
-| an unregistered id      | nothing is registered under the id resolved |
-| a cyclic alias          | an alias chain returns to itself            |
-| an uncallable publisher | a publisher reference cannot be called      |
+| Failure                   | Raised when                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or no provider registered the id published |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                       |
+| a cyclic alias            | an alias chain returns to itself                                                        |
+| an uncallable publisher   | a publisher reference cannot be called                                                  |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.
