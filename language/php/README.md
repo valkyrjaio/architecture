@@ -575,6 +575,6 @@ enum SearchRequestStruct: string implements RequestStructContract
 
 In an enum without values, return `self::tags->name`.
 
-**`getListFields` in the enum takes no `#[Override]`.** The method comes from the trait, and the contract does not declare
-it. PHP stops with a fatal error for the attribute on such a method. [`HTTP.md`](../../component/http/HTTP.md#structs) defines
-`getListFields`.
+**`getListFields` and `validateOneValue` in the enum take no `#[Override]`.** Both methods come from the trait, and the
+contract declares neither. PHP stops with a fatal error for the attribute on such a method.
+[`HTTP.md`](../../component/http/HTTP.md#one-value-or-a-list) defines both methods.

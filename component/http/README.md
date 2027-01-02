@@ -561,9 +561,10 @@ struct CreateUserRequestStruct implements RequestStructContract {
 | `getDataFromRequest`                  | the declared fields, and nothing else           |
 | `determineIfRequestContainsExtraData` | whether the request carries an undeclared field |
 
-A field holds one value, so it takes the first value of a name that repeats. Override
-`getListFields` to name each field that holds a list. The method is protected, and it
-returns an empty list by default.
+#### A field that holds a list
+
+A field takes one value. Override `getListFields` to name each field that holds a list.
+The method is protected, and it returns an empty list by default.
 
 ```text
 struct SearchRequestStruct implements RequestStructContract {
@@ -585,11 +586,23 @@ data = SearchRequestStruct.getDataFromRequest(request)
 // { "term": "a", "id": ["42", "43"], "tags[]": ["red"] }
 ```
 
-A list field of a JSON request takes the elements of the array. The data leaves out a
-field that the request does not hold, and it does so for a list field too.
+A list field gives a list for one value too. In a JSON request it takes the elements of the
+array. The data leaves out a field that the request does not hold, and it does so for a
+list field too.
 
 A bracket in a name is a literal character. Declare the field with the name that the form
 sends, such as `tags[]`, and return that same name from `getListFields`.
+
+**A struct refuses a query or a form that repeats any other field.** In the example,
+`?term=a&term=b` throws `HttpStructRepeatedFieldException`, and the client gets a 400. To
+accept such a request, override the protected step `validateOneValue`. The field then
+takes the first value:
+
+```text
+protected static validateOneValue(name, values) { }
+```
+
+#### Enforce the struct on a route
 
 Name the struct on the route, and the framework's own middleware enforces it.
 
@@ -602,7 +615,8 @@ store() { }
 
 `RequestStructMiddleware` runs at the stage that follows the match. It answers a
 request that fails validation with `StatusCode.BAD_REQUEST`, and it answers a
-request that carries an undeclared field with `StatusCode.CONTENT_TOO_LARGE`. The
+request that carries an undeclared field with `StatusCode.CONTENT_TOO_LARGE`. A request
+that repeats a field of one value gets `StatusCode.BAD_REQUEST` too. The
 handler then reads only the declared fields.
 
 ```text

@@ -462,7 +462,7 @@ parameter collection's `get` returns null for a missing name. The uploaded file 
 A JSON `null` and a missing name both give null from `get`, so `has` tells them
 apart. `getValues` returns a list of one null for a JSON `null`.
 
-**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array. [Structs](#structs) says how a field declares a list.
+**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array. [One value or a list](#one-value-or-a-list) says how a field declares a list, and what a repeated name does to any other field.
 
 **A port reads the raw source.** A runtime that parses the query, the form or
 the cookies before the port sees them can drop a repeated name or rewrite a name.
@@ -754,15 +754,20 @@ data is a failure. A response struct declares what the application returns.
 A struct is how an application gets a validated, typed value out of an untyped
 request. Every port must have the struct subcomponent.
 
-**A request struct names its list fields in `getListFields`.** The method returns the
-name of each field that holds a list. By default it returns an empty list, so each field
-holds one value until a struct overrides the method. It is a protected step
+### One value or a list
+
+**The struct decides whether a field holds one value or a list.** The request never
+decides it. If a repeated name became a list by itself, the client would choose the type
+that the handler gets.
+
+**A struct names its list fields in `getListFields`.** The method returns the name of each
+field that holds a list. By default it returns an empty list, so each field takes one
+value until a struct overrides the method. It is a protected step
 ([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md)), and `RequestStructContract`
 does not declare it, because only the struct itself reads it.
 
-`getDataFromRequest` reads `getValues` for a field that the method names, and `get` for
-each other field. A list field works the same for the query, the parsed body and the
-parsed JSON:
+**A list field always gives a list**, also for one value. `getDataFromRequest` reads
+`getValues` for it:
 
 | The request holds                                 | A list field gets               |
 | ------------------------------------------------- | ------------------------------- |
@@ -776,13 +781,34 @@ parsed JSON:
 any other missing field. An empty list in the data therefore means that the client sent
 an empty list.
 
+**Each other field takes one value, and the struct refuses a request with more.** A query
+or a form can repeat a name. The struct throws `HttpStructRepeatedFieldException` for such
+a name, and never drops a value without a report. A JSON field holds one value, which can
+be an array, so a JSON struct refuses nothing here.
+
+- **`getDataFromRequest` makes the check**, so it holds on a route without
+  `RequestStructMiddleware` too. The check is a protected step, `validateOneValue`, which
+  takes the name of the field and its values. An application overrides it to accept the
+  request, and the field then takes the first value.
+- **The client gets a 400.** The exception extends `HttpResponseException` and carries the
+  status `BAD_REQUEST`, so the request handler answers with that status. It also
+  implements the throwable contract of Http Struct.
+- **The message is `The field {name} takes one value.`** The name is the one that the
+  struct declares.
+
+`RequestStructMiddleware` reads the data with `getDataFromRequest` before the handler of
+the route runs. It catches this exception, and answers with the status `BAD_REQUEST`. The
+check comes after the check for extra data and before the validation rules, so no rule
+judges a request that the struct refuses.
+
 **The name of a field is the literal name in the request.** A form that sends `tags[]`
 has a field with the name `tags[]`. The struct declares that name with its brackets,
 `getListFields` returns it with them, and the data holds it under the same name. The
-brackets alone do not declare a list.
+brackets alone do not declare a list, so the struct refuses a repeated `tags[]` that
+`getListFields` does not name.
 
-**`getListFields` does not change `determineIfRequestContainsExtraData`.** That method
-compares names only, and a list field is a declared field as any other.
+**`determineIfRequestContainsExtraData` compares names only.** A repeated name that the
+struct declares is not extra data.
 
 ---
 
