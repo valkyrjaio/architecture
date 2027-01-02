@@ -44,46 +44,45 @@ marker that declares a provider method. The binding-key rule is in
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                             | Is                                                     |
-| ----------------------------------------------------------------- | ------------------------------------------------------ |
-| `Manager/Contract/ContainerContract`                              | the component contract a caller resolves through       |
-| `Manager/Contract/ProvidersAwareContract`                         | the surface for registering and asking after providers |
-| `Manager/Container`                                               | the container                                          |
-| `Manager/ChildContainer`                                          | a container scoped to one unit of work                 |
-| `Manager/Trait/ProvidersAware`                                    | the provider bookkeeping both containers share         |
-| `Data/Contract/ContainerDataContract`                             | the contract of the registration set                   |
-| `Data/ContainerData`                                              | the generated bindings a cached run loads              |
-| `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements         |
-| `Provider/ContainerComponentProvider`                             | the component aggregator                               |
-| `Provider/ContainerServiceProvider`                               | the component's own bindings                           |
-| `Throwable/Contract/ContainerThrowable`                           | the component's throwable contract                     |
-| `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                              |
-| `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                              |
-| `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself       |
-| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called           |
-| `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered             |
-| `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take      |
+| Class                                                             | Is                                                    |
+| ----------------------------------------------------------------- | ----------------------------------------------------- |
+| `Manager/Contract/ContainerContract`                              | the component contract a caller resolves through      |
+| `Collection/Contract/ProviderCollectionContract`                  | the publishers of every provider                      |
+| `Manager/Container`                                               | the container                                         |
+| `Manager/ChildContainer`                                          | a container scoped to one unit of work                |
+| `Collection/ProviderCollection`                                   | the collection that the container and its child share |
+| `Data/Contract/ContainerDataContract`                             | the contract of the generated publishers              |
+| `Data/ContainerData`                                              | the generated publishers a cached run loads           |
+| `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements        |
+| `Provider/ContainerComponentProvider`                             | the component aggregator                              |
+| `Provider/ContainerServiceProvider`                               | the component's own bindings                          |
+| `Throwable/Contract/ContainerThrowable`                           | the component's throwable contract                    |
+| `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                             |
+| `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                             |
+| `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself      |
+| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called          |
+| `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered            |
+| `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take     |
 
-**Two contracts, one container.** `ContainerContract` holds the services.
-`ProvidersAwareContract` holds the four operations for providers, because to fill a
-container from providers is a separate job. `ContainerContract` extends it, so code that has
-a container can call each operation without a second lookup or a cast. Code that only works
-with providers names `ProvidersAwareContract` alone.
+**The container and the providers are two objects.** `ContainerContract` holds the services, and
+`ProviderCollectionContract` holds the publishers of the providers, as a router and its route
+collection are two objects. The implementation of the container takes the collection in its
+constructor. Each operation of the collection that needs a container takes it as an argument, so
+a publisher registers its service in the container that asked for it, which can be a child.
 
-**The provider bookkeeping is shared, not inherited.** Both containers register
-providers the same way, and neither is the other's parent, so the behavior lives
-in something both include rather than in a base one extends.
+**The collection records nothing about one container.** A parent and every child share it. So an id counts
+as published when the container holds something under it, and not because its publisher ran.
 
 ### Order
 
-| In                          | The order is                                            |
-| --------------------------- | ------------------------------------------------------- |
-| the contract's operations   | register, resolve, inspect, then the registration set   |
-| within register             | the singleton, the service, the alias                   |
-| within resolve              | the one for each kind, then the any-kind one            |
-| within inspect              | `has`, the singleton, the service, the alias            |
-| within the registration set | `getData`, `setFromData`, then `addFromData`            |
-| the throwables              | the contract, the bases, then the concrete ones by name |
+| In                        | The order is                                                              |
+| ------------------------- | ------------------------------------------------------------------------- |
+| the contract's operations | register, resolve, then inspect                                           |
+| within register           | the singleton, the service, the alias                                     |
+| within resolve            | the one for each kind, then the any-kind one                              |
+| within inspect            | `has`, the singleton, the service, the alias                              |
+| within the collection     | `getData`, `setFromData`, `register`, `has`, `isDeferred`, then `publish` |
+| the throwables            | the contract, the bases, then the concrete ones by name                   |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -173,33 +172,10 @@ and nothing else.
 
 ### Export and import
 
-`getData` exports the whole registration set. `setFromData` and `addFromData` each import one. An import
-is how a generated data class replaces the provider walk
-([`DATA_CACHE.md`](../../../convention/DATA_CACHE.md)), and how a child container
-receives its parent's registrations.
-
-**`setFromData` replaces everything that the container holds.** Only the registrations of the data
-are left, as in a new container that is built from that data. The built objects go, and no
-id counts as published. That includes the objects that an entry stored, such as the application
-and the container itself, so an entry loads its data with `addFromData`.
-
-**`addFromData` adds to what the container holds.** The parts of the data are the aliases, the
-publishers, the factories and the singleton bindings. When the container and the import
-hold the same id in the same part, the imported entry replaces the held one. The container
-keeps every other entry. An alias therefore stays when the import has a factory for the
-same id.
-
-A singleton and a service both have their factory in the same part. An imported factory
-therefore replaces the factory of a singleton, and the id stays a singleton. An imported
-singleton binding makes a held service of the same id a singleton. The singleton bindings are a map
-of each id to itself, because to find a key in a map is faster than to search a list.
-
-The data holds no built object, and it does not tell which publishers ran. An object that
-is built therefore stays, and `get` and `getSingleton` go on returning it. An imported
-publisher never runs for an id that is published already.
-
-Each of the two checks the aliases before it changes the container. So a container whose
-import fails is the same as before.
+`getData` of the collection exports the publishers, and `setFromData` replaces them. An import is how
+a generated data class replaces the provider walk
+([`DATA_CACHE.md`](../../../convention/DATA_CACHE.md)). The data holds publishers alone, because the
+build tool reads only providers. The container itself has no export and no import.
 
 ---
 
@@ -226,9 +202,6 @@ changes nothing else.
 | `isService`           | has this id a factory, a singleton's included |
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
-| `getData`             | export the registration set                   |
-| `setFromData`         | replace everything with a registration set    |
-| `addFromData`         | add a registration set                        |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias.
@@ -262,21 +235,24 @@ with no conditional logic ([`PROVIDERS.md`](../../../convention/PROVIDERS.md)).
 publishes which id, and it runs that provider's callback on the first resolution
 of that id. A provider whose services nobody resolves never runs.
 
-The container tracks this through a second canonical surface, separate from the
-operations above because it is about providers rather than about resolving an id:
-`register` records a provider's publishers, `isDeferred` answers whether an id is
-registered and not yet published, `isPublished` answers whether its callback has
-run, or whether code bound the id directly, and `publish` runs it. `publish` does nothing for an id that is published already.
-It fails for any other id that has no publisher, in the container or in its parent, so a
-wrong id shows where it is used. A publisher comes from a provider or from imported data. A child runs a publisher of its parent in the child, so the
-parent does not change. Every port declares each of these operations.
+The provider collection tracks this. Every port declares each of its operations:
 
-Each of the four is public for a reason:
+| Operation     | Answers                                                                |
+| ------------- | ---------------------------------------------------------------------- |
+| `getData`     | export the publishers                                                  |
+| `setFromData` | replace every publisher                                                |
+| `register`    | record the publishers of a provider                                    |
+| `has`         | has an id a publisher                                                  |
+| `isDeferred`  | has an id a publisher, while this container holds nothing under the id |
+| `publish`     | run the publisher of an id for this container                          |
 
-- **`register`**, because a service provider is outside the container.
-- **`isDeferred` and `isPublished`**, because a child asks its parent, and in some languages a child
-  cannot read the state of its parent.
-- **`publish`**, because a worker prepares a service in the parent before the first request.
+A container holds an id when it has a singleton, a service or an alias under it. A child also holds what its
+parent holds. `publish` does nothing for an id that the container holds already, and it fails for any other id that has no
+publisher, so a wrong id shows where it is used. A worker calls it to prepare a service in the parent before the
+first request.
+
+**Register providers at boot only.** A parent and every child share the collection, so a provider that one unit
+of work registers stays for the next one.
 
 **A binding made outside a provider is invisible to the build tool.** The tool
 reads the provider tree, so a direct registration cannot reach the generated
@@ -309,23 +285,13 @@ the child registers reaches the parent.
 
 The target of that alias is the first id in the alias chain that the parent can
 answer, or the last id when the parent can answer none. The parent can answer an
-id when it holds a singleton binding, an instance, a service, or a publisher it
-has not run for that id. The child resolves that target itself only in these cases:
+id when it holds a singleton binding, an instance, a service, or when the
+collection has a publisher that did not run for the parent. The child resolves
+that target itself only in these cases:
 
-- The parent has a singleton binding for the target and has not built it, and
-  the child also has a singleton binding for the target.
-- The parent has a publisher for the target and has not run it, and the child
-  also has a publisher for the target.
-
-The kind of child decides when the child has such a binding or publisher:
-
-- A child that receives a copy of the data of the parent has the singleton
-  bindings and the publishers in that copy, but not the factories. It also has
-  its own registrations.
-- A child of the default kind that receives no copy has only its own
-  registrations.
-- A native variant, which shares the maps of the parent, always has the binding
-  or the publisher that the parent has.
+- The parent has a singleton binding for the target and has not built it.
+- The collection has a publisher for the target, and the parent holds nothing
+  under it.
 
 These cases keep one unit of work from building the target two times, one time
 in the parent and one time in the child. Every other target resolves in the

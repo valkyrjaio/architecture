@@ -1,14 +1,12 @@
 Gleipnir.Container
 
 import Gleipnir.Container.ContainerCyclicAliasException
-import Gleipnir.Container.ContainerDataContract
 import Gleipnir.Container.ContainerInvalidReferenceException
 import Gleipnir.Container.ContainerInvalidSingletonArgumentsException
-import Gleipnir.Container.ProvidersAwareContract
 import Gleipnir.Container.ServiceFactory
 import Gleipnir.Container.ServiceId
 
-contract ContainerContract extends ProvidersAwareContract
+contract ContainerContract
     // Bind a factory to an id. The container calls it once, and returns the same object each time after that.
     public method bindSingleton(ServiceId<T> id, ServiceFactory<T> factory) returns itself
 
@@ -53,12 +51,3 @@ contract ContainerContract extends ProvidersAwareContract
 
     // Get the id that an alias points to, or nothing when it is no alias.
     public method getAliasedId(ServiceId alias) returns ServiceId or nothing
-
-    // Get a data object that represents the container.
-    public method getData() returns ContainerDataContract
-
-    // Replace everything that the container holds with the registrations of a data object. No object that is built stays.
-    public method setFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException
-
-    // Add the registrations of a data object to the container. An entry replaces the one of the same kind with the same id, and an object that is built stays.
-    public method addFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException

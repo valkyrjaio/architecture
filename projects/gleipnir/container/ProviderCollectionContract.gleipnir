@@ -1,0 +1,28 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerContract
+import Gleipnir.Container.ContainerDataContract
+import Gleipnir.Container.ContainerInvalidPublishCallbackException
+import Gleipnir.Container.ContainerInvalidReferenceException
+import Gleipnir.Container.ServiceId
+import Gleipnir.Container.ServiceProviderContract
+
+// The publishers of every provider. The container asks it for each service that it does not hold yet. A container and its child share one collection, so it records nothing about one container.
+contract ProviderCollectionContract
+    // Get a data object that represents the collection.
+    public method getData() returns ContainerDataContract
+
+    // Replace every publisher with the publishers of a data object.
+    public method setFromData(ContainerDataContract data) returns nothing
+
+    // Register a provider. Its publishers wait until somebody needs one of their services. A publisher replaces the one of the same id.
+    public method register(ServiceProviderContract provider) returns nothing throws ContainerInvalidPublishCallbackException
+
+    // Check whether a provider has a publisher for an id.
+    public method has(ServiceId id) returns bool
+
+    // Check whether a provider has a publisher for an id that the container does not hold yet.
+    public method isDeferred(ContainerContract container, ServiceId id) returns bool
+
+    // Run the publisher of an id, and give it this container. An id that the container holds already stays as it is.
+    public method publish(ContainerContract container, ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything

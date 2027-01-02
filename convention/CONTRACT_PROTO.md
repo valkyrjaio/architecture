@@ -87,14 +87,10 @@ does not repeat a signature. [Container](../projects/gleipnir/container/Containe
 ```text
 Gleipnir.Container
 
-import Gleipnir.Container.ContainerDataContract
 import Gleipnir.Container.ContainerInvalidReferenceException
 import Gleipnir.Container.ServiceId
 
 contract ContainerContract
-    // Get a data object that represents the container.
-    public method getData() returns ContainerDataContract
-
     // Check whether anything is registered under an id.
     public method has(ServiceId id) returns bool
 
