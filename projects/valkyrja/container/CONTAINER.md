@@ -52,6 +52,7 @@ Every class a port builds, where it sits, and what it does.
 | `Manager/Container`                                               | the container                                         |
 | `Manager/ChildContainer`                                          | a container scoped to one unit of work                |
 | `Collection/ProviderCollection`                                   | the collection that the container and its child share |
+| `Collection/ChildProviderCollection`                              | the collection of a child container                   |
 | `Data/Contract/ContainerDataContract`                             | the contract of the generated publishers              |
 | `Data/ContainerData`                                              | the generated publishers a cached run loads           |
 | `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements        |
@@ -68,22 +69,21 @@ Every class a port builds, where it sits, and what it does.
 **The container and the providers are two objects.** `ContainerContract` holds the services, and
 `ProviderCollectionContract` holds the publishers of the providers, as a router and its route
 collection are two objects. The implementation of the container takes the collection in its
-constructor. Each operation of the collection that needs a container takes it as an argument, so
-a publisher registers its service in the container that asked for it, which can be a child.
+constructor. Only `publish` takes a container, and it gives that container to the publisher.
 
-**The collection records nothing about one container.** A parent and every child share it. So an id counts
-as published when the container has a singleton or a service under it, and not because its publisher ran.
+**Each container has a collection of its own.** The collection records which publishers ran, and that is true for one
+container only. A child container gets a child collection, which starts as a clone of the collection of the parent.
 
 ### Order
 
-| In                        | The order is                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------- |
-| the contract's operations | register, resolve, then inspect                                                          |
-| within register           | the singleton, the service, the alias                                                    |
-| within resolve            | the one for each kind, then the any-kind one                                             |
-| within inspect            | `has`, the singleton, the service, the alias                                             |
-| within the collection     | `getData`, `setFromData`, `register`, `has`, `isDeferred`, `isPublished`, then `publish` |
-| the throwables            | the contract, the bases, then the concrete ones by name                                  |
+| In                        | The order is                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| the contract's operations | register, resolve, then inspect                                                                         |
+| within register           | the singleton, the service, the alias                                                                   |
+| within resolve            | the one for each kind, then the any-kind one                                                            |
+| within inspect            | `has`, the singleton, the service, the alias                                                            |
+| within the collection     | `getData`, `setFromData`, `register`, `has`, `getCallback`, `isDeferred`, `isPublished`, then `publish` |
+| the throwables            | the contract, the bases, then the concrete ones by name                                                 |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -170,8 +170,8 @@ operation. A provider whose services nobody resolves never runs.
 So the cost of a provider an application does not use is the storage of its map,
 and nothing else.
 
-**A publisher registers a singleton or a service under its own id.** The id counts as
-published only then, so a publisher that registers neither runs again on each resolution.
+**A publisher registers a singleton or a service under its own id.** It runs once for each container, so the
+id of a publisher that registers neither never resolves.
 
 ### Export and import
 
@@ -240,25 +240,29 @@ resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:
 
-| Operation     | Answers                                                       |
-| ------------- | ------------------------------------------------------------- |
-| `getData`     | export the publishers                                         |
-| `setFromData` | replace every publisher                                       |
-| `register`    | record the publishers of a provider                           |
-| `has`         | has an id a publisher                                         |
-| `isDeferred`  | has an id a publisher, and is not published in this container |
-| `isPublished` | is an id published in this container                          |
-| `publish`     | run the publisher of an id for this container                 |
+| Operation     | Answers                                    |
+| ------------- | ------------------------------------------ |
+| `getData`     | export the publishers                      |
+| `setFromData` | replace every publisher                    |
+| `register`    | record the publishers of a provider        |
+| `has`         | has an id a publisher                      |
+| `getCallback` | report the publisher of an id, or nothing  |
+| `isDeferred`  | has an id a publisher that did not run     |
+| `isPublished` | did the publisher of an id run             |
+| `publish`     | run the publisher of an id for a container |
 
-An id is published in a container that has a singleton or a service under it, whether a publisher or
-other code put it there. An alias does not count, so the publisher of an aliased id still runs. An id that is
-published in the parent is published in the child too. `publish` does nothing for an id that is published
-already, and it fails for any other id that has no publisher, so a wrong id shows where it is used. Code that
-cannot know whether an id has a publisher asks `has` or `isPublished` first. A worker calls `publish` to prepare a service in the parent before the
-first request.
+An id is published when its publisher ran without a failure. A container looks first at the singletons and the
+services that it has, and then asks its collection. So a service that code registers directly is never replaced by
+a publisher, and its id does not count as published. An alias does not count as a service, so the publisher of an
+aliased id still runs.
 
-**Register providers at boot only.** A parent and every child share the collection, so a provider that one unit
-of work registers stays for the next one.
+`publish` does nothing for an id that is published, or that has a singleton or a service in the container. It fails for any
+other id that has no publisher, so a wrong id shows where it is used. Code that cannot know whether an id has a
+publisher asks `has` first. A worker calls `publish` to prepare a service in the parent before the first request.
+
+**A child collection is a clone.** It starts with every publisher of the parent, and with the record of which ones ran. So an id that
+is published in the parent is published in the child too. A publisher that runs for the child, and a provider that the child
+registers, change nothing in the parent.
 
 **A binding made outside a provider is invisible to the build tool.** The tool
 reads the provider tree, so a direct registration cannot reach the generated
@@ -292,12 +296,12 @@ the child registers reaches the parent.
 The target of that alias is the first id in the alias chain that the parent can
 answer, or the last id when the parent can answer none. The parent can answer an
 id when it holds a singleton binding, an instance, a service, or when the
-collection has a publisher for it. The child resolves that target itself only in
-these cases:
+collection of the parent has a publisher for it that did not run. The child
+resolves that target itself only in these cases:
 
 - The parent has a singleton binding for the target and has not built it.
-- The collection has a publisher for the target, and the parent holds no
-  singleton and no service under it.
+- The target is deferred in the collection of the parent and in the collection of
+  the child, and the parent holds no singleton and no service under it.
 
 These cases keep one unit of work from building the target two times, one time
 in the parent and one time in the child. Every other target resolves in the

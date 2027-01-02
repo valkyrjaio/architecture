@@ -474,6 +474,10 @@ provider module is loaded already:
 
 ```python
 class ProviderCollection(ProviderCollectionContract):
+    def __init__(self) -> None:
+        self._callbacks = {}
+        self._published = set()
+
     def register(self, provider: ServiceProviderContract) -> None:
         for key, publisher in provider.publishers().items():
             # p=publisher keeps the value of this turn of the loop
@@ -482,17 +486,18 @@ class ProviderCollection(ProviderCollectionContract):
     def set_from_data(self, data: ContainerData) -> None:
         # the cache data has the same format already, so it replaces the publishers as it is
         self._callbacks = dict(data.callbacks)
+        self._published = set()
 
-    def is_deferred(self, container: ContainerContract, key: str) -> bool:
-        return key in self._callbacks and not self.is_published(container, key)
-
-    def is_published(self, container: ContainerContract, key: str) -> bool:
-        return container.is_singleton(key) or container.is_service(key)
+    def is_deferred(self, key: str) -> bool:
+        return key in self._callbacks and key not in self._published
 
     def publish(self, container: ContainerContract, key: str) -> None:
-        if self.is_deferred(container, key):
-            # the publisher sets the service on the container, and it returns nothing
-            self._callbacks[key]()(container)
+        if key in self._published or container.is_singleton(key) or container.is_service(key):
+            return
+
+        # the publisher sets the service on the container, and it returns nothing
+        self._callbacks[key]()(container)
+        self._published.add(key)
 
 
 class Container(ContainerContract):
@@ -500,7 +505,7 @@ class Container(ContainerContract):
         self._providers = providers
 
     def get_singleton(self, key: str) -> object:
-        if self._providers.is_deferred(self, key):
+        if key not in self._instances and self._providers.is_deferred(key):
             self._providers.publish(self, key)
 
         return self._instances[key]

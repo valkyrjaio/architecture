@@ -181,20 +181,21 @@ tree, so a cached run would lose the binding.
 does not hold yet. `register` takes a provider and records which ids it publishes. Nothing runs
 until something resolves one of those ids.
 
-| Method        | Does                                                                         |
-| ------------- | ---------------------------------------------------------------------------- |
-| `register`    | records a provider's publishers                                              |
-| `has`         | answers whether an id has a publisher                                        |
-| `isDeferred`  | answers whether an id has a publisher, and is not published in the container |
-| `isPublished` | answers whether an id is published in the container                          |
-| `publish`     | runs an id's publisher for the container, unless the id is published already |
+| Method        | Does                                                            |
+| ------------- | --------------------------------------------------------------- |
+| `register`    | records a provider's publishers                                 |
+| `has`         | answers whether an id has a publisher                           |
+| `getCallback` | returns the publisher of an id, or nothing                      |
+| `isDeferred`  | answers whether an id has a publisher that did not run          |
+| `isPublished` | answers whether the publisher of an id ran                      |
+| `publish`     | runs an id's publisher for the container, unless it ran already |
 
-An id is published when the container, or its parent, has a singleton or a service under it. An
-alias does not count. So a publisher registers a singleton or a service under its own id,
-because one that registers neither runs again on each resolution.
+A publisher registers a singleton or a service under its own id, and it runs once for each
+container. A service that you register directly is never replaced by a publisher: `publish` does
+nothing when the container has a singleton or a service under the id. An alias does not count.
 
-`publish` fails for an id that has no publisher and is not published. Ask `has` first when a provider
-registers the id only in some cases.
+`publish` fails for an id that has no publisher, when the container has nothing under it either. Ask `has` first
+when a provider registers the id only in some cases.
 
 ```text
 providers = new ProviderCollection()
@@ -203,17 +204,16 @@ container = new Container(providers)
 providers.register(new LogServiceProvider())
 
 // Nothing has been built yet.
-providers.isDeferred(container, LoggerContract)   // true
-providers.isPublished(container, LoggerContract)  // false
+providers.isDeferred(LoggerContract)   // true
+providers.isPublished(LoggerContract)  // false
 
 // Resolving runs the publisher.
 logger = container.getSingleton(LoggerContract)
 
-providers.isPublished(container, LoggerContract)  // true
+providers.isPublished(LoggerContract)  // true
 ```
 
-The publisher gets the container that you pass, so a service that the parent does not hold is registered in the child. Register
-each provider at boot, because every container of the process shares the collection.
+The publisher gets the container that you pass to `publish`. A container passes itself.
 
 An application pays for the components it uses rather than for every component it
 registered.
@@ -223,11 +223,12 @@ registered.
 A child container is scoped to one unit of work. It resolves what the parent
 holds, and anything registered on the child goes away when the unit of work does.
 
-It is constructed with the parent and the provider collection, rather than asked
-for from the parent:
+It is constructed with the parent and a child of the provider collection, rather than
+asked for from the parent. The child collection starts as a clone: it has every publisher, and the
+record of which ones ran. What it runs or registers stays in the child:
 
 ```text
-child = new ChildContainer(container, providers)
+child = new ChildContainer(container, new ChildProviderCollection(providers))
 
 child.setSingleton(ServerRequestContract, request)
 
@@ -270,12 +271,12 @@ providers.setFromData(data)
 
 ## Failures
 
-| Failure                   | Raised when                                                                                                     |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and is not published |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton          |
-| a cyclic alias            | an alias chain returns to itself                                                                                |
-| an uncallable publisher   | a publisher reference cannot be called                                                                          |
+| Failure                   | Raised when                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and no service |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton    |
+| a cyclic alias            | an alias chain returns to itself                                                                          |
+| an uncallable publisher   | a publisher reference cannot be called                                                                    |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.
@@ -283,7 +284,8 @@ it happened rather than as a null further on.
 ## Service registration
 
 The entry creates the provider collection, creates the container with it, and
-binds both. An entry that creates a child container binds it to itself. So
+binds both. An entry that creates a child container binds
+the child and its child collection in the child. So
 application code resolves the container the same way it resolves anything else.
 
 | Binding                      | Is                               |

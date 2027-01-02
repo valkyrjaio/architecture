@@ -4,15 +4,16 @@ import Gleipnir.Container.ContainerContract
 import Gleipnir.Container.ContainerDataContract
 import Gleipnir.Container.ContainerInvalidPublishCallbackException
 import Gleipnir.Container.ContainerInvalidReferenceException
+import Gleipnir.Container.PublishCallback
 import Gleipnir.Container.ServiceId
 import Gleipnir.Container.ServiceProviderContract
 
-// The publishers of every provider. The container asks it for each service that it does not hold yet. A container and its child share one collection, so it records nothing about one container.
+// The publishers of every provider, and the record of which ones ran for one container. The container asks it for each service that it does not have yet.
 contract ProviderCollectionContract
     // Get a data object that represents the collection.
     public method getData() returns ContainerDataContract
 
-    // Replace every publisher with the publishers of a data object.
+    // Replace every publisher with the publishers of a data object. No id counts as published after that.
     public method setFromData(ContainerDataContract data) returns nothing
 
     // Register a provider. Its publishers wait until somebody needs one of their services. A publisher replaces the one of the same id.
@@ -21,11 +22,14 @@ contract ProviderCollectionContract
     // Check whether a provider has a publisher for an id.
     public method has(ServiceId id) returns bool
 
-    // Check whether a provider has a publisher for an id that is not yet published in the container.
-    public method isDeferred(ContainerContract container, ServiceId id) returns bool
+    // Get the publisher of an id, or nothing when no provider has one.
+    public method getCallback(ServiceId id) returns PublishCallback or nothing
 
-    // Check whether an id is published in the container. It is when the container has a singleton or a service under it, also without a provider.
-    public method isPublished(ContainerContract container, ServiceId id) returns bool
+    // Check whether a provider has a publisher for an id, and it did not run yet.
+    public method isDeferred(ServiceId id) returns bool
 
-    // Run the publisher of an id, and give it this container. An id that is published already stays as it is.
+    // Check whether the publisher of an id ran.
+    public method isPublished(ServiceId id) returns bool
+
+    // Run the publisher of an id, and give it this container. An id that is published already stays as it is, and so does one that has a singleton or a service in the container.
     public method publish(ContainerContract container, ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything

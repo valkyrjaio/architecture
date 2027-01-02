@@ -247,8 +247,8 @@ Two calls are not operations of the contract. The test of each port implements
 `createChild`, and the harness implements `same`:
 
 - **`createChild` with `[name]` creates a child of the object that `"on"`
-  names.** The child reads through its parent, and shares its provider
-  collection.
+  names.** The child reads through its parent, and has a child
+  of its provider collection.
 - **`same` with `[i, j]` gives `true` when steps `i` and `j` returned the same
   object.** Steps count from 0.
 
