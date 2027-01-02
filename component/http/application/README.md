@@ -218,6 +218,7 @@ steps once, and sets the default timezone
 | `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
 | `handleRequest`           | resolves the request handler and runs it                                                                      |
 | `getRequest`              | builds the request from the runtime                                                                           |
+| `logThrowable`            | logs an error that no other part of the framework handled                                                     |
 
 A runtime entry point extends it, boots once, and calls `handle` per request:
 
@@ -231,16 +232,41 @@ class CustomApp extends WorkerApp {
 
         // The runtime's own loop.
         while (runtime.hasRequest()) {
-            self.handle(
-                app,
-                data,
-                self.getRequest(),
-                new RuntimeResponseSender(runtime.getResponse()),
-            )
+            try {
+                self.handle(
+                    app,
+                    data,
+                    self.getRequest(),
+                    new RuntimeResponseSender(runtime.getResponse()),
+                )
+            } catch (throwable) {
+                self.logThrowable(throwable)
+                self.endFailedResponse(runtime.getResponse())
+            }
         }
+    }
+
+    // Answers 500 when nothing was sent, and closes the connection when only a part was sent.
+    // It changes nothing after a complete delivery.
+    protected static endFailedResponse(response) { }
+}
+```
+
+**An entry catches each error that no other part of the framework handled**, so one failed
+request never stops the server. `logThrowable` writes to the error log of the runtime by
+default. Override it to use a logger of your own:
+
+```text
+class CustomApp extends WorkerApp {
+
+    static logThrowable(throwable) {
+        errorTracker.report(throwable)
     }
 }
 ```
+
+Warning: take no service from the container in `logThrowable`. The container can be what
+failed.
 
 The example shows static steps. A port whose entry points hold instance steps
 drops `static`

@@ -787,7 +787,8 @@ then never stops the server.
 
 - **The entry logs the error.** By default it writes to the error log of the runtime, such as
   the standard error stream. It uses no service of the application there, because the container
-  can be what failed. An application can override the step that logs, and use its own logger.
+  can be what failed. An application can override the step
+  `logThrowable`, and use its own logger.
 - **An error after the delivery changes nothing for the client**, such as one in the
   `ResponseSent` stage. The entry logs it and keeps the response, also where the runtime still
   holds the response in a buffer.
@@ -797,8 +798,8 @@ then never stops the server.
 - **The entry sends no second status when only a part of the response was sent.** It closes the
   connection or resets the stream, and it does not end the response in the normal way. The
   client then sees that the response is incomplete
-  ([RFC 9112, section 8](https://www.rfc-editor.org/rfc/rfc9112#section-8)). An entry cannot do
-  this on a runtime that gives no access to the connection.
+  ([RFC 9112, section 8](https://www.rfc-editor.org/rfc/rfc9112#section-8)). On a runtime that
+  gives no access to the connection, the entry logs the error and writes nothing more.
 - **The server goes on with the next request.** A runtime can replace the worker that failed.
 
 An entry can leave the log and the 500 to a runtime that does both.
