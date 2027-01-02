@@ -9,13 +9,15 @@ each contract lives, and how a proto defines it. [`CONTRACTS.md`](CONTRACTS.md) 
 
 - each contract
 - each enum that a contract names
-- each throwable that a contract method raises, with the Valkyrja types that the throwable extends
+- each throwable that a contract method raises, with the types that the throwable extends, and the factory that computes its
+  trace code
 
 **Nothing in Gleipnir names an implementation or an outside package.** A contract that needs a data object names the contract
 of that data object. An implementation can also satisfy an outside contract, such as PSR-11 in PHP. So another author can
 implement Gleipnir alone.
 
-A throwable is the one concrete class in Gleipnir, because a caller catches it by its type.
+The throwables and their trace code factory are the only classes in Gleipnir. A caller catches a throwable by its type, so the
+type belongs to the contract.
 
 A throwable that no contract method raises stays with its implementation.
 
@@ -100,12 +102,30 @@ A method states its `name`, its type parameters in `types`, what it `takes`, wha
 ```
 
 - **The order of the proto is the order of the code,** for the methods and for the arguments.
-- **A method without `throws` never fails on purpose.** An error that application code raises inside a callback passes
-  through, and the proto does not list it.
+- **A method without `throws` never fails on purpose.** An error that a service factory or a publisher raises
+  passes through, and the proto does not list it.
 - **A method lists a throwable when any implementation can reasonably raise it,** and not only the implementation that
   Valkyrja ships.
 - **A proto or an entry without one of the keys leaves it out.**
 - **A contract can have type parameters too,** in its own `types`.
+- **A function that can fail says `"throws": ["any"]`,** because application code decides what it raises. A method that runs
+  it says the same. A handler is such a function ([`HANDLERS.md`](HANDLERS.md)).
+
+A property is a value that the caller can only read, and it has the form of an argument. An enum states each case, with its
+value:
+
+```json
+{
+  "contracts": [{ "name": "ConfigContract", "properties": ["namespace: string", "debugMode: bool"] }],
+  "enums": [
+    {
+      "name": "StatusCode",
+      "cases": { "OK": 200, "NOT_FOUND": 404 },
+      "methods": [{ "name": "isError", "takes": [], "returns": "bool" }]
+    }
+  ]
+}
+```
 
 ### The types
 
@@ -117,7 +137,8 @@ A method states its `name`, its type parameters in `types`, what it `takes`, wha
 | `T \| none`                               | a value that can be absent                                             |
 | `id`, `id<T>`                             | the binding key of a service, and of a service of type `T`             |
 | `arguments`                               | the arguments that a caller passes to a factory                        |
-| `self`                                    | the contract itself, for a chained call                                |
+| `self`                                    | the same object, which the method changed, for a chained call          |
+| `clone`                                   | a changed copy, and the original stays as it is                        |
 | `void`                                    | no result                                                              |
 | `name: T = value`                         | the caller can leave the argument out. `empty` is an empty list or map |
 | `...name: T`                              | the last argument, which the caller can repeat                         |
@@ -126,18 +147,22 @@ A method states its `name`, its type parameters in `types`, what it `takes`, wha
 
 ### How a language spells it
 
-| In the proto | PHP                             | Java                     | TypeScript           | Go                       | Python           |
-| ------------ | ------------------------------- | ------------------------ | -------------------- | ------------------------ | ---------------- |
-| `types`      | `@template`                     | a type parameter         | a type parameter     | none, the type is `any`  | a type parameter |
-| `functions`  | `callable(…)` in the annotation | a functional interface   | a function type      | a named function type    | `Callable[…]`    |
-| `id<T>`      | `class-string<T>`               | `Class<T>`               | `string`             | `string`                 | `str`            |
-| `arguments`  | `array`                         | `Map<String, Object>`    | `unknown[]`          | `[]any`                  | `list[Any]`      |
-| `T \| none`  | `T\|null`                       | `@Nullable T`            | `T \| undefined`     | `(T, bool)`              | `T \| None`      |
-| `self`       | `static`                        | the contract             | `this`               | the contract             | `Self`           |
-| `= value`    | a default value                 | a second method          | an optional argument | the argument is required | a default value  |
-| `throws`     | `@throws`                       | `@throws` in the Javadoc | `@throws`            | a returned `error`       | `Raises:`        |
+| In the proto | PHP                             | Java                     | TypeScript            | Go                       | Python           |
+| ------------ | ------------------------------- | ------------------------ | --------------------- | ------------------------ | ---------------- |
+| `types`      | `@template`                     | a type parameter         | a type parameter      | none, the type is `any`  | a type parameter |
+| `functions`  | `callable(…)` in the annotation | a functional interface   | a function type       | a named function type    | `Callable[…]`    |
+| `id<T>`      | `class-string<T>`               | `Class<T>`               | `string`              | `string`                 | `str`            |
+| `arguments`  | `array`                         | `Map<String, Object>`    | `unknown[]`           | `[]any`                  | `list[Any]`      |
+| `T \| none`  | `T\|null`                       | `@Nullable T`            | `T \| undefined`      | `(T, bool)`              | `T \| None`      |
+| `self`       | `static`                        | the contract             | `this`                | the contract             | `Self`           |
+| `clone`      | `static`                        | the contract             | `this`                | the contract             | `Self`           |
+| `properties` | a property with `get`           | a method                 | a `readonly` property | a method                 | a property       |
+| `= value`    | a default value                 | a second method          | an optional argument  | the argument is required | a default value  |
+| `throws`     | `@throws`                       | `@throws` in the Javadoc | `@throws`             | a returned `error`       | `Raises:`        |
 
-- **In Go, a method that returns `self` and can fail returns only the `error`,** because a pair of results cannot be chained.
+- **In Go, a method that can fail returns the `error` beside its result.** A method that returns `self` returns only the
+  `error`, because the caller holds the object already.
+- Each language uses its own form of an argument that repeats.
 - [`METHOD_NAMING.md`](METHOD_NAMING.md) gives the case of a method name in each language.
 - [`THROWABLES.md`](THROWABLES.md) gives the suffix of a throwable in each language.
 
