@@ -446,7 +446,7 @@ the recommended answer for cold-start-sensitive deployments.
 
 ## 6. Container — Uniform Deferred Format
 
-The container's internal map of publishers always stores a function that takes nothing and returns the publisher — whether
+The provider collection's internal map of publishers always stores a function that takes nothing and returns the publisher — whether
 populated from a service provider at runtime or loaded from a cache data file. This makes the internal format identical in
 both paths, and resolution always calls the function with no conditional logic.
 
