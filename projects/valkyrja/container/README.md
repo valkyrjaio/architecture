@@ -257,12 +257,12 @@ container.addFromData(data)
 
 ## Failures
 
-| Failure                   | Raised when                                                                       |
-| ------------------------- | --------------------------------------------------------------------------------- |
-| an unregistered id        | nothing is registered under the id resolved, or the id published has no publisher |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                 |
-| a cyclic alias            | an alias chain returns to itself                                                  |
-| an uncallable publisher   | a publisher reference cannot be called                                            |
+| Failure                   | Raised when                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and is not published |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                                               |
+| a cyclic alias            | an alias chain returns to itself                                                                                |
+| an uncallable publisher   | a publisher reference cannot be called                                                                          |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.
