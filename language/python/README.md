@@ -475,28 +475,31 @@ provider module is loaded already:
 ```python
 class ProviderCollection(ProviderCollectionContract):
     def __init__(self) -> None:
-        self._callbacks = {}
+        self._publishers = {}
         self._published = set()
 
     def register(self, provider: ServiceProviderContract) -> None:
         for key, publisher in provider.publishers().items():
             # p=publisher keeps the value of this turn of the loop
-            self._callbacks[key] = lambda p=publisher: p
+            self._publishers[key] = lambda p=publisher: p
 
     def set_from_data(self, data: ContainerData) -> None:
         # the cache data has the same format already, so it replaces the publishers as it is
-        self._callbacks = dict(data.callbacks)
+        self._publishers = dict(data.publishers)
         self._published = set()
 
     def is_deferred(self, key: str) -> bool:
-        return key in self._callbacks and key not in self._published
+        return key in self._publishers and key not in self._published
 
     def publish(self, container: ContainerContract, key: str) -> None:
         if key in self._published or container.is_singleton(key) or container.is_service(key):
             return
 
+        if key not in self._publishers:
+            raise ContainerInvalidReferenceException(key)
+
         # the publisher sets the service on the container, and it returns nothing
-        self._callbacks[key]()(container)
+        self._publishers[key]()(container)
         self._published.add(key)
 
 
@@ -534,7 +537,7 @@ def _app_provider_user_service_provider_publish_user_repository() -> Callable[[C
 class AppContainerData(ContainerData):
     def __init__(self) -> None:
         super().__init__(
-            callbacks={
+            publishers={
                 AppServiceId.USER_REPOSITORY: _app_provider_user_service_provider_publish_user_repository,
             },
         )

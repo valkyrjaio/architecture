@@ -120,13 +120,13 @@ the handler it wants, so inferring it buys nothing.
 
 ## Why a route is not declared the way a binding is
 
-A container binding is a map from an id to a callback that registers it, and the
+A container binding is a map from an id to a publisher that registers it, and the
 build tool reads that map. A natural question is whether a route could be
 declared the same way, which would remove the route list entirely.
 
 It cannot, and the reason is what the two declarations are **keyed by**. A
 binding is keyed by the thing it produces, so the key is enough to find the
-callback. A route is keyed by a path and a method, which the route data holds
+publisher. A route is keyed by a path and a method, which the route data holds
 rather than the declaration, and a listener is keyed by an event id the listener
 holds. So the key is not available until the route or the listener is built, and
 a map keyed by something the value has to produce is not a map the tool can read.

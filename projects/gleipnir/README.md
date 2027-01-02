@@ -3,7 +3,7 @@
 Gleipnir holds every contract of every project, with the enums and the throwables that they name. It holds no implementation, so
 another author can implement the contracts alone.
 
-The directory of a component holds one proto for each contract, enum, throwable, function and named type.
+The directory of a component holds one proto for each contract, enum, exception, function and named type.
 [`CONTRACT_PROTO.md`](../../convention/CONTRACT_PROTO.md) says how to read and write a proto. The repository's
 [`README.md`](../../README.md#components) lists the components in reading order.
 

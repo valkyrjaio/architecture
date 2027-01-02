@@ -184,16 +184,16 @@ The signature matches the `callable` that `bind()` and `bindSingleton()` accept,
 also works as a direct binding. Use this when a class owns a construction step that more than one caller must reuse.
 Otherwise construct the service in the publisher. Neither form uses reflection or autowiring.
 
-### Binding methods available in publisher callbacks
+### Binding methods available in publishers
 
-Publisher callbacks have access to the full container binding API:
+Publishers have access to the full container binding API:
 
-| Method                        | Use                                                                   |
-| ----------------------------- | --------------------------------------------------------------------- |
-| `setSingleton(id, instance)`  | Register an already-constructed singleton — most common in publishers |
-| `bindSingleton(id, callable)` | Register a deferred singleton with a callable factory                 |
-| `bind(id, callable)`          | Register a per-call service (fresh instance every resolution)         |
-| `bindAlias(alias, id)`        | Map one service ID to another                                         |
+| Method                       | Use                                                                   |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `setSingleton(id, instance)` | Register an already-constructed singleton — most common in publishers |
+| `bindSingleton(id, factory)` | Register a deferred singleton with a factory                          |
+| `bind(id, factory)`          | Register a per-call service (fresh instance every resolution)         |
+| `bindAlias(alias, id)`       | Map one service ID to another                                         |
 
 ### Provider list methods must return simple list literals
 
@@ -440,7 +440,7 @@ A binding-key constants file that a port genuinely needs is a different thing, a
 
 Every provider list method (`getComponentProviders`, `getContainerProviders`, `getHttpProviders` etc.) returns a literal
 list of constructed providers — never a constant reference, and never a `::class` string, which the declared
-provider-contract array type does not accept. A publish callback is the separate case that takes a method reference.
+provider-contract array type does not accept. A publisher is the separate case that takes a method reference.
 
 ---
 

@@ -36,7 +36,7 @@ foreach ($app->getProviders() as $component) {
 }
 ```
 
-`register()` stores each callback of the `publishers()` map, and the container runs a callback when something first
+`register()` stores each publisher of the `publishers()` map, and the container runs a publisher when something first
 resolves its id. Never pass a publisher to `bind()`. `bind()` takes a factory that returns the service, and a publisher
 returns nothing.
 

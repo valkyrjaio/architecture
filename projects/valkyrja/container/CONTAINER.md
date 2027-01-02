@@ -153,18 +153,18 @@ it too.
 ### Declare a provider rather than registering directly
 
 An application registers through a **service provider**, and the provider
-declares one map from binding key to the callback that registers it. The
+declares one map from binding key to the publisher that registers it. The
 application lists the provider in its config, and the framework walks the tree
 and registers everything it finds
 ([`APPLICATION.md`](../application/APPLICATION.md)).
 
-A publish callback usually builds the instance and sets it as a singleton. It may
+A publisher usually builds the instance and sets it as a singleton. It may
 instead bind a factory, when the service has to stay fresh per resolution.
 
-### Know when a callback runs
+### Know when a publisher runs
 
 **Registration is deferred by default.** The provider collection stores the map, and the container asks it to run the
-callback for an id on the **first resolution of that id**, through any resolve
+publisher for an id on the **first resolution of that id**, through any resolve
 operation. A provider whose services nobody resolves never runs.
 
 So the cost of a provider an application does not use is the storage of its map,
@@ -231,12 +231,11 @@ and the claim is checkable.
 A **service provider** declares what it registers and nothing else. It carries
 no construction logic of its own, and it never registers itself.
 
-A provider declares one map, `publishers`, from binding key to the callback that
-registers it. The build tool reads that map statically, so the map is a literal
+A provider declares one map, `publishers`, from binding key to the publisher that registers it. The build tool reads that map statically, so the map is a literal
 with no conditional logic ([`PROVIDERS.md`](../../../convention/PROVIDERS.md)).
 
 **Deferred registration is the default.** The provider collection records which
-provider publishes which id, and that provider's callback runs on the first
+provider publishes which id, and that publisher runs on the first
 resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:

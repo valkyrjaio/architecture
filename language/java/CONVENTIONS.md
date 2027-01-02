@@ -48,7 +48,7 @@ Java does not let a class extend a record.
 
 A binding takes a `BiFunction<ContainerContract, Map<String, Object>, T>` factory. The factory
 receives the container and the arguments of the caller. `publishers()` of a provider maps each
-`.class` token to a `Consumer<ContainerContract>` method reference, and that callback runs on the
+`.class` token to a `Consumer<ContainerContract>` method reference, and that publisher runs on the
 first resolution. Neither form uses reflection.
 
 ## Method names

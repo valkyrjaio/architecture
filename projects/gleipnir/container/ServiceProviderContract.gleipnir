@@ -1,7 +1,7 @@
 Gleipnir.Container
 
-import Gleipnir.Container.ServicePublisher
 import Gleipnir.Container.ServiceId
+import Gleipnir.Container.ServicePublisher
 
 contract ServiceProviderContract
     // Get the publisher of each id that this provider offers.

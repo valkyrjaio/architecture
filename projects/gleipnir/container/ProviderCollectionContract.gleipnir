@@ -4,9 +4,9 @@ import Gleipnir.Container.ContainerContract
 import Gleipnir.Container.ContainerDataContract
 import Gleipnir.Container.ContainerInvalidPublisherException
 import Gleipnir.Container.ContainerInvalidReferenceException
-import Gleipnir.Container.ServicePublisher
 import Gleipnir.Container.ServiceId
 import Gleipnir.Container.ServiceProviderContract
+import Gleipnir.Container.ServicePublisher
 
 // The publishers of every provider, and the record of which ones ran for one container. The container asks it for each service that it does not have yet.
 contract ProviderCollectionContract

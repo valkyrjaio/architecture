@@ -1,7 +1,7 @@
 Gleipnir.Container
 
-import Gleipnir.Container.ServicePublisher
 import Gleipnir.Container.ServiceId
+import Gleipnir.Container.ServicePublisher
 
 // The data that the build tool generates for the provider collection.
 contract ContainerDataContract

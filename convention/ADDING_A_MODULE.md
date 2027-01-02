@@ -183,7 +183,7 @@ the starter app and `template` (`App\Grpc\App`, `App\Grpc\OpenSwooleApp`). A new
 
 ## Container mechanics to remember
 
-- **Publishers are deferred.** `publishers()` register lazy callbacks; a service is not "instantiated"
+- **Publishers are deferred.** `publishers()` returns publishers that run lazily; a service is not "instantiated"
   until first resolved. When gating on an _optional_ registered-but-unmaterialized service, use the
   container's `has(...)` availability check, **not** an "is instantiated" check.
 - **`getSingleton` is strict.** Resolving a class that was never published throws. User-supplied

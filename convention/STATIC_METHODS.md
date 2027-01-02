@@ -113,7 +113,7 @@ $instance = $type::fromValue($raw);
 
 The framework holds the class in a variable, and it must create an instance of
 that class. The cross-language solution is **container-registered factories**:
-the developer explicitly registers a callable that creates the type, and the
+the developer explicitly registers a factory that creates the type, and the
 framework calls it.
 
 A direct call such as `StringT::fromValue($raw)` is not this pattern. The caller

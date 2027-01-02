@@ -61,6 +61,30 @@ same verb behind `get` returns a copy and leaves the argument alone. `parse` and
 Read [§2](#2-in-place-transformation-does-not-exist-in-every-language) before you use
 this convention. It does not translate to every port.
 
+### A function that is passed as a value
+
+Name the function for its role. The rule covers the type of the function, a method that gets or sets it, and a property,
+a parameter and a variable that holds it.
+
+| Word        | The function                                                             |
+| ----------- | ------------------------------------------------------------------------ |
+| `factory`   | Returns a new object                                                     |
+| `publisher` | Registers a service in the container, and returns nothing                |
+| `handler`   | Does the work of a route, a listener or a question                       |
+| `validator` | Checks a value, and returns whether it is valid                          |
+| `callback`  | Has no narrower role, such as a function that a config names to run once |
+
+**Never write `callable` in a name.** Every function can be called, so the word tells the reader nothing. A language keeps
+it where it is the name of a type.
+
+```php
+// Right: the name says that the call returns a new object.
+public function bind(string $id, callable $factory): static;
+
+// Wrong: the name says only that the argument can be called.
+public function bind(string $id, callable $callable): static;
+```
+
 ### State on the host
 
 These four put a value into an object. The prefix says whether the host changes, and
