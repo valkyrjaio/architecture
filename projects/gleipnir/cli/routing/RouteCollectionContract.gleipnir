@@ -1,16 +1,16 @@
 Gleipnir.Cli.Routing
 
+import Gleipnir.Cli.Routing.CliRoutingDataContract
 import Gleipnir.Cli.Routing.CliRoutingInvalidRouteNameException
 import Gleipnir.Cli.Routing.RouteContract
-import Gleipnir.Cli.Routing.RoutingDataContract
 
 // Every command of the application. It holds a factory for each route, and calls the factory on each read.
 contract RouteCollectionContract
     // Get a data object that represents the collection.
-    public method getData() returns RoutingDataContract
+    public method getData() returns CliRoutingDataContract
 
     // Replace every route with the routes of a data object.
-    public method setFromData(RoutingDataContract data) returns nothing
+    public method setFromData(CliRoutingDataContract data) returns nothing
 
     // Add routes. A route replaces the one of the same name.
     public method add(many RouteContract routes) returns nothing
