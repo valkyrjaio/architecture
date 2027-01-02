@@ -489,7 +489,8 @@ target. So `getHeaderLine("Host")` and `getUri()` name the same host for such a 
 
 - **The header holds the host of the target, and its port when the target has one.** It
   holds no user information (RFC 9112, section 3.2), and the uri holds none either. A port
-  in the received header is gone with the rest of it.
+  in the received header is gone with the rest of it. When the target has no port,
+  `getUri().getPort()` gives 0, as for any uri without one.
 - **A request with no `Host` header gets one from the target.**
 - **A target that is only a path, or `*`, changes nothing.** The uri then takes its host from
   the `Host` header.
