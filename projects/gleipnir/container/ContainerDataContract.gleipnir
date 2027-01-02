@@ -11,8 +11,8 @@ contract ContainerDataContract
     // Get the publisher of each id.
     public method getCallbacks() returns map of ServiceId to PublishCallback
 
-    // Get the factory of each id that gives a new object each time.
+    // Get the factory of each id, the singleton factories included.
     public method getServices() returns map of ServiceId to ServiceFactory<object>
 
-    // Get each id that always gives the same object.
+    // Get each id that has a singleton factory.
     public method getSingletons() returns map of ServiceId to ServiceId

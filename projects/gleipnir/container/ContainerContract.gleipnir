@@ -25,10 +25,10 @@ contract ContainerContract
     // Get a new object of an id. The factory receives the arguments.
     public method getService(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, anything
 
-    // Get the object of the id that an alias points to. The factory receives the arguments.
+    // Get the object of the id that an alias points to. The factory receives the arguments, and a singleton ignores them.
     public method getAliased(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, anything
 
-    // Get the object of an id, in the way that the id was registered.
+    // Get the object of an id, in the way that the id was registered. The factory receives the arguments, and a singleton ignores them.
     public method get(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, anything
 
     // Check whether anything is registered under an id.
@@ -37,13 +37,13 @@ contract ContainerContract
     // Check whether an id always gives the same object.
     public method isSingleton(ServiceId id) returns bool
 
-    // Check whether an id has a factory for its one object. The object can be built or not.
+    // Check whether an id has a singleton factory. The object can be built or not.
     public method isSingletonBinding(ServiceId id) returns bool
 
     // Check whether the one object of an id is built.
     public method isSingletonInstance(ServiceId id) returns bool
 
-    // Check whether an id gives a new object each time.
+    // Check whether an id has a factory, a singleton factory included.
     public method isService(ServiceId id) returns bool
 
     // Check whether an id is an alias.
@@ -55,5 +55,5 @@ contract ContainerContract
     // Get a data object that represents the container.
     public method getData() returns ContainerDataContract
 
-    // Set the container from a data object.
+    // Add the registrations of a data object to the container. An entry of the data replaces the entry with the same id.
     public method setFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException

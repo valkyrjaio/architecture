@@ -9,6 +9,7 @@ each contract lives, and how a proto defines it. [`CONTRACTS.md`](CONTRACTS.md) 
 
 - each contract
 - each enum that a contract names, and each enum that such an enum uses
+- each function and each named type that a contract names, such as a service factory and a service id
 - each throwable that a contract method raises, with the types that the throwable extends, and the factory that computes its
   trace code
 
@@ -104,6 +105,8 @@ contract ContainerContract
 - **The first line is the namespace.** Each type that the proto names has an `import`, so a reader sees what the contract needs.
 - **The order of the proto is the order of the code,** for the methods and for the arguments.
 - **Each method has a description.** It says what the method does for the caller, and never how an implementation does it.
+- **A comment above a type is for the reader of the proto.** No language copies it, because a type carries no doc comment
+  ([`COMMENTS.md`](COMMENTS.md)).
 - **A method without `throws` never fails on purpose.**
 - **A method lists a throwable when any implementation can reasonably raise it,** and not only the implementation that
   Valkyrja ships.
@@ -127,6 +130,11 @@ enum StatusCode is int
     // Check whether the code reports an error.
     public method isError() returns bool
 
+// A case without a value has only its name.
+enum DeliveryState
+    case WAITING
+    case DONE
+
 throwable contract ContainerThrowable extends ThrowableContract
 
 abstract throwable ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable
@@ -137,26 +145,33 @@ throwable ContainerInvalidReferenceException extends ContainerInvalidArgumentExc
 contract ConfigContract
     // The namespace of the application.
     public property string namespace
+
+// A contract can extend another one, and it can have a type parameter. `is` limits the type.
+contract StoreContract<T is UserContract> extends ReaderContract
+    // Get a user, with the deleted ones if the caller asks for them.
+    public method get(string name, optional bool withDeleted is false) returns T or nothing
 ```
 
 A property is a value that the caller can only read. A cause is always an optional argument of a throwable, so the proto does not
-list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory, and no proto lists it.
+list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory,
+which lives in `Gleipnir/Throwable`, and no proto lists it.
 
 ### The words
 
-| In the proto                              | Means                                                         |
-| ----------------------------------------- | ------------------------------------------------------------- |
-| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                               |
-| `object`, `anything`                      | any object, and any value. After `throws`, any throwable      |
-| `list of X`, `map of X to Y`              | an ordered list, and a map                                    |
-| `X or nothing`                            | a value that can be absent                                    |
-| `returns nothing`                         | no result                                                     |
-| `returns itself`                          | the same object, which the method changed, for a chained call |
-| `returns a copy`                          | a changed copy, and the original stays as it is               |
-| `optional X name`                         | the caller can leave the argument out                         |
-| `many X name`                             | the last argument, which the caller can repeat                |
-| `values`                                  | the arguments that a caller passes to a factory               |
-| `<T>`                                     | any type of object, and the same one in the whole signature   |
+| In the proto                              | Means                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                                                          |
+| `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                 |
+| `list of X`, `map of X to Y`              | an ordered list, and a map                                                               |
+| `X or nothing`                            | a value that can be absent                                                               |
+| `returns nothing`                         | no result                                                                                |
+| `returns itself`                          | the same object, which the method changed, for a chained call                            |
+| `returns a copy`                          | a changed copy, and the original stays as it is                                          |
+| `optional X name`                         | the caller can leave the argument out, and it is then empty                              |
+| `optional X name is value`                | the caller can leave the argument out, and it then has this value                        |
+| `many X name`                             | the last argument, which the caller can repeat                                           |
+| `values`                                  | the arguments that a caller passes to a factory                                          |
+| `<T>`                                     | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X` |
 
 ### How a language spells it
 

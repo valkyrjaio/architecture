@@ -105,9 +105,9 @@ A registration is one of these kinds, and the kind decides the lifetime.
 | service   | built again for every resolution            | `bind`                          |
 | alias     | no object of its own; names another id      | `bindAlias`                     |
 
-A singleton holds two states, and the container tells them apart: a **binding**
-that is registered and not yet built, and an **instance** that is built and
-cached. The distinction exists so a child container can reuse a built instance
+A singleton has two parts, and the container tells them apart: a **binding**, which
+is the registered factory and stays after the object is built, and an **instance**,
+which is the built object. The distinction exists so a child container can reuse a built instance
 and still defer an unbuilt one.
 
 ---
@@ -217,7 +217,7 @@ changes nothing else.
 | `isSingleton`         | is this id a singleton, built or not          |
 | `isSingletonBinding`  | has this id a singleton factory, built or not |
 | `isSingletonInstance` | is this id a singleton that is built          |
-| `isService`           | is this id a service                          |
+| `isService`           | has this id a factory, a singleton's included |
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
 | `getData`             | export the registration set                   |

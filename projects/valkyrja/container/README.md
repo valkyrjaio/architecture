@@ -117,14 +117,14 @@ type = container.getService(cast.type, { value: raw })
 
 ## Inspecting
 
-| Method                | Answers                                    |
-| --------------------- | ------------------------------------------ |
-| `has`                 | whether anything is registered under an id |
-| `isSingleton`         | whether the id holds a singleton           |
-| `isSingletonBinding`  | whether it holds one not yet built         |
-| `isSingletonInstance` | whether it holds one already built         |
-| `isService`           | whether the id holds a service             |
-| `isAlias`             | whether the id holds an alias              |
+| Method                | Answers                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| `has`                 | whether anything is registered under an id                 |
+| `isSingleton`         | whether the id holds a singleton                           |
+| `isSingletonBinding`  | whether it has a singleton factory, built or not           |
+| `isSingletonInstance` | whether it holds one already built                         |
+| `isService`           | whether the id has a factory, a singleton factory included |
+| `isAlias`             | whether the id holds an alias                              |
 
 ```text
 if (! container.has(ReportContract)) {
