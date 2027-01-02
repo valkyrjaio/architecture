@@ -1,0 +1,7 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.GrpcInvalidArgumentException
+
+// The key is empty, or holds a character that it cannot have.
+exception GrpcMetadataInvalidKeyException extends GrpcInvalidArgumentException
+    public constructor(string message)

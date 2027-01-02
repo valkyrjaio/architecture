@@ -1,0 +1,6 @@
+Gleipnir.Grpc.Message
+
+// One certificate of a caller.
+contract CertificateContract
+    // Get the certificate as DER bytes.
+    public method getEncoded() returns bytes

@@ -1,0 +1,6 @@
+Gleipnir.Grpc.Server
+
+import Gleipnir.Grpc.GrpcThrowable
+
+// The contract of every exception of the gRPC server. A caller tests for it to find them all.
+contract GrpcServerThrowable extends GrpcThrowable

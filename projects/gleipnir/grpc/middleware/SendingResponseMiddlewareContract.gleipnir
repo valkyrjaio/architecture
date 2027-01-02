@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Middleware
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Middleware.SendingResponseHandlerContract
+
+contract SendingResponseMiddlewareContract
+    // Act on a response before the caller gets it. Call the handler to go on. In a streaming call, this runs at the first message.
+    public method sendingResponse(ServiceCallContract call, ServiceResponseContract response, SendingResponseHandlerContract handler) returns ServiceResponseContract throws anything

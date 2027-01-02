@@ -1,0 +1,9 @@
+Gleipnir.Grpc
+
+import Gleipnir.Grpc.GrpcThrowable
+import Gleipnir.Throwable.ValkyrjaRuntimeException
+
+// The base of each exception for a failure of gRPC while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception GrpcRuntimeException extends ValkyrjaRuntimeException implements GrpcThrowable

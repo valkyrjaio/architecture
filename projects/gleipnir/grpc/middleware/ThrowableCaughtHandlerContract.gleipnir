@@ -1,0 +1,14 @@
+Gleipnir.Grpc.Middleware
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Middleware.ThrowableCaughtMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract ThrowableCaughtHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns nothing
+
+    // When the call is canceled, call no middleware, and give the response with the status of the cancellation. It keeps its metadata. When the response is a cancellation already, call no middleware, and give it back as it is. Otherwise, call the next middleware. When none is left, give back the response.
+    public method throwableCaught(ServiceCallContract call, ServiceResponseContract response, throwable throwable) returns ServiceResponseContract throws anything

@@ -1,0 +1,14 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteNotMatchedMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract RouteNotMatchedHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<RouteNotMatchedMiddlewareContract> middleware) returns nothing
+
+    // When the call is canceled, call no middleware, and give the response with the status of the cancellation. It keeps its metadata. When the response is a cancellation already, call no middleware, and give it back as it is. Otherwise, call the next middleware. When none is left, give back the response.
+    public method routeNotMatched(ServiceCallContract call, ServiceResponseContract response) returns ServiceResponseContract throws anything

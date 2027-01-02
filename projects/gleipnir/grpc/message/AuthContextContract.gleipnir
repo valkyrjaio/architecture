@@ -1,0 +1,20 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.CertificateContract
+
+// How a caller proved who it is.
+contract AuthContextContract
+    // Get the kind of proof: `ssl`, `tls`, `insecure`, or one of your own.
+    public method getType() returns string
+
+    // Get the properties, each with the list of its values.
+    public method getProperties() returns map of string to list of string
+
+    // Get the certificates of the caller, starting with its own. The list is empty when it sent none.
+    public method getPeerCertificates() returns list of CertificateContract
+
+    // Get the name in the certificate of the caller, or nothing when it is unknown.
+    public method getPeerSubject() returns string or nothing
+
+    // Get what protects the connection, or nothing when nothing does.
+    public method getTransportSecurityType() returns string or nothing

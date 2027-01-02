@@ -1,0 +1,18 @@
+Gleipnir.Grpc.Server
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+
+// The pipeline of one call. One handler serves one call.
+contract ServiceHandlerContract
+    // Get the response of a call. This runs each stage before the response is sent.
+    public method handle(ServiceCallContract call) returns ServiceResponseContract throws anything
+
+    // Run the middleware of the stage that sends, write the response, close the stream, and get the response that was sent. That stage does not run again when a message opened the stream already.
+    public method send(ServiceCallContract call, ServiceResponseContract response) returns ServiceResponseContract throws anything
+
+    // Run the middleware of the stage after the response was sent. Give it the response that `send` returned.
+    public method terminate(ServiceCallContract call, ServiceResponseContract response) returns nothing throws anything
+
+    // Handle the call, send the response, and finish. The last step also runs after a delivery that failed.
+    public method run(ServiceCallContract call) returns nothing throws anything

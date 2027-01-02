@@ -1,0 +1,7 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.GrpcRuntimeException
+
+// A message was sent while another one was on its way.
+exception GrpcConcurrentSendException extends GrpcRuntimeException
+    public constructor(string message)

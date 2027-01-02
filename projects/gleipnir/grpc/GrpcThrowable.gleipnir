@@ -1,0 +1,6 @@
+Gleipnir.Grpc
+
+import Gleipnir.Throwable.ThrowableContract
+
+// The contract of every exception of gRPC. A caller tests for it to find them all.
+contract GrpcThrowable extends ThrowableContract

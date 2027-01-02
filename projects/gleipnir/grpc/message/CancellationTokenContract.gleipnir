@@ -1,0 +1,19 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.CancellationListener
+import Gleipnir.Grpc.Message.CancellationReason
+import Gleipnir.Grpc.Message.GrpcCancelledException
+
+// Whether the caller gave up. It can change at any time, so ask again before each step of a long work.
+contract CancellationTokenContract
+    // Check whether the call is canceled.
+    public method isCancelled() returns bool
+
+    // Get why the call is canceled, or nothing when it is not.
+    public method getReason() returns CancellationReason or nothing
+
+    // Stop a canceled call with an exception.
+    public method throwIfCancelled() returns nothing throws GrpcCancelledException
+
+    // Add a function that runs when the call is canceled. It runs at once when the call is canceled already.
+    public method onCancelled(CancellationListener listener) returns nothing throws anything

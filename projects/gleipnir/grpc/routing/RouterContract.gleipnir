@@ -1,0 +1,12 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteContract
+
+contract RouterContract
+    // Find the route of a call, and run it. A method that no route has gives a response with the status `UNIMPLEMENTED`.
+    public method dispatch(ServiceCallContract call) returns ServiceResponseContract throws anything
+
+    // Run this route for a call.
+    public method dispatchRoute(ServiceCallContract call, RouteContract route) returns ServiceResponseContract throws anything

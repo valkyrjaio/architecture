@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Middleware
+
+import Gleipnir.Grpc.GrpcRuntimeException
+import Gleipnir.Grpc.Middleware.GrpcMiddlewareThrowable
+
+// The base of each exception for a failure of the gRPC middleware while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception GrpcMiddlewareRuntimeException extends GrpcRuntimeException implements GrpcMiddlewareThrowable

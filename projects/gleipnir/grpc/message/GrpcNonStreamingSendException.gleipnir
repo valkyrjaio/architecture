@@ -1,0 +1,7 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.GrpcRuntimeException
+
+// The handler sent a message in a call that is not streaming.
+exception GrpcNonStreamingSendException extends GrpcRuntimeException
+    public constructor(string message)

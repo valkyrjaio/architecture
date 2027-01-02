@@ -1,0 +1,15 @@
+Gleipnir.Grpc.Message
+
+// When the time of a call ends. A language that has a type for a moment or a duration can use it in place of the seconds.
+contract DeadlineContract
+    // Get the end, in seconds since 1970.
+    public method getAbsoluteTime() returns float
+
+    // Get the seconds that are left. It is 0 after the end, and a very large number when the call has no deadline.
+    public method getRemaining() returns float
+
+    // Check whether the time is over. It never is when the call has no deadline.
+    public method isExpired() returns bool
+
+    // Check whether the call has a deadline.
+    public method hasDeadline() returns bool

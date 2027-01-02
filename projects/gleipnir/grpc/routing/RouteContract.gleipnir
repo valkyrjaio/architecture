@@ -1,0 +1,95 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Grpc.Middleware.ResponseSentMiddlewareContract
+import Gleipnir.Grpc.Middleware.SendingResponseMiddlewareContract
+import Gleipnir.Grpc.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Grpc.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Grpc.Routing.RouteHandler
+import Gleipnir.Grpc.Routing.RouteMatchedMiddlewareContract
+
+// One remote method.
+contract RouteContract
+    // Get the full name of the method, as `/package.Service/Method`.
+    public method getMethod() returns string
+
+    // Get the name of the service, as `package.Service`.
+    public method getService() returns string
+
+    // Get the name of the method alone.
+    public method getMethodName() returns string
+
+    // Get the name of the class of the message that the caller sends, or nothing. Only an adapter reads it.
+    public method getRequestType() returns string or nothing
+
+    // Get a copy with another class of the message that the caller sends.
+    public method withRequestType(string or nothing requestType) returns a copy
+
+    // Get the name of the class of the message that the caller gets, or nothing. Only an adapter reads it.
+    public method getResponseType() returns string or nothing
+
+    // Get a copy with another class of the message that the caller gets.
+    public method withResponseType(string or nothing responseType) returns a copy
+
+    // Check whether the caller sends more than one message.
+    public method isClientStreaming() returns bool
+
+    // Get a copy whose caller sends more than one message, or not.
+    public method withClientStreaming(bool clientStreaming) returns a copy
+
+    // Check whether the caller gets more than one message.
+    public method isServerStreaming() returns bool
+
+    // Get a copy whose caller gets more than one message, or not.
+    public method withServerStreaming(bool serverStreaming) returns a copy
+
+    // Get the handler.
+    public method getHandler() returns RouteHandler
+
+    // Get a copy with another handler.
+    public method withHandler(RouteHandler handler) returns a copy
+
+    // Get the middleware that runs after the match, in order.
+    public method getRouteMatchedMiddleware() returns list of ServiceId<RouteMatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the match, which replaces every one.
+    public method withRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the match, at the end.
+    public method withAddedRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the handler of the route, in order.
+    public method getRouteDispatchedMiddleware() returns list of ServiceId<RouteDispatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the handler of the route, which replaces every one.
+    public method withRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the handler of the route, at the end.
+    public method withAddedRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after a throwable, in order.
+    public method getThrowableCaughtMiddleware() returns list of ServiceId<ThrowableCaughtMiddlewareContract>
+
+    // Get a copy with other middleware that runs after a throwable, which replaces every one.
+    public method withThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after a throwable, at the end.
+    public method withAddedThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs before the response is sent, in order.
+    public method getSendingResponseMiddleware() returns list of ServiceId<SendingResponseMiddlewareContract>
+
+    // Get a copy with other middleware that runs before the response is sent, which replaces every one.
+    public method withSendingResponseMiddleware(many ServiceId<SendingResponseMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs before the response is sent, at the end.
+    public method withAddedSendingResponseMiddleware(many ServiceId<SendingResponseMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the response was sent, in order.
+    public method getResponseSentMiddleware() returns list of ServiceId<ResponseSentMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the response was sent, which replaces every one.
+    public method withResponseSentMiddleware(many ServiceId<ResponseSentMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the response was sent, at the end.
+    public method withAddedResponseSentMiddleware(many ServiceId<ResponseSentMiddlewareContract> middleware) returns a copy
