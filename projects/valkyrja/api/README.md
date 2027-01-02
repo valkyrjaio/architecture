@@ -44,9 +44,9 @@ construct the manager with a response factory and call it.
 | `getData` / `setData`             | reads or replaces the data         |
 | `getMessage` / `setMessage`       | reads or replaces the message      |
 | `getErrors` / `setErrors`         | reads or replaces the error set    |
-| `setError`                        | adds one error                     |
+| `addError`                        | adds one error                     |
 | `getWarnings` / `setWarnings`     | reads or replaces the warnings     |
-| `setWarning`                      | adds one warning                   |
+| `addWarning`                      | adds one warning                   |
 | `getStatus` / `setStatus`         | reads or replaces the status       |
 | `getStatusCode` / `setStatusCode` | reads or replaces the status code  |
 | `asArray`                         | returns every part, for a response |
@@ -57,7 +57,7 @@ Every setter returns the envelope, so a caller chains them.
 json = api.jsonFromObject(order)
 
 json.setMessage("Order placed.")
-    .setWarning("The delivery estimate is provisional.")
+    .addWarning("The delivery estimate is provisional.")
     .setStatusCode(StatusCode.CREATED)
 ```
 
@@ -129,7 +129,7 @@ that succeeded can carry an operation that did not.
 // The request was answered. The operation did not finish.
 json.setStatus(Status.FAIL)
     .setStatusCode(StatusCode.OK)
-    .setError("The card issuer declined the charge.")
+    .addError("The card issuer declined the charge.")
 ```
 
 Keep the reason in `status` and the sentence in `message`. A client that has to
