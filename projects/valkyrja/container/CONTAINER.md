@@ -234,7 +234,7 @@ changes nothing else.
 the caller's arguments to the service and the alias.
 
 **Arguments for a singleton fail.** `get` and `getAliased` throw when the caller passes
-arguments and the id holds a singleton, built or not. A singleton is one shared object, so
+arguments and the id holds a singleton, built or not. For an alias, the id that it points to decides. A singleton is one shared object, so
 it cannot follow the arguments of one call, and a caller that passes them expects an object
 of its own. An empty set of arguments is the same as none. `getSingleton` takes no
 arguments, and `getService` builds a new object for each call.
