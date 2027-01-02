@@ -179,12 +179,12 @@ tree, so a cached run would lose the binding.
 until something resolves one of those ids, and then the publisher for that id
 runs once.
 
-| Method        | Does                                              |
-| ------------- | ------------------------------------------------- |
-| `register`    | records a provider's publishers                   |
-| `isDeferred`  | answers whether an id has a publisher not yet run |
-| `isPublished` | answers whether an id's publisher has run         |
-| `publish`     | runs an id's publisher now                        |
+| Method        | Does                                                                     |
+| ------------- | ------------------------------------------------------------------------ |
+| `register`    | records a provider's publishers                                          |
+| `isDeferred`  | answers whether an id has a publisher not yet run                        |
+| `isPublished` | answers whether an id's publisher has run, or code bound the id directly |
+| `publish`     | runs an id's publisher now, unless the id is published already           |
 
 ```text
 container.register(new LogServiceProvider())
@@ -257,12 +257,12 @@ container.addFromData(data)
 
 ## Failures
 
-| Failure                   | Raised when                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| an unregistered id        | nothing is registered under the id resolved, or no provider registered the id published |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                       |
-| a cyclic alias            | an alias chain returns to itself                                                        |
-| an uncallable publisher   | a publisher reference cannot be called                                                  |
+| Failure                   | Raised when                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or the id published has no publisher |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                 |
+| a cyclic alias            | an alias chain returns to itself                                                  |
+| an uncallable publisher   | a publisher reference cannot be called                                            |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.
