@@ -266,8 +266,10 @@ The container tracks this through a second canonical surface, separate from the
 operations above because it is about providers rather than about resolving an id:
 `register` records a provider's publishers, `isDeferred` answers whether an id is
 registered and not yet published, `isPublished` answers whether its callback has
-run, and `publish` runs it. `publish` fails for an id that no provider registered, so a
-wrong id shows where it is used. Every port declares each of these operations.
+run, and `publish` runs it. `publish` does nothing for an id that is published already.
+It fails for any other id that no provider registered, in the container or in its parent, so a
+wrong id shows where it is used. A child runs a publisher of its parent in the child, so the
+parent does not change. Every port declares each of these operations.
 
 Each of the four is public for a reason:
 
