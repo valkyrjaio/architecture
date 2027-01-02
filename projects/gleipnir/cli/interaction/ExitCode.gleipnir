@@ -18,3 +18,4 @@ enum ExitCode is int
     case PROTOCOL_ERROR = 76
     case NO_PERMISSION = 77
     case CONFIG_ERROR = 78
+    case AUTO_EXIT = 255
