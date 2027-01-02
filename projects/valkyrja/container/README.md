@@ -188,6 +188,10 @@ until something resolves one of those ids.
 | `isDeferred` | answers whether an id has a publisher, and the container does not hold the id |
 | `publish`    | runs an id's publisher for the container, unless the container holds the id   |
 
+A container holds an id when it, or its parent, has a singleton or a service under it. An
+alias does not count. So a publisher registers a singleton or a service under its own id,
+because one that does not runs again on each resolution.
+
 ```text
 providers = new ProviderCollection()
 container = new Container(providers)

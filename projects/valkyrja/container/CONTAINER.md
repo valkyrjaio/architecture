@@ -167,11 +167,11 @@ instead bind a factory, when the service has to stay fresh per resolution.
 callback for an id on the **first resolution of that id**, through any resolve
 operation. A provider whose services nobody resolves never runs.
 
-**A publisher registers a singleton or a service under its own id.** The id counts as
-published only then, so a publisher that does not runs again on each resolution.
-
 So the cost of a provider an application does not use is the storage of its map,
 and nothing else.
+
+**A publisher registers a singleton or a service under its own id.** The id counts as
+published only then, so a publisher that does not runs again on each resolution.
 
 ### Export and import
 

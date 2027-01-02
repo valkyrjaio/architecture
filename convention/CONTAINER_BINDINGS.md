@@ -115,7 +115,7 @@ a name that says what it builds, it resolves each dependency explicitly, it
 constructs without reflection, and it is testable on its own. Reflection-based
 construction is neither checkable nor readable.
 
-**The container wraps every registration in a function of its own**, so that
+**The provider collection wraps every registration in a function of its own**, so that
 resolution is uniform: a resolution always invokes something callable, and no
 path needs a check for which kind of registration it found.
 
@@ -129,9 +129,9 @@ when the cache loads. In a language that runs an import at the top of the file,
 that function also holds the import. A function that only names the provider
 defers the lookup, and the import at the top still loads the module with the
 cache. The declared shape is unchanged; only the generated file differs. That
-wrapping is the container's, not the author's — it is why a resolution path has no branch, and it
+wrapping is the collection's, not the author's — it is why a resolution path has no branch, and it
 is not an invitation to write the function by hand. The build tool writes the generated form in the same shape
-the container holds at run time, so the cached path and the uncached path behave
+the collection holds at run time, so the cached path and the uncached path behave
 identically.
 
 A service class carries **no registration code**. A provider registers it. A
