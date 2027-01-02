@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/throwable`](../../gleipnir/throwable/ThrowableContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -128,6 +129,10 @@ failed.
 
 The handler is what catches a throwable nothing else did. It declares one
 operation, **`enable`**, which installs it as the handler for the process.
+
+`enable` takes one argument, which says whether to show the details of a failure to the user. It is off by default. A setting
+that only one language has, such as the error level of PHP, belongs to the handler of that language, because the contract
+names nothing that another language cannot express.
 
 One operation is all it has, because a handler is not called — it is installed,
 and the runtime calls it. Anything a caller invokes deliberately belongs in the

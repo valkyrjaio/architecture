@@ -90,7 +90,7 @@ The handler reports a throwable nothing caught. It has one operation.
 
 | Operation | Does                                                                    |
 | --------- | ----------------------------------------------------------------------- |
-| `enable`  | installs the handler, at a reporting level, and says whether to display |
+| `enable`  | installs the handler, and says whether to show the details of a failure |
 
 ```text
 handler = container.getSingleton(ThrowableHandlerContract)

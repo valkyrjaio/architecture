@@ -1,0 +1,6 @@
+Gleipnir.Throwable
+
+// The last resort for a failure that nothing else caught.
+contract ThrowableHandlerContract
+    // Install this handler for the process. It shows the details of a failure to the user only when the caller asks for it.
+    public method enable(optional bool displayErrors is false) returns nothing

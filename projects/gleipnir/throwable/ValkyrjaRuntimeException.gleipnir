@@ -1,0 +1,8 @@
+Gleipnir.Throwable
+
+import Gleipnir.Throwable.ThrowableContract
+
+// The base of each exception for a failure while the program runs. It extends the exception of the language that means the same.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception ValkyrjaRuntimeException implements ThrowableContract
