@@ -470,7 +470,8 @@ the components and the adapters that the port implements:
 
 **Write `components` in alphabetical order, with one component on each line.** A person then
 reads the list at a glance, and two pull requests that each add a component conflict less
-often.
+often. Each other list of the manifest also has one name on each line, so the whole file has
+one form.
 
 A parity test in the port's own suite reads the manifest and applies these rules:
 
@@ -510,7 +511,12 @@ A port that is not finished names each missing component provider in
 `unbuiltProviders`, by its neutral name ([`PROVIDERS.md`](PROVIDERS.md)):
 
 ```json
-{ "unbuiltProviders": ["queue-client", "view"] }
+{
+  "unbuiltProviders": [
+    "queue-client",
+    "view"
+  ]
+}
 ```
 
 The key applies only to the provider table. The test fails when a component provider
