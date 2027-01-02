@@ -63,18 +63,18 @@ stored under, and the metadata a capability below reads. Its entries are in
 
 Capabilities an application adds by implementing one more contract:
 
-| Capability           | Lets the application                                     |
-| -------------------- | -------------------------------------------------------- |
-| verifiable           | require a confirmed address before access                |
-| mailable             | send to the user through [`MAIL.md`](../../valkyrja/mail/MAIL.md)    |
-| lockable             | lock an account after failed attempts                    |
-| two-factor           | require a second factor                                  |
-| pin                  | authenticate with a short code                           |
-| one-time code        | authenticate with a one-time code the component makes    |
-| anti-phish code      | show the user a value only the real site knows           |
-| device-authenticated | recognize a known device, and record the ones it knows   |
-| last-online          | record when the user was last seen                       |
-| permissible          | carry the permissions the application authorizes against |
+| Capability           | Lets the application                                              |
+| -------------------- | ----------------------------------------------------------------- |
+| verifiable           | require a confirmed address before access                         |
+| mailable             | send to the user through [`MAIL.md`](../../valkyrja/mail/MAIL.md) |
+| lockable             | lock an account after failed attempts                             |
+| two-factor           | require a second factor                                           |
+| pin                  | authenticate with a short code                                    |
+| one-time code        | authenticate with a one-time code the component makes             |
+| anti-phish code      | show the user a value only the real site knows                    |
+| device-authenticated | recognize a known device, and record the ones it knows            |
+| last-online          | record when the user was last seen                                |
+| permissible          | carry the permissions the application authorizes against          |
 
 A recovery code and a known device are **separate records** rather than
 capabilities: each is its own entity the user relates to, so they are declared as
