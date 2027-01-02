@@ -44,24 +44,25 @@ marker that declares a provider method. The binding-key rule is in
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                            | Is                                                     |
-| ---------------------------------------------------------------- | ------------------------------------------------------ |
-| `Manager/Contract/ContainerContract`                             | the component contract a caller resolves through       |
-| `Manager/Contract/ProvidersAwareContract`                        | the surface for registering and asking after providers |
-| `Manager/Container`                                              | the container                                          |
-| `Manager/ChildContainer`                                         | a container scoped to one unit of work                 |
-| `Manager/Trait/ProvidersAware`                                   | the provider bookkeeping both containers share         |
-| `Data/Contract/ContainerDataContract`                            | the contract of the registration set                   |
-| `Data/ContainerData`                                             | the generated bindings a cached run loads              |
-| `Provider/Contract/ServiceProviderContract`                      | the contract every service provider implements         |
-| `Provider/ContainerComponentProvider`                            | the component aggregator                               |
-| `Provider/ContainerServiceProvider`                              | the component's own bindings                           |
-| `Throwable/Contract/ContainerThrowable`                          | the component's throwable contract                     |
-| `Throwable/Exception/Abstract/ContainerInvalidArgumentException` | the caller's-failure base                              |
-| `Throwable/Exception/Abstract/ContainerRuntimeException`         | the run-time-failure base                              |
-| `Throwable/Exception/ContainerCyclicAliasException`              | raised for an alias chain that returns to itself       |
-| `Throwable/Exception/ContainerInvalidPublishCallbackException`   | raised for a publisher that cannot be called           |
-| `Throwable/Exception/ContainerInvalidReferenceException`         | raised for a service id nothing registered             |
+| Class                                                             | Is                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------ |
+| `Manager/Contract/ContainerContract`                              | the component contract a caller resolves through       |
+| `Manager/Contract/ProvidersAwareContract`                         | the surface for registering and asking after providers |
+| `Manager/Container`                                               | the container                                          |
+| `Manager/ChildContainer`                                          | a container scoped to one unit of work                 |
+| `Manager/Trait/ProvidersAware`                                    | the provider bookkeeping both containers share         |
+| `Data/Contract/ContainerDataContract`                             | the contract of the registration set                   |
+| `Data/ContainerData`                                              | the generated bindings a cached run loads              |
+| `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements         |
+| `Provider/ContainerComponentProvider`                             | the component aggregator                               |
+| `Provider/ContainerServiceProvider`                               | the component's own bindings                           |
+| `Throwable/Contract/ContainerThrowable`                           | the component's throwable contract                     |
+| `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                              |
+| `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                              |
+| `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself       |
+| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called           |
+| `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered             |
+| `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take      |
 
 **Two contracts, one container.** `ContainerContract` holds the services.
 `ProvidersAwareContract` holds the four operations for providers, because to fill a
@@ -230,12 +231,13 @@ changes nothing else.
 | `addFromData`         | add a registration set                        |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
-the caller's arguments to the service and the alias. It passes none to the
-singleton, because a singleton takes none.
+the caller's arguments to the service and the alias.
 
-So `get` is the wrong operation when the arguments matter. A singleton registered
-under that id is returned as it was built, and the arguments are discarded
-without a report.
+**Arguments for a singleton fail.** `get` and `getAliased` throw when the caller passes
+arguments and the id holds a singleton, built or not. A singleton is one shared object, so
+it cannot follow the arguments of one call, and a caller that passes them expects an object
+of its own. An empty set of arguments is the same as none. `getSingleton` takes no
+arguments, and `getService` builds a new object for each call.
 
 `get` works for every kind and costs an extra lookup. A caller that knows the
 kind calls the specific method, because route dispatch runs it on every unit of
@@ -337,6 +339,7 @@ The component declares a throwable for each failure a caller can provoke:
 - an alias chain that returns to itself
 - a resolution of an id that nothing registered, or a publish of an id that no provider registered
 - a publisher that cannot be called, which `register` reports
+- arguments that `get` or `getAliased` receives for a singleton
 
 The naming rule and the hierarchy are in
 [`THROWABLES.md`](../../../convention/THROWABLES.md).
