@@ -8,7 +8,7 @@ each contract lives, and how a proto defines it. [`CONTRACTS.md`](CONTRACTS.md) 
 ## What belongs in Gleipnir
 
 - each contract
-- each enum that a contract names
+- each enum that a contract names, and each enum that such an enum uses
 - each throwable that a contract method raises, with the types that the throwable extends, and the factory that computes its
   trace code
 
@@ -87,7 +87,8 @@ A protocol has one proto for each subcomponent, `component/<name>/<subcomponent>
 | `throwables` | each throwable: what it `is`, `extends` and `implements`, and its `methods`  |
 
 A throwable `is` a `contract`, `abstract` or `concrete`. A concrete one states what its constructor `takes`. A cause is
-always optional, so the proto does not list it.
+always optional, so the proto does not list it. [`THROWABLE.md`](../component/throwable/THROWABLE.md) defines the trace code
+factory, and no proto lists it.
 
 A method states its `name`, its type parameters in `types`, what it `takes`, what it `returns`, and what it `throws`:
 
@@ -97,19 +98,19 @@ A method states its `name`, its type parameters in `types`, what it `takes`, wha
   "types": ["T: object"],
   "takes": ["id: id<T>", "arguments: arguments = empty"],
   "returns": "T",
-  "throws": ["ContainerInvalidReferenceException"]
+  "throws": ["ContainerInvalidReferenceException", "any"]
 }
 ```
 
 - **The order of the proto is the order of the code,** for the methods and for the arguments.
-- **A method without `throws` never fails on purpose.** An error that a service factory or a publisher raises
-  passes through, and the proto does not list it.
+- **A method without `throws` never fails on purpose.**
 - **A method lists a throwable when any implementation can reasonably raise it,** and not only the implementation that
   Valkyrja ships.
 - **A proto or an entry without one of the keys leaves it out.**
 - **A contract can have type parameters too,** in its own `types`.
-- **A function that can fail says `"throws": ["any"]`,** because application code decides what it raises. A method that runs
-  it says the same. A handler is such a function ([`HANDLERS.md`](HANDLERS.md)).
+- **A function that runs application code says `"throws": ["any"]`,** because the application decides what it raises. A service
+  factory, a publisher and a handler ([`HANDLERS.md`](HANDLERS.md)) are such functions. Each method that runs one says `any`
+  too, after the throwables that it raises itself.
 
 A property is a value that the caller can only read, and it has the form of an argument. An enum states each case, with its
 value:
