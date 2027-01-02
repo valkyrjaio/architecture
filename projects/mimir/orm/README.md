@@ -127,7 +127,7 @@ covers both.
 The registry is immutable. `withEntity` returns a new registry, so one provider
 builds the whole registry and registers it under the component's own id.
 
-Warning: one provider owns that id. The container keeps one publisher per id, so
+Warning: one provider owns that id. The provider collection keeps one publisher per id, so
 the publisher registered last is the one that runs, and the component's own empty
 registry is never built. Register every entity in that one provider, and never
 read the registry inside the publisher that registers it.
