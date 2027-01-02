@@ -38,10 +38,10 @@ contract ListenerCollectionContract
     // Get the listeners of the event with this id, in order.
     public method getListenersForEventById(EventId eventId) returns list of ListenerContract
 
-    // Replace every listener of an event.
+    // Replace every listener of an event. Each listener is recorded under this event, whatever event id it holds.
     public method setListenersForEvent(object event, many ListenerContract listeners) returns nothing
 
-    // Replace every listener of the event with this id.
+    // Replace every listener of the event with this id. Each listener is recorded under this event, whatever event id it holds.
     public method setListenersForEventById(EventId eventId, many ListenerContract listeners) returns nothing
 
     // Remove every listener of an event.

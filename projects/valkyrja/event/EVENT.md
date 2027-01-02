@@ -85,7 +85,7 @@ reads them back.
 **An event opts into a behavior through a contract, and each of these contracts is
 optional.** An event implements `ArgumentsCapableEventContract` where it carries
 arguments its listeners take, `DispatchCollectableEventContract` where the caller
-wants what the listeners returned, and `StoppableEventContract` where a listener can stop it. An event that implements neither is a plain event.
+wants what the listeners returned, and `StoppableEventContract` where a listener can stop it. An event that implements none of them is a plain event.
 
 ### Order
 

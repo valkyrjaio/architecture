@@ -1,5 +1,6 @@
 Gleipnir.Event
 
+import Gleipnir.Container.ContainerCyclicAliasException
 import Gleipnir.Container.ContainerInvalidReferenceException
 import Gleipnir.Container.ContainerInvalidSingletonArgumentsException
 import Gleipnir.Event.EventId
@@ -14,10 +15,10 @@ contract EventDispatcherContract
     public method dispatchIfHasListeners(T event) returns T throws anything
 
     // Get an event from the container and dispatch it. The event receives the arguments.
-    public method dispatchById(EventId<T> eventId, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerInvalidSingletonArgumentsException, EventInvalidEventException, anything
+    public method dispatchById(EventId<T> eventId, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, ContainerInvalidSingletonArgumentsException, EventInvalidEventException, anything
 
     // Get an event from the container, and dispatch it when it has listeners. The container builds the event in both cases.
-    public method dispatchByIdIfHasListeners(EventId<T> eventId, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerInvalidSingletonArgumentsException, EventInvalidEventException, anything
+    public method dispatchByIdIfHasListeners(EventId<T> eventId, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, ContainerInvalidSingletonArgumentsException, EventInvalidEventException, anything
 
     // Run the given listeners on an event, in order, and not those of the collection. A stopped event runs no further listener.
     public method dispatchListeners(T event, many ListenerContract listeners) returns T throws anything
