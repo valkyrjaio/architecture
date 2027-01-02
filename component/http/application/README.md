@@ -262,7 +262,8 @@ class CustomApp extends WorkerApp {
 
     // Answers 500 with an empty body when nothing was sent, without the headers and the
     // cookies of the failed response. Closes the connection when only a part was sent.
-    // Changes nothing after a complete delivery.
+    // Changes nothing after a complete delivery. Must never throw, because nothing catches
+    // its error.
     static endFailedResponse(response) { }
 }
 ```
@@ -279,6 +280,10 @@ class CustomApp extends WorkerApp {
     }
 }
 ```
+
+An entry that reads the body itself also answers 413 to a body that is too large, and
+sends nothing to a client that broke off ([The limit of a request body](#the-limit-of-a-request-body)).
+Neither case reaches `handle`, and neither gets the 500 or a line in the error log.
 
 Warning: take no service from the container in `logThrowable`, because the container can be
 what failed. An override must never throw, because nothing catches its error.
