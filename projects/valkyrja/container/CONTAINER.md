@@ -188,7 +188,9 @@ keeps every other entry. An alias therefore stays when the import has a factory 
 same id.
 
 A singleton and a service both have their factory in the same part. An imported factory
-therefore replaces the factory of a singleton, and the id stays a singleton. An imported
+therefore replaces the factory of a singleton, and the id stays a singleton. A singleton is a
+service that persists, so `isService` is true for it too. The singleton bindings are a map of each
+id to itself, because to find a key in a map is faster than to search a list. An imported
 singleton binding makes a held service of the same id a singleton.
 
 The data holds no built object, and it does not tell which publishers ran. An object that
@@ -262,7 +264,15 @@ The container tracks this through a second canonical surface, separate from the
 operations above because it is about providers rather than about resolving an id:
 `register` records a provider's publishers, `isDeferred` answers whether an id is
 registered and not yet published, `isPublished` answers whether its callback has
-run, and `publish` runs it. Every port declares each of these operations.
+run, and `publish` runs it. `publish` fails for an id that no provider registered, so a
+wrong id shows where it is used. Every port declares each of these operations.
+
+Each of the four is public for a reason:
+
+- **`register`**, because a service provider is outside the container.
+- **`isDeferred` and `isPublished`**, because a child asks its parent, and in some languages a child
+  cannot read the state of its parent.
+- **`publish`**, because a worker prepares a service in the parent before the first request.
 
 **A binding made outside a provider is invisible to the build tool.** The tool
 reads the provider tree, so a direct registration cannot reach the generated
@@ -325,7 +335,7 @@ the alias and the target give different objects in the child.
 The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
-- a resolution of an id that nothing registered
+- a resolution of an id that nothing registered, or a publish of an id that no provider registered
 - a publisher that cannot be called, which `register` reports
 
 The naming rule and the hierarchy are in
