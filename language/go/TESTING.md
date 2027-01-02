@@ -27,6 +27,6 @@ organized. This document says how the Go port writes and runs its tests.
   nothing.
 - **The gate must leave the `fixtures` packages out of the coverage.** Go counts the coverage of a package
   from its own tests, so a double that every component uses still reports 0%.
-- **A fixture must hold no logic of its own**, because no report names a line of it that no test runs. Put
-  shared test code with logic in a package that has its own tests. `ci-forseti-go` is such a package, and it
-  runs the test vectors.
+- **A fixture must hold only what serves a test**: a double, the setup of a test, or an assertion. No report
+  names a line of a fixture that no test runs. Put a shared test tool in a package that has its own tests.
+  `ci-forseti-go` is such a package, and it runs the test vectors.
