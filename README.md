@@ -103,7 +103,7 @@ Then read the document of the component, and the guide of the language.
 
 | Directory     | Holds                                                   |
 | ------------- | ------------------------------------------------------- |
-| `component/`  | one lowercase directory per component                   |
+| `projects/`   | one directory per project, with one per component in it |
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |
@@ -124,7 +124,7 @@ live in each port's own `README.md`, written from the template.
 
 **The master carries the prose, and every port carries the master.** A port
 copies it and makes only the edits that
-[`component/README.md`](component/README.md) lists. So every
+[`projects/README.md`](projects/README.md) lists. So every
 port's document for one component reads alike, and an edit to the prose lands
 here rather than in one port's copy.
 
@@ -152,7 +152,7 @@ priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
 names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
-`component/` and `convention/`, which is what keeps the ports from drifting
+`projects/` and `convention/`, which is what keeps the ports from drifting
 apart: one description of the framework, and one implementation of it per port.
 
 ## Components
@@ -169,59 +169,59 @@ has one of them writes its README in its own shape.
 
 **Foundation** — everything depends on these.
 
-| Document                                           | Covers                                      |
-| -------------------------------------------------- | ------------------------------------------- |
-| [`THROWABLE.md`](component/throwable/THROWABLE.md) | the failure root, and the handler           |
-| [`TYPE.md`](component/type/TYPE.md)                | typed values, and identifiers               |
-| [`SUPPORT.md`](component/support/SUPPORT.md)       | the clock, behind something a test controls |
+| Document                                                   | Covers                                      |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| [`THROWABLE.md`](projects/valkyrja/throwable/THROWABLE.md) | the failure root, and the handler           |
+| [`TYPE.md`](projects/valkyrja/type/TYPE.md)                | typed values, and identifiers               |
+| [`SUPPORT.md`](projects/valkyrja/support/SUPPORT.md)       | the clock, behind something a test controls |
 
 **Core** — nothing runs without these.
 
-| Document                                                 | Covers                                        |
-| -------------------------------------------------------- | --------------------------------------------- |
-| [`CONTAINER.md`](component/container/CONTAINER.md)       | registration, resolution, child scopes        |
-| [`EVENT.md`](component/event/EVENT.md)                   | dispatch, listeners, the event id             |
-| [`APPLICATION.md`](component/application/APPLICATION.md) | boot, the provider tree, config, entry points |
+| Document                                                         | Covers                                        |
+| ---------------------------------------------------------------- | --------------------------------------------- |
+| [`CONTAINER.md`](projects/valkyrja/container/CONTAINER.md)       | registration, resolution, child scopes        |
+| [`EVENT.md`](projects/valkyrja/event/EVENT.md)                   | dispatch, listeners, the event id             |
+| [`APPLICATION.md`](projects/valkyrja/application/APPLICATION.md) | boot, the provider tree, config, entry points |
 
 **Protocols** — each runs the pipeline in
 [`LIFECYCLE.md`](convention/LIFECYCLE.md).
 
-| Document                               | Covers                                 |
-| -------------------------------------- | -------------------------------------- |
-| [`HTTP.md`](component/http/HTTP.md)    | requests, responses, routing           |
-| [`CLI.md`](component/cli/CLI.md)       | input, output, commands                |
-| [`GRPC.md`](component/grpc/GRPC.md)    | calls, status, streaming, cancellation |
-| [`QUEUE.md`](component/queue/QUEUE.md) | jobs, the wire envelope, outcomes      |
+| Document                                       | Covers                                 |
+| ---------------------------------------------- | -------------------------------------- |
+| [`HTTP.md`](projects/valkyrja/http/HTTP.md)    | requests, responses, routing           |
+| [`CLI.md`](projects/valkyrja/cli/CLI.md)       | input, output, commands                |
+| [`GRPC.md`](projects/valkyrja/grpc/GRPC.md)    | calls, status, streaming, cancellation |
+| [`QUEUE.md`](projects/valkyrja/queue/QUEUE.md) | jobs, the wire envelope, outcomes      |
 
 **Services** — one contract, adapters behind it, the application names one.
 
-| Document                                              | Covers                                   |
-| ----------------------------------------------------- | ---------------------------------------- |
-| [`LOG.md`](component/log/LOG.md)                      | records, by severity                     |
-| [`CACHE.md`](component/cache/CACHE.md)                | keyed values, lifetimes, tags            |
-| [`SESSION.md`](component/session/SESSION.md)          | per-visitor state, and the forgery token |
-| [`FILESYSTEM.md`](component/filesystem/FILESYSTEM.md) | files, local or remote                   |
-| [`CRYPT.md`](component/crypt/CRYPT.md)                | two-way encryption                       |
-| [`JWT.md`](component/jwt/JWT.md)                      | signed tokens                            |
-| [`MAIL.md`](component/mail/MAIL.md)                   | sending to people                        |
-| [`SMS.md`](component/sms/SMS.md)                      | sending to phones                        |
-| [`BROADCAST.md`](component/broadcast/BROADCAST.md)    | pushing to live listeners                |
-| [`VIEW.md`](component/view/VIEW.md)                   | rendering templates                      |
+| Document                                                      | Covers                                   |
+| ------------------------------------------------------------- | ---------------------------------------- |
+| [`LOG.md`](projects/valkyrja/log/LOG.md)                      | records, by severity                     |
+| [`CACHE.md`](projects/valkyrja/cache/CACHE.md)                | keyed values, lifetimes, tags            |
+| [`SESSION.md`](projects/valkyrja/session/SESSION.md)          | per-visitor state, and the forgery token |
+| [`FILESYSTEM.md`](projects/valkyrja/filesystem/FILESYSTEM.md) | files, local or remote                   |
+| [`CRYPT.md`](projects/valkyrja/crypt/CRYPT.md)                | two-way encryption                       |
+| [`JWT.md`](projects/valkyrja/jwt/JWT.md)                      | signed tokens                            |
+| [`MAIL.md`](projects/valkyrja/mail/MAIL.md)                   | sending to people                        |
+| [`SMS.md`](projects/valkyrja/sms/SMS.md)                      | sending to phones                        |
+| [`BROADCAST.md`](projects/valkyrja/broadcast/BROADCAST.md)    | pushing to live listeners                |
+| [`VIEW.md`](projects/bragi/view/VIEW.md)                      | rendering templates                      |
 
 **Application** — the components an application builds on.
 
-| Document                                              | Covers                          |
-| ----------------------------------------------------- | ------------------------------- |
-| [`AUTH.md`](component/auth/AUTH.md)                   | who the caller is               |
-| [`ORM.md`](component/orm/ORM.md)                      | records in a relational store   |
-| [`VALIDATION.md`](component/validation/VALIDATION.md) | rules, and what failed          |
-| [`API.md`](component/api/API.md)                      | one envelope for every response |
+| Document                                                      | Covers                          |
+| ------------------------------------------------------------- | ------------------------------- |
+| [`AUTH.md`](projects/heimdall/auth/AUTH.md)                   | who the caller is               |
+| [`ORM.md`](projects/mimir/orm/ORM.md)                         | records in a relational store   |
+| [`VALIDATION.md`](projects/valkyrja/validation/VALIDATION.md) | rules, and what failed          |
+| [`API.md`](projects/valkyrja/api/API.md)                      | one envelope for every response |
 
 **Bridges** — each connects two components, and an application adds it on purpose.
 
-| Document                                     | Covers                                    |
-| -------------------------------------------- | ----------------------------------------- |
-| [`BIFROST.md`](component/bifrost/BIFROST.md) | what a bridge is, its names, and each one |
+| Document                                             | Covers                                    |
+| ---------------------------------------------------- | ----------------------------------------- |
+| [`BIFROST.md`](projects/valkyrja/bifrost/BIFROST.md) | what a bridge is, its names, and each one |
 
 ## Conventions
 
@@ -236,7 +236,7 @@ has one of them writes its README in its own shape.
 | [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys and factories, per language                     |
 | [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split                            |
 | [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                                   |
-| [`SINDRI.md`](convention/SINDRI.md)                           | `sindri`, the build tool, and its output                     |
+| [`projects/sindri`](projects/sindri/README.md)                | `sindri`, the build tool, and its output                     |
 | [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises                                |
 | [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits                      |
 | [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name                     |
@@ -246,7 +246,7 @@ has one of them writes its README in its own shape.
 | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                                  |
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                                   |
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes                            |
-| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors                            |
+| [`projects/forseti`](projects/forseti/README.md)              | the package that runs the vectors                            |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches, and what parity means       |
 | [`PRINCIPLES.md`](convention/PRINCIPLES.md)                   | what holds in every language, and why                        |
 | [`PORTS.md`](convention/PORTS.md)                             | the list of the ports, and how they differ                   |
@@ -301,7 +301,7 @@ holds them in full:
 [Data cache]: convention/DATA_CACHE.md
 [Descriptions]: convention/PR_DESCRIPTION.md
 [Documentation style]: convention/DOCUMENTATION_STYLE.md
-[Entry points]: component/application/APPLICATION.md#entry-points
+[Entry points]: projects/valkyrja/application/APPLICATION.md#entry-points
 [Extensibility]: convention/EXTENSIBILITY.md
 [Handlers]: convention/HANDLERS.md
 [Lifecycle]: convention/LIFECYCLE.md
@@ -316,14 +316,14 @@ holds them in full:
 [Repository shape]: convention/ADDING_NEW_LANGUAGE.md#3-phase-2--the-template-repo-project-template-lang
 [Reviews]: convention/REVIEWS.md
 [Shell scripts]: convention/SHELL_SCRIPTS.md
-[Sindri]: convention/SINDRI.md
+[Sindri]: projects/sindri/README.md
 [Static methods]: convention/STATIC_METHODS.md
 [Structure]: convention/STRUCTURE.md
 [Test vectors]: convention/TEST_VECTORS.md
 [Testing]: convention/TESTING_METHODOLOGY.md
 [Throwables]: convention/THROWABLES.md
 [Upgrade guides]: convention/UPGRADE_GUIDES.md
-[Vector harness]: convention/TEST_VECTOR_HARNESS.md
+[Vector harness]: projects/forseti/README.md
 [Version support]: convention/VERSION_SUPPORT.md
 [Versioning]: convention/VERSIONING.md
 [Workflow rules]: https://github.com/valkyrjaio/.github/blob/26.x/AGENTS.md

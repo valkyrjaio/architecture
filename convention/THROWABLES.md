@@ -138,7 +138,7 @@ Language root (e.g. \InvalidArgumentException)
 
 Every throwable carries the root, the bases included. So one test for `ThrowableContract` finds everything that the
 framework raises. The root is a contract and not a class
-([`THROWABLE.md`](../component/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
+([`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md#the-root-is-a-contract-not-a-class)).
 
 Java, Kotlin and TypeScript cannot name a contract in a catch. Java and Kotlin catch a class only, and TypeScript has no
 contract at run time. A caller there catches a wider type and tests it for the root:
@@ -199,11 +199,11 @@ throw new ComponentConnectException($driverException->getMessage());
 throw new ComponentConnectException('The connection failed.', previous: $driverException);
 ```
 
-The trace code does not depend on the message ([`THROWABLE.md`](../component/throwable/THROWABLE.md)). A change to a
+The trace code does not depend on the message ([`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md)). A change to a
 message therefore changes no trace code.
 
 An application can still use its own text. It throws its own throwables, and it passes its own message where a contract
-takes one, as a validation rule does ([Validation](../component/validation/README.md)).
+takes one, as a validation rule does ([Validation](../projects/valkyrja/validation/README.md)).
 
 ---
 

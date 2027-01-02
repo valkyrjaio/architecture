@@ -5,7 +5,7 @@ module** to Valkyrja. Follow it, and a new module uses the container, middleware
 error-handling, and observability machinery without reinventing any of it.
 
 If you are building a concrete module, read this alongside the design doc for that module (e.g.
-[`GRPC.md`](../component/grpc/GRPC.md)) and the component document for the closest existing one.
+[`GRPC.md`](../projects/valkyrja/grpc/GRPC.md)) and the component document for the closest existing one.
 
 ## What a "module" is
 
@@ -143,7 +143,7 @@ Two provider kinds, following the existing pairs:
 
 Route providers are aggregated by the module's own application. A new module adds an `Application`
 subcomponent to its own component, in the shape that every protocol takes
-([`APPLICATION.md`](../component/application/APPLICATION.md#the-protocol-application)):
+([`APPLICATION.md`](../projects/valkyrja/application/APPLICATION.md#the-protocol-application)):
 
 - `Application/Kernel/Contract/ApplicationContract`, which extends the shared `ApplicationContract` and
   adds `get<Module>Providers`;
@@ -176,7 +176,7 @@ Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's 
 - If (and only if) the protocol can run on a zero-dependency in-core server, add one (HTTP's
   `Exchange*`). Most protocols cannot and rely entirely on external adapter modules.
 
-Name them as [`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) says: the
+Name them as [`APPLICATION.md`](../projects/valkyrja/application/APPLICATION.md#entry-points) says: the
 runtime goes in the class name in the framework (`Grpc/Application/Entry/OpenSwoole/OpenSwooleApp`) and in
 the starter app and `template` (`App\Grpc\App`, `App\Grpc\OpenSwooleApp`). A new module adds an
 `App\<Module>` namespace to the app, never a per-runtime one.
@@ -229,4 +229,4 @@ framework with a build-tool composite build, then release the framework, then bu
 - **CLI** — map lookup, no client transport; closest to Queue.
 - **HTTP** — pattern matching, request/response bytes, in-core `Exchange*` server.
 - **gRPC** — map lookup, typed messages, cooperative cancellation, external adapters. See
-  [`GRPC.md`](../component/grpc/GRPC.md).
+  [`GRPC.md`](../projects/valkyrja/grpc/GRPC.md).

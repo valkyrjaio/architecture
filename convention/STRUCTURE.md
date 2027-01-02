@@ -72,7 +72,7 @@ When the answer is yes, architecture defines it, and every language has it in th
   needs a change in architecture and in every language.
 - **Defined after all:** a protected step that a component document names for an application to
   override, such as the rules of the response cache in
-  [`HTTP.md`](../component/http/HTTP.md). The boot steps of an entry are public, so they are
+  [`HTTP.md`](../projects/valkyrja/http/HTTP.md). The boot steps of an entry are public, so they are
   defined too.
 
 ### Which class has a contract
@@ -87,8 +87,8 @@ the class. The Orm manager returns its query builder factory in that way.
 | A factory of static methods                                  | no       | a caller names the class, and [a contract holds no static method](STATIC_METHODS.md#the-rules) |
 | An entry                                                     | no       | nothing injects it, because it creates the container                                           |
 
-[`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) defines the name of an
-entry. The [Application README](../component/application/README.md#extending-an-entry-point)
+[`APPLICATION.md`](../projects/valkyrja/application/APPLICATION.md#entry-points) defines the name of an
+entry. The [Application README](../projects/valkyrja/application/README.md#extending-an-entry-point)
 shows the boot steps that an application replaces. The list of servers that a language
 supports goes in the `README.md` of that language. A shared document names a server only as an
 example.

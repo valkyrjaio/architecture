@@ -1,7 +1,7 @@
 # Go Port — Implementation Notes
 
 > Reference docs, in `convention/`: `THROWABLES.md`, `CONTAINER_BINDINGS.md`,
-> `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
+> `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
 ## Documents
@@ -472,7 +472,7 @@ that reference into the generated file, on a new provider value.
 
 ## 6. Build Tool — `sindri` Go
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate Go module: `github.com/valkyrjaio/sindri-go/vN`
 - Runs as `go tool sindri generate`, with the path to the application config. An
@@ -597,7 +597,7 @@ overridable steps uses a steps contract ([`CONVENTIONS.md`](CONVENTIONS.md#overr
 ## 9. Request Data
 
 The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name, and they
-keep the names in the order each name first appears ([`HTTP.md`](../../component/http/HTTP.md)). `url.Values` is a
+keep the names in the order each name first appears ([`HTTP.md`](../../projects/valkyrja/http/HTTP.md)). `url.Values` is a
 `map[string][]string`, so it holds the list of each name. A Go map promises no order, so a collection needs these:
 
 - **A slice of the names beside the map.** The collection appends a name to the slice when the name first appears. The slice

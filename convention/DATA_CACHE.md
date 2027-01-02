@@ -4,7 +4,7 @@ The **cross-language** definition of the generated data classes: what they hold,
 what they are named, and the guarantee that an application never needs them.
 
 This document holds no code example. The tool that writes these classes is in
-[`SINDRI.md`](SINDRI.md).
+[`projects/sindri`](../projects/sindri/README.md).
 
 ---
 
@@ -39,10 +39,10 @@ tree, framework providers included. It is not one component's data.
 A protocol's routing data class holds the routes of the providers that implement
 that protocol's component provider contract, and no others. It is generated from
 the config of the application that runs that protocol
-([`SINDRI.md`](SINDRI.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
+([`projects/sindri`](../projects/sindri/README.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
 
 Where the classes are written, and the namespace they take, come from the
-application's config ([`APPLICATION.md`](../component/application/APPLICATION.md)).
+application's config ([`APPLICATION.md`](../projects/valkyrja/application/APPLICATION.md)).
 
 ---
 
@@ -104,7 +104,7 @@ plain literal, with no variable, no call and no conditional.
 and the entry, and it writes no class.
 
 The full contract, and what the tool does with each list, are in
-[`PROVIDERS.md`](PROVIDERS.md) and [`SINDRI.md`](SINDRI.md).
+[`PROVIDERS.md`](PROVIDERS.md) and [`projects/sindri`](../projects/sindri/README.md).
 
 ---
 

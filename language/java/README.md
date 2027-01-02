@@ -1,7 +1,7 @@
 # Java Port — Implementation Notes
 
 > Reference docs, in `convention/`: `THROWABLES.md`, `CONTAINER_BINDINGS.md`,
-> `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
+> `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
 ## Documents
@@ -362,7 +362,7 @@ each file again with populated maps during cache generation.
 
 ## 6. Sindri — Cache Generation
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 `sindri` is a Valkyrja Cli application. Its command `generate` takes one argument, the
 path of the application config class.
@@ -439,7 +439,7 @@ The command wins for these reasons:
 - **The command is a Valkyrja Cli application.** Its output and its exit codes follow the
   rules of every other Cli application.
 
-[`SINDRI.md`](../../convention/SINDRI.md) holds the contract of the command.
+[`projects/sindri`](../../projects/sindri/README.md) holds the contract of the command.
 
 ---
 
@@ -459,7 +459,7 @@ The command wins for these reasons:
 
 ## 8. Build Tool — `sindri` Java
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate Maven/Gradle artifact: `io.valkyrja:sindri`
 - Dev/test scope only, and never in production. Give it a Gradle configuration of its
@@ -568,7 +568,7 @@ not a worker entry, so it extends `entry.abstract_.App` and not `WorkerApp`.
 **In a starter app and in the template, each other entry must sit beside `App`**, in the package of the
 protocol. The default HTTP entry is `app.http.App`, the entry for Jetty is `app.http.JettyApp`, and the entry for one request
 is `app.http.CgiApp`.
-[`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
+[`APPLICATION.md`](../../projects/valkyrja/application/APPLICATION.md#entry-points) gives the reason.
 
 ### The SDK of a runtime is optional
 
@@ -586,7 +586,7 @@ Gradle has for the `suggest` of Composer.
 ## 11. Request Data
 
 The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name
-([`HTTP.md`](../../component/http/HTTP.md)). The parameter map of the servlet API also maps a name to all its values.
+([`HTTP.md`](../../projects/valkyrja/http/HTTP.md)). The parameter map of the servlet API also maps a name to all its values.
 
 - **Do not build a collection from that map**, because it merges the query and the form.
 - **Use a `LinkedHashMap`**, and never `Map.of`, `Map.copyOf` or a `HashMap`. The collection must keep the names in the order

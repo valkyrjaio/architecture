@@ -2,7 +2,7 @@
 
 Per-language guide for the **Go** Valkyrja repos. Read the cross-language
 canonical first: [`AGENTS.md`](../../AGENTS.md). This file records the Go
-**deltas**. The documents in `component/` and `convention/` are the reference;
+**deltas**. The documents in `projects/` and `convention/` are the reference;
 build from those, adapting to
 Go idiom. Authoritative port detail: [`README.md`](README.md),
 [`PROVIDER_CONTRACTS.md`](PROVIDER_CONTRACTS.md).

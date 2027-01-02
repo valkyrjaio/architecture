@@ -2,7 +2,7 @@
 
 Per-language guide for the **Java** Valkyrja repos. Read the cross-language
 canonical first: [`AGENTS.md`](../../AGENTS.md). This file only records the Java
-**deltas**. The documents in `component/` and `convention/` are the reference, not
+**deltas**. The documents in `projects/` and `convention/` are the reference, not
 any port; build from those.
 
 ---

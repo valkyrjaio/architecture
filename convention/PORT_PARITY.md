@@ -11,7 +11,7 @@ baseline does not move to accommodate a port.
 
 Two ports are at parity for a component when all of these hold:
 
-1. The component's hierarchy matches its `component/` document.
+1. The component's hierarchy matches its document.
 2. Every canonical contract exists, with every canonical operation on it. Every canonical
    class without a contract exists too, with every public method that its document names.
    A variation that the document permits is no gap.
@@ -22,10 +22,10 @@ Two ports are at parity for a component when all of these hold:
    ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
 5. Coverage is 100%, line and branch
    ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md)).
-6. The component's `README.md` is the master at `component/<NAME>/README.md`,
-   copied under the rules in [`component/README.md`](../component/README.md). A
+6. The component's `README.md` is the master at `projects/<project>/<NAME>/README.md`,
+   copied under the rules in [`projects/README.md`](../projects/README.md). A
    protocol component also carries each subcomponent's master, from
-   `component/<NAME>/<sub>/README.md`, copied under the same rules.
+   `projects/<project>/<NAME>/<sub>/README.md`, copied under the same rules.
 
 Parity is per component, not per repository. A port is "at parity for Http" or it
 is not.
@@ -50,7 +50,7 @@ A tier is a dependency order, not a priority. A port finishes a tier before it
 starts the next one, because a component in a later tier depends on an earlier
 one.
 
-A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) has no tier of its own. A
+A bridge ([`BIFROST.md`](../projects/valkyrja/bifrost/BIFROST.md)) has no tier of its own. A
 port adds a bridge after it has both of the bridge's components.
 
 ### Attributes are not part of the baseline
@@ -101,7 +101,7 @@ document.
 
 **This document does not say which port has which component**
 ([`DOCUMENTATION_STYLE.md`](DOCUMENTATION_STYLE.md#state-what-must-be-never-what-exists)).
-The component's document under `component/` says what that component **must** be. Read
+The component's document under `projects/` says what that component **must** be. Read
 the port's own source tree for what the port has.
 
 ---
@@ -110,7 +110,7 @@ the port's own source tree for what the port has.
 
 Each port ships `sindri`, and the tool is at parity when it generates every data
 class the port's components need, from the same provider declarations, with the
-same output shape ([`SINDRI.md`](SINDRI.md)).
+same output shape ([`projects/sindri`](../projects/sindri/README.md)).
 
 Booting without the cache is not optional, and it is not a parity milestone. It
 is a correctness requirement every port satisfies from its first component
@@ -126,7 +126,7 @@ A repository is not at parity on its source alone. Each port also carries:
 - 100% coverage, line and branch, measured per file
 - a `README.md` per component
 - a `parity.json` manifest, and the harness package that its tests run the test
-  vectors through ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
+  vectors through ([`projects/forseti`](../projects/forseti/README.md))
 - a `LIFECYCLE.md` describing that port's entry points and bootstrap
 - the license header on every source file
 - a `template` repository its new repos are scaffolded from

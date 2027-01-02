@@ -226,7 +226,7 @@ have the same name in every protocol.
 
 This rule governs the architecture repository.
 
-**The root documents, `convention/` and `component/` apply to every language.** They
+**The root documents, `convention/` and `projects/` apply to every language.** They
 state what each port must do. They name a language only for an exception, and they give
 the reason for the exception with it. The lists of the ports, of their package names,
 and of their version support also name each language. A table can also compare the
@@ -301,7 +301,7 @@ example shows it. A reader who does not yet know the rule must be able to copy
 the example and be correct.
 
 **A document that states a cross-port contract is the exception, and it carries no
-code example at all.** Every component contract, `component/<NAME>/<NAME>.md`, is
+code example at all.** Every component contract, `projects/<project>/<NAME>/<NAME>.md`, is
 one, and so is a `convention/` document whose subject is a contract the ports
 implement rather than a rule about how code is written — the lifecycle, the
 handlers, the providers, the binding keys, the generated data, the build tool, and
@@ -451,7 +451,7 @@ is false.
 - Reuse the invented names that this project established: `NotifierContract`,
   `SlackNotifier`, and `TeamsNotifier`, in
   [`language/php/README.md`](../language/php/README.md). A second document uses
-  those names, and it does not redefine them. A `component/` document
+  those names, and it does not redefine them. A component's document
   establishes no such name, because it carries no example.
 - Use `ChannelContract` and `MailChannel` for an example of a contract, as the
   section "Contracts" of each language document does.

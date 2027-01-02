@@ -1,9 +1,9 @@
 # PHP Port — Implementation Notes
 
 > Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
-> `SINDRI.md`, `CONTRACTS.md`
+> `projects/sindri`, `CONTRACTS.md`
 
-The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
+The documents in `projects/` and `convention/` govern, and PHP is measured against them as every port is. Read the
 component's own document before you act on a rule below.
 
 ## Documents
@@ -267,7 +267,7 @@ public function show(
 
 ## 5. File Generation → sindri
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 ### `sindri` holds the file generation and the `make:*` commands
 
@@ -393,7 +393,7 @@ interface ListenerProviderContract
 
 ## 7. Application Config as Build Tool Entry Point
 
-**Reference:** `SINDRI.md`, `DATA_CACHE.md`
+**Reference:** `projects/sindri`, `DATA_CACHE.md`
 
 ### No valkyrja.yaml needed
 
@@ -514,7 +514,7 @@ pattern with delimiters. For a bare `^…$`, `preg_match` reads `^` as the
 delimiter. It fails with "No ending delimiter '^' found" and returns `false`, and not the `0` of a pattern that matches
 nothing.
 
-[`HTTP.md`](../../component/http/HTTP.md#permitted-variation) permits a port whose engine takes no delimiters to store the
+[`HTTP.md`](../../projects/valkyrja/http/HTTP.md#permitted-variation) permits a port whose engine takes no delimiters to store the
 bare pattern. So do not remove the delimiters of PHP to match another port, and do not carry them into a port that cannot
 use them.
 
@@ -524,7 +524,7 @@ use them.
 
 **`PsrLogger` does not replace the file adapter.** `Psr\Log\LoggerInterface` writes nothing itself. `PsrLogger` writes a
 file only because the service provider gives it a Monolog logger with a `StreamHandler`, and Monolog is an optional package.
-The file adapter must work without a package. [`LOG.md`](../../component/log/LOG.md) defines that adapter.
+The file adapter must work without a package. [`LOG.md`](../../projects/valkyrja/log/LOG.md) defines that adapter.
 
 ---
 
@@ -546,7 +546,7 @@ Http/Application/Entry/
 
 **In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the
 protocol. The default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
-`App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
+`App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../projects/valkyrja/application/APPLICATION.md#entry-points) gives the reason.
 
 ---
 
@@ -578,4 +578,4 @@ The trait says what the struct reads: `QueryRequestStruct` reads the query, `Par
 
 **`getListFields` and `validateOneValue` in the enum take no `#[Override]`.** Both methods come from the trait, and the
 contract declares neither. PHP stops with a fatal error for the attribute on such a method.
-[`HTTP.md`](../../component/http/HTTP.md#one-value-or-a-list) defines both methods.
+[`HTTP.md`](../../projects/valkyrja/http/HTTP.md#one-value-or-a-list) defines both methods.

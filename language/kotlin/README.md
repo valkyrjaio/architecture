@@ -1,6 +1,6 @@
 # Kotlin Port — Implementation Notes
 
-The documents in `component/` and `convention/` govern, and Kotlin is measured against them as every port is.
+The documents in `projects/` and `convention/` govern, and Kotlin is measured against them as every port is.
 
 Kotlin builds on the Java port. Both run on the JVM, and they share the package root, the packages and the provider contracts.
 So the [notes of the Java port](../java/README.md) also hold for Kotlin, except where a Kotlin document says something else.

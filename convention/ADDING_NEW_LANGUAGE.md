@@ -30,7 +30,7 @@ Before touching anything, understand the moving parts:
 | **Entry adapters**     | `entry/*` in the framework repo                      | Server adapters for the language's ecosystem                                               |
 | **Org config**         | `SUPPORTED_LANGUAGES` var, org secrets               | Publishing credentials, language enablement                                                |
 
-**The documents in `component/` and `convention/` are the reference.** When any port disagrees with them on
+**The documents in `projects/` and `convention/` are the reference.** When any port disagrees with them on
 structure, naming, or tests, the port is the defect.
 For a _new_ language, first pick the **closest existing port** to crib from — a
 statically-typed/compiled language mirrors the compiled ports; a
@@ -50,7 +50,7 @@ Read these in the architecture repo, in order: `README.md`,
 [`THROWABLES.md`](THROWABLES.md), [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md),
 [`HANDLERS.md`](HANDLERS.md), [`DATA_CACHE.md`](DATA_CACHE.md),
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md),
-[`SINDRI.md`](SINDRI.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
+[`projects/sindri`](../projects/sindri/README.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
 [`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md), then the closest language's
 `language/<lang>/` folder.
 
@@ -318,7 +318,7 @@ framework, and the `application` (Phase 6) depends on the _published_ framework 
 build tool. So the natural order is **framework → build tool → application**. During
 development, don't wait on releases: wire the downstream repo to the local upstream with
 a composite/workspace build (the same pattern the adapters use — see
-[`GRPC.md`](../component/grpc/GRPC.md), under "The adapter"), verify it compiles and greens,
+[`GRPC.md`](../projects/valkyrja/grpc/GRPC.md), under "The adapter"), verify it compiles and greens,
 then release upstream and bump the pin.
 
 ### Framework repo (`valkyrja-<lang>`)
@@ -493,7 +493,7 @@ fixtures.
 
 - [ ] `valkyrja-<lang>` + `sindri-<lang>` from the template
 - [ ] Ports in component order, code+tests together, 100% coverage
-- [ ] The test vector harness package `ci-forseti-<lang>`, which passes the harness vectors before it runs any other vector ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
+- [ ] The test vector harness package `ci-forseti-<lang>`, which passes the harness vectors before it runs any other vector ([`projects/forseti`](../projects/forseti/README.md))
 - [ ] `parity.json`; every vector operation has a consumer ([`TEST_VECTORS.md`](TEST_VECTORS.md))
 - [ ] `publish` job wired into the framework repo's `release-new-version.yml` (if publishing)
 - [ ] Build tool: `Ast → Generate → Generator` pipeline; cache classes extend framework base

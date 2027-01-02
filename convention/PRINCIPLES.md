@@ -14,7 +14,7 @@ The cache makes a cold start faster, and the framework is correct without it. Se
 ## The framework does not parse source
 
 The framework has no dependency on a parser of source code (an abstract syntax tree, AST). Everything that extracts data
-from source or generates code lives in `sindri`, and never in the framework. See [`SINDRI.md`](SINDRI.md).
+from source or generates code lives in `sindri`, and never in the framework. See [`projects/sindri`](../projects/sindri/README.md).
 
 ## One data class for each major component
 
@@ -34,7 +34,7 @@ A handler attribute is a **metadata marker only**, and it never registers anythi
 ## The application config is the entry point of the build tool
 
 `AppConfig` is what `sindri` reads, and no `valkyrja.yaml` exists. The config class of the application lists the component
-providers already, and `sindri` reads the class from its source. See [`SINDRI.md`](SINDRI.md#the-config-is-the-entry-point).
+providers already, and `sindri` reads the class from its source. See [`projects/sindri`](../projects/sindri/README.md#the-config-is-the-entry-point).
 
 ## A component config holds only the settings of the whole component
 

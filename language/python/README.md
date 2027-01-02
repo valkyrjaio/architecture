@@ -1,6 +1,6 @@
 # Python Port — Implementation Notes
 
-> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`,
+> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`,
 > `PROVIDER_CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
@@ -637,7 +637,7 @@ def show(
 
 **Why not a list of parameters on the method?** A decorator that appends to a list can repeat, so every segment could
 declare its parameter on the method. The form is rejected for Http, because
-[`HTTP.md`](../../component/http/HTTP.md) lets the middleware attribute repeat, and not the parameter attribute. A Cli
+[`HTTP.md`](../../projects/valkyrja/http/HTTP.md) lets the middleware attribute repeat, and not the parameter attribute. A Cli
 command is different: `@argument_parameter` and `@option_parameter` repeat on the method.
 
 Each marker that a decorator attaches is a plain value on the function object — readable via `hasattr` / `getattr`
@@ -695,7 +695,7 @@ FastAPI is the framework that a Python developer compares with the port:
 - FastAPI resolves the dependencies of a handler for each request. In Valkyrja, a request of a
   worker reuses each singleton that the parent container holds as a built instance. The child container of the
   request builds any other singleton once, for that request only. An alias that only the parent declares is the exception
-  ([The child container](../../component/container/CONTAINER.md#the-child-container)).
+  ([The child container](../../projects/valkyrja/container/CONTAINER.md#the-child-container)).
 - FastAPI has no cache of its routes on disk. Valkyrja writes one, and it skips the walk of the providers.
 - FastAPI assumes a worker that lives long. Valkyrja supports CGI and a worker equally, so the cache helps most in a
   serverless application, where each cold start pays for the boot.
@@ -704,7 +704,7 @@ FastAPI is the framework that a Python developer compares with the port:
 
 ## 9. Build Tool — sindri (Python)
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate PyPI package: `valkyrja-sindri`, because another project owns the name `sindri` on PyPI. The import root is
   `sindri`.
@@ -838,7 +838,7 @@ that check before the code runs. An application that needs the check at run time
 ## 11. Request Data
 
 The query, the form, the cookies and the uploaded files are collections that hold a list of values for each name
-([`HTTP.md`](../../component/http/HTTP.md)). `urllib.parse.parse_qs` returns the same shape:
+([`HTTP.md`](../../projects/valkyrja/http/HTTP.md)). `urllib.parse.parse_qs` returns the same shape:
 
 - **Call it with `keep_blank_values=True`.** Without that argument it drops each empty value, and the collection must keep it.
 - **A `dict` keeps the order of insertion**, so the names stay in the order each name first appears.
