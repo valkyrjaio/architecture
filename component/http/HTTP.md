@@ -804,12 +804,12 @@ then never stops the server.
 
 An entry can leave the log and the 500 to a runtime that does both.
 
+The throwable handler of the process does not get this error, because the entry catches it
+first. Debug mode then shows no error page, and the detail is in the log.
+
 A body above the limit and a client that breaks off while it sends the body are no such
 errors ([The limit of a request body](#the-limit-of-a-request-body)). The entry logs neither
 one as an error.
-
-The throwable handler of the process does not get this error, because the entry catches it
-first. Debug mode then shows no error page, and the detail is in the log.
 
 ---
 
