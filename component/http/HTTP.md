@@ -519,6 +519,11 @@ classes.
 `HttpOnly` is set, and `SameSite` is `Lax`. The header line encodes the name
 and the value, so `/` becomes `%2F` and `=` becomes `%3D`.
 
+**A space in a cookie value becomes `%20`, and never a plus sign.** A server that decodes
+the value without the rules of a form keeps the plus sign, so `Jane Doe` would come back
+as `Jane+Doe`. This applies to the `Set-Cookie` header of a response, and to the `Cookie`
+header that a client sends. A plus sign in the value becomes `%2B`.
+
 ---
 
 ## The stream
