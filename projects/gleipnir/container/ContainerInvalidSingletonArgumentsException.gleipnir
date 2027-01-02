@@ -4,5 +4,5 @@ import Gleipnir.Container.ContainerInvalidArgumentException
 import Gleipnir.Container.ServiceId
 
 // The caller passed arguments for a singleton, which takes none.
-throwable ContainerInvalidSingletonArgumentsException extends ContainerInvalidArgumentException
+exception ContainerInvalidSingletonArgumentsException extends ContainerInvalidArgumentException
     public constructor(ServiceId id)

@@ -80,6 +80,9 @@ the framework holds that name once.
 
 ## Abstract Enforcement
 
+**Each kind of problem has an exception of its own.** So the name of the exception that was thrown says what went wrong, and
+a person who reads it knows where to look. A base exception names no problem, so nobody can throw one.
+
 Every base and categorical exception is **abstract**. The language enforces this where it can. Python and Go do not:
 
 | Language       | The construction of an abstract exception                                                                      |
