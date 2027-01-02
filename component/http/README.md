@@ -566,8 +566,8 @@ struct CreateUserRequestStruct implements RequestStructContract {
 A field takes one value by default. Override `getListFields` to name each field that holds
 a list. The method is protected, and it returns an empty list by default.
 
-An application gets a list only where it expects one. If a repeated name became a list by
-itself, the client would decide the type that your code gets:
+A query or a form gives a list only where your application expects one. If a repeated name
+became a list by itself, the client would decide the type that your code gets:
 
 | The query          | `tag` or `email` would hold         |
 | ------------------ | ----------------------------------- |
@@ -616,6 +616,9 @@ takes the first value:
 ```text
 protected validateOneValue(name, values) { }
 ```
+
+A JSON request is different. Any field can hold an array there, and the struct does not
+refuse it. Check the type of the value in `getValidationRules`.
 
 #### Enforce the struct on a route
 

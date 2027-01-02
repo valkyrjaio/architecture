@@ -757,7 +757,7 @@ request. Every port must have the struct subcomponent.
 ### One value or a list
 
 **The struct decides whether a field holds one value or a list.** A field holds one value
-by default, so an application gets a list only where it expects one. If a repeated name
+by default, so a query or a form gives a list only where the application expects one. If a repeated name
 became a list by itself, the client would decide the type: `?tag=a` would give a text, and
 `?tag=a&tag=b` a list. A client could then hand a list to code that expects a text, by
 accident or on purpose.
@@ -785,7 +785,7 @@ any other missing field. An empty JSON array stays in the data as an empty list.
 **Each other field takes one value, and the struct refuses a request with more.** A query
 or a form can repeat a name. The struct throws `HttpStructRepeatedFieldException` for such
 a name, and never drops a value without a report. A JSON field holds one value, which can
-be an array, so a JSON struct refuses nothing here.
+be an array, so a JSON struct refuses nothing here. A validation rule checks the type of a JSON value.
 
 - **`getDataFromRequest` makes the check**, so it holds on a route without
   `RequestStructMiddleware` too. The check is a protected step, `validateOneValue`, which
