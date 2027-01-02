@@ -677,6 +677,7 @@ uses.
 
 [`PULL_REQUESTS.md`](convention/PULL_REQUESTS.md#the-target-branch) holds these rules with their reasons.
 
+<<<<<<< HEAD
 - **New work goes to `master`.** A `??.x` branch takes only bug fixes to existing code. A correction to an existing
   document counts as a bug fix.
 - **Fix a bug on the lowest affected `??.x` branch that the port supports**, and on `master` when the port supports none.
@@ -687,6 +688,23 @@ uses.
 - **The `.github` repository is an exception.** Its latest `??.x` branch takes every change.
 - **The shared `ci-*` repositories are the other exception.** A bug fix there targets the lowest affected `??.x` branch
   that a repository still pins.
+=======
+Fix a bug on the lowest affected `??.x` branch that the port supports, and open one
+pull request for it. The cherry-pick workflow copies the merged fix to every higher
+supported branch and to `master`. A pick that conflicts or fails its CI opens a pull
+request of its own, and a person finishes it. See [`BRANCH_PROMOTION.md`](convention/BRANCH_PROMOTION.md).
+
+Fix a bug on `master` when the port supports no affected `??.x` branch.
+[`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each
+port supports. A repository that is not a port, such as this one, uses the version
+lines that at least one port supports.
+
+The `.github` repository and the shared `ci-*` repositories are the exceptions,
+because the other repositories pin their stable releases, and a stable release is
+cut only from a `??.x` branch. The latest `??.x` branch of `.github` takes every
+change. A bug fix in a `ci-*` repository targets the lowest affected `??.x` branch
+that a repository still pins.
+>>>>>>> 8b8de55 ([Process] docs: Say that a promotion is tested before it lands (#449))
 
 **Always `git fetch` before you branch.** The check below is not satisfiable from
 memory: `origin/<branch>` is a local cache, so comparing against it without
