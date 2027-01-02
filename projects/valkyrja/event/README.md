@@ -95,7 +95,7 @@ event = dispatcher.dispatch(new PriceRequested(basket))
 cheapest = min(event.getDispatches())
 ```
 
-An event that implements none of them contract is a plain event, and dispatching it
+An event that implements none of these contracts is a plain event, and dispatching it
 returns it unchanged.
 
 ## Dispatching

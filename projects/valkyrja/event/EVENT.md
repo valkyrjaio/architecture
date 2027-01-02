@@ -54,6 +54,7 @@ Every class a port builds, where it sits, and what it does.
 | `Collection/ListenerCollection`                              | the listeners, by event                                                                           |
 | `Collector/Contract/ListenerCollectorContract`               | the surface for finding the listeners that an attribute declares, in a port that reads attributes |
 | `Collector/<Marker>ListenerCollector`                        | the collector, in a port that reads attributes                                                    |
+| `Contract/EventContract`                                     | the event that gives its own id, in a port that erases its types                                  |
 | `Contract/ArgumentsCapableEventContract`                     | the event that carries its own arguments                                                          |
 | `Contract/DispatchCollectableEventContract`                  | the event that collects what its listeners return                                                 |
 | `Contract/StoppableEventContract`                            | the event that a listener can stop                                                                |
@@ -85,7 +86,7 @@ reads them back.
 **An event opts into a behavior through a contract, and each of these contracts is
 optional.** An event implements `ArgumentsCapableEventContract` where it carries
 arguments its listeners take, `DispatchCollectableEventContract` where the caller
-wants what the listeners returned, and `StoppableEventContract` where a listener can stop it. An event that implements none of them is a plain event.
+wants what the listeners returned, and `StoppableEventContract` where a listener can stop it. An event that implements none of these contracts is a plain event.
 
 ### Order
 
