@@ -234,14 +234,14 @@ process is the scope.
 | Method        | Does                              |
 | ------------- | --------------------------------- |
 | `getData`     | returns the registrations as data |
-| `setFromData` | loads registrations from data     |
+| `addFromData` | loads registrations from data     |
 
 The build tool reads the providers, writes the result as data, and a cached run
-loads it with `setFromData` rather than reading providers again. The data holds
+loads it with `addFromData` rather than reading providers again. The data holds
 each reference in the shape the provider declared it, which is what makes a
 cached run and an uncached run resolve alike.
 
-`setFromData` adds to what the container holds. An imported alias, publisher or factory
+`addFromData` adds to what the container holds. An imported alias, publisher or factory
 replaces the one that the container holds for the same id. An imported singleton binding
 makes a service of the same id a singleton. An object that is already built stays.
 
@@ -250,7 +250,7 @@ makes a service of the same id a singleton. An object that is already built stay
 data = container.getData()
 
 // What a cached run loads.
-container.setFromData(data)
+container.addFromData(data)
 ```
 
 ## Failures

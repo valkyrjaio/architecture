@@ -86,7 +86,7 @@ in something both include rather than in a base one extends.
 | within register             | the singleton, the service, the alias                   |
 | within resolve              | the one for each kind, then the any-kind one            |
 | within inspect              | `has`, the singleton, the service, the alias            |
-| within the registration set | `getData`, then `setFromData`                           |
+| within the registration set | `getData`, then `addFromData`                           |
 | the throwables              | the contract, the bases, then the concrete ones by name |
 
 The registering operations come before the resolving ones because nothing
@@ -176,7 +176,7 @@ and nothing else.
 
 ### Export and import
 
-`getData` exports the whole registration set and `setFromData` imports one. This
+`getData` exports the whole registration set and `addFromData` imports one. This
 is how a generated data class replaces the provider walk
 ([`DATA_CACHE.md`](../../../convention/DATA_CACHE.md)), and how a child container
 receives its parent's registrations.
@@ -221,7 +221,7 @@ changes nothing else.
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
 | `getData`             | export the registration set                   |
-| `setFromData`         | import a registration set                     |
+| `addFromData`         | import a registration set                     |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias. It passes none to the
