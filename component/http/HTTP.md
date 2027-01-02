@@ -798,7 +798,7 @@ a name, and never drops a value without a report.
   takes the first value.
 - **The client gets a 400.** The exception extends `HttpResponseException` and carries the
   status `BAD_REQUEST`. The request handler answers it with that status, as it answers
-  every `HttpResponseException`. The exception also implements the throwable contract of Http Struct.
+  every `HttpResponseException`.
 - **The message is `The field {name} takes one value.`** The name is the one that the
   struct declares.
 
