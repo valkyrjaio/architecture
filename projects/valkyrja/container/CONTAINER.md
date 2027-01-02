@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/container`](../../gleipnir/container/ContainerContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -50,6 +51,7 @@ Every class a port builds, where it sits, and what it does.
 | `Manager/Container`                                              | the container                                          |
 | `Manager/ChildContainer`                                         | a container scoped to one unit of work                 |
 | `Manager/Trait/ProvidersAware`                                   | the provider bookkeeping both containers share         |
+| `Data/Contract/ContainerDataContract`                            | the contract of the registration set                   |
 | `Data/ContainerData`                                             | the generated bindings a cached run loads              |
 | `Provider/Contract/ServiceProviderContract`                      | the contract every service provider implements         |
 | `Provider/ContainerComponentProvider`                            | the component aggregator                               |
@@ -61,10 +63,11 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Exception/ContainerInvalidPublishCallbackException`   | raised for a publisher that cannot be called           |
 | `Throwable/Exception/ContainerInvalidReferenceException`         | raised for a service id nothing registered             |
 
-**Two contracts, not one.** `ContainerContract` is what application code
-resolves through. `ProvidersAwareContract` is what the application's boot and the
-build tool use to register providers and ask which have run. A caller that only
-resolves services never sees the second.
+**Two contracts, one container.** `ContainerContract` holds the services.
+`ProvidersAwareContract` holds the four operations for providers, because to fill a
+container from providers is a separate job. `ContainerContract` extends it, so code that has
+a container can call each operation without a second lookup or a cast. Code that only works
+with providers names `ProvidersAwareContract` alone.
 
 **The provider bookkeeping is shared, not inherited.** Both containers register
 providers the same way, and neither is the other's parent, so the behavior lives
@@ -78,7 +81,7 @@ in something both include rather than in a base one extends.
 | within register             | the singleton, the service, the alias                   |
 | within resolve              | the one for each kind, then the any-kind one            |
 | within inspect              | `has`, the singleton, the service, the alias            |
-| within the registration set | `getData`, then `setFromData`                           |
+| within the registration set | `getData`, `setFromData`, then `addFromData`            |
 | the throwables              | the contract, the bases, then the concrete ones by name |
 
 The registering operations come before the resolving ones because nothing
@@ -97,9 +100,9 @@ A registration is one of these kinds, and the kind decides the lifetime.
 | service   | built again for every resolution            | `bind`                          |
 | alias     | no object of its own; names another id      | `bindAlias`                     |
 
-A singleton holds two states, and the container tells them apart: a **binding**
-that is registered and not yet built, and an **instance** that is built and
-cached. The distinction exists so a child container can reuse a built instance
+A singleton has two parts, and the container tells them apart: a **binding**, which
+is the registered factory and stays after the object is built, and an **instance**,
+which is the built object. The distinction exists so a child container can reuse a built instance
 and still defer an unbuilt one.
 
 ---
@@ -168,12 +171,17 @@ and nothing else.
 
 ### Export and import
 
-`getData` exports the whole registration set and `setFromData` imports one. This
+`getData` exports the whole registration set. `setFromData` and `addFromData` each import one. An import
 is how a generated data class replaces the provider walk
 ([`DATA_CACHE.md`](../../../convention/DATA_CACHE.md)), and how a child container
 receives its parent's registrations.
 
-**An import adds to what the container holds.** The parts of the data are the aliases, the
+**`setFromData` replaces everything that the container holds.** Only the registrations of the data
+are left, as in a new container that is built from that data. The built objects go, and no
+id counts as published. That includes the objects that an entry stored, such as the application
+and the container itself, so an entry loads its data with `addFromData`.
+
+**`addFromData` adds to what the container holds.** The parts of the data are the aliases, the
 publishers, the factories and the singleton bindings. When the container and the import
 hold the same id in the same part, the imported entry replaces the held one. The container
 keeps every other entry. An alias therefore stays when the import has a factory for the
@@ -187,6 +195,9 @@ The data holds no built object, and it does not tell which publishers ran. An ob
 is built therefore stays, and `get` and `getSingleton` go on returning it. An imported
 publisher never runs for an id that is published already.
 
+Each of the two checks the aliases before it changes the container. So a container whose
+import fails is the same as before.
+
 ---
 
 ## Canonical operations
@@ -195,25 +206,26 @@ Every port declares these on `ContainerContract`, with no addition and no
 omission. The name is the vocabulary. A port spells it in its own convention and
 changes nothing else.
 
-| Operation             | Answers                                      |
-| --------------------- | -------------------------------------------- |
-| `bindSingleton`       | register a singleton                         |
-| `setSingleton`        | register an object that is already built     |
-| `bind`                | register a service                           |
-| `bindAlias`           | register an alias to another id              |
-| `getSingleton`        | resolve a singleton                          |
-| `getService`          | resolve a service                            |
-| `getAliased`          | resolve what an alias names                  |
-| `get`                 | resolve an id of any kind                    |
-| `has`                 | is this id registered in any form            |
-| `isSingleton`         | is this id a singleton, built or not         |
-| `isSingletonBinding`  | is this id a singleton that is not built yet |
-| `isSingletonInstance` | is this id a singleton that is built         |
-| `isService`           | is this id a service                         |
-| `isAlias`             | is this id an alias                          |
-| `getAliasedId`        | report the id an alias names                 |
-| `getData`             | export the registration set                  |
-| `setFromData`         | import a registration set                    |
+| Operation             | Answers                                       |
+| --------------------- | --------------------------------------------- |
+| `bindSingleton`       | register a singleton                          |
+| `setSingleton`        | register an object that is already built      |
+| `bind`                | register a service                            |
+| `bindAlias`           | register an alias to another id               |
+| `getSingleton`        | resolve a singleton                           |
+| `getService`          | resolve a service                             |
+| `getAliased`          | resolve what an alias names                   |
+| `get`                 | resolve an id of any kind                     |
+| `has`                 | is this id registered in any form             |
+| `isSingleton`         | is this id a singleton, built or not          |
+| `isSingletonBinding`  | has this id a singleton factory, built or not |
+| `isSingletonInstance` | is this id a singleton that is built          |
+| `isService`           | has this id a factory, a singleton's included |
+| `isAlias`             | is this id an alias                           |
+| `getAliasedId`        | report the id an alias names                  |
+| `getData`             | export the registration set                   |
+| `setFromData`         | replace everything with a registration set    |
+| `addFromData`         | add a registration set                        |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias. It passes none to the
@@ -314,7 +326,7 @@ The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
 - a resolution of an id that nothing registered
-- a publish callback that does not register what it promised
+- a publisher that cannot be called, which `register` reports
 
 The naming rule and the hierarchy are in
 [`THROWABLES.md`](../../../convention/THROWABLES.md).

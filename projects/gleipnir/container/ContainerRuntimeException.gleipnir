@@ -1,0 +1,7 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerThrowable
+import Gleipnir.Throwable.ValkyrjaRuntimeException
+
+// Something failed while the container ran.
+abstract throwable ContainerRuntimeException extends ValkyrjaRuntimeException implements ContainerThrowable

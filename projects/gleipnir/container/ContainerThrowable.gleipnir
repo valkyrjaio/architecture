@@ -1,0 +1,6 @@
+Gleipnir.Container
+
+import Gleipnir.Throwable.ThrowableContract
+
+// Everything that the container throws.
+throwable contract ContainerThrowable extends ThrowableContract

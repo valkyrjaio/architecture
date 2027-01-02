@@ -1,0 +1,18 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerInvalidPublishCallbackException
+import Gleipnir.Container.ServiceId
+import Gleipnir.Container.ServiceProviderContract
+
+contract ProvidersAwareContract
+    // Register a provider. Its publishers wait until somebody needs one of their services.
+    public method register(ServiceProviderContract provider) returns nothing throws ContainerInvalidPublishCallbackException
+
+    // Check whether a provider registered an id that is not yet published.
+    public method isDeferred(ServiceId id) returns bool
+
+    // Check whether an id is published.
+    public method isPublished(ServiceId id) returns bool
+
+    // Run the publisher of an id.
+    public method publish(ServiceId id) returns nothing throws anything

@@ -1,0 +1,6 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerContract
+
+// Put the services of a provider into the container.
+function PublishCallback(ContainerContract container) returns nothing throws anything

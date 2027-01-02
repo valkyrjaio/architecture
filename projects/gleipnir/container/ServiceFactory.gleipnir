@@ -1,0 +1,6 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerContract
+
+// Build the object of a service.
+function ServiceFactory<T>(ContainerContract container, values arguments) returns T throws anything

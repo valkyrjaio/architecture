@@ -1,0 +1,8 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerInvalidArgumentException
+import Gleipnir.Container.ServiceId
+
+// Nothing is registered under the id.
+throwable ContainerInvalidReferenceException extends ContainerInvalidArgumentException
+    public constructor(ServiceId id)

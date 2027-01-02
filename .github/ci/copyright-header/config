@@ -16,6 +16,8 @@ IDENTIFIER='Valkyrja Architecture'
 EXCLUDED=(
     # A document, a workflow, and a configuration file hold no program code.
     '*.md'
+    # A proto starts with its namespace, so a reader meets the contract first.
+    '*.gleipnir'
     '*.yml'
     '*.gitignore'
 )

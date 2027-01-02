@@ -117,14 +117,14 @@ type = container.getService(cast.type, { value: raw })
 
 ## Inspecting
 
-| Method                | Answers                                    |
-| --------------------- | ------------------------------------------ |
-| `has`                 | whether anything is registered under an id |
-| `isSingleton`         | whether the id holds a singleton           |
-| `isSingletonBinding`  | whether it holds one not yet built         |
-| `isSingletonInstance` | whether it holds one already built         |
-| `isService`           | whether the id holds a service             |
-| `isAlias`             | whether the id holds an alias              |
+| Method                | Answers                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| `has`                 | whether anything is registered under an id                 |
+| `isSingleton`         | whether the id holds a singleton                           |
+| `isSingletonBinding`  | whether it has a singleton factory, built or not           |
+| `isSingletonInstance` | whether it holds one already built                         |
+| `isService`           | whether the id has a factory, a singleton factory included |
+| `isAlias`             | whether the id holds an alias                              |
 
 ```text
 if (! container.has(ReportContract)) {
@@ -231,17 +231,19 @@ process is the scope.
 
 ## Exporting and importing
 
-| Method        | Does                              |
-| ------------- | --------------------------------- |
-| `getData`     | returns the registrations as data |
-| `setFromData` | loads registrations from data     |
+| Method        | Does                                                   |
+| ------------- | ------------------------------------------------------ |
+| `getData`     | returns the registrations as data                      |
+| `setFromData` | replaces everything with the registrations of the data |
+| `addFromData` | adds the registrations of the data                     |
 
 The build tool reads the providers, writes the result as data, and a cached run
-loads it with `setFromData` rather than reading providers again. The data holds
+loads it with `addFromData` rather than reading providers again. The data holds
 each reference in the shape the provider declared it, which is what makes a
 cached run and an uncached run resolve alike.
 
-`setFromData` adds to what the container holds. An imported alias, publisher or factory
+`setFromData` replaces everything that the container holds, the built objects included.
+`addFromData` adds to what the container holds. An imported alias, publisher or factory
 replaces the one that the container holds for the same id. An imported singleton binding
 makes a service of the same id a singleton. An object that is already built stays.
 
@@ -250,7 +252,7 @@ makes a service of the same id a singleton. An object that is already built stay
 data = container.getData()
 
 // What a cached run loads.
-container.setFromData(data)
+container.addFromData(data)
 ```
 
 ## Failures
@@ -266,15 +268,13 @@ it happened rather than as a null further on.
 
 ## Service registration
 
-The component's provider binds the container itself, so application code resolves
-the container the same way it resolves anything else.
+The entry that creates a container, or a child container, binds it to itself. So
+application code resolves the container the same way it resolves anything else.
 
-| Binding                  | Is                                          |
-| ------------------------ | ------------------------------------------- |
-| `ContainerContract`      | the container                               |
-| `ProvidersAwareContract` | the same container, under its other surface |
+| Binding             | Is            |
+| ------------------- | ------------- |
+| `ContainerContract` | the container |
 
-**Two contracts, one object.** `ContainerContract` is what application code
-resolves through. `ProvidersAwareContract` is what the application's boot and the
-build tool use to register providers and ask which have run. A caller that only
-resolves services never sees the second.
+**Two contracts, one container.** `ProvidersAwareContract` holds the operations for
+providers, and `ContainerContract` extends it. So every operation is available on the
+container.

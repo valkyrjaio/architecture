@@ -118,6 +118,9 @@ A protocol component also holds one directory for each subcomponent:
 | `README.md` | the master copy of that component's README, which every port carries          |
 | `<sub>/`    | the master copy of one subcomponent's README                                  |
 
+The protos of a component live in `projects/gleipnir/`, and
+[`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md) defines their format.
+
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples
 live in each port's own `README.md`, written from the template.
@@ -230,6 +233,7 @@ has one of them writes its README in its own shape.
 | [`LIFECYCLE.md`](convention/LIFECYCLE.md)                     | the pipeline stages, their order and their guarantees        |
 | [`STRUCTURE.md`](convention/STRUCTURE.md)                     | the structure taxonomy                                       |
 | [`CONTRACTS.md`](convention/CONTRACTS.md)                     | what a contract is, and how languages vary                   |
+| [`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md)           | where each contract lives, and the proto that defines it     |
 | [`PROVIDERS.md`](convention/PROVIDERS.md)                     | the provider hierarchy and its contracts                     |
 | [`THROWABLES.md`](convention/THROWABLES.md)                   | the exception hierarchy and its naming                       |
 | [`HANDLERS.md`](convention/HANDLERS.md)                       | handler signatures and registration                          |

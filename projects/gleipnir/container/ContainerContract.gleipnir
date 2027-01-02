@@ -1,0 +1,63 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerCyclicAliasException
+import Gleipnir.Container.ContainerDataContract
+import Gleipnir.Container.ContainerInvalidReferenceException
+import Gleipnir.Container.ProvidersAwareContract
+import Gleipnir.Container.ServiceFactory
+import Gleipnir.Container.ServiceId
+
+contract ContainerContract extends ProvidersAwareContract
+    // Bind a factory to an id. The container calls it once, and returns the same object each time after that.
+    public method bindSingleton(ServiceId<T> id, ServiceFactory<T> factory) returns itself
+
+    // Store an object under an id. The container returns that object each time.
+    public method setSingleton(ServiceId<T> id, T singleton) returns itself
+
+    // Bind a factory to an id. The container calls it each time, and returns a new object.
+    public method bind(ServiceId<T> id, ServiceFactory<T> factory) returns itself
+
+    // Make an alias point to another id.
+    public method bindAlias(ServiceId alias, ServiceId id) returns itself throws ContainerCyclicAliasException
+
+    // Get the one object of an id.
+    public method getSingleton(ServiceId<T> id) returns T throws ContainerInvalidReferenceException, anything
+
+    // Get a new object of an id. The factory receives the arguments.
+    public method getService(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, anything
+
+    // Get the object of the id that an alias points to. The factory receives the arguments, and a singleton ignores them.
+    public method getAliased(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, anything
+
+    // Get the object of an id, in the way that the id was registered. The factory receives the arguments, and a singleton ignores them.
+    public method get(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, anything
+
+    // Check whether anything is registered under an id.
+    public method has(ServiceId id) returns bool
+
+    // Check whether an id always gives the same object.
+    public method isSingleton(ServiceId id) returns bool
+
+    // Check whether an id has a singleton factory. The object can be built or not.
+    public method isSingletonBinding(ServiceId id) returns bool
+
+    // Check whether the one object of an id is built.
+    public method isSingletonInstance(ServiceId id) returns bool
+
+    // Check whether an id has a factory, a singleton factory included.
+    public method isService(ServiceId id) returns bool
+
+    // Check whether an id is an alias.
+    public method isAlias(ServiceId id) returns bool
+
+    // Get the id that an alias points to, or nothing when it is no alias.
+    public method getAliasedId(ServiceId alias) returns ServiceId or nothing
+
+    // Get a data object that represents the container.
+    public method getData() returns ContainerDataContract
+
+    // Replace everything that the container holds with the registrations of a data object. No object that is built stays.
+    public method setFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException
+
+    // Add the registrations of a data object to the container. An entry replaces the one of the same kind with the same id, and an object that is built stays.
+    public method addFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException

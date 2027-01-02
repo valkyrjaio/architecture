@@ -73,3 +73,4 @@ This applies in every port. The suffix is the signal to any developer that this 
 always implemented.
 
 [`STRUCTURE.md`](STRUCTURE.md#which-class-has-a-contract) says which class has a contract.
+[`CONTRACT_PROTO.md`](CONTRACT_PROTO.md) says where each contract lives, and how its shape is defined.

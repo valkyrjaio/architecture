@@ -1,0 +1,5 @@
+Gleipnir.Container
+
+// The unique identifier of a service, which is usually its contract. T is the type of the service.
+// A language that can refer to a type uses that reference. Every other language uses a string.
+type ServiceId<T> is string

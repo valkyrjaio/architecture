@@ -167,6 +167,9 @@ language: `Valkyrja\Forseti\` in PHP, `io.valkyrja.forseti` in Java, `forseti` i
 `valkyrja.forseti` in Python, and `@valkyrjaio/ci-forseti` in TypeScript. Kotlin shares the
 Java root.
 
+The contracts project has the root that [`CONTRACT_PROTO.md`](CONTRACT_PROTO.md#where-a-contract-lives)
+gives for each language, such as `io.gleipnir` in Java.
+
 Warning: `sindri-java` publishes as `io.valkyrja:sindri` and its source root is
 `io.sindri`. The group id names the organization that publishes the package, and
 the source root names the project. The two answer different questions, so they

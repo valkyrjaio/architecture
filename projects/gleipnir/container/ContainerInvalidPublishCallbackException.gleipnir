@@ -1,0 +1,8 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerRuntimeException
+import Gleipnir.Container.ServiceId
+
+// The publisher of an id cannot be called.
+throwable ContainerInvalidPublishCallbackException extends ContainerRuntimeException
+    public constructor(ServiceId id)

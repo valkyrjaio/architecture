@@ -1,0 +1,8 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerInvalidArgumentException
+import Gleipnir.Container.ServiceId
+
+// An alias points back to itself.
+throwable ContainerCyclicAliasException extends ContainerInvalidArgumentException
+    public constructor(ServiceId alias, ServiceId id)
