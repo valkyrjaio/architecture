@@ -5,7 +5,7 @@ repository](https://github.com/valkyrjaio/forseti) holds the vectors. This docum
 
 The **harness** is a package that loads the test vectors, runs each case, and reports the result. Each language has one, and every one behaves the same way. This document defines what a port tests, what each test checks at a minimum, and what the package does.
 
-[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) defines a vector and the manifest. **Forseti** is the name of the shared vectors: every `component/` directory with its vectors and fixtures, and the vectors of the harness. A Forseti checkout is a checkout of the repository where `TEST_VECTORS.md` says that the vectors live, and a revision of Forseti is a commit of that repository.
+[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) defines a vector and the manifest. The vectors are every `component/` directory of the repository, with its vectors and fixtures, and the vectors of the harness. A Forseti checkout is a checkout of the repository where `TEST_VECTORS.md` says that the vectors live, and a revision of Forseti is a commit of that repository.
 
 Warning: two harnesses that differ report two results for one case. A defect that one port reports as a failure is then a silent skip in another port.
 
@@ -13,14 +13,14 @@ Warning: two harnesses that differ report two results for one case. A defect tha
 
 ## The package
 
-| Point          | Rule                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| The repository | `ci-forseti-<language>`, such as `ci-forseti-php`. [`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md) gives the name of the package |
-| Who uses it    | each repository that tests against the vectors: the framework, `sindri` and the starter app                                                |
-| How it is used | as a development dependency. No production code depends on it                                                                              |
-| What it needs  | the test framework of the language, and a JSON library. It never needs the framework, because the framework needs it                       |
-| `parity.json`  | at the root of each repository that uses the package. It pins a revision of Forseti, and it declares what that repository implements       |
-| The vectors    | a checkout of Forseti at that revision. The package reads the checkout and never downloads one                                             |
+| Point          | Rule                                                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The repository | `ci-forseti-<language>`, such as `ci-forseti-php`. [`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md) gives the name of the package                               |
+| Who uses it    | each repository that tests against the vectors: the framework, `sindri` and the starter app                                                                              |
+| How it is used | as a development dependency. No production code depends on it                                                                                                            |
+| What it needs  | the test framework of the language, a JSON library, and the contracts of [Gleipnir](../gleipnir/README.md). It never needs the framework, because the framework needs it |
+| `parity.json`  | at the root of each repository that uses the package. It pins a revision of Forseti, and it declares what that repository implements                                     |
+| The vectors    | a checkout of Forseti at that revision. The package reads the checkout and never downloads one                                                                           |
 
 The test vectors are the first check of the package. The package can hold another check of a port against Forseti, so the manifest, the checkout, the outcome and the `assertOutcome` operation of the reporter know nothing about a vector case.
 

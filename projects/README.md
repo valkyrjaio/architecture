@@ -1,7 +1,7 @@
 # Projects
 
-One directory per project, lowercase, with a `README.md` that says what the project is. A project holds one directory per
-component:
+One directory per project, lowercase, with a `README.md` that says what the project is. A component has one directory in its
+project:
 
 | Project                        | Is                                                                        |
 | ------------------------------ | ------------------------------------------------------------------------- |
@@ -13,8 +13,9 @@ component:
 | [Mimir](mimir/README.md)       | Orm                                                                       |
 | [Bragi](bragi/README.md)       | View, with the Orka template engine                                       |
 
-**Gleipnir holds every contract, and every other project is an implementation.** A project with a name of its own is a part that
-was split from Valkyrja. It implements the contracts of Gleipnir as Valkyrja does.
+**Gleipnir holds every contract, and every other project is an implementation.** So "contract" has two
+meanings here. Gleipnir holds the contracts that code implements. The document of a component, `<NAME>.md`, is the contract that
+a port builds from.
 
 A component's directory holds its contract and the master copy of its README. A protocol component also holds one lowercase
 directory per subcomponent. The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti), as
@@ -48,9 +49,10 @@ A port copies the file and makes these changes:
 2. Adds a row for an adapter, an integration, or a config property this port
    ships and the others do not.
 3. Names the port's own classes, methods and fields where the master names a role.
-4. Repoints the contract link at the branch this port targets.
-5. Repoints each link between a component README and a subcomponent README at
-   the way this port spells the subcomponent's directory.
+4. Repoints the contract link at the branch this port targets, and at the path of the
+   document on that branch.
+5. Repoints each link to the README of another component or subcomponent at the place
+   where this port puts that README.
 6. In a port that reads no markers, leaves out a section, an example or a sentence that
    is only about markers. Such a port writes each other example that declares with a
    marker as the same declaration in a provider's list. It also leaves
