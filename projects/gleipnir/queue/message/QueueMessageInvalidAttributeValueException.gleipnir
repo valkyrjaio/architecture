@@ -1,7 +1,0 @@
-Gleipnir.Queue.Message
-
-import Gleipnir.Queue.Message.QueueMessageInvalidArgumentException
-
-// The attribute has a value that it cannot hold.
-exception QueueMessageInvalidAttributeValueException extends QueueMessageInvalidArgumentException
-    public constructor(string message)

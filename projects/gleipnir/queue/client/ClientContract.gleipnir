@@ -6,13 +6,13 @@ import Gleipnir.Queue.Message.JobContract
 
 // Put jobs into a queue.
 contract ClientContract
-    // Put a new job into the queue, with the delay that the job has for its first attempt.
+    // Put a new job into the queue, with the delay that the job has for its first attempt. The client sets the producer and both times, and sets the number of the attempt to 1.
     public method push(JobContract job) returns nothing throws QueueClientPushFailedException, anything
 
     // Put a job back for its next attempt, after a delay in milliseconds. The caller gives the copy with the new number of the attempt.
     public method retry(JobContract job, int delayMs) returns nothing throws QueueClientPushFailedException, QueueClientRedeliveryNotSupportedException, anything
 
-    // Put a job back as it is, for an attempt that never ran.
+    // Put a job that failed back for its next attempt. The client adds 1 to the number of the attempt, sets the time of the last change, and waits the retry delay of the job that failed.
     public method requeue(JobContract job) returns nothing throws QueueClientPushFailedException, anything
 
     // Get the jobs that this unit of work gave to the client, as they went into the queue.

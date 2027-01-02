@@ -4,4 +4,4 @@ import Gleipnir.Queue.Routing.QueueRoutingInvalidArgumentException
 
 // No route has the name, or the name of a route is empty.
 exception QueueRoutingInvalidRouteNameException extends QueueRoutingInvalidArgumentException
-    public constructor(string name)
+    public constructor(string message)

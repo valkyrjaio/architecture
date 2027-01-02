@@ -93,5 +93,5 @@ contract JobContract
     // Get the same time as a text for a person, such as `2026-10-12T03:15:22.644Z`.
     public method getModifiedAtIso() returns string
 
-    // Get every field of the job by its name in the queue. A field with its default value is there too.
+    // Get every field of the job by its name in the envelope. A field with its default value is there too.
     public method asArray() returns map of string to anything

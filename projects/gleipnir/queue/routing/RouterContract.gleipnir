@@ -5,7 +5,7 @@ import Gleipnir.Queue.Message.JobResult
 import Gleipnir.Queue.Routing.RouteContract
 
 contract RouterContract
-    // Find the route of a job, and run it. A job that no route has goes through the middleware of that stage, which gives the result.
+    // Find the route of a job, and run it. A job that no route has gives `FAIL`, which the middleware of that stage can replace.
     public method dispatch(JobContract job) returns JobResult throws anything
 
     // Run this route for a job.

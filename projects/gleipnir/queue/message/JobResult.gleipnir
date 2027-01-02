@@ -11,7 +11,7 @@ enum JobResult is string
     // The handler gave up. Another attempt cannot help.
     case FAIL = "fail"
 
-    // The job used every attempt.
+    // The job used every attempt, or must not run again.
     case DEAD_LETTER = "dead_letter"
 
     // Check whether the job is over, which is every result except `RETRY`.

@@ -4,7 +4,7 @@ import Gleipnir.Queue.Message.QueueMessageInvalidPayloadParamException
 
 // The body of a job. It is a map or a list, and a value can be another payload, a text, a number, a bool, or nothing.
 contract PayloadContract
-    // Check whether the payload has a key, also when its value is nothing.
+    // Check whether the payload has a value for a key. A value that is nothing does not count.
     public method has(string or int key) returns bool
 
     // Get the value of a key, or nothing when the payload does not have the key.

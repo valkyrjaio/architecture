@@ -1,7 +1,6 @@
 Gleipnir.Queue.Message
 
 import Gleipnir.Queue.Message.QueueMessageInvalidAttributeNameException
-import Gleipnir.Queue.Message.QueueMessageInvalidAttributeValueException
 
 // The headers of a job. A name matches in any case, and it can have more than one value.
 contract AttributesContract
@@ -21,16 +20,16 @@ contract AttributesContract
     public method getAll() returns map of string to list of string
 
     // Get the attributes with these names, by their names in lowercase.
-    public method getOnly(many string names) returns map of string to list of string
+    public method getOnly(many string names) returns map of string to list of string throws QueueMessageInvalidAttributeNameException
 
     // Get every attribute except those with these names, by their names in lowercase.
-    public method getAllExcept(many string names) returns map of string to list of string
+    public method getAllExcept(many string names) returns map of string to list of string throws QueueMessageInvalidAttributeNameException
 
     // Get a copy with these values for an attribute, which replace every value of it.
-    public method withAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException, QueueMessageInvalidAttributeValueException
+    public method withAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException
 
     // Get a copy with more values for an attribute, at the end.
-    public method withAddedAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException, QueueMessageInvalidAttributeValueException
+    public method withAddedAttribute(string name, many string values) returns a copy throws QueueMessageInvalidAttributeNameException
 
     // Get a copy without these attributes.
     public method withoutAttributes(many string names) returns a copy
