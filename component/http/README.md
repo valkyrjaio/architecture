@@ -479,8 +479,8 @@ The uri is the address in parts, and each part has its own reader:
 forms, and `isSecure` answers whether the scheme is secure.
 
 A client can send a whole uri as the request target. The host of that uri then replaces the
-`Host` header, because a server must ignore the header there. So your application never reads
-a host that the server ignored:
+`Host` header, because a server must ignore the header there. An application that reads the
+header must not get a host that the server ignored:
 
 ```text
 // GET http://shop.example/cart
@@ -488,6 +488,9 @@ a host that the server ignored:
 host = request.getHeaders().getHeaderLine(HeaderName.HOST)    // "shop.example"
 host = request.getUri().getHost()                             // "shop.example"
 ```
+
+Warning: the server parameters keep what the server received. Read the host from the uri or
+from the header, and not from `getServerParams`.
 
 ### The body is a stream
 
