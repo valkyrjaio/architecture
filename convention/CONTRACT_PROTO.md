@@ -158,20 +158,20 @@ which lives in `Gleipnir/Throwable`, and no proto lists it.
 
 ### The words
 
-| In the proto                              | Means                                                                                    |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                                                          |
-| `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                 |
-| `list of X`, `map of X to Y`              | an ordered list, and a map                                                               |
-| `X or nothing`                            | a value that can be absent                                                               |
-| `returns nothing`                         | no result                                                                                |
-| `returns itself`                          | the same object, which the method changed, for a chained call                            |
-| `returns a copy`                          | a changed copy, and the original stays as it is                                          |
-| `optional X name`                         | the caller can leave the argument out, and it is then empty                              |
-| `optional X name is value`                | the caller can leave the argument out, and it then has this value                        |
-| `many X name`                             | the last argument, which the caller can repeat                                           |
-| `values`                                  | the arguments that a caller passes to a factory                                          |
-| `<T>`                                     | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X` |
+| In the proto                              | Means                                                                                                                   |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `bool`, `string`, `int`, `float`, `bytes` | the plain value                                                                                                         |
+| `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                                                |
+| `list of X`, `map of X to Y`              | an ordered list, and a map                                                                                              |
+| `X or nothing`                            | a value that can be absent                                                                                              |
+| `returns nothing`                         | no result                                                                                                               |
+| `returns itself`                          | the same object, which the method changed, for a chained call                                                           |
+| `returns a copy`                          | a changed copy, and the original stays as it is                                                                         |
+| `optional X name`                         | the caller can leave the argument out, and it is then empty. Only for a list, a map and `values`                        |
+| `optional X name is value`                | the caller can leave the argument out, and it then has this value, such as `optional string or nothing name is nothing` |
+| `many X name`                             | the last argument, which the caller can repeat                                                                          |
+| `values`                                  | the arguments that a caller passes to a factory                                                                         |
+| `<T>`                                     | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X`                                |
 
 ### How a language spells it
 
