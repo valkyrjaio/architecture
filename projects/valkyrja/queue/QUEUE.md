@@ -333,8 +333,8 @@ framework also ships clients that never leave the process: one that runs the job
 at once, one that defers it to the end of the current unit of work, and one that
 holds it in memory for a test.
 
-A publish reports whether the processor accepted the job, and it throws when the
-processor refuses it.
+A publish returns nothing when the processor accepted the job, and it throws when
+the processor refuses it.
 
 ---
 

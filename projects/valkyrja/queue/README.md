@@ -150,7 +150,7 @@ client.push(factory.create("orders.charge-card", { orderId: order.id }))
 `push` throws where the processor refuses the job. The framework calls `retry`
 and `requeue`, and application code calls `push`.
 
-A publish reports whether the processor accepted the job. It reports nothing
+A publish that returns means that the processor accepted the job. It says nothing
 about the run, because the run happens in another process.
 
 ### The factory builds the job
