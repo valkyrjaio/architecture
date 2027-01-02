@@ -1,7 +1,7 @@
 # Event
 
 Implements
-[`EVENT.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/event/EVENT.md).
+[`EVENT.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/event/EVENT.md).
 
 ## Introduction
 

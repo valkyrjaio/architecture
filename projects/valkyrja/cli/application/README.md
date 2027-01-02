@@ -1,7 +1,7 @@
 # Cli Application
 
 Implements the `Application` row of
-[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/cli/CLI.md),
+[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/cli/CLI.md),
 in the shape that
 [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md#the-protocol-application)
 defines.

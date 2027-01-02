@@ -1,7 +1,7 @@
 # Api
 
 Implements
-[`API.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/api/API.md).
+[`API.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/api/API.md).
 
 ## Introduction
 

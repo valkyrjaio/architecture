@@ -1,7 +1,7 @@
 # Broadcast
 
 Implements
-[`BROADCAST.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/broadcast/BROADCAST.md).
+[`BROADCAST.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/broadcast/BROADCAST.md).
 
 ## Introduction
 

@@ -1,7 +1,7 @@
 # Support
 
 Implements
-[`SUPPORT.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/support/SUPPORT.md).
+[`SUPPORT.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/support/SUPPORT.md).
 
 ## Introduction
 

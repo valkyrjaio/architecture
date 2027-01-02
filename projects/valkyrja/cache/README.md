@@ -1,7 +1,7 @@
 # Cache
 
 Implements
-[`CACHE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/cache/CACHE.md).
+[`CACHE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/cache/CACHE.md).
 
 ## Introduction
 

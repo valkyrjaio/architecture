@@ -1,7 +1,7 @@
 # Queue Application
 
 Implements the `Application` row of
-[`QUEUE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/queue/QUEUE.md),
+[`QUEUE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/queue/QUEUE.md),
 in the shape that
 [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md#the-protocol-application)
 defines.

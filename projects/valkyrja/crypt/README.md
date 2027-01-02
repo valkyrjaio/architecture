@@ -1,7 +1,7 @@
 # Crypt
 
 Implements
-[`CRYPT.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/crypt/CRYPT.md).
+[`CRYPT.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/crypt/CRYPT.md).
 
 ## Introduction
 

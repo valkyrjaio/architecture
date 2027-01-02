@@ -1,7 +1,7 @@
 # Jwt
 
 Implements
-[`JWT.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/jwt/JWT.md).
+[`JWT.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/jwt/JWT.md).
 
 ## Introduction
 

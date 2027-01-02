@@ -1,7 +1,7 @@
 # Auth
 
 Implements
-[`AUTH.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/auth/AUTH.md).
+[`AUTH.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/heimdall/auth/AUTH.md).
 
 ## Introduction
 
@@ -431,7 +431,7 @@ the fields each capability below reads.
 | Capability           | Contract                          | Lets the application                                     |
 | -------------------- | --------------------------------- | -------------------------------------------------------- |
 | verifiable           | `VerifiableUserContract`          | require a confirmed address before access                |
-| mailable             | `MailableUserContract`            | send to the user ([Mail](../../valkyrja/mail/README.md))             |
+| mailable             | `MailableUserContract`            | send to the user ([Mail](../../valkyrja/mail/README.md)) |
 | lockable             | `LockableUserContract`            | lock an account after failed attempts                    |
 | two-factor           | `TwoFactorUserContract`           | require a second factor                                  |
 | pin                  | `PinUserContract`                 | authenticate with a short code                           |
@@ -623,11 +623,11 @@ a code before you make the code shorter.
 
 ### Available stores
 
-| Store           | Reads the user from                         |
-| --------------- | ------------------------------------------- |
+| Store           | Reads the user from                                  |
+| --------------- | ---------------------------------------------------- |
 | `OrmStore`      | the Orm component ([Orm](../../mimir/orm/README.md)) |
-| `InMemoryStore` | a set of users it is constructed with       |
-| `NullStore`     | nothing; no user is ever retrievable        |
+| `InMemoryStore` | a set of users it is constructed with                |
+| `NullStore`     | nothing; no user is ever retrievable                 |
 
 Every port ships each of these stores. The in-memory store takes its users as a
 constructor argument, which is what a test authenticates against.

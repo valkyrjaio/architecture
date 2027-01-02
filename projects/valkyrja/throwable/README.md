@@ -1,7 +1,7 @@
 # Throwable
 
 Implements
-[`THROWABLE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/throwable/THROWABLE.md).
+[`THROWABLE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/throwable/THROWABLE.md).
 
 ## Introduction
 

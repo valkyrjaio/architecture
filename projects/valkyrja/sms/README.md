@@ -1,7 +1,7 @@
 # Sms
 
 Implements
-[`SMS.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/sms/SMS.md).
+[`SMS.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/sms/SMS.md).
 
 ## Introduction
 

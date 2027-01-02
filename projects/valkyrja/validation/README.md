@@ -1,7 +1,7 @@
 # Validation
 
 Implements
-[`VALIDATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/validation/VALIDATION.md).
+[`VALIDATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/validation/VALIDATION.md).
 
 ## Introduction
 
@@ -74,7 +74,7 @@ failure. That is how it reaches the message and keeps going.
 
 `ErrorMessage` holds one message per shipped rule, so an application that wants
 no wording of its own passes a constant. The text is the same in every language,
-and [`VALIDATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/validation/VALIDATION.md)
+and [`VALIDATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/validation/VALIDATION.md)
 lists it.
 
 ```text

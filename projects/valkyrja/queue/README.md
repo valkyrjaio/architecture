@@ -1,7 +1,7 @@
 # Queue
 
 Implements
-[`QUEUE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/queue/QUEUE.md).
+[`QUEUE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/queue/QUEUE.md).
 
 ## Introduction
 

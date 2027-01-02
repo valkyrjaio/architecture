@@ -1,7 +1,7 @@
 # Http Application
 
 Implements the `Application` row of
-[`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/http/HTTP.md),
+[`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/http/HTTP.md),
 in the shape that
 [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md#the-protocol-application)
 defines.

@@ -1,7 +1,7 @@
 # View
 
 Implements
-[`VIEW.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/view/VIEW.md).
+[`VIEW.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/bragi/view/VIEW.md).
 
 ## Introduction
 

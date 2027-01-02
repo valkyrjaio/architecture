@@ -1,7 +1,7 @@
 # Filesystem
 
 Implements
-[`FILESYSTEM.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/filesystem/FILESYSTEM.md).
+[`FILESYSTEM.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/filesystem/FILESYSTEM.md).
 
 ## Introduction
 

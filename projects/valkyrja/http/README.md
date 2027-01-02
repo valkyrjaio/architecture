@@ -1,7 +1,7 @@
 # Http
 
 Implements
-[`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/http/HTTP.md).
+[`HTTP.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/http/HTTP.md).
 
 ## Introduction
 

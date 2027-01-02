@@ -1,7 +1,7 @@
 # Orm
 
 Implements
-[`ORM.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/orm/ORM.md).
+[`ORM.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/mimir/orm/ORM.md).
 
 ## Introduction
 

@@ -1,7 +1,7 @@
 # Log
 
 Implements
-[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/log/LOG.md).
+[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md).
 
 ## Introduction
 
@@ -342,7 +342,7 @@ a row for each further integration it ships.
 
 Each writer that writes text writes the same text for the same record, in every
 language.
-[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/log/LOG.md)
+[`LOG.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/log/LOG.md)
 defines that text.
 
 ### Configuring the standard writer

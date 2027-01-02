@@ -1,7 +1,7 @@
 # Type
 
 Implements
-[`TYPE.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/type/TYPE.md).
+[`TYPE.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/type/TYPE.md).
 
 ## Introduction
 

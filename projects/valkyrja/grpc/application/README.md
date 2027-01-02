@@ -1,7 +1,7 @@
 # Grpc Application
 
 Implements the `Application` row of
-[`GRPC.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/grpc/GRPC.md),
+[`GRPC.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/grpc/GRPC.md),
 in the shape that
 [`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md#the-protocol-application)
 defines.

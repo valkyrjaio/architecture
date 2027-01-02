@@ -1,7 +1,7 @@
 # Container
 
 Implements
-[`CONTAINER.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/container/CONTAINER.md).
+[`CONTAINER.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/container/CONTAINER.md).
 
 ## Introduction
 

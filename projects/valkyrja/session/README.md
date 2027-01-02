@@ -1,7 +1,7 @@
 # Session
 
 Implements
-[`SESSION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/session/SESSION.md).
+[`SESSION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/session/SESSION.md).
 
 ## Introduction
 

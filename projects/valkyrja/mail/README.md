@@ -1,7 +1,7 @@
 # Mail
 
 Implements
-[`MAIL.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/mail/MAIL.md).
+[`MAIL.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/mail/MAIL.md).
 
 ## Introduction
 

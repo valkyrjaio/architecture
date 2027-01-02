@@ -1,7 +1,7 @@
 # Grpc
 
 Implements
-[`GRPC.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/grpc/GRPC.md).
+[`GRPC.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/grpc/GRPC.md).
 
 ## Introduction
 

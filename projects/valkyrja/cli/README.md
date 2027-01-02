@@ -1,7 +1,7 @@
 # Cli
 
 Implements
-[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/cli/CLI.md).
+[`CLI.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/cli/CLI.md).
 
 ## Introduction
 

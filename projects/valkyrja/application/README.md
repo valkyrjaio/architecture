@@ -1,7 +1,7 @@
 # Application
 
 Implements
-[`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/26.x/component/application/APPLICATION.md).
+[`APPLICATION.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/application/APPLICATION.md).
 
 ## Introduction
 
