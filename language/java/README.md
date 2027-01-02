@@ -550,8 +550,9 @@ public interface RepositoryContract<T> {
 
 ## 10. Entries
 
-**The default HTTP entry must be `io.valkyrja.http.application.entry.App`**, on the `HttpServer` of the JDK. It needs no extra
-dependency, so it is the default, and not one more runtime with a directory of its own.
+**The default HTTP entry must be `io.valkyrja.http.application.entry.App`**, on the `HttpServer` of the JDK. It is a
+worker, so it extends `entry.abstract_.WorkerApp`. It needs no extra dependency, so it is the default, and not one more
+runtime with a directory of its own.
 
 **A worker entry must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
 `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry must be a thin

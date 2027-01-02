@@ -380,9 +380,10 @@ contract.
 
 **One class in each protocol holds these steps.** Http, Grpc and Queue each
 have a worker base beside the default entry. Their `Entry/Abstract/App` extends
-the shared `Entry/Abstract/App` and holds the steps, and each default entry and the
-worker base extend it. The entry of a persistent runtime extends a worker base, so it
-inherits the protocol's application with no code of its own.
+the shared `Entry/Abstract/App` and holds the steps. The worker base and each
+entry that serves one unit of work extend it. The entry of a persistent runtime extends a
+worker base, so it inherits the protocol's application with no code of its own. A default
+entry can be of either kind.
 
 Cli has one entry and no worker base, because a Cli process runs one command and
 exits. So it has no `Entry/Abstract/App` of its own.
