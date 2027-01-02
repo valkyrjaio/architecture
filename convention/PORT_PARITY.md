@@ -23,7 +23,7 @@ Two ports are at parity for a component when all of these hold:
 5. Coverage is 100%, line and branch
    ([`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md)).
 6. The component's `README.md` is the master at `component/<NAME>/README.md`,
-   copied under the rules in [`component/README.md`](../component/README.md). A
+   copied under the rules in [`component/README.md`](../projects/valkyrja/README.md). A
    protocol component also carries each subcomponent's master, from
    `component/<NAME>/<sub>/README.md`, copied under the same rules.
 
@@ -50,7 +50,7 @@ A tier is a dependency order, not a priority. A port finishes a tier before it
 starts the next one, because a component in a later tier depends on an earlier
 one.
 
-A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) has no tier of its own. A
+A bridge ([`BIFROST.md`](../projects/valkyrja/bifrost/BIFROST.md)) has no tier of its own. A
 port adds a bridge after it has both of the bridge's components.
 
 ### Attributes are not part of the baseline
@@ -110,7 +110,7 @@ the port's own source tree for what the port has.
 
 Each port ships `sindri`, and the tool is at parity when it generates every data
 class the port's components need, from the same provider declarations, with the
-same output shape ([`SINDRI.md`](SINDRI.md)).
+same output shape ([`SINDRI.md`](../projects/sindri/README.md)).
 
 Booting without the cache is not optional, and it is not a parity milestone. It
 is a correctness requirement every port satisfies from its first component

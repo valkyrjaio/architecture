@@ -293,8 +293,8 @@ apps. The default entry keeps the bare name `App`, and a runtime entry is `<Runt
 apart by **who initiates a delivery**: the entry for a sent job is `PushApp`, and each processor that a
 runtime polls gets a `<Runtime>App` over the abstract `PullApp`.
 
-[`APPLICATION.md`](component/application/APPLICATION.md#entry-points) gives the reasons, and
-[what each entry holds](component/application/APPLICATION.md#each-entry-builds-its-own-protocols-application).
+[`APPLICATION.md`](projects/valkyrja/application/APPLICATION.md#entry-points) gives the reasons, and
+[what each entry holds](projects/valkyrja/application/APPLICATION.md#each-entry-builds-its-own-protocols-application).
 Where a language needs its own spelling, `language/<name>/README.md` gives it.
 
 ### Structure taxonomy (enforced)
@@ -797,12 +797,12 @@ work](README.md#read-before-you-start), and it [lists every one of them](README.
 
 The component that the work touches has its own document:
 
-- [`APPLICATION.md`](component/application/APPLICATION.md) — boot, entry points and config
-- [`CONTAINER.md`](component/container/CONTAINER.md) — registration and resolution
-- [`EVENT.md`](component/event/EVENT.md) — dispatch and listeners
-- [`HTTP.md`](component/http/HTTP.md) · [`CLI.md`](component/cli/CLI.md) ·
-  [`GRPC.md`](component/grpc/GRPC.md) · [`QUEUE.md`](component/queue/QUEUE.md) — the protocols
-- [`BIFROST.md`](component/bifrost/BIFROST.md) — the bridges between two components
+- [`APPLICATION.md`](projects/valkyrja/application/APPLICATION.md) — boot, entry points and config
+- [`CONTAINER.md`](projects/valkyrja/container/CONTAINER.md) — registration and resolution
+- [`EVENT.md`](projects/valkyrja/event/EVENT.md) — dispatch and listeners
+- [`HTTP.md`](projects/valkyrja/http/HTTP.md) · [`CLI.md`](projects/valkyrja/cli/CLI.md) ·
+  [`GRPC.md`](projects/valkyrja/grpc/GRPC.md) · [`QUEUE.md`](projects/valkyrja/queue/QUEUE.md) — the protocols
+- [`BIFROST.md`](projects/valkyrja/bifrost/BIFROST.md) — the bridges between two components
 - Every other component has a document too, grouped as a reading order in
   [`README.md`](README.md)
 

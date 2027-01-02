@@ -50,7 +50,7 @@ Read these in the architecture repo, in order: `README.md`,
 [`THROWABLES.md`](THROWABLES.md), [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md),
 [`HANDLERS.md`](HANDLERS.md), [`DATA_CACHE.md`](DATA_CACHE.md),
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md),
-[`SINDRI.md`](SINDRI.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
+[`SINDRI.md`](../projects/sindri/README.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
 [`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md), then the closest language's
 `language/<lang>/` folder.
 
@@ -318,7 +318,7 @@ framework, and the `application` (Phase 6) depends on the _published_ framework 
 build tool. So the natural order is **framework → build tool → application**. During
 development, don't wait on releases: wire the downstream repo to the local upstream with
 a composite/workspace build (the same pattern the adapters use — see
-[`GRPC.md`](../component/grpc/GRPC.md), under "The adapter"), verify it compiles and greens,
+[`GRPC.md`](../projects/valkyrja/grpc/GRPC.md), under "The adapter"), verify it compiles and greens,
 then release upstream and bump the pin.
 
 ### Framework repo (`valkyrja-<lang>`)

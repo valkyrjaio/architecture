@@ -96,7 +96,7 @@ is the sole source of truth for what a service provider registers.
 > **Cache compatibility:** Bindings registered imperatively inside `getContainerProviders()` (e.g. calling
 > `bindSingleton()` on the container directly) are invisible to Sindri and will not appear in the generated cache. All bindings
 > intended for cache-based deployments must be declared through service providers returned from `getContainerProviders()`.
-> See [`SINDRI.md`](SINDRI.md) for the full explanation.
+> See [`SINDRI.md`](../projects/sindri/README.md) for the full explanation.
 
 **The static `make()` factory** — an optional companion pattern for service classes. A publisher normally constructs the
 service inline, and the service class carries no registration code. A service class may instead define a static `make()`
@@ -261,7 +261,7 @@ CliServerServiceProvider            its container bindings
 CliServerCliRouteProvider           its CLI commands
 ```
 
-A bridge ([`BIFROST.md`](../component/bifrost/BIFROST.md)) takes the names of both of its components:
+A bridge ([`BIFROST.md`](../projects/valkyrja/bifrost/BIFROST.md)) takes the names of both of its components:
 
 ```
 CliHttpComponentProvider            the bridge from Cli to Http
@@ -343,7 +343,7 @@ All provider list methods must satisfy the build tool contract — simple litera
 ```
 
 If any provider method violates this contract, Sindri stops and names the provider, the file and the entry
-([`SINDRI.md`](SINDRI.md#how-it-reads)).
+([`SINDRI.md`](../projects/sindri/README.md#how-it-reads)).
 
 ---
 

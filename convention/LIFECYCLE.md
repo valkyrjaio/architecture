@@ -47,7 +47,7 @@ and stage 7 carry a protocol-specific name.
 
 **A cancelled Grpc call skips every remaining stage before stage 6.** The framework checks
 for a cancellation between two steps, and it answers the call with a response
-([`GRPC.md`](../component/grpc/GRPC.md#cancellation-is-cooperative)).
+([`GRPC.md`](../projects/valkyrja/grpc/GRPC.md#cancellation-is-cooperative)).
 
 **Cli has no stage 6.** A command writes output at any point in the pipeline, so
 there is no single moment before the write for a stage to occupy. Every other
@@ -149,7 +149,7 @@ failure into a reply.
 **Stage 6 — the act is about to happen.** Nothing has been committed, and no later stage
 can change the outcome. So this stage holds compression, a header that depends on the
 finished body, and a cache-control decision. After stage 6, the Http handler adds only the
-[collected cookies](../component/http/HTTP.md#the-response-cookie-collection).
+[collected cookies](../projects/valkyrja/http/HTTP.md#the-response-cookie-collection).
 
 **Stage 7 — the act happened.** Nothing can change the outcome. This is where
 deferred side effects belong, and it is the stage that makes a slow side effect
@@ -236,7 +236,7 @@ because a later stage sees what the earlier ones did. Otherwise a response cache
 in stage 7 misses the `no-store` that stage 6 added, and it stores a page that
 belongs to one visitor. When stage 6 itself threw, `terminate` gets the outcome
 that `handle` returned. In Http, the response has the
-[collected cookies](../component/http/HTTP.md#the-response-cookie-collection) in both
+[collected cookies](../projects/valkyrja/http/HTTP.md#the-response-cookie-collection) in both
 cases. The handler keeps the response to which `send` added them. When stage 6 itself
 threw, `run` adds them to the response that `handle` returned.
 
@@ -253,7 +253,7 @@ step runs. This is the one exception to the stages that always run. Debug mode
 causes it, because `handle` then rethrows a throwable instead of building an
 outcome from it. An open Grpc stream is different, because its caller waits for a
 status: `run` closes the stream and then runs stage 7
-([`GRPC.md`](../component/grpc/GRPC.md#the-call-shapes)).
+([`GRPC.md`](../projects/valkyrja/grpc/GRPC.md#the-call-shapes)).
 
 **An entry that must change the outcome calls the steps itself.** The entry calls
 `handle`, changes the outcome, and passes the outcome to the deliver step. A queue

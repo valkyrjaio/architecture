@@ -263,7 +263,7 @@ and Python. In Java, Kotlin and Go they are instance methods, so an application
 constructs its own entry point and calls `run` on it. Each step is `public`,
 because a runtime that cannot subclass the entry point calls the steps in order
 itself. The
-[Application README](../component/application/README.md#extending-an-entry-point)
+[Application README](../projects/valkyrja/application/README.md#extending-an-entry-point)
 shows both routes.
 
 [`STATIC_METHODS.md`](STATIC_METHODS.md) says which classes may hold a static

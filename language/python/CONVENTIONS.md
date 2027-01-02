@@ -78,7 +78,7 @@ an underscore follows the prefix: `is_valid_path`, `get_parsed_path`, `with_path
   ```
 
 - **The stream of an HTTP message has no `get_bytes` and no `write_bytes`.** `read` and `get_contents` return `bytes`, and
-  `write` takes `bytes`, so each keeps every byte ([`HTTP.md`](../../component/http/HTTP.md#the-stream)).
+  `write` takes `bytes`, so each keeps every byte ([`HTTP.md`](../../projects/valkyrja/http/HTTP.md#the-stream)).
 
 ## Overridable steps
 

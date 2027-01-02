@@ -64,7 +64,7 @@ provider has a name that is unique in the framework.
   ```
 
 - **The stream of an HTTP message has the byte methods.** A `string` holds characters and not bytes, so
-  the contract adds them ([`HTTP.md`](../../component/http/HTTP.md#the-stream)):
+  the contract adds them ([`HTTP.md`](../../projects/valkyrja/http/HTTP.md#the-stream)):
 
   ```typescript
   getBytes(): Uint8Array;

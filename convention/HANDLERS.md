@@ -66,7 +66,7 @@ same declaration through reflection at boot.
 **A marker's arguments are literals**, for that same reason. A class reference, a
 method reference, a constant and an enum case each count as a literal. The tool reads
 the argument as it is written, so it cannot read a value computed as the marker's
-own file loads, and the run stops ([`SINDRI.md`](SINDRI.md#how-it-reads)).
+own file loads, and the run stops ([`SINDRI.md`](../projects/sindri/README.md#how-it-reads)).
 
 No port has to read such a marker
 ([`PORT_PARITY.md`](PORT_PARITY.md#attributes-are-not-part-of-the-baseline)). An
