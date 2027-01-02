@@ -1,8 +1,11 @@
 Gleipnir.Http.Struct
 
+import Gleipnir.Http.Message.HeaderCollectionContract
 import Gleipnir.Http.Message.HttpResponseException
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.StatusCode
 import Gleipnir.Http.Struct.HttpStructThrowable
 
-// The request repeats a field that takes one value. It carries the status 400.
+// The request repeats a field that takes one value. The struct gives it the status 400.
 exception HttpStructRepeatedFieldException extends HttpResponseException implements HttpStructThrowable
-    public constructor(string message)
+    public constructor(optional StatusCode or nothing statusCode is nothing, optional string or nothing message is nothing, optional HeaderCollectionContract or nothing headers is nothing, optional ResponseContract or nothing response is nothing)

@@ -22,5 +22,5 @@ contract RequestContract extends MessageContract
     // Get the uri.
     public method getUri() returns UriContract
 
-    // Get a copy with another uri. The `Host` header changes with it, unless the caller keeps the old one.
+    // Get a copy with another uri. The `Host` header takes the host of the uri, when the uri has one. With `preserveHost`, a `Host` header that exists stays.
     public method withUri(UriContract uri, optional bool preserveHost is false) returns a copy

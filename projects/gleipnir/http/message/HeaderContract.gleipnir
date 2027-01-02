@@ -1,7 +1,6 @@
 Gleipnir.Http.Message
 
 import Gleipnir.Http.Message.HttpHeaderInvalidNameException
-import Gleipnir.Http.Message.HttpHeaderInvalidValueException
 import Gleipnir.Http.Message.ValueContract
 
 // One header. A name matches in any case.
@@ -16,13 +15,13 @@ contract HeaderContract
     public method withName(string name) returns a copy throws HttpHeaderInvalidNameException
 
     // Get the values, in order.
-    public method getValues() returns list of ValueContract
+    public method getValues() returns list of ValueContract or string
 
-    // Get a copy with other values, which replace every value.
-    public method withValues(many ValueContract values) returns a copy throws HttpHeaderInvalidValueException
+    // Get a copy with other values, which replace every value. A character that a header cannot hold is removed.
+    public method withValues(many ValueContract or string values) returns a copy
 
-    // Get a copy with more values at the end.
-    public method withAddedValues(many ValueContract values) returns a copy throws HttpHeaderInvalidValueException
+    // Get a copy with more values at the end. A character that a header cannot hold is removed.
+    public method withAddedValues(many ValueContract or string values) returns a copy
 
     // Get the values as one line, without the name.
     public method getHeaderLine() returns string

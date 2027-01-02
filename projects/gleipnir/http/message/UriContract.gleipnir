@@ -13,7 +13,7 @@ contract UriContract
     // Check whether the scheme is `https`.
     public method isSecure() returns bool
 
-    // Get the user information, the host and the port, as `user@host:port`.
+    // Get the user information, the host and the port, as `user@host:port`. The standard port of the scheme is left out.
     public method getAuthority() returns string
 
     // Get the name of the user.
@@ -28,16 +28,16 @@ contract UriContract
     // Get the host.
     public method getHost() returns string
 
-    // Check whether the uri names a port.
+    // Check whether the uri has a port. A uri with the scheme `http` or `https` always has one.
     public method hasPort() returns bool
 
-    // Get the port, or 0 when the uri names none.
+    // Get the port, or 0 when the uri has none or has the standard port of its scheme.
     public method getPort() returns int
 
-    // Get the host and the port, as `host:port`.
+    // Get the host and the port, as `host:port`. The standard port of the scheme is left out.
     public method getHostPort() returns string
 
-    // Get the scheme, the host and the port, as `scheme://host:port`.
+    // Get the scheme, the host and the port, as `scheme://host:port`. The standard port of the scheme is left out.
     public method getSchemeHostPort() returns string
 
     // Get the path.

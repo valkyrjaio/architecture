@@ -18,10 +18,10 @@ contract RouteContract
     // Get the path.
     public method getPath() returns string
 
-    // Get a copy with another path.
+    // Get a copy with another path. The path gets one slash at the start and none at the end.
     public method withPath(string path) returns a copy
 
-    // Get a copy with more text at the end of the path.
+    // Get a copy with more text at the end of the path. One slash joins the two parts.
     public method withAddedPath(string path) returns a copy
 
     // Get the name, which no other route has.
@@ -42,13 +42,13 @@ contract RouteContract
     // Get the methods that the route answers.
     public method getRequestMethods() returns list of RequestMethod
 
-    // Check whether the route answers a method.
+    // Check whether the route lists a method. A route that lists `ANY` lists no other method by that.
     public method hasRequestMethod(RequestMethod requestMethod) returns bool
 
     // Get a copy with other methods, which replace every method.
     public method withRequestMethods(many RequestMethod requestMethods) returns a copy
 
-    // Get a copy with more methods.
+    // Get a copy with more methods. A method that the route lists already is not added again.
     public method withAddedRequestMethods(many RequestMethod requestMethods) returns a copy
 
     // Get the middleware that runs after the match, in order.

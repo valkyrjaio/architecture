@@ -9,8 +9,8 @@ contract MatcherContract
     // Find the route of a path. A static route comes before a dynamic one.
     public method match(string path, RequestMethod requestMethod) returns RouteContract or nothing throws HttpRoutingInvalidRoutePathException, anything
 
-    // Find the static route of a path.
+    // Find the route with this path, when the path has no placeholder.
     public method matchStatic(string path, RequestMethod requestMethod) returns RouteContract or nothing
 
-    // Find the dynamic route of a path.
+    // Find the route whose pattern the path matches.
     public method matchDynamic(string path, RequestMethod requestMethod) returns RouteContract or nothing throws HttpRoutingInvalidRoutePathException, anything

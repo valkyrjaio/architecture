@@ -10,10 +10,10 @@ import Gleipnir.Validation.ValidatorContract
 // The fields that a request can have, and the rules for them.
 contract RequestStructContract extends StructContract
     // Get the rules of each field, by the name of the field.
-    public method getValidationRules(ServerRequestContract request) returns map of string to list of RuleContract
+    public method getValidationRules(ServerRequestContract request) returns map of string to list of RuleContract throws anything
 
     // Get a validator that holds the rules. The caller asks it for the result.
-    public method validate(ServerRequestContract request) returns ValidatorContract
+    public method validate(ServerRequestContract request) returns ValidatorContract throws anything
 
     // Get the value of each field that the request has, by the name of the field.
     public method getDataFromRequest(ServerRequestContract request) returns map of string to anything throws HttpStructRepeatedFieldException, HttpStructJsonServerRequestExpectedException

@@ -1,5 +1,6 @@
 Gleipnir.Http.Message
 
+import Gleipnir.Http.Message.HttpUriInvalidPathException
 import Gleipnir.Http.Message.ResponseContract
 import Gleipnir.Http.Message.ServerRequestContract
 import Gleipnir.Http.Message.UriContract
@@ -12,7 +13,7 @@ contract RedirectResponseContract extends ResponseContract
     public method withUri(UriContract uri) returns a copy
 
     // Get a copy that redirects to a path on the host of the request, over `https`.
-    public method secure(string path, ServerRequestContract request) returns a copy
+    public method secure(string path, ServerRequestContract request) returns a copy throws HttpUriInvalidPathException
 
     // Get a copy that redirects to the page that the request came from. It redirects to `/` when the request names no page, or one on another host.
     public method back(ServerRequestContract request) returns a copy

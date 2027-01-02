@@ -6,7 +6,7 @@ import Gleipnir.Http.Routing.RouteContract
 
 // A route whose path holds parameters, such as `/users/{id}`.
 contract DynamicRouteContract extends RouteContract
-    // Get the pattern that a path must match. Each language writes it for its own pattern engine. It is empty until the processor builds it.
+    // Get the pattern that a path must match. Each language writes it for its own pattern engine. It is empty until the processor builds it, and for a path without a placeholder.
     public method getRegex() returns string
 
     // Get a copy with another pattern.

@@ -12,10 +12,10 @@ import Gleipnir.Http.Message.HttpStreamWriteException
 
 // The body of a message. Code reads and writes it in parts, from one position that each read and each write moves.
 contract StreamContract
-    // Get the whole content as a string, from the start.
+    // Get the whole content as a string, from the start. It is empty when the stream is closed or gives no data.
     public method toString() returns string
 
-    // Close the stream. Nothing can use it after that.
+    // Close the stream. It then has the size 0 and is at its end, and each read, write and move fails. A second call does nothing.
     public method close() returns nothing
 
     // Get the number of bytes.

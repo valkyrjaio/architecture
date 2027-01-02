@@ -5,13 +5,13 @@ contract ComponentContract
     // Get the token.
     public method getToken() returns string
 
-    // Get a copy with another token.
+    // Get a copy with another token. A character that a header cannot hold is removed.
     public method withToken(string token) returns a copy
 
     // Get the text.
     public method getText() returns string
 
-    // Get a copy with another text.
+    // Get a copy with another text. A character that a header cannot hold is removed.
     public method withText(string text) returns a copy
 
     // Get the component as a header writes it.

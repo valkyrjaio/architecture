@@ -4,7 +4,7 @@ import Gleipnir.Http.Message.RequestMethod
 import Gleipnir.Http.Routing.RouteFactory
 
 // The data that the build tool generates for the collection. Each map of a method goes from a path or a pattern to the name of its route.
-contract RoutingDataContract
+contract HttpRoutingDataContract
     // Get the factory of each route, by the name of the route.
     public method getRoutes() returns map of string to RouteFactory
 

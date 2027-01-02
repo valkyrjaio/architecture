@@ -1,7 +1,0 @@
-Gleipnir.Http.Message
-
-import Gleipnir.Http.Message.HttpHeaderInvalidArgumentException
-
-// The value holds a character that a header value cannot have.
-exception HttpHeaderInvalidValueException extends HttpHeaderInvalidArgumentException
-    public constructor(string message)

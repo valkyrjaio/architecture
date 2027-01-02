@@ -158,6 +158,8 @@ contract StoreContract<T is UserContract> extends ReaderContract
     public method get(string name, optional bool withDeleted is false) returns T or nothing
 ```
 
+**An exception can have methods,** which come after its constructor, such as the status code that the exception carries.
+
 **A proto says `exception` in every language,** also where the language says `Error`. An `abstract exception` is the base of a
 group, and nobody throws it. [`THROWABLES.md`](THROWABLES.md#abstract-enforcement) gives the reason. A name that ends in
 `Throwable` is a `contract`, because it marks a group of exceptions and nobody constructs it.
