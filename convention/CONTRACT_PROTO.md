@@ -46,8 +46,9 @@ Gleipnir belongs to the contracts.
 it. Each subcomponent can then become a package of its own. A type that belongs to the whole protocol, such as
 `HttpThrowable`, lives in the component itself.
 
-**The proto of a component decides where its contracts live.** A component without a proto keeps its contracts in the
-`Contract` segment that its document and the language guides name.
+**All contracts move to Gleipnir together, when every component has a proto,** because the protos name each other's types.
+Until then, a contract stays in the `Contract` segment, and the component documents, the language guides and the binding keys
+name that place. The move changes them all.
 
 **A name is unique in its folder.** When two contracts of one folder would share a name, the more specific one takes the name of
 its parent as a prefix.
