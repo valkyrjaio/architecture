@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. [`contracts.json`](contracts.json) is the
+proto, which defines the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -50,6 +51,7 @@ Every class a port builds, where it sits, and what it does.
 | `Manager/Container`                                              | the container                                          |
 | `Manager/ChildContainer`                                         | a container scoped to one unit of work                 |
 | `Manager/Trait/ProvidersAware`                                   | the provider bookkeeping both containers share         |
+| `Data/Contract/ContainerDataContract`                            | the contract of the registration set                   |
 | `Data/ContainerData`                                             | the generated bindings a cached run loads              |
 | `Provider/Contract/ServiceProviderContract`                      | the contract every service provider implements         |
 | `Provider/ContainerComponentProvider`                            | the component aggregator                               |
@@ -314,7 +316,7 @@ The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
 - a resolution of an id that nothing registered
-- a publish callback that does not register what it promised
+- a publisher that cannot be called
 
 The naming rule and the hierarchy are in
 [`THROWABLES.md`](../../../convention/THROWABLES.md).

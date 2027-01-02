@@ -21,11 +21,12 @@ A component's directory holds its contract and the master copy of its README. A 
 directory per subcomponent. The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti), as
 [`TEST_VECTORS.md`](../convention/TEST_VECTORS.md) says.
 
-| Entry       | Is                                                                        |
-| ----------- | ------------------------------------------------------------------------- |
-| `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port builds |
-| `README.md` | the master copy of that component's README, which every port carries      |
-| `<sub>/`    | the master copy of one subcomponent's README, in `<sub>/README.md`        |
+| Entry            | Is                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| `<NAME>.md`      | the contract: the hierarchy, the names and the behavior every port builds                                       |
+| `contracts.json` | the proto: the shape of each contract, as [`CONTRACT_PROTO.md`](../convention/CONTRACT_PROTO.md) defines it     |
+| `README.md`      | the master copy of that component's README, which every port carries                                            |
+| `<sub>/`         | the proto of one subcomponent in `<sub>/contracts.json`, and the master copy of its README in `<sub>/README.md` |
 
 ## The contract
 

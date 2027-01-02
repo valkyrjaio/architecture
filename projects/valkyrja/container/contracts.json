@@ -3,7 +3,8 @@
   "namespace": ["Container"],
   "functions": [
     {
-      "name": "ServiceFactory<T>",
+      "name": "ServiceFactory",
+      "types": ["T: object"],
       "takes": ["container: ContainerContract", "arguments: arguments"],
       "returns": "T"
     },
@@ -18,9 +19,24 @@
       "name": "ContainerContract",
       "extends": ["ProvidersAwareContract"],
       "methods": [
-        { "name": "bindSingleton<T>", "takes": ["id: id<T>", "factory: ServiceFactory<T>"], "returns": "self" },
-        { "name": "setSingleton<T>", "takes": ["id: id<T>", "singleton: T"], "returns": "self" },
-        { "name": "bind<T>", "takes": ["id: id<T>", "factory: ServiceFactory<T>"], "returns": "self" },
+        {
+          "name": "bindSingleton",
+          "types": ["T: object"],
+          "takes": ["id: id<T>", "factory: ServiceFactory<T>"],
+          "returns": "self"
+        },
+        {
+          "name": "setSingleton",
+          "types": ["T: object"],
+          "takes": ["id: id<T>", "singleton: T"],
+          "returns": "self"
+        },
+        {
+          "name": "bind",
+          "types": ["T: object"],
+          "takes": ["id: id<T>", "factory: ServiceFactory<T>"],
+          "returns": "self"
+        },
         {
           "name": "bindAlias",
           "takes": ["alias: id", "id: id"],
@@ -28,37 +44,79 @@
           "throws": ["ContainerCyclicAliasException"]
         },
         {
-          "name": "getSingleton<T>",
+          "name": "getSingleton",
+          "types": ["T: object"],
           "takes": ["id: id<T>"],
           "returns": "T",
           "throws": ["ContainerInvalidReferenceException"]
         },
         {
-          "name": "getService<T>",
+          "name": "getService",
+          "types": ["T: object"],
           "takes": ["id: id<T>", "arguments: arguments = empty"],
           "returns": "T",
           "throws": ["ContainerInvalidReferenceException"]
         },
         {
-          "name": "getAliased<T>",
+          "name": "getAliased",
+          "types": ["T: object"],
           "takes": ["id: id<T>", "arguments: arguments = empty"],
           "returns": "T",
-          "throws": ["ContainerInvalidReferenceException", "ContainerCyclicAliasException"]
+          "throws": [
+            "ContainerInvalidReferenceException",
+            "ContainerCyclicAliasException"
+          ]
         },
         {
-          "name": "get<T>",
+          "name": "get",
+          "types": ["T: object"],
           "takes": ["id: id<T>", "arguments: arguments = empty"],
           "returns": "T",
-          "throws": ["ContainerInvalidReferenceException", "ContainerCyclicAliasException"]
+          "throws": [
+            "ContainerInvalidReferenceException",
+            "ContainerCyclicAliasException"
+          ]
         },
-        { "name": "has", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isSingleton", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isSingletonBinding", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isSingletonInstance", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isService", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isAlias", "takes": ["id: id"], "returns": "bool" },
-        { "name": "getAliasedId", "takes": ["alias: id"], "returns": "id | none" },
-        { "name": "getData", "takes": [], "returns": "ContainerDataContract" },
+        {
+          "name": "has",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isSingleton",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isSingletonBinding",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isSingletonInstance",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isService",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isAlias",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "getAliasedId",
+          "takes": ["alias: id"],
+          "returns": "id | none"
+        },
+        {
+          "name": "getData",
+          "takes": [],
+          "returns": "ContainerDataContract"
+        },
         {
           "name": "setFromData",
           "takes": ["data: ContainerDataContract"],
@@ -76,41 +134,94 @@
           "returns": "void",
           "throws": ["ContainerInvalidPublishCallbackException"]
         },
-        { "name": "isDeferred", "takes": ["id: id"], "returns": "bool" },
-        { "name": "isPublished", "takes": ["id: id"], "returns": "bool" },
-        { "name": "publish", "takes": ["id: id"], "returns": "void" }
+        {
+          "name": "isDeferred",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "isPublished",
+          "takes": ["id: id"],
+          "returns": "bool"
+        },
+        {
+          "name": "publish",
+          "takes": ["id: id"],
+          "returns": "void"
+        }
       ]
     },
     {
       "name": "ContainerDataContract",
       "methods": [
-        { "name": "getAliases", "takes": [], "returns": "map<id, id>" },
-        { "name": "getCallbacks", "takes": [], "returns": "map<id, PublishCallback>" },
-        { "name": "getServices", "takes": [], "returns": "map<id, ServiceFactory>" },
-        { "name": "getSingletons", "takes": [], "returns": "map<id, id>" }
+        {
+          "name": "getAliases",
+          "takes": [],
+          "returns": "map<id, id>"
+        },
+        {
+          "name": "getCallbacks",
+          "takes": [],
+          "returns": "map<id, PublishCallback>"
+        },
+        {
+          "name": "getServices",
+          "takes": [],
+          "returns": "map<id, ServiceFactory<object>>"
+        },
+        {
+          "name": "getSingletons",
+          "takes": [],
+          "returns": "map<id, id>"
+        }
       ]
     },
     {
       "name": "ServiceProviderContract",
-      "methods": [{ "name": "publishers", "takes": [], "returns": "map<id, PublishCallback>" }]
+      "methods": [
+        {
+          "name": "publishers",
+          "takes": [],
+          "returns": "map<id, PublishCallback>"
+        }
+      ]
     }
   ],
   "throwables": [
-    { "name": "ContainerThrowable", "is": "contract", "extends": "ValkyrjaThrowable" },
+    {
+      "name": "ContainerThrowable",
+      "is": "contract",
+      "extends": "Throwable/ThrowableContract"
+    },
     {
       "name": "ContainerInvalidArgumentException",
       "is": "abstract",
-      "extends": "ValkyrjaInvalidArgumentException",
+      "extends": "Throwable/ValkyrjaInvalidArgumentException",
       "implements": "ContainerThrowable"
     },
     {
       "name": "ContainerRuntimeException",
       "is": "abstract",
-      "extends": "ValkyrjaRuntimeException",
+      "extends": "Throwable/ValkyrjaRuntimeException",
       "implements": "ContainerThrowable"
     },
-    { "name": "ContainerCyclicAliasException", "is": "concrete", "extends": "ContainerInvalidArgumentException" },
-    { "name": "ContainerInvalidPublishCallbackException", "is": "concrete", "extends": "ContainerRuntimeException" },
-    { "name": "ContainerInvalidReferenceException", "is": "concrete", "extends": "ContainerInvalidArgumentException" }
+    {
+      "name": "ContainerCyclicAliasException",
+      "is": "concrete",
+      "extends": "ContainerInvalidArgumentException",
+      "takes": ["alias: id", "id: id"]
+    },
+    {
+      "name": "ContainerInvalidPublishCallbackException",
+      "is": "concrete",
+      "extends": "ContainerRuntimeException",
+      "takes": ["id: id"]
+    },
+    {
+      "name": "ContainerInvalidReferenceException",
+      "is": "concrete",
+      "extends": "ContainerInvalidArgumentException",
+      "takes": ["id: id"]
+    }
   ]
 }
