@@ -12,8 +12,8 @@ contract ClientContract
     // Put a job back for its next attempt, after a delay in milliseconds. The caller gives the copy with the new number of the attempt.
     public method retry(JobContract job, int delayMs) returns nothing throws QueueClientPushFailedException, QueueClientRedeliveryNotSupportedException, anything
 
-    // Put a job that failed back for its next attempt. The client adds 1 to the number of the attempt, sets the time of the last change, and waits the retry delay of the job that failed.
-    public method requeue(JobContract job) returns nothing throws QueueClientPushFailedException, anything
+    // Put back a job that failed, for its next attempt. The client adds 1 to the number of the attempt, sets the time of the last change, and waits the retry delay of the job that failed.
+    public method requeue(JobContract job) returns nothing throws QueueClientPushFailedException, QueueClientRedeliveryNotSupportedException, anything
 
     // Get the jobs that this unit of work gave to the client, as they went into the queue.
     public method getPushed() returns list of JobContract

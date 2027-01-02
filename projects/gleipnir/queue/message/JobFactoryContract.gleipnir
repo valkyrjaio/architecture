@@ -9,7 +9,7 @@ contract JobFactoryContract
     // Create a job with a new id.
     public method create(string name, optional PayloadContract or map of string or int to anything payload) returns JobContract throws QueueMessageInvalidEnvelopeException, QueueMessageInvalidPayloadParamException
 
-    // Create a job from its fields. A field that is missing, or that has a value it cannot have, gets its default value. Only the name, the attributes and the payload fail instead. An unknown field is ignored.
+    // Create a job from its fields. A field that is missing, or that has a value it cannot have, gets its default value. It fails when the name is missing or empty, or when the attributes or the payload hold something that they cannot hold. An unknown field is ignored.
     public method fromArray(map of string to anything data) returns JobContract throws QueueMessageInvalidEnvelopeException
 
     // Create a job from its JSON.
