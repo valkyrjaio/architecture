@@ -566,14 +566,15 @@ enum SearchRequestStruct: string implements RequestStructContract
     case term = 'term';
     case tags = 'tags[]';
 
-    protected static function getListFields(): array
+    protected function getListFields(): array
     {
         return [self::tags->value];
     }
 }
 ```
 
-In an enum without values, return `self::tags->name`.
+The trait says what the struct reads: `QueryRequestStruct` reads the query, `ParsedBodyRequestStruct` the form, and
+`JsonRequestStruct` the parsed JSON. In an enum without values, return `self::tags->name`.
 
 **`getListFields` and `validateOneValue` in the enum take no `#[Override]`.** Both methods come from the trait, and the
 contract declares neither. PHP stops with a fatal error for the attribute on such a method.
