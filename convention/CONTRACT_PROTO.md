@@ -192,7 +192,7 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 | `optional X name is value`                | the caller can leave the argument out, and it then has this value, such as `optional string or nothing name is nothing` |
 | `many X name`                             | the last argument, which the caller can repeat                                                                          |
 | `values`                                  | the arguments that a caller passes to a factory                                                                         |
-| `<T>`, `T`                                | any type of object, and the same one in the whole signature. `<T is X>` limits it to `X`                                |
+| `<T>`, `T`                                | any type, and the same one in the whole signature. A type or one method can declare it. `<T is X>` limits it to `X`     |
 
 ### How a language spells it
 
@@ -216,6 +216,7 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 - **In Go, a method that can fail returns the `error` beside its result.** A method that returns itself returns only the
   `error`, because the caller holds the object already.
 - Each language uses its own form of an argument that repeats.
+- `or` can join more than two types, such as `string or bytes or nothing`, and the value has one of them.
 - After `list of` and `map of X to`, a type with `or` is the type of each value, so `list of string or bytes` holds texts and bytes.
 - An argument keeps its name from the proto. A language that reserves the name, or that has a type of this name, uses another one.
 - [`METHOD_NAMING.md`](METHOD_NAMING.md) gives the case of a method name in each language.
