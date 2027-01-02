@@ -3,10 +3,11 @@ Gleipnir.Container
 import Gleipnir.Container.ContainerCyclicAliasException
 import Gleipnir.Container.ContainerDataContract
 import Gleipnir.Container.ContainerInvalidReferenceException
+import Gleipnir.Container.ProvidersAwareContract
 import Gleipnir.Container.ServiceFactory
 import Gleipnir.Container.ServiceId
 
-contract ContainerContract
+contract ContainerContract extends ProvidersAwareContract
     // Bind a factory to an id. The container calls it once, and returns the same object each time after that.
     public method bindSingleton(ServiceId<T> id, ServiceFactory<T> factory) returns itself
 

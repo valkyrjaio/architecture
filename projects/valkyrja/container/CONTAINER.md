@@ -63,16 +63,11 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Exception/ContainerInvalidPublishCallbackException`   | raised for a publisher that cannot be called           |
 | `Throwable/Exception/ContainerInvalidReferenceException`         | raised for a service id nothing registered             |
 
-**Two contracts, not one.** `ContainerContract` is what application code
-resolves through. `ProvidersAwareContract` is what the application's boot and the
-build tool use to register providers and ask which have run. A caller that only
-resolves services never sees the second. Neither contract extends the other, and the
-container satisfies both. Code that registers a provider resolves
-`ProvidersAwareContract` from the container, and a publisher does the same. The
-entry that creates a container, or a child container, binds it to itself under
-both contracts, so a publisher that runs in a child registers in the child. The
-parent of a child container satisfies both contracts, because the child asks it
-which publishers have run.
+**Two contracts, one container.** `ContainerContract` holds the services.
+`ProvidersAwareContract` holds the four operations for providers, because to fill a
+container from providers is a separate job. `ContainerContract` extends it, so code that has
+a container can call each operation without a second lookup or a cast. Code that only works
+with providers names `ProvidersAwareContract` alone.
 
 **The provider bookkeeping is shared, not inherited.** Both containers register
 providers the same way, and neither is the other's parent, so the behavior lives
@@ -331,7 +326,7 @@ The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
 - a resolution of an id that nothing registered
-- a publisher that cannot be called
+- a publisher that cannot be called, which `register` reports
 
 The naming rule and the hierarchy are in
 [`THROWABLES.md`](../../../convention/THROWABLES.md).

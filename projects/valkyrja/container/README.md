@@ -268,16 +268,13 @@ it happened rather than as a null further on.
 
 ## Service registration
 
-The entry that creates a container, or a child container, binds it to itself under
-both contracts. So application code resolves the container the same way it resolves
-anything else.
+The entry that creates a container, or a child container, binds it to itself. So
+application code resolves the container the same way it resolves anything else.
 
-| Binding                  | Is                                          |
-| ------------------------ | ------------------------------------------- |
-| `ContainerContract`      | the container                               |
-| `ProvidersAwareContract` | the same container, under its other surface |
+| Binding             | Is            |
+| ------------------- | ------------- |
+| `ContainerContract` | the container |
 
-**Two contracts, one object.** `ContainerContract` is what application code
-resolves through. `ProvidersAwareContract` is what the application's boot and the
-build tool use to register providers and ask which have run. A caller that only
-resolves services never sees the second.
+**Two contracts, one container.** `ProvidersAwareContract` holds the operations for
+providers, and `ContainerContract` extends it. So every operation is available on the
+container.

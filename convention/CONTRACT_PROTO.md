@@ -154,7 +154,7 @@ contract StoreContract<T is UserContract> extends ReaderContract
 
 A property is a value that the caller can only read. A cause is always an optional argument of a throwable, so the proto does not
 list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory,
-which lives in `Gleipnir/Throwable`, and no proto lists it.
+which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 
 ### The words
 
