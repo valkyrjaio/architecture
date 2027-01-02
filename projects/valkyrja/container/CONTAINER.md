@@ -254,7 +254,7 @@ An id is published in a container that has a singleton or a service under it, wh
 other code put it there. An alias does not count, so the publisher of an aliased id still runs. An id that is
 published in the parent is published in the child too. `publish` does nothing for an id that is published
 already, and it fails for any other id that has no publisher, so a wrong id shows where it is used. Code that
-cannot know whether an id has a publisher asks `has` or `isPublished` first. A worker calls it to prepare a service in the parent before the
+cannot know whether an id has a publisher asks `has` or `isPublished` first. A worker calls `publish` to prepare a service in the parent before the
 first request.
 
 **Register providers at boot only.** A parent and every child share the collection, so a provider that one unit
