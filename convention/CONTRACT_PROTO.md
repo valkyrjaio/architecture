@@ -75,7 +75,7 @@ Each language spells the path as it spells a namespace:
 
 ## The proto
 
-**Each type in Gleipnir has one proto: a contract, an enum, a throwable, a function or a type.** The proto is a text file that a
+**Each type in Gleipnir has one proto: a contract, an enum, an exception, a function or a type.** The proto is a text file that a
 person can read without knowing any of our languages. It defines the names, the order, the arguments, the results and the
 throwables. It also holds the one description of each method, and every language copies that description into its own doc
 comment.
@@ -156,7 +156,7 @@ contract StoreContract<T is UserContract> extends ReaderContract
 
 **A proto says `exception` in every language,** also where the language says `Error`. An `abstract exception` is the base of a
 group, and nobody throws it. [`THROWABLES.md`](THROWABLES.md#abstract-enforcement) gives the reason. A name that ends in
-`Throwable` is a `contract`, because a caller catches it and nobody constructs it.
+`Throwable` is a `contract`, because it marks a group of exceptions and nobody constructs it.
 
 A property is a value that the caller can only read. A cause is always an optional argument of a throwable, so the proto does not
 list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory,

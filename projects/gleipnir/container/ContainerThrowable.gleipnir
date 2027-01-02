@@ -2,5 +2,5 @@ Gleipnir.Container
 
 import Gleipnir.Throwable.ThrowableContract
 
-// The contract of every exception of the container. A caller catches it to catch them all.
+// The contract of every exception of the container. A caller tests for it to find them all.
 contract ContainerThrowable extends ThrowableContract
