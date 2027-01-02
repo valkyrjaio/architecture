@@ -60,6 +60,51 @@ namespace Valkyrja\Log\Logger\Abstract;
 abstract class Logger implements LoggerContract {}
 ```
 
+## What architecture defines about a class
+
+**The test: would a person who moves from one language to another notice the difference?**
+When the answer is yes, architecture defines it, and every language has it in the same way.
+
+- **Defined:** the class, its public methods, what each method returns, and how it fails. The
+  shared cases check the results ([`TEST_VECTORS.md`](TEST_VECTORS.md)).
+- **Not defined:** the protected steps inside the class. Each language chooses its own
+  [small steps](EXTENSIBILITY.md#which-steps-become-a-method). Otherwise each small refactor
+  needs a change in architecture and in every language.
+- **Defined after all:** a protected step that a component document names for an application to
+  override, such as the rules of the response cache in
+  [`HTTP.md`](../component/http/HTTP.md). The boot steps of an entry are public, so they are
+  defined too.
+
+### Which class has a contract
+
+**A class that does work has a contract only when an application can replace it.** The
+application binds its own class under the contract in the container, or another contract returns
+the class. The Orm manager returns its query builder factory in that way.
+
+| Class                                                        | Contract | Why                                                                                            |
+| ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------- |
+| A factory that is injected, or that another contract returns | yes      | an application replaces it, such as the response factory or the job factory                    |
+| A factory of static methods                                  | no       | a caller names the class, and [a contract holds no static method](STATIC_METHODS.md#the-rules) |
+| An entry                                                     | no       | nothing injects it, because it creates the container                                           |
+
+[`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) defines the name of an
+entry. The [Application README](../component/application/README.md#extending-an-entry-point)
+shows the boot steps that an application replaces. The list of servers that a language
+supports goes in the `README.md` of that language. A shared document names a server only as an
+example.
+
+This test is for a class that does work. A data object, such as a message, a route or a config,
+has a contract because other contracts take it or return it. A middleware, a provider and a
+validation rule have one because an application writes its own.
+
+**A class that serves the ecosystem of one language goes in the documents of that language**,
+such as the factories for the PSR interfaces of PHP. This section permits such a class, and no
+other language misses it.
+
+Any other class that only one language has is a defect, until the document of its component
+permits it
+([`PORT_PARITY.md`](PORT_PARITY.md#the-defining-document-permits-a-variation-never-the-port)).
+
 ## The order of the methods
 
 The `Order` table of the component document sets the order of the methods of a contract,
