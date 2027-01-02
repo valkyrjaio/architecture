@@ -103,7 +103,8 @@ report = container.getService(ReportContract, { month: 10 })
 an extra lookup for each one it tries. On a path that runs for every unit of
 work, name the kind.
 
-`get` and `getAliased` fail when you pass arguments and the id holds a singleton. A
+`get` and `getAliased` fail when you pass arguments and the id holds a singleton. For an
+alias, the id that it points to decides. A
 singleton is one shared object, so it cannot follow the arguments of one call. An
 empty set of arguments is the same as none.
 
@@ -260,7 +261,7 @@ container.addFromData(data)
 | Failure                   | Raised when                                                                                                     |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and is not published |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id holds a singleton                                               |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton          |
 | a cyclic alias            | an alias chain returns to itself                                                                                |
 | an uncallable publisher   | a publisher reference cannot be called                                                                          |
 

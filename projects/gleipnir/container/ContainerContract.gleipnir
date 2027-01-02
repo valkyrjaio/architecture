@@ -30,7 +30,7 @@ contract ContainerContract extends ProvidersAwareContract
     // Get the object of the id that an alias points to. The factory receives the arguments, and a singleton takes none.
     public method getAliased(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, ContainerInvalidSingletonArgumentsException, anything
 
-    // Get the object of an id, in the way that the id was registered. The factory receives the arguments, and a singleton takes none.
+    // Get the object of an id, in the way that the id was registered. The factory receives the arguments, and a singleton takes none, also through an alias.
     public method get(ServiceId<T> id, optional values arguments) returns T throws ContainerInvalidReferenceException, ContainerCyclicAliasException, ContainerInvalidSingletonArgumentsException, anything
 
     // Check whether anything is registered under an id.
