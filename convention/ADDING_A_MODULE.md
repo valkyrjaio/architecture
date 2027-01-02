@@ -168,9 +168,7 @@ Provide the entry points in the module's `Application/Entry/`, mirroring HTTP's 
   It supplies the three boot steps that belong to the protocol: it constructs the module's own
   application, and it binds that application and the config under the module's contracts. The rest of
   the boot stays in the shared class. The single-shot entry and the worker base both extend it.
-- A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work). Where the default
-  HTTP entry of the port is a worker, the single-shot one has a name of its own
-  ([Entry points](../component/application/APPLICATION.md#entry-points)).
+- A **single-shot** entry, `Entry/App`, for embedding/tests (bootstrap + handle one unit of work).
 - A **worker base**, `Entry/Abstract/WorkerApp`, for persistent runtimes: `bootstrap(config)` once, then
   `dispatch(app, data, inbound, …)` per unit of work, creating an isolated child container each time so
   state never bleeds between units. `dispatch` (`handle` in Http and Queue) binds the adapter's

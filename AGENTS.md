@@ -284,8 +284,7 @@ Entry points are grouped by **protocol**, and the runtime goes in the **class na
 apps. The default entry keeps the bare name `App`, and a runtime entry is `<Runtime>App`:
 
 - **Framework** — `<Protocol>/Application/Entry/App`, and `<Protocol>/Application/Entry/<Runtime>/<Runtime>App` for a
-  runtime that needs its own server, or for the HTTP entry that serves one request where `App` is a worker. What the
-  entries share is in `Entry/Abstract/App` and
+  runtime that needs its own server. What the entries share is in `Entry/Abstract/App` and
   `Entry/Abstract/WorkerApp`. Cli has only `Entry/App`.
 - **Starter app and `template`** — the runtime entry sits beside `App` in the protocol module, with no directory of its
   own: in PHP, `App\Http\App` and `App\Http\OpenSwooleApp`.

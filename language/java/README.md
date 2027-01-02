@@ -554,13 +554,14 @@ public interface RepositoryContract<T> {
 worker, so it extends `entry.abstract_.WorkerApp`. It needs no extra dependency, so it is the default, and not one more
 runtime with a directory of its own.
 
-**A worker entry must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
+**The worker entry of any other runtime must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
 `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry must be a thin
 subclass of the `WorkerApp` of its protocol. The classes are `entry.jetty.JettyApp`,
 `entry.netty.NettyApp` and `entry.tomcat.TomcatApp`. Each one extends the `entry.abstract_.WorkerApp` of its protocol,
 which extends `entry.abstract_.App`.
 
-**The entry for one request must be `io.valkyrja.http.application.entry.cgi.CgiApp`.** A web server starts the process for
+**The entry for one request must be `io.valkyrja.http.application.entry.cgi.CgiApp`.** Java needs it beside `App`, because
+`App` is a worker and every port supports CGI too ([`PORTS.md`](../../convention/PORTS.md)). A web server starts the process for
 each request. `CgiApp` boots, serves that request, and returns. It is not a worker entry, so it extends
 `entry.abstract_.App` and not `WorkerApp`.
 
