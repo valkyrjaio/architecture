@@ -1,0 +1,9 @@
+Gleipnir.Cli.Application
+
+import Gleipnir.Cli.Application.ApplicationContract
+import Gleipnir.Cli.Routing.CliRouteProviderContract
+
+// What one component adds to a Cli application.
+contract ComponentProviderContract extends Gleipnir.Application.ComponentProviderContract
+    // Get the route providers of this component.
+    public method getCliProviders(ApplicationContract application) returns list of CliRouteProviderContract

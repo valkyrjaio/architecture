@@ -1,0 +1,8 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Routing.RouteContract
+import Gleipnir.Container.ContainerContract
+
+// Run a command. The container holds the input.
+function RouteHandler(ContainerContract container, RouteContract route) returns OutputContract throws anything

@@ -1,0 +1,7 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionRuntimeException
+
+// The file took none or only a part of the message.
+exception CliInteractionFileWriteException extends CliInteractionRuntimeException
+    public constructor(string message)

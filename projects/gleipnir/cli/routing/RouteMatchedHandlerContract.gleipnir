@@ -1,0 +1,15 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Routing.RouteContract
+import Gleipnir.Cli.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Container.ServiceId
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract RouteMatchedHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, give back the route.
+    public method routeMatched(InputContract input, RouteContract route) returns RouteContract or OutputContract throws anything

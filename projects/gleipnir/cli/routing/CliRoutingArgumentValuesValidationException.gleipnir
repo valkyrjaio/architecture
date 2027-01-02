@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingRuntimeException
+
+// The input did not give what the argument declares.
+exception CliRoutingArgumentValuesValidationException extends CliRoutingRuntimeException
+    public constructor(string message)

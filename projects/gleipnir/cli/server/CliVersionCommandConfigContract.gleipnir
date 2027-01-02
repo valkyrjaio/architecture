@@ -1,0 +1,12 @@
+Gleipnir.Cli.Server
+
+// The names of the version command.
+contract CliVersionCommandConfigContract
+    // The name of the command.
+    public property string versionCommandName
+
+    // The long name of the option, without the dashes.
+    public property string versionOptionName
+
+    // The short name of the option, without the dash.
+    public property string versionOptionShortName

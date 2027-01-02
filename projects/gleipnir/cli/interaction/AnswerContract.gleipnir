@@ -1,0 +1,46 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.AnswerValidator
+import Gleipnir.Cli.Interaction.CliInteractionNoValidationCallableException
+import Gleipnir.Cli.Interaction.MessageContract
+
+// What a person answered.
+contract AnswerContract extends MessageContract
+    // Get the answer that counts when the person gives none.
+    public method getDefaultResponse() returns string
+
+    // Get a copy with another default answer.
+    public method withDefaultResponse(string defaultResponse) returns a copy
+
+    // Get the answers that are valid.
+    public method getAllowedResponses() returns list of string
+
+    // Get a copy with other valid answers, which replace every one.
+    public method withAllowedResponses(many string allowedResponses) returns a copy
+
+    // Get what the person answered, or the default answer.
+    public method getUserResponse() returns string
+
+    // Get a copy with another answer of the person.
+    public method withUserResponse(string userResponse) returns a copy
+
+    // Check whether the answer has a validator.
+    public method hasValidationCallable() returns bool
+
+    // Get the validator.
+    public method getValidationCallable() returns AnswerValidator throws CliInteractionNoValidationCallableException
+
+    // Get a copy with another validator.
+    public method withValidationCallable(AnswerValidator validationCallable) returns a copy
+
+    // Get a copy without a validator.
+    public method withoutValidationCallable() returns a copy
+
+    // Check whether the person answered.
+    public method hasBeenAnswered() returns bool
+
+    // Get a copy that counts as answered, or not.
+    public method withHasBeenAnswered(bool hasBeenAnswered) returns a copy
+
+    // Check whether the answer is one of the valid answers, or the validator accepts it.
+    public method isValidResponse() returns bool

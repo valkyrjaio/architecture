@@ -1,0 +1,9 @@
+Gleipnir.Cli.Server
+
+// The names of the option that turns questions off.
+contract CliNoInteractionConfigContract
+    // The long name of the option, without the dashes.
+    public property string noInteractionOptionName
+
+    // The short name of the option, without the dash.
+    public property string noInteractionOptionShortName

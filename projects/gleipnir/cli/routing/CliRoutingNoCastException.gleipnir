@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingRuntimeException
+
+// The parameter has no cast.
+exception CliRoutingNoCastException extends CliRoutingRuntimeException
+    public constructor(string message)

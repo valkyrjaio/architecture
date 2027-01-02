@@ -1,0 +1,20 @@
+Gleipnir.Cli.Interaction
+
+// How a command ended. An application can also return a number of its own.
+enum ExitCode is int
+    case SUCCESS = 0
+    case ERROR = 1
+    case USAGE_ERROR = 64
+    case DATA_ERROR = 65
+    case NO_INPUT = 66
+    case NO_USER = 67
+    case UNAVAILABLE = 69
+    case SOFTWARE_ERROR = 70
+    case OS_ERROR = 71
+    case OS_FILE_ERROR = 72
+    case CANT_CREATE = 73
+    case IO_ERROR = 74
+    case TEMP_FAIL = 75
+    case PROTOCOL_ERROR = 76
+    case NO_PERMISSION = 77
+    case CONFIG_ERROR = 78

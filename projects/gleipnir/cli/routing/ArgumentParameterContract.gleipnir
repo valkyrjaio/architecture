@@ -1,0 +1,28 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.ArgumentContract
+import Gleipnir.Cli.Routing.ArgumentMode
+import Gleipnir.Cli.Routing.ArgumentValueMode
+import Gleipnir.Cli.Routing.ParameterContract
+
+contract ArgumentParameterContract extends ParameterContract
+    // Get whether the input must have the argument.
+    public method getMode() returns ArgumentMode
+
+    // Get a copy with another mode.
+    public method withMode(ArgumentMode mode) returns a copy
+
+    // Get how many values the argument takes.
+    public method getValueMode() returns ArgumentValueMode
+
+    // Get a copy that takes another number of values.
+    public method withValueMode(ArgumentValueMode valueMode) returns a copy
+
+    // Get what the input gave, in order.
+    public method getArguments() returns list of ArgumentContract
+
+    // Get a copy with other arguments of the input, which replace every one.
+    public method withArguments(many ArgumentContract arguments) returns a copy
+
+    // Get a copy with more arguments of the input, at the end.
+    public method withAddedArguments(many ArgumentContract arguments) returns a copy

@@ -1,0 +1,6 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.MessageContract
+
+// Build the help text of a command.
+function HelpText() returns MessageContract

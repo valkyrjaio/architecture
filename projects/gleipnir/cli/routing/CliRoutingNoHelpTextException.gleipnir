@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingRuntimeException
+
+// The route has no help text.
+exception CliRoutingNoHelpTextException extends CliRoutingRuntimeException
+    public constructor(string message)

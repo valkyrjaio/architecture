@@ -1,0 +1,11 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.OutputContract
+
+// An output that writes to a file.
+contract FileOutputContract extends OutputContract
+    // Get the path of the file.
+    public method getFilepath() returns string
+
+    // Get a copy that writes to another file.
+    public method withFilepath(string filepath) returns a copy

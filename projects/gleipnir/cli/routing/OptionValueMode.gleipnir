@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+// How many values the option takes: none, one, or a list.
+enum OptionValueMode
+    case NONE
+    case DEFAULT
+    case ARRAY

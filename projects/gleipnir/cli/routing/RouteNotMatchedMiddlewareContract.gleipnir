@@ -1,0 +1,9 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Routing.RouteNotMatchedHandlerContract
+
+contract RouteNotMatchedMiddlewareContract
+    // Act on an input that no route matches. The output says so. Call the handler to go on.
+    public method routeNotMatched(InputContract input, OutputContract output, RouteNotMatchedHandlerContract handler) returns OutputContract throws anything

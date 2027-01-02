@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingInvalidArgumentException
+
+// The route does not declare the option.
+exception CliRoutingInvalidOptionNameException extends CliRoutingInvalidArgumentException
+    public constructor(string message)

@@ -1,0 +1,12 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionUnwritableStreamException
+import Gleipnir.Cli.Interaction.OutputContract
+
+// An output that writes to a stream.
+contract StreamOutputContract extends OutputContract
+    // Get the stream. Its type is the one that the language has for a stream to write to.
+    public method getStream() returns anything
+
+    // Get a copy that writes to another stream.
+    public method withStream(anything stream) returns a copy throws CliInteractionUnwritableStreamException

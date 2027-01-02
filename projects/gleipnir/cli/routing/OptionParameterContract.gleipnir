@@ -1,0 +1,65 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.OptionContract
+import Gleipnir.Cli.Routing.CliRoutingInvalidOptionWithValueException
+import Gleipnir.Cli.Routing.OptionMode
+import Gleipnir.Cli.Routing.OptionValueMode
+import Gleipnir.Cli.Routing.ParameterContract
+
+contract OptionParameterContract extends ParameterContract
+    // Get the short names, without the dash.
+    public method getShortNames() returns list of string
+
+    // Get a copy with other short names, which replace every one.
+    public method withShortNames(many string shortNames) returns a copy
+
+    // Get a copy with more short names.
+    public method withAddedShortNames(many string shortNames) returns a copy
+
+    // Get whether the input must have the option.
+    public method getMode() returns OptionMode
+
+    // Get a copy with another mode.
+    public method withMode(OptionMode mode) returns a copy
+
+    // Get how many values the option takes.
+    public method getValueMode() returns OptionValueMode
+
+    // Get a copy that takes another number of values.
+    public method withValueMode(OptionValueMode valueMode) returns a copy
+
+    // Check whether the value has a name for the help.
+    public method hasValueDisplayName() returns bool
+
+    // Get the name of the value, which the help prints. It is empty when there is none.
+    public method getValueDisplayName() returns string
+
+    // Get a copy with another name of the value.
+    public method withValueDisplayName(string valueName) returns a copy
+
+    // Get the values that are valid. The list is empty when every value is valid.
+    public method getValidValues() returns list of string
+
+    // Get a copy with other valid values, which replace every one.
+    public method withValidValues(many string validValues) returns a copy
+
+    // Get a copy with more valid values.
+    public method withAddedValidValues(many string validValues) returns a copy
+
+    // Check whether the option has a default value.
+    public method hasDefaultValue() returns bool
+
+    // Get the default value. It is empty when there is none.
+    public method getDefaultValue() returns string
+
+    // Get a copy with another default value.
+    public method withDefaultValue(string defaultValue) returns a copy
+
+    // Get what the input gave, in order.
+    public method getOptions() returns list of OptionContract
+
+    // Get a copy with other options of the input, which replace every one.
+    public method withOptions(many OptionContract options) returns a copy throws CliRoutingInvalidOptionWithValueException
+
+    // Get a copy with more options of the input, at the end.
+    public method withAddedOptions(many OptionContract options) returns a copy throws CliRoutingInvalidOptionWithValueException

@@ -1,0 +1,18 @@
+Gleipnir.Cli.Server
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+
+// The pipeline of one input. One handler serves one input.
+contract InputHandlerContract
+    // Get the output of an input. This runs each stage before the process ends.
+    public method handle(InputContract input) returns OutputContract throws anything
+
+    // Write each message that was not written, and get the output that records it.
+    public method write(InputContract input, OutputContract output) returns OutputContract throws anything
+
+    // Run the middleware of the last stage. Give it the output that `write` returned.
+    public method exit(InputContract input, OutputContract output) returns nothing throws anything
+
+    // Handle the input, write the output, finish, and end the process with the exit code. A failure of a later step is written too.
+    public method run(InputContract input) returns nothing throws anything

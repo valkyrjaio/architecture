@@ -1,0 +1,12 @@
+Gleipnir.Cli.Interaction
+
+// How much a run writes, and whether it asks. The options of the command line change it before the command runs.
+contract CliInteractionConfigContract
+    // Whether a command that succeeds writes nothing.
+    public writable property bool isQuiet
+
+    // Whether a question reads an answer.
+    public writable property bool isInteractive
+
+    // Whether nothing is written.
+    public writable property bool isSilent

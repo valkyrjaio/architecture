@@ -1,0 +1,54 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.ArgumentContract
+import Gleipnir.Cli.Interaction.OptionContract
+
+// What a person typed.
+contract InputContract
+    // Get the name of the program.
+    public method getCaller() returns string
+
+    // Get a copy with another name of the program.
+    public method withCaller(string caller) returns a copy
+
+    // Get the name of the command.
+    public method getCommandName() returns string
+
+    // Get a copy with another name of the command.
+    public method withCommandName(string commandName) returns a copy
+
+    // Get the arguments, in order.
+    public method getArguments() returns list of ArgumentContract
+
+    // Get a copy with other arguments, which replace every argument.
+    public method withArguments(many ArgumentContract arguments) returns a copy
+
+    // Get a copy with one more argument at the end.
+    public method withAddedArgument(ArgumentContract argument) returns a copy
+
+    // Get a copy without each argument of this value.
+    public method withoutArgument(string value) returns a copy
+
+    // Get a copy without arguments.
+    public method withoutArguments() returns a copy
+
+    // Get the options, in order.
+    public method getOptions() returns list of OptionContract
+
+    // Get each option of this name, in order, because a person can repeat an option. The list is empty when there is none.
+    public method getOption(string name) returns list of OptionContract
+
+    // Check whether the input has an option of this name.
+    public method hasOption(string name) returns bool
+
+    // Get a copy with other options, which replace every option.
+    public method withOptions(many OptionContract options) returns a copy
+
+    // Get a copy with one more option at the end.
+    public method withAddedOption(OptionContract option) returns a copy
+
+    // Get a copy without each option of this name.
+    public method withoutOption(string name) returns a copy
+
+    // Get a copy without options.
+    public method withoutOptions() returns a copy

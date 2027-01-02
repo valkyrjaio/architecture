@@ -1,0 +1,27 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionUnwritableStreamException
+import Gleipnir.Cli.Interaction.EmptyOutputContract
+import Gleipnir.Cli.Interaction.ExitCode
+import Gleipnir.Cli.Interaction.FileOutputContract
+import Gleipnir.Cli.Interaction.MessageContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Interaction.PlainOutputContract
+import Gleipnir.Cli.Interaction.StreamOutputContract
+
+// Each method builds an output with the settings of `CliInteractionConfigContract`.
+contract OutputFactoryContract
+    // Create an output that writes to the terminal.
+    public method createOutput(optional ExitCode or int exitCode is ExitCode.SUCCESS, many MessageContract messages) returns OutputContract
+
+    // Create an output that writes nothing.
+    public method createEmptyOutput(optional ExitCode or int exitCode is ExitCode.SUCCESS, many MessageContract messages) returns EmptyOutputContract
+
+    // Create an output that writes without styles.
+    public method createPlainOutput(optional ExitCode or int exitCode is ExitCode.SUCCESS, many MessageContract messages) returns PlainOutputContract
+
+    // Create an output that writes to a file.
+    public method createFileOutput(string filepath, optional ExitCode or int exitCode is ExitCode.SUCCESS, many MessageContract messages) returns FileOutputContract
+
+    // Create an output that writes to a stream.
+    public method createStreamOutput(anything stream, optional ExitCode or int exitCode is ExitCode.SUCCESS, many MessageContract messages) returns StreamOutputContract throws CliInteractionUnwritableStreamException

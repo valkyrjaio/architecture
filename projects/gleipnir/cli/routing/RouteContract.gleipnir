@@ -1,0 +1,131 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.MessageContract
+import Gleipnir.Cli.Middleware.ProcessExitingMiddlewareContract
+import Gleipnir.Cli.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Cli.Routing.ArgumentParameterContract
+import Gleipnir.Cli.Routing.CliRoutingInvalidArgumentNameException
+import Gleipnir.Cli.Routing.CliRoutingInvalidOptionNameException
+import Gleipnir.Cli.Routing.CliRoutingNoHelpTextException
+import Gleipnir.Cli.Routing.HelpText
+import Gleipnir.Cli.Routing.OptionParameterContract
+import Gleipnir.Cli.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Cli.Routing.RouteHandler
+import Gleipnir.Cli.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Container.ServiceId
+
+// One command.
+contract RouteContract
+    // Get the name, which a person types to run the command.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get the description, which the help and the list print.
+    public method getDescription() returns string
+
+    // Get a copy with another description.
+    public method withDescription(string description) returns a copy
+
+    // Check whether the route has a help text.
+    public method hasHelpText() returns bool
+
+    // Get the function that builds the help text.
+    public method getHelpText() returns HelpText throws CliRoutingNoHelpTextException
+
+    // Build the help text.
+    public method getHelpTextMessage() returns MessageContract throws CliRoutingNoHelpTextException
+
+    // Get a copy with another help text.
+    public method withHelpText(HelpText helpText) returns a copy
+
+    // Check whether the route declares arguments.
+    public method hasArguments() returns bool
+
+    // Get the arguments that the route declares, in order.
+    public method getArguments() returns list of ArgumentParameterContract
+
+    // Check whether the route declares this argument.
+    public method hasArgument(string name) returns bool
+
+    // Get a declared argument by its name.
+    public method getArgument(string name) returns ArgumentParameterContract throws CliRoutingInvalidArgumentNameException
+
+    // Check whether the route declares this argument and the input has it.
+    public method hasProvidedArgument(string name) returns bool
+
+    // Get the first value that the input has for an argument. It is the default of the caller when the value is missing or empty, and when the route does not declare the argument.
+    public method getArgumentValue(string name, optional string default is "") returns string
+
+    // Get a copy with other arguments, which replace every one.
+    public method withArguments(many ArgumentParameterContract arguments) returns a copy
+
+    // Get a copy with more arguments at the end.
+    public method withAddedArguments(many ArgumentParameterContract arguments) returns a copy
+
+    // Check whether the route declares options.
+    public method hasOptions() returns bool
+
+    // Get the options that the route declares, in order.
+    public method getOptions() returns list of OptionParameterContract
+
+    // Check whether the route declares this option.
+    public method hasOption(string name) returns bool
+
+    // Get a declared option by its name.
+    public method getOption(string name) returns OptionParameterContract throws CliRoutingInvalidOptionNameException
+
+    // Check whether the route declares this option and the input has it.
+    public method hasProvidedOption(string name) returns bool
+
+    // Get the first value that the input has for an option. When the value is missing or empty, it is the default of the caller, or else the default value of the option, or else empty.
+    public method getOptionValue(string name, optional string or nothing default is nothing) returns string
+
+    // Get a copy with other options, which replace every one.
+    public method withOptions(many OptionParameterContract options) returns a copy
+
+    // Get a copy with more options at the end.
+    public method withAddedOptions(many OptionParameterContract options) returns a copy
+
+    // Get the middleware that runs after the match, in order.
+    public method getRouteMatchedMiddleware() returns list of ServiceId<RouteMatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the match, which replaces every one.
+    public method withRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the match, at the end.
+    public method withAddedRouteMatchedMiddleware(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after the handler of the route, in order.
+    public method getRouteDispatchedMiddleware() returns list of ServiceId<RouteDispatchedMiddlewareContract>
+
+    // Get a copy with other middleware that runs after the handler of the route, which replaces every one.
+    public method withRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after the handler of the route, at the end.
+    public method withAddedRouteDispatchedMiddleware(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs after a throwable, in order.
+    public method getThrowableCaughtMiddleware() returns list of ServiceId<ThrowableCaughtMiddlewareContract>
+
+    // Get a copy with other middleware that runs after a throwable, which replaces every one.
+    public method withThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs after a throwable, at the end.
+    public method withAddedThrowableCaughtMiddleware(many ServiceId<ThrowableCaughtMiddlewareContract> middleware) returns a copy
+
+    // Get the middleware that runs before the process ends, in order.
+    public method getProcessExitingMiddleware() returns list of ServiceId<ProcessExitingMiddlewareContract>
+
+    // Get a copy with other middleware that runs before the process ends, which replaces every one.
+    public method withProcessExitingMiddleware(many ServiceId<ProcessExitingMiddlewareContract> middleware) returns a copy
+
+    // Get a copy with more middleware that runs before the process ends, at the end.
+    public method withAddedProcessExitingMiddleware(many ServiceId<ProcessExitingMiddlewareContract> middleware) returns a copy
+
+    // Get the handler.
+    public method getHandler() returns RouteHandler
+
+    // Get a copy with another handler.
+    public method withHandler(RouteHandler handler) returns a copy

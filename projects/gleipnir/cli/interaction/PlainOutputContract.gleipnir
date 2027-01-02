@@ -1,0 +1,6 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.OutputContract
+
+// An output that writes each message without its style.
+contract PlainOutputContract extends OutputContract

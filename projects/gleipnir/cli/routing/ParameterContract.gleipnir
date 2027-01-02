@@ -1,0 +1,50 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingArgumentValuesValidationException
+import Gleipnir.Cli.Routing.CliRoutingNoCastException
+import Gleipnir.Cli.Routing.CliRoutingOptionValuesValidationException
+import Gleipnir.Type.CastContract
+
+// What a command declares about one argument or one option, and what the input gave for it.
+contract ParameterContract
+    // Get the name.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get the description, which the help prints.
+    public method getDescription() returns string
+
+    // Get a copy with another description.
+    public method withDescription(string description) returns a copy
+
+    // Check whether the parameter has a cast.
+    public method hasCast() returns bool
+
+    // Get the cast, which builds a typed value from a text.
+    public method getCast() returns CastContract throws CliRoutingNoCastException
+
+    // Get a copy with another cast.
+    public method withCast(CastContract cast) returns a copy
+
+    // Get a copy without a cast.
+    public method withoutCast() returns a copy
+
+    // Get the values of the input, in order and without a cast.
+    public method getValues() returns list of string
+
+    // Check whether the input has the parameter, with or without a value.
+    public method isProvided() returns bool
+
+    // Check whether the first value of the input is not empty.
+    public method hasFirstValue() returns bool
+
+    // Get the first value of the input. It is empty when there is none.
+    public method getFirstValue() returns string
+
+    // Check whether the input gave what the parameter declares.
+    public method areValuesValid() returns bool
+
+    // Report an input that did not give what the parameter declares.
+    public method validateValues() returns itself throws CliRoutingArgumentValuesValidationException, CliRoutingOptionValuesValidationException

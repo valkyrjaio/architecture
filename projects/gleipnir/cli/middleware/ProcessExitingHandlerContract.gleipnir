@@ -1,0 +1,14 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Middleware.ProcessExitingMiddlewareContract
+import Gleipnir.Container.ServiceId
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract ProcessExitingHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<ProcessExitingMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, do nothing.
+    public method processExiting(InputContract input, OutputContract output) returns nothing throws anything
