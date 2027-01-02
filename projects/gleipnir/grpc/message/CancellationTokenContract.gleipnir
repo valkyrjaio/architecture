@@ -16,4 +16,4 @@ contract CancellationTokenContract
     public method throwIfCancelled() returns nothing throws GrpcCancelledException
 
     // Add a function that runs when the call is cancelled. It runs at once when the call is cancelled already.
-    public method onCancelled(CancellationListener listener) returns nothing
+    public method onCancelled(CancellationListener listener) returns nothing throws anything
