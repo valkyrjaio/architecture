@@ -422,8 +422,9 @@ the controllers, the routing data and the providers. Only the server that drives
 them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
-**Where the default entry of a port is a persistent worker, the port can have an
-entry for one request too.** In the framework, that entry also gets a directory with a
+**Where the default entry of a port is a persistent worker, the port has an entry
+for one request too**, because every port supports both modes
+([`PORTS.md`](../../convention/PORTS.md)). In the framework, that entry also gets a directory with a
 `<Runtime>App` inside it. It extends the protocol's `Entry/Abstract/App`, and not the
 worker base. The README of the language names the entry.
 
