@@ -792,7 +792,7 @@ A cookie is a header, and the response sets it for you.
 
 ```text
 cookie   = new Cookie(name: "theme", value: "dark", expire: 1735689600)
-response = response.withCookie(cookie)
+response = response.withAddedCookie(cookie)
 ```
 
 Pass the same cookie to `withoutCookie` to expire a cookie the client holds. The
