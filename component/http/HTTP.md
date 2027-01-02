@@ -497,8 +497,8 @@ target. So `getHeaderLine("Host")` and `getUri()` name the same host for such a 
   scheme from the same source as for any other request.
 - **A target with no path has the path `/`**, also when a query follows the host. An empty
   path of an `http` uri is equal to `/` (RFC 9110, section 4.2.3). That section excepts
-  `OPTIONS`, but Valkyrja gives the path `/` there too. So `http://example.com?next=/admin` has the host `example.com`, the path `/` and the query
-  `next=/admin`.
+  `OPTIONS`, but Valkyrja gives the path `/` there too. So `http://example.com?next=/admin`
+  has the host `example.com`, the path `/` and the query `next=/admin`.
 
 Each factory method that reads a request from a server applies this rule. A
 `RequestReceived` middleware runs later, so it can still replace the host, such as with the
