@@ -31,5 +31,5 @@ contract ProviderCollectionContract
     // Check whether the publisher of an id ran.
     public method isPublished(ServiceId id) returns bool
 
-    // Run the publisher of an id, and give it this container. An id that is published already stays as it is, and so does one that has a singleton or a service in the container.
+    // Run the publisher of an id, and give it this container. An id that is published already stays as it is, and so does one that has a singleton or a service in the container or in its parent.
     public method publish(ContainerContract container, ServiceId id) returns nothing throws ContainerInvalidReferenceException, anything

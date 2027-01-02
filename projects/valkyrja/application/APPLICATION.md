@@ -485,7 +485,8 @@ the queue entries that run in a persistent process. Each one implements
 its protocol's application contract, answers `getContainer` with the child
 container, and forwards every other operation to its parent. The worker binds
 the child on the child container under the shared contract and under the
-protocol's contract, so neither resolves to the parent. Its parent is an
+protocol's contract, so neither resolves to the parent. It binds the child
+container and its provider collection there too. Its parent is an
 application of the same protocol, so the forwarded reader is always there.
 
 The shared forwarding lives in `Kernel/Abstract/ChildApplication`, and each

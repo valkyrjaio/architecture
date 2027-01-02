@@ -160,16 +160,16 @@ child container, and it forwards every other operation to the parent,
 steps once, and sets the default timezone
 ([Booting](../../application/README.md#booting)).
 
-| Operation                 | Does                                                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `handle`                  | runs one job on a child, and binds a result settler that calls `settle`                                       |
-| `handleJob`               | resolves the job handler and runs it                                                                          |
-| `settle`                  | sends the outcome back to the processor                                                                       |
-| `bootstrapParentServices` | resolves the services the parent holds                                                                        |
-| `getChildApplication`     | constructs the child application for a job                                                                    |
-| `getChildContainer`       | constructs the child container for a job                                                                      |
-| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
+| Operation                 | Does                                                                                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `bootstrap`               | runs `start` once, and returns the application                                                                                            |
+| `handle`                  | runs one job on a child, and binds a result settler that calls `settle`                                                                   |
+| `handleJob`               | resolves the job handler and runs it                                                                                                      |
+| `settle`                  | sends the outcome back to the processor                                                                                                   |
+| `bootstrapParentServices` | resolves the services the parent holds                                                                                                    |
+| `getChildApplication`     | constructs the child application for a job                                                                                                |
+| `getChildContainer`       | constructs the child container for a job                                                                                                  |
+| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container and its provider collection on the child |
 
 The job handler calls the settler between `SettlingResult` and `ResultSettled`, so
 an entry supplies `settle` and never calls it.

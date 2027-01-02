@@ -190,11 +190,10 @@ until something resolves one of those ids.
 | `isPublished` | answers whether the publisher of an id ran                      |
 | `publish`     | runs an id's publisher for the container, unless it ran already |
 
-A publisher registers a singleton or a service under its own id, and it runs once for each
-container. A service that you register directly is never replaced by a publisher: `publish` does
-nothing when the container has a singleton or a service under the id. An alias does not count.
+A publisher registers a singleton or a service under its own id, and it runs at most once for each container. A service that you register directly is never replaced by a publisher: `publish` does
+nothing when the container, or its parent, has a singleton or a service under the id. An alias does not count.
 
-`publish` fails for an id that has no publisher, when the container has nothing under it either. Ask `has` first
+`publish` fails for an id that has no publisher, when the container has no singleton and no service under it. Ask `has` first
 when a provider registers the id only in some cases.
 
 ```text
@@ -225,7 +224,8 @@ holds, and anything registered on the child goes away when the unit of work does
 
 It is constructed with the parent and a child of the provider collection, rather than
 asked for from the parent. The child collection starts as a clone: it has every publisher, and the
-record of which ones ran. What it runs or registers stays in the child:
+record of which ones ran. What it runs or registers stays in the child.
+A child never changes its parent, so build each service that every unit of work shares before the first one starts:
 
 ```text
 child = new ChildContainer(container, new ChildProviderCollection(providers))
@@ -271,12 +271,12 @@ providers.setFromData(data)
 
 ## Failures
 
-| Failure                   | Raised when                                                                                               |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and no service |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton    |
-| a cyclic alias            | an alias chain returns to itself                                                                          |
-| an uncallable publisher   | a publisher reference cannot be called                                                                    |
+| Failure                   | Raised when                                                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher, no singleton and no service |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton                  |
+| a cyclic alias            | an alias chain returns to itself                                                                                        |
+| an uncallable publisher   | a publisher reference cannot be called                                                                                  |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.

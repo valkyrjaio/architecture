@@ -163,14 +163,14 @@ child container, and it forwards every other operation to the parent,
 steps once, and sets the default timezone
 ([Booting](../../application/README.md#booting)).
 
-| Operation                 | Does                                                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bootstrap`               | runs `start` once, and returns the application                                                                |
-| `dispatch`                | serves one call on a child, buffered or streaming, through the call's outbound stream                         |
-| `bootstrapParentServices` | resolves the services the parent holds                                                                        |
-| `getChildApplication`     | constructs the child application for a call                                                                   |
-| `getChildContainer`       | constructs the child container for a call                                                                     |
-| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container on the child |
+| Operation                 | Does                                                                                                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `bootstrap`               | runs `start` once, and returns the application                                                                                            |
+| `dispatch`                | serves one call on a child, buffered or streaming, through the call's outbound stream                                                     |
+| `bootstrapParentServices` | resolves the services the parent holds                                                                                                    |
+| `getChildApplication`     | constructs the child application for a call                                                                                               |
+| `getChildContainer`       | constructs the child container for a call                                                                                                 |
+| `bootstrapChildContainer` | registers the child application, under the shared and the protocol's contract, and the container and its provider collection on the child |
 
 A runtime entry point extends it, boots once, and calls `dispatch` per call:
 

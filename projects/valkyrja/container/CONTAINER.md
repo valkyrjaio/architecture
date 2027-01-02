@@ -45,26 +45,26 @@ marker that declares a provider method. The binding-key rule is in
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                             | Is                                                    |
-| ----------------------------------------------------------------- | ----------------------------------------------------- |
-| `Manager/Contract/ContainerContract`                              | the component contract a caller resolves through      |
-| `Collection/Contract/ProviderCollectionContract`                  | the publishers of every provider                      |
-| `Manager/Container`                                               | the container                                         |
-| `Manager/ChildContainer`                                          | a container scoped to one unit of work                |
-| `Collection/ProviderCollection`                                   | the collection that the container and its child share |
-| `Collection/ChildProviderCollection`                              | the collection of a child container                   |
-| `Data/Contract/ContainerDataContract`                             | the contract of the generated publishers              |
-| `Data/ContainerData`                                              | the generated publishers a cached run loads           |
-| `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements        |
-| `Provider/ContainerComponentProvider`                             | the component aggregator                              |
-| `Provider/ContainerServiceProvider`                               | the component's own bindings                          |
-| `Throwable/Contract/ContainerThrowable`                           | the component's throwable contract                    |
-| `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                             |
-| `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                             |
-| `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself      |
-| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called          |
-| `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered            |
-| `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take     |
+| Class                                                             | Is                                                |
+| ----------------------------------------------------------------- | ------------------------------------------------- |
+| `Manager/Contract/ContainerContract`                              | the component contract a caller resolves through  |
+| `Collection/Contract/ProviderCollectionContract`                  | the publishers of every provider                  |
+| `Manager/Container`                                               | the container                                     |
+| `Manager/ChildContainer`                                          | a container scoped to one unit of work            |
+| `Collection/ProviderCollection`                                   | the collection of a container                     |
+| `Collection/ChildProviderCollection`                              | the collection of a child container               |
+| `Data/Contract/ContainerDataContract`                             | the contract of the generated publishers          |
+| `Data/ContainerData`                                              | the generated publishers a cached run loads       |
+| `Provider/Contract/ServiceProviderContract`                       | the contract every service provider implements    |
+| `Provider/ContainerComponentProvider`                             | the component aggregator                          |
+| `Provider/ContainerServiceProvider`                               | the component's own bindings                      |
+| `Throwable/Contract/ContainerThrowable`                           | the component's throwable contract                |
+| `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                         |
+| `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                         |
+| `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself  |
+| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called      |
+| `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered        |
+| `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take |
 
 **The container and the providers are two objects.** `ContainerContract` holds the services, and
 `ProviderCollectionContract` holds the publishers of the providers, as a router and its route
@@ -170,8 +170,8 @@ operation. A provider whose services nobody resolves never runs.
 So the cost of a provider an application does not use is the storage of its map,
 and nothing else.
 
-**A publisher registers a singleton or a service under its own id.** It runs once for each container, so the
-id of a publisher that registers neither never resolves.
+**A publisher registers a singleton or a service under its own id.** It runs at most once for each container, so `getSingleton` and `getService` fail for an id whose publisher
+registers neither.
 
 ### Export and import
 
@@ -240,19 +240,19 @@ resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:
 
-| Operation     | Answers                                    |
-| ------------- | ------------------------------------------ |
-| `getData`     | export the publishers                      |
-| `setFromData` | replace every publisher                    |
-| `register`    | record the publishers of a provider        |
-| `has`         | has an id a publisher                      |
-| `getCallback` | report the publisher of an id, or nothing  |
-| `isDeferred`  | has an id a publisher that did not run     |
-| `isPublished` | did the publisher of an id run             |
-| `publish`     | run the publisher of an id for a container |
+| Operation     | Answers                                            |
+| ------------- | -------------------------------------------------- |
+| `getData`     | export the publishers                              |
+| `setFromData` | replace every publisher, and forget which ones ran |
+| `register`    | record the publishers of a provider                |
+| `has`         | has an id a publisher                              |
+| `getCallback` | report the publisher of an id, or nothing          |
+| `isDeferred`  | has an id a publisher that did not run             |
+| `isPublished` | did the publisher of an id run                     |
+| `publish`     | run the publisher of an id for a container         |
 
 An id is published when its publisher ran without a failure. A container looks first at the singletons and the
-services that it has, and then asks its collection. So a service that code registers directly is never replaced by
+services that it has, and then asks its collection. A child also counts the singletons and the services of its parent. So a service that code registers directly is never replaced by
 a publisher, and its id does not count as published. An alias does not count as a service, so the publisher of an
 aliased id still runs.
 
@@ -260,8 +260,7 @@ aliased id still runs.
 other id that has no publisher, so a wrong id shows where it is used. Code that cannot know whether an id has a
 publisher asks `has` first. A worker calls `publish` to prepare a service in the parent before the first request.
 
-**A child collection is a clone.** It starts with every publisher of the parent, and with the record of which ones ran. So an id that
-is published in the parent is published in the child too. A publisher that runs for the child, and a provider that the child
+**A child collection is a clone.** It starts with every publisher of the parent, and with the record of which ones ran. So an id that the boot published in the parent is published in the child too. A publisher that runs for the child, and a provider that the child
 registers, change nothing in the parent.
 
 **A binding made outside a provider is invisible to the build tool.** The tool
@@ -277,36 +276,25 @@ A persistent runtime keeps one process alive across many units of work, so state
 accumulates. A **child container** gives each unit of work its own scope over one
 shared parent.
 
-The invariant: a child reads everything the parent holds, and the parent never
-sees anything the child registers. So one unit of work cannot leak a service into
-the next.
+**The boot fills the parent, and then the parent is frozen.** The boot publishes each service that every unit
+of work shares, and after that no resolution in a child changes the parent. So one unit of work cannot leak a
+service into the next, and units of work that run at the same time read the parent without a lock.
 
-Resolution order is the child first, then the parent, except for an alias that
-only the parent declares (see below). A singleton the child resolves caches in
-the child, not the parent, even when the parent holds the binding. That is what
-keeps the parent clean, and it means the same unbuilt binding is built again for
-each unit of work.
+A child resolves every id itself, in this order:
 
-An alias resolves in the container that declares it. A child lookup of an alias
-that only the parent declares goes to the parent. The parent answers it as it
-answers any caller, so a shared service resolves one time. On this path the
-parent can run a publisher and cache a singleton in its own maps. Nothing that
-the child registers reaches the parent.
+1. An object that the child has built.
+2. An object that the parent has built. Every child shares it.
+3. A factory or a publisher, of the child or of the parent. It receives the child, and the child keeps the singleton
+   that it builds.
 
-The target of that alias is the first id in the alias chain that the parent can
-answer, or the last id when the parent can answer none. The parent can answer an
-id when it holds a singleton binding, an instance, a service, or when the
-collection of the parent has a publisher for it that did not run. The child
-resolves that target itself only in these cases:
+An alias follows the same rule. The child reads the aliases of the parent, and resolves the target itself. So an
+alias and its target always give the same object in one unit of work.
 
-- The parent has a singleton binding for the target and has not built it.
-- The target is deferred in the collection of the parent and in the collection of
-  the child, and the parent holds no singleton and no service under it.
+A service that the boot did not build is therefore built once for each unit of work. To share one object, resolve it in
+the parent before the first unit of work.
 
-These cases keep one unit of work from building the target two times, one time
-in the parent and one time in the child. Every other target resolves in the
-parent. When the child shadows such a target with its own instance or binding,
-the alias and the target give different objects in the child.
+Code that registers in the parent after the boot changes what every later unit of work gets. The container does not
+prevent it, so a worker finishes the parent before it takes work.
 
 ---
 
@@ -315,7 +303,7 @@ the alias and the target give different objects in the child.
 The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
-- a resolution of an id that nothing registered, or a publish of an id that has no publisher and is not published
+- a resolution of an id that nothing registered, or a publish of an id that has no publisher, and no singleton and no service in the container
 - a publisher that cannot be called, which `register` reports
 - arguments that `get` or `getAliased` receives for a singleton
 
