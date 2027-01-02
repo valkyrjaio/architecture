@@ -107,6 +107,9 @@ dispatcher.dispatch(new OrderPlaced(order))
 dispatcher.dispatchById(OrderPlaced, { order: order })
 ```
 
+Register an event that takes arguments with `bind`. The container fails when it gets arguments
+for a singleton.
+
 ### Use the conditional form where building the event costs something
 
 `dispatch` builds the event before it knows whether anything listens.

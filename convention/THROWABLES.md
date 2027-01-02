@@ -243,6 +243,7 @@ ValkyrjaInvalidArgumentException (abstract)
 └── ContainerInvalidArgumentException (abstract · always present)
     └── ContainerInvalidReferenceException (concrete)
     └── ContainerCyclicAliasException (concrete)
+    └── ContainerInvalidSingletonArgumentsException (concrete)
 ```
 
 ### Http — Shared Subcomponent (Routing)
