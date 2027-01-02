@@ -158,7 +158,8 @@ structure.
 | Method                          | Does                                       |
 | ------------------------------- | ------------------------------------------ |
 | `getName` / `setName`           | reads or sets which template renders       |
-| `getVariables` / `setVariables` | reads the variables, or merges more in     |
+| `getVariables` / `setVariables` | reads the variables, or replaces them all  |
+| `addVariables`                  | adds variables to those the template holds |
 | `getVariable` / `setVariable`   | reads or sets one variable                 |
 | `setLayout`                     | names the template this one renders inside |
 | `withoutLayout`                 | clears the layout this template was given  |
@@ -169,8 +170,19 @@ structure.
 | `escape`                        | escapes a value for output                 |
 | `render`                        | renders the template, and then its layout  |
 
-`setVariables` merges into the variables the template holds. `getVariable`
-returns nothing for a key the template does not hold.
+`setVariables` replaces every variable that the template holds, and a layout that
+renders after it does not receive the earlier ones. `addVariables` keeps them, and a
+variable of the same name takes the new value. `getVariable` returns nothing for a key
+the template does not hold.
+
+```text
+template = renderer.createTemplate("page", { title: "Home", user: user })
+
+template.addVariables({ title: "Profile" })  // title is "Profile", and user stays
+template.setVariables({ title: "Error" })    // only title is left
+```
+
+An Orka template has a directive for each of them, `@setvariables` and `@addvariables`.
 
 ### Compose with a layout and blocks
 
