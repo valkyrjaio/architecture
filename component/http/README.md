@@ -561,6 +561,36 @@ struct CreateUserRequestStruct implements RequestStructContract {
 | `getDataFromRequest`                  | the declared fields, and nothing else           |
 | `determineIfRequestContainsExtraData` | whether the request carries an undeclared field |
 
+A field holds one value, so it takes the first value of a name that repeats. Override
+`getListFields` to name each field that holds a list. The method is protected, and it
+returns an empty list by default.
+
+```text
+struct SearchRequestStruct implements RequestStructContract {
+
+    field term
+    field id
+    field tags = "tags[]"
+
+    protected static getListFields() {
+        return ["id", "tags[]"]
+    }
+}
+```
+
+```text
+// ?term=a&id=42&id=43&tags[]=red
+data = SearchRequestStruct.getDataFromRequest(request)
+
+// { "term": "a", "id": ["42", "43"], "tags[]": ["red"] }
+```
+
+A list field of a JSON request takes the elements of the array. The data leaves out a
+field that the request does not hold, and it does so for a list field too.
+
+A bracket in a name is a literal character. Declare the field with the name that the form
+sends, such as `tags[]`, and return that same name from `getListFields`.
+
 Name the struct on the route, and the framework's own middleware enforces it.
 
 ```text

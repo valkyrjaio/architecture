@@ -547,3 +547,34 @@ Http/Application/Entry/
 **In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the
 protocol. The default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
 `App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
+
+---
+
+## 12. Structs
+
+**A request struct is an enum, and each case is one field.** The name of a field is the name of its case. In a backed enum,
+it is the value of the case.
+
+**A field whose name is not a valid PHP identifier needs a string-backed enum.** A case cannot have the name `tags[]`, so
+the value of the case holds it. PHP gives each case of a backed enum a value, so every other field states its name too:
+
+```php
+enum SearchRequestStruct: string implements RequestStructContract
+{
+    use QueryRequestStruct;
+
+    case term = 'term';
+    case tags = 'tags[]';
+
+    protected static function getListFields(): array
+    {
+        return [self::tags->value];
+    }
+}
+```
+
+In an enum without values, return `self::tags->name`.
+
+**`getListFields` in the enum takes no `#[Override]`.** The method comes from the trait, and the contract does not declare
+it. PHP stops with a fatal error for the attribute on such a method. [`HTTP.md`](../../component/http/HTTP.md#structs) defines
+`getListFields`.

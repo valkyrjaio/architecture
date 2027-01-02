@@ -462,7 +462,7 @@ parameter collection's `get` returns null for a missing name. The uploaded file 
 A JSON `null` and a missing name both give null from `get`, so `has` tells them
 apart. `getValues` returns a list of one null for a JSON `null`.
 
-**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array.
+**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array. [Structs](#structs) says how a field declares a list.
 
 **A port reads the raw source.** A runtime that parses the query, the form or
 the cookies before the port sees them can drop a repeated name or rewrite a name.
@@ -753,6 +753,36 @@ data is a failure. A response struct declares what the application returns.
 
 A struct is how an application gets a validated, typed value out of an untyped
 request. Every port must have the struct subcomponent.
+
+**A request struct names its list fields in `getListFields`.** The method returns the
+name of each field that holds a list. By default it returns an empty list, so each field
+holds one value until a struct overrides the method. It is a protected step
+([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md)), and `RequestStructContract`
+does not declare it, because only the struct itself reads it.
+
+`getDataFromRequest` reads `getValues` for a field that the method names, and `get` for
+each other field. A list field works the same for the query, the parsed body and the
+parsed JSON:
+
+| The request holds                                 | A list field gets               |
+| ------------------------------------------------- | ------------------------------- |
+| a name with one or more values                    | every value, in order           |
+| a JSON array                                      | its elements, in order          |
+| an empty JSON array                               | an empty list                   |
+| a JSON value that is not an array, such as `null` | a list of that one value        |
+| no such name                                      | nothing: the data leaves it out |
+
+**The data leaves out a list field that the request does not hold**, as it leaves out
+any other missing field. An empty list in the data therefore means that the client sent
+an empty list.
+
+**The name of a field is the literal name in the request.** A form that sends `tags[]`
+has a field with the name `tags[]`. The struct declares that name with its brackets,
+`getListFields` returns it with them, and the data holds it under the same name. The
+brackets alone do not declare a list.
+
+**`getListFields` does not change `determineIfRequestContainsExtraData`.** That method
+compares names only, and a list field is a declared field as any other.
 
 ---
 
