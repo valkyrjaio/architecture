@@ -56,5 +56,5 @@ contract ListenerCollectionContract
     // Get the id of each event that has listeners.
     public method getEvents() returns list of EventId
 
-    // Get the listeners of each event, in order.
+    // Get each event that has listeners, with its listeners in order. The events themselves are in no order.
     public method getEventsWithListeners() returns map of EventId to list of ListenerContract
