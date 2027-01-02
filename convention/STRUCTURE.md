@@ -89,18 +89,20 @@ the class. The Orm manager returns its query builder factory in that way.
 
 [`APPLICATION.md`](../component/application/APPLICATION.md#entry-points) defines the name of an
 entry. The [Application README](../component/application/README.md#extending-an-entry-point)
-shows the boot steps that an application replaces. The `README.md` of each language says which servers that language
-supports.
+shows the boot steps that an application replaces. Name the servers that a language supports
+in the `README.md` of that language, and not in a shared document.
 
 This test is for a class that does work. A data object, such as a message, a route or a config,
 has a contract because other contracts take it or return it. A middleware, a provider and a
 validation rule have one because an application writes its own.
 
-**A class for the ecosystem of one language goes in the documents of that language**, such as
-the factories for the PSR interfaces of PHP. Any other class that only one language has is a
-difference, and
-[`PORT_PARITY.md`](PORT_PARITY.md#the-defining-document-permits-a-variation-never-the-port) says
-which document permits it.
+**A class that serves the ecosystem of one language goes in the documents of that language**,
+such as the factories for the PSR interfaces of PHP. This section permits such a class, and no
+other language misses it.
+
+Any other class that only one language has is a defect, until the document of its component
+permits it
+([`PORT_PARITY.md`](PORT_PARITY.md#the-defining-document-permits-a-variation-never-the-port)).
 
 ## The order of the methods
 
