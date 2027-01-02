@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/cli`](../../gleipnir/cli/interaction/OutputContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.

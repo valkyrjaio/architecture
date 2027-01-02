@@ -155,6 +155,9 @@ contract ConfigContract
     // The namespace of the application.
     public property string namespace
 
+    // Whether a run writes nothing. The caller can set it.
+    public writable property bool isSilent
+
 // A contract can extend another one, and it can have a type parameter. `is` limits the type.
 contract StoreContract<T is UserContract> extends ReaderContract
     // Get a user, with the deleted ones if the caller asks for them.
@@ -167,7 +170,7 @@ contract StoreContract<T is UserContract> extends ReaderContract
 group, and nobody throws it. [`THROWABLES.md`](THROWABLES.md#abstract-enforcement) gives the reason. A name that ends in
 `Throwable` is a `contract`, because it marks a group of exceptions and nobody constructs it.
 
-A property is a value that the caller can only read. A cause is always an optional argument of a throwable, so the proto does not
+A property is a value that the caller can only read, unless the proto says `writable property`. A cause is always an optional argument of a throwable, so the proto does not
 list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code factory,
 which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 
@@ -192,20 +195,21 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 
 ### How a language spells it
 
-| In the proto     | PHP                             | Java                                                                         | TypeScript            | Go                                                                         | Python           |
-| ---------------- | ------------------------------- | ---------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------- | ---------------- |
-| `<T>`            | `@template`                     | a type parameter                                                             | a type parameter      | none, the type is `any`                                                    | a type parameter |
-| `function`       | `callable(…)` in the annotation | a functional interface                                                       | a function type       | a named function type                                                      | `Callable[…]`    |
-| `ServiceId<T>`   | `class-string<T>`               | `Class<T>`                                                                   | `string`              | `string`                                                                   | `str`            |
-| `values`         | `array`                         | `Map<String, Object>`                                                        | `unknown[]`           | `[]any`                                                                    | `list[Any]`      |
-| `X or nothing`   | `X\|null`                       | `@Nullable X`                                                                | `X \| undefined`      | `(X, bool)`                                                                | `X \| None`      |
-| `X or Y`         | `X\|Y`                          | an interface that both extend, or `Object` when one of them is a plain value | `X \| Y`              | an interface that both satisfy, or `any` when one of them is a plain value | `X \| Y`         |
-| `throwable`      | `Throwable`                     | `Throwable`                                                                  | `Error`               | `error`                                                                    | `BaseException`  |
-| `returns itself` | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
-| `returns a copy` | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
-| `property`       | a property with `get`           | a method                                                                     | a `readonly` property | a method                                                                   | a property       |
-| `optional`       | a default value                 | a second method                                                              | an optional argument  | the argument is required                                                   | a default value  |
-| `throws`         | `@throws`                       | `@throws` in the Javadoc                                                     | `@throws`             | a returned `error`                                                         | `Raises:`        |
+| In the proto        | PHP                             | Java                                                                         | TypeScript            | Go                                                                         | Python           |
+| ------------------- | ------------------------------- | ---------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------- | ---------------- |
+| `<T>`               | `@template`                     | a type parameter                                                             | a type parameter      | none, the type is `any`                                                    | a type parameter |
+| `function`          | `callable(…)` in the annotation | a functional interface                                                       | a function type       | a named function type                                                      | `Callable[…]`    |
+| `ServiceId<T>`      | `class-string<T>`               | `Class<T>`                                                                   | `string`              | `string`                                                                   | `str`            |
+| `values`            | `array`                         | `Map<String, Object>`                                                        | `unknown[]`           | `[]any`                                                                    | `list[Any]`      |
+| `X or nothing`      | `X\|null`                       | `@Nullable X`                                                                | `X \| undefined`      | `(X, bool)`                                                                | `X \| None`      |
+| `X or Y`            | `X\|Y`                          | an interface that both extend, or `Object` when one of them is a plain value | `X \| Y`              | an interface that both satisfy, or `any` when one of them is a plain value | `X \| Y`         |
+| `throwable`         | `Throwable`                     | `Throwable`                                                                  | `Error`               | `error`                                                                    | `BaseException`  |
+| `returns itself`    | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
+| `returns a copy`    | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
+| `property`          | a property with `get`           | a method                                                                     | a `readonly` property | a method                                                                   | a property       |
+| `writable property` | a property with `get` and `set` | two methods                                                                  | a property            | two methods                                                                | a property       |
+| `optional`          | a default value                 | a second method                                                              | an optional argument  | the argument is required                                                   | a default value  |
+| `throws`            | `@throws`                       | `@throws` in the Javadoc                                                     | `@throws`             | a returned `error`                                                         | `Raises:`        |
 
 - **In Go, a method that can fail returns the `error` beside its result.** A method that returns itself returns only the
   `error`, because the caller holds the object already.
