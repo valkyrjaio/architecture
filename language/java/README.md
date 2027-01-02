@@ -550,17 +550,24 @@ public interface RepositoryContract<T> {
 
 ## 10. Entries
 
-**The default HTTP entry must be `io.valkyrja.http.application.entry.App`**, on the `HttpServer` of the JDK. It needs no extra
-dependency, so it is the default, and not one more runtime with a directory of its own.
+**The default HTTP entry must be `io.valkyrja.http.application.entry.App`**, on the `HttpServer` of the JDK. It is a
+worker, so it extends `entry.abstract_.WorkerApp`. It needs no extra dependency, so it is the default, and not one more
+runtime with a directory of its own.
 
-**A worker entry must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
+**The worker entry of any other runtime must live in the package of its runtime**: `io.valkyrja.http.application.entry.<runtime>` or
 `io.valkyrja.grpc.application.entry.<runtime>`. The runtimes are `jetty`, `netty` and `tomcat`. Each entry must be a thin
 subclass of the `WorkerApp` of its protocol. The classes are `entry.jetty.JettyApp`,
 `entry.netty.NettyApp` and `entry.tomcat.TomcatApp`. Each one extends the `entry.abstract_.WorkerApp` of its protocol,
 which extends `entry.abstract_.App`.
 
-**In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the
-protocol. The default HTTP entry is `app.http.App`, and the entry for Jetty is `app.http.JettyApp`.
+**The entry for one request must be `io.valkyrja.http.application.entry.cgi.CgiApp`.** Java needs it beside `App`, because
+`App` is a worker and every port supports CGI too ([`PORTS.md`](../../convention/PORTS.md)). A web server starts the process for
+each request. `CgiApp` boots, serves that request, and returns. It has no server of its own, and it is
+not a worker entry, so it extends `entry.abstract_.App` and not `WorkerApp`.
+
+**In a starter app and in the template, each other entry must sit beside `App`**, in the package of the
+protocol. The default HTTP entry is `app.http.App`, the entry for Jetty is `app.http.JettyApp`, and the entry for one request
+is `app.http.CgiApp`.
 [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
 
 ### The SDK of a runtime is optional
