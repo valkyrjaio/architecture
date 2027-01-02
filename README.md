@@ -103,7 +103,7 @@ Then read the document of the component, and the guide of the language.
 
 | Directory     | Holds                                                   |
 | ------------- | ------------------------------------------------------- |
-| `component/`  | one lowercase directory per component                   |
+| `projects/`   | one directory per project, with one per component in it |
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |
@@ -124,7 +124,7 @@ live in each port's own `README.md`, written from the template.
 
 **The master carries the prose, and every port carries the master.** A port
 copies it and makes only the edits that
-[`component/README.md`](projects/valkyrja/README.md) lists. So every
+[`projects/README.md`](projects/README.md) lists. So every
 port's document for one component reads alike, and an edit to the prose lands
 here rather than in one port's copy.
 
@@ -152,7 +152,7 @@ priority. [`PACKAGE_NAMING.md`](convention/PACKAGE_NAMING.md) gives the package
 names, the build tool included.
 
 **No port is the reference — the documents here are.** Every port is built from
-`component/` and `convention/`, which is what keeps the ports from drifting
+`projects/` and `convention/`, which is what keeps the ports from drifting
 apart: one description of the framework, and one implementation of it per port.
 
 ## Components
@@ -169,16 +169,16 @@ has one of them writes its README in its own shape.
 
 **Foundation** — everything depends on these.
 
-| Document                                           | Covers                                      |
-| -------------------------------------------------- | ------------------------------------------- |
+| Document                                                   | Covers                                      |
+| ---------------------------------------------------------- | ------------------------------------------- |
 | [`THROWABLE.md`](projects/valkyrja/throwable/THROWABLE.md) | the failure root, and the handler           |
 | [`TYPE.md`](projects/valkyrja/type/TYPE.md)                | typed values, and identifiers               |
 | [`SUPPORT.md`](projects/valkyrja/support/SUPPORT.md)       | the clock, behind something a test controls |
 
 **Core** — nothing runs without these.
 
-| Document                                                 | Covers                                        |
-| -------------------------------------------------------- | --------------------------------------------- |
+| Document                                                         | Covers                                        |
+| ---------------------------------------------------------------- | --------------------------------------------- |
 | [`CONTAINER.md`](projects/valkyrja/container/CONTAINER.md)       | registration, resolution, child scopes        |
 | [`EVENT.md`](projects/valkyrja/event/EVENT.md)                   | dispatch, listeners, the event id             |
 | [`APPLICATION.md`](projects/valkyrja/application/APPLICATION.md) | boot, the provider tree, config, entry points |
@@ -186,8 +186,8 @@ has one of them writes its README in its own shape.
 **Protocols** — each runs the pipeline in
 [`LIFECYCLE.md`](convention/LIFECYCLE.md).
 
-| Document                               | Covers                                 |
-| -------------------------------------- | -------------------------------------- |
+| Document                                       | Covers                                 |
+| ---------------------------------------------- | -------------------------------------- |
 | [`HTTP.md`](projects/valkyrja/http/HTTP.md)    | requests, responses, routing           |
 | [`CLI.md`](projects/valkyrja/cli/CLI.md)       | input, output, commands                |
 | [`GRPC.md`](projects/valkyrja/grpc/GRPC.md)    | calls, status, streaming, cancellation |
@@ -195,8 +195,8 @@ has one of them writes its README in its own shape.
 
 **Services** — one contract, adapters behind it, the application names one.
 
-| Document                                              | Covers                                   |
-| ----------------------------------------------------- | ---------------------------------------- |
+| Document                                                      | Covers                                   |
+| ------------------------------------------------------------- | ---------------------------------------- |
 | [`LOG.md`](projects/valkyrja/log/LOG.md)                      | records, by severity                     |
 | [`CACHE.md`](projects/valkyrja/cache/CACHE.md)                | keyed values, lifetimes, tags            |
 | [`SESSION.md`](projects/valkyrja/session/SESSION.md)          | per-visitor state, and the forgery token |
@@ -206,21 +206,21 @@ has one of them writes its README in its own shape.
 | [`MAIL.md`](projects/valkyrja/mail/MAIL.md)                   | sending to people                        |
 | [`SMS.md`](projects/valkyrja/sms/SMS.md)                      | sending to phones                        |
 | [`BROADCAST.md`](projects/valkyrja/broadcast/BROADCAST.md)    | pushing to live listeners                |
-| [`VIEW.md`](projects/bragi/view/VIEW.md)                   | rendering templates                      |
+| [`VIEW.md`](projects/bragi/view/VIEW.md)                      | rendering templates                      |
 
 **Application** — the components an application builds on.
 
-| Document                                              | Covers                          |
-| ----------------------------------------------------- | ------------------------------- |
+| Document                                                      | Covers                          |
+| ------------------------------------------------------------- | ------------------------------- |
 | [`AUTH.md`](projects/heimdall/auth/AUTH.md)                   | who the caller is               |
-| [`ORM.md`](projects/mimir/orm/ORM.md)                      | records in a relational store   |
+| [`ORM.md`](projects/mimir/orm/ORM.md)                         | records in a relational store   |
 | [`VALIDATION.md`](projects/valkyrja/validation/VALIDATION.md) | rules, and what failed          |
 | [`API.md`](projects/valkyrja/api/API.md)                      | one envelope for every response |
 
 **Bridges** — each connects two components, and an application adds it on purpose.
 
-| Document                                     | Covers                                    |
-| -------------------------------------------- | ----------------------------------------- |
+| Document                                             | Covers                                    |
+| ---------------------------------------------------- | ----------------------------------------- |
 | [`BIFROST.md`](projects/valkyrja/bifrost/BIFROST.md) | what a bridge is, its names, and each one |
 
 ## Conventions
@@ -236,7 +236,7 @@ has one of them writes its README in its own shape.
 | [`CONTAINER_BINDINGS.md`](convention/CONTAINER_BINDINGS.md)   | binding keys and factories, per language                     |
 | [`COMPONENT_CONFIG.md`](convention/COMPONENT_CONFIG.md)       | how a component's config is split                            |
 | [`DATA_CACHE.md`](convention/DATA_CACHE.md)                   | the generated data classes                                   |
-| [`SINDRI.md`](projects/sindri/README.md)                           | `sindri`, the build tool, and its output                     |
+| [`projects/sindri`](projects/sindri/README.md)                | `sindri`, the build tool, and its output                     |
 | [`METHOD_NAMING.md`](convention/METHOD_NAMING.md)             | what a method prefix promises                                |
 | [`EXTENSIBILITY.md`](convention/EXTENSIBILITY.md)             | open classes, overridable steps, limits                      |
 | [`ATTRIBUTES.md`](convention/ATTRIBUTES.md)                   | what an attribute declares, and its name                     |

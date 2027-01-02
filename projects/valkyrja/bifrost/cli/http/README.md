@@ -1,7 +1,7 @@
 # Bifrost Cli Http
 
 Implements the `Cli/Http` bridge of
-[`BIFROST.md`](https://github.com/valkyrjaio/architecture/blob/master/component/bifrost/BIFROST.md#clihttp).
+[`BIFROST.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/bifrost/BIFROST.md#clihttp).
 
 ## Introduction
 

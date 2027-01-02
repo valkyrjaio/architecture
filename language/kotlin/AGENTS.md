@@ -2,7 +2,7 @@
 
 Per-language guide for the **Kotlin** Valkyrja repos. Read the cross-language
 canonical first: [`AGENTS.md`](../../AGENTS.md). This file records the Kotlin
-**deltas**. The documents in `component/` and `convention/` are the reference;
+**deltas**. The documents in `projects/` and `convention/` are the reference;
 build from those, adapting to
 Kotlin idiom.
 

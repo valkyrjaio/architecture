@@ -30,7 +30,7 @@ Before touching anything, understand the moving parts:
 | **Entry adapters**     | `entry/*` in the framework repo                      | Server adapters for the language's ecosystem                                               |
 | **Org config**         | `SUPPORTED_LANGUAGES` var, org secrets               | Publishing credentials, language enablement                                                |
 
-**The documents in `component/` and `convention/` are the reference.** When any port disagrees with them on
+**The documents in `projects/` and `convention/` are the reference.** When any port disagrees with them on
 structure, naming, or tests, the port is the defect.
 For a _new_ language, first pick the **closest existing port** to crib from — a
 statically-typed/compiled language mirrors the compiled ports; a
@@ -50,7 +50,7 @@ Read these in the architecture repo, in order: `README.md`,
 [`THROWABLES.md`](THROWABLES.md), [`CONTAINER_BINDINGS.md`](CONTAINER_BINDINGS.md),
 [`HANDLERS.md`](HANDLERS.md), [`DATA_CACHE.md`](DATA_CACHE.md),
 [`COMPONENT_CONFIG.md`](COMPONENT_CONFIG.md),
-[`SINDRI.md`](../projects/sindri/README.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
+[`projects/sindri`](../projects/sindri/README.md), [`STATIC_METHODS.md`](STATIC_METHODS.md),
 [`TESTING_METHODOLOGY.md`](TESTING_METHODOLOGY.md), then the closest language's
 `language/<lang>/` folder.
 

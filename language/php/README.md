@@ -1,9 +1,9 @@
 # PHP Port — Implementation Notes
 
 > Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`,
-> `SINDRI.md`, `CONTRACTS.md`
+> `projects/sindri`, `CONTRACTS.md`
 
-The documents in `component/` and `convention/` govern, and PHP is measured against them as every port is. Read the
+The documents in `projects/` and `convention/` govern, and PHP is measured against them as every port is. Read the
 component's own document before you act on a rule below.
 
 ## Documents
@@ -267,7 +267,7 @@ public function show(
 
 ## 5. File Generation → sindri
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 ### `sindri` holds the file generation and the `make:*` commands
 
@@ -393,7 +393,7 @@ interface ListenerProviderContract
 
 ## 7. Application Config as Build Tool Entry Point
 
-**Reference:** `SINDRI.md`, `DATA_CACHE.md`
+**Reference:** `projects/sindri`, `DATA_CACHE.md`
 
 ### No valkyrja.yaml needed
 

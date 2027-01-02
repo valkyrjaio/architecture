@@ -527,7 +527,7 @@ time, and a Go type does not name the interfaces that it satisfies. In both, a
 provider implements a protocol contract by declaring the getter.
 
 The build tool makes the same test as the run time of its port
-([`SINDRI.md`](../../sindri/README.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
+([`projects/sindri`](../../sindri/README.md#the-tool-reads-a-protocols-routes-where-the-application-does)).
 
 ---
 

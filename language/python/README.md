@@ -1,6 +1,6 @@
 # Python Port — Implementation Notes
 
-> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`,
+> Reference docs: `THROWABLES.md`, `CONTAINER_BINDINGS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`,
 > `PROVIDER_CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
@@ -704,7 +704,7 @@ FastAPI is the framework that a Python developer compares with the port:
 
 ## 9. Build Tool — sindri (Python)
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate PyPI package: `valkyrja-sindri`, because another project owns the name `sindri` on PyPI. The import root is
   `sindri`.

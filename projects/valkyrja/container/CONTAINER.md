@@ -255,7 +255,7 @@ run, and `publish` runs it. Every port declares each of these operations.
 **A binding made outside a provider is invisible to the build tool.** The tool
 reads the provider tree, so a direct registration cannot reach the generated
 cache. An application that registers directly works without the cache and breaks
-with it. See [`SINDRI.md`](../../sindri/README.md).
+with it. See [`projects/sindri`](../../sindri/README.md).
 
 ---
 

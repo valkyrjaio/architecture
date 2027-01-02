@@ -4,7 +4,7 @@ Per-language guide for the **PHP** Valkyrja repos. Read the cross-language
 canonical first: [`AGENTS.md`](../../AGENTS.md). This file only records the PHP
 **deltas**.
 
-PHP is not the reference. The documents in `component/` and `convention/` are.
+PHP is not the reference. The documents in `projects/` and `convention/` are.
 When PHP and a document disagree, PHP is the defect. A behavior that PHP had
 first is not right for that reason.
 

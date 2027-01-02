@@ -1,7 +1,7 @@
 # Java Port — Implementation Notes
 
 > Reference docs, in `convention/`: `THROWABLES.md`, `CONTAINER_BINDINGS.md`,
-> `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
+> `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
 ## Documents
@@ -362,7 +362,7 @@ each file again with populated maps during cache generation.
 
 ## 6. Sindri — Cache Generation
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 `sindri` is a Valkyrja Cli application. Its command `generate` takes one argument, the
 path of the application config class.
@@ -439,7 +439,7 @@ The command wins for these reasons:
 - **The command is a Valkyrja Cli application.** Its output and its exit codes follow the
   rules of every other Cli application.
 
-[`SINDRI.md`](../../projects/sindri/README.md) holds the contract of the command.
+[`projects/sindri`](../../projects/sindri/README.md) holds the contract of the command.
 
 ---
 
@@ -459,7 +459,7 @@ The command wins for these reasons:
 
 ## 8. Build Tool — `sindri` Java
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate Maven/Gradle artifact: `io.valkyrja:sindri`
 - Dev/test scope only, and never in production. Give it a Gradle configuration of its

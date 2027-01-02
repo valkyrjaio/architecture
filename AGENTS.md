@@ -56,7 +56,7 @@ Valkyrja is a single framework that is ported to several languages.
 the component documents exist to keep. [`README.md`](README.md#the-promise) states what the
 promise binds, and the question to ask of every change.
 
-**The documents in this repository are the reference.** `component/` defines each
+**The documents in this repository are the reference.** `projects/` defines each
 component and `convention/` defines each rule that holds across all of them.
 Every port is built from those definitions, which is what keeps the ports from
 drifting apart: there is one description of the framework, and one
@@ -775,7 +775,7 @@ The repository holds four document directories:
 
 | Directory     | Holds                                                   |
 | ------------- | ------------------------------------------------------- |
-| `component/`  | one lowercase directory per component                   |
+| `projects/`   | one directory per project, with one per component in it |
 | `convention/` | a rule that holds across every component and every port |
 | `language/`   | how each language implements the architecture, and why  |
 | `upgrade/`    | one upgrade guide per major version                     |

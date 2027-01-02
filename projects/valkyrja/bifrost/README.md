@@ -1,7 +1,7 @@
 # Bifrost
 
 Implements the contract in
-[`BIFROST.md`](https://github.com/valkyrjaio/architecture/blob/master/component/bifrost/BIFROST.md).
+[`BIFROST.md`](https://github.com/valkyrjaio/architecture/blob/master/projects/valkyrja/bifrost/BIFROST.md).
 
 ## Introduction
 

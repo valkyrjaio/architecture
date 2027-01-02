@@ -1,7 +1,7 @@
 # TypeScript / Node.js Port — Implementation Notes
 
 > Reference docs, in `convention/`: `THROWABLES.md`, `CONTAINER_BINDINGS.md`,
-> `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
+> `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
 ## Documents
@@ -441,7 +441,7 @@ decorator argument never names a class directly.
 
 ## 7. Build Tool — `@valkyrjaio/sindri`
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate npm package: `@valkyrjaio/sindri`
 - Dev dependency only — never in production. The framework has no

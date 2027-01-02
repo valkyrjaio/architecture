@@ -1,7 +1,7 @@
 # Go Port — Implementation Notes
 
 > Reference docs, in `convention/`: `THROWABLES.md`, `CONTAINER_BINDINGS.md`,
-> `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `SINDRI.md`, `CONTRACTS.md`
+> `PROVIDERS.md`, `HANDLERS.md`, `DATA_CACHE.md`, `projects/sindri`, `CONTRACTS.md`
 > Port order: the dependency tiers in `convention/PORT_PARITY.md`
 
 ## Documents
@@ -472,7 +472,7 @@ that reference into the generated file, on a new provider value.
 
 ## 6. Build Tool — `sindri` Go
 
-**Reference:** `SINDRI.md`
+**Reference:** `projects/sindri`
 
 - Separate Go module: `github.com/valkyrjaio/sindri-go/vN`
 - Runs as `go tool sindri generate`, with the path to the application config. An
