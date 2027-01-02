@@ -345,6 +345,11 @@ when a request with the same key arrives, and any visitor can send a new query e
 An application deletes the old entries on a schedule. It can also keep only the parameters
 that it reads in `getCacheKey`, which keeps the number of entries lower.
 
+**An entry has a lifetime of 1800 seconds by default.** An entry that is older has expired.
+The read half deletes it, and the request goes on as if the cache held nothing. An
+application that extends the middleware can set another lifetime, through a method or a
+field of the middleware.
+
 A replayed response has the `Age` header, with the seconds since the cache
 stored it, because HTTP requires that header from a cache.
 

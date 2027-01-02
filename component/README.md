@@ -33,7 +33,7 @@ A port copies the file and makes these changes:
    example.
 2. Adds a row for an adapter, an integration, or a config property this port
    ships and the others do not.
-3. Names the port's own classes where the master names a role.
+3. Names the port's own classes, methods and fields where the master names a role.
 4. Repoints the contract link at the branch this port targets.
 5. Repoints each link between a component README and a subcomponent README at
    the way this port spells the subcomponent's directory.
