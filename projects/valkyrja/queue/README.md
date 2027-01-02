@@ -313,6 +313,10 @@ What the pipeline hands back is a closed set:
 | `isTerminal`     | whether nothing further happens to this job         |
 | `isDeadLettered` | whether the job goes to the dead-letter destination |
 
+`FAIL` and `DEAD_LETTER` both go to the dead-letter destination. A job that no
+route has gets `FAIL`, and the middleware of `RouteNotMatched` can replace that
+outcome.
+
 A closed set is what lets one pipeline drive every processor. Turning the
 outcome into a processor's own signal is the whole job of the entry.
 

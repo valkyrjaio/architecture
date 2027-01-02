@@ -239,6 +239,10 @@ What the pipeline hands back is a closed set:
 | `FAIL`        | the job failed, and retrying it will not help          |
 | `DEAD_LETTER` | the job exhausted its attempts, or must not be retried |
 
+A job with the outcome `FAIL` or `DEAD_LETTER` goes to the dead-letter destination.
+A job that no route has gets `FAIL`, and the middleware of `RouteNotMatched` can
+replace that outcome.
+
 A closed set is what lets one processor-agnostic pipeline drive every processor.
 Turning the outcome into a processor's own signal is the whole job of the code at
 the edge.
