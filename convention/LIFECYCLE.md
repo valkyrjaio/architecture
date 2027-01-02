@@ -170,12 +170,12 @@ rather than inventing any of them.
 | ----------------------- | --------------------------- | --------------------------------------------------- |
 | the middleware contract | `<Stage>MiddlewareContract` | what an application implements to run at that stage |
 | the handler contract    | `<Stage>HandlerContract`    | what the framework calls to dispatch that stage     |
-| the handler method      | `<stage>`                   | the one method on that handler contract             |
+| the handler method      | `<stage>`                   | the method of that contract that runs the stage     |
 
 The handler method carries the stage name, so one class can implement several
-stages without a method collision. A handler contract declares exactly one
-method, and the shared `HandlerContract` declares `add` for registering
-middleware.
+stages without a method collision. A handler contract declares that one
+method and `add`, which registers middleware of its own stage. No contract is
+shared between the handlers, because each one takes middleware of its own type.
 
 A port spells the method in its own convention and changes nothing else. The
 identifier is the vocabulary; the casing is syntax.

@@ -42,7 +42,7 @@ contract ParameterContract
     public method getDefault() returns anything
 
     // Get a copy with another default value.
-    public method withDefault(optional anything default is nothing) returns a copy
+    public method withDefault(optional anything defaultValue is nothing) returns a copy
 
     // Get the value of the matched path, after the cast.
     public method getValue() returns anything

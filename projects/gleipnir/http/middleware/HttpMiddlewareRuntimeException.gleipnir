@@ -3,7 +3,7 @@ Gleipnir.Http.Middleware
 import Gleipnir.Http.HttpRuntimeException
 import Gleipnir.Http.Middleware.HttpMiddlewareThrowable
 
-// The base of each exception for a failure while the Http middleware runs.
+// The base of each exception for a failure of the Http middleware while the program runs.
 // Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
 // name of the exception that was thrown says what went wrong.
 abstract exception HttpMiddlewareRuntimeException extends HttpRuntimeException implements HttpMiddlewareThrowable

@@ -134,6 +134,9 @@ enum StatusCode is int
     // Check whether the code reports an error.
     public method isError() returns bool
 
+    // Get every code that reports an error. Only an enum can have a static method.
+    public static method getErrors() returns list of StatusCode
+
 // A case without a value has only its name.
 enum DeliveryState
     case WAITING
