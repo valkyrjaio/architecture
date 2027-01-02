@@ -74,6 +74,8 @@ a parameter and a variable that holds it.
 | `validator` | Checks a value, and returns whether it is valid                          |
 | `callback`  | Has no narrower role, such as a function that a config names to run once |
 
+A component can have a role of its own, and then it has a word of its own, such as `CancellationListener` of gRPC.
+
 **Never write `callable` in a name.** Every function can be called, so the word tells the reader nothing. A language keeps
 it where it is the name of a type.
 
