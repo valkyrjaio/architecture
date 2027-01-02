@@ -99,8 +99,8 @@ from the root `Makefile`: `tidy-check` → `config-check` → `header-check` →
 analyzer → `lint` → `coverage` (100% of the statements).
 
 - Use `make coverage`, and not `go test -cover`, which passes at any value.
-- The coverage must leave out the `fixtures` packages. The framework must measure the harness of the test
-  vectors in a second profile, also at 100%.
+- The coverage must leave out the `fixtures` packages, so a shared test tool must not live in one. The
+  package `ci-forseti-go` runs the test vectors, and it measures its own coverage.
 - Never edit `.golangci.yml` by hand. Change the rule in the package `ci-golangcilint-go`, and release
   the package. Then upgrade the pin with `go get tool`, and run `make config-write`.
 - `make header-fix` writes the license header.
