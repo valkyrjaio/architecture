@@ -1,6 +1,13 @@
 # Release Notes for 26.x
 
-## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.3...26.x)
+## [Unreleased](https://github.com/valkyrjaio/architecture/compare/v26.2.4...26.x)
+
+## [v26.2.4](https://github.com/valkyrjaio/architecture/compare/v26.2.3...v26.2.4) - 2027-01-02
+
+* [Workflow] ci: Update .github workflow refs to v26.32.0 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/418
+* [Workflow] ci: Update .github workflow refs to v26.32.1 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/444
+* [Workflow] ci: Update .github workflow refs to v26.33.0 by [@valkyrja-volundr](https://github.com/valkyrja-volundr)[bot] in https://github.com/valkyrjaio/architecture/pull/478
+* [Process] docs: Say that a promotion is tested before it lands by [@MelechMizrachi](https://github.com/MelechMizrachi) in https://github.com/valkyrjaio/architecture/pull/449
 
 ## [v26.2.3](https://github.com/valkyrjaio/architecture/compare/v26.2.2...v26.2.3) - 2027-01-01
 
