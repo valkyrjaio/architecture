@@ -471,7 +471,7 @@ the components and the adapters that the port implements:
 **Write `components` in alphabetical order, with one component on each line.** A person then
 reads the list at a glance, and two pull requests that each add a component conflict less
 often. Each other list of the manifest also has one name on each line, so the whole file has
-one form.
+one form. The indent is free, because each language has its own.
 
 A parity test in the port's own suite reads the manifest and applies these rules:
 
