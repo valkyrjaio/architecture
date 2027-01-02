@@ -171,7 +171,7 @@ So the cost of a provider an application does not use is the storage of its map,
 and nothing else.
 
 **A publisher registers a singleton or a service under its own id.** The id counts as
-published only then, so a publisher that does not runs again on each resolution.
+published only then, so a publisher that registers neither runs again on each resolution.
 
 ### Export and import
 

@@ -190,7 +190,7 @@ until something resolves one of those ids.
 
 A container holds an id when it, or its parent, has a singleton or a service under it. An
 alias does not count. So a publisher registers a singleton or a service under its own id,
-because one that does not runs again on each resolution.
+because one that registers neither runs again on each resolution.
 
 ```text
 providers = new ProviderCollection()
