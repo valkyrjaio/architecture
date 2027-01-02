@@ -787,8 +787,8 @@ then never stops the server.
 
 - **The entry logs the error.** By default it writes to the error log of the runtime, such as
   the standard error stream. It uses no service of the application there, because the container
-  can be what failed. An application can override the step `logThrowable`,
-  and use its own logger.
+  can be what failed. `WorkerApp`, and each other entry of this kind, logs in the step
+  `logThrowable`. An application overrides the step to use its own logger.
 - **An error after the delivery changes nothing for the client**, such as one in the
   `ResponseSent` stage. The entry logs it and keeps the response, also where the runtime still
   holds the response in a buffer.
