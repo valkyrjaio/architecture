@@ -541,7 +541,7 @@ struct CreateUserRequestStruct implements RequestStructContract {
 
     field username
 
-    static getValidationRules(request) {
+    getValidationRules(request) {
         username = request.getParsedBody().get("username")
 
         return {
@@ -560,6 +560,9 @@ struct CreateUserRequestStruct implements RequestStructContract {
 | `validate`                            | the validator for this request                  |
 | `getDataFromRequest`                  | the declared fields that the request holds      |
 | `determineIfRequestContainsExtraData` | whether the request carries an undeclared field |
+
+Call a method on a field of the struct. Each field gives the same answer, so it does not
+matter which field you name.
 
 #### A field that holds a list
 
@@ -638,7 +641,7 @@ that repeats a field of one value gets `StatusCode.BAD_REQUEST` too. The
 handler then reads only the declared fields.
 
 ```text
-data = CreateUserRequestStruct.getDataFromRequest(request)
+data = CreateUserRequestStruct.username.getDataFromRequest(request)
 ```
 
 Warning: the middleware enforces the struct, so a route that names a struct does
