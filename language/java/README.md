@@ -559,6 +559,10 @@ subclass of the `WorkerApp` of its protocol. The classes are `entry.jetty.JettyA
 `entry.netty.NettyApp` and `entry.tomcat.TomcatApp`. Each one extends the `entry.abstract_.WorkerApp` of its protocol,
 which extends `entry.abstract_.App`.
 
+**The entry for one request must be `io.valkyrja.http.application.entry.cgi.CgiApp`.** A web server starts the process for
+each request. `CgiApp` boots, serves that request, and returns. It is not a worker entry, so it extends
+`entry.abstract_.App` and not `WorkerApp`.
+
 **In a starter app and in the template, the runtime entry must sit beside `App`**, in the package of the
 protocol. The default HTTP entry is `app.http.App`, and the entry for Jetty is `app.http.JettyApp`.
 [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
