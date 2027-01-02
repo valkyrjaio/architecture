@@ -47,4 +47,4 @@ contract ParameterContract
     public method areValuesValid() returns bool
 
     // Report an input that did not give what the parameter declares.
-    public method validateValues() returns itself throws CliRoutingArgumentValuesValidationException, CliRoutingOptionValuesValidationException
+    public method validateValues() returns nothing throws CliRoutingArgumentValuesValidationException, CliRoutingOptionValuesValidationException
