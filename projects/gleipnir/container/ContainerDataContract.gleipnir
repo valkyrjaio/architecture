@@ -1,9 +1,9 @@
 Gleipnir.Container
 
-import Gleipnir.Container.PublishCallback
+import Gleipnir.Container.ServicePublisher
 import Gleipnir.Container.ServiceId
 
 // The data that the build tool generates for the provider collection.
 contract ContainerDataContract
     // Get the publisher of each id.
-    public method getCallbacks() returns map of ServiceId to PublishCallback
+    public method getPublishers() returns map of ServiceId to ServicePublisher

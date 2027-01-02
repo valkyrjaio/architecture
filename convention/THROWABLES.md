@@ -240,7 +240,7 @@ catch (ContainerInvalidReferenceException $e) {}
 ```
 ValkyrjaRuntimeException (abstract)
 └── ContainerRuntimeException (abstract · always present)
-    └── ContainerInvalidPublishCallbackException (concrete)
+    └── ContainerInvalidPublisherException (concrete)
 
 ValkyrjaInvalidArgumentException (abstract)
 └── ContainerInvalidArgumentException (abstract · always present)

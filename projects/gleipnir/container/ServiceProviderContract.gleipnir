@@ -1,8 +1,8 @@
 Gleipnir.Container
 
-import Gleipnir.Container.PublishCallback
+import Gleipnir.Container.ServicePublisher
 import Gleipnir.Container.ServiceId
 
 contract ServiceProviderContract
     // Get the publisher of each id that this provider offers.
-    public method publishers() returns map of ServiceId to PublishCallback
+    public method publishers() returns map of ServiceId to ServicePublisher

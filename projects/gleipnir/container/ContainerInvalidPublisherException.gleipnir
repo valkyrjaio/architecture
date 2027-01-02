@@ -4,5 +4,5 @@ import Gleipnir.Container.ContainerRuntimeException
 import Gleipnir.Container.ServiceId
 
 // The publisher of an id cannot be called.
-exception ContainerInvalidPublishCallbackException extends ContainerRuntimeException
+exception ContainerInvalidPublisherException extends ContainerRuntimeException
     public constructor(ServiceId id)

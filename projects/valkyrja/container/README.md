@@ -74,7 +74,7 @@ container.bindAlias(ShortName, LongFullyQualifiedName)
 
 ### `bindSingleton` defers, `setSingleton` does not
 
-`bindSingleton` registers a callable and runs it on the first resolve, so nothing
+`bindSingleton` registers a factory and runs it on the first resolve, so nothing
 is built until something asks. `setSingleton` registers an object you already
 have.
 
@@ -182,14 +182,14 @@ tree, so a cached run would lose the binding.
 does not hold yet. `register` takes a provider and records which ids it publishes. Nothing runs
 until something resolves one of those ids.
 
-| Method        | Does                                                            |
-| ------------- | --------------------------------------------------------------- |
-| `register`    | records a provider's publishers                                 |
-| `has`         | answers whether an id has a publisher                           |
-| `getCallback` | returns the publisher of an id, or nothing                      |
-| `isDeferred`  | answers whether an id has a publisher that did not run          |
-| `isPublished` | answers whether the publisher of an id ran                      |
-| `publish`     | runs an id's publisher for the container, unless it ran already |
+| Method         | Does                                                            |
+| -------------- | --------------------------------------------------------------- |
+| `register`     | records a provider's publishers                                 |
+| `has`          | answers whether an id has a publisher                           |
+| `getPublisher` | returns the publisher of an id, or nothing                      |
+| `isDeferred`   | answers whether an id has a publisher that did not run          |
+| `isPublished`  | answers whether the publisher of an id ran                      |
+| `publish`      | runs an id's publisher for the container, unless it ran already |
 
 A publisher registers a singleton or a service under its own id, and it runs at most once for each container. A service that you register directly is never replaced by a publisher: `publish` does
 nothing when the container, or its parent, has a singleton or a service under the id. An alias does not count.

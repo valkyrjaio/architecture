@@ -62,7 +62,7 @@ Every class a port builds, where it sits, and what it does.
 | `Throwable/Exception/Abstract/ContainerInvalidArgumentException`  | the caller's-failure base                         |
 | `Throwable/Exception/Abstract/ContainerRuntimeException`          | the run-time-failure base                         |
 | `Throwable/Exception/ContainerCyclicAliasException`               | raised for an alias chain that returns to itself  |
-| `Throwable/Exception/ContainerInvalidPublishCallbackException`    | raised for a publisher that cannot be called      |
+| `Throwable/Exception/ContainerInvalidPublisherException`          | raised for a publisher that cannot be called      |
 | `Throwable/Exception/ContainerInvalidReferenceException`          | raised for a service id nothing registered        |
 | `Throwable/Exception/ContainerInvalidSingletonArgumentsException` | raised for arguments that a singleton cannot take |
 
@@ -76,14 +76,14 @@ container only. A child container gets a child collection, which starts as a clo
 
 ### Order
 
-| In                        | The order is                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------- |
-| the contract's operations | register, resolve, then inspect                                                                         |
-| within register           | the singleton, the service, the alias                                                                   |
-| within resolve            | the one for each kind, then the any-kind one                                                            |
-| within inspect            | `has`, the singleton, the service, the alias                                                            |
-| within the collection     | `getData`, `setFromData`, `register`, `has`, `getCallback`, `isDeferred`, `isPublished`, then `publish` |
-| the throwables            | the contract, the bases, then the concrete ones by name                                                 |
+| In                        | The order is                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| the contract's operations | register, resolve, then inspect                                                                          |
+| within register           | the singleton, the service, the alias                                                                    |
+| within resolve            | the one for each kind, then the any-kind one                                                             |
+| within inspect            | `has`, the singleton, the service, the alias                                                             |
+| within the collection     | `getData`, `setFromData`, `register`, `has`, `getPublisher`, `isDeferred`, `isPublished`, then `publish` |
+| the throwables            | the contract, the bases, then the concrete ones by name                                                  |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -241,16 +241,16 @@ resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:
 
-| Operation     | Answers                                            |
-| ------------- | -------------------------------------------------- |
-| `getData`     | export the publishers                              |
-| `setFromData` | replace every publisher, and forget which ones ran |
-| `register`    | record the publishers of a provider                |
-| `has`         | has an id a publisher                              |
-| `getCallback` | report the publisher of an id, or nothing          |
-| `isDeferred`  | has an id a publisher that did not run             |
-| `isPublished` | did the publisher of an id run                     |
-| `publish`     | run the publisher of an id for a container         |
+| Operation      | Answers                                            |
+| -------------- | -------------------------------------------------- |
+| `getData`      | export the publishers                              |
+| `setFromData`  | replace every publisher, and forget which ones ran |
+| `register`     | record the publishers of a provider                |
+| `has`          | has an id a publisher                              |
+| `getPublisher` | report the publisher of an id, or nothing          |
+| `isDeferred`   | has an id a publisher that did not run             |
+| `isPublished`  | did the publisher of an id run                     |
+| `publish`      | run the publisher of an id for a container         |
 
 An id is published when its publisher ran without a failure. A container looks first at the singletons and the
 services that it has, and then asks its collection. A child also counts the singletons and the services of its parent. So a service that code registers directly is never replaced by
