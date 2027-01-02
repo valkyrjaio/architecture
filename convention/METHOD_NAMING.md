@@ -66,12 +66,12 @@ this convention. It does not translate to every port.
 These four put a value into an object. The prefix says whether the host changes, and
 whether the value replaces what the host holds.
 
-| Prefix                 | The host            | The value the host held | Returns                                  |
-| ---------------------- | ------------------- | ----------------------- | ---------------------------------------- |
-| `set{Something}`       | **Is modified**     | Is replaced             | Nothing, or the host itself for chaining |
-| `add{Something}`       | **Is modified**     | Stays                   | Nothing, or the host itself for chaining |
-| `with{Something}`      | **Is not modified** | Is replaced in the copy | A **new** instance carrying the value    |
-| `withAdded{Something}` | **Is not modified** | Stays in the copy       | A **new** instance carrying both         |
+| Prefix                 | The host            | The value the host held | Returns                                                        |
+| ---------------------- | ------------------- | ----------------------- | -------------------------------------------------------------- |
+| `set{Something}`       | **Is modified**     | Is replaced             | Nothing, the host itself for chaining, or whether it succeeded |
+| `add{Something}`       | **Is modified**     | Stays                   | Nothing, the host itself for chaining, or whether it succeeded |
+| `with{Something}`      | **Is not modified** | Is replaced in the copy | A **new** instance carrying the value                          |
+| `withAdded{Something}` | **Is not modified** | Stays in the copy       | A **new** instance carrying both                               |
 
 **A `set` method never adds, and an `add` method never clears.** After `setErrors`, the
 host holds the errors of that call and no other. After `addError`, it holds the earlier
@@ -79,7 +79,9 @@ errors too.
 
 **A method that takes a key names one entry, so the rule applies to that entry.**
 `setVariable(name, value)` replaces the variable of that name, and every other variable
-stays. An `add` method on a collection with keys replaces the entry that has the same key.
+stays. In a collection with keys, an `add` or a `withAdded` method keeps every
+other entry. Where a key holds one value, it replaces the value of that key. Where a key
+holds a list, it appends to the list.
 
 `with` is the immutable form. It clones the host, sets the value on the clone, and
 returns the clone. The original is untouched, so a caller that holds a reference to it
