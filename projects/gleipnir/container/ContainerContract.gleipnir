@@ -51,3 +51,6 @@ contract ContainerContract
 
     // Get the id that an alias points to, or nothing when it is no alias.
     public method getAliasedId(ServiceId alias) returns ServiceId or nothing
+
+    // Get the factory of an id, a singleton factory included, or nothing when it has none.
+    public method getServiceFactory(ServiceId<T> id) returns ServiceFactory<T> or nothing

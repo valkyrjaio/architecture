@@ -205,6 +205,7 @@ changes nothing else.
 | `isService`           | has this id a factory, a singleton's included |
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
+| `getServiceFactory`   | report the factory of an id, or nothing       |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias.
@@ -278,20 +279,27 @@ shared parent.
 
 **The boot fills the parent, and then the parent is frozen.** The boot publishes each service that every unit
 of work shares, and after that no resolution in a child changes the parent. So one unit of work cannot leak a
-service into the next, and units of work that run at the same time read the parent without a lock.
+service into the next, and units of work that run at the same time only read the parent.
 
 A child resolves every id itself, in this order:
 
 1. An object that the child has built.
-2. An object that the parent has built. Every child shares it.
-3. A factory or a publisher, of the child or of the parent. It receives the child, and the child keeps the singleton
-   that it builds.
+2. A factory that the child has.
+3. An object that the parent has built. Every child shares it.
+4. A factory of the parent, or a publisher. It receives the child, and the child keeps the singleton that it builds.
 
-An alias follows the same rule. The child reads the aliases of the parent, and resolves the target itself. So an
-alias and its target always give the same object in one unit of work.
+So a registration in the child always wins. It also decides whether the id is a singleton. `getService` builds a new object for
+each call, so it takes only the factories, the one of the child first. The child reads a factory of the parent with
+`getServiceFactory`, because the parent would give the factory itself.
+
+An alias follows the same rule. The child reads the aliases of the parent, and resolves the target itself. So an alias of a singleton and the singleton itself give the same object in one unit of work.
 
 A service that the boot did not build is therefore built once for each unit of work. To share one object, resolve it in
 the parent before the first unit of work.
+
+Warning: an object that the parent built keeps the parent when it stores its container. What such an object resolves later is
+resolved in the parent, and stays there. So build in the parent only an object that resolves nothing after its
+construction.
 
 Code that registers in the parent after the boot changes what every later unit of work gets. The container does not
 prevent it, so a worker finishes the parent before it takes work.
