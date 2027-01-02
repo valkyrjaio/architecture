@@ -484,7 +484,10 @@ class ProviderCollection(ProviderCollectionContract):
         self._callbacks = dict(data.callbacks)
 
     def is_deferred(self, container: ContainerContract, key: str) -> bool:
-        return key in self._callbacks and not container.is_singleton(key) and not container.is_service(key)
+        return key in self._callbacks and not self.is_published(container, key)
+
+    def is_published(self, container: ContainerContract, key: str) -> bool:
+        return container.is_singleton(key) or container.is_service(key)
 
     def publish(self, container: ContainerContract, key: str) -> None:
         if self.is_deferred(container, key):

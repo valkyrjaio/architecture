@@ -181,16 +181,20 @@ tree, so a cached run would lose the binding.
 does not hold yet. `register` takes a provider and records which ids it publishes. Nothing runs
 until something resolves one of those ids.
 
-| Method       | Does                                                                          |
-| ------------ | ----------------------------------------------------------------------------- |
-| `register`   | records a provider's publishers                                               |
-| `has`        | answers whether an id has a publisher                                         |
-| `isDeferred` | answers whether an id has a publisher, and the container does not hold the id |
-| `publish`    | runs an id's publisher for the container, unless the container holds the id   |
+| Method        | Does                                                                         |
+| ------------- | ---------------------------------------------------------------------------- |
+| `register`    | records a provider's publishers                                              |
+| `has`         | answers whether an id has a publisher                                        |
+| `isDeferred`  | answers whether an id has a publisher, and is not published in the container |
+| `isPublished` | answers whether an id is published in the container                          |
+| `publish`     | runs an id's publisher for the container, unless the id is published already |
 
-A container holds an id when it, or its parent, has a singleton or a service under it. An
+An id is published when the container, or its parent, has a singleton or a service under it. An
 alias does not count. So a publisher registers a singleton or a service under its own id,
 because one that registers neither runs again on each resolution.
+
+`publish` fails for an id that has no publisher and is not published. Ask `has` first when a provider
+registers the id only in some cases.
 
 ```text
 providers = new ProviderCollection()
@@ -199,12 +203,13 @@ container = new Container(providers)
 providers.register(new LogServiceProvider())
 
 // Nothing has been built yet.
-providers.isDeferred(container, LoggerContract)  // true
+providers.isDeferred(container, LoggerContract)   // true
+providers.isPublished(container, LoggerContract)  // false
 
 // Resolving runs the publisher.
 logger = container.getSingleton(LoggerContract)
 
-providers.isDeferred(container, LoggerContract)  // false
+providers.isPublished(container, LoggerContract)  // true
 ```
 
 The publisher gets the container that you pass, so a service that the parent does not hold is registered in the child. Register
@@ -265,12 +270,12 @@ providers.setFromData(data)
 
 ## Failures
 
-| Failure                   | Raised when                                                                                                                     |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and that the container does not hold |
-| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton                          |
-| a cyclic alias            | an alias chain returns to itself                                                                                                |
-| an uncallable publisher   | a publisher reference cannot be called                                                                                          |
+| Failure                   | Raised when                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| an unregistered id        | nothing is registered under the id resolved, or `publish` gets an id that has no publisher and is not published |
+| arguments for a singleton | `get` or `getAliased` has arguments, and the id, or the id that the alias points to, holds a singleton          |
+| a cyclic alias            | an alias chain returns to itself                                                                                |
+| an uncallable publisher   | a publisher reference cannot be called                                                                          |
 
 Each is a failure rather than a fallback, so a missing registration surfaces where
 it happened rather than as a null further on.

@@ -76,14 +76,14 @@ as published when the container has a singleton or a service under it, and not b
 
 ### Order
 
-| In                        | The order is                                                              |
-| ------------------------- | ------------------------------------------------------------------------- |
-| the contract's operations | register, resolve, then inspect                                           |
-| within register           | the singleton, the service, the alias                                     |
-| within resolve            | the one for each kind, then the any-kind one                              |
-| within inspect            | `has`, the singleton, the service, the alias                              |
-| within the collection     | `getData`, `setFromData`, `register`, `has`, `isDeferred`, then `publish` |
-| the throwables            | the contract, the bases, then the concrete ones by name                   |
+| In                        | The order is                                                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| the contract's operations | register, resolve, then inspect                                                          |
+| within register           | the singleton, the service, the alias                                                    |
+| within resolve            | the one for each kind, then the any-kind one                                             |
+| within inspect            | `has`, the singleton, the service, the alias                                             |
+| within the collection     | `getData`, `setFromData`, `register`, `has`, `isDeferred`, `isPublished`, then `publish` |
+| the throwables            | the contract, the bases, then the concrete ones by name                                  |
 
 The registering operations come before the resolving ones because nothing
 resolves before something registers, and a reader of the contract meets the two
@@ -240,18 +240,21 @@ resolution of that id. A provider whose services nobody resolves never runs.
 
 The provider collection tracks this. Every port declares each of its operations:
 
-| Operation     | Answers                                                          |
-| ------------- | ---------------------------------------------------------------- |
-| `getData`     | export the publishers                                            |
-| `setFromData` | replace every publisher                                          |
-| `register`    | record the publishers of a provider                              |
-| `has`         | has an id a publisher                                            |
-| `isDeferred`  | has an id a publisher, while this container does not hold the id |
-| `publish`     | run the publisher of an id for this container                    |
+| Operation     | Answers                                                       |
+| ------------- | ------------------------------------------------------------- |
+| `getData`     | export the publishers                                         |
+| `setFromData` | replace every publisher                                       |
+| `register`    | record the publishers of a provider                           |
+| `has`         | has an id a publisher                                         |
+| `isDeferred`  | has an id a publisher, and is not published in this container |
+| `isPublished` | is an id published in this container                          |
+| `publish`     | run the publisher of an id for this container                 |
 
-A container holds an id when it has a singleton or a service under it. An alias does not count, so the
-publisher of an aliased id still runs. A child also holds what its parent holds. `publish` does nothing for an id that the container holds already, and it fails for any other id that has no
-publisher, so a wrong id shows where it is used. A worker calls it to prepare a service in the parent before the
+An id is published in a container that has a singleton or a service under it, whether a publisher or
+other code put it there. An alias does not count, so the publisher of an aliased id still runs. An id that is
+published in the parent is published in the child too. `publish` does nothing for an id that is published
+already, and it fails for any other id that has no publisher, so a wrong id shows where it is used. Code that
+cannot know whether an id has a publisher asks `has` or `isPublished` first. A worker calls it to prepare a service in the parent before the
 first request.
 
 **Register providers at boot only.** A parent and every child share the collection, so a provider that one unit
@@ -308,7 +311,7 @@ the alias and the target give different objects in the child.
 The component declares a throwable for each failure a caller can provoke:
 
 - an alias chain that returns to itself
-- a resolution of an id that nothing registered, or a publish of an id that has no publisher and that the container does not hold
+- a resolution of an id that nothing registered, or a publish of an id that has no publisher and is not published
 - a publisher that cannot be called, which `register` reports
 - arguments that `get` or `getAliased` receives for a singleton
 
