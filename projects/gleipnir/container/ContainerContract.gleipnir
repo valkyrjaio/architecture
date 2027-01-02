@@ -55,5 +55,8 @@ contract ContainerContract
     // Get a data object that represents the container.
     public method getData() returns ContainerDataContract
 
+    // Replace everything that the container holds with the registrations of a data object. No object that is built stays.
+    public method setFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException
+
     // Add the registrations of a data object to the container. An entry replaces the one of the same kind with the same id, and an object that is built stays.
     public method addFromData(ContainerDataContract data) returns nothing throws ContainerCyclicAliasException

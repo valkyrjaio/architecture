@@ -86,7 +86,7 @@ in something both include rather than in a base one extends.
 | within register             | the singleton, the service, the alias                   |
 | within resolve              | the one for each kind, then the any-kind one            |
 | within inspect              | `has`, the singleton, the service, the alias            |
-| within the registration set | `getData`, then `addFromData`                           |
+| within the registration set | `getData`, `setFromData`, then `addFromData`            |
 | the throwables              | the contract, the bases, then the concrete ones by name |
 
 The registering operations come before the resolving ones because nothing
@@ -176,12 +176,17 @@ and nothing else.
 
 ### Export and import
 
-`getData` exports the whole registration set and `addFromData` imports one. This
+`getData` exports the whole registration set. `setFromData` and `addFromData` each import one. An import
 is how a generated data class replaces the provider walk
 ([`DATA_CACHE.md`](../../../convention/DATA_CACHE.md)), and how a child container
 receives its parent's registrations.
 
-**An import adds to what the container holds.** The parts of the data are the aliases, the
+**`setFromData` replaces everything that the container holds.** Only the registrations of the data
+are left, as in a new container that is built from that data. The built objects go, and no
+id counts as published. That includes the objects that an entry stored, such as the application
+and the container itself, so an entry loads its data with `addFromData`.
+
+**`addFromData` adds to what the container holds.** The parts of the data are the aliases, the
 publishers, the factories and the singleton bindings. When the container and the import
 hold the same id in the same part, the imported entry replaces the held one. The container
 keeps every other entry. An alias therefore stays when the import has a factory for the
@@ -194,6 +199,9 @@ singleton binding makes a held service of the same id a singleton.
 The data holds no built object, and it does not tell which publishers ran. An object that
 is built therefore stays, and `get` and `getSingleton` go on returning it. An imported
 publisher never runs for an id that is published already.
+
+Each of the two checks the aliases before it changes the container. So a container whose
+import fails is the same as before.
 
 ---
 
@@ -221,7 +229,8 @@ changes nothing else.
 | `isAlias`             | is this id an alias                           |
 | `getAliasedId`        | report the id an alias names                  |
 | `getData`             | export the registration set                   |
-| `addFromData`         | import a registration set                     |
+| `setFromData`         | replace everything with a registration set    |
+| `addFromData`         | add a registration set                        |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias. It passes none to the
