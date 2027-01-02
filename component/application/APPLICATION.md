@@ -422,6 +422,10 @@ the controllers, the routing data and the providers. Only the server that drives
 them differs, so the runtime entry sits beside `App` with no directory of its
 own.
 
+**A port whose default entry is a persistent worker also has an entry for one
+request.** That entry gets a directory and a `<Runtime>App` name too, and it extends
+`Entry/Abstract/App`, and not the worker base. The README of the language names it.
+
 Warning: never name a runtime entry `App` inside a runtime directory. That yields
 several entries named `App` inside one protocol, and a reader cannot tell them
 apart by name. A runtime is also not always what tells two entries apart. Queue

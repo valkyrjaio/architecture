@@ -100,7 +100,7 @@ it.
 - **`sindri`** is a dev-only Cli application that reads source with JavaParser. It needs the `-sources.jar` of the framework
   ([detail](README.md#6-sindri--cache-generation)).
 - **Entries:** `App` is the default HTTP entry, on the `HttpServer` of the JDK. The entry of another runtime lives in
-  `entry.<runtime>` ([detail](README.md#10-entries)).
+  `entry.<runtime>`, and `entry.cgi.CgiApp` serves one request ([detail](README.md#10-entries)).
 - **Optional adapters:** declare each runtime SDK as `compileOnly`, in every CI build that compiles `src`
   ([detail](README.md#the-sdk-of-a-runtime-is-optional)).
 - **Request data:** use a `LinkedHashMap`, and never the parameter map of the servlet API
