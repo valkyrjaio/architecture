@@ -527,7 +527,8 @@ cookie parameters. The client does not change a `Cookie` header that the request
 holds.
 
 **The parser of the `Cookie` header decodes each percent escape in a value**, so `%20`
-becomes a space and `%2B` becomes a plus sign.
+becomes a space and `%2B` becomes a plus sign. It reads a bare plus sign as a space,
+because a client can still hold a cookie whose value was written with the rules of a form.
 
 ---
 
