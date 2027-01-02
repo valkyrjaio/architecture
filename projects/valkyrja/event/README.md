@@ -207,11 +207,11 @@ forms reach the same listeners.
 
 ### Asking what is registered
 
-| Method                   | Returns                                |
-| ------------------------ | -------------------------------------- |
-| `getListeners`           | every listener                         |
-| `getEvents`              | every event anything is registered for |
-| `getEventsWithListeners` | every event, with its listeners        |
+| Method                   | Returns                         |
+| ------------------------ | ------------------------------- |
+| `getListeners`           | every listener                  |
+| `getEvents`              | every event that has listeners  |
+| `getEventsWithListeners` | every event, with its listeners |
 
 ## Exporting and importing
 

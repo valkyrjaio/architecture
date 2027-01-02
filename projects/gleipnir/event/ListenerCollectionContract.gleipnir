@@ -17,7 +17,7 @@ contract ListenerCollectionContract
     // Check whether the collection has a listener with this name.
     public method hasListenerById(string listenerId) returns bool
 
-    // Add a listener to its event. A listener of the same event with the same name is replaced, and keeps its place.
+    // Add a listener to its event. A listener of the same event with the same name is replaced, and keeps its place. Two events must not have listeners with the same name.
     public method addListener(ListenerContract listener) returns nothing
 
     // Remove the listener with the name of this one.
