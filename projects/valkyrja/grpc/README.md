@@ -309,7 +309,7 @@ as one could not tell a slow call from an abandoned one.
 | Asks on the cancellation | Does                                  |
 | ------------------------ | ------------------------------------- |
 | `isCancelled`            | answers whether the caller gave up    |
-| `getReason`              | reads why the call was cancelled      |
+| `getReason`              | reads why the call was canceled       |
 | `throwIfCancelled`       | throws instead of answering           |
 | `onCancelled`            | runs a listener when the call cancels |
 
@@ -318,7 +318,7 @@ checks for an empty value. The sentinel deadline is a finite far-future instant
 rather than an unbounded one, so arithmetic on it cannot overflow.
 
 The reason connects the cancellation and the deadline. A cancellation reports
-either that the caller cancelled or that the deadline passed, so code tests the
+either that the caller canceled or that the deadline passed, so code tests the
 cancellation and reads the reason where the difference matters.
 
 ### Cancellation is cooperative
@@ -372,7 +372,7 @@ implement several.
 | `SendingResponse` | always                                | the response               |
 | `ResponseSent`    | always                                | nothing                    |
 
-A cancelled call skips every remaining stage before `SendingResponse`.
+A canceled call skips every remaining stage before `SendingResponse`.
 
 Each stage's contract declares one method, named for the stage, and that method
 takes the stage's own handler as its last parameter. Calling the handler passes
