@@ -37,7 +37,7 @@ contract OutputContract
     public method writeMessages() returns a copy throws CliInteractionFileWriteException, CliInteractionStreamWriteException, CliInteractionUnwritableStreamException, anything
 
     // Write one message, and get a copy that records it. The rules of `writeMessages` for a silent and a quiet output apply.
-    public method writeMessage(MessageContract message) returns a copy throws CliInteractionFileWriteException, CliInteractionStreamWriteException, CliInteractionUnwritableStreamException
+    public method writeMessage(MessageContract message) returns a copy throws CliInteractionFileWriteException, CliInteractionStreamWriteException, CliInteractionUnwritableStreamException, anything
 
     // Get the writers. The first one that takes a message writes it, and the output writes each other message itself.
     public method getWriters() returns list of WriterContract
