@@ -784,13 +784,18 @@ any other missing field. An empty JSON array stays in the data as an empty list.
 
 **Each other field takes one value, and the struct refuses a request with more.** A query
 or a form can repeat a name. The struct throws `HttpStructRepeatedFieldException` for such
-a name, and never drops a value without a report. A JSON field holds one value, which can
-be an array, so a JSON struct refuses nothing here. A validation rule checks the type of a JSON value.
+a name, and never drops a value without a report.
 
+- **The source of the struct decides whether it makes the check.** A struct that reads the
+  query or the parsed body makes it, because those collections map a name to a list of
+  values. A struct that reads the parsed JSON never makes it. A name has one value there,
+  which can be an array, and a validation rule checks the type of that value.
 - **`getDataFromRequest` makes the check**, so it holds on a route without
-  `RequestStructMiddleware` too. The check is a protected step, `validateOneValue`, which
-  takes the name of the field and its values. An application overrides it to accept the
-  request, and the field then takes the first value.
+  `RequestStructMiddleware` too. It calls the protected step `validateOneValue` once for
+  each field that takes one value and that the request holds. The step takes the name of
+  the field and the values of that name, and it throws when there is more than one.
+- **An application overrides `validateOneValue` to accept the request.** The field then
+  takes the first value.
 - **The client gets a 400.** The exception extends `HttpResponseException` and carries the
   status `BAD_REQUEST`. The request handler answers it with that status, as it answers
   every `HttpResponseException`. The exception also implements the throwable contract of Http Struct.

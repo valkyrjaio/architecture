@@ -617,8 +617,8 @@ takes the first value:
 protected validateOneValue(name, values) { }
 ```
 
-A JSON request is different. Any field can hold an array there, and the struct does not
-refuse it. Check the type of the value in `getValidationRules`.
+A struct that reads the parsed JSON makes no such check. Any field can hold an array there,
+and the struct does not refuse it. Check the type of the value in `getValidationRules`.
 
 #### Enforce the struct on a route
 
