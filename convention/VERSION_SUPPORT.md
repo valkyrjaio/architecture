@@ -58,7 +58,7 @@ It is the runtime that the preview needs.
 | :------ | :---------------- | :------ | :---------------- | :---- | :----- |
 | 25 (*)  | 8.4 – 8.6         | —       | —                 | —     | —      |
 | 26      | 8.4.27 – 8.6 (**) | 21 – 25 | 22+               | 1.26+ | 3.14+  |
-| 27      | 8.5 – 8.6         | 23 – 25 | (***)             | (***) | (***)  |
+| 27      | 8.5 – 8.6         | 23 – 25 | 24.13+ (****)     | (***) | (***)  |
 | 28      | 8.6+              | 25+     | (***)             | (***) | (***)  |
 
 (*) PHP is the only port with a version 25 line. Every other port starts at
@@ -69,6 +69,9 @@ package does not install on an earlier 8.4 release.
 
 (***) This document sets no runtime range for the version. The mark does not mean
 "unsupported".
+
+(****) Each earlier release of Node 24 refuses a part of a `multipart/form-data` body whose
+field name has no quotes, and a part with both `filename` and `filename*`.
 
 ## Where each port publishes this
 
