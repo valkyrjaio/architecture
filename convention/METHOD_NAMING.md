@@ -74,18 +74,22 @@ whether the value replaces what the host holds.
 | `withAdded{Something}` | **Is not modified** | Stays in the copy       | A **new** instance carrying both                               |
 
 **A `set` method never adds, and an `add` method never clears.** After `setErrors`, the
-host holds the errors of that call and no other. After `addError`, it holds the earlier
+host holds the errors of that call and no other. After `addErrors`, it holds the earlier
 errors too.
 
-**A method that takes a key names one entry, so the rule applies to that entry.**
-`setVariable(name, value)` replaces the variable of that name, and every other variable
-stays. In a collection with keys, an `add` or a `withAdded` method keeps every
-other entry. Where a key holds one value, it replaces the value of that key. Where a key
-holds a list, it appends to the list.
+**With a key, the rule applies to one entry.** Every other entry always stays:
+
+- `set` takes the key and the value, and it replaces that entry, such as
+  `setVariable(name, value)`.
+- `add` takes an item that holds its own key, such as `add(cookie)`. Where the collection
+  holds one value for a key, the new item replaces the one with the same key. Where it holds
+  a list, the item joins the list.
 
 `with` is the immutable form. It clones the host, sets the value on the clone, and
 returns the clone. The original is untouched, so a caller that holds a reference to it
 sees no change.
+
+`withAdded` follows every rule of `with`. Only the earlier value differs.
 
 ---
 
