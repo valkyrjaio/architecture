@@ -83,7 +83,8 @@ errors too.
   `setVariable(name, value)`.
 - `add` takes an item that holds its own key, such as `add(cookie)`. Where the collection
   holds one value for a key, the new item replaces the one with the same key. Where it holds
-  a list, the item joins the list.
+  a list, the item joins the list. `add` and `withAdded` take the key and the value only for
+  such a list, for example `withAddedAttribute(name, value)`.
 
 `with` is the immutable form. It clones the host, sets the value on the clone, and
 returns the clone. The original is untouched, so a caller that holds a reference to it
