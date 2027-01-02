@@ -24,7 +24,7 @@ contract OutputContract
     // Check whether a message was not written.
     public method hasUnwrittenMessage() returns bool
 
-    // Get a copy with other messages to write, which replace every message.
+    // Get a copy with other messages to write, which replace every message that was not written.
     public method withMessages(many MessageContract messages) returns a copy
 
     // Get a copy with more messages to write, at the end.
@@ -45,7 +45,7 @@ contract OutputContract
     // Get a copy with other writers, which replace every writer.
     public method withWriters(many WriterContract writers) returns a copy
 
-    // Check whether a question reads an answer. When it does not, the question takes its default answer.
+    // Check whether a question reads an answer. When it does not, the question takes its default answer. The question of a quiet or a silent output takes its default answer in each case.
     public method isInteractive() returns bool
 
     // Get a copy that is interactive, or not.

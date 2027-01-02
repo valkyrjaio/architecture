@@ -8,5 +8,5 @@ contract WriterContract
     // Check whether this writer writes the message.
     public method shouldWriteMessage(MessageContract message) returns bool
 
-    // Write a message, and get the output that records it.
+    // Write a message, and get the output that records it. The writer of a question asks again after an answer that is not valid.
     public method write<T is OutputContract>(T output, MessageContract message) returns T throws anything

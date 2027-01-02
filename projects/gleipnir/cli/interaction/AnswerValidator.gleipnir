@@ -1,4 +1,4 @@
 Gleipnir.Cli.Interaction
 
 // Check what a person typed.
-function AnswerValidator(string response) returns bool
+function AnswerValidator(string response) returns bool throws anything

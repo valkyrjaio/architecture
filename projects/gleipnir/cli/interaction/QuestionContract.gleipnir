@@ -18,5 +18,5 @@ contract QuestionContract extends MessageContract
     // Get a copy with another answer.
     public method withAnswer(AnswerContract answer) returns a copy
 
-    // Read one line of the standard input, and get the answer with it. An empty line, or no line, gives the answer as it was. The rest of the input stays for the next question.
+    // Read one line of the standard input, and get the answer with it, without the spaces around it. An empty line, or no line, gives the answer as it was. The rest of the input stays for the next question.
     public method ask() returns AnswerContract

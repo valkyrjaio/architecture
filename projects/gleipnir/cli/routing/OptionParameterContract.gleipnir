@@ -13,7 +13,7 @@ contract OptionParameterContract extends ParameterContract
     // Get a copy with other short names, which replace every one.
     public method withShortNames(many string shortNames) returns a copy
 
-    // Get a copy with more short names.
+    // Get a copy with more short names. A name that is there already is not added again.
     public method withAddedShortNames(many string shortNames) returns a copy
 
     // Get whether the input must have the option.
@@ -43,7 +43,7 @@ contract OptionParameterContract extends ParameterContract
     // Get a copy with other valid values, which replace every one.
     public method withValidValues(many string validValues) returns a copy
 
-    // Get a copy with more valid values.
+    // Get a copy with more valid values. A value that is there already is not added again.
     public method withAddedValidValues(many string validValues) returns a copy
 
     // Check whether the option has a default value.

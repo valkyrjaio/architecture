@@ -9,19 +9,19 @@ contract AnswerContract extends MessageContract
     // Get the answer that counts when the person gives none.
     public method getDefaultResponse() returns string
 
-    // Get a copy with another default answer.
+    // Get a copy with another default answer. It becomes a valid answer, and the answer of the person too when nobody answered yet.
     public method withDefaultResponse(string defaultResponse) returns a copy
 
     // Get the answers that are valid.
     public method getAllowedResponses() returns list of string
 
-    // Get a copy with other valid answers, which replace every one.
+    // Get a copy with other valid answers, which replace every one. The default answer is always valid.
     public method withAllowedResponses(many string allowedResponses) returns a copy
 
     // Get what the person answered, or the default answer.
     public method getUserResponse() returns string
 
-    // Get a copy with another answer of the person.
+    // Get a copy with another answer of the person. The copy counts as answered.
     public method withUserResponse(string userResponse) returns a copy
 
     // Check whether the answer has a validator.
@@ -43,4 +43,4 @@ contract AnswerContract extends MessageContract
     public method withHasBeenAnswered(bool hasBeenAnswered) returns a copy
 
     // Check whether the answer is one of the valid answers, or the validator accepts it.
-    public method isValidResponse() returns bool
+    public method isValidResponse() returns bool throws anything

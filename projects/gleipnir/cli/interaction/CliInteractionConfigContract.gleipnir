@@ -5,7 +5,7 @@ contract CliInteractionConfigContract
     // Whether a command that succeeds writes nothing.
     public writable property bool isQuiet
 
-    // Whether a question reads an answer.
+    // Whether a question reads an answer. A question of a quiet or a silent run takes its default answer in each case.
     public writable property bool isInteractive
 
     // Whether nothing is written.
