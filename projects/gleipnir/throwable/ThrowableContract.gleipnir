@@ -1,0 +1,6 @@
+Gleipnir.Throwable
+
+// The contract of every exception of every project. A caller tests for it to find them all.
+contract ThrowableContract
+    // Get a code for this failure. The same failure always has the same code, and the code holds neither the message nor an argument.
+    public method getTraceCode() returns string
