@@ -492,12 +492,12 @@ target. So `getHeaderLine("Host")` and `getUri()` name the same host for such a 
   in the received header is gone with the rest of it.
 - **A request with no `Host` header gets one from the target.**
 - **Any other target changes nothing.** The uri then takes its host from the `Host` header.
-- **The scheme of the target does not count.** A client can write `https` there over a plain
-  connection. The scheme of the uri comes from the same source as for any other request.
+- **The scheme of the target does not count.** RFC 9112, section 3.3, takes it from the
+  target, but a client can write `https` there over a plain connection. Valkyrja takes the
+  scheme from the same source as for any other request.
 - **A target with no path has the path `/`**, also when a query follows the host. An empty
   path of an `http` uri is equal to `/` (RFC 9110, section 4.2.3). That section excepts
-  `OPTIONS`, where an empty path means the whole server. Valkyrja gives the path `/` there
-  too. So `http://example.com?next=/admin` has the host `example.com`, the path `/` and the query
+  `OPTIONS`, but Valkyrja gives the path `/` there too. So `http://example.com?next=/admin` has the host `example.com`, the path `/` and the query
   `next=/admin`.
 
 Each factory method that reads a request from a server applies this rule. A
