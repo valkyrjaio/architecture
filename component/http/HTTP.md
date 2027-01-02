@@ -462,7 +462,7 @@ parameter collection's `get` returns null for a missing name. The uploaded file 
 A JSON `null` and a missing name both give null from `get`, so `has` tells them
 apart. `getValues` returns a list of one null for a JSON `null`.
 
-**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array.
+**A struct field reads `get`.** A field that declares a list reads `getValues`. A list field therefore takes every value of a query name, and the elements of a JSON array. [One value or a list](#one-value-or-a-list) says how a field declares a list, and what a repeated name does to any other field.
 
 **A port reads the raw source.** A runtime that parses the query, the form or
 the cookies before the port sees them can drop a repeated name or rewrite a name.
@@ -764,6 +764,68 @@ data is a failure. A response struct declares what the application returns.
 
 A struct is how an application gets a validated, typed value out of an untyped
 request. Every port must have the struct subcomponent.
+
+### One value or a list
+
+**The struct decides whether a field holds one value or a list.** A field holds one value
+by default, so a query or a form gives a list only where the application expects one. If a repeated name
+became a list by itself, the client would decide the type: `?tag=a` would give a text, and
+`?tag=a&tag=b` a list. A client could then hand a list to code that expects a text, by
+accident or on purpose.
+
+**A struct names its list fields in `getListFields`.** The method returns the name of each
+field that holds a list. By default it returns an empty list, so each field takes one
+value until a struct overrides the method. It is a protected step
+([`EXTENSIBILITY.md`](../../convention/EXTENSIBILITY.md)), and `RequestStructContract`
+does not declare it, because only the struct itself reads it.
+
+**A list field always gives a list**, also for one value. `getDataFromRequest` reads
+`getValues` for it:
+
+| The request holds                                 | A list field gets               |
+| ------------------------------------------------- | ------------------------------- |
+| a name with one or more values                    | every value, in order           |
+| a JSON array                                      | its elements, in order          |
+| an empty JSON array                               | an empty list                   |
+| a JSON value that is not an array, such as `null` | a list of that one value        |
+| no such name                                      | nothing: the data leaves it out |
+
+**The data leaves out a list field that the request does not hold**, as it leaves out
+any other missing field. An empty JSON array stays in the data as an empty list.
+
+**Each other field takes one value, and the struct refuses a request with more.** A query
+or a form can repeat a name. The struct throws `HttpStructRepeatedFieldException` for such
+a name, and never drops a value without a report.
+
+- **The source of the struct decides whether it makes the check.** A struct that reads the
+  query or the parsed body makes it, because those collections map a name to a list of
+  values. A struct that reads the parsed JSON never makes it. A name has one value there,
+  which can be an array, and a validation rule checks the type of that value.
+- **`getDataFromRequest` makes the check**, so it holds on a route without
+  `RequestStructMiddleware` too. It calls the protected step `validateOneValue` once for
+  each field that takes one value and that the request holds. The step takes the name of
+  the field and the values of that name, and it throws when there is more than one.
+- **An application overrides `validateOneValue` to accept the request.** The field then
+  takes the first value.
+- **The client gets a 400.** The exception extends `HttpResponseException` and carries the
+  status `BAD_REQUEST`. The request handler answers it with that status, as it answers
+  every `HttpResponseException`.
+- **The message is `The field {name} takes one value.`** The name is the one that the
+  struct declares.
+
+`RequestStructMiddleware` reads the data with `getDataFromRequest` before the handler of
+the route runs. It catches this exception, and answers with the status `BAD_REQUEST`. The
+check comes after the check for extra data and before the validation rules, so no rule
+judges a request that the struct refuses.
+
+**The name of a field is the literal name in the request.** A form that sends `tags[]`
+has a field with the name `tags[]`. The struct declares that name with its brackets,
+`getListFields` returns it with them, and the data holds it under the same name. The
+brackets alone do not declare a list, so the struct refuses a repeated `tags[]` that
+`getListFields` does not name.
+
+**`determineIfRequestContainsExtraData` compares names only.** A repeated name that the
+struct declares is not extra data.
 
 ---
 

@@ -547,3 +547,35 @@ Http/Application/Entry/
 **In a starter app and in the template, the runtime entry must sit beside `App`**, in the namespace of the
 protocol. The default HTTP entry is `App\Http\App`, and the entry for OpenSwoole is `App\Http\OpenSwooleApp`. Never write
 `App\Http\OpenSwoole\App`. [`APPLICATION.md`](../../component/application/APPLICATION.md#entry-points) gives the reason.
+
+---
+
+## 12. Structs
+
+**A request struct is an enum, and each case is one field.** The name of a field is the name of its case. In a backed enum,
+it is the value of the case.
+
+**A field whose name is not a valid PHP identifier needs a string-backed enum.** A case cannot have the name `tags[]`, so
+the value of the case holds it. PHP requires a value for each case of a backed enum, so every other field states its name too:
+
+```php
+enum SearchRequestStruct: string implements RequestStructContract
+{
+    use QueryRequestStruct;
+
+    case term = 'term';
+    case tags = 'tags[]';
+
+    protected function getListFields(): array
+    {
+        return [self::tags->value];
+    }
+}
+```
+
+The trait says what the struct reads: `QueryRequestStruct` reads the query, `ParsedBodyRequestStruct` the form, and
+`JsonRequestStruct` the parsed JSON. In an enum without values, return `self::tags->name`.
+
+**`getListFields` and `validateOneValue` in the enum take no `#[Override]`.** Both methods come from the trait, and the
+contract declares neither. PHP stops with a fatal error for the attribute on such a method.
+[`HTTP.md`](../../component/http/HTTP.md#one-value-or-a-list) defines both methods.

@@ -319,7 +319,7 @@ enum CreateMemberStruct implements RequestStructContract {
     case fullName
     case email
 
-    static getValidationRules(request) {
+    getValidationRules(request) {
         parsedBody = request.getParsedBody()
 
         fullName = parsedBody.get(self.fullName.name)

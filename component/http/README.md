@@ -541,7 +541,7 @@ struct CreateUserRequestStruct implements RequestStructContract {
 
     field username
 
-    static getValidationRules(request) {
+    getValidationRules(request) {
         username = request.getParsedBody().get("username")
 
         return {
@@ -558,8 +558,72 @@ struct CreateUserRequestStruct implements RequestStructContract {
 | ------------------------------------- | ----------------------------------------------- |
 | `getValidationRules`                  | the rules each field satisfies                  |
 | `validate`                            | the validator for this request                  |
-| `getDataFromRequest`                  | the declared fields, and nothing else           |
+| `getDataFromRequest`                  | the declared fields that the request holds      |
 | `determineIfRequestContainsExtraData` | whether the request carries an undeclared field |
+
+Call a method on a field of the struct. Each field gives the same answer, so it does not
+matter which field you name.
+
+#### A field that holds a list
+
+A field takes one value by default. Override `getListFields` to name each field that holds
+a list. The method is protected, and it returns an empty list by default.
+
+A query or a form gives a list only where your application expects one. If a repeated name
+became a list by itself, the client would decide the type that your code gets:
+
+| The query          | `tag` or `email` would hold         |
+| ------------------ | ----------------------------------- |
+| `?tag=a`           | a text                              |
+| `?tag=a&tag=b`     | a list                              |
+| `?email=x&email=y` | a list, in code that expects a text |
+
+A client can send the last one by accident or on purpose.
+
+```text
+struct SearchRequestStruct implements RequestStructContract {
+
+    field term
+    field id
+    field tags = "tags[]"
+
+    protected getListFields() {
+        return ["id", "tags[]"]
+    }
+}
+```
+
+```text
+// ?term=a&id=42&id=43&tags[]=red
+data = SearchRequestStruct.term.getDataFromRequest(request)
+
+// { "term": "a", "id": ["42", "43"], "tags[]": ["red"] }
+```
+
+A list field gives a list for one value too. In a JSON request it takes the elements of the
+array. The data leaves out a field that the request does not hold, and it does so for a
+list field too.
+
+A bracket in a name is a literal character. Declare the field with the name that the form
+sends, such as `tags[]`, and return that same name from `getListFields`.
+
+Warning: read a list field with `getValues` in `getValidationRules` too, and give rules
+for each value. `get` gives only the first value of a name in a query or a form, so no rule
+would check the other values.
+
+**A struct refuses a query or a form that repeats any other field.** In the example,
+`?term=a&term=b` throws `HttpStructRepeatedFieldException`, and the client gets a 400. To
+accept such a request, override the protected step `validateOneValue`. The field then
+takes the first value:
+
+```text
+protected validateOneValue(name, values) { }
+```
+
+A struct that reads the parsed JSON makes no such check. Any field can hold an array there,
+and the struct does not refuse it. Check the type of the value in `getValidationRules`.
+
+#### Enforce the struct on a route
 
 Name the struct on the route, and the framework's own middleware enforces it.
 
@@ -572,11 +636,12 @@ store() { }
 
 `RequestStructMiddleware` runs at the stage that follows the match. It answers a
 request that fails validation with `StatusCode.BAD_REQUEST`, and it answers a
-request that carries an undeclared field with `StatusCode.CONTENT_TOO_LARGE`. The
+request that carries an undeclared field with `StatusCode.CONTENT_TOO_LARGE`. A request
+that repeats a field of one value gets `StatusCode.BAD_REQUEST` too. The
 handler then reads only the declared fields.
 
 ```text
-data = CreateUserRequestStruct.getDataFromRequest(request)
+data = CreateUserRequestStruct.username.getDataFromRequest(request)
 ```
 
 Warning: the middleware enforces the struct, so a route that names a struct does
