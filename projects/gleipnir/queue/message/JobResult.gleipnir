@@ -17,5 +17,5 @@ enum JobResult is string
     // Check whether the job is over, which is every result except `RETRY`.
     public method isTerminal() returns bool
 
-    // Check whether the job is over and did not succeed.
+    // Check whether the job goes to the place for the jobs that did not succeed, which is `FAIL` and `DEAD_LETTER`.
     public method isDeadLettered() returns bool
