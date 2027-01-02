@@ -478,6 +478,20 @@ The uri is the address in parts, and each part has its own reader:
 `getAuthority`. `getHostPort` and `getSchemeHostPort` return the combined
 forms, and `isSecure` answers whether the scheme is secure.
 
+A client can send a whole uri as the request target. The host of that uri then replaces the
+`Host` header, because a server must ignore the header there. An application that reads the
+header must not get a host that the server ignored:
+
+```text
+// GET http://shop.example/cart
+// Host: other.example
+host = request.getHeaders().getHeaderLine(HeaderName.HOST)    // "shop.example"
+host = request.getUri().getHost()                             // "shop.example"
+```
+
+Warning: the server parameters keep what the server received. Read the host from the uri or
+from the header, and not from `getServerParams`.
+
 ### The body is a stream
 
 A message body is a stream in every port, and every port has these operations:

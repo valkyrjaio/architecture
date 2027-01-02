@@ -482,6 +482,30 @@ The exception extends the invalid argument base of Http Message.
 for every method there. Each factory method that reads a request from a server throws
 `HttpRequestInvalidMethodException` for `ANY`, as it does for an unknown method.
 
+**The host of a full uri target replaces the `Host` header.** A client can send the whole
+uri as the request target, as in `GET http://shop.example/cart`. RFC 9112, section 3.2.2,
+requires the server to ignore the received `Host` header there, and to use the host of the
+target. So `getHeaderLine("Host")` and `getUri()` name the same host for such a request.
+
+- **The header holds the host of the target, and its port when the target has one.** It
+  holds no user information (RFC 9112, section 3.2), and the uri holds none either. A port
+  in the received header is gone with the rest of it. When the target has no port,
+  `getUri().getPort()` gives 0, as for any uri without one.
+- **A request with no `Host` header gets one from the target.**
+- **A target that is only a path, or `*`, changes nothing.** The uri then takes its host from
+  the `Host` header.
+- **The scheme of the target does not count.** RFC 9112, section 3.3, takes it from the
+  target, but a client can write `https` there over a plain connection. Valkyrja takes the
+  scheme from the same source as for any other request.
+- **A target with no path has the path `/`**, also when a query follows the host. An empty
+  path of an `http` uri is equal to `/` (RFC 9110, section 4.2.3). That section excepts
+  `OPTIONS`, but Valkyrja gives the path `/` there too. So `http://example.com?next=/admin`
+  has the host `example.com`, the path `/` and the query `next=/admin`.
+
+Each factory method that reads a request from a server applies this rule. A
+`RequestReceived` middleware runs later, so it can still replace the host, such as with the
+one that a trusted proxy forwards.
+
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
