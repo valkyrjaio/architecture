@@ -792,8 +792,8 @@ be an array, so a JSON struct refuses nothing here.
   takes the name of the field and its values. An application overrides it to accept the
   request, and the field then takes the first value.
 - **The client gets a 400.** The exception extends `HttpResponseException` and carries the
-  status `BAD_REQUEST`, so the request handler answers with that status. It also
-  implements the throwable contract of Http Struct.
+  status `BAD_REQUEST`. The request handler answers it with that status, as it answers
+  every `HttpResponseException`. The exception also implements the throwable contract of Http Struct.
 - **The message is `The field {name} takes one value.`** The name is the one that the
   struct declares.
 

@@ -604,8 +604,9 @@ list field too.
 A bracket in a name is a literal character. Declare the field with the name that the form
 sends, such as `tags[]`, and return that same name from `getListFields`.
 
-Warning: read a list field with `getValues` in `getValidationRules` too. `get` gives only
-the first value of a name in a query or a form, so no rule would check the other values.
+Warning: read a list field with `getValues` in `getValidationRules` too, and give rules
+for each value. `get` gives only the first value of a name in a query or a form, so no rule
+would check the other values.
 
 **A struct refuses a query or a form that repeats any other field.** In the example,
 `?term=a&term=b` throws `HttpStructRepeatedFieldException`, and the client gets a 400. To
