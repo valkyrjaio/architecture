@@ -112,12 +112,14 @@ The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti). Each
 component's directory here holds its contract and the master copy of its README.
 A protocol component also holds one directory for each subcomponent:
 
-| Entry            | Is                                                                                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| `<NAME>.md`      | the contract: the hierarchy, the names and the behavior every port implements                            |
-| `contracts.json` | the proto: the shape of each contract, as [`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md) defines it |
-| `README.md`      | the master copy of that component's README, which every port carries                                     |
-| `<sub>/`         | the proto of one subcomponent, and the master copy of its README                                         |
+| Entry       | Is                                                                            |
+| ----------- | ----------------------------------------------------------------------------- |
+| `<NAME>.md` | the contract: the hierarchy, the names and the behavior every port implements |
+| `README.md` | the master copy of that component's README, which every port carries          |
+| `<sub>/`    | the master copy of one subcomponent's README                                  |
+
+The proto of a component, `contracts.json`, lives in `projects/gleipnir/`, and
+[`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md) defines it.
 
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples

@@ -74,12 +74,12 @@ Each language spells the path as it spells a namespace:
 
 ## The proto
 
-**Each component has one proto, `component/<name>/contracts.json`.** The proto is the definition of the shape: the names, the
+**Each component has one proto, `projects/gleipnir/<name>/contracts.json`.** The proto is the definition of the shape: the names, the
 order, the arguments, the results and the throwables. The component document holds the behavior and the reasons, and it does
-not repeat a signature. [Container](../component/container/contracts.json) is the example.
+not repeat a signature. [Container](../projects/gleipnir/container/contracts.json) is the example.
 
-A protocol has one proto for each subcomponent, `component/<name>/<subcomponent>/contracts.json`. Its own
-`component/<name>/contracts.json` holds what belongs to the whole protocol.
+A protocol has one proto for each subcomponent, `projects/gleipnir/<name>/<subcomponent>/contracts.json`. Its own
+`projects/gleipnir/<name>/contracts.json` holds what belongs to the whole protocol.
 
 | Key          | Holds                                                                        |
 | ------------ | ---------------------------------------------------------------------------- |
@@ -91,7 +91,7 @@ A protocol has one proto for each subcomponent, `component/<name>/<subcomponent>
 | `throwables` | each throwable: what it `is`, `extends` and `implements`, and its `methods`  |
 
 A throwable `is` a `contract`, `abstract` or `concrete`. A concrete one states what its constructor `takes`. A cause is
-always optional, so the proto does not list it. [`THROWABLE.md`](../component/throwable/THROWABLE.md) defines the trace code
+always optional, so the proto does not list it. [`THROWABLE.md`](../projects/valkyrja/throwable/THROWABLE.md) defines the trace code
 factory, and no proto lists it.
 
 A method states its `name`, its type parameters in `types`, what it `takes`, what it `returns`, and what it `throws`:
