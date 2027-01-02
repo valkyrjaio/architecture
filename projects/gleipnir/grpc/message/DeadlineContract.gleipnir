@@ -1,6 +1,6 @@
 Gleipnir.Grpc.Message
 
-// When the time of a call ends.
+// When the time of a call ends. A language that has a type for a moment or a duration can use it in place of the seconds.
 contract DeadlineContract
     // Get the end, in seconds since 1970.
     public method getAbsoluteTime() returns float

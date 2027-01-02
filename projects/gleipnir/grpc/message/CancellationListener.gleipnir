@@ -1,6 +1,4 @@
 Gleipnir.Grpc.Message
 
-import Gleipnir.Grpc.Message.CancellationReason
-
-// Act when a call is cancelled.
-function CancellationListener(CancellationReason reason) returns nothing throws anything
+// Act when a call is cancelled. The cancellation token gives the reason.
+function CancellationListener() returns nothing throws anything

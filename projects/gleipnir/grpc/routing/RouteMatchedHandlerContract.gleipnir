@@ -11,5 +11,5 @@ contract RouteMatchedHandlerContract
     // Add middleware at the end. The same middleware can be there more than once.
     public method add(many ServiceId<RouteMatchedMiddlewareContract> middleware) returns nothing
 
-    // Call the next middleware. When none is left, give back the route.
+    // When the call is cancelled, call no middleware, and give a response that says so. Otherwise, call the next middleware. When none is left, give back the route.
     public method routeMatched(ServiceCallContract call, RouteContract route) returns RouteContract or ServiceResponseContract throws anything

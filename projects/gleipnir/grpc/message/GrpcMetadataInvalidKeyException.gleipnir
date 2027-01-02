@@ -2,6 +2,6 @@ Gleipnir.Grpc.Message
 
 import Gleipnir.Grpc.GrpcRuntimeException
 
-// The key is no name of a header.
+// The key is empty, or holds a character that it cannot have.
 exception GrpcMetadataInvalidKeyException extends GrpcRuntimeException
-    public constructor(string key)
+    public constructor(string message)

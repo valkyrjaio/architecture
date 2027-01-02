@@ -3,13 +3,13 @@ Gleipnir.Grpc.Message
 import Gleipnir.Grpc.Message.GrpcMetadataInvalidKeyException
 import Gleipnir.Grpc.Message.GrpcMetadataInvalidValueException
 
-// The headers of a call or of a response. A key matches in any case, and it can have more than one value. A key that ends in `-bin` holds bytes.
+// The headers of a call or of a response. A key matches in any case, and it can have more than one value. A key that ends in `-bin` takes bytes, and every other key takes a text. A key has only letters, digits, `.`, `_` and `-`, and a text has only printable ASCII.
 contract MetadataContract
     // Get the first value of a key, or nothing when there is none.
-    public method get(string key) returns string or nothing
+    public method get(string key) returns string or bytes or nothing
 
     // Get every value of a key, in order. The list is empty when there is none.
-    public method getAll(string key) returns list of string
+    public method getAll(string key) returns list of string or bytes
 
     // Check whether the metadata has a key.
     public method has(string key) returns bool
@@ -18,13 +18,13 @@ contract MetadataContract
     public method isBinaryKey(string key) returns bool
 
     // Get a copy with this one value for a key, which replaces every value of it.
-    public method with(string key, string value) returns a copy throws GrpcMetadataInvalidKeyException, GrpcMetadataInvalidValueException
+    public method with(string key, string or bytes value) returns a copy throws GrpcMetadataInvalidKeyException, GrpcMetadataInvalidValueException
 
     // Get a copy with one more value for a key, at the end.
-    public method withAdded(string key, string value) returns a copy throws GrpcMetadataInvalidKeyException, GrpcMetadataInvalidValueException
+    public method withAdded(string key, string or bytes value) returns a copy throws GrpcMetadataInvalidKeyException, GrpcMetadataInvalidValueException
 
     // Get a copy without a key.
     public method without(string key) returns a copy
 
     // Get every key in lowercase, with the list of its values.
-    public method toArray() returns map of string to list of string
+    public method toArray() returns map of string to list of string or bytes

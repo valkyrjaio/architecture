@@ -273,9 +273,10 @@ return ServiceResponse.ok(user)
 | `with`        | returns metadata with a key replaced   |
 | `withAdded`   | returns metadata with a value appended |
 | `without`     | returns metadata with a key removed    |
+| `toArray`     | gives every key with its values        |
 
-Metadata is iterable, so a middleware that copies or records every pair reads
-them by iterating.
+`toArray` gives every key with the list of its values, so a middleware that
+copies or records every pair reads them there.
 
 A key is case insensitive, and the metadata lowercases each one it is given. A
 key that ends in `-bin` carries a binary value, and every other key carries a

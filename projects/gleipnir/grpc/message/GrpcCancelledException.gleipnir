@@ -5,4 +5,7 @@ import Gleipnir.Grpc.Message.CancellationReason
 
 // The call is cancelled.
 exception GrpcCancelledException extends GrpcRuntimeException
-    public constructor(CancellationReason reason)
+    public constructor(string message, optional CancellationReason or nothing reason is nothing)
+
+    // Get why the call was cancelled, or nothing when it is not known.
+    public method getReason() returns CancellationReason or nothing
