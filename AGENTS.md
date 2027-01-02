@@ -683,7 +683,7 @@ uses.
   A repository that is not a port, such as this one, uses the version lines that at least one port supports.
   [`VERSION_SUPPORT.md`](convention/VERSION_SUPPORT.md) says which version lines each port supports. Open one pull
   request for the bug. The cherry-pick workflow copies the merged fix to every higher supported branch and to `master`. A
-  pick that conflicts opens a pull request of its own, and a person resolves it.
+  pick that conflicts or fails its CI opens a pull request of its own, and a person finishes it.
 - **The `.github` repository is an exception.** Its latest `??.x` branch takes every change.
 - **The shared `ci-*` repositories are the other exception.** A bug fix there targets the lowest affected `??.x` branch
   that a repository still pins.

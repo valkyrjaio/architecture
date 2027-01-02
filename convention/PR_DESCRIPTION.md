@@ -97,7 +97,7 @@ under the test above, and the `Closes #123` line stays required when an issue
 tracks the work. The template's Types of changes, Carry forward, and Changes
 sections stand outside this shape.
 
-The automation writes the description of a cherry-pick conflict pull request,
+The automation writes the description of the pull request for a cherry-pick,
 and that pull request is the exception to the rules in this document.
 [`BRANCH_PROMOTION.md`](BRANCH_PROMOTION.md) states what its description
 carries. A reviewer still reports a false statement, a missing required line, a
