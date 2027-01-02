@@ -216,6 +216,7 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 - **In Go, a method that can fail returns the `error` beside its result.** A method that returns itself returns only the
   `error`, because the caller holds the object already.
 - Each language uses its own form of an argument that repeats.
+- After `list of` and `map of X to`, a type with `or` is the type of each value, so `list of string or bytes` holds texts and bytes.
 - An argument keeps its name from the proto. A language that reserves the name, or that has a type of this name, uses another one.
 - [`METHOD_NAMING.md`](METHOD_NAMING.md) gives the case of a method name in each language.
 - [`THROWABLES.md`](THROWABLES.md) gives the suffix of a throwable in each language.

@@ -2,5 +2,8 @@ Gleipnir.Grpc.Message
 
 // Why a call ended early.
 enum CancellationReason is string
+    // The caller gave up. The response has the status `CANCELLED`.
     case CLIENT_CANCELLED = "client-cancelled"
+
+    // The time of the call ran out. The response has the status `DEADLINE_EXCEEDED`.
     case DEADLINE_EXCEEDED = "deadline-exceeded"

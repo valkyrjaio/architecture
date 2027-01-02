@@ -12,7 +12,7 @@ import Gleipnir.Grpc.Routing.RouteNotMatchedMiddlewareContract
 
 // The settings of a gRPC application. The middleware of each list runs for every call, in order.
 contract GrpcConfigContract extends ConfigContract
-    // The largest number of messages that a call which is not streaming can send.
+    // The largest number of messages that one call can send. In a streaming call, it is how many can wait for the handler.
     public property int maxInboundMessages
 
     // The middleware of the `CallReceived` stage.

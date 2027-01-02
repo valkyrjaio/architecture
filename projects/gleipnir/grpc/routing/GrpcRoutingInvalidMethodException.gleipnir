@@ -1,7 +1,7 @@
 Gleipnir.Grpc.Routing
 
-import Gleipnir.Grpc.Routing.GrpcRoutingRuntimeException
+import Gleipnir.Grpc.Routing.GrpcRoutingInvalidArgumentException
 
 // No route has the method, or the name is no full name of a method.
-exception GrpcRoutingInvalidMethodException extends GrpcRoutingRuntimeException
+exception GrpcRoutingInvalidMethodException extends GrpcRoutingInvalidArgumentException
     public constructor(string message)
