@@ -16,6 +16,7 @@ IDENTIFIER='Valkyrja Architecture'
 EXCLUDED=(
     # A document, a workflow, and a configuration file hold no program code.
     '*.md'
+    '*.json'
     '*.yml'
     '*.gitignore'
 )
