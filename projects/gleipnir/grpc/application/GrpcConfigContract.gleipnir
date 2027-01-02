@@ -1,0 +1,37 @@
+Gleipnir.Grpc.Application
+
+import Gleipnir.Application.ConfigContract
+import Gleipnir.Container.ServiceId
+import Gleipnir.Grpc.Middleware.CallReceivedMiddlewareContract
+import Gleipnir.Grpc.Middleware.ResponseSentMiddlewareContract
+import Gleipnir.Grpc.Middleware.SendingResponseMiddlewareContract
+import Gleipnir.Grpc.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Grpc.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Grpc.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Grpc.Routing.RouteNotMatchedMiddlewareContract
+
+// The settings of a gRPC application. The middleware of each list runs for every call, in order.
+contract GrpcConfigContract extends ConfigContract
+    // The largest number of messages that a call which is not streaming can send.
+    public property int maxInboundMessages
+
+    // The middleware of the `CallReceived` stage.
+    public property list of ServiceId<CallReceivedMiddlewareContract> callReceivedMiddleware
+
+    // The middleware of the `RouteMatched` stage.
+    public property list of ServiceId<RouteMatchedMiddlewareContract> routeMatchedMiddleware
+
+    // The middleware of the `RouteNotMatched` stage.
+    public property list of ServiceId<RouteNotMatchedMiddlewareContract> routeNotMatchedMiddleware
+
+    // The middleware of the `RouteDispatched` stage.
+    public property list of ServiceId<RouteDispatchedMiddlewareContract> routeDispatchedMiddleware
+
+    // The middleware of the `ThrowableCaught` stage.
+    public property list of ServiceId<ThrowableCaughtMiddlewareContract> throwableCaughtMiddleware
+
+    // The middleware of the `SendingResponse` stage.
+    public property list of ServiceId<SendingResponseMiddlewareContract> sendingResponseMiddleware
+
+    // The middleware of the `ResponseSent` stage.
+    public property list of ServiceId<ResponseSentMiddlewareContract> responseSentMiddleware

@@ -1,0 +1,4 @@
+Gleipnir.Grpc.Message
+
+// Send one message of a streaming call to the caller.
+function MessageSink(anything message) returns nothing throws anything

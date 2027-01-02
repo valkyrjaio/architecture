@@ -1,0 +1,7 @@
+Gleipnir.Grpc.Server
+
+import Gleipnir.Grpc.Message.OutboundStreamContract
+import Gleipnir.Grpc.Message.ServiceCallContract
+
+// Serve one call. The entry of the application supplies it, and it builds what the call needs.
+function CallReceiver(ServiceCallContract call, OutboundStreamContract stream) returns nothing throws anything

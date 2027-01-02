@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Middleware
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Middleware.CallReceivedHandlerContract
+
+contract CallReceivedMiddlewareContract
+    // Act on a call before the router gets it. Call the handler to go on with a call, or give a response to skip the router.
+    public method callReceived(ServiceCallContract call, CallReceivedHandlerContract handler) returns ServiceCallContract or ServiceResponseContract throws anything

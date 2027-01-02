@@ -1,0 +1,11 @@
+Gleipnir.Grpc.Server
+
+import Gleipnir.Grpc.Server.CallReceiver
+
+// The server of one gRPC library. It changes each call of the library into a call of ours, and our response into one of the library.
+contract ServiceAdapterContract
+    // Take calls, and give each one to the receiver.
+    public method start(CallReceiver receiver) returns nothing throws anything
+
+    // Take no more calls, and end.
+    public method stop() returns nothing throws anything

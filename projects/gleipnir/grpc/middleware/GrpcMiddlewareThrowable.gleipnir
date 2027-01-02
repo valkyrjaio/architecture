@@ -1,0 +1,6 @@
+Gleipnir.Grpc.Middleware
+
+import Gleipnir.Grpc.GrpcThrowable
+
+// The contract of every exception of the gRPC middleware. A caller tests for it to find them all.
+contract GrpcMiddlewareThrowable extends GrpcThrowable

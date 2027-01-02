@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Application
+
+import Gleipnir.Application.ApplicationProviderCycleException
+import Gleipnir.Grpc.Routing.GrpcRouteProviderContract
+
+// The application that serves gRPC.
+contract ApplicationContract extends Gleipnir.Application.ApplicationContract
+    // Get the route providers of every component, in the order of registration.
+    public method getGrpcProviders() returns list of GrpcRouteProviderContract throws ApplicationProviderCycleException

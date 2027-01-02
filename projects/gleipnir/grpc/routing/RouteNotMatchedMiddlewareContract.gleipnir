@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteNotMatchedHandlerContract
+
+contract RouteNotMatchedMiddlewareContract
+    // Act on a call that no route answers. Call the handler to go on.
+    public method routeNotMatched(ServiceCallContract call, ServiceResponseContract response, RouteNotMatchedHandlerContract handler) returns ServiceResponseContract throws anything

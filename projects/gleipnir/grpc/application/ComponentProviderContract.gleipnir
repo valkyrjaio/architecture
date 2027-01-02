@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Application
+
+import Gleipnir.Grpc.Application.ApplicationContract
+import Gleipnir.Grpc.Routing.GrpcRouteProviderContract
+
+// What one component adds to a gRPC application.
+contract ComponentProviderContract extends Gleipnir.Application.ComponentProviderContract
+    // Get the route providers of this component.
+    public method getGrpcProviders(ApplicationContract application) returns list of GrpcRouteProviderContract

@@ -1,0 +1,15 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.MetadataContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+
+// Write one call to the caller. Each adapter has one of its own, and only the service handler calls it.
+contract OutboundStreamContract
+    // Send the metadata that goes before the messages. The service handler calls this once.
+    public method sendHeaders(MetadataContract initialMetadata) returns nothing throws anything
+
+    // Send one message.
+    public method sendMessage(anything message) returns nothing throws anything
+
+    // Send the status and the metadata of this response, and end the call. The messages went through `sendMessage`.
+    public method close(ServiceResponseContract terminal) returns nothing throws anything

@@ -1,0 +1,6 @@
+Gleipnir.Grpc.Message
+
+// Why a call ended early.
+enum CancellationReason is string
+    case CLIENT_CANCELLED = "client-cancelled"
+    case DEADLINE_EXCEEDED = "deadline-exceeded"

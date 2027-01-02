@@ -1,0 +1,8 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.GrpcRuntimeException
+import Gleipnir.Grpc.Message.CancellationReason
+
+// The call is cancelled.
+exception GrpcCancelledException extends GrpcRuntimeException
+    public constructor(CancellationReason reason)

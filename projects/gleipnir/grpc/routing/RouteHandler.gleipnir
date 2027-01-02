@@ -1,0 +1,8 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Container.ContainerContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteContract
+
+// Answer a call. The container holds the call.
+function RouteHandler(ContainerContract container, RouteContract route) returns ServiceResponseContract throws anything

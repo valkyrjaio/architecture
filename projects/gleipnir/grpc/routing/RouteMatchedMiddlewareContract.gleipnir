@@ -1,0 +1,10 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteContract
+import Gleipnir.Grpc.Routing.RouteMatchedHandlerContract
+
+contract RouteMatchedMiddlewareContract
+    // Act on a matched route before its handler runs. Call the handler to go on with a route, or give a response to skip the handler of the route.
+    public method routeMatched(ServiceCallContract call, RouteContract route, RouteMatchedHandlerContract handler) returns RouteContract or ServiceResponseContract throws anything

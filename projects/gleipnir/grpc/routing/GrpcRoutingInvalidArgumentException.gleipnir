@@ -1,0 +1,9 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.GrpcInvalidArgumentException
+import Gleipnir.Grpc.Routing.GrpcRoutingThrowable
+
+// The base of each exception for a mistake of the caller.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception GrpcRoutingInvalidArgumentException extends GrpcInvalidArgumentException implements GrpcRoutingThrowable

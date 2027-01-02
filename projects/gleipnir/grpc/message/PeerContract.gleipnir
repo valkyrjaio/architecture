@@ -1,0 +1,15 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.AddressType
+import Gleipnir.Grpc.Message.AuthContextContract
+
+// Who called.
+contract PeerContract
+    // Get the address, such as `192.168.1.5:54321` or `unix:/var/run/sock`.
+    public method getAddress() returns string
+
+    // Get the kind of the address.
+    public method getAddressType() returns AddressType
+
+    // Get how the caller proved who it is.
+    public method getAuthContext() returns AuthContextContract

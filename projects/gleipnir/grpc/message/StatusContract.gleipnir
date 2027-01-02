@@ -1,0 +1,32 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.StatusCode
+
+// How a call ended.
+contract StatusContract
+    // Get the code.
+    public method getCode() returns StatusCode
+
+    // Get the message, which is never empty.
+    public method getMessage() returns string
+
+    // Get the bytes of a `google.rpc.Status` message with more details, or nothing when there is none.
+    public method getDetails() returns bytes or nothing
+
+    // Check whether the status has details.
+    public method hasDetails() returns bool
+
+    // Check whether the call succeeded.
+    public method isOk() returns bool
+
+    // Check whether the caller gave up or the time ran out.
+    public method isCancellation() returns bool
+
+    // Get a copy with another code, and the default message of that code.
+    public method withCode(StatusCode code) returns a copy
+
+    // Get a copy with another message.
+    public method withMessage(string message) returns a copy
+
+    // Get a copy with other details, or without details.
+    public method withDetails(bytes or nothing details) returns a copy

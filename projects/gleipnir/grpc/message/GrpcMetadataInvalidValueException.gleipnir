@@ -1,0 +1,7 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.GrpcRuntimeException
+
+// The value holds a character that the key does not take.
+exception GrpcMetadataInvalidValueException extends GrpcRuntimeException
+    public constructor(string key)

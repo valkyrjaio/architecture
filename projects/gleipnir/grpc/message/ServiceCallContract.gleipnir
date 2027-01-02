@@ -1,0 +1,41 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.CancellationTokenContract
+import Gleipnir.Grpc.Message.DeadlineContract
+import Gleipnir.Grpc.Message.GrpcConcurrentSendException
+import Gleipnir.Grpc.Message.GrpcNonStreamingSendException
+import Gleipnir.Grpc.Message.MessageSink
+import Gleipnir.Grpc.Message.MetadataContract
+import Gleipnir.Grpc.Message.PeerContract
+
+// One call of a remote method.
+contract ServiceCallContract
+    // Get the full name of the method, as `/package.Service/Method`.
+    public method getMethod() returns string
+
+    // Get the metadata that the caller sent.
+    public method getMetadata() returns MetadataContract
+
+    // Get the deadline. A call without a deadline has one that never passes.
+    public method getDeadline() returns DeadlineContract
+
+    // Get the token that says whether the caller gave up. A call that nobody can cancel has one that never changes.
+    public method getCancellation() returns CancellationTokenContract
+
+    // Get who called.
+    public method getPeer() returns PeerContract
+
+    // Get the messages of the caller. In a streaming call, each read waits for the next message. The sequence ends when the caller has sent its last message, and also when the call is cancelled, so ask the cancellation token which one it was.
+    public method getMessages() returns sequence of anything
+
+    // Check whether the handler can send messages while it runs. In any other call, the response holds the messages.
+    public method isStreaming() returns bool
+
+    // Get a copy that sends each message through this function.
+    public method withSink(MessageSink sink) returns a copy
+
+    // Send one message to the caller while the handler runs. The first message opens the stream. A second message fails while the first one is on its way.
+    public method send(anything message) returns nothing throws GrpcNonStreamingSendException, GrpcConcurrentSendException, anything
+
+    // Get the same items, and stop when the call is cancelled. It ends without an error.
+    public method cancellable<T>(sequence of T source) returns sequence of T

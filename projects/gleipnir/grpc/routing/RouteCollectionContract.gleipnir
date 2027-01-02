@@ -1,0 +1,25 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.Routing.GrpcRoutingInvalidMethodException
+import Gleipnir.Grpc.Routing.RouteContract
+import Gleipnir.Grpc.Routing.RoutingDataContract
+
+// Every route of the application. It holds a factory for each route, and calls the factory on each read.
+contract RouteCollectionContract
+    // Get a data object that represents the collection.
+    public method getData() returns RoutingDataContract
+
+    // Replace every route with the routes of a data object.
+    public method setFromData(RoutingDataContract data) returns nothing
+
+    // Add routes. A route replaces the one of the same full method name.
+    public method add(many RouteContract routes) returns nothing
+
+    // Check whether a route has this full method name.
+    public method hasMethod(string method) returns bool
+
+    // Get a route by its full method name.
+    public method getByMethod(string method) returns RouteContract throws GrpcRoutingInvalidMethodException
+
+    // Get every route, by its full method name.
+    public method getAll() returns map of string to RouteContract

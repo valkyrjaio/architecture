@@ -1,0 +1,15 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Grpc.Message.ServiceCallContract
+import Gleipnir.Grpc.Message.ServiceResponseContract
+import Gleipnir.Grpc.Routing.RouteContract
+import Gleipnir.Grpc.Routing.RouteDispatchedMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract RouteDispatchedHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<RouteDispatchedMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, give back the response.
+    public method routeDispatched(ServiceCallContract call, ServiceResponseContract response, RouteContract route) returns ServiceResponseContract throws anything

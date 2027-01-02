@@ -1,0 +1,33 @@
+Gleipnir.Grpc.Message
+
+import Gleipnir.Grpc.Message.MetadataContract
+import Gleipnir.Grpc.Message.StatusContract
+
+// What the caller gets.
+contract ServiceResponseContract
+    // Get how the call ended.
+    public method getStatus() returns StatusContract
+
+    // Get a copy with another status.
+    public method withStatus(StatusContract status) returns a copy
+
+    // Get the metadata that goes before the messages.
+    public method getInitialMetadata() returns MetadataContract
+
+    // Get a copy with other metadata before the messages.
+    public method withInitialMetadata(MetadataContract metadata) returns a copy
+
+    // Get the metadata that goes after the messages.
+    public method getTrailingMetadata() returns MetadataContract
+
+    // Get a copy with other metadata after the messages.
+    public method withTrailingMetadata(MetadataContract metadata) returns a copy
+
+    // Get the messages. They are empty when the handler sent them through the call.
+    public method getMessages() returns sequence of anything
+
+    // Get a copy with other messages.
+    public method withMessages(sequence of anything messages) returns a copy
+
+    // Check whether the caller gave up or the time ran out.
+    public method isCancellation() returns bool

@@ -1,0 +1,6 @@
+Gleipnir.Grpc.Routing
+
+import Gleipnir.Grpc.GrpcThrowable
+
+// The contract of every exception of the gRPC routing. A caller tests for it to find them all.
+contract GrpcRoutingThrowable extends GrpcThrowable
