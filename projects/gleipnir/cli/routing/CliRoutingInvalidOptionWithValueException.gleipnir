@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingInvalidArgumentException
+
+// The option takes no value, and the input gave one.
+exception CliRoutingInvalidOptionWithValueException extends CliRoutingInvalidArgumentException
+    public constructor(string message)

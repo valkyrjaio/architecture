@@ -1,0 +1,12 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Routing.RouteContract
+
+contract RouterContract
+    // Find the route of an input, and run it. An input that no route matches gives an output that says so, with the exit code `ERROR`.
+    public method dispatch(InputContract input) returns OutputContract throws anything
+
+    // Run this route for an input. The arguments go to the parameters in order, and a parameter that takes a list gets the rest. An option matches by its name or by a short name. What the route does not declare is ignored. Each value is checked before the handler runs.
+    public method dispatchRoute(InputContract input, RouteContract route) returns OutputContract throws anything

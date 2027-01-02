@@ -1,0 +1,14 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Middleware.InputReceivedMiddlewareContract
+import Gleipnir.Container.ServiceId
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract InputReceivedHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<InputReceivedMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, give back the input.
+    public method inputReceived(InputContract input) returns InputContract or OutputContract throws anything

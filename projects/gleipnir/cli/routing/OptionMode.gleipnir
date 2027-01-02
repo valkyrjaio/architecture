@@ -1,0 +1,6 @@
+Gleipnir.Cli.Routing
+
+// Whether the input must have the option.
+enum OptionMode
+    case REQUIRED
+    case OPTIONAL

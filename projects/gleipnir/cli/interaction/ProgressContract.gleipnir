@@ -1,0 +1,17 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.MessageContract
+
+// The state of work that takes long.
+contract ProgressContract extends MessageContract
+    // Check whether the work is done.
+    public method isComplete() returns bool
+
+    // Get a copy of work that is done, or not.
+    public method withIsComplete(bool isComplete) returns a copy
+
+    // Get how much of the work is done, from 0 to 100.
+    public method getPercentage() returns int
+
+    // Get a copy with another percentage.
+    public method withPercentage(int percentage) returns a copy

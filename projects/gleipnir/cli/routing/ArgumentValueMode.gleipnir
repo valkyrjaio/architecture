@@ -1,0 +1,6 @@
+Gleipnir.Cli.Routing
+
+// How many values the argument takes: one, or a list.
+enum ArgumentValueMode
+    case DEFAULT
+    case ARRAY

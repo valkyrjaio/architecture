@@ -1,0 +1,6 @@
+Gleipnir.Cli.Routing
+
+// Whether the input must have the argument.
+enum ArgumentMode
+    case REQUIRED
+    case OPTIONAL

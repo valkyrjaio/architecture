@@ -1,0 +1,8 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.RouteFactory
+
+// The data that the build tool generates for the collection.
+contract CliRoutingDataContract
+    // Get the factory of each route, by the name of the route.
+    public method getRoutes() returns map of string to RouteFactory

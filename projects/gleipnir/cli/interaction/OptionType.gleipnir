@@ -1,0 +1,6 @@
+Gleipnir.Cli.Interaction
+
+// How a person writes an option: `-v` or `--version`.
+enum OptionType
+    case SHORT
+    case LONG

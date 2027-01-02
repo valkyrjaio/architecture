@@ -1,0 +1,33 @@
+Gleipnir.Cli.Application
+
+import Gleipnir.Application.ConfigContract
+import Gleipnir.Cli.Middleware.InputReceivedMiddlewareContract
+import Gleipnir.Cli.Middleware.ProcessExitingMiddlewareContract
+import Gleipnir.Cli.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Cli.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Cli.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Cli.Routing.RouteNotMatchedMiddlewareContract
+import Gleipnir.Container.ServiceId
+
+// The settings of a Cli application. The middleware of each list runs for every input, in order.
+contract CliConfigContract extends ConfigContract
+    // The name of the command that runs when the person types none.
+    public property string defaultCommandName
+
+    // The middleware of the `InputReceived` stage.
+    public property list of ServiceId<InputReceivedMiddlewareContract> inputReceivedMiddleware
+
+    // The middleware of the `RouteMatched` stage.
+    public property list of ServiceId<RouteMatchedMiddlewareContract> routeMatchedMiddleware
+
+    // The middleware of the `RouteNotMatched` stage.
+    public property list of ServiceId<RouteNotMatchedMiddlewareContract> routeNotMatchedMiddleware
+
+    // The middleware of the `RouteDispatched` stage.
+    public property list of ServiceId<RouteDispatchedMiddlewareContract> routeDispatchedMiddleware
+
+    // The middleware of the `ThrowableCaught` stage.
+    public property list of ServiceId<ThrowableCaughtMiddlewareContract> throwableCaughtMiddleware
+
+    // The middleware of the `ProcessExiting` stage.
+    public property list of ServiceId<ProcessExitingMiddlewareContract> processExitingMiddleware

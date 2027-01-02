@@ -1,0 +1,9 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.CliRuntimeException
+import Gleipnir.Cli.Middleware.CliMiddlewareThrowable
+
+// The base of each exception for a failure of the Cli middleware while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception CliMiddlewareRuntimeException extends CliRuntimeException implements CliMiddlewareThrowable

@@ -1,0 +1,14 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.FormatContract
+
+// The style of a text.
+contract FormatterContract
+    // Get the formats, in order.
+    public method getFormats() returns list of FormatContract
+
+    // Get a copy with other formats, which replace every format.
+    public method withFormats(many FormatContract formats) returns a copy
+
+    // Get the text with the style.
+    public method formatText(string text) returns string

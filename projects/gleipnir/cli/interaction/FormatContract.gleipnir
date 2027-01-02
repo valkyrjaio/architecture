@@ -1,0 +1,15 @@
+Gleipnir.Cli.Interaction
+
+// One attribute of a style, such as bold. A code is the number that a terminal uses for it.
+contract FormatContract
+    // Get the code that starts the attribute.
+    public method getSetCode() returns string
+
+    // Get a copy with another code that starts the attribute.
+    public method withSetCode(string setCode) returns a copy
+
+    // Get the code that ends the attribute.
+    public method getUnsetCode() returns string
+
+    // Get a copy with another code that ends the attribute.
+    public method withUnsetCode(string unsetCode) returns a copy

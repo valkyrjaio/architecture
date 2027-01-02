@@ -1,0 +1,9 @@
+Gleipnir.Cli.Server
+
+import Gleipnir.Cli.CliRuntimeException
+import Gleipnir.Cli.Server.CliServerThrowable
+
+// The base of each exception for a failure of the Cli server while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception CliServerRuntimeException extends CliRuntimeException implements CliServerThrowable

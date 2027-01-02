@@ -1,0 +1,22 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.AnswerContract
+import Gleipnir.Cli.Interaction.MessageContract
+import Gleipnir.Cli.Interaction.QuestionHandler
+
+// A message that waits for an answer.
+contract QuestionContract extends MessageContract
+    // Get the function that receives the answer.
+    public method getCallable() returns QuestionHandler
+
+    // Get a copy with another function that receives the answer.
+    public method withCallable(QuestionHandler callable) returns a copy
+
+    // Get the answer. It holds the default answer until a person answers.
+    public method getAnswer() returns AnswerContract
+
+    // Get a copy with another answer.
+    public method withAnswer(AnswerContract answer) returns a copy
+
+    // Read one line of the standard input, and get the answer with it, without the spaces around it. An empty line, or no line, gives the answer as it was. The rest of the input stays for the next question.
+    public method ask() returns AnswerContract

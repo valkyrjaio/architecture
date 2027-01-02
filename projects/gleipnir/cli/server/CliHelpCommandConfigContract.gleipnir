@@ -1,0 +1,12 @@
+Gleipnir.Cli.Server
+
+// The names of the help command.
+contract CliHelpCommandConfigContract
+    // The name of the command.
+    public property string helpCommandName
+
+    // The long name of the option, without the dashes.
+    public property string helpOptionName
+
+    // The short name of the option, without the dash.
+    public property string helpOptionShortName

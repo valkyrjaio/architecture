@@ -1,0 +1,9 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Middleware.ThrowableCaughtHandlerContract
+
+contract ThrowableCaughtMiddlewareContract
+    // Act on a throwable that was caught. The output is the one that the framework built for it. Call the handler to go on.
+    public method throwableCaught(InputContract input, OutputContract output, throwable throwable, ThrowableCaughtHandlerContract handler) returns OutputContract throws anything

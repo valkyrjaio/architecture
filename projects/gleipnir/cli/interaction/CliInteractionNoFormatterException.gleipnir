@@ -1,0 +1,7 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionRuntimeException
+
+// The message has no formatter.
+exception CliInteractionNoFormatterException extends CliInteractionRuntimeException
+    public constructor(string message)

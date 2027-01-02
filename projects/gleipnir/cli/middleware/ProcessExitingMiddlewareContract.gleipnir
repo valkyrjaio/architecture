@@ -1,0 +1,9 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Middleware.ProcessExitingHandlerContract
+
+contract ProcessExitingMiddlewareContract
+    // Act before the process ends. Call the handler to go on.
+    public method processExiting(InputContract input, OutputContract output, ProcessExitingHandlerContract handler) returns nothing throws anything

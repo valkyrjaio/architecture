@@ -1,0 +1,70 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionFileWriteException
+import Gleipnir.Cli.Interaction.CliInteractionStreamWriteException
+import Gleipnir.Cli.Interaction.CliInteractionUnwritableStreamException
+import Gleipnir.Cli.Interaction.ExitCode
+import Gleipnir.Cli.Interaction.MessageContract
+import Gleipnir.Cli.Interaction.WriterContract
+
+// The result of a command.
+contract OutputContract
+    // Get every message, in order.
+    public method getMessages() returns list of MessageContract
+
+    // Get the messages that were written.
+    public method getWrittenMessages() returns list of MessageContract
+
+    // Check whether a message was written.
+    public method hasWrittenMessage() returns bool
+
+    // Get the messages that were not written.
+    public method getUnwrittenMessages() returns list of MessageContract
+
+    // Check whether a message was not written.
+    public method hasUnwrittenMessage() returns bool
+
+    // Get a copy with other messages to write, which replace every message that was not written.
+    public method withMessages(many MessageContract messages) returns a copy
+
+    // Get a copy with more messages to write, at the end.
+    public method withAddedMessages(many MessageContract messages) returns a copy
+
+    // Get a copy with one more message to write, at the end.
+    public method withAddedMessage(MessageContract message) returns a copy
+
+    // Write each message that was not written, and get a copy that records it. A silent output writes nothing, and a quiet output writes only when the exit code is not `SUCCESS`. Each message counts as written in each case.
+    public method writeMessages() returns a copy throws CliInteractionFileWriteException, CliInteractionStreamWriteException, CliInteractionUnwritableStreamException, anything
+
+    // Write one message, and get a copy that records it. It asks no writer, so a writer can call it. The rules of `writeMessages` for a silent and a quiet output apply.
+    public method writeMessage(MessageContract message) returns a copy throws CliInteractionFileWriteException, CliInteractionStreamWriteException, CliInteractionUnwritableStreamException
+
+    // Get the writers, which only `writeMessages` asks. The first one that takes a message writes it, and the output writes each other message itself.
+    public method getWriters() returns list of WriterContract
+
+    // Get a copy with other writers, which replace every writer.
+    public method withWriters(many WriterContract writers) returns a copy
+
+    // Check whether a question reads an answer. When it does not, the question takes its default answer. The question of a quiet or a silent output takes its default answer in each case.
+    public method isInteractive() returns bool
+
+    // Get a copy that is interactive, or not.
+    public method withIsInteractive(bool isInteractive) returns a copy
+
+    // Check whether a command that succeeds writes nothing.
+    public method isQuiet() returns bool
+
+    // Get a copy that is quiet, or not.
+    public method withIsQuiet(bool isQuiet) returns a copy
+
+    // Check whether the output writes nothing.
+    public method isSilent() returns bool
+
+    // Get a copy that is silent, or not.
+    public method withIsSilent(bool isSilent) returns a copy
+
+    // Get the exit code.
+    public method getExitCode() returns ExitCode or int
+
+    // Get a copy with another exit code.
+    public method withExitCode(ExitCode or int exitCode) returns a copy

@@ -1,0 +1,27 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionNoFormatterException
+import Gleipnir.Cli.Interaction.FormatterContract
+
+// One piece of output.
+contract MessageContract
+    // Get the text, without a style.
+    public method getText() returns string
+
+    // Get the text with the style of the formatter. It is the plain text when the message has no formatter.
+    public method getFormattedText() returns string
+
+    // Get a copy with another text.
+    public method withText(string text) returns a copy
+
+    // Check whether the message has a formatter.
+    public method hasFormatter() returns bool
+
+    // Get the formatter.
+    public method getFormatter() returns FormatterContract throws CliInteractionNoFormatterException
+
+    // Get a copy with another formatter.
+    public method withFormatter(FormatterContract formatter) returns a copy
+
+    // Get a copy without a formatter.
+    public method withoutFormatter() returns a copy

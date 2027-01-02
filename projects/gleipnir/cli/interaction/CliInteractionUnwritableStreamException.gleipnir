@@ -1,0 +1,7 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionRuntimeException
+
+// The stream takes no data.
+exception CliInteractionUnwritableStreamException extends CliInteractionRuntimeException
+    public constructor(string message)

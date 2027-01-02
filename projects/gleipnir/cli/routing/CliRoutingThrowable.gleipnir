@@ -1,0 +1,6 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.CliThrowable
+
+// The contract of every exception of the Cli routing. A caller tests for it to find them all.
+contract CliRoutingThrowable extends CliThrowable

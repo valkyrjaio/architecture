@@ -1,0 +1,7 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.CliRoutingInvalidArgumentException
+
+// No route has the name.
+exception CliRoutingInvalidRouteNameException extends CliRoutingInvalidArgumentException
+    public constructor(string message)

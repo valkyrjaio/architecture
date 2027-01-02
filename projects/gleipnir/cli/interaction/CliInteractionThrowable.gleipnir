@@ -1,0 +1,6 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.CliThrowable
+
+// The contract of every exception of the Cli interaction. A caller tests for it to find them all.
+contract CliInteractionThrowable extends CliThrowable

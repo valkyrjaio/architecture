@@ -1,0 +1,9 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.CliRuntimeException
+import Gleipnir.Cli.Interaction.CliInteractionThrowable
+
+// The base of each exception for a failure of the Cli interaction while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception CliInteractionRuntimeException extends CliRuntimeException implements CliInteractionThrowable

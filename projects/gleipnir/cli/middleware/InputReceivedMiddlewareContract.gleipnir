@@ -1,0 +1,9 @@
+Gleipnir.Cli.Middleware
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+import Gleipnir.Cli.Middleware.InputReceivedHandlerContract
+
+contract InputReceivedMiddlewareContract
+    // Act on an input before the router gets it. Call the handler to go on with an input, or give an output to skip the router.
+    public method inputReceived(InputContract input, InputReceivedHandlerContract handler) returns InputContract or OutputContract throws anything

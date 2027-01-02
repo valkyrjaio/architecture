@@ -1,0 +1,7 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.AnswerContract
+import Gleipnir.Cli.Interaction.OutputContract
+
+// Act on the answer to a question, and give back the output to go on with.
+function QuestionHandler(OutputContract output, AnswerContract answer) returns OutputContract throws anything

@@ -1,0 +1,9 @@
+Gleipnir.Cli.Server
+
+// The names of the option that makes a run quiet.
+contract CliQuietInteractionConfigContract
+    // The long name of the option, without the dashes.
+    public property string quietOptionName
+
+    // The short name of the option, without the dash.
+    public property string quietOptionShortName

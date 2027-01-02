@@ -1,0 +1,8 @@
+Gleipnir.Cli.Routing
+
+import Gleipnir.Cli.Routing.ParameterContract
+
+// Build typed values from the texts of the input.
+contract CasterContract
+    // Get each value of a parameter, in order, after its cast. A parameter without a cast gives its texts.
+    public method getCastValues(ParameterContract parameter) returns list of anything throws anything

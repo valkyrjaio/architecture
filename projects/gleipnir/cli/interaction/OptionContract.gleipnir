@@ -1,0 +1,29 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.OptionType
+
+// One value of the command line that has a name.
+contract OptionContract
+    // Get the name, without the dashes.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Check whether the option has a value.
+    public method hasValue() returns bool
+
+    // Get the value. It is empty when the option has none.
+    public method getValue() returns string
+
+    // Get a copy with another value.
+    public method withValue(string value) returns a copy
+
+    // Get a copy without a value.
+    public method withoutValue() returns a copy
+
+    // Get how the person wrote the option.
+    public method getType() returns OptionType
+
+    // Get a copy that is written in another way.
+    public method withType(OptionType type) returns a copy

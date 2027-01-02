@@ -1,0 +1,9 @@
+Gleipnir.Cli.Application
+
+import Gleipnir.Application.ApplicationProviderCycleException
+import Gleipnir.Cli.Routing.CliRouteProviderContract
+
+// The application that runs commands.
+contract ApplicationContract extends Gleipnir.Application.ApplicationContract
+    // Get the route providers of every component, in the order of registration.
+    public method getCliProviders() returns list of CliRouteProviderContract throws ApplicationProviderCycleException

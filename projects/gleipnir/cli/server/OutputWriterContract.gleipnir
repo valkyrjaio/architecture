@@ -1,0 +1,9 @@
+Gleipnir.Cli.Server
+
+import Gleipnir.Cli.Interaction.InputContract
+import Gleipnir.Cli.Interaction.OutputContract
+
+// Write an output where the person reads it.
+contract OutputWriterContract
+    // Write each message that was not written, and get the output that records it.
+    public method write(InputContract input, OutputContract output) returns OutputContract throws anything

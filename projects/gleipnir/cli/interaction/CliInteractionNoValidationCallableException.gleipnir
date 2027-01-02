@@ -1,0 +1,7 @@
+Gleipnir.Cli.Interaction
+
+import Gleipnir.Cli.Interaction.CliInteractionRuntimeException
+
+// The answer has no validator.
+exception CliInteractionNoValidationCallableException extends CliInteractionRuntimeException
+    public constructor(string message)

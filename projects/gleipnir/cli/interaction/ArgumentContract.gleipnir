@@ -1,0 +1,9 @@
+Gleipnir.Cli.Interaction
+
+// One value of the command line that has no name.
+contract ArgumentContract
+    // Get the value.
+    public method getValue() returns string
+
+    // Get a copy with another value.
+    public method withValue(string value) returns a copy
