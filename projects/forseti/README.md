@@ -1,8 +1,11 @@
-# The test vector harness
+# Forseti
+
+Forseti is the shared test vectors, and the harness that runs them in each language. [The Forseti
+repository](https://github.com/valkyrjaio/forseti) holds the vectors. This document defines the harness.
 
 The **harness** is a package that loads the test vectors, runs each case, and reports the result. Each language has one, and every one behaves the same way. This document defines what a port tests, what each test checks at a minimum, and what the package does.
 
-[`TEST_VECTORS.md`](TEST_VECTORS.md) defines a vector and the manifest. **Forseti** is the name of the shared vectors: every `component/` directory with its vectors and fixtures, and the vectors of the harness. A Forseti checkout is a checkout of the repository where `TEST_VECTORS.md` says that the vectors live, and a revision of Forseti is a commit of that repository.
+[`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) defines a vector and the manifest. **Forseti** is the name of the shared vectors: every `component/` directory with its vectors and fixtures, and the vectors of the harness. A Forseti checkout is a checkout of the repository where `TEST_VECTORS.md` says that the vectors live, and a revision of Forseti is a commit of that repository.
 
 Warning: two harnesses that differ report two results for one case. A defect that one port reports as a failure is then a silent skip in another port.
 
@@ -10,14 +13,14 @@ Warning: two harnesses that differ report two results for one case. A defect tha
 
 ## The package
 
-| Point          | Rule                                                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| The repository | `ci-forseti-<language>`, such as `ci-forseti-php`. [`PACKAGE_NAMING.md`](PACKAGE_NAMING.md) gives the name of the package            |
-| Who uses it    | each repository that tests against the vectors: the framework, `sindri` and the starter app                                          |
-| How it is used | as a development dependency. No production code depends on it                                                                        |
-| What it needs  | the test framework of the language, and a JSON library. It never needs the framework, because the framework needs it                 |
-| `parity.json`  | at the root of each repository that uses the package. It pins a revision of Forseti, and it declares what that repository implements |
-| The vectors    | a checkout of Forseti at that revision. The package reads the checkout and never downloads one                                       |
+| Point          | Rule                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| The repository | `ci-forseti-<language>`, such as `ci-forseti-php`. [`PACKAGE_NAMING.md`](../../convention/PACKAGE_NAMING.md) gives the name of the package |
+| Who uses it    | each repository that tests against the vectors: the framework, `sindri` and the starter app                                                |
+| How it is used | as a development dependency. No production code depends on it                                                                              |
+| What it needs  | the test framework of the language, and a JSON library. It never needs the framework, because the framework needs it                       |
+| `parity.json`  | at the root of each repository that uses the package. It pins a revision of Forseti, and it declares what that repository implements       |
+| The vectors    | a checkout of Forseti at that revision. The package reads the checkout and never downloads one                                             |
 
 The test vectors are the first check of the package. The package can hold another check of a port against Forseti, so the manifest, the checkout, the outcome and the `assertOutcome` operation of the reporter know nothing about a vector case.
 
@@ -215,7 +218,7 @@ A message shows a value as JSON with no spaces, with the keys of each map in the
 
 **The message agrees when both texts are equal.** The runner compares the message of the throwable whose name agreed, without that name and without its cause. In Go, that is the text that `Error()` of that error returns. A case with no `message` checks only the name.
 
-A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
+A throwable name agrees when it is one of the shared names that the names setting gives for the throwable. The setting applies the suffix rule of [`THROWABLES.md`](../../convention/THROWABLES.md), so Go gives `ContainerInvalidReferenceException` for a `ContainerInvalidReferenceError`. The name of a parent class does not agree. Each message, and the result of a step with `catches`, holds the first name. A throwable with no shared name takes its class name there, and that name agrees with no `throws`.
 
 ### Which error is a defect
 
@@ -245,7 +248,7 @@ A test that finds no code for the operation throws a `VectorFailure` with `This 
 - Two lists are equal when they hold equal elements in the same order.
 - A list that the test marks with `anyOrder` of `VectorRunner` is equal to a list with the same elements in any order. Each element counts, so two equal elements are two elements. `anyOrder` gives a value that is not a list back unchanged, so a wrong result stays a failure. The test marks a list only where `returns` or the `VECTORS.md` of the component says that the order does not count.
 - Two numbers are equal when they have the same value, so `1` equals `1.0`.
-- An empty map and an empty list are equal, because some languages have one type for both. A vector that must tell them apart gives the text, as [`TEST_VECTORS.md`](TEST_VECTORS.md) says.
+- An empty map and an empty list are equal, because some languages have one type for both. A vector that must tell them apart gives the text, as [`TEST_VECTORS.md`](../../convention/TEST_VECTORS.md) says.
 - The empty value of the language is null. A language with two empty values, such as `null` and `undefined`, reads both as null, as a result, a list element and a map value.
 - No other two types are equal: null, `false`, `0`, `""` and an empty list are all different.
 - A value that is not neutral data, such as an object of a class, equals nothing.

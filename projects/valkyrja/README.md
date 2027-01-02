@@ -1,6 +1,7 @@
 # Valkyrja
 
-Valkyrja is the framework. It implements the contracts of [Gleipnir](../gleipnir/README.md), except those of Auth, Orm and View, which are
-projects of their own: [Heimdall](../heimdall/README.md), [Mimir](../mimir/README.md) and [Bragi](../bragi/README.md).
+Valkyrja is the framework. It implements each contract of [Gleipnir](../gleipnir/README.md) that no [other project](../README.md)
+implements.
 
-Each component has one directory here. The repository's [`README.md`](../../README.md#components) lists them in reading order.
+Each component has one directory here. The repository's [`README.md`](../../README.md#components) lists the components in reading
+order.

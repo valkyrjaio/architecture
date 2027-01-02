@@ -126,7 +126,7 @@ A repository is not at parity on its source alone. Each port also carries:
 - 100% coverage, line and branch, measured per file
 - a `README.md` per component
 - a `parity.json` manifest, and the harness package that its tests run the test
-  vectors through ([`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md))
+  vectors through ([`projects/forseti`](../projects/forseti/README.md))
 - a `LIFECYCLE.md` describing that port's entry points and bootstrap
 - the license header on every source file
 - a `template` repository its new repos are scaffolded from

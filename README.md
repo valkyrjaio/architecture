@@ -246,7 +246,7 @@ has one of them writes its README in its own shape.
 | [`DOCUMENTATION_STYLE.md`](convention/DOCUMENTATION_STYLE.md) | the writing rules for prose                                  |
 | [`TESTING_METHODOLOGY.md`](convention/TESTING_METHODOLOGY.md) | testing, and 100% coverage                                   |
 | [`TEST_VECTORS.md`](convention/TEST_VECTORS.md)               | the test data every port consumes                            |
-| [`TEST_VECTOR_HARNESS.md`](convention/TEST_VECTOR_HARNESS.md) | the package that runs the vectors                            |
+| [`projects/forseti`](projects/forseti/README.md)              | the package that runs the vectors                            |
 | [`PORT_PARITY.md`](convention/PORT_PARITY.md)                 | the baseline every port reaches, and what parity means       |
 | [`PRINCIPLES.md`](convention/PRINCIPLES.md)                   | what holds in every language, and why                        |
 | [`PORTS.md`](convention/PORTS.md)                             | the list of the ports, and how they differ                   |
@@ -323,7 +323,7 @@ holds them in full:
 [Testing]: convention/TESTING_METHODOLOGY.md
 [Throwables]: convention/THROWABLES.md
 [Upgrade guides]: convention/UPGRADE_GUIDES.md
-[Vector harness]: convention/TEST_VECTOR_HARNESS.md
+[Vector harness]: projects/forseti/README.md
 [Version support]: convention/VERSION_SUPPORT.md
 [Versioning]: convention/VERSIONING.md
 [Workflow rules]: https://github.com/valkyrjaio/.github/blob/26.x/AGENTS.md

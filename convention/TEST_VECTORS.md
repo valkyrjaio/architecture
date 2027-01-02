@@ -432,7 +432,7 @@ coverage. A drift fails the same check as any other broken test.
 The rules:
 
 - **Each repository uses the harness package that
-  [`TEST_VECTOR_HARNESS.md`](TEST_VECTOR_HARNESS.md) defines.** The harness loads
+  [`projects/forseti`](../projects/forseti/README.md) defines.** The harness loads
   the cases, compares each result, and reports each failure and gap in the same way
   in every language.
 - **A test names the operation id as a literal string.** The parity check finds

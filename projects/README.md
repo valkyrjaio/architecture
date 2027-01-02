@@ -3,14 +3,18 @@
 One directory per project, lowercase, with a `README.md` that says what the project is. A project holds one directory per
 component:
 
-| Project                        | Holds                                                          |
-| ------------------------------ | -------------------------------------------------------------- |
-| [Gleipnir](gleipnir/README.md) | the contracts, and the enums and the throwables that they name |
-| [Valkyrja](valkyrja/README.md) | the framework                                                  |
-| [Sindri](sindri/README.md)     | the build tool                                                 |
-| [Heimdall](heimdall/README.md) | the implementation of Auth                                     |
-| [Mimir](mimir/README.md)       | the implementation of Orm                                      |
-| [Bragi](bragi/README.md)       | the implementation of View, and the Orka template engine       |
+| Project                        | Is                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| [Gleipnir](gleipnir/README.md) | every contract, with the enums and the throwables that the contracts name |
+| [Valkyrja](valkyrja/README.md) | the framework                                                             |
+| [Sindri](sindri/README.md)     | the build tool                                                            |
+| [Forseti](forseti/README.md)   | the test vectors and their harness                                        |
+| [Heimdall](heimdall/README.md) | Auth                                                                      |
+| [Mimir](mimir/README.md)       | Orm                                                                       |
+| [Bragi](bragi/README.md)       | View, with the Orka template engine                                       |
+
+**Gleipnir holds every contract, and every other project is an implementation.** A project with a name of its own is a part that
+was split from Valkyrja. It implements the contracts of Gleipnir as Valkyrja does.
 
 A component's directory holds its contract and the master copy of its README. A protocol component also holds one lowercase
 directory per subcomponent. The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti), as
