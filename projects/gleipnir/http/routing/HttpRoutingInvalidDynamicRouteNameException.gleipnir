@@ -1,0 +1,7 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingInvalidArgumentException
+
+// The route with the name is not dynamic.
+exception HttpRoutingInvalidDynamicRouteNameException extends HttpRoutingInvalidArgumentException
+    public constructor(string message)

@@ -1,0 +1,66 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.SameSite
+import Gleipnir.Http.Message.ValueContract
+
+// The value of one `Set-Cookie` header. A cookie that sets nothing has the path `/`, `HttpOnly`, and `SameSite` with the value `lax`.
+contract CookieContract extends ValueContract
+    // Get a copy that deletes the cookie in the browser.
+    public method delete() returns a copy
+
+    // Get the number of seconds until the cookie ends.
+    public method getMaxAge() returns int
+
+    // Get the name.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get the value.
+    public method getValue() returns string
+
+    // Get a copy with another value.
+    public method withValue(string value) returns a copy
+
+    // Get the time at which the cookie ends, in seconds since 1970. It is 0 for a cookie that ends with the browser.
+    public method getExpire() returns int
+
+    // Get a copy that ends at another time.
+    public method withExpire(int expire) returns a copy
+
+    // Get the path that the browser sends the cookie to.
+    public method getPath() returns string
+
+    // Get a copy with another path.
+    public method withPath(string path) returns a copy
+
+    // Get the domain that the browser sends the cookie to.
+    public method getDomain() returns string
+
+    // Get a copy with another domain.
+    public method withDomain(string domain) returns a copy
+
+    // Check whether the browser sends the cookie over `https` only.
+    public method isSecure() returns bool
+
+    // Get a copy that the browser sends over `https` only, or not.
+    public method withSecure(bool secure) returns a copy
+
+    // Check whether the browser hides the cookie from scripts.
+    public method isHttpOnly() returns bool
+
+    // Get a copy that the browser hides from scripts, or not.
+    public method withHttpOnly(bool httpOnly) returns a copy
+
+    // Check whether the header holds the value without encoding.
+    public method isRaw() returns bool
+
+    // Get a copy whose value the header holds without encoding, or not.
+    public method withRaw(bool raw) returns a copy
+
+    // Get the rule for a request that another site causes.
+    public method getSameSite() returns SameSite
+
+    // Get a copy with another rule for a request that another site causes.
+    public method withSameSite(SameSite sameSite) returns a copy

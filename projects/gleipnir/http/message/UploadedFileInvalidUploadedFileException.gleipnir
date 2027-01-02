@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileInvalidArgumentException
+
+// The file has neither a stream nor a path.
+exception UploadedFileInvalidUploadedFileException extends UploadedFileInvalidArgumentException
+    public constructor(string message)

@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpRequestInvalidArgumentException
+
+// The request target holds white space.
+exception HttpRequestInvalidRequestTargetException extends HttpRequestInvalidArgumentException
+    public constructor(string message)

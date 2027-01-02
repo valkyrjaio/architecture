@@ -1,0 +1,9 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpMessageInvalidArgumentException
+import Gleipnir.Http.Message.HttpStreamThrowable
+
+// The base of each exception for a mistake of the caller.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception HttpStreamInvalidArgumentException extends HttpMessageInvalidArgumentException implements HttpStreamThrowable

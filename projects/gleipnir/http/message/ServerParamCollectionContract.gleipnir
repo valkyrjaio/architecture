@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ParamCollectionContract
+
+// What the server knows about a request.
+contract ServerParamCollectionContract extends ParamCollectionContract

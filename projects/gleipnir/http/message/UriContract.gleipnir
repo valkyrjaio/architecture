@@ -1,0 +1,80 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpUriInvalidPathException
+import Gleipnir.Http.Message.HttpUriInvalidPortException
+import Gleipnir.Http.Message.HttpUriInvalidQueryException
+import Gleipnir.Http.Message.Scheme
+
+// The address of a request, in parts. Each part that the uri does not have is empty.
+contract UriContract
+    // Get the scheme.
+    public method getScheme() returns Scheme
+
+    // Check whether the scheme is `https`.
+    public method isSecure() returns bool
+
+    // Get the user information, the host and the port, as `user@host:port`. The standard port of the scheme is left out.
+    public method getAuthority() returns string
+
+    // Get the name of the user.
+    public method getUsername() returns string
+
+    // Get the password of the user.
+    public method getPassword() returns string
+
+    // Get the user information, as `username:password`.
+    public method getUserInfo() returns string
+
+    // Get the host.
+    public method getHost() returns string
+
+    // Check whether the uri has a port. A uri with the scheme `http` or `https` always has one.
+    public method hasPort() returns bool
+
+    // Get the port, or 0 when the uri has none or has the standard port of its scheme.
+    public method getPort() returns int
+
+    // Get the host and the port, as `host:port`. The standard port of the scheme is left out.
+    public method getHostPort() returns string
+
+    // Get the scheme, the host and the port, as `scheme://host:port`. The standard port of the scheme is left out.
+    public method getSchemeHostPort() returns string
+
+    // Get the path.
+    public method getPath() returns string
+
+    // Get the query, without the question mark.
+    public method getQuery() returns string
+
+    // Get the fragment, without the number sign.
+    public method getFragment() returns string
+
+    // Get a copy with another scheme.
+    public method withScheme(Scheme scheme) returns a copy
+
+    // Get a copy with another name of the user.
+    public method withUsername(string username) returns a copy
+
+    // Get a copy with another password of the user.
+    public method withPassword(string password) returns a copy
+
+    // Get a copy with another user information.
+    public method withUserInfo(string username, optional string password is "") returns a copy
+
+    // Get a copy with another host.
+    public method withHost(string host) returns a copy
+
+    // Get a copy with another port.
+    public method withPort(int port) returns a copy throws HttpUriInvalidPortException
+
+    // Get a copy with another path.
+    public method withPath(string path) returns a copy throws HttpUriInvalidPathException
+
+    // Get a copy with another query.
+    public method withQuery(string query) returns a copy throws HttpUriInvalidQueryException
+
+    // Get a copy with another fragment.
+    public method withFragment(string fragment) returns a copy
+
+    // Get the whole uri as a string.
+    public method toString() returns string

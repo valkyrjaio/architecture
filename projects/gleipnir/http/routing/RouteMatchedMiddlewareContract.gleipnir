@@ -1,0 +1,10 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Routing.RouteContract
+import Gleipnir.Http.Routing.RouteMatchedHandlerContract
+
+contract RouteMatchedMiddlewareContract
+    // Act on a matched route before its handler runs. Call the handler to go on with a route, or give a response to skip the handler of the route.
+    public method routeMatched(ServerRequestContract request, RouteContract route, RouteMatchedHandlerContract handler) returns RouteContract or ResponseContract throws anything

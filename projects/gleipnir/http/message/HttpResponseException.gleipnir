@@ -1,0 +1,19 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HeaderCollectionContract
+import Gleipnir.Http.Message.HttpMessageRuntimeException
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.StatusCode
+
+// Application code throws this to answer the request at once. The server sends the response with the status and the headers of the exception, or builds one from them.
+exception HttpResponseException extends HttpMessageRuntimeException
+    public constructor(optional StatusCode or nothing statusCode is nothing, optional string or nothing message is nothing, optional HeaderCollectionContract or nothing headers is nothing, optional ResponseContract or nothing response is nothing)
+
+    // Get the status code. It is the one that was given, or else the one of the response, or else 500.
+    public method getStatusCode() returns StatusCode
+
+    // Get the headers that were given.
+    public method getHeaders() returns HeaderCollectionContract
+
+    // Get the response that was given, or nothing.
+    public method getResponse() returns ResponseContract or nothing

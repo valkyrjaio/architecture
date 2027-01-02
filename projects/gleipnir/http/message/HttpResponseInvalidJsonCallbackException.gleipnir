@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpResponseInvalidArgumentException
+
+// The callback is not the name of a JavaScript function.
+exception HttpResponseInvalidJsonCallbackException extends HttpResponseInvalidArgumentException
+    public constructor(string message)

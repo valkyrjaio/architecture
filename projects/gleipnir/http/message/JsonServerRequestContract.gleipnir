@@ -1,0 +1,12 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpRequestInvalidJsonBodyException
+import Gleipnir.Http.Message.ParsedJsonParamCollectionContract
+import Gleipnir.Http.Message.ServerRequestContract
+
+contract JsonServerRequestContract extends ServerRequestContract
+    // Get the JSON body.
+    public method getParsedJson() returns ParsedJsonParamCollectionContract throws HttpRequestInvalidJsonBodyException
+
+    // Get a copy with another JSON body.
+    public method withParsedJson(ParsedJsonParamCollectionContract params) returns a copy

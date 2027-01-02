@@ -1,0 +1,9 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Middleware.ResponseSentHandlerContract
+
+contract ResponseSentMiddlewareContract
+    // Act after the response was sent, or after the delivery failed. Call the handler to go on.
+    public method responseSent(ServerRequestContract request, ResponseContract response, ResponseSentHandlerContract handler) returns nothing throws anything

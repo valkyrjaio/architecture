@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpUriInvalidArgumentException
+
+// The port is out of range.
+exception HttpUriInvalidPortException extends HttpUriInvalidArgumentException
+    public constructor(string message)

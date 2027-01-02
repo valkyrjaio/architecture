@@ -1,0 +1,9 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Middleware.ThrowableCaughtHandlerContract
+
+contract ThrowableCaughtMiddlewareContract
+    // Act on a throwable that was caught. The response is the one that the framework built for it. Call the handler to go on.
+    public method throwableCaught(ServerRequestContract request, ResponseContract response, throwable throwable, ThrowableCaughtHandlerContract handler) returns ResponseContract throws anything

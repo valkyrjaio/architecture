@@ -1,0 +1,27 @@
+Gleipnir.Http.Message
+
+// Parameters whose name has one value. A value can be nothing, and it can be a collection of the same kind.
+contract ParamCollectionContract
+    // Check whether the collection has a name, also when its value is nothing.
+    public method has(string name) returns bool
+
+    // Get the value of a name, or nothing when the collection does not have the name.
+    public method get(string name) returns anything
+
+    // Get the elements of a list, or a list with the one value of a name. The list is empty when the collection does not have the name.
+    public method getValues(string name) returns list of anything
+
+    // Get every name with its value.
+    public method getAll() returns map of string to anything
+
+    // Get these names with their values.
+    public method getOnly(many string names) returns map of string to anything
+
+    // Get every name except these, with its value.
+    public method getAllExcept(many string names) returns map of string to anything
+
+    // Get a copy with these values, which replace every value.
+    public method with(map of string to anything params) returns a copy
+
+    // Get a copy with more values. A value replaces the one of the same name.
+    public method withAdded(map of string to anything params) returns a copy

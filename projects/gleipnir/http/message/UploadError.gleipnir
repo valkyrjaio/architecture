@@ -1,0 +1,12 @@
+Gleipnir.Http.Message
+
+// The result of one upload. The numbers are those of PHP.
+enum UploadError is int
+    case OK = 0
+    case INI_SIZE = 1
+    case FORM_SIZE = 2
+    case PARTIAL = 3
+    case NO_FILE = 4
+    case NO_TMP_DIR = 6
+    case CANT_WRITE = 7
+    case EXTENSION = 8

@@ -1,0 +1,9 @@
+Gleipnir.Http.Application
+
+import Gleipnir.Application.ApplicationProviderCycleException
+import Gleipnir.Http.Routing.HttpRouteProviderContract
+
+// The application that answers Http requests.
+contract ApplicationContract extends Gleipnir.Application.ApplicationContract
+    // Get the route providers of every component, in the order of registration.
+    public method getHttpProviders() returns list of HttpRouteProviderContract throws ApplicationProviderCycleException

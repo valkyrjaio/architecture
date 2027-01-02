@@ -1,0 +1,11 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.RouteContract
+
+// What one component or one application adds to the routes.
+contract HttpRouteProviderContract
+    // Get the classes whose attributes declare routes. Only a language that reads attributes has this method.
+    public method getControllerClasses() returns list of string
+
+    // Get the routes that this provider declares.
+    public method getRoutes() returns list of RouteContract

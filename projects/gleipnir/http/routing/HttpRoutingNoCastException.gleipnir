@@ -1,0 +1,7 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingRuntimeException
+
+// The parameter has no cast.
+exception HttpRoutingNoCastException extends HttpRoutingRuntimeException
+    public constructor(string message)

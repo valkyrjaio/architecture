@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamRuntimeException
+
+// The read failed.
+exception HttpStreamReadException extends HttpStreamRuntimeException
+    public constructor(string message)

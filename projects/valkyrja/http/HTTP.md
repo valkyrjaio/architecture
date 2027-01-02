@@ -5,7 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/http`](../../gleipnir/http/message/ResponseContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -506,6 +507,9 @@ Each factory method that reads a request from a server applies this rule. A
 `RequestReceived` middleware runs later, so it can still replace the host, such as with the
 one that a trusted proxy forwards.
 
+**A response does not send itself.** The server sends it, because only the server knows its
+runtime ([`LIFECYCLE.md`](../../../convention/LIFECYCLE.md#the-delivery-contract)).
+
 **A response type exists per body kind**: empty, text, html, json and redirect.
 Each one sets the status and the content type its kind requires, so a caller
 states the intent rather than assembling headers.
@@ -559,8 +563,11 @@ because a client can still hold a cookie whose value was written with the rules 
 ## The stream
 
 The body is a stream in every port, and every port has these operations: read,
-write, seek, tell, close, detach, report its size, report whether it is readable,
-writable and seekable, and report its metadata.
+write, seek, tell, close, report its size, and report whether it is readable,
+writable and seekable. `seek` takes a number of bytes from the start.
+
+**What only one backing can give is not in the contract**, such as the handle behind the
+stream, or the metadata of that handle. A port can have it on its own class.
 
 Each of these backings satisfies it, and which one a port uses is a language fact:
 

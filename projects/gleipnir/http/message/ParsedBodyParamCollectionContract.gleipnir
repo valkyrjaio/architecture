@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ListParamCollectionContract
+
+// The fields of a form.
+contract ParsedBodyParamCollectionContract extends ListParamCollectionContract

@@ -1,0 +1,9 @@
+Gleipnir.Http.Client
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Log.LoggerContract
+
+// The settings of the client that logs a request and does not send it.
+contract HttpClientLogConfigContract
+    // The logger that it writes to.
+    public property ServiceId<LoggerContract> httpClientLogLogger

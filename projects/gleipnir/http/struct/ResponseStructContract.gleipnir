@@ -1,0 +1,8 @@
+Gleipnir.Http.Struct
+
+import Gleipnir.Http.Struct.StructContract
+
+// The fields that a response has.
+contract ResponseStructContract extends StructContract
+    // Get the data of the fields that the struct declares, and nothing else. Each value has the name that the struct gives it in the response. A field that the data does not have is nothing, or is left out when `includeAll` is false.
+    public method getStructuredData(map of string to anything data, optional bool includeAll is true) returns map of string to anything

@@ -1,0 +1,37 @@
+Gleipnir.Http.Application
+
+import Gleipnir.Application.ConfigContract
+import Gleipnir.Container.ServiceId
+import Gleipnir.Http.Middleware.RequestReceivedMiddlewareContract
+import Gleipnir.Http.Middleware.ResponseSentMiddlewareContract
+import Gleipnir.Http.Middleware.SendingResponseMiddlewareContract
+import Gleipnir.Http.Middleware.ThrowableCaughtMiddlewareContract
+import Gleipnir.Http.Routing.RouteDispatchedMiddlewareContract
+import Gleipnir.Http.Routing.RouteMatchedMiddlewareContract
+import Gleipnir.Http.Routing.RouteNotMatchedMiddlewareContract
+
+// The settings of an Http application. The middleware of each list runs for every request, in order.
+contract HttpConfigContract extends ConfigContract
+    // The largest body of a request, in bytes. Only a language whose entry point receives the body itself has this setting.
+    public property int requestBodyLimit
+
+    // The middleware of the `RequestReceived` stage.
+    public property list of ServiceId<RequestReceivedMiddlewareContract> requestReceivedMiddleware
+
+    // The middleware of the `RouteMatched` stage.
+    public property list of ServiceId<RouteMatchedMiddlewareContract> routeMatchedMiddleware
+
+    // The middleware of the `RouteNotMatched` stage.
+    public property list of ServiceId<RouteNotMatchedMiddlewareContract> routeNotMatchedMiddleware
+
+    // The middleware of the `RouteDispatched` stage.
+    public property list of ServiceId<RouteDispatchedMiddlewareContract> routeDispatchedMiddleware
+
+    // The middleware of the `ThrowableCaught` stage.
+    public property list of ServiceId<ThrowableCaughtMiddlewareContract> throwableCaughtMiddleware
+
+    // The middleware of the `SendingResponse` stage.
+    public property list of ServiceId<SendingResponseMiddlewareContract> sendingResponseMiddleware
+
+    // The middleware of the `ResponseSent` stage.
+    public property list of ServiceId<ResponseSentMiddlewareContract> responseSentMiddleware

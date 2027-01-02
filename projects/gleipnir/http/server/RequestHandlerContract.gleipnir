@@ -1,0 +1,18 @@
+Gleipnir.Http.Server
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+
+// The pipeline of one request. One handler serves one request.
+contract RequestHandlerContract
+    // Get the response of a request. This runs each stage before the response is sent.
+    public method handle(ServerRequestContract request) returns ResponseContract throws anything
+
+    // Run the middleware of the stage that sends, add the collected cookies, deliver the response, and get the response that was sent.
+    public method send(ServerRequestContract request, ResponseContract response) returns ResponseContract throws anything
+
+    // Run the middleware of the stage after the response was sent. Give it the response that `send` returned.
+    public method terminate(ServerRequestContract request, ResponseContract response) returns nothing throws anything
+
+    // Handle the request, send the response, and finish. The last step also runs after a delivery that failed.
+    public method run(ServerRequestContract request) returns nothing throws anything

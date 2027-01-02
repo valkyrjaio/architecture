@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpHeaderInvalidArgumentException
+
+// The name holds a character that a header name cannot have.
+exception HttpHeaderInvalidNameException extends HttpHeaderInvalidArgumentException
+    public constructor(string message)

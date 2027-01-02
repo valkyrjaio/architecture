@@ -1,0 +1,51 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingNoCastException
+import Gleipnir.Type.CastContract
+
+// One parameter in the path of a route.
+contract ParameterContract
+    // Get the name.
+    public method getName() returns string
+
+    // Get a copy with another name.
+    public method withName(string name) returns a copy
+
+    // Get the pattern that the value must match.
+    public method getRegex() returns string
+
+    // Get a copy with another pattern.
+    public method withRegex(string regex) returns a copy
+
+    // Check whether the parameter has a cast.
+    public method hasCast() returns bool
+
+    // Get the cast, which builds a typed value from the text of the path.
+    public method getCast() returns CastContract throws HttpRoutingNoCastException
+
+    // Get a copy with another cast.
+    public method withCast(CastContract cast) returns a copy
+
+    // Check whether a path can leave the parameter out.
+    public method isOptional() returns bool
+
+    // Get a copy that a path can leave out, or not.
+    public method withIsOptional(bool isOptional) returns a copy
+
+    // Check whether the route keeps the value.
+    public method shouldCapture() returns bool
+
+    // Get a copy whose value the route keeps, or not.
+    public method withShouldCapture(bool shouldCapture) returns a copy
+
+    // Get the value that the parameter has when the path leaves it out.
+    public method getDefault() returns anything
+
+    // Get a copy with another default value.
+    public method withDefault(optional anything defaultValue is nothing) returns a copy
+
+    // Get the value of the matched path, after the cast.
+    public method getValue() returns anything
+
+    // Get a copy with another value.
+    public method withValue(optional anything value is nothing) returns a copy

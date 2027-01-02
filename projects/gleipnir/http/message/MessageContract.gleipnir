@@ -1,0 +1,25 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HeaderCollectionContract
+import Gleipnir.Http.Message.ProtocolVersion
+import Gleipnir.Http.Message.StreamContract
+
+// What a request and a response share. A message never changes, so each `with` method gives a copy.
+contract MessageContract
+    // Get the version of the protocol.
+    public method getProtocolVersion() returns ProtocolVersion
+
+    // Get a copy with another version of the protocol.
+    public method withProtocolVersion(ProtocolVersion version) returns a copy
+
+    // Get the headers.
+    public method getHeaders() returns HeaderCollectionContract
+
+    // Get a copy with other headers, which replace every header.
+    public method withHeaders(HeaderCollectionContract headers) returns a copy
+
+    // Get the body.
+    public method getBody() returns StreamContract
+
+    // Get a copy with another body.
+    public method withBody(StreamContract body) returns a copy

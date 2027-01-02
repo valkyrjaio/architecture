@@ -1,0 +1,12 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Routing.RouteContract
+
+contract RouterContract
+    // Find the route of a request, and run it. A path that no route has gives a 404 response, and a method that the route does not answer gives a 405 response whose `Allow` header lists the methods of the path. The path is decoded before the match.
+    public method dispatch(ServerRequestContract request) returns ResponseContract throws anything
+
+    // Run this route for a request.
+    public method dispatchRoute(ServerRequestContract request, RouteContract route) returns ResponseContract throws anything

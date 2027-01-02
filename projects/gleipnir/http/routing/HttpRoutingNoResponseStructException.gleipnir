@@ -1,0 +1,7 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingRuntimeException
+
+// The route has no response struct.
+exception HttpRoutingNoResponseStructException extends HttpRoutingRuntimeException
+    public constructor(string message)

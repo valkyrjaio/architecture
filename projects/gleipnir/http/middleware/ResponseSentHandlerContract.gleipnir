@@ -1,0 +1,14 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Container.ServiceId
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Middleware.ResponseSentMiddlewareContract
+
+// Run the middleware of this stage, one after the other. One handler serves one unit of work.
+contract ResponseSentHandlerContract
+    // Add middleware at the end. The same middleware can be there more than once.
+    public method add(many ServiceId<ResponseSentMiddlewareContract> middleware) returns nothing
+
+    // Call the next middleware. When none is left, do nothing.
+    public method responseSent(ServerRequestContract request, ResponseContract response) returns nothing throws anything

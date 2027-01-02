@@ -1,0 +1,9 @@
+Gleipnir.Http.Middleware
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Middleware.RequestReceivedHandlerContract
+
+contract RequestReceivedMiddlewareContract
+    // Act on a request before the router gets it. Call the handler to go on with a request, or give a response to skip the router.
+    public method requestReceived(ServerRequestContract request, RequestReceivedHandlerContract handler) returns ServerRequestContract or ResponseContract throws anything

@@ -1,0 +1,9 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Routing.HttpRoutingInvalidRoutePathException
+import Gleipnir.Http.Routing.RouteContract
+
+// Fill in what a declared route leaves out.
+contract ProcessorContract
+    // Get the route, ready for the collection. A dynamic route with a placeholder in its path gets its pattern.
+    public method route(RouteContract route) returns RouteContract throws HttpRoutingInvalidRoutePathException

@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpStreamInvalidArgumentException
+
+// The stream is closed.
+exception HttpStreamInvalidStreamException extends HttpStreamInvalidArgumentException
+    public constructor(string message)

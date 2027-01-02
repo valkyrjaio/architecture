@@ -1,0 +1,10 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+import Gleipnir.Http.Routing.RouteContract
+import Gleipnir.Http.Routing.RouteDispatchedHandlerContract
+
+contract RouteDispatchedMiddlewareContract
+    // Act after the handler of the route. Call the handler to go on.
+    public method routeDispatched(ServerRequestContract request, ResponseContract response, RouteContract route, RouteDispatchedHandlerContract handler) returns ResponseContract throws anything

@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpUriInvalidArgumentException
+
+// The path holds a query or a fragment.
+exception HttpUriInvalidPathException extends HttpUriInvalidArgumentException
+    public constructor(string message)

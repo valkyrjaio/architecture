@@ -1,0 +1,7 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.UploadedFileInvalidArgumentException
+
+// The target directory does not exist, or nobody can write to it.
+exception UploadedFileInvalidDirectoryException extends UploadedFileInvalidArgumentException
+    public constructor(string message)

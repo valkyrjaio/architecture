@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.HttpThrowable
+
+// The contract of every exception of the Http messages. A caller tests for it to find them all.
+contract HttpMessageThrowable extends HttpThrowable

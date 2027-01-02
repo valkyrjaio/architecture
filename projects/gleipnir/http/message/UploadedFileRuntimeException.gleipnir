@@ -1,0 +1,9 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.HttpMessageRuntimeException
+import Gleipnir.Http.Message.UploadedFileThrowable
+
+// The base of each exception for a failure of the uploaded files while the program runs.
+// Nobody throws this exception itself, so it is abstract. Each problem has an exception of its own, and the
+// name of the exception that was thrown says what went wrong.
+abstract exception UploadedFileRuntimeException extends HttpMessageRuntimeException implements UploadedFileThrowable

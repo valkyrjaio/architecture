@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+enum SameSite is string
+    case NONE = "none"
+    case LAX = "lax"
+    case STRICT = "strict"

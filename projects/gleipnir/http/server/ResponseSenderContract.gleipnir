@@ -1,0 +1,9 @@
+Gleipnir.Http.Server
+
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Message.ServerRequestContract
+
+// Deliver a response to the client. Each runtime has one of its own.
+contract ResponseSenderContract
+    // Send the whole response, which is the status, the headers and the body. Each `Set-Cookie` value has a line of its own.
+    public method send(ServerRequestContract request, ResponseContract response) returns nothing throws anything

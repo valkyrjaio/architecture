@@ -1,0 +1,5 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ResponseContract
+
+contract HtmlResponseContract extends ResponseContract

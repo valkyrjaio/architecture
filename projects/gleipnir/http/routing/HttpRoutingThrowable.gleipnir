@@ -1,0 +1,6 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Http.HttpThrowable
+
+// The contract of every exception of the Http routing. A caller tests for it to find them all.
+contract HttpRoutingThrowable extends HttpThrowable

@@ -1,0 +1,8 @@
+Gleipnir.Http.Routing
+
+import Gleipnir.Container.ContainerContract
+import Gleipnir.Http.Message.ResponseContract
+import Gleipnir.Http.Routing.RouteContract
+
+// Answer a request. The container of the request holds the request.
+function RouteHandler(ContainerContract container, RouteContract route) returns ResponseContract throws anything

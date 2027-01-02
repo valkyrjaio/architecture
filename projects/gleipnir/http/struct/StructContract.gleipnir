@@ -1,0 +1,4 @@
+Gleipnir.Http.Struct
+
+// A closed set of fields. Each language declares it with what it uses for one, such as an enum.
+contract StructContract

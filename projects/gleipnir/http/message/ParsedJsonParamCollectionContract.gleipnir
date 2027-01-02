@@ -1,0 +1,6 @@
+Gleipnir.Http.Message
+
+import Gleipnir.Http.Message.ParamCollectionContract
+
+// The body of a JSON request. An object in it is a collection too.
+contract ParsedJsonParamCollectionContract extends ParamCollectionContract
