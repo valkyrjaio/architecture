@@ -63,13 +63,23 @@ this convention. It does not translate to every port.
 
 ### State on the host
 
-These two change an object's own state. They are the pair a reader confuses most often,
-so the difference matters.
+These four put a value into an object. The prefix says whether the host changes, and
+whether the value replaces what the host holds.
 
-| Prefix            | The host            | Returns                                  |
-| ----------------- | ------------------- | ---------------------------------------- |
-| `set{Something}`  | **Is modified**     | Nothing, or the host itself for chaining |
-| `with{Something}` | **Is not modified** | A **new** instance carrying the value    |
+| Prefix                 | The host            | The value the host held | Returns                                  |
+| ---------------------- | ------------------- | ----------------------- | ---------------------------------------- |
+| `set{Something}`       | **Is modified**     | Is replaced             | Nothing, or the host itself for chaining |
+| `add{Something}`       | **Is modified**     | Stays                   | Nothing, or the host itself for chaining |
+| `with{Something}`      | **Is not modified** | Is replaced in the copy | A **new** instance carrying the value    |
+| `withAdded{Something}` | **Is not modified** | Stays in the copy       | A **new** instance carrying both         |
+
+**A `set` method never adds, and an `add` method never clears.** After `setErrors`, the
+host holds the errors of that call and no other. After `addError`, it holds the earlier
+errors too.
+
+**A method that takes a key names one entry, so the rule applies to that entry.**
+`setVariable(name, value)` replaces the variable of that name, and every other variable
+stays. An `add` method on a collection with keys replaces the entry that has the same key.
 
 `with` is the immutable form. It clones the host, sets the value on the clone, and
 returns the clone. The original is untouched, so a caller that holds a reference to it
@@ -180,6 +190,29 @@ public function withPath(string $path): static
 public function setPath(string $path): void
 {
     $this->path = $path;
+}
+```
+
+The `set` and `add` pair — one replaces, the other keeps what is there:
+
+```php
+// Wrong — the name says "set", so the caller does not expect the earlier errors to stay.
+public function setErrors(string ...$errors): void
+{
+    $this->errors = [...$this->errors, ...$errors];
+}
+```
+
+```php
+// Right — "set" replaces; "add" keeps the earlier errors.
+public function setErrors(string ...$errors): void
+{
+    $this->errors = $errors;
+}
+
+public function addErrors(string ...$errors): void
+{
+    $this->errors = [...$this->errors, ...$errors];
 }
 ```
 
