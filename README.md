@@ -118,8 +118,8 @@ A protocol component also holds one directory for each subcomponent:
 | `README.md` | the master copy of that component's README, which every port carries          |
 | `<sub>/`    | the master copy of one subcomponent's README                                  |
 
-The proto of a component, `contracts.json`, lives in `projects/gleipnir/`, and
-[`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md) defines it.
+The protos of a component live in `projects/gleipnir/`, and
+[`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md) defines their format.
 
 A contract **carries no code example**. An example in one language becomes the
 spelling a port copies, instead of the contract it has to satisfy. The examples

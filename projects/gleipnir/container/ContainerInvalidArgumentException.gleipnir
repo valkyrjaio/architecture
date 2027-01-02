@@ -1,0 +1,7 @@
+Gleipnir.Container
+
+import Gleipnir.Container.ContainerThrowable
+import Gleipnir.Throwable.ValkyrjaInvalidArgumentException
+
+// The caller passed something wrong.
+abstract throwable ContainerInvalidArgumentException extends ValkyrjaInvalidArgumentException implements ContainerThrowable

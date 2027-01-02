@@ -5,8 +5,8 @@ every language port shares.
 
 This is the definition the ports are built from. `README.md` beside this file is
 the master copy of this component's README, which every port carries, so that
-every port's document for this component reads alike. [`contracts.json`](../../gleipnir/container/contracts.json) is the
-proto, which defines the shape of each contract.
+every port's document for this component reads alike. The protos in
+[`projects/gleipnir/container`](../../gleipnir/container/ContainerContract.gleipnir) define the shape of each contract.
 
 It holds no code example of its own, because an example has to pick one language,
 and the spelling then travels further than the rule.
@@ -203,25 +203,25 @@ Every port declares these on `ContainerContract`, with no addition and no
 omission. The name is the vocabulary. A port spells it in its own convention and
 changes nothing else.
 
-| Operation             | Answers                                      |
-| --------------------- | -------------------------------------------- |
-| `bindSingleton`       | register a singleton                         |
-| `setSingleton`        | register an object that is already built     |
-| `bind`                | register a service                           |
-| `bindAlias`           | register an alias to another id              |
-| `getSingleton`        | resolve a singleton                          |
-| `getService`          | resolve a service                            |
-| `getAliased`          | resolve what an alias names                  |
-| `get`                 | resolve an id of any kind                    |
-| `has`                 | is this id registered in any form            |
-| `isSingleton`         | is this id a singleton, built or not         |
-| `isSingletonBinding`  | is this id a singleton that is not built yet |
-| `isSingletonInstance` | is this id a singleton that is built         |
-| `isService`           | is this id a service                         |
-| `isAlias`             | is this id an alias                          |
-| `getAliasedId`        | report the id an alias names                 |
-| `getData`             | export the registration set                  |
-| `setFromData`         | import a registration set                    |
+| Operation             | Answers                                       |
+| --------------------- | --------------------------------------------- |
+| `bindSingleton`       | register a singleton                          |
+| `setSingleton`        | register an object that is already built      |
+| `bind`                | register a service                            |
+| `bindAlias`           | register an alias to another id               |
+| `getSingleton`        | resolve a singleton                           |
+| `getService`          | resolve a service                             |
+| `getAliased`          | resolve what an alias names                   |
+| `get`                 | resolve an id of any kind                     |
+| `has`                 | is this id registered in any form             |
+| `isSingleton`         | is this id a singleton, built or not          |
+| `isSingletonBinding`  | has this id a singleton factory, built or not |
+| `isSingletonInstance` | is this id a singleton that is built          |
+| `isService`           | is this id a service                          |
+| `isAlias`             | is this id an alias                           |
+| `getAliasedId`        | report the id an alias names                  |
+| `getData`             | export the registration set                   |
+| `setFromData`         | import a registration set                     |
 
 **`get` tries the kinds in order: singleton, then service, then alias.** It passes
 the caller's arguments to the service and the alias. It passes none to the

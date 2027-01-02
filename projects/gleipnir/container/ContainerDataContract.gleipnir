@@ -1,0 +1,18 @@
+Gleipnir.Container
+
+import Gleipnir.Container.PublishCallback
+import Gleipnir.Container.ServiceFactory
+import Gleipnir.Container.ServiceId
+
+contract ContainerDataContract
+    // Get each alias with the id that it points to.
+    public method getAliases() returns map of ServiceId to ServiceId
+
+    // Get the publisher of each id.
+    public method getCallbacks() returns map of ServiceId to PublishCallback
+
+    // Get the factory of each id that gives a new object each time.
+    public method getServices() returns map of ServiceId to ServiceFactory<object>
+
+    // Get each id that always gives the same object.
+    public method getSingletons() returns map of ServiceId to ServiceId

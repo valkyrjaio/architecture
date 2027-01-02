@@ -17,7 +17,7 @@ project:
 meanings here. Gleipnir holds the contracts that code implements. The document of a component, `<NAME>.md`, is the contract that
 a port builds from.
 
-In Gleipnir, a component's directory holds its proto, `contracts.json`, which
+In Gleipnir, a component's directory holds its protos, which
 [`CONTRACT_PROTO.md`](../convention/CONTRACT_PROTO.md) defines. In every other project, a component's directory holds its
 contract and the master copy of its README. A protocol component also holds one lowercase
 directory per subcomponent. The test vectors live in [Forseti](https://github.com/valkyrjaio/forseti), as
