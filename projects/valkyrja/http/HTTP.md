@@ -751,7 +751,7 @@ then fails to build in the container that the requests share. Code that runs bef
 `handle` finds no collection.
 
 **`send` adds the cookies to the response after `SendingResponse`, and before it
-delivers the response.** It adds each one once, as `withCookie` does, and it keeps every
+delivers the response.** It adds each one once, as `withAddedCookie` does, and it keeps every
 `Set-Cookie` header that the response has. The collected cookies come after those
 headers. A client keeps the later one of two cookies with the same name, domain and
 path, so the collected cookie wins.

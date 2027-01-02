@@ -356,8 +356,8 @@ binding. The full rules and examples:
 
 The prefix on a method name tells a reader what the method does, and whether the caller's
 own value changes. `validate` reports a failure, `isValid` returns a boolean, `parse`
-changes the argument, `getParsed` returns a copy, `set` modifies the host, and `with`
-returns a clone.
+changes the argument, `getParsed` returns a copy, `set` replaces a value of the host,
+`add` keeps what the host holds, and `with` returns a clone.
 
 Two per-language caveats matter most. Most languages cannot honor the in-place
 convention for an immutable type. **Go reports a failure with a returned
