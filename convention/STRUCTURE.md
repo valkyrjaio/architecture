@@ -37,8 +37,9 @@ reserved-word handling + constructs a language lacks).
 A dash in the Modifier column means that the class is open
 ([`EXTENSIBILITY.md`](EXTENSIBILITY.md)).
 
-**Gleipnir has no segment for the kind.** A contract, an enum and a throwable there live directly in their component or
-protocol subcomponent ([`CONTRACT_PROTO.md`](CONTRACT_PROTO.md)). The name and the modifier of the table still apply.
+**Gleipnir has no segment for the kind.** In a component with a proto, a contract, an enum and a throwable of Gleipnir
+live directly in their component or protocol subcomponent ([`CONTRACT_PROTO.md`](CONTRACT_PROTO.md)). The name and the
+modifier of the table still apply.
 
 ## The relationships are bidirectional
 

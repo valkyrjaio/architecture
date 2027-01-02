@@ -19,7 +19,6 @@
   "contracts": [
     {
       "name": "ContainerContract",
-      "extends": ["ProvidersAwareContract"],
       "methods": [
         {
           "name": "bindSingleton",

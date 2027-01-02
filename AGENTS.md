@@ -274,8 +274,9 @@ prepend `App`/`User` (e.g. `AppHttpServerServiceProvider`), never bare
 ### Contracts
 
 Interfaces are suffixed `Contract` (`ContainerContract`, `RouterContract`) and
-live in Gleipnir, flat inside their component or protocol subcomponent. A proto
-defines the shape of each one. Detail:
+live in a `Contract/` (or `.contract`) subpackage until their component has a
+proto. The proto defines the shape of each one and moves it to Gleipnir, flat
+inside its component or protocol subcomponent. Detail:
 [`CONTRACT_PROTO.md`](convention/CONTRACT_PROTO.md). The concrete implementation
 takes the bare name (`Container`, `Router`); shared behavior goes in an
 `Abstract/` base.

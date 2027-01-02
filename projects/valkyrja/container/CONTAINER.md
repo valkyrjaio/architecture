@@ -44,29 +44,30 @@ marker that declares a provider method. The binding-key rule is in
 
 Every class a port builds, where it sits, and what it does.
 
-| Class                                                            | Is                                                     |
-| ---------------------------------------------------------------- | ------------------------------------------------------ |
-| `Manager/Contract/ContainerContract`                             | the component contract a caller resolves through       |
-| `Manager/Contract/ProvidersAwareContract`                        | the surface for registering and asking after providers |
-| `Manager/Container`                                              | the container                                          |
-| `Manager/ChildContainer`                                         | a container scoped to one unit of work                 |
-| `Manager/Trait/ProvidersAware`                                   | the provider bookkeeping both containers share         |
-| `Data/Contract/ContainerDataContract`                            | the contract of the registration set                   |
-| `Data/ContainerData`                                             | the generated bindings a cached run loads              |
-| `Provider/Contract/ServiceProviderContract`                      | the contract every service provider implements         |
-| `Provider/ContainerComponentProvider`                            | the component aggregator                               |
-| `Provider/ContainerServiceProvider`                              | the component's own bindings                           |
-| `Throwable/Contract/ContainerThrowable`                          | the component's throwable contract                     |
-| `Throwable/Exception/Abstract/ContainerInvalidArgumentException` | the caller's-failure base                              |
-| `Throwable/Exception/Abstract/ContainerRuntimeException`         | the run-time-failure base                              |
-| `Throwable/Exception/ContainerCyclicAliasException`              | raised for an alias chain that returns to itself       |
-| `Throwable/Exception/ContainerInvalidPublishCallbackException`   | raised for a publisher that cannot be called           |
-| `Throwable/Exception/ContainerInvalidReferenceException`         | raised for a service id nothing registered             |
+| Class                                                         | Is                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------ |
+| `Gleipnir/Container/ContainerContract`                        | the component contract a caller resolves through       |
+| `Gleipnir/Container/ProvidersAwareContract`                   | the surface for registering and asking after providers |
+| `Manager/Container`                                           | the container                                          |
+| `Manager/ChildContainer`                                      | a container scoped to one unit of work                 |
+| `Manager/Trait/ProvidersAware`                                | the provider bookkeeping both containers share         |
+| `Gleipnir/Container/ContainerDataContract`                    | the contract of the registration set                   |
+| `Data/ContainerData`                                          | the generated bindings a cached run loads              |
+| `Gleipnir/Container/ServiceProviderContract`                  | the contract every service provider implements         |
+| `Provider/ContainerComponentProvider`                         | the component aggregator                               |
+| `Provider/ContainerServiceProvider`                           | the component's own bindings                           |
+| `Gleipnir/Container/ContainerThrowable`                       | the component's throwable contract                     |
+| `Gleipnir/Container/ContainerInvalidArgumentException`        | the caller's-failure base                              |
+| `Gleipnir/Container/ContainerRuntimeException`                | the run-time-failure base                              |
+| `Gleipnir/Container/ContainerCyclicAliasException`            | raised for an alias chain that returns to itself       |
+| `Gleipnir/Container/ContainerInvalidPublishCallbackException` | raised for a publisher that cannot be called           |
+| `Gleipnir/Container/ContainerInvalidReferenceException`       | raised for a service id nothing registered             |
 
 **Two contracts, not one.** `ContainerContract` is what application code
 resolves through. `ProvidersAwareContract` is what the application's boot and the
 build tool use to register providers and ask which have run. A caller that only
-resolves services never sees the second.
+resolves services never sees the second. Neither contract extends the other, and the
+container satisfies both.
 
 **The provider bookkeeping is shared, not inherited.** Both containers register
 providers the same way, and neither is the other's parent, so the behavior lives
