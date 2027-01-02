@@ -179,7 +179,7 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 | `object`, `anything`                      | any object, and any value. After `throws`, any throwable                                                                |
 | `list of X`, `map of X to Y`              | an ordered list, and a map                                                                                              |
 | `X or nothing`                            | a value that can be absent                                                                                              |
-| `X or Y`                                  | one of the two, such as a request or a response                                                                         |
+| `X or Y`                                  | one of the two, such as a request or a response, or a value or a text                                                   |
 | `throwable`                               | any value that the language can throw                                                                                   |
 | `returns nothing`                         | no result                                                                                                               |
 | `returns itself`                          | the same object, which the method changed, for a chained call                                                           |
@@ -192,24 +192,25 @@ which moves to `Gleipnir/Throwable` with the contracts, and no proto lists it.
 
 ### How a language spells it
 
-| In the proto     | PHP                             | Java                          | TypeScript            | Go                             | Python           |
-| ---------------- | ------------------------------- | ----------------------------- | --------------------- | ------------------------------ | ---------------- |
-| `<T>`            | `@template`                     | a type parameter              | a type parameter      | none, the type is `any`        | a type parameter |
-| `function`       | `callable(…)` in the annotation | a functional interface        | a function type       | a named function type          | `Callable[…]`    |
-| `ServiceId<T>`   | `class-string<T>`               | `Class<T>`                    | `string`              | `string`                       | `str`            |
-| `values`         | `array`                         | `Map<String, Object>`         | `unknown[]`           | `[]any`                        | `list[Any]`      |
-| `X or nothing`   | `X\|null`                       | `@Nullable X`                 | `X \| undefined`      | `(X, bool)`                    | `X \| None`      |
-| `X or Y`         | `X\|Y`                          | an interface that both extend | `X \| Y`              | an interface that both satisfy | `X \| Y`         |
-| `throwable`      | `Throwable`                     | `Throwable`                   | `Error`               | `error`                        | `BaseException`  |
-| `returns itself` | `static`                        | the contract                  | `this`                | the contract                   | `Self`           |
-| `returns a copy` | `static`                        | the contract                  | `this`                | the contract                   | `Self`           |
-| `property`       | a property with `get`           | a method                      | a `readonly` property | a method                       | a property       |
-| `optional`       | a default value                 | a second method               | an optional argument  | the argument is required       | a default value  |
-| `throws`         | `@throws`                       | `@throws` in the Javadoc      | `@throws`             | a returned `error`             | `Raises:`        |
+| In the proto     | PHP                             | Java                                                                         | TypeScript            | Go                                                                         | Python           |
+| ---------------- | ------------------------------- | ---------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------- | ---------------- |
+| `<T>`            | `@template`                     | a type parameter                                                             | a type parameter      | none, the type is `any`                                                    | a type parameter |
+| `function`       | `callable(…)` in the annotation | a functional interface                                                       | a function type       | a named function type                                                      | `Callable[…]`    |
+| `ServiceId<T>`   | `class-string<T>`               | `Class<T>`                                                                   | `string`              | `string`                                                                   | `str`            |
+| `values`         | `array`                         | `Map<String, Object>`                                                        | `unknown[]`           | `[]any`                                                                    | `list[Any]`      |
+| `X or nothing`   | `X\|null`                       | `@Nullable X`                                                                | `X \| undefined`      | `(X, bool)`                                                                | `X \| None`      |
+| `X or Y`         | `X\|Y`                          | an interface that both extend, or `Object` when one of them is a plain value | `X \| Y`              | an interface that both satisfy, or `any` when one of them is a plain value | `X \| Y`         |
+| `throwable`      | `Throwable`                     | `Throwable`                                                                  | `Error`               | `error`                                                                    | `BaseException`  |
+| `returns itself` | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
+| `returns a copy` | `static`                        | the contract                                                                 | `this`                | the contract                                                               | `Self`           |
+| `property`       | a property with `get`           | a method                                                                     | a `readonly` property | a method                                                                   | a property       |
+| `optional`       | a default value                 | a second method                                                              | an optional argument  | the argument is required                                                   | a default value  |
+| `throws`         | `@throws`                       | `@throws` in the Javadoc                                                     | `@throws`             | a returned `error`                                                         | `Raises:`        |
 
 - **In Go, a method that can fail returns the `error` beside its result.** A method that returns itself returns only the
   `error`, because the caller holds the object already.
 - Each language uses its own form of an argument that repeats.
+- An argument keeps its name from the proto. A language that reserves the name, or that has a type of this name, uses another one.
 - [`METHOD_NAMING.md`](METHOD_NAMING.md) gives the case of a method name in each language.
 - [`THROWABLES.md`](THROWABLES.md) gives the suffix of a throwable in each language.
 

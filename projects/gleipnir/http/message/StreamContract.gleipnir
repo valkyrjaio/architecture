@@ -40,10 +40,10 @@ contract StreamContract
     public method isWritable() returns bool
 
     // Write a string, and get the number of bytes written.
-    public method write(string string) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
+    public method write(string content) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
 
     // Write a copy of the bytes to the place where `write` writes, move the position to their end, and get the number of bytes written. Only a language whose text cannot hold every byte has this method.
-    public method writeBytes(bytes bytes) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
+    public method writeBytes(bytes content) returns int throws HttpStreamUnwritableException, HttpStreamWriteException, HttpStreamInvalidStreamException
 
     // Check whether the stream gives data.
     public method isReadable() returns bool
